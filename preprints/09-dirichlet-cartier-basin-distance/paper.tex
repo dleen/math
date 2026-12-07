@@ -1,0 +1,173 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\dist}{\operatorname{dist}}
+
+\title[Range and Basin Distance for the Collatz Transfer Operator]{Range, Basin Distance, and Periodic Obstructions for the Collatz Transfer Operator on Weighted Dirichlet Spaces}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We develop the Hilbert-space operator theory of the shortcut Collatz transfer operator $Q_\eta$ on the weighted Dirichlet space $\cD_\eta = \{\sum_{m \ge 1} a_m z^m : \sum_{m \ge 1} w_\eta(m)|a_m|^2 < \infty\}$ with weights $w_\eta(m) = m(1 + \log m)^\eta$ ($\eta \in \R$), together with the iterated-logarithmic weight $w_*(m) = m / ((1+\log m)(1+\log(1+\log m)))$. Every main theorem below is formally verified in Lean~4 (\texttt{CartierFluxCost}, \texttt{DirichletCartierRange}, \texttt{DirichletCartierSharp}, \texttt{CartierBasinDistance}, \texttt{CartierObstructions}; zero \texttt{sorry}, zero custom axioms).
+(1)~\emph{Exact polynomial range and Collatz equivalence:} unconditionally for all $\eta \ge -1$ (and for $w_*$), a polynomial $p(z) = \sum_{m \ge 1} p_m z^m$ lies in $\ran(I - Q_\eta)$ if and only if $\sum_{m \in C} p_m = 0$ on every grand-orbit component $C$; in particular, no monomial $z^n$ lies in $\ran(I - Q_\eta)$, and $n$ reaches $1$ under the Collatz map if and only if $z^n - z \in \ran(I - Q_\eta)$.
+(2)~\emph{Unconditional non-closedness and critical trichotomy:} $\ran(I - Q_\eta)$ is \emph{never} closed for any $\eta \in \R$ (nor for $w_*$), proved via arbitrarily long balanced unit paths orthogonal to $\ker(I - Q_\eta)$; conditional on positive lower predecessor density for $3$-free targets, $\ran(I - Q_\eta)$ is dense for every $\eta \le 1$, producing a critical trichotomy on $[-1, 1]$.
+(3)~\emph{Exact supercritical basin distance and trial-vector criterion:} for every $\eta > 1$, $\ran(I - Q_\eta)$ is unconditionally \emph{not} dense, and the exact Hilbert-space distance from $z$ to $\overline{\ran(I - Q_\eta)}$ is $\dist_{\cD_\eta}(z, \overline{\ran(I - Q_\eta)})^2 = \bigl(\sum_{n \in B} w_\eta(n)^{-1}\bigr)^{-1}$, where $B$ is the basin of $1$; if $B$ has natural density $\delta > 0$, then $\dist_{\cD_\eta}(z, \overline{\ran(I - Q_\eta)})^2 / (\eta - 1) \to 1/\delta$ as $\eta \downarrow 1$, yielding a quantitative trial-vector criterion for the Collatz conjecture.
+(4)~\emph{Four finite-level obstructions and circle-weight rigidity:} we establish the $3/4$ finite-depth stationarity defect (forcing zero fixed points at every finite $3$-adic depth), \emph{strict endpoint rigidity at $p = 1$} for the finite-level mod-$3^k$ worst-lift transfer hierarchy ($\lambda_{\max}(k, 1) < 1$ at every fixed level $k \ge 2$, paired with the mean ceiling $\lambda \le 2^{-p} + \frac{1}{3}(3/2)^p$ and solver-independent uniform-expansion equivalence), the $\Lambda(2) = 1$ second-order mean obstruction, the periodic variational defect $\mathbb{E}_q(\phi - 1)^2 + 1/\delta - 1$ (generalized to nonuniform residue densities $d_a$ with unique minimizer $\phi_a = q d_a / \delta$), strict positivity of continuous circle weights $W \ge 0$ supporting boundedness of $Q$, and countable-union rational-IFS exclusions.
+\end{abstract}
+
+\maketitle
+
+\section{Weighted Dirichlet Spaces and Component Flux}
+
+Let $T(m) = m/2$ ($m$ even) and $(3m+1)/2$ ($m$ odd) be the shortcut Collatz map on $\N_+ := \Z_{\ge 1}$, and write $m \sim n$ if $m$ and $n$ lie in the same grand-orbit component ($\exists i, j \ge 0,\; T^i(m) = T^j(n)$). For $\eta \in \R$, let $w_\eta(m) := m (1 + \log m)^\eta$ ($m \ge 1$) and identify the weighted Dirichlet space $\cD_\eta$ unitarily with $\ell^2(\N_+)$ via $f_m = \sqrt{w_\eta(m)}\, a_m$, so the coordinate monomial $e_m$ (representing $z^m$) has $\|e_m\|_{\cD_\eta}^2 = w_\eta(m)$. The shortcut Collatz transfer operator $Q_\eta : \cD_\eta \to \cD_\eta$ acts linearly on monomials by $Q_\eta e_m = e_{T(m)}$ (equivalently, on power-series coefficients $(Q_\eta a)_r = a_{2r} + \mathbf{1}_{r \equiv 2 \pmod 3} a_{(2r-1)/3}$), and is bounded for every $\eta \in \R$ (note that $Q_\eta$ is positive in the coefficient-lattice sense, not self-adjoint). Likewise, $Q_*$ is bounded on $\cD_*$ with weight $w_*(m) := m / \bigl((1+\log m)(1+\log(1+\log m))\bigr)$.
+
+\begin{proposition}[Stacked dyadic component flux; Lean 4 verified]\label{prop:flux}
+Let $n \ge 1$ and let $(a_r)_{r \ge 1} \subset \C$ be any sequence (with no convergence assumption) satisfying $(I - Q)a = \mathbf{1}_n - \mathbf{1}_1$, i.e.\ $a_r - a_{2r} - \mathbf{1}_{r \equiv 2 \pmod 3} a_{(2r-1)/3} = \mathbf{1}_{r=n} - \mathbf{1}_{r=1}$ for all $r \ge 1$. If $n$ does not lie in the basin $B := C(1)$ of $1$, then for every integer $k \ge 0$,
+\[
+  2(k + 1) + \lfloor \log_2 n \rfloor \le \sum_{1 \le m \le 2^{k+1} n} |a_m|.
+\]
+Consequently, if $\sum_{1 \le m \le 2^{k+1} n} |a_m| < 2(k+1) + \lfloor \log_2 n \rfloor$ for even a single $k \ge 0$, then $n$ reaches $1$ under the Collatz map.
+\end{proposition}
+
+\begin{proof}
+Summing the recurrence over $C \cap [1, X]$ cancels every internal edge $(m, T(m))$ with both endpoints in $[1, X]$, leaving the signed sum of $a_m$ over vertices exiting $[1, X]$ equal to the component source sum $s_C$ ($+1$ on $C(n)$ for $X \ge n$, $-1$ on $B$ for $X \ge 1$). Because $C(n)$ and $B$ are disjoint and every exit from $[1, X]$ lands in $(X, 2X]$, the dyadic shells $(2^j, 2^{j+1}]$ are pairwise disjoint and each carries total $|a_m|$-flux at least $1$ on $B$ (for $0 \le j \le k + \lfloor \log_2 n \rfloor$) and at least $1$ on $C(n)$ (for $j \ge \lfloor \log_2 n \rfloor$). Summing over $k+1$ joint shells plus the $\lfloor \log_2 n \rfloor$ lower shells of $B$ yields $2(k+1) + \lfloor \log_2 n \rfloor$.
+\end{proof}
+
+\section{Exact Polynomial Range, Non-Closedness, and Critical Trichotomy}
+
+\begin{theorem}[Exact polynomial range and Collatz equivalence; Lean 4 verified]\label{thm:poly-range}
+Let $\eta \ge -1$ (or let $w = w_*$ on $\cD_*$).
+\begin{enumerate}
+  \item For every finitely supported polynomial $p = \sum_{m \ge 1} p_m e_m$ (with zero constant term),
+  \[
+    p \in \ran(I - Q_\eta) \iff \forall x \in \N_+,\quad \sum_{m \in \operatorname{supp}(p),\, m \sim x} p_m = 0.
+  \]
+  \item No monomial $e_n$ ($n \ge 1$) lies in $\ran(I - Q_\eta)$.
+  \item For every $n \ge 1$, $n$ reaches $1$ under the Collatz map if and only if $e_n - e_1 \in \ran(I - Q_\eta)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Sufficiency in~(1):} On each component $C$ meeting $\operatorname{supp}(p)$, pick a common forward meeting point $v_C$ of all $m \in C \cap \operatorname{supp}(p)$. Telescoping $e_m - e_{v_C} = (I - Q_\eta)\sum_{j=0}^{t_m - 1} e_{T^j(m)}$ and summing with weights $p_m$ cancels $e_{v_C}$ because $\sum_{m \in C} p_m = 0$, giving an explicit polynomial preimage.
+
+\emph{Necessity in~(1):} Suppose $(I - Q_\eta)a = p$ with $a \in \cD_\eta$ and $s_C := \sum_{m \in C} p_m \neq 0$ on some component $C$. For every $j$ above $\max\operatorname{supp}(p)$, the cut $F_j := \{m \in C \cap (2^j, 2^{j+1}]\}$ satisfies $|s_C| \le \sum_{m \in F_j} |a_m|$. By Cauchy--Schwarz,
+\[
+  \sum_{m \in F_j} w_\eta(m)|a_m|^2 \ge \frac{|s_C|^2}{\sum_{m \in F_j} w_\eta(m)^{-1}}.
+\]
+For $w_\eta$ with $\eta \ge -1$, $\sum_{2^j < m \le 2^{j+1}} w_\eta(m)^{-1} \ll j^{-\eta} \le j$ (and for $w_*$, $\le 32 j(1 + \log j)$ for $j \ge 2$). Because the reciprocal series $\sum_{j \ge 2} j^{-1}$ and $\sum_{j \ge 2} (j(1+\log j))^{-1}$ both diverge while the shells $F_j$ are disjoint, $\|a\|^2 = \infty$, contradiction! Parts~(2) and~(3) are immediate specializations ($p = e_n$ and $p = e_n - e_1$).
+\end{proof}
+
+\begin{theorem}[Unconditional non-closedness and conditional critical trichotomy; Lean 4 verified]\label{thm:nonclosed}
+\begin{enumerate}
+  \item For \emph{every} $\eta \in \R$ (including $\eta > 1$) and for $\cD_*$, the range $\ran(I - Q_\eta)$ is \emph{not} closed in $\cD_\eta$.
+  \item Assume the positive-lower-density hypothesis \texttt{MazurPositiveDensityHyp}: for every $3$-free target $a \ge 1$, $|P^+(a) \cap [1, X]| \ge c_a X$ for all sufficiently large $X$ (cf.~\cite{Mazur2026}). Then for every $\eta \le 1$ and every $n \ge 1$, $\sum_{m \in C(n)} w_\eta(m)^{-1} = \infty$ (in particular $\sum_{m \in C(n)} m^{-1} = \infty$), and $\ran(I - Q_\eta)$ is \emph{dense} in $\cD_\eta$.
+  \item Combining~(1)--(2) with Theorem~\ref{thm:poly-range} gives the critical trichotomy on $-1 \le \eta \le 1$: $\ran(I - Q_\eta)$ is dense, non-closed, misses every monomial, has exact zero-component-sum polynomial range, and characterizes Collatz convergence by $e_n - e_1 \in \ran(I - Q_\eta)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) First, any $u \in \ker(I - Q_\eta)$ vanishes on every nonperiodic vertex $v$: restricting $u$ to the inverse tree of $v$ would produce a nonzero preimage of a multiple of $e_v$, contradicting Theorem~\ref{thm:poly-range} (or the direct flux estimate). Second, for every $L \ge 1$, balanced dyadic coverage supplies a path of $L + 1$ distinct nonperiodic vertices $x_0, \dots, x_L > 2$ with $x_0 / 2 \le x_j \le 2 x_0$. The vector $v_L := \sum_{j=0}^{L-1} e_{x_j}$ is orthogonal to $\ker(I - Q_\eta)$ (supported on nonperiodic vertices) and satisfies $\|v_L\|_{\cD_\eta}^2 \asymp L \, w_\eta(x_0)$, while $(I - Q_\eta) v_L = e_{x_0} - e_{x_L}$ has squared norm $O(w_\eta(x_0))$, violating the bounded-below condition on $\ker(I - Q_\eta)^\perp$ required for closed range.
+
+(2) A vector $g \in \ell^2(\N_+)$ is orthogonal to $\ran(I - Q_\eta)$ iff $\langle g, e_m - e_{T(m)} \rangle = 0$ for all $m$, iff $g_m \sqrt{w_\eta(m)}$ is constant on each grand-orbit component $C$! Thus $g \in \ran(I - Q_\eta)^\perp$ is spanned by the component vectors $\mathbf{1}_C / \sqrt{w_\eta}$ for components $C$ with finite reciprocal mass $M_\eta(C) := \sum_{m \in C} w_\eta(m)^{-1} < \infty$. Under \texttt{MazurPositiveDensityHyp}, every positive component contains a $3$-free target whose predecessors have positive lower density, forcing $M_\eta(C) = \infty$ for all $\eta \le 1$ by Abel summation, whence $\ran(I - Q_\eta)^\perp = \{0\}$.
+\end{proof}
+
+\section{Supercritical Basin Distance, Trial Vectors, and Periodic Obstructions}
+
+For $\eta > 1$, the full reciprocal mass $\sum_{m \ge 1} w_\eta(m)^{-1}$ converges, so $M_\eta(B) := \sum_{n \in B} w_\eta(n)^{-1} \in (0, \infty)$ is finite and positive! The orthogonal-complement classification above immediately yields an exact closed-form distance formula.
+
+\begin{theorem}[Exact supercritical basin distance and trial-vector criterion; Lean 4 verified]\label{thm:basin-dist}
+Let $\eta > 1$, and let $B = C(1)$ be the positive basin of $1$.
+\begin{enumerate}
+  \item The vector $b_\eta := \mathbf{1}_B / \sqrt{w_\eta} \in \cD_\eta$ satisfies $Q_\eta^* b_\eta = b_\eta$ and spans the component of $\ran(I - Q_\eta)^\perp$ supported on $B$. The orthogonal projection of $e_1$ onto $\ran(I - Q_\eta)^\perp$ is $b_\eta / M_\eta(B)$, giving the exact identities
+  \[
+    \dist_{\cD_\eta}\bigl(e_1,\, \overline{\ran(I - Q_\eta)}\bigr)^2
+    = \inf_{u \in \cD_\eta} \|e_1 - (I - Q_\eta) u\|_{\cD_\eta}^2
+    = \frac{1}{M_\eta(B)}.
+  \]
+  In particular, $\ran(I - Q_\eta)$ is unconditionally \emph{not} dense for every $\eta > 1$.
+  \item \textbf{Abelian density limit:} If $B$ has natural density $\delta > 0$, then
+  \[
+    \lim_{\eta \downarrow 1} \frac{\dist_{\cD_\eta}\bigl(e_1,\, \overline{\ran(I - Q_\eta)}\bigr)^2}{\eta - 1} = \frac{1}{\delta}.
+  \]
+  \item \textbf{Disjoint-set control:} For any two disjoint sets $B_1, B_2 \subseteq \N_+$ with positive lower densities $c_1, c_2 > 0$, $\liminf_{\eta \downarrow 1} \bigl((\eta - 1) M_\eta(B_1)\bigr)^{-1} \ge (1 - c_2)^{-1} > 1$.
+  \item \textbf{Trial-vector Collatz criterion:} Assume \texttt{MazurPositiveDensityHyp}. If there exist sequences $\eta_k \downarrow 1$ ($\eta_k > 1$) and trial vectors $u_k \in \cD_{\eta_k}$ such that
+  \[
+    \limsup_{k \to \infty} \frac{\|e_1 - (I - Q_{\eta_k}) u_k\|_{\cD_{\eta_k}}^2}{\eta_k - 1} \le 1,
+  \]
+  then every positive integer reaches $1$ under the Collatz map.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Every component $C \neq B$ gives a vector $\mathbf{1}_C / \sqrt{w_\eta} \in \ran(I - Q_\eta)^\perp$ orthogonal to $e_1$, while $\langle e_1, b_\eta \rangle = 1$ and $\|b_\eta\|^2 = M_\eta(B)$. Hence the projection of $e_1$ onto $\ran(I - Q_\eta)^\perp$ is $b_\eta / M_\eta(B)$, whose squared norm is $M_\eta(B)^{-1}$. (2) Follows from the Abelian theorem $(\eta - 1)\sum_{n \in S} n^{-1}(1 + \log n)^{-\eta} \to \delta(S)$ as $\eta \downarrow 1$. (3) Disjointness gives $\limsup |B_1 \cap [1, N]|/N \le 1 - c_2$, bounding $(\eta - 1)M_\eta(B_1) \le 1 - c_2 + o(1)$. (4) If some $n_0 \ge 1$ failed to reach $1$, \texttt{MazurPositiveDensityHyp} would supply a disjoint component $C(n_0)$ of positive lower density $c_2 > 0$, contradicting~(3) against the trial-vector upper bound $\le 1$.
+\end{proof}
+
+\begin{theorem}[Three periodic obstructions, nonuniform generalization, and circle weights]\label{thm:obstructions}
+\begin{enumerate}
+  \item \textbf{$3/4$ finite-depth stationarity defect (Lean 4 verified):} On $\Z/3^{m+1}\Z$ ($m \ge 0$), let $\Pi_m$ average over the three lifts of each residue modulo $3^m$, and let $\operatorname{defect}_m(f)(x) := f(x) - \frac{1}{2} f(2x) - \frac{3}{2}\mathbf{1}_{x \equiv 2 \pmod 3} f((2x-1)/3)$. Then the new-digit part $(I - \Pi_{m+1})\operatorname{defect}_{m+1}(f)$ has exact squared $L^2$-norm $\frac{3}{4}\|(I - \Pi_m) f\|_2^2$. In particular, $\operatorname{defect}_m(f) = 0$ forces $f \equiv 0$ at every finite depth $m$.
+  \item \textbf{Second-order mean obstruction (Lean 4 verified):} On $(\Z/3^{m+1}\Z)^\times$, the second-order transfer operator preserves the uniform probability mean (reflecting $\Lambda(2) = 1$), so every coboundary has mean $0$, whereas a mean-$1$ forcing profile produces forcing mean $1/4$; hence the inhomogeneous periodic second-order equation has no finite-depth periodic solution.
+  \item \textbf{Variational defect and nonuniform generalization (Lean 4 verified for uniform $d_a = \delta/q$):} Fix a modulus $q \ge 1$ and suppose each residue class $B \cap (a + q\Z)$ has natural density $d_a$ with $\sum_{a=0}^{q-1} d_a = \delta > 0$. For any $q$-periodic real profile $\phi$, the normalized squared distance of the scaled profile to the optimal residual $b_\eta / M_\eta(B)$ satisfies
+  \[
+    \lim_{\eta \downarrow 1} \frac{\| \phi_{\mathrm{scaled}} - b_\eta/M_\eta(B) \|_{\cD_\eta}^2}{\eta - 1}
+    = \frac{1}{q}\sum_{a=0}^{q-1} \phi_a^2 - \frac{2}{\delta}\sum_{a=0}^{q-1} d_a \phi_a + \frac{1}{\delta},
+  \]
+  uniquely minimized at $\phi_a = q d_a / \delta$. When $B$ is equidistributed modulo $q$ ($d_a = \delta/q$), this reduces to $\mathbb{E}_q(\phi - 1)^2 + 1/\delta - 1$, uniquely minimized at $\phi \equiv 1$.
+  \item \textbf{Circle-weight positivity and rational IFS exclusions (Lean 4 verified):} If $W \ge 0$ is a continuous, not identically zero weight on $\R/\Z$ such that $Q$ is bounded on analytic polynomials with squared norm $\int |\sum_m m^s (1+\log m)^t p_m e(m\theta)|^2 W(\theta)\,d\theta$, then Fej\'er localization forces $\frac{2^{-2s}}{2} W(2a) + \frac{(3/2)^{2s}}{6}\sum_{h=0}^2 W((2a+h)/3) \le B^2 W(a)$, propagating any zero of $W$ along the entire dense grid $\{(2^j a + h)/3^j \bmod 1\}$ and forcing $W > 0$ everywhere. Furthermore, no pure (antipodal-free or symmetric) closed five-slot survivor and no closed coprime two-scale survivor on $\R/\Z$ can be covered by a countable union of compact Lebesgue-null rational self-similar attractors (since every point in such an attractor is non-normal in its contracting base).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Finite-level worst-lift rigidity at $p = 1$]\label{thm:endpoint-rigidity}
+For $k \ge 2$ and $p \in \R$, let $F_{k,p}$ be the mod-$3^k$ worst-lift transfer operator acting on functions $g : (\Z/3^k\Z)^\times \to \R$ by
+\[
+  (F_{k,p} g)(c) := 2^{-p} g(2c \bmod 3^k)
+  + \mathbf{1}_{c \equiv 2, 8 \pmod 9} \, (3/2)^p \min_{t \in \{0,1,2\}} g\bigl(o_+(c) + t \cdot 3^{k-1}\bigr),
+\]
+where $3 o_+(c) \equiv 2c - 1 \pmod{3^k}$.
+\begin{enumerate}
+  \item \textbf{Solver-independent uniform-expansion equivalence (Lean 4 verified):} There exist $\lambda > 1$ and $g > 0$ on $(\Z/3^k\Z)^\times$ with $\lambda g \le F_{k,p} g$ if and only if there exists $n \ge 1$ such that $(F_{k,p}^n \mathbf{1})(c) > 1$ for every unit $c \in (\Z/3^k\Z)^\times$.
+  \item \textbf{Mean ceiling (Lean 4 verified):} Every $g > 0$ on $(\Z/3^k\Z)^\times$ satisfying $\lambda g \le F_{k,p} g$ obeys $\lambda \le 2^{-p} + \frac{1}{3}(3/2)^p$.
+  \item \textbf{Strict finite-level endpoint rigidity at $p = 1$:} At $p = 1$ (where the mean ceiling equals $1$), there exists no nonzero nonnegative $3^k$-periodic function $g$ on $(\Z/3^k\Z)^\times$ satisfying $g \le F_{k,1} g$. Consequently, for each fixed level $k \ge 2$, the supremum $\lambda_{\max}(k, 1)$ of feasible multipliers at $p = 1$ obeys the strict inequality $\lambda_{\max}(k, 1) < 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Positive homogeneity and monotonicity give $F_{k,p}^n \mathbf{1} \ge (\max g)^{-1}\lambda^n g > \mathbf{1}$ for large $n$; conversely, setting $G := \sum_{i=0}^{n-1} F_{k,p}^i \mathbf{1}$ and using superadditivity of $\min$ gives $F_{k,p} G \ge G + (F_{k,p}^n \mathbf{1} - \mathbf{1}) \ge \lambda G$ for some $\lambda > 1$.
+
+(2) On $(\Z/3^k\Z)^\times$, $c \mapsto 2c$ is a bijection, while the three odd lifts over all split classes $c \equiv 2, 8 \pmod 9$ visit every unit residue modulo $3^k$ exactly once. Replacing $\min_{t \in \{0,1,2\}}$ by the average $\frac{1}{3}\sum_{t=0}^2$ and summing $\lambda g \le F_{k,p} g$ over all units yields $\lambda \sum_c g(c) \le \bigl(2^{-p} + \frac{1}{3}(3/2)^p\bigr)\sum_c g(c)$.
+
+(3) At $p = 1$, $2^{-1} + \frac{1}{3}(3/2) = 1$. If $g \ge 0$ is not identically zero on $(\Z/3^k\Z)^\times$ and satisfies $g \le F_{k,1} g$, then the summed inequality in~(2) is an equality, forcing every row inequality to be an equality and every odd minimum to equal the average of its three lifts — hence all three lifts are equal. Extending $g$ by $0$ on multiples of $3$ gives a $3^{k-1}$-periodic function $f$ on $\Z/3^k\Z$ satisfying $\operatorname{defect}_k(f) = 0$ (as at $x \equiv 5 \pmod 9$, $(2x-1)/3$ is divisible by $3$ where $f = 0$). By Theorem~\ref{thm:obstructions}(1) (or directly by comparing $x$ and $x + 3^{k-1}t$ to descend periodicity from $3^{k-1}$ down to $1$), $f \equiv 0$, contradiction. Compactness on the unit simplex $\{\sum_c g(c) = 1,\, g \ge 0\}$ then yields $\lambda_{\max}(k, 1) < 1$ for each fixed level $k \ge 2$.
+\end{proof}
+
+\begin{remark}[Literature context]
+Collatz-induced transfer and composition operators on analytic function spaces have been studied by Neklyudov~\cite{Neklyudov2021} and B\'ehani~\cite{Behani2023} (focusing on hypercyclicity and dynamics on weighted Bergman spaces). The exact polynomial-range characterization, unconditional non-closedness, supercritical basin-distance identity, and finite-depth periodic obstructions established here isolate the precise variational barrier separating $L^2$ Dirichlet spaces from a proof of convergence to $1$.
+\end{remark}
+
+\begin{thebibliography}{8}
+\bibitem{Behani2023} V.~B\'ehani, \emph{Linear dynamics of an operator associated to the Collatz map}, arXiv:2303.03203 (2023).
+\bibitem{Leen2026Paper02} D.~Leen, \emph{Multi-Scale Preimage Rigidity on Compact Abelian Groups: Polynomial-Logarithmic Gauges, Diophantine Genericity, Entropy Dimension, and Mahler Boundaries}, Preprint, \url{https://github.com/dleen/math/blob/main/preprints/02-multiscale-preimage-rigidity/paper.pdf} (2026).
+\bibitem{Mazur2026} L.~Mazur, \emph{Positive lower density of Collatz predecessors}, ProofAtlas (September 2026).
+\bibitem{Neklyudov2021} M.~Neklyudov, \emph{Functional analysis approach to the Collatz conjecture}, arXiv:2106.11859 (2021).
+\end{thebibliography}
+
+\end{document}

@@ -6,7 +6,7 @@ Each manuscript lives in its own directory under [`preprints/`](preprints/) with
 
 ## Navigating the collection
 
-The collection currently contains **22 manuscripts across 5 families**: 3 standalone monographs accompanied by Lean 4 formalizations, 6 preprints on generalized Collatz complexity, elliptic division towers, and Heisenberg ramification capacity, and 13 Zenodo preprints (plus 1 linked computational supplement).
+The collection currently contains **25 manuscripts across 6 families**: 3 standalone monographs accompanied by Lean 4 formalizations in `lean/`, 4 Lean-4-backed Collatz preprints on Dirichlet transfer operators, polynomial descent, $3$-adic Syracuse measures, and open-path run bounds, 5 preprints on generalized Collatz complexity, elliptic division towers, and Heisenberg ramification capacity, and 13 Zenodo preprints (plus 1 linked computational supplement).
 
 - Use the [manuscript map](CONTENTS.md) to browse all papers, abstracts, Zenodo DOIs, and Lean links.
 - The [`preprints/`](preprints/) directory holds compiled PDFs, LaTeX sources, build commands, and citation entries (plus structured metadata files).
@@ -28,8 +28,16 @@ The collection currently contains **22 manuscripts across 5 families**: 3 standa
 | 05 | [Independent Cubic Rank Gains and Exponential $3$-Selmer Growth at Consecutive Collatz Records](preprints/05-cubic-rank-gains-collatz/paper.pdf) | Joint cubic independence, exact global root numbers, $\operatorname{rk}_3(E/L)-\operatorname{rk}_3(E/k) \ge 3^{2m-1}-1+4m$ |
 | 06 | [Overlapping Kummer Data and Independent Division Towers at Collatz First Crossings](preprints/06-overlapping-kummer-towers/paper.pdf) | Order-$243$ division group $\mathbb{F}_3^4 \rtimes C_3$, all-depth exact products, quadratic $(\log N)^2$ bound |
 | 07 | [Archimedean Clustering and Exponential Growth of Elliptic Division Fields](preprints/07-clustered-points-division-fields/paper.pdf) | Common-anchor $2^{N/12-1}$ degree floor, halved $2a(2^\ell-1)$ delay, optimal linear $g \gg_F J$ |
-| 08 | [Exact Ramification Capacity and Heisenberg Carrier Bills for Class-Two Division Flags](preprints/08-heisenberg-carrier-capacity/paper.pdf) | Odd-prime exact conflict-graph minimum $\frac{p-1}{p}(U-\alpha_h)$, Artin factorization, $C_{p^2}\rtimes C_p$ witness |
-| 09 | [Common Ramification Under Changes of Arithmetic Presentation](preprints/09-common-ramification-incoming-paths/paper.pdf) | Exact common prefix field, two-length elimination, support-plane recovery for relative flags |
+| 08 | [Exact Ramification Capacity and Heisenberg Carrier Bills for Class-Two Division Flags](preprints/08-heisenberg-carrier-capacity/paper.pdf) | Odd-prime conflict-graph minimum $\frac{p-1}{p}(U-\alpha_h)$, Artin factorization, $C_{p^2}\rtimes C_p$ witness, incoming-path invariance |
+
+## Dirichlet operators, polynomial descent, $3$-adic Syracuse measures, and open-path run bounds
+
+| # | Manuscript | Scope |
+|---|---|---|
+| 09 | [Range, Basin Distance, and Periodic Obstructions for the Collatz Transfer Operator on Weighted Dirichlet Spaces](preprints/09-dirichlet-cartier-basin-distance/paper.pdf) | Exact polynomial range, unconditional non-closedness, basin distance $M_\eta(B)^{-1}$, $p=1$ worst-lift rigidity $\lambda_{\max}(k,1)<1$ |
+| 10 | [First-Passage Descent for Polynomial Collatz Starts at Integer and Prime Parameters](preprints/10-polynomial-collatz-passage-descent/paper.pdf) | Unconditional $O(\log M)$-step polylog & power-saving descent for every $P(m)$ and prime $P(p)$, short intervals, ballot bound |
+| 11 | [Exceptional Cylinders, Multifractal Spectrum, and Clock-Resolved Moments of the $3$-Adic Syracuse Law](preprints/11-syracuse-measure-exceptional-moments/paper.pdf) | Peak scaling on $0 < r \le 8/15$, multifractal spectrum & $\alpha_c$ corner, two-sided $L^2$ brackets, sharp $b(r)$ floor, mod-$81$ exclusion |
+| 12 | [Open-Path First-Crossing Descent and Infinite Schedule Sieving for the Collatz Map](preprints/12-effective-collatz-run-bounds/paper.pdf) | Unconditional $r \le 5$ (Lean) & $r \le 12$ (Farey) open-path FIRST descent, $r \le 81, 91$ above-floor + $82, 92$ controls, $R \ge 4815$ sieve |
 
 ## Verifying the Lean 4 formalizations
 

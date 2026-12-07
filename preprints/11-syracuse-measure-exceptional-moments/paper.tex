@@ -1,0 +1,149 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\dimH}{\dim_{\mathrm{H}}}
+
+\title[Exceptional Cylinders and Moments of the 3-Adic Syracuse Law]{Exceptional Cylinders, Multifractal Spectrum, and Clock-Resolved Moments of the $3$-Adic Syracuse Law}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We investigate the fine local scaling, exceptional sets, multifractal spectrum, lower-tail structure, and clock-resolved second moments of Tao's $3$-adic Syracuse measure $\mu_{1/2}$ and its one-parameter tilted geometric family $\mu_r$ ($0 < r < 1$, gap weights $w_r(e) = (1-r)r^{e-1}$ for $e \ge 1$) on $\Z_3^\times$, extending~\cite{Tao2022,Leen2026P12} with a 19-module Lean~4 formalization (\texttt{SyracuseMeasureBook}, zero \texttt{sorry}, zero custom axioms).
+(1)~\emph{Sharp peak scaling and thick-endpoint loci:} uniformly for $r \in [1/2, 8/15]$ (Lean~4 verified) and downward across the entire range $0 < r \le 8/15$ (proved here by monotonicity), $\max_{x \in \Z_3} \mu_r([x]_m) \asymp (1-r)^m$ (attained up to a constant at $x = -1$); the locus where $\limsup_m \mu_r([x]_m)/(1-r)^m > 0$ is \emph{precisely} the countable dense-in-units semigroup orbit of $-1$, whereas the minimum-lower-local-dimension locus $\{x : \underline{\alpha}_{\mu_r}(x) = -\log_3(1-r)\}$ is a strictly larger dense-in-units $G_\delta$ set of exact Hausdorff dimension $0$.
+(2)~\emph{Multifractal spectrum and pressure corner:} for the fair law $\mu_{1/2}$, $\dimH\{x : \alpha_{\mu_{1/2}}(x) = \alpha\} = q \alpha - \log_3(2^q - 1)$ across the full high-moment range $\alpha \in (\log_3 2, \frac{4}{3}\log_3 2)$ (Lean~4 verified), extending to the pressure-transition corner $\alpha_c = \frac{4}{3}\log_3 2$ ($\dimH E_{\alpha_c} = 2\alpha_c - 1$, where $\tau(q) = \min(q-1, \log_3(2^q-1))$ changes slope), and holding for tilted $\mu_r$ for all $0 < r \le 1/2$, $q > 2$ (and under explicit carry tests for $r \in [1/2, 8/15]$).
+(3)~\emph{Two-sided clock-resolved second-moment brackets:} combining our Lean-verified upper bounds $\E_U[H_m^2] = O(m)$ and $\E_U[f_m^2] = O(m^{3/2})$ (via two-geometric stochastic ordering and Gaussian short-clock overlap decay) with the linear lower bound of~\cite{Leen2026P12} and a six-line conditional-Jensen projection proof establishes the two-sided brackets $m \ll \E_U[f_m^2] \ll m^{3/2}$ and $\sqrt{m} \ll \E_U[H_m^2] \ll m$ (together with the exact $A_d$-shift $L^2$ increment identity).
+(4)~\emph{Lower tails, sharp child floor, and renewal exclusion:} we prove the all-geometric sharp child density floor $b(r) = 3 r^3 / (1 + r^2 + r^4)$ for all $0 < r < 1$ (recovering $2/7$ at $r = 1/2$ and $324/481 = 2268/3367$ at $r = 3/4$), derive the unconditional fair stopping-time negative-moment seed from~\cite{Leen2026P12}, establish exact short-path lower-tail collapse below $\frac{4}{3}(3/4)^m$, the equal-clock shell-breaker ($T \ge 14$), and the depth-invariant failure $\rho(M_{d,\eta}) > 1$ of $1$-step classwise AM--GM, and prove via a kernel-checked mod-$81$ certificate that no slow-periodic unit (mean gap $\le 51/50$) can be a record root for $L_H = 1$.
+\end{abstract}
+
+\maketitle
+
+\section{The Tilted $3$-Adic Syracuse Family and Normalizations}
+
+For $0 < r < 1$, let $e_1, e_2, \dots$ be i.i.d.\ geometric random variables on $\Z_{\ge 1}$ with $\Pr(e_i = e) = w_r(e) := (1-r) r^{e-1}$. The tilted $3$-adic Syracuse measure $\mu_r$ on $\Z_3$ is the pushforward of the product law under the continuous coding map $\Phi(e_1, e_2, \dots) := \sum_{j=1}^\infty 3^{j-1} 2^{-(e_1 + \cdots + e_j)} \in \Z_3^\times$ (supported on the units $U := \Z_3^\times$, with $r = 1/2$ giving Tao's fair Syracuse measure~\cite{Tao2022}, $r = (1 + 3^{p-1})^{-1}$ giving the $p$-tilted family $\pi_p$, and $\theta = 1 - r$ giving the parameterization of~\cite{Leen2026P12}). Write $M_r(m, x) := \mu_r([x]_m)$ for the mass of the depth-$m$ cylinder $x + 3^m\Z_3$. At positive depth $m \ge 1$, the unit-Haar density is $f_m(x) := \frac{2}{3} 3^m M_{1/2}(m, x)$ (related to full-Haar $W_m = 3^m M_{1/2}(m, \cdot)$ of~\cite{Leen2026P12} by $\E_U[f_m^2] = \frac{2}{3}\E_{\Z_3}[W_m^2]$), and $H_m(x)$ denotes the subprobability density retaining only words of total clock $t = e_1 + \cdots + e_m \ge 2m$.
+
+Every cylinder mass satisfies the exact stationarity recurrence
+\begin{equation}\label{eq:stationarity}
+  M_r(m + 1, x) = r \, M_r(m + 1, 2x) + (1 - r)\,\mathbf{1}_{x \equiv 2 \pmod 3} M_r\bigl(m,\, (2x-1)/3\bigr),
+\end{equation}
+and the positive-clock representation $M_r(m, x) / (1-r)^m = \sum_{t \ge m} N_{m,t}(x) r^{t-m}$, where $N_{m,t}(x)$ counts positive length-$m$ gap words of total clock $t$ compatible with $x \bmod 3^m$ (using the numerator-decoding injectivity of~\cite{Leen2026P12}).
+
+\section{Peak Scaling, Thick-Endpoint Loci, and Multifractal Spectrum}
+
+Let $\mathcal{O}_{-1}$ be the countable semigroup orbit of $-1$ under the inverse similarities $\phi_e(x) = 2^{-e}(1 + 3x)$ ($e \ge 1$; note $\phi_1(-1) = -1$). Define the minimum-lower-dimension locus
+\[
+  \mathrm{MinEnd}(r) := \Bigl\{x \in U : \liminf_{m \to \infty} \frac{-\log_3 M_r(m, x)}{m} = -\log_3(1 - r)\Bigr\}.
+\]
+
+\begin{theorem}[Sharp peak scaling and thick-endpoint dichotomy]\label{thm:peak}
+\begin{enumerate}
+  \item \textbf{Uniform peak scaling (Lean 4 verified on $[1/2, 8/15]$, extended here to $0 < r \le 8/15$):} There exists an absolute constant $C > 0$ such that for all $0 < r \le 8/15$ and every $m \ge 0$,
+  \[
+    (1 - r)^m \le M_r(m, -1) \le \max_{x \in \Z_3} M_r(m, x) \le C (1 - r)^m.
+  \]
+  (Note $0.9 \le p \le 1$ maps into $r(p) \in [1/2, 8/15]$; conversely, no such bound can hold for $r > 2/3$ because $3^m (1-r)^m \to 0$.)
+  \item \textbf{Countable orbit vs.\ residual zero-dimensional locus (Lean 4 verified on $[1/2, 8/15]$, extended here to $0 < r \le 8/15$):} For every $0 < r \le 8/15$:
+  \begin{itemize}
+    \item $\{x \in \Z_3 : \limsup_{m \to \infty} M_r(m, x)/(1-r)^m > 0\} = \mathcal{O}_{-1}$, which is countable and dense in $U = \Z_3^\times$;
+    \item $\mathrm{MinEnd}(r) = \mathrm{MinEnd}(1/2)$ is a dense $G_\delta$ subset of $U$ (hence uncountable by Baire's theorem, strictly larger than $\mathcal{O}_{-1}$) of exact Hausdorff dimension $\dimH(\mathrm{MinEnd}(r)) = 0$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $r \in [1/2, 8/15]$, peak-splitting a word at a maximum of its numerator bound gives a summable majorant $C(19/20)^n (1 + v) r^v$ across all cut depths, establishing~(1) and both parts of~(2) in \texttt{Peak}, \texttt{Endpoint}, \texttt{LocalDimension}, and \texttt{Hausdorff}. For $0 < r < 1/2$, because every compatible word has total clock $t \ge m$, the normalized mass $M_r(m, x)/(1-r)^m = \sum_{t \ge m} N_{m,t}(x) r^{t-m}$ is \emph{nondecreasing} in $r$! Hence $M_r(m, x)/(1-r)^m \le M_{1/2}(m, x)/(1/2)^m \le C$ immediately yields~(1) and forces $M_r(m, x)/(1-r)^m \to 0$ off $\mathcal{O}_{-1}$ (while on $\mathcal{O}_{-1}$ the single all-ones-tail word gives eventual lower bound $r^{\mathrm{clock}(w) - |w|} > 0$). Similarly, monotonicity gives $\mathrm{MinEnd}(r) \subseteq \mathrm{MinEnd}(1/2)$; conversely, every $x \in \mathrm{MinEnd}(1/2)$ admits compatible words of arbitrarily large depths $m$ with relative excess $(t - m)/m \to 0$ along a subsequence (\texttt{endpoint\_low\_excess}), whose single-word contribution gives $M_r(m, x)/(1-r)^m \ge r^{o(m)}$, proving the reverse inclusion $\mathrm{MinEnd}(1/2) \subseteq \mathrm{MinEnd}(r)$ and transferring both dense-$G_\delta$ and $\dimH = 0$ down to all $0 < r < 1/2$!
+\end{proof}
+
+\begin{theorem}[Multifractal spectrum and pressure-transition corner]\label{thm:multifractal}
+Write $\alpha_{\mu}(x) := \lim_{m \to \infty} (-\log_3 \mu([x]_m))/m$ when the limit exists, and set $\alpha_c := \frac{4}{3}\log_3 2$.
+\begin{enumerate}
+  \item \textbf{Fair multifractal spectrum (Lean 4 verified on $(\log_3 2, \alpha_c)$):} For every $q > 2$, letting $\alpha(q) := \frac{q 2^q}{2^q - 1}\log_3 2 \in (\log_3 2, \alpha_c)$, the exact local-dimension level set $E_\alpha := \{x \in U : \alpha_{\mu_{1/2}}(x) = \alpha\}$ satisfies
+  \[
+    \dimH(E_{\alpha(q)}) = q \alpha(q) - \log_3(2^q - 1).
+  \]
+  \item \textbf{Upper corner $\alpha_c = \frac{4}{3}\log_3 2$:} Using cylinder domination at $q = 2$ and upper-deviation comparison at $t > 2$, the fair pressure function exhibits a genuine phase-transition corner at $q = 2$,
+  \[
+    \tau(q) := -\lim_{m \to \infty} \frac{1}{m}\log_3 \sum_{C \in \mathcal{C}_m} \mu_{1/2}(C)^q
+    = \begin{cases}
+      q - 1 & (1 \le q \le 2), \\
+      \log_3(2^q - 1) & (q > 2),
+    \end{cases}
+  \]
+  and at the corner $\alpha_c = \frac{4}{3}\log_3 2$ we have $\dimH(E_{\alpha_c}) = 2 \alpha_c - 1$. (Determining whether intermediate levels $\alpha \in (\alpha_c, 1)$ attain the linear Legendre upper bound $2\alpha - 1$ remains open.)
+  \item \textbf{Tilted spectrum:} Under the two strict carry inequalities of \texttt{SyracuseMeasureBook/\allowbreak Multifractal.lean} (which hold automatically for every $0 < r \le 1/2$ and every $q > 2$, and for $r \in [1/2, 8/15]$ at $q = 3$), the exact tilted spectrum formula $\dimH\{x : \alpha_{\mu_r}(x) = \alpha\} = q \alpha - \tau_r(q)$ holds for $\mu_r$.
+\end{enumerate}
+\end{theorem}
+
+\section{Clock-Resolved Second-Moment Brackets, Lower Tails, and Renewal}
+
+\begin{theorem}[Two-sided second-moment brackets and $A_d$-shift identity]\label{thm:second-moment}
+Let $f_m$ and $H_m$ be the unit-Haar fair density and retained ($t \ge 2m$) subprobability density on $U = \Z_3^\times$.
+\begin{enumerate}
+  \item \textbf{Upper bounds (Lean 4 verified):} By exact two-geometric stochastic ordering and Gaussian short-clock overlap decay,
+  \[
+    \E_U[H_m^2] = O(m) \qquad \text{and} \qquad \E_U[f_m^2] = O(m^{3/2}).
+  \]
+  \item \textbf{Matching lower bounds:} Combining the linear lower bound $\E_{\Z_3}[W_m^2] \gg m$ of~\cite[Theorem~D(b)]{Leen2026P12} with a conditional-Jensen projection gives
+  \[
+    m \ll \E_U[f_m^2] \ll m^{3/2} \qquad \text{and} \qquad \sqrt{m} \ll \E_U[H_m^2] \ll m.
+  \]
+  Moreover, proving the conjectured upper bound $\E_U[H_m^2] = O(\sqrt{m})$ would directly imply $\E_U[f_k^2] = O(k)$.
+  \item \textbf{Exact $A_d$-shift increment identity (Lean 4 verified):} The exact increment $\E_U[f_{m+1}^2] - \E_U[f_m^2]$ is controlled by the weighted affine-shift correlation sum $\sum_{d \ge 1} 4^{-d} \langle f_m, f_m \circ A_d \rangle_U$, whose bounded Ces\`aro mean in $m$ is necessary and sufficient for $\E_U[f_m^2] = O(m)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Six-line conditional-Jensen proof of {$\E_U[H_m^2] \gg \sqrt{m}$}]
+Set $k := \lfloor \sqrt{m} \rfloor$, and let $P_k$ be conditional expectation under unit Haar onto depth-$k$ cylinders $C \subset U$. Because membership in a depth-$k$ cylinder depends only on the first $k$ gaps (which always have total clock at least $k$), the remaining $m - k$ independent fair geometric gaps $S_{m-k}$ (mean $2(m-k)$, variance $2(m-k)$) ensure total clock $\ge 2m$ whenever $S_{m-k} \ge 2(m-k) + k$. Pointwise on every depth-$k$ cylinder, $P_k H_m \ge \Pr(S_{m-k} \ge 2(m-k) + k) \, f_k$. Since $k / \sqrt{2(m-k)} \to 1/\sqrt{2}$, the central limit theorem gives $\Pr(S_{m-k} \ge 2(m-k) + k) \ge c_0 > 0$ for all large $m$. Conditional Jensen and~\cite[Theorem~D(b)]{Leen2026P12} then yield
+\[
+  \E_U[H_m^2] \ge \E_U[(P_k H_m)^2] \ge c_0^2 \, \E_U[f_k^2] \gg k \asymp \sqrt{m}. \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[All-geometric sharp child floor, lower-tail structure, and renewal exclusion]\label{thm:lowertail}
+\begin{enumerate}
+  \item \textbf{All-geometric sharp child floor:} For every $0 < r < 1$, every positive depth $m \ge 1$, and every $x \in U$,
+  \[
+    3 \, \frac{M_r(m + 1, x)}{M_r(m, x)} \ge b(r) := \frac{3 r^3}{1 + r^2 + r^4},
+  \]
+  with exact equality attained at depth $m = 1$ for $x \equiv 5, 7 \pmod 9$. At $r = 1/2$ this is the Lean-verified floor $2/7$; at $r = 3/4$ it recovers $324/481 = 2268/3367$ of~\cite{Leen2026P12}.
+  \item \textbf{Fair stopping-time negative moment and lower-tail mechanics (Lean 4 verified):} Under the local complement Haar floor \texttt{ComplementHaarFloor} — which holds unconditionally at $r = 1/2$ as a two-line consequence of the finite local relative entropy $K$ of~\cite{Leen2026P12} via binary data processing $a \ge e^{-2(K + \log 2)}$ — the stopping time to a half-density drop admits an explicit negative moment. Moreover, \texttt{LowerTail} and \texttt{ClockIndependence} prove exact short-path lower-tail collapse $H_m = f_m$ below $\frac{4}{3}(3/4)^m$, the equal-clock two-gap shell-breaker (two opposite-mod-$3$ unit ancestors at every clock $T \ge 14$), mod-$9$ trough repulsion, and the depth-invariant failure $\rho(M_{d,\eta}) > 1$ of $1$-step classwise AM--GM for all $d \ge 2$.
+  \item \textbf{Renewal equivalence and mod-$81$ slow-periodic exclusion (Lean 4 verified):} Uniform expansion of the worst-lift operator $F_{k, \beta}$ of~\cite{Leen2026Paper10} at $\beta = \log_2(1 + 3^{p-1})$ is equivalent to $L(p) > \Lambda(p)^{-\log_2 3}$; the sharp retained rate $L_H = 1$ is equivalent to fixed-root recovery $\forall x \in U,\; \limsup D_m(x)^{1/m} \ge 1$ (which implies $\Lambda(p)^{-1} < L(p)$ for all $0 < p < 1$); the largest upper local dimension is attained as a limit; and a kernel-checked mod-$81$ certificate ($333499058914194$ at every unit residue, giving $\sum_{d=4}^{24} \#\mathrm{blocks}(x, d)(3/4)^d > 7/6$) proves that \emph{no} slow-periodic unit (mean gap $\le 51/50$) can be a record root for $L_H < 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of the all-geometric child floor~(1)]
+At depth $m = 1$, $y = 2^{-e_1}(1 + 3 \cdot 2^{-e_2}) \bmod 9$ with $e_1, e_2$ i.i.d.\ $\mathrm{Geom}(1-r)$ and $2^{-1} \equiv 5 \pmod 9$ of order $6$. Computing the exact mod-$9$ cylinder probabilities $M_r(2, y)$ divided by $M_r(1, y)$ ($r/(1+r)$ for $y \equiv 1 \bmod 3$, $1/(1+r)$ for $y \equiv 2 \bmod 3$) yields the \emph{exact same} three child density ratios $3 M_r(2, y) / M_r(1, y)$ in both parity classes:
+\[
+  \frac{3 r^3}{1 + r^2 + r^4} \quad (y \equiv 5, 7 \bmod 9), \qquad
+  \frac{3 r}{1 + r^2 + r^4} \quad (y \equiv 1, 2 \bmod 9), \qquad
+  \frac{3(1 + r^5)}{(1 + r)(1 + r^2 + r^4)} \quad (y \equiv 4, 8 \bmod 9).
+\]
+Since $1 + r^5 - r^3 - r^4 = (1-r)(1+r+r^2-r^4) > 0$ and $r > r^3$ for $0 < r < 1$, the minimum is $b(r) = 3 r^3 / (1 + r^2 + r^4)$. By induction on $m \ge 1$, the stationarity recurrence~\eqref{eq:stationarity} expresses $M_r(m+1, x)$ as a convex-positive linear combination of previous-depth and doubled-argument masses, preserving the floor $b(r)$ at every positive depth $m \ge 1$.
+\end{proof}
+
+\begin{thebibliography}{6}
+\bibitem{HareVavra2024} K.~G.~Hare and T.~V\'avra, \emph{Self-similar sets and self-similar measures in the $p$-adics}, J.\ Fractal Geom.\ \textbf{11} (2024), 247--287.
+\bibitem{Leen2026P12} D.~Leen, \emph{Tilted $3$-adic Syracuse laws: absolute continuity, dimension and the limits of $L^2$}, Zenodo, \texttt{doi:10.5281/zenodo.23268832} (2026).
+\bibitem{Leen2026Paper10} D.~Leen, \emph{Range, Basin Distance, and Periodic Obstructions for the Collatz Transfer Operator on Weighted Dirichlet Spaces}, Preprint, \url{https://github.com/dleen/math/blob/main/preprints/09-dirichlet-cartier-basin-distance/paper.pdf} (2026).
+\bibitem{Tao2022} T.~Tao, \emph{Almost all orbits of the Collatz map attain almost bounded values}, Forum Math.\ Pi \textbf{10} (2022), e12.
+\end{thebibliography}
+
+\end{document}

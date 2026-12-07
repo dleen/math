@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "title": "Open-Path First-Crossing Descent and Infinite Schedule Sieving for the Collatz Map",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-07",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "Targeting two directions beyond finite closed-cycle run counts (Simons-de Weger m <= 68, Hercher m <= 91) using only an in-tree formalized Rhin (1987) Pade estimate (zero sorry, zero custom axioms, zero external Barina or Laurent imports in all unconditional theorems), we prove: (1) unconditional open-path partial-drop FIRST strict descent for 1 <= r <= 5 in Lean 4 via a pure-N Farey power gap and 256-bit dyadic certifier, extended here to 1 <= r <= 12 via three unimodular Farey brackets and an exact integer replay of all 10,246 odd starts up to 20,493; (2) unconditional above-floor sorted-height open-path descent for 1 <= r <= 81 (above 2.8e19) and 1 <= r <= 91 (above 2^{71}) with formalized sharpness controls at r = 82, 92 (recovering Hercher's m <= 91 closed-cycle count as a conditional corollary); and (3) an infinite two-sided single-schedule cycle exclusion for every R >= 4815, 4 <= q <= R/16 (Lean-verified at R >= 8192), universal minimum-neighborhood prefix expansion, 2^{820} telescoping Rhin height caps, and strict Jensen minimum bounds.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Collatz conjecture",
+      "Collatz cycles",
+      "Farey fractions",
+      "linear forms in logarithms",
+      "stopping times",
+      "Lean 4"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/tree/main/preprints/12-effective-collatz-run-bounds",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      }
+    ]
+  }
+}

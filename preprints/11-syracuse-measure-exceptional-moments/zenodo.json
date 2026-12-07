@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "title": "Exceptional Cylinders, Multifractal Spectrum, and Clock-Resolved Moments of the 3-Adic Syracuse Law",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-07",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "Extending Tao (2022) and our tilted 3-adic Syracuse laws study with a 19-module Lean 4 formalization (SyracuseMeasureBook, zero sorry, zero custom axioms), we prove sharp peak scaling max mu_r([x]_m) ~ (1-r)^m across 0 < r <= 8/15, identify the positive-limsup locus with the exact countable dense-in-units orbit of -1 while proving the minimum-lower-dimension locus is a dense G_delta set of Hausdorff dimension 0, establish the exact fair multifractal spectrum dim_H E_alpha = q alpha - log_3(2^q - 1) up to the pressure-transition corner alpha_c = (4/3)log_3 2, prove two-sided second-moment brackets m << E_U[f_m^2] << m^{3/2} and sqrt(m) << E_U[H_m^2] << m via conditional Jensen, prove the all-geometric sharp child floor b(r) = 3r^3/(1+r^2+r^4), and exclude all slow-periodic units (mean gap <= 51/50) as record roots via a kernel-checked mod-81 certificate.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Collatz conjecture",
+      "3-adic Syracuse measure",
+      "multifractal spectrum",
+      "Hausdorff dimension",
+      "second moments",
+      "Lean 4"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/tree/main/preprints/11-syracuse-measure-exceptional-moments",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      }
+    ]
+  }
+}

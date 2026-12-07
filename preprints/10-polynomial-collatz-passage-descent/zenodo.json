@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "title": "First-Passage Descent for Polynomial Collatz Starts at Integer and Prime Parameters",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-07",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "We prove unconditional O(log M)-step polylogarithmic and power-saving first-passage descent directly on the literal Collatz map for every nonconstant polynomial P in Z[x] with positive leading coefficient (including squares m^2) and for prime-evaluated polynomials P(p), formally verified in Lean 4 (PassageDescentBook, zero sorry, zero custom axioms). The proof combines an abstract two-condition first-passage descent theorem (requiring no resampling across stages) with self-contained Hensel derivative-excision fiber bounds, Fejer kernels, an all-degrees denominator-window Weyl differencing theorem, and elementary Chebyshev prime counting. We also prove uniform odd-progression short-interval descent, the nominal ballot survival bound O(2^n n^{-3/2} 2^{-kappa_* n}), and conditional quadratic shift synchronization.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Collatz conjecture",
+      "polynomial sequences",
+      "Weyl differencing",
+      "first-passage descent",
+      "prime parameters",
+      "Lean 4"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/tree/main/preprints/10-polynomial-collatz-passage-descent",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      }
+    ]
+  }
+}

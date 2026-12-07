@@ -1,0 +1,161 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\title[First-Passage Descent for Polynomial Collatz Starts]{First-Passage Descent for Polynomial Collatz Starts at Integer and Prime Parameters}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We prove unconditional bounded-time first-passage descent for sparse polynomial Collatz starts $P(m)$ at both integer and prime parameters, formally verified in Lean~4 (\texttt{PassageDescentBook} and submodules, zero \texttt{sorry}, zero custom axioms) directly on the literal ordinary Collatz map $S(n) = n/2$ ($n$ even), $3n+1$ ($n$ odd). The engine is an abstract \emph{two-condition first-passage descent theorem}: any finitely weighted source family obeying (i)~exponentially decaying $2$-adic startup bad-prefix mass and (ii)~uniform arc-mass bounds at every candidate clock multiplier and period $2^{a\lfloor e/q\rfloor}$ descends in at most $2Db$ literal Collatz steps to polylogarithmic ($< b^{K+1}$, outside $O(b^{-A})$) and power-saving ($< 2^{\varepsilon b}$, outside $O(2^{-cb})$) targets with no independence or resampling assumption across stages. Supplying both conditions via self-contained Hensel derivative-excision fiber bounds, Fej\'er kernels, and an all-degrees denominator-window Weyl differencing theorem proves that for \emph{every} nonconstant polynomial $P \in \Z[x]$ with positive leading coefficient (including squares $m^2$):
+(1)~for every $A > 0$, there exist $K, C_{\mathrm{time}}, C_{\mathrm{exc}}$ such that all $m \in [M, 2M)$ outside a fraction $C_{\mathrm{exc}}(\log M)^{-A}$ satisfy $\min_{j \le C_{\mathrm{time}}\log M} S^j(P(m)) \le (\log M)^K$;
+(2)~for every $\varepsilon > 0$, there exists $c > 0$ such that all $m \in [M, 2M)$ outside a fraction $C_{\mathrm{exc}} M^{-c}$ descend to $\le P(m)^\varepsilon$ in $O(\log M)$ steps; and
+(3)~using only an elementary Chebyshev dyadic prime-counting lower bound, both the polylogarithmic descent (directly formalized in Lean~4) and the power-saving descent (absorbing a logarithmic factor into $c$) transfer unconditionally to prime parameters $P(p)$ ($p \in [M, 2M)$ prime).
+We also prove uniform short-interval descent along odd progressions of length $X^\eta \le H \le X$ (with explicit resolution factor $X/H$ and stride exponent $\beta < 0.1718556\,\eta$), note a counting extension to Piatetski--Shapiro sequences $\lfloor m^\gamma \rfloor$, and include the Lean-verified nominal ballot survival bound $O(2^n n^{-3/2} 2^{-\kappa_* n})$ and quadratic shift-synchronization companion (\texttt{TwoSquareSynchronization}).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+While almost-all descent for dense integer Collatz starts goes back to Terras~\cite{Terras1976}, Everett~\cite{Everett1977}, Korec~\cite{Korec1994}, and Tao's logarithmic-density almost-bounded theorem~\cite{Tao2022} (with recent dense-integer refinements by Inselmann~\cite{Inselmann2024}, Shaik~\cite{Shaik2026}, Mazur~\cite{Mazur2026}, and Allikvere~\cite{Allikvere2026}), an ambient density-$1$ subset of $\N$ can miss the entire range of a polynomial $P(m)$ of degree $d \ge 2$ (such as the squares $m^2$) as well as every prime-evaluated polynomial $P(p)$.
+
+Here we establish unconditional bounded-time polylogarithmic and power-saving descent directly on every sparse polynomial family $P(m)$ and $P(p)$. Let $S(n) = n/2$ ($n$ even), $3n+1$ ($n$ odd) be the literal ordinary Collatz map, and let $T(n) = n/2$ ($n$ even), $(3n+1)/2$ ($n$ odd) be the shortcut map. Every shortcut iterate satisfies $T^t(n) = S^{t + b_t(n)}(n)$ where $b_t(n) \le t$ counts odd shortcut steps, so $t$ shortcut steps consume at most $2t$ literal ordinary steps.
+
+\begin{theorem}[Polynomial and prime-polynomial first-passage descent; Lean 4 verified]\label{thm:poly}
+Let $P \in \Z[x]$ be any nonconstant polynomial ($\deg P \ge 1$) with positive leading coefficient.
+\begin{enumerate}
+  \item \textbf{Polylogarithmic descent at integer parameters:} For every $A > 0$, there exist $K \in \N_{>0}$ and $C_{\mathrm{time}}, C_{\mathrm{exc}} > 0$, $M_0 \in \N$ such that for all $M \ge M_0$,
+  \[
+    \frac{1}{M}\,\#\Bigl\{m \in [M, 2M) : \forall j \le \lfloor C_{\mathrm{time}}\log M \rfloor,\; S^j(P(m)) > (\log M)^K\Bigr\}
+    \le \frac{C_{\mathrm{exc}}}{(\log M)^A}.
+  \]
+  \item \textbf{Power-saving descent at integer parameters:} For every $\varepsilon > 0$, there exist $c, C_{\mathrm{time}}, C_{\mathrm{exc}} > 0$ and $M_0 \in \N$ such that for all $M \ge M_0$,
+  \[
+    \frac{1}{M}\,\#\Bigl\{m \in [M, 2M) : \forall j \le \lfloor C_{\mathrm{time}}\log M \rfloor,\; S^j(P(m)) > P(m)^\varepsilon\Bigr\}
+    \le C_{\mathrm{exc}} M^{-c}.
+  \]
+  \item \textbf{Prime-parameter descent:} Let $\mathcal{P}_M := \{p \in [M, 2M) : p \text{ prime}\}$. For every $A > 0$, there exist $K, C_{\mathrm{time}}, C_{\mathrm{exc}}, M_0$ such that for all $M \ge M_0$,
+  \[
+    \frac{1}{|\mathcal{P}_M|}\,\#\Bigl\{p \in \mathcal{P}_M : \forall j \le \lfloor C_{\mathrm{time}}\log M \rfloor,\; S^j(P(p)) > (\log M)^K\Bigr\}
+    \le \frac{C_{\mathrm{exc}}}{(\log M)^A}
+  \]
+  (directly exported in Lean~4). Moreover, combining~(2) with the general prime-restriction lemma (absorbing $\log M$ into $c$) yields for every $\varepsilon > 0$ a constant $c' > 0$ such that all $p \in \mathcal{P}_M$ outside a fraction $O(M^{-c'})$ satisfy $\min_{j \le C_{\mathrm{time}}\log M} S^j(P(p)) \le P(p)^\varepsilon$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Uniform short-interval descent on odd progressions; Lean 4 verified]\label{thm:short}
+Fix $0 < \eta \le 1$, $\beta > 0$ satisfying $\beta < 0.1718556\,\eta$ (explicitly bounded by the odd-stride entropy margin), and any $A > 0$ (resp.\ $\theta > 1 - \eta$). For all sufficiently large $X$, every interval $[X, X + H)$ with $X^\eta \le H \le X$, and every odd stride $d \le X^\beta$ and residue $r \bmod d$, the fraction of $n \in [X, X+H)$ with $n \equiv r \pmod d$ failing to descend in $O(\log X)$ literal Collatz steps below $(X/H)(\log X)^K$ (resp.\ $X^\theta$) is at most $C_{\mathrm{exc}}(\log X)^{-A}$ (resp.\ $C_{\mathrm{exc}} X^{-c}$).
+\end{theorem}
+
+\begin{remark}[Piatetski--Shapiro counting corollary]
+Applying Theorem~\ref{thm:poly}(2) with $P(x) = x$ (exception count $O(X^{1-c})$ at target $n^\varepsilon$) to an eventually injective Piatetski--Shapiro sequence $n_m = \lfloor m^\gamma \rfloor$ ($\gamma > 1$) gives exception fraction $O(M^{\gamma(1-c) - 1})$ on $[M, 2M)$ in $O(\log M)$ steps whenever $\gamma(1 - c) < 1$.
+\end{remark}
+
+\section{The Abstract Two-Condition First-Passage Engine}
+
+A \emph{first passage} of $n$ below $Y$ at shortcut time $t > 0$ (\texttt{FirstPassage n Y t}) means $T^i(n) > Y$ for all $0 \le i < t$ and $y := T^t(n) \le Y$. Writing $q := 3^{b_t(n)} / 2^t$ for the cumulative multiplier, the exact rational carry product satisfies
+\begin{equation}\label{eq:fp-carry}
+  \frac{Y}{2} < y, \qquad q n \le y \le q n \exp(S), \qquad 0 \le y - qn \le y S \le \frac{t}{3},
+\end{equation}
+where $S := \sum_{i < t,\, T^i(n) \text{ odd}} (3 T^i(n))^{-1} \le b_t(n)/(3Y)$ because every contributing state strictly exceeds $Y \ge y$. (By contrast, on the negative-sign shortcut $T_-(n)$, $7 \mapsto 10 \mapsto 5$ reaches $\le 6$ with $5 - \frac{3}{4}\cdot 7 = -\frac{1}{4} < 0$, formalized as \texttt{minusShortcut\_negative\_carry}, certifying that carry nonnegativity is genuinely sign-sensitive.)
+
+\begin{lemma}[Single-stage arc transport; Lean 4 verified]\label{lem:transport}
+Let $(\iota, w, v)$ be a finitely weighted sample with $w_m \ge 0$ and values $v(m) \in [x_{\mathrm{lo}}, x_{\mathrm{hi}}]$. Fix target $Y > 0$, maximum shortcut time $T_{\max}$ with $T_{\max}/3 \le Y/4$, modulus $2^r$, and any set of bad residues $B \subseteq \Z/2^r\Z$. Every actual first passage below $Y$ within time $T_{\max}$ has multiplier $q = 3^b/2^t \in [Y/(4 x_{\mathrm{hi}}), Y/x_{\mathrm{lo}}]$, yielding at most $O(T_{\max}(1 + \log(x_{\mathrm{hi}}/x_{\mathrm{lo}})))$ admissible clock pairs $(t, b)$. For each admissible pair and each $a \in B$, the condition $y = T^t(v(m)) \equiv a \pmod{2^r}$ confines the nominal value $q v(m)$ to at most $\lfloor T_{\max}/3 \rfloor + 1$ closed unit arcs on $\R / 2^r\Z$ (because $0 \le y - q v(m) \le T_{\max}/3$). Hence if the \emph{original} sample assigns mass at most $C_0 / 2^r$ to every unit arc modulo $2^r$ at every admissible multiplier $q$, the total mass landing in $B$ at first passage below $Y$ is at most $(\#\text{clocks}) \cdot |B| \cdot (T_{\max}/3 + 2) C_0 / 2^r$.
+\end{lemma}
+
+Notice the decisive strength of Lemma~\ref{lem:transport}: it tests the \emph{original} source measure at every candidate multiplier $q$ and arc origin — requiring zero independence or resampling across successive descent stages!
+
+For $1/2 < \theta < 1$, a residue $a \in \Z/2^r\Z$ is \emph{bad} if its length-$r$ parity prefix fails to contract at rate $3^{\theta r}/2^r$ (i.e.\ $b_r(a) > \theta r$). Exponential tilting bounds the bad-prefix count by $|B_r| \le 2^r \rho^r$ with $\rho := [2\theta^\theta(1-\theta)^{1-\theta}]^{-1} < 1$. Choosing $q \ge 2$ and $a \ge 1$ with $(3^\theta/2)^a \le 1/4$, we run a deterministic dyadic ladder stepping from exponent $e$ down to $e - \lfloor e/q \rfloor$ in $a\lfloor e/q \rfloor$ shortcut steps (telescoping to at most $ab$ steps total):
+
+\begin{theorem}[Abstract two-condition descent; Lean 4 verified]\label{thm:abstract}
+Let $q \ge 2$, $a, D, J \ge 1$, $1/2 < \theta < 1$ with $(3^\theta/2)^a \le 1/4$, and $0 \le \sigma < 1$. Let $\mathcal{S}$ be a \texttt{TwoConditionSample} at scale $b$ with nonnegative weights, comparable positive support above $2^b$, startup time plus $ab \le Db$, support clock factor $\le J$, and the two source bounds:
+\begin{enumerate}
+  \item \textbf{Startup bad mass:} the mass of starts whose initial prefix fails to enter $\le 2^b$ is at most $\mathrm{scale} \cdot \sigma^b$;
+  \item \textbf{All-clock arc mass:} at every stage $\ell < e \le b$, every admissible multiplier $q$ and arc origin on $\R / 2^{a\lfloor e/q \rfloor}\Z$ has original sample mass at most $\mathrm{scale} / 2^{a\lfloor e/q \rfloor}$.
+\end{enumerate}
+Then:
+\begin{itemize}
+  \item \emph{(Polylog)} For every $A \in \N$ there exist $K, b_0$ such that for all $b \ge b_0$, the mass failing to hit $< b^{K+1}$ within $2Db$ literal Collatz steps is at most $(1 + \mathrm{cost}(D,J) 2^{A+3}) \mathrm{scale} / b^A$.
+  \item \emph{(Power)} For every $\varepsilon > 0$ there exist $R, b_0, c > 0$ such that for all $b \ge b_0$, the mass failing to hit $< 2^{\varepsilon b}$ within $2Db$ literal Collatz steps is at most $(1 + \mathrm{cost}(D,J)) \mathrm{scale} \cdot 2^{-cb}$,
+\end{itemize}
+where $\mathrm{cost}(D, J) = D J (D/3 + 2)$.
+\end{theorem}
+
+\section{Hensel Startup, Fej\'er--Weyl Arc Bounds, and Proof of Theorem~\ref{thm:poly}}
+
+To instantiate Theorem~\ref{thm:abstract} on $P(m)$ ($m \in [M, 2M)$), we supply both conditions purely from self-contained elementary arguments (all verified in Lean~4):
+
+\begin{proposition}[Hensel fiber excision and $2$-adic startup; Lean 4 verified]\label{prop:hensel}
+Let $P \in \Z[x]$ have degree $d \ge 1$ and $v := v_2(\operatorname{lc}(P'))$. On any residue class modulo $2^h$ with $2^h \nmid P'(m)$, Taylor expansion gives $v_2(P(m') - P(m)) = v_2(m' - m) + v_2(P'(m))$, so $P(m') \equiv P(m) \pmod{2^k}$ ($h \le k$) forces $m' \equiv m \pmod{2^{k-h}}$, yielding a $2^{2h}$ fiber cap on regular classes. For singular classes ($2^\ell \mid P'(m)$), synthetic division of $P'$ by $X - a$ bounds the number of singular inputs in $[0, N)$ by $(d - 1)(\lfloor N/2^\ell \rfloor + 1)$. Balancing $\ell = j + 1$ and $h = (d)j + v + 1$ against the exponential bad-prefix decay $\rho^k$ yields exponentially small startup failure mass $O_P(M \sigma^{\log M})$ for $P(m)$ on $[M, 2M)$.
+\end{proposition}
+
+\begin{proposition}[Fej\'er localization and denominator-window Weyl bound; Lean 4 verified]\label{prop:weyl}
+\begin{enumerate}
+  \item \textbf{Fej\'er arc bound:} For any $R \ge 1$, nonnegative weights $w_m$, and real phase $f(m)$, the Fej\'er kernel $R^{-1}|\sum_{j<R} e(ju)|^2 \ge R/4$ on $\|u\| \le 1/(2R)$ yields
+  \[
+    \operatorname{mass}\bigl(\operatorname{Arc}(R, a, f)\bigr) \le \frac{4}{R}\left(\sum w_m + 2\sum_{1 \le j < R} \Bigl|\sum_m w_m e\bigl(j f(m)/R\bigr)\Bigr|\right).
+  \]
+  \item \textbf{All-degrees denominator-window Weyl bound:} For degree $d = k + 1 \ge 1$, $0 < \delta \le 1$, and $\beta = \alpha d! \operatorname{lc}(P)$ obeying $|\beta - u/v| \le 1/(vQ)$ with $\gcd(|u|, v) = 1$ and $N^\delta \le v \le N^{d - \delta}$, repeated Weyl differencing ($2^k$ Cauchy--Schwarz steps, self-contained divisor bound $\tau(m) \le C_\varepsilon m^\varepsilon$, and reciprocal-distance blocking) proves
+  \[
+    \Bigl|\sum_{m < N} e\bigl(\alpha P(m)\bigr)\Bigr| \le C(k, \delta) \, N^{1 - \delta / (4 \cdot 2^k)}.
+  \]
+  \item \textbf{Combined low- and high-height resolved arcs:} On $[M, 2M)$, derivative spacing $P'(m) \gg_P M^{d-1}$ directly bounds arcs at low frequencies, while translating $P$ by $M$ and applying~(1)--(2) covers high frequencies; the two ranges overlap, yielding uniform arc mass $\le C M / R$ whenever $0 < \gamma \le M^{-\kappa}$ and $1 \le R \le \min(M^{\varepsilon_0}, \gamma M^d)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:poly}]
+Propositions~\ref{prop:hensel} and~\ref{prop:weyl} verify both conditions of Theorem~\ref{thm:abstract} for $P(m)$ on $[M, 2M)$ with $b \asymp d \log_2 M$ and $\mathrm{scale} \asymp M$, proving parts~(1) and~(2). For part~(3), an elementary self-contained Chebyshev lower bound gives $|\mathcal{P}_M| \ge c_0 M / \log M$ for all large $M$ (via central binomial coefficients $\binom{2M}{M}$ and prime-power Legendre valuations). Since every exceptional prime $p \in \mathcal{P}_M$ is an exceptional integer in $[M, 2M)$, dividing the integer exception bound by $|\mathcal{P}_M| \gg M/\log M$ loses only a factor $O(\log M)$: applying~(1) with exponent $A + 1$ gives $O((\log M)^{-A})$ for primes, and applying~(2) absorbs $\log M$ into $M^{-c'}$ for any $0 < c' < c$!
+\end{proof}
+
+\section{Nominal Ballot Survival and Quadratic Shift Synchronization}
+
+We conclude by recording two verified companion theorems from \texttt{PassageDescentBook/Ballot.lean} and \texttt{TwoSquareSynchronization.lean}.
+
+\begin{proposition}[Nominal ballot survival and quadratic shift synchronization; Lean 4 verified]\label{prop:companions}
+\begin{enumerate}
+  \item \textbf{Nominal ballot survival:} Let $B_n$ be the number of length-$n$ binary parity words whose nominal shortcut multiplier satisfies $3^{b_j}/2^j \ge 1$ for every $1 \le j \le n$. By exponential tilting to the critical rate $\kappa_* := 1 - H(1/\log_2 3)$ and a three-block strip/ballot decomposition, $B_n = O\bigl(2^n \, n^{-3/2} \, 2^{-\kappa_* n}\bigr)$.
+  \item \textbf{Sharp dyadic two-square bound:} For every $h \ge 0$, the number of pairs $(a, b)$ of integers in $[0, 2^h)$ with $a^2 + b^2$ in a fixed residue class or dyadic collision obeys the sharp bound $\le 2 \cdot 2^h$.
+  \item \textbf{Conditional quadratic shift synchronization:} Write $\operatorname{mergerFailureMass}(h, D)$ for the Haar mass of $2$-adic balanced-merger failures between $x$ and $x + D$ at depth $h$. If $\operatorname{mergerFailureMass}(h, D) \to 0$ as $h \to \infty$ (an open analytic input), then the shifted record-synchronization failure fractions for both $m^2$ versus $m^2 + D$ and $m^2 + 1$ versus $m^2 + 1 + D$ tend to $0$ as $M \to \infty$.
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[Next open inference]
+The present method reaches polylogarithmic thresholds $(\log M)^K$ on every polynomial $P(m)$ in $O(\log M)$ steps; pushing degree-$\ge 2$ polynomials down to arbitrary diverging thresholds $f(m) \to \infty$ (analogous to Tao~\cite{Tao2022} on dense integers) requires a moving-scale landing-law estimate controlling the mass of first landings from $P(m)$ inside small exceptional subsets of a low landing band.
+\end{remark}
+
+\begin{thebibliography}{12}
+\bibitem{AddarioBerryReed2008} L.~Addario-Berry and B.~A.~Reed, \emph{Ballot theorems for random walks with finite variance}, arXiv:0802.2491 (2008).
+\bibitem{Allikvere2026} J.~Allikvere, \emph{Almost all Collatz orbits attain almost bounded values in natural density}, Zenodo, \texttt{doi:10.5281/zenodo.21499244} (2026).
+\bibitem{Everett1977} C.~J.~Everett, \emph{Iteration of the number-theoretic function $f(2n)=n$, $f(2n+1)=3n+2$}, Adv.\ Math.\ \textbf{25} (1977), 42--45.
+\bibitem{Inselmann2024} M.~Inselmann, \emph{An approximation of the Collatz map and a lower bound for the average total stopping time}, arXiv:2402.03276 (2024).
+\bibitem{IwaniecKowalski2004} H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications \textbf{53}, 2004.
+\bibitem{Korec1994} I.~Korec, \emph{A density estimate for the $3x+1$ problem}, Math.\ Slovaca \textbf{44} (1994), 85--89.
+\bibitem{KrasikovLagarias2003} I.~Krasikov and J.~C.~Lagarias, \emph{Bounds for the $3x+1$ problem using difference inequalities}, Acta Arith.\ \textbf{109} (2003), 237--258.
+\bibitem{Mazur2026} L.~Mazur, \emph{Natural-density almost-bounded Collatz orbits in logarithmic time}, ProofAtlas (July 2026).
+\bibitem{Shaik2026} I.~A.~Shaik, \emph{Polylogarithmic descent for almost all Collatz orbits in natural density}, Zenodo, \texttt{doi:10.5281/zenodo.23132901} (2026).
+\bibitem{Tao2022} T.~Tao, \emph{Almost all orbits of the Collatz map attain almost bounded values}, Forum Math.\ Pi \textbf{10} (2022), e12.
+\bibitem{Terras1976} R.~Terras, \emph{A stopping time problem on the positive integers}, Acta Arith.\ \textbf{30} (1976), 241--252.
+\bibitem{Weyl1916} H.~Weyl, \emph{\"Uber die Gleichverteilung von Zahlen mod.\ Eins}, Math.\ Ann.\ \textbf{77} (1916), 313--352.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,134 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\title[Open-Path First-Crossing Descent and Infinite Cycle Sieving]{Open-Path First-Crossing Descent and Infinite Schedule Sieving for the Collatz Map}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Existing computer-assisted bounds such as Simons--de Weger ($m \le 68$) and Hercher ($m \le 91$) exclude closed integer $m$-cycles up to a fixed finite run count using external convergence tables. Here we target two genuinely distinct directions — \emph{open-path partial-drop first-coefficient-crossing descent} (Terras's stopping-time equality $\chi = s$ on open circuits) and \emph{infinite families of excluded cycle schedules at arbitrarily large run counts} — formalized in Lean~4 (\texttt{TwoTorusCircuit}, \texttt{SimonsTwoCircuit}, \texttt{OpenCircuitDescent}, \texttt{FareyOpenDescent}, \texttt{ConditionalRunEnvelope}, \texttt{TwoSidedCycleSieve}, \texttt{UniversalCycleBounds}, \texttt{SubLog3ClockExcess}; zero \texttt{sorry}, zero custom axioms) using only an in-tree formalized Rhin~(1987) Pad\'e bound for linear forms in $\log 2$ and $\log 3$, with zero external Barina, Laurent, or Matveev imports in all unconditional theorems.
+(1)~\emph{Unconditional partial-drop FIRST descent and cycle exclusion:} combining a pure-$\N$ Farey power-gap lemma with a verified $256$-bit dyadic certifier proves unconditional strict descent for every contracting partial-drop prefix of $1 \le r \le 5$ odd runs (and excludes all nonunit $r$-circuit cycles for $1 \le r \le 5$, subsuming Steiner's $1$-circuit and Simons's $2$-circuit theorems) inside Lean~4; we further extend this exact Farey + integer-replay proof on paper all the way to \textbf{$1 \le r \le 12$} using three unimodular Farey brackets and an exact replay of all $10{,}246$ odd starts $3 \le n \le 20{,}493$.
+(2)~\emph{Unconditional above-floor sorted-height envelopes and sharpness controls:} using only in-tree Rhin, we prove unconditional open-circuit partial-drop strict descent for all $1 \le r \le 81$ above $n > 2.8 \cdot 10^{19}$ and for all $1 \le r \le 91$ above $n > 2^{71}$ (yielding all-start nonunit cycle exclusion through $r \le 91$ conditional on an explicit $2^{71}$ finite convergence head, matching Hercher's run count while adding open-path FIRST descent), together with formalized sharpness controls at $r = 82$ and $r = 92$ pinpointing the exact barrier of relaxed height profiles.
+(3)~\emph{Infinite two-sided cycle sieve and universal minimum bounds:} we prove a signed run-cofactor complementary-CRT cap, an explicit infinite single-schedule cycle exclusion for every $R \ge 8192$, $4 \le q \le R/16$ in Lean~4 — sharpened on paper to \textbf{$R \ge 4815$} (with $2^{820}$ normalized gap, unique positive rational realizations, and $3x-1$ $5$- and $17$-cycle controls) — together with universal minimum-neighborhood prefix expansion ($2^{A+B} < 3^A$ on all proper prefixes up to $5$ runs, and $12$ runs via our extension), telescoping Rhin height caps, strict Jensen minimum bounds, and sub-$\log_2 3$ clock-excess bounds under an explicit Matveev hypothesis.
+\end{abstract}
+
+\maketitle
+
+\section{Circuits, Partial Final Coasts, and Exact Affine Identities}
+
+For the shortcut map $T(n) = n/2$ ($n$ even), $(3n+1)/2$ ($n$ odd) and Syracuse map $U(n) = (3n+1)/2^{v_2(3n+1)}$ on odd integers, a \emph{circuit} (or \emph{run}) starting from an odd bottom $x_0$ consists of $k \ge 1$ consecutive odd shortcut steps followed by $\ell \ge 1$ even shortcut steps, reaching the next odd bottom $x_1 = F(x_0)$: writing $x_0 + 1 = a \cdot 2^k$ ($a$ odd), the peak is $a \cdot 3^k - 1 = 2^\ell x_1$, consuming $k$ Syracuse steps and $k + \ell$ shortcut steps. Iterating $r$ circuits gives odd bottoms $x_0, x_1, \dots, x_r$, total rise $R := \sum_{j<r} k_j$, total drop $L := \sum_{j<r} \ell_j$, and shortcut time $S := R + L$. Stopping $e$ even steps before the final bottom ($0 \le e \le \ell_{r-1}$) yields the literal partial-drop state $T^{S-e}(x_0) = 2^e x_r$.
+
+\begin{proposition}[Two-torus product identity, ceilings, and controls; Lean 4 verified]\label{prop:torus}
+\begin{enumerate}
+  \item Along an open $r$-circuit path from odd $n = x_0$, $2^L x_r \prod_{j<r} x_j = n \prod_{j<r}(a_j 3^{k_j} - 1)$. If $n \le x_j$ for all $1 \le j \le r$, then $2^S n^r < 3^R (n+1)^r$; if in addition $3^R < 2^S$ ($D := 2^S - 3^R > 0$), then $D(n + 1) < r 2^S$.
+  \item On a closed $m$-circuit cycle, $2^L \prod_j (a_j 2^{k_j} - 1) = \prod_j (a_j 3^{k_j} - 1)$, yielding the generalized ceiling $2^L \prod_j (r_j 2^{k_j} - 1) \le \prod_j (r_j 3^{k_j} - 1)$ for every $1 \le r_j \le a_j$ (with $r_j = 1$ giving equality iff every $k_j = \ell_j = n_j = 1$, and depth-$q$ iterated $2$-adic residues $\rho_j \bmod 2^{S_q + 1}$ giving sharper local ceilings).
+  \item \textbf{Controls:} The rational affine loops $7/23$ (word $(1,1),(1,2)$) and $23/5$ (word $(2,1),(1,1)$) separate the depth-$0$ and depth-$1$ $2$-adic ceilings, while the mixed word $(2,1)^7(1,1)^3$ evades the depth-$1$ ceiling.
+\end{enumerate}
+\end{proposition}
+
+All unconditional bounds below rely only on our in-tree formalized Rhin~(1987) Pad\'e estimate~\cite{Rhin1987} (\texttt{Collatz/RhinExplicit/ImprovedExplicit.lean}): for all $R, K \ge 1$ with $3^R < 2^K$, $2^K / (2^K - 3^R) < 2^{824} R^{10}$ (sharpened below to \textbf{$2^{820} R^{10}$} by combining Rhin at $Q = 2^{15}$ with the tail Farey bracket $q_L + q_U = 47468 > 32767$, whose reciprocal gap cap is $54{,}962 \ll 2^{820}$).
+
+\section{Unconditional Partial-Drop FIRST Descent ($r \le 5$ in Lean, $r \le 12$ via Farey Replay)}
+
+\begin{lemma}[Pure-$\N$ Farey power gap; Lean 4 verified]\label{lem:farey}
+Let $p_L, q_L, p_U, q_U \in \N_{>0}$ satisfy unimodularity $p_U q_L - p_L q_U = 1$ and straddle $\log_2 3$: $2^{p_L} < 3^{q_L}$ and $3^{q_U} < 2^{p_U}$. Then for every pair $(K, R)$ with $1 \le R < q_L + q_U$ and $3^R < 2^K$, we have $3^R 2^{p_U} \le 2^K 3^{q_U}$, equivalently
+\[
+  \frac{2^K}{2^K - 3^R} \le \frac{2^{p_U}}{2^{p_U} - 3^{q_U}}.
+\]
+\end{lemma}
+
+\begin{proof}
+Unimodularity expresses $(K, R) = \alpha (p_U, q_U) + \beta (p_L, q_L)$ with integers $\alpha = K q_L - R p_L$ and $\beta = R p_U - K q_U$. Since $2^K > 3^R$ and $2^{p_L} < 3^{q_L}$, we have $\alpha \ge 1$; since $R < q_L + q_U$, we must have $\beta \le 0$ (otherwise $R = \alpha q_U + \beta q_L \ge q_U + q_L$). Multiplying $2^{p_L (-\beta)} \le 3^{q_L (-\beta)}$ by $(3^{q_U} < 2^{p_U})^{\alpha - 1}$ gives $3^R 2^{p_U} \le 2^K 3^{q_U}$.
+\end{proof}
+
+\begin{theorem}[Unconditional partial-drop FIRST descent and cycle exclusion]\label{thm:farey-descent}
+Let $n > 1$ be odd, $1 \le r \le m$, and $0 \le e \le \ell_{r-1}$ a literal last-coast stopping offset such that the prefix contracts: $3^R < 2^{S - e}$.
+\begin{enumerate}
+  \item \textbf{Lean 4 verified ($m = 5$, zero external imports):} For every $1 \le r \le 5$, either some earlier bottom $x_j$ ($1 \le j < r$) satisfies $x_j < n$ or the partial-drop endpoint satisfies $2^e x_r < n$. Consequently, no nonunit positive Collatz cycle has $1 \le r \le 5$ odd runs (subsuming Steiner's $1$-circuit~\cite{Steiner1978}, Simons's $2$-circuit~\cite{Simons2005}, and $3$-circuit exclusion unconditionally).
+  \item \textbf{Exact Farey + integer-replay extension ($m = 12$):} The same unconditional partial-drop strict descent and nonunit cycle exclusion holds for every \textbf{$1 \le r \le 12$} using only in-tree Rhin, three unimodular Farey brackets, and an exact integer replay of all $10{,}246$ odd starts $3 \le n \le 20{,}493$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For a fixed run ceiling $m$, the pure-$\N$ rise tower gives $2^{D R} \le (n + 1)^W$ where $D := 5^{m-1}$ and $W := (8^m - 5^m)/3$ (from the rationalized non-descent ratio bound). Combining this with the Rhin height bound $n + 1 < m \cdot 2^{824} R^{10}$ yields $D \cdot 2^j < W (c + 10(j+1))$ at $2^j \le R < 2^{j+1}$ with $c := 824 + \lceil \log_2 m \rceil$, forcing $R < 2^{j_0}$ as soon as $10 W \le D 2^{j_0}$ and $D 2^{j_0} \ge W(c + 10(j_0 + 1))$.
+
+For $m = 5$ (formalized end-to-end in \texttt{FareyOpenDescent.lean} with a $256$-bit dyadic certifier), this collapses in three Farey steps to a tiny finite census. For $m = 12$, we have $D = 5^{11} = 48{,}828{,}125$, $W = (8^{12} - 5^{12})/3 = 22{,}825{,}112{,}037$, $c = 828$, and $j_0 = 19$ ($D \cdot 2^{19} = 2.56 \times 10^{13} > 2.347 \times 10^{13} = W \cdot 1028$), proving $R \le 524{,}287$. Iterating Lemma~\ref{lem:farey} three times via the unimodular pairs
+\begin{center}
+\begin{tabular}{@{}r|cc|r|r@{}}
+\toprule
+Incoming $R$-cap & $p_L/q_L$ & $p_U/q_U$ & Reciprocal gap cap & Next $n+1$ cap \\
+\midrule
+$524{,}287$ & $780239/492276$ & $301994/190537$ & $15{,}502{,}074$ & $186{,}024{,}888$ ($R \le 13088$) \\
+$13{,}088$  & $1054/665$      & $20511/12941$   & $5{,}187$        & $62{,}244$ ($R \le 7479$) \\
+$7{,}479$   & $1054/665$      & $11025/6956$    & $1{,}708$        & $20{,}496$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+reduces any hypothetical non-descending contracting prefix with $r \le 12$ to an odd start $3 \le n \le 20{,}493$. Exact integer replay of all $10{,}246$ odd starts in $[3, 20{,}493]$ through $12$ circuits (maximum peak encountered: $13{,}557{,}212 < 2^{24}$) confirms zero violations. For any nonunit cycle with $r \le 12$ runs, rotating to a minimum bottom contradicts partial-drop strict descent.
+\end{proof}
+
+\section{Sorted-Height Envelopes ($r \le 81, 91$) and Sharpness Controls}
+
+\begin{theorem}[Above-floor sorted-height envelopes and sharpness; Lean 4 verified]\label{thm:envelope}
+Using only in-tree Rhin (zero external Barina or Laurent imports):
+\begin{enumerate}
+  \item \textbf{Unconditional above-floor open-circuit descent:} Every odd $n > 2.8 \cdot 10^{19}$ with $1 \le r \le 81$ (resp.\ every odd $n > 2^{71}$ with $1 \le r \le 91$) and a contracting literal partial-drop prefix $3^R < 2^{S - e}$ strictly descends (some earlier bottom $x_j < n$ or $2^e x_r < n$).
+  \item \textbf{Conditional all-start corollaries:} Given an explicit finite-head hypothesis \texttt{hhead} on $[3, 2.8 \cdot 10^{19}]$ (cf.\ Rozier--Terracol~\cite{RozierTerracol2025}), partial-drop strict descent holds for all odd $n > 1$ and $1 \le r \le 81$. Given Barina's finite convergence hypothesis \texttt{hbarina} on $[3, 2^{71}]$~\cite{Barina2025}, no nonunit positive Collatz cycle has $1 \le r \le 91$ odd runs (matching Hercher's run count~\cite{Hercher2023} while establishing the stronger open-path implication above $2^{71}$).
+  \item \textbf{Formalized sharpness controls at $r = 82$ and $r = 92$:} Relaxed sorted-height profiles defeat the elementary envelope inequality at $r = 82$ (for floor $2.8 \cdot 10^{19}$) and $r = 92$ (for floor $2^{71}$), proving that further gains require coupling heights to actual cofactor/carry admissibility on the same path rather than sharper Farey arithmetic alone.
+\end{enumerate}
+\end{theorem}
+
+\section{Infinite Two-Sided Cycle Sieve and Universal Minimum Bounds}
+
+\begin{theorem}[Infinite two-sided cycle sieve and universal minimum bounds]\label{thm:sieve}
+\begin{enumerate}
+  \item \textbf{Infinite single-schedule cycle exclusion (Lean 4 verified for $R \ge 8192$; sharpened here to $R \ge 4815$):} Combining the signed run-cofactor complementary-CRT cap with polarity minimum bounds excludes a concrete infinite family of positive integer cycle schedules for \emph{every} $R \ge 4815$ and every $4 \le q \le R/16$ (even though each schedule admits a unique positive \emph{rational} cycle realization!), contrasted with the Lean-verified $3x - 1$ nonunit cycles through $5$ and $17$.
+  \item \textbf{Universal minimum-neighborhood prefix expansion (Lean 4 verified for $r \le 2$ with quantitative margins; extended to $r \le 5$ in Lean and $r \le 12$ via Theorem~\ref{thm:farey-descent}):} Starting from the strict minimum of any nonunit positive cycle, every proper prefix of $1 \le r \le 5$ runs (and $r \le 12$ via Theorem~\ref{thm:farey-descent}(2)) satisfies $2^{A+B} < 3^A$ (with the $3$-lap repeated-unit control showing strictness of the nonunit hypothesis).
+  \item \textbf{Telescoping Rhin height cap and strict Jensen bound (Lean 4 verified):} On any nonunit cycle of total odd count $A$ and $q$ runs with drop $B$ and normalized gap $d = 1 - 3^A/2^{A+B}$, the minimum satisfies the telescoping Rhin cap $x_0 + h < 2^{820}(h - 2) A^{10}$ (sharpened from $2^{824}$ via the tail Farey bracket) and the strict Jensen minimum bound
+  \[
+    V \le \frac{1 - 2^{-B/q}}{1 - (1 - d)^{1/q}} < \frac{q}{d}.
+  \]
+  \item \textbf{Sub-$\log_2 3$ clock-excess base (Lean 4 verified):} Under an explicit \texttt{MatveevThreeLogHyp} input (cf.\ Bugeaud~\cite{Bugeaud2018}), the exponential base of open-circuit $K$-bounds improves strictly from $\log_2 3$ to $\gamma < \log_2 3$ (still exponential in $r$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Verification of the $R \ge 4815$ sharpening]
+Write $R = 10t + s$ ($0 \le s < 10$). From $3^5 < 2^8$, $2^{\lfloor R/5 \rfloor} 3^{\lceil R/2 \rceil} \le 2^{10t + \lfloor s/5 \rfloor + 2\lceil s/2 \rceil} \le 2^{R + 2}$, leaving a strict margin against $2^K < 2 \cdot 3^R$ since $q \ge 4$ and forcing $V > 2^{\lfloor R/5 \rfloor}$. For $4815 \le R < 8192$ and $q \le R/16$, we have $2^{824} q R^{10} < 2^{824 + 11\cdot 13 - 4} = 2^{963} \le 2^{\lfloor R/5 \rfloor}$ (and for $R \ge 8192$, \texttt{TwoSidedCycleSieve.lean} closes directly).
+\end{proof}
+
+\begin{remark}[Comparison with prior cycle bounds]
+Steiner~\cite{Steiner1978} ($r = 1$) and Simons~\cite{Simons2005} ($r = 2$) excluded $1$- and $2$-circuits; Simons and de Weger~\cite{SimonsDeWeger2005} excluded $r \le 68$ and Hercher~\cite{Hercher2023} excluded $r \le 91$ using Barina's finite verification; Eliahou~\cite{Eliahou1993} bounded total shortcut period $S \ge 17{,}087{,}915$. The distinct contributions of the present suite are: (a)~unconditional zero-external-import open-path partial-drop descent for $r \le 5$ in Lean~4 and $r \le 12$ via exact Farey replay; (b)~unconditional above-floor open-path descent for $r \le 81, 91$ with formalized sharpness controls at $82, 92$; and (c)~an explicit infinite family of excluded schedules for all $R \ge 4815$, $4 \le q \le R/16$.
+\end{remark}
+
+\begin{thebibliography}{10}
+\bibitem{Barina2025} D.~Barina, \emph{Improved verification limit for the convergence of the Collatz conjecture}, J.\ Supercomput.\ \textbf{81} (2025), Art.~810.
+\bibitem{Bugeaud2018} Y.~Bugeaud, \emph{Linear forms in logarithms and applications}, IRMA Lect.\ Math.\ Theor.\ Phys.\ \textbf{28}, EMS, 2018; see also Osaka J.\ Math.\ \textbf{55} (2018), 315--324.
+\bibitem{Eliahou1993} S.~Eliahou, \emph{The $3x+1$ problem: new lower bounds on nontrivial cycle lengths}, Discrete Math.\ \textbf{118} (1993), 45--56.
+\bibitem{Hercher2023} C.~Hercher, \emph{There are no Collatz $m$-cycles with $m \le 91$}, J.\ Integer Seq.\ \textbf{26} (2023), Art.~23.3.5 (with corrigendum).
+\bibitem{Rhin1987} G.~Rhin, \emph{Approximants de Pad\'e et mesures effectives d'irrationalit\'e}, S\'eminaire de Th\'eorie des Nombres, Paris 1985--86, Progr.\ Math.\ \textbf{71}, Birkh\"auser, 1987, 155--164.
+\bibitem{RozierTerracol2025} O.~Rozier and C.~Terracol, \emph{Paradoxical behavior in Collatz sequences}, arXiv:2502.00948v5 (2025).
+\bibitem{Simons2005} J.~L.~Simons, \emph{On the nonexistence of $2$-cycles for the $3x+1$ problem}, Math.\ Comp.\ \textbf{74} (2005), 1565--1572.
+\bibitem{SimonsDeWeger2005} J.~Simons and B.~de Weger, \emph{Theoretical and computational bounds for $m$-cycles of the $3n+1$-problem}, Acta Arith.\ \textbf{117} (2005), 51--70.
+\bibitem{Steiner1978} R.~P.~Steiner, \emph{A theorem on the Syracuse problem}, Proc.\ 7th Manitoba Conf.\ Numer.\ Math.\ Comput., 1978, 553--559.
+\end{thebibliography}
+
+\end{document}
