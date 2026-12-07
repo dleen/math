@@ -1,0 +1,1093 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage{xurl}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Brownian motion in Collatz orbits},pdfauthor={David Leen}}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\newtheorem{maintheorem}{Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{inputthm}{Input}
+\renewcommand{\theinputthm}{I\arabic{inputthm}}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dens}{\operatorname{dens}}
+\newcommand{\Pass}{\operatorname{Pass}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\title{Brownian motion in Collatz orbits}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{October 2026}
+\subjclass[2020]{11B83, 11K65, 37A44, 60F05, 60F17}
+\keywords{Collatz problem, invariance principle, Brownian motion, natural density, first passage, functional limit theorem}
+\begin{document}
+\begin{abstract}
+For a positive integer $n$ let $m(n)$ be the least value of its Collatz orbit and $\tau_*(n)$ the first time the orbit reaches it; both are finite for every $n$, and nothing is assumed about the Collatz conjecture. We prove that the descent of a typical orbit to its minimum is a Brownian motion, independent of where the orbit ends. For $n$ uniform in $[2,X]$, the time to fall to or below $n^{1-s}$ (or to reach the minimum, if sooner), centered at $\mu s\log n$ and scaled by $\sigma\sqrt{\log n}$, converges as a process in $s\in[0,1]$ to standard Brownian motion, jointly with and independently of $m(n)$; here $\mu=2/\log\frac43$ and $\sigma^2=2(\log3)^2/(\log\frac43)^3$. The same holds on every arithmetic progression, in logarithmic density, and jointly with the residue that produces the teeth of the stopping-time histogram. Consequently half of all positive integers take at least $\mu\log n$ steps to reach their minimum, and the fractions of the descent spent above its chord and behind its average schedule follow the uniform and arcsine laws. For fixed $0<s<1$ the clock has Gaussian moderate deviations with relative error up to $K\sqrt{\log n\log\log n}$ for every $K$, and for $s>1/1001$ also given a fate of positive density. Every set invariant under the map above some point has a natural density. The argument uses no numerical computation.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+Consider the shortcut Collatz map $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$, and the ordinary map $C(n)=n/2$ or $3n+1$. Every orbit of a positive integer has a least value
+\[
+ m(n)=\min\{T^k(n):k\ge0\}=\min\{C^k(n):k\ge0\},
+\]
+which is attained at a finite time, whether or not the orbit is bounded. Write $\tau_*(n)$ for the first shortcut time at which $T^k(n)=m(n)$. The Collatz conjecture is the statement $m(n)=1$ for all $n$. All logarithms are natural, and we put
+\begin{equation}\label{eq:constants}
+ d=\log\frac43,\qquad \beta=\frac d{\log2},\qquad \mu=\frac2d,\qquad \sigma^2=\frac{2(\log3)^2}{d^3},\qquad \sigma_J^2=\frac{2(\log2)^2}{d^3}.
+\end{equation}
+For a set $A$ of positive integers, $\dens(A)=\lim_{X\to\infty}X^{-1}\#(A\cap[1,X])$ when the limit exists, and $\Phi$ is the standard normal distribution function.
+
+In \cite{L} we proved that the basin $B=\{n:m(n)=1\}$ has a natural density $h>0$ (the positivity rests on Mazur's target-one theorem \cite{MazurPos}), and that the total stopping time is Gaussian on $B$ with mean $\mu\log n$ and variance $\sigma^2\log n$. That paper describes one number per orbit, on the basin only. This paper describes the whole descent to the minimum, for all positive integers. The descent lasts about $\mu\log2\approx4.82$ Terras windows of $\log_2n$ steps, the range in which the parity sequence of a random start is exactly random. A companion paper \cite{Teeth} treats the fine structure of the stopping-time histogram.
+
+\subsection{Brownian motion along the descent}
+For $n\ge2$ and $0\le s<1$ let
+\[
+ \tau_n(s)=\min\Bigl(\min\{k\ge0:T^k(n)\le n^{1-s}\},\ \tau_*(n)\Bigr),\qquad \tau_n(1)=\tau_*(n),
+\]
+the time the orbit needs to fall to $n^{1-s}$ or below, capped at the time of the minimum. It is nondecreasing in $s$. Normalize it by
+\begin{equation}\label{eq:Zhat}
+ \widehat Z_n(s)=\frac{\tau_n(s)-\mu s\log n}{\sigma\sqrt{\log n}}\qquad(0\le s\le1).
+\end{equation}
+Each set $\{n:m(n)=r\}$ has a natural density $p_r$, and $\sum_rp_r=1$ (Corollary~\ref{cor:ML}); $p=(p_r)_{r\ge1}$ is the \emph{minimum law}. Let $N_X$ be uniform on the integers in $[2,X]$.
+
+\begin{maintheorem}[Fate--clock invariance principle]\label{thm:main}
+As $X\to\infty$,
+\[
+ \bigl(\widehat Z_{N_X},\,m(N_X)\bigr)\Longrightarrow(\mathbf B,M)
+\]
+for the uniform topology on $\ell^\infty[0,1]\times\N$, where $\mathbf B$ is a standard Brownian motion and $M$ is independent of $\mathbf B$ with $\Pp(M=r)=p_r$.
+\end{maintheorem}
+
+Since $N_X$ takes finitely many values, no measurability question arises: the statement means that $\E F(\widehat Z_{N_X},m(N_X))\to\E F(\mathbf B,M)$ for every bounded continuous $F$ on $\ell^\infty[0,1]\times\N$ \cite[\S1.5]{vdVW}. The largest jump of $\widehat Z_{N_X}$ tends to $0$ in probability, and continuous interpolations converge in $C[0,1]$ (Remark~\ref{rem:jumps}). The ordinary map satisfies the same theorem with $\mu$ and $\sigma^2$ replaced by $3/d$ and $2(\log6)^2/d^3$ (Remark~\ref{rem:ordinary}). The theorem holds jointly with the point at which the orbit enters a fixed range and with the residue that the orbit accumulates on its way down (Theorem~\ref{thm:terminal}), on every arithmetic progression (Theorem~\ref{thm:AP}), in logarithmic density, the setting of Tao's theorem \cite{Tao} (Remark~\ref{rem:logdens}), and for thresholds perturbed by factors $n^{o(1/\sqrt{\log n})}$ (Remark~\ref{rem:perturb}).
+
+The endpoint $s=1$ already gives the following. It holds over all integers, and its half-density form involves no unknown constant.
+
+\begin{corollary}[Time to the minimum]\label{cor:min}
+For every $r\ge1$ and $t\in\R$,
+\[
+ \dens\bigl\{n\ge2:\ m(n)=r,\ \tau_*(n)\le\mu\log n+t\sigma\sqrt{\log n}\bigr\}=p_r\Phi(t).
+\]
+In particular $\dens\{n:\tau_*(n)\ge\mu\log n+r(n)\}=1/2$ for every real-valued function $r$ with $r(n)=o(\sqrt{\log n})$, for instance $r=0$.
+\end{corollary}
+
+Kontorovich and Lagarias \cite[\S2.3]{KL} predicted that half of all integers have total stopping time at least $\mu\log n$. Corollary~\ref{cor:min} proves this over all positive integers for the time to the minimum, which is the total stopping time on every convergent orbit.
+
+The functional statement describes the shape of the orbit. For $0\le k\le\tau_*(n)$ write $\ell_n(k)=\log T^k(n)$ for the logarithmic height. The chord is the segment from $(0,\log n)$ to $(\tau_*(n),\log m(n))$, and the average schedule is $\log n-kd/2$, since each shortcut step lowers the logarithm by $d/2$ on average.
+
+\begin{corollary}[Shape of the descent]\label{cor:shape}
+Let $n=N_X$ be uniform on $[2,X]$; the statistics in (b)--(d) are set to $0$ when $\tau_*(n)=0$, which happens for a set of density zero. As $X\to\infty$:
+\begin{enumerate}
+\item The time to halve the logarithm satisfies
+\[
+ \Bigl(\frac{\tau_n(\frac12)-\tau_*(n)/2}{\sigma\sqrt{\log n}},\ \widehat Z_n(1),\ m(n)\Bigr)\Longrightarrow(G,\mathbf B(1),M),
+\]
+where $G\sim N(0,\frac14)$ is independent of $(\mathbf B(1),M)$.
+\item The fraction of the times $k<\tau_*(n)$ at which $\ell_n(k)$ lies above the chord converges in law to the uniform distribution on $[0,1]$.
+\item The fraction of the times $k<\tau_*(n)$ at which the orbit is behind its average schedule, $\ell_n(k)>\log n-kd/2$, converges in law to the arcsine law with distribution function $(2/\pi)\arcsin\sqrt x$. So does $k^*/\tau_*(n)$, where $k^*$ is the first index $k\le\tau_*(n)$ at which the lag $\ell_n(k)-\log n+kd/2$ is maximal.
+\item The maximal lag $\max_{k\le\tau_*(n)}(\ell_n(k)-\log n+kd/2)/((d/2)\sigma\sqrt{\log n})$ converges in law to $|N(0,1)|$.
+\end{enumerate}
+Each of (b)--(d) holds jointly with $m(n)$, with a limit independent of $M$.
+\end{corollary}
+
+Two features of Theorem~\ref{thm:main} deserve emphasis. First, the descent is independent of the fate: conditionally on $m(n)=r$, for any $r$ with $p_r>0$, the whole descent profile has the same Brownian limit. If a nontrivial cycle, or a family of divergent orbits, attracted a set of positive density, the orbits falling into it would be statistically indistinguishable from convergent ones in every continuous statistic of their descent to the minimum; read negatively, such statistics cannot detect a cycle. The companion paper \cite{Structure} shows how the fate can enter at unit scale: on each cell $\{m=r\}$ of positive density the local law of $\tau_*$ is a Gaussian times a periodic profile of period $\log_23$ whose phase is shifted by $\log_2r$. Second, nothing here is conditional on the Collatz conjecture: the minimum and the time to reach it exist for every $n$.
+
+\subsection{Every target and every invariant set}
+A set $A$ of positive integers is \emph{invariant above} $R_0$ if $n\in A\iff C(n)\in A$ for every $n>R_0$. Let $\tau_{\le R_0}(n)$ be the first ordinary time with $C^k(n)\le R_0$, and $\tau^T_{\le R_0}(n)$ the first shortcut time with $T^k(n)\le R_0$.
+
+\begin{maintheorem}[Invariant sets]\label{thm:invariant}
+Every set $A$ invariant above some $R_0$ has a natural density $\dens(A)$. The members of $A$ whose orbits enter $[1,R_0]$ form a set $A'$, again invariant above $R_0$, with $0\le\dens(A)-\dens(A')\le\sum_{r>R_0}p_r$, and for every $t\in\R$
+\[
+ \dens\bigl\{n\in A:\ \tau^T_{\le R_0}(n)\le\mu\log n+t\sigma\sqrt{\log n}\bigr\}=\dens(A')\,\Phi(t).
+\]
+In particular $\dens(A')=\dens(A)$ when every orbit in $A$ enters $[1,R_0]$.
+\end{maintheorem}
+
+For a positive integer $a$ let $\operatorname{Pred}_T(a)$ be the set of $n$ whose shortcut orbit visits $a$, and $\tau^T_a(n)$ the first visit time. The shortcut orbit skips the values $3u+1$, so $\operatorname{Pred}_T(a)$ can differ from the set $\operatorname{Pred}_C(a)$ of $n$ whose ordinary orbit visits $a$: the orbit of $5$ visits $16$ under $C$ but not under $T$.
+
+\begin{corollary}[Every target]\label{cor:target}
+For every $a\ge1$, $\operatorname{Pred}_C(a)$ and $\operatorname{Pred}_T(a)$ have densities $h_C(a)$ and $h_T(a)$, and for every $t\in\R$
+\[
+ \dens\bigl\{n\in\operatorname{Pred}_T(a):\ \tau^T_a(n)\le\mu\log n+t\sigma\sqrt{\log n}\bigr\}=h_T(a)\Phi(t).
+\]
+Moreover $h_T(a)=h_C(a)$ unless $a\equiv4\pmod6$, in which case $h_T(a)=h_C(2a)$; and $h_C(a)=h_T(a)=0$ if $3\mid a$.
+\end{corollary}
+
+No hypothesis that $a$ reaches $1$ is needed, and no positivity is assumed: when $h_T(a)=0$ the statement is empty. For $3\nmid a$ the densities are positive by the theorem of positive predecessor density (Remark~\ref{rem:positivity}), which has no refereed proof and is not used in this paper. The cells $\{m=r\}$ are invariant above $r$, and their entrance time into $[1,r]$ is exactly $\tau_*$, so Theorem~\ref{thm:invariant} gives Corollary~\ref{cor:min} again, cell by cell.
+
+\subsection{Arithmetic progressions and the terminal data}
+\begin{maintheorem}[Arithmetic progressions]\label{thm:AP}
+Let $q\ge1$ and $b$ be integers, and let $N^{q,b}_X$ be uniform on the integers $n\in[2,X]$ with $n\equiv b\pmod q$. Then $(\widehat Z_{N^{q,b}_X},m(N^{q,b}_X))\Rightarrow(\mathbf B,M)$; equivalently, $(\widehat Z_{N_X},m(N_X),N_X\bmod q)\Rightarrow(\mathbf B,M,U)$ with $\mathbf B$, $M$, $U$ independent and $U$ uniform on $\Z/q\Z$. This holds jointly with the terminal data of Theorem~\ref{thm:terminal}.
+\end{maintheorem}
+
+For $q=2^k$ the progression is a $2$-adic cylinder, the set of $n$ with a prescribed parity word $(T^i(n)\bmod2)_{i<k}$; so prescribing any fixed initial parity word leaves the descent and the fate unchanged in the limit. The proof (Section~\ref{sec:AP}) combines Theorem~\ref{thm:main} with the coalescence of $n$ and $n+1$ (Input~\ref{in:gao}).
+
+For $n\ge1$ let $J_*(n)$ be the number of odd values of the orbit before its minimum, and
+\[
+ R_*(n)=\sum_u\log_2\Bigl(1+\frac1{3u}\Bigr),
+\]
+the sum over those odd values $u$. By Lemma~\ref{lem:dictionary}, $\tau_*(n)=J_*(n)\log_23+\log_2(n/m(n))+R_*(n)$ exactly. On the basin $B=\{m=1\}$, $R_*$ is Roosendaal's residue, and its law $\nu(f)=\lim_XX^{-1}\sum_{n<X,\,n\in B}f(R_*(n))$, a measure of mass $\dens(B)$, produces the teeth of the stopping-time histogram \cite[Theorem A]{Teeth}. A \emph{terminal label} is a function $\zeta$ on the positive integers, with values in a countable set $\mathcal S$, such that $\zeta(C(n))=\zeta(n)$ for all $n>R_0$, for some $R_0$.
+
+\begin{maintheorem}[Terminal data]\label{thm:terminal}
+\leavevmode
+\begin{enumerate}
+\item For every terminal label $\zeta$, $(\widehat Z_{N_X},m(N_X),\zeta(N_X))\Rightarrow(\mathbf B,M,\zeta_\infty)$, where $(M,\zeta_\infty)$ is independent of $\mathbf B$ and $\Pp(M=r,\zeta_\infty=\mathsf k)=\dens\{m=r,\zeta=\mathsf k\}$; these densities exist.
+\item The pair $(m(N_X),R_*(N_X))$ converges in law to a pair $(M,\varrho)$ with $\Pp(M=1,\varrho\in\cdot)=\nu$, and
+\[
+ \bigl(\widehat Z_{N_X},m(N_X),R_*(N_X)\bigr)\Longrightarrow(\mathbf B,M,\varrho),
+\]
+where $(M,\varrho)$ is independent of $\mathbf B$.
+\end{enumerate}
+\end{maintheorem}
+
+Examples of terminal labels are the indicator of a set invariant above $R_0$, such as $\operatorname{Pred}_T(a)$, so that, when $h_T(a)>0$, the descent of the orbits through $a$ is the same Brownian motion, independent of that event; and the first value $w_N(n)$ of the orbit in $[1,N]$, so that the point of entrance into $[1,N]$ is independent of the descent. Part (b) is the functional form of \cite[Theorem A(b)]{Teeth}, which concerns the endpoint $\mathbf B(1)$ on $B$: the whole descent, not only its duration, is independent of the residue that produces the teeth. Part (a) uses nothing beyond the proof of Theorem~\ref{thm:main}; part (b) uses the sparsity of orbit sets proved in \cite{Teeth} (Input~\ref{in:OS}).
+
+\subsection{Moderate deviations}
+Theorem~\ref{thm:main} concerns deviations of the clock of order $\sqrt{\log n}$. Section~\ref{sec:md} treats deviations up to $K\sqrt{\log n\log\log n}$, for every fixed $K$, with relative errors, through a relative form of the timed passage theorem in which the test may depend jointly on the passage time and the landing point (Theorem~\ref{thm:md-joint}). For fixed $0<s<1$ both tails of $\widehat Z_n(s)$ are Gaussian up to a factor $1+o(1)$ in this zone, and for $s>1/1001$ also on each fate cell $\{m=r\}$ with $p_r>0$ (Corollary~\ref{cor:md-capped}): at this scale the clock is relatively independent of the fate. At $s=1$ three of the four one-sided bounds are sharp. For instance, for every $\kappa>0$ the density of the $n\le X$ with $\tau_*(n)\ge\mu\log n+\kappa\sqrt{\log n\log\log n}$ is at least $(\log X)^{-\kappa^2/(2\sigma^2)+o(1)}$, and on $B$ at least $p_1$ times this (Theorem~\ref{thm:md-min}). The upper bound on the slow side is not proved. For $J_*$ on odd octaves, the slow-side moderate-deviation principle at $s=1$, at logarithmic precision, is equivalent to a non-sharp a priori bound (BS$'$) on the bottom of the descent, which we leave open (Proposition~\ref{prop:md-gap}); a stronger bottom-tail hypothesis gives the sharp relative upper bound (Proposition~\ref{prop:md-sufficient}). Section~\ref{sec:md} also bounds the tail of the minimum law by $\sum_{r>R}p_r\ll_A(\log R)^{-A}$ for every $A$ (Corollary~\ref{cor:md-tail}), gives rates of convergence for the marginals at fixed $s<1$ (Theorem~\ref{thm:md-rates}), and gives a Gaussian-tail criterion for the harmonic summability of the exceptional sets, a first-moment statement that is not Feller's test (Theorem~\ref{thm:md-integral}).
+
+\subsection{Dependencies}
+Besides classical results, the paper uses the timed passage theorem of \cite{L} and parts of its proofs (Input~\ref{in:timed}), the coalescence of consecutive integers (Input~\ref{in:gao}), first made public by Said Duran \cite{Duran}, which we deduce from our proof of Gao's conjecture \cite{GaoDensity}, and the sparsity of orbit sets proved in \cite{Teeth} (Input~\ref{in:OS}); no positivity of any density is used, and the argument uses no numerical computation. Section~\ref{sec:inputs} gives the status of each input, and Table~\ref{tab:deps} at the end of the paper lists which result uses which.
+
+\subsection{Context}
+\emph{Brownian limits.} Kontorovich and Sinai \cite[Theorem 5]{KS} fixed a horizon $m$ and a partition $0=t_0<\cdots<t_r=1$, and proved that, in the density induced by arithmetic progressions, the increments of the logarithmic iterates at the times $\lfloor t_im\rfloor$ become independent Gaussians as $m\to\infty$, the density limit being taken first at fixed $m$; this is a finite-dimensional statement with no tightness. Sinai \cite[Theorem 3.1]{Sinai} proved the one-dimensional case in the same regime, stated that the finite-dimensional extension can be obtained in a similar way, and remarked that ``the main difficulty lies in the dynamics on the intermediate scales'' \cite[\S3]{Sinai}. Kontorovich and Lagarias \cite[Theorem 5.5]{KL} restate the result and stress that the two limits are ``highly non-interchangeable''. Lagarias and Soundararajan \cite{LS} control the first $N$ iterates uniformly for $x\ge2^N$, that is, inside one Terras window, which is the fraction $d/\log4\approx0.21$ of a typical descent; inside it a Donsker theorem is elementary (Lemma~\ref{lem:window}). Theorem~\ref{thm:main} covers the whole descent to the minimum, in natural density, jointly with the fate, and Theorem~\ref{thm:AP} gives the same on every arithmetic progression. The Gaussian, arcsine and bridge laws are classical for the random model \cite{Levy,Vervaat}. What is new is their proof for actual orbits, through four mechanisms developed here: phase erasure, which upgrades the relative passage estimate of \cite{L} to clock--landing independence; transport of that independence across overlapping source intervals; a factorized clock induction; and tightness from an exact Terras coupling after each landing. Natural-density functional limits for arithmetic processes are classical for additive functions \cite{Billingsley,Philipp}; as of October 2026 we know of no analogue for an iterated map. The stochastic models of Lagarias--Weiss \cite{LW}, Borovkov--Pfeifer \cite{BP} and Kontorovich--Lagarias \cite[Theorem 3.2]{KL} predict the Gaussian stopping time with the same $\mu$ and $\sigma^2$; they are heuristics here, not inputs.
+
+\emph{Passage clocks and the minimum.} Tao \cite{Tao} proved that almost all orbits attain almost bounded values, in logarithmic density, and Mazur and ProofAtlas \cite{MazurND} transported this to natural density. Allikvere \cite{Allikvere} gives a natural-density version with the clock $(1+o(1))\log N/\log\frac43$ Syracuse steps. Shaik \cite{ShaikPolylog} shows that a density-one set of $n$ descends below $(\log n)^Af(n)$ at a shortcut time $\mu\log n+O_f(\sqrt{\log n\log\log n})$, with the orbit bounded by $nf(n)$ before that time. These are clocks, not limit laws. The existence of the minimum law in natural density is due to Valbuena \cite{Valbuena}, using \cite{MazurND}; Corollary~\ref{cor:ML} rederives it from \cite{L}, and Corollary~\ref{cor:md-tail} bounds its tail by every power of $1/\log R$. Corollary~\ref{cor:min} supplies the joint law of the minimum and the time to reach it.
+
+\emph{Targets.} Mghirbi \cite{Mghirbi} proves, for every target $a$ with $3\nmid a$, that a set of positive lower density reaches $a$ within $(3/d)\log n+99\sqrt{\log n\log\log n}$ ordinary steps; Shaik \cite{ShaikRate} proves, for the target $1$, positive density at every rate $c>3/d$, and states the all-target form. Corollary~\ref{cor:target}, in its ordinary-clock form (Remark~\ref{rem:ordinary}), gives the limit law, and decides the endpoint at coefficient exactly $3/d$, where the density is $h_C(a)/2$.
+
+\subsection{Method and organization}
+The engine is the timed passage theorem of \cite{L}, which factors the joint characteristic function of a passage time and a bounded test of the landing point into a Gaussian and a functional of the threshold alone, up to a residual phase. Section~\ref{sec:indep} removes the phase, transports the factorization to every threshold $Y^e$, $0<e<1$, and states the result as clock--landing independence (Theorem~\ref{thm:indep}); it also derives the minimum law, jointly with any terminal label. Section~\ref{sec:windows} proves the window lemma: after a landing from a fresh source, the next window of the orbit is, by an exact Terras-type count, a random walk independent of a block proxy for the overshoot. Section~\ref{sec:tight} deduces tightness, and Section~\ref{sec:fidi} the finite-dimensional laws by a single induction (Proposition~\ref{prop:factored}). Section~\ref{sec:transfer} passes to all integers and proves Theorem~\ref{thm:main}, Theorem~\ref{thm:terminal}(a) and the corollaries, Section~\ref{sec:invariant} proves Theorem~\ref{thm:invariant}, Section~\ref{sec:AP} proves Theorem~\ref{thm:terminal}(b) and Theorem~\ref{thm:AP}, and Section~\ref{sec:md} proves the moderate-deviation results. Appendix~\ref{app:alpha} treats the first $1/1001$ of the descent, and Appendix~\ref{app:walk} proves the random-walk estimates.
+
+\section{Conventions and the timed passage theorem}\label{sec:inputs}
+\subsection{Syracuse notation}
+For odd positive $v$ let $S(v)=(3v+1)/2^{\nu_2(3v+1)}$, and let $a_j(v)=\nu_2(3S^{j-1}(v)+1)$ be its valuations. For real $x\ge1$ put
+\[
+ J_x(v)=\min\{j\ge0:S^j(v)\le x\},\qquad\Pass_x(v)=S^{J_x(v)}(v),
+\]
+with $J_x(v)=\infty$, and no landing point, when passage fails. The least orbit value $m(v)$ is odd and is a Syracuse iterate of $v$; let $J_*(v)$ be the first Syracuse time at which it is attained. It is finite for every $v$. For real $y\ge2$, $W_y$ is uniform on the odd integers in $[y,2y)$. A \emph{landing test} is a complex function on the odd positive integers; every expectation of a landing test assigns the value $0$ on the event of failed passage.
+
+The following splits are elementary \cite[\S7]{L}. Let $z\le x$ and let $v>x$ be odd.
+\begin{equation}\label{eq:split}
+\begin{gathered}
+ J_z(v)<\infty\iff J_x(v)<\infty\text{ and }J_z(\Pass_x(v))<\infty,\quad\text{and then}\\
+ J_z(v)=J_x(v)+J_z(\Pass_x(v)),\qquad\Pass_z(v)=\Pass_z(\Pass_x(v)).
+\end{gathered}
+\end{equation}
+Indeed every Syracuse value before time $J_x(v)$ exceeds $x\ge z$. If $m(v)\le x$, then $J_x(v)<\infty$, $m(\Pass_x(v))=m(v)$, and
+\begin{equation}\label{eq:split-min}
+ J_*(v)=J_x(v)+J_*(\Pass_x(v)).
+\end{equation}
+Conversely, if $J_x(v)<\infty$ and $m(\Pass_x(v))\le x$, then $m(v)=m(\Pass_x(v))$: the Syracuse values before $J_x(v)$ exceed $x$, and the even values of the ordinary orbit between two consecutive Syracuse values are at least the second of them.
+
+The \emph{product identity} \cite{Terras,L}: for odd $v$ and $j\ge0$,
+\begin{equation}\label{eq:product}
+ \log S^j(v)=\log v+j\log3-(a_1+\cdots+a_j)\log2+\sum_{i<j}\log\Bigl(1+\frac1{3S^i(v)}\Bigr).
+\end{equation}
+Write $\xi_i=a_i\log2-\log3$; then $\log S^j(v)=\log v-\sum_{i\le j}\xi_i+Q_j(v)$ with $0\le Q_j(v)\le j/(3\min_{i<j}S^i(v))$. For independent positive geometric variables $a_i$ with $\Pp(a_i=k)=2^{-k}$, one has $\E\xi_i=d$ and $\Var\xi_i=2(\log2)^2$.
+
+\subsection{The timed passage theorem}
+Fix $\alpha=1001/1000$. The following is Theorem~5.3 and Corollary~5.4 of \cite{L}. Let $L=\log x$, $\ell=\lfloor L^{4/5}\rfloor$, let $\mathcal M_x$ be the shell of odd $M$ with $J_x(M)=\ell$ and $|\log(M/x)-d\ell|\le L^{7/10}$, let $D_\ell=3^\ell\pi_\ell$ where $\pi_\ell$ is the law of the affine offset modulo $3^\ell$ \cite[\S3.2]{L}, and define
+\begin{gather*}
+ H_x(g)=\frac2d\sum_{M\in\mathcal M_x}\frac{D_\ell(M\bmod3^\ell)}{M}g(\Pass_x(M)),\\
+ \widehat H^\theta_x(g)=\frac2d\sum_{M\in\mathcal M_x}\frac{D_\ell(M\bmod3^\ell)}{M}e^{i\theta\delta(M)}g(\Pass_x(M)),
+\end{gather*}
+with $\delta(M)=\ell-\log(M/x)/d$.
+
+\begin{inputthm}[Timed relative passage {\cite[Theorem 5.3, Corollary 5.4]{L}}]\label{in:timed}
+Fix $\Theta\ge1$. There are $c>0$ and $C$ such that, for all large $x$, all real $y$ with $x^\alpha\le y\le x^{\alpha^2}$, all $|\theta|\le\Theta L^{-1/2}$ and all landing tests $|g|\le1$,
+\begin{equation}\label{eq:timed}
+ \E\bigl[e^{i\theta(J_x(W_y)-c_y)}g(\Pass_x(W_y));J_x(W_y)<\infty\bigr]
+ =e^{-\sigma_J^2\theta^2\log(2y/x)/2}\,\widehat H^\theta_x(g)+O(L^{-c}),
+\end{equation}
+where $c_y=\log(2y/x)/d$, and $H_x(1)=1+O(L^{-c})$. The functional $\widehat H^\theta_x$ does not depend on $y$.
+\end{inputthm}
+
+\emph{Status.} Proved in \cite{L}. Sections~\ref{sec:indep}--\ref{sec:AP} use only some $c>0$; Section~\ref{sec:md} uses \cite[Theorem 5.3]{L} with its relative error, for every $A>0$ and every $c<\min(1/10,\gamma/2)$, where $\gamma=10/143$ is the discrepancy exponent of \cite[Proposition 3.3]{L}. The interval of sources enters only through Proposition~\ref{prop:transport}, for thresholds that are not powers $Y^{\alpha^{-j}}$ of the source, and through Lemma~\ref{lem:densities}(b).
+
+\subsection{Two further inputs}
+Each of the following is used only in Section~\ref{sec:AP}.
+
+\begin{inputthm}[Coalescence of consecutive integers {\cite{Gao,Duran,GaoDensity}}]\label{in:gao}
+For $t\ge1$ let $c_t$ be the proportion of residues $0\le r<2^t$ such that $T^t(r)=T^t(r+1)$ and the same number of the terms $T^i(r)$ and of the terms $T^i(r+1)$, $0\le i<t$, are odd. Then $c_t\to1$ as $t\to\infty$.
+\end{inputthm}
+\emph{Status.} Gao \cite{Gao} conjectured that consecutive integers coalesce with density one, in an ordinary-clock form: if $\bar d_t$ is $2^{-t}$ times the number of $1\le n<2^t-1$ for which, at some ordinary time $m\le t$, $C^m(n)=C^m(n+1)$, the two orbits have made equal numbers of halvings, and neither has visited $1$, then $\bar d_t\to1$. Said Duran \cite{Duran} first made a proof public (Zenodo, version~1, 27 September 2026), in a development formalized in Lean~4 whose build we have not repeated; Input~\ref{in:gao} is exactly his Corollary~C, which counts the odd terms among $T^i(r)$, $0\le i<t$, as above, the count that fixes the slope $3^j$ in the proof of Theorem~\ref{thm:AP}, and which he derives in writing from two formally verified theorems. We use the author's proof \cite[Theorem~3.1]{GaoDensity}, which gives $1-\bar d_t=O(t^{-1/2})$ from the uniform pair absorption theorem, its exact residue law and its clock realization, proved in writing in \cite[Theorem~1.5 and Lemmas~2.1--2.2]{Sync}; the limit $\bar d_t\to1$ is kernel-checked in the author's Lean development, which is not yet public. Input~\ref{in:gao} follows, with $1-c_t=O(t^{-1/2})$, because $c_t\ge\bar d_t$. Indeed, let $n$ and $m$ be as above and $y=C^m(n)$. Then $m\ge1$, and the common number $j$ of odd values among the first $m$ ordinary terms of the two orbits is positive, since otherwise $n2^{-m}=(n+1)2^{-m}$. Put $m'=m$ if $y$ is odd and $m'=m+1$ if $y$ is even. In both orbits the ordinary step into $C^{m'}(n)$ is a halving, because $3u+1$ is even; so every odd value $u$ at a time $i<m'$ is followed by $3u+1$ and $(3u+1)/2$ at times at most $m'$. Both orbits therefore reach $C^{m'}(n)=C^{m'}(n+1)$ at the shortcut time $h=m'-j\le m\le t$, each with $j$ odd terms among its first $h$; they agree from time $h$ on, and $r=n$ is counted in $c_t$. Alternatively, the merger in the proof of Theorem~\ref{thm:AP} can be taken from the kernel-checked density of consecutive integers that merge at a common ordinary time below a deadline $\sqrt{\log n}$, once a size argument forces equal odd counts \cite{Structure}. We know of no refereed proof. Input~\ref{in:gao} is used only for Theorem~\ref{thm:AP}.
+
+An \emph{orbit set} is the set of values $\{T^k(n):k\ge0\}$ of a shortcut orbit. For real $x\ge1$ let $\operatorname{tail}(x)$ be the supremum, over all orbit sets $O$, of $\sum_{u\in O,\ u\text{ odd},\ u>x}\log_2(1+\frac1{3u})$.
+
+\begin{inputthm}[Sparsity of orbit sets {\cite{Teeth}}]\label{in:OS}
+$\operatorname{tail}(x)<\infty$ for $x\ge2$, and $\operatorname{tail}(x)\to0$ as $x\to\infty$.
+\end{inputthm}
+\emph{Status.} Proved without computation in the appendix of \cite{Teeth} on uniform sparsity of orbit sets, from a bound $\#(O\cap[a,a+m))\le C_\vartheta m^\vartheta$, uniform over orbit sets $O$ and integers $a\ge0$, $m\ge1$, for every $\vartheta>H(\log_32)=0.9499\ldots$, where $H$ is the binary entropy function; summing over dyadic blocks gives $\operatorname{tail}(x)\ll_\vartheta x^{\vartheta-1}$. It is used only for Theorem~\ref{thm:terminal}(b) and in results that use it (Theorem~\ref{thm:AP} and Remark~\ref{rem:logdens} jointly with $R_*$).
+
+\subsection{Classical tools}
+\emph{Terras exactness} \cite{Terras}: if $v$ is uniform on the odd residues modulo $2^{K+1}$, then for every word $(c_1,\ldots,c_j)$ of positive integers with $c_1+\cdots+c_j\le K$, $\Pp(a_1(v)=c_1,\ldots,a_j(v)=c_j)=2^{-(c_1+\cdots+c_j)}$. Indeed the odd $v$ with a prescribed initial valuation word of total $t$ form one residue class modulo $2^{t+1}$. In censored form: the valuations up to the index at which the running total would first exceed $K$, with that last entry recorded only as exceeding the remaining budget, are a function of $v$ modulo $2^{K+1}$, and have exactly the same censored law as for an i.i.d.\ geometric sequence. We also use: the Bernstein maximal inequality for sums of independent centered random variables with exponential moments; L\'evy's continuity theorem; weak convergence in $\ell^\infty$ \cite[\S\S1.3, 1.5]{vdVW}; and the occupation, maximum and arcsine laws of Brownian motion and the Brownian bridge \cite{Levy}. Section~\ref{sec:md} also uses Koksma's inequality \cite{KuipersNiederreiter}, the Berry--Esseen theorem and Cram\'er's moderate-deviation theorem \cite{PetrovSums}, and Doob's maximal inequality.
+
+\section{Clock--landing independence}\label{sec:indep}
+For a source $Y$, a threshold $z<Y$, a frequency $\theta$ and a landing test $g$, put
+\begin{equation}\label{eq:Q}
+ Q_{Y,z}(\theta,g)=\E\Bigl[e^{i\theta(J_z(W_Y)-\log(Y/z)/d)}g(\Pass_z(W_Y));\,J_z(W_Y)<\infty\Bigr],\qquad\Lambda_{Y,z}(g)=Q_{Y,z}(0,g).
+\end{equation}
+Thus $\Lambda_{Y,z}$ is the success-masked law of the landing point, and $|\Lambda_{Y,z}(g)|\le1$ for $|g|\le1$. This section proves the following statement, which is the mechanism behind everything that follows.
+
+\begin{theorem}[Clock--landing independence]\label{thm:indep}
+Fix $K\ge1$ and $e\in(0,1)$, and put $z=Y^e$. Uniformly over $|\theta|\le K(\log Y)^{-1/2}$ and over all landing tests $|g|\le1$, as $Y\to\infty$,
+\[
+ Q_{Y,z}(\theta,g)=e^{-\sigma_J^2\theta^2\log(Y/z)/2}\,H_z(g)+o(1).
+\]
+\end{theorem}
+
+In words: whatever the starting scale, the clock to $z$, centred at $\log(Y/z)/d$ and scaled by $\sigma_J\sqrt{\log(Y/z)}$, is asymptotically standard Gaussian and asymptotically independent of the entire landing state, whose law is asymptotically the functional $H_z$, with errors uniform over all bounded functions of that state. The proof removes a residual phase (Lemma~\ref{lem:PE}, Proposition~\ref{prop:factor}) and transports the factorization along overlapping source intervals (Proposition~\ref{prop:transport}); for $e>1/\alpha$ it uses Lemma~\ref{lem:early-fact}.
+
+\subsection{Phase erasure}
+The functional $\widehat H^\theta_x$ of Input~\ref{in:timed} carries the phase $\theta\delta(M)$, which need not be small: on the shell $|\delta(M)|$ can be as large as $L^{7/10}/d$. On average it is much smaller.
+
+\begin{lemma}[Phase erasure]\label{lem:PE}
+Uniformly in residues $z$ modulo $3^\ell$,
+\begin{equation}\label{eq:second-moment}
+ \sum_{M\in\mathcal M_x,\ M\equiv z\ (3^\ell)}\frac{\delta(M)^2}M\ll\ell\,3^{-\ell}.
+\end{equation}
+Consequently $|\widehat H^\theta_x(g)-H_x(g)|\ll|\theta|\sqrt\ell$ for every real $\theta$ and every landing test $|g|\le1$.
+\end{lemma}
+
+\begin{proof}
+Let $M\in\mathcal M_x$ have valuation word $b=(b_1,\ldots,b_\ell)$ of total $s$. Since $J_x(M)=\ell$, the values $S^i(M)$, $i<\ell$, exceed $x$, and $\Pass_x(M)=S^\ell(M)=(3S^{\ell-1}(M)+1)/2^{b_\ell}>3x/2^{b_\ell}$. The product identity \eqref{eq:product} at $j=\ell$ therefore gives
+\[
+ d\,\delta(M)=d\ell-\log\frac Mx=-(s-2\ell)\log2+Q_\ell(M)-\log\frac{\Pass_x(M)}x,
+\]
+with $0\le Q_\ell(M)\le\ell/(3x)$ and $0\le-\log(\Pass_x(M)/x)<b_\ell\log2$. Hence $|\delta(M)|\le C(|s-2\ell|+b_\ell+1)$.
+
+Now repeat the proof of \cite[Lemma 5.2]{L}. The odd $M$ with valuation word $b$ form one residue class modulo $2^{s+1}$; on it every iterate is an increasing affine function of $M$, so the conditions $J_x(M)=\ell$ and the shell cut out an interval, whose endpoint ratio is at most $2^{b_\ell}$ for large $x$. Adding the residue $z$ modulo $3^\ell$ gives one progression modulo $2^{s+1}3^\ell$, whose reciprocal sum is at most $Cb_\ell2^{-s}3^{-\ell}+1/M_{\min,b}$. Multiplying by the bound for $\delta(M)^2$ and summing over words, the main terms give
+\[
+ 3^{-\ell}\sum_bb_\ell(|s-2\ell|+b_\ell+1)^2\,2^{-s}
+ =3^{-\ell}\,\E\bigl[a_\ell(|a_1+\cdots+a_\ell-2\ell|+a_\ell+1)^2\bigr]\ll\ell\,3^{-\ell},
+\]
+where the $a_i$ are independent positive geometric variables; the bound follows by separating $a_\ell$ from the independent sum $a_1+\cdots+a_{\ell-1}$, whose variance is $2(\ell-1)$. For the rounding terms, as in \cite[Lemma 5.2]{L}, use $M\ge x$ and $M\ge2^s/4^\ell$, bound $\delta(M)^2$ by $C(s+\ell+1)^2$, and split at $s_0=\lfloor\frac12\log_2x\rfloor$. The words with $s\le s_0$, at most $2^s$ of each total $s$, contribute at most $\sum_{s\le s_0}2^s(s+\ell+1)^2/x=x^{-1/2+o(1)}$. The words with $s>s_0$ contribute at most $4^\ell\,\E[(\Sigma_\ell+\ell+1)^2\,2^{(\Sigma_\ell-s_0)/2}]\le x^{-1/4+o(1)}$, where $\Sigma_\ell=a_1+\cdots+a_\ell$, because $\E2^{ta_1}<\infty$ for every $t<1$, so that, with $t$ slightly larger than $\frac12$, the polynomial factor is absorbed, and $\ell=o(\log x)$. Both are $o(3^{-\ell})$. This proves \eqref{eq:second-moment}.
+
+For the consequence, $|e^{i\theta\delta}-1|\le|\theta||\delta|$ and the Cauchy--Schwarz inequality give
+\[
+ |\widehat H^\theta_x(g)-H_x(g)|\le|\theta|\,H_x(1)^{1/2}\Bigl(\frac2d\sum_{M\in\mathcal M_x}\frac{D_\ell(M\bmod3^\ell)\delta(M)^2}M\Bigr)^{1/2}.
+\]
+Grouping by residues and using \eqref{eq:second-moment}, the last sum is $\ll\sum_zD_\ell(z)\ell3^{-\ell}=\ell$, because $D_\ell=3^\ell\pi_\ell$ and $\pi_\ell$ is a probability. Finally $H_x(1)=O(1)$.
+\end{proof}
+
+\begin{proposition}[Factorization at an admissible source]\label{prop:factor}
+Fix $\Theta\ge1$. For all large $x$, all $x^\alpha\le y\le x^{\alpha^2}$, all $|\theta|\le\Theta(\log x)^{-1/2}$ and all $|g|\le1$,
+\[
+ Q_{y,x}(\theta,g)=e^{-\sigma_J^2\theta^2\log(y/x)/2}\,\Lambda_{y,x}(g)+O\bigl((\log x)^{-c}\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Put $\mathsf c_0=\log2/d$, so that $c_y=\log(y/x)/d+\mathsf c_0$ and $Q_{y,x}(\theta,g)=e^{i\theta\mathsf c_0}$ times the left side of \eqref{eq:timed}. By \eqref{eq:timed} at $\theta$ and at $0$, and Lemma~\ref{lem:PE},
+\[
+ Q_{y,x}(\theta,g)=e^{i\theta\mathsf c_0}e^{-\sigma_J^2\theta^2\log(2y/x)/2}\bigl(\Lambda_{y,x}(g)+O(|\theta|\sqrt\ell)\bigr)+O(L^{-c}).
+\]
+Here $|\theta|\sqrt\ell\le\Theta L^{-1/10}$, and $e^{i\theta\mathsf c_0}e^{-\sigma_J^2\theta^2\log2/2}=1+O(|\theta|)$. Since $c<1/10$ may be assumed, the claim follows.
+\end{proof}
+
+Proposition~\ref{prop:factor} says that at an admissible source the clock is asymptotically Gaussian and asymptotically independent of the landing point. We now move it to arbitrary sources.
+
+\subsection{Transport to arbitrary sources}
+\begin{proposition}[Transport]\label{prop:transport}
+Fix $K\ge1$. There are $C$ and $x_0$ such that for all $z\ge x_0$, all real $Y\ge z^\alpha$, all $|\theta|\le K(\log Y)^{-1/2}$ and all landing tests $|g|\le1$, with $b=z^\alpha$:
+\begin{align}
+ |\Lambda_{Y,z}(g)-\Lambda_{b,z}(g)|&\le C(\log z)^{-c},\label{eq:TV}\\
+ \bigl|Q_{Y,z}(\theta,g)-e^{-\sigma_J^2\theta^2\log(Y/z)/2}\Lambda_{Y,z}(g)\bigr|&\le C(\log z)^{-c}.\label{eq:indep}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Choose sources $y_0=Y>y_1>\cdots>y_I=b$ by $y_i=Y^{\alpha^{-i}}$ for as long as this exceeds $b$, and $y_I=b$; then $1<\log y_i/\log y_{i+1}\le\alpha$. Put $x_i=y_{i+1}^{1/\alpha}$. Then $y_{i+1}=x_i^\alpha$ and $y_i\le y_{i+1}^\alpha=x_i^{\alpha^2}$, so both $y_i$ and $y_{i+1}$ are admissible sources for the threshold $x_i$ in Input~\ref{in:timed}; moreover $x_i\ge b^{1/\alpha}=z$.
+
+Fix $i$ and consider the bounded landing test at $x_i$
+\[
+ f_i(v)=e^{i\theta(J_z(v)-\log(x_i/z)/d)}g(\Pass_z(v))\ind\{J_z(v)<\infty\}.
+\]
+Every start of either source exceeds $x_i$, so the split \eqref{eq:split} and the additivity of the centers give exactly $Q_{y,z}(\theta,g)=Q_{y,x_i}(\theta,f_i)$ for $y\in\{y_i,y_{i+1}\}$. By \eqref{eq:timed}, both are $e^{i\theta\mathsf c_0}e^{-\sigma_J^2\theta^2\log(2y/x_i)/2}\widehat H^\theta_{x_i}(f_i)+O((\log x_i)^{-c})$ with the same functional; the frequency condition holds because $\log x_i\le\log Y$. Multiplying the formula for $y_{i+1}$ by $e^{-\sigma_J^2\theta^2\log(y_i/y_{i+1})/2}\le1$ and subtracting,
+\[
+ Q_{y_i,z}(\theta,g)=e^{-\sigma_J^2\theta^2\log(y_i/y_{i+1})/2}Q_{y_{i+1},z}(\theta,g)+O\bigl((\log x_i)^{-c}\bigr).
+\]
+The numbers $\log x_i$ are at least $\log z$ and, except for the last, decrease by the factor $\alpha$; hence $\sum_i(\log x_i)^{-c}\le(\log z)^{-c}\bigl(1+1/(1-\alpha^{-c})\bigr)$. Telescoping, with multipliers at most one,
+\begin{equation}\label{eq:telescope}
+ Q_{Y,z}(\theta,g)=e^{-\sigma_J^2\theta^2\log(Y/b)/2}Q_{b,z}(\theta,g)+O\bigl((\log z)^{-c}\bigr).
+\end{equation}
+At $\theta=0$ this is \eqref{eq:TV}. At the admissible source $b=z^\alpha$, Proposition~\ref{prop:factor} with $\Theta=K$ applies, because $|\theta|\le K(\log z)^{-1/2}$; it gives $Q_{b,z}(\theta,g)=e^{-\sigma_J^2\theta^2\log(b/z)/2}\Lambda_{b,z}(g)+O((\log z)^{-c})$. Insert this in \eqref{eq:telescope} and replace $\Lambda_{b,z}$ by $\Lambda_{Y,z}$ using \eqref{eq:TV}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:indep}]
+If $e\le1/\alpha$, put $b=z^\alpha\le Y$. By Proposition~\ref{prop:transport}, $Q_{Y,z}(\theta,g)=e^{-\sigma_J^2\theta^2\log(Y/z)/2}\Lambda_{Y,z}(g)+O((\log z)^{-c})$ and $\Lambda_{Y,z}(g)=\Lambda_{b,z}(g)+O((\log z)^{-c})$, and Input~\ref{in:timed} at $\theta=0$ at the source $b$, where $\widehat H^0_z=H_z$, gives $\Lambda_{b,z}(g)=H_z(g)+O((\log z)^{-c})$. If $e>1/\alpha$, Lemma~\ref{lem:early-fact} gives the same two statements with errors $o(1)$.
+\end{proof}
+
+When $z$ lies on the grid of $Y$, the chain uses only exact powers, and so only the two endpoint sources of Input~\ref{in:timed}. We record this case separately; it is all that the tightness argument of Section~\ref{sec:tight} needs.
+
+\begin{lemma}[Landing laws forget their source]\label{lem:gridA}
+There are $C$ and $x_0$ such that for every real $Y$ and every $j\ge1$ with $z=Y^{\alpha^{-j}}\ge x_0$, and $b=z^\alpha$,
+\[
+ \sup_{|g|\le1}\bigl|\Lambda_{Y,z}(g)-\Lambda_{b,z}(g)\bigr|\le C(\log z)^{-c}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $j=1$, $b=Y$. Otherwise, for $0\le i\le j-2$ the threshold $x=Y^{\alpha^{-i-2}}$ has the two sources $Y^{\alpha^{-i}}=x^{\alpha^2}$ and $Y^{\alpha^{-i-1}}=x^\alpha$, and $z\le x$. With $f(v)=g(\Pass_z(v))\ind\{J_z(v)<\infty\}$, the split \eqref{eq:split} gives $\Lambda_{y,z}(g)=\Lambda_{y,x}(f)$ for both sources, and Input~\ref{in:timed} at $\theta=0$ at these endpoint sources gives both as $H_x(f)+O((\log x)^{-c})$. Sum over $i$; the logarithms of the thresholds grow geometrically from $\log z$.
+\end{proof}
+
+\subsection{Invariant sets and the minimum law}
+The following rule locates the entrance of a source into $[1,R_0]$ from its landing point below a threshold $x\ge R_0$.
+
+\begin{lemma}[Landing rule]\label{lem:landing}
+Let $A$ be invariant above $R_0$, let $x\ge R_0$, and let $W>x$ be odd with $J_x(W)<\infty$; put $P=\Pass_x(W)$. Define $\widehat E(P)=P$ if $P>R_0$, and $\widehat E(P)=2^{i^*}P$ with $i^*=\lfloor\log_2(R_0/P)\rfloor$ if $P\le R_0$. Then $W\in A\iff\widehat E(P)\in A$, and $J_{R_0}(W)=J_x(W)+J_{R_0}(P)$.
+\end{lemma}
+
+\begin{proof}
+Let $M'=S^{J_x(W)-1}(W)>x$. Every ordinary value of the orbit before $M'$ is at least the next Syracuse value, hence exceeds $x\ge R_0$. After $M'$ the orbit visits $3M'+1=2^bP,2^{b-1}P,\ldots,P$. If $P>R_0$, every value up to $P$ exceeds $R_0$, and invariance applied along the orbit gives $W\in A\iff P\in A$. If $P\le R_0$, the first value of the orbit in $[1,R_0]$ is $2^{i^*}P$, because $2^bP=3M'+1>3R_0$ forces $b>i^*$; every earlier value exceeds $R_0$, so $W\in A\iff2^{i^*}P\in A$. The clock identity is \eqref{eq:split}.
+\end{proof}
+
+\begin{lemma}[Densities]\label{lem:densities}
+\begin{enumerate}
+\item There are $C$ and $R_1$ such that $\Pp(m(W_Y)>R)\le C(\log R)^{-c}$ for all $Y\ge R\ge R_1$.
+\item Let $A$ be invariant above $R_0$, and suppose that every member of $A$ enters $[1,R_0]$. Then $\Pp(W_y\in A)$ converges as $y\to\infty$, and $A$ has a natural density equal to its limit.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The least value of an orbit is odd and is a Syracuse iterate, and every even value of an ordinary orbit is at least the next odd one; so $m(v)\le z$ if and only if $J_z(v)<\infty$. For $Y\ge R$ there is a grid level $z=Y^{\alpha^{-j}}$, $j\ge1$, in $[R^{1/\alpha},R)$. By Lemma~\ref{lem:gridA} with $g\equiv1$, and Input~\ref{in:timed} at $\theta=0$ at the source $z^\alpha$ together with $H_z(1)=1+O((\log z)^{-c})$,
+\[
+ \Pp(m(W_Y)\le R)\ge\Lambda_{Y,z}(1)\ge\Lambda_{z^\alpha,z}(1)-C(\log z)^{-c}\ge1-C(\log R)^{-c}.
+\]
+(b) Let $x\ge\max(R_0,x_0)$ and $x^\alpha\le y\le x^{\alpha^2}$. Members of $A$ pass below $x$, so Lemma~\ref{lem:landing} gives $\Pp(W_y\in A)=\Lambda_{y,x}(\ind_A\circ\widehat E)$, and Input~\ref{in:timed} at $\theta=0$ gives $\Lambda_{y,x}(\ind_A\circ\widehat E)=H_x(\ind_A\circ\widehat E)+O((\log x)^{-c})$, uniformly in $y$. So $f(b)=\Pp(W_{e^b}\in A)$ satisfies $\sup_{b\le u\le\alpha b}|f(u)-f(b)|\ll b^{-c}$, and converges by \cite[Lemma 6.1]{L}; call the limit $p_A$. By \cite[Lemma 2.2(1)]{L} the odd members of $A$ have density $p_A/2$. For odd $v>R_0$ and $e\ge0$, $2^ev\in A\iff v\in A$, so \cite[Lemma 2.2(2)]{L} gives $\dens(A)=p_A$.
+\end{proof}
+
+\begin{corollary}[Minimum law]\label{cor:ML}
+For every $r\ge1$ the set $\{n:m(n)=r\}$ has a natural density $p_r$, and $\Pp(m(W_y)=r)\to p_r$ as real $y\to\infty$. Moreover $\sum_{r\ge1}p_r=1$, and $\sum_{r>R}p_r\le C(\log R)^{-c}$.
+\end{corollary}
+
+\begin{proof}
+For $n>r$, $m(n)=r\iff m(C(n))=r$, so $\{m=r\}$ is invariant above $r$, and its members enter $[1,r]$. Lemma~\ref{lem:densities}(b) gives $p_r$ and the octave limit. By Lemma~\ref{lem:densities}(a), $\sum_{r\le R}p_r=\lim_Y\Pp(m(W_Y)\le R)\ge1-C(\log R)^{-c}$, while $\sum_rp_r\le1$ because the cells are disjoint.
+\end{proof}
+
+The tail bound is a quantitative natural-density form of Tao's theorem \cite{Tao} for the orbit minimum; Corollary~\ref{cor:md-tail} improves it to $C_A(\log R)^{-A}$ for every $A$.
+
+Recall that a terminal label $\zeta$, with values in a countable set $\mathcal S$, satisfies $\zeta(C(n))=\zeta(n)$ for every $n>R_0$. Examples are a constant, the indicator of a set invariant above $R_0$, and the first value $w_N(n)$ of the ordinary orbit of $n$ in $[1,N]$, with $w_N(n)=\infty$ if there is none, for which $R_0=N$.
+
+\begin{corollary}[Labelled minimum law]\label{cor:labelled}
+Let $\zeta$ be a terminal label. For $r\ge1$ and $\mathsf k\in\mathcal S$ the cell $\{m=r,\zeta=\mathsf k\}$ is invariant above $R'=\max(r,R_0)$, its members enter $[1,R']$, and it has a natural density $p_{r,\mathsf k}$, with $\Pp(m(W_y)=r,\zeta(W_y)=\mathsf k)\to p_{r,\mathsf k}$ as $y\to\infty$. For each $r$ the cell is empty for all but finitely many $\mathsf k$, and $\sum_{\mathsf k}p_{r,\mathsf k}=p_r$.
+\end{corollary}
+
+\begin{proof}
+Invariance follows from that of $\{m=r\}$ (proof of Corollary~\ref{cor:ML}) and of $\zeta$, and members enter $[1,R']$ because $r\le R'$; Lemma~\ref{lem:densities}(b) gives the density and the octave limit. If $m(n)=r$, let $w$ be the first value of the ordinary orbit of $n$ in $[1,R']$; all earlier values exceed $R_0$, so $\zeta(n)=\zeta(w)$. Thus $\zeta$ takes at most $R'$ values on $\{m=r\}$, and finite additivity gives $\sum_{\mathsf k}p_{r,\mathsf k}=p_r$.
+\end{proof}
+
+\section{Random-walk windows}\label{sec:windows}
+\subsection{The comparison walk}
+Let $a_1,a_2,\ldots$ be independent with $\Pp(a_i=k)=2^{-k}$ $(k\ge1)$, $\xi_i=a_i\log2-\log3$, $S_0=0$, $S_j=\xi_1+\cdots+\xi_j$, and
+\[
+ N(h)=\min\{j\ge0:S_j\ge h\}\qquad(h\in\R),\qquad N^\lambda(u)=N(u+\lambda).
+\]
+So $N(h)=0$ for $h\le0$, and $N^\lambda(u)=\min\{j:\lambda-S_j\le-u\}$ is the number of odd steps that the comparison model, started at logarithmic height $\lambda$ relative to a threshold, needs to descend below $-u$. We have $\E\xi_1=d$, $\Var\xi_1=2(\log2)^2$, and $\E e^{t|\xi_1|}<\infty$ for $t<1$. Put $f(h)=N(h)-h/d$; then $N^\lambda(u)-N^\lambda(u')-(u-u')/d=f(u+\lambda)-f(u'+\lambda)$, and $|f(h)|\le|h|/d$ for $h\le0$.
+
+\begin{lemma}[Walk estimates]\label{lem:walk}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Maximal deviation.)} There are $c_1>0$ and $C_0$ such that for $H\ge1$ and $x\ge C_0$,
+\[
+ \Pp\Bigl(\sup_{0\le h\le H}|f(h)|\ge x\Bigr)\le4\exp\bigl(-c_1\min(x^2/H,x)\bigr).
+\]
+\item \emph{(Restart overshoot.)} At $\tau_h=N(h)$ the overshoot $o_h=S_{\tau_h}-h\ge0$ satisfies $\Pp(o_h>y)\le2e^{-y}$ for all $h,y\ge0$, and the walk restarted at $\tau_h$ is i.i.d.\ and independent of $(S_i)_{i\le\tau_h}$.
+\item \emph{(Modulus, arbitrary start.)} Let $0<\mathsf h\le1$, $\delta\in(0,1)$, $\varepsilon>0$, $C_\Lambda\ge1$, and $\Lambda_{\max}=\Lambda_{\max}(L)\le C_\Lambda\log L$. Put
+\[
+ \operatorname{osc}_\delta(\lambda)=\sup\bigl\{|N^\lambda(u)-N^\lambda(u')-(u-u')/d|:\ u,u'\in[0,\mathsf hL],\ |u-u'|\le\delta L\bigr\}.
+\]
+Then
+\[
+ \limsup_{L\to\infty}\ \sup_{-\Lambda_{\max}\le\lambda\le\log2}\Pp\bigl(\operatorname{osc}_\delta(\lambda)\ge6\varepsilon\sigma_J\sqrt L\bigr)\le\bar\rho(\delta,\varepsilon):=\Bigl(\frac{\mathsf h}\delta+3\Bigr)4\exp\Bigl(-\frac{c_1\varepsilon^2\sigma_J^2}{2\delta}\Bigr),
+\]
+and $\bar\rho(\delta,\varepsilon)\to0$ as $\delta\to0$. Only the limit superior in $L$ is asserted.
+\item \emph{(Whole window.)} For $x\ge\max(C_0,2\Lambda_{\max}/d)$ and $-\Lambda_{\max}\le\lambda\le\log2$,
+\[
+ \Pp\Bigl(\sup_{0\le u\le\mathsf hL}|N^\lambda(u)-N^\lambda(0)-u/d|\ge2x\Bigr)\le4\exp\bigl(-c_1\min(x^2/(\mathsf hL+1),x)\bigr).
+\]
+\item \emph{(Valuations.)} $\Pp(\max_{i\le K}a_i>y)\le K2^{1-y}$ for real $y\ge0$.
+\end{enumerate}
+\end{lemma}
+
+The proofs are standard and are given in Appendix~\ref{app:walk}.
+
+\subsection{The window lemma}
+Fix $w=0.15$ and $\epsilon_0\in(0,0.01]$. For a large threshold $z$ write $\ell_z=\log z$, let $b=z^\alpha$, $W=W_b$, and $U=w\ell_z$. Put
+\begin{gather*}
+ \omega=\lceil\ell_z^{1/2}\rceil,\qquad m_z=\lceil3\log_2\ell_z\rceil,\\
+ N_1=\Bigl\lfloor(1+\epsilon_0)\frac{2(\alpha^2-1)\ell_z}d\Bigr\rfloor+\omega,\qquad \mathsf M=\Bigl\lfloor(1+\epsilon_0)\frac{2(U+m_z\log2+2)}d\Bigr\rfloor+\omega.
+\end{gather*}
+In units of $\log_2z$, $N_1\approx0.00964(1+\epsilon_0)$ and $\mathsf M\approx0.72283(1+\epsilon_0)$, these being $2(\alpha^2-1)\log2/d$ and $2w\log2/d$. Hence $N_1+\mathsf M+3\omega<\log_2b$ for large $z$. For $0\le u\le U$ let $V(u)=J_{ze^{-u}}(P)$ be the window clock of the landing point $P=\Pass_z(W)$, defined on $\{J_z(W)<\infty\}$, and $\Lambda=\log(P/z)$.
+
+\emph{Overshoot.} If $J_z(w')=k\ge1$ with valuation word $(a_1,\ldots,a_k)$, then $P=(3S^{k-1}(w')+1)/2^{a_k}>3z\,2^{-a_k}$ and $a_k\ge2$, because $S^{k-1}(w')>z$ and $(3v+1)/2>v$. Hence
+\begin{equation}\label{eq:B0}
+ 0\le\log(z/P)<a_k\log2-\log3.
+\end{equation}
+
+\emph{Blocks.} Fix a word $\mathbf a=(a_1,\ldots,a_k)$ of total $s$. The odd $w'$ whose first $k$ valuations are $\mathbf a$ form one residue class $r_{\mathbf a}$ modulo $2^{s+1}$; on it every $S^i$, $i\le k$, is increasing and affine, so the conditions $J_z(w')=k$ and $w'\in[b,2b)$ cut out an integer interval $\mathcal J_{\mathbf a}$ of parameters $q$, with $w'=r_{\mathbf a}+2^{s+1}q$ and $P(q)=P_{\mathbf a}+2\cdot3^kq$. Since $W$ is uniform, $q$ is uniform on $\mathcal J_{\mathbf a}$ given the word. Partition $\mathcal J_{\mathbf a}$ from its left end into consecutive blocks of $2^{\mathsf M}$ integers; only the last can be incomplete. For $q$ in a block with left end $q_\beta$, define the \emph{block proxy} $\widetilde\Lambda=\log(P(q_\beta)/z)$, so $\widetilde\Lambda\le\Lambda$.
+
+\emph{Good event.} Let $G_z\subseteq\{J_z(W)<\infty\}$ be the event that (1) $s\le N_1$ and $a_k\le m_z$; (2) $q$ lies in a complete block; and (3) the two window events $E_1\cap E_2$ hold for the coupled sequence $(\xi_i)$ constructed in Lemma~\ref{lem:window}, where, with $D_z=U+2$ and the horizon $n_+=\lceil(1+\epsilon_0/2)D_z/d\rceil$,
+\[
+ E_1=\Bigl\{\sum_{i\le n_+}\frac{\xi_i+\log3}{\log2}\le \mathsf M-1\Bigr\},\qquad E_2=\{\xi_1+\cdots+\xi_{n_+}\ge D_z\}.
+\]
+
+\begin{lemma}[Window lemma]\label{lem:window}
+For large $z$ there is an i.i.d.\ sequence $(\xi_i)$ with the law of $\xi_1$ such that:
+\begin{enumerate}
+\item[(i)] $(\xi_i)$ is independent of $(J_z(W_b),\mathbf a,\widetilde\Lambda)$;
+\item[(ii)] on $G_z$, $\widetilde\Lambda\in[-m_z\log2-1,0]$, and $\xi_i=a'_i\log2-\log3$ for every valuation $a'_i$ of $P$ used by the window;
+\item[(iii)] on $G_z$, with $N$ the passage process of $(\xi_i)$ and $\delta'_z=z^{-1/5}$, for all $u\in[0,U]$,
+\begin{equation}\label{eq:sandwich}
+ N^{\widetilde\Lambda}(u)\le V(u)\le N^{\widetilde\Lambda}(u+\delta'_z),
+\end{equation}
+and $\log S^j(P)-\log z=\Lambda-(\xi_1+\cdots+\xi_j)+Q'_j$ with $0\le Q'_j\le z^{-0.8}$ for $j\le V(U)$.
+\end{enumerate}
+\end{lemma}
+
+The idea is exact: given the passage word and a complete block, the landing point runs through every odd residue modulo $2^{\mathsf M+1}$ exactly once, so its next $\mathsf M$ valuation bits are an exact Terras sample, independent of everything that the block proxy remembers.
+
+\begin{proof}
+\emph{Exactness on complete blocks.} Given the word and a complete block, $q$ is uniform on the block, and since $2\cdot3^k$ is twice an odd number, $P(q)$ modulo $2^{\mathsf M+1}$ runs exactly once through the odd residues. By Terras exactness, the valuation vector of $P$ censored at total $\mathsf M$ has exactly the censored i.i.d.\ geometric law, and so is independent of the word and the block, hence of $(J_z,\mathbf a,\widetilde\Lambda)$. Define $\xi_i=a'_i\log2-\log3$ before the censoring index; at the censoring index draw a value from the conditional law of $\xi_1$ given that the valuation exceeds the remaining budget; after it, draw fresh independent values. On complete blocks this gives an exactly i.i.d.\ sequence independent of $(J_z,\mathbf a,\widetilde\Lambda)$. Elsewhere let $(\xi_i)$ be fresh and independent. In both cases the conditional law of $(\xi_i)$ given $(J_z,\mathbf a,\widetilde\Lambda)$ is the i.i.d.\ law, which is (i).
+
+\emph{The proxy.} On condition (1) of $G_z$, every $P$ in $\mathcal J_{\mathbf a}$ satisfies $P>3z2^{-m_z}\ge3z\ell_z^{-4}$ by \eqref{eq:B0}, and within a block $P$ varies by at most $2^{\mathsf M+1}3^k\le2^{\mathsf M+1}3^{N_1}$. So $0\le\Lambda-\widetilde\Lambda\le\eta_z:=2^{\mathsf M+1}3^{N_1}\ell_z^4/(3z)$. The exponent of $z$ in $\eta_z$ is $(1+\epsilon_0)(0.72283+0.00964\log_23)-1+o(1)=-0.2619+O(\epsilon_0)$, so $\eta_z\le z^{-1/4}$. Also $\widetilde\Lambda\ge-m_z\log2-1$.
+
+\emph{Sandwich.} In the window every visited value is at least $z^{1-w}=z^{0.85}$, and on $G_z$ the number of steps is at most $\mathsf M$, so $Q'_j\le\mathsf M/(3z^{0.85})\le z^{-0.8}$. Passage below $ze^{-u}$ at step $j$ means $\Lambda-S_j+Q'_j\le-u$; since $\widetilde\Lambda\le\Lambda$ and $Q'_j\ge0$, this gives $\widetilde\Lambda-S_j\le-u$, hence $V(u)\ge N^{\widetilde\Lambda}(u)$. If $\widetilde\Lambda-S_j\le-u-\delta'_z$, then $\Lambda-S_j+Q'_j\le-u-\delta'_z+\eta_z+z^{-0.8}\le-u$, hence $V(u)\le N^{\widetilde\Lambda}(u+\delta'_z)$.
+
+\emph{The window uses only coupled valuations.} On $E_1$, the first $n_+$ entries have cumulative sum below $\mathsf M$, so none is the censored, resampled or fresh entry: on complete blocks they are the actual valuations of $P$. Since $\Lambda\le0$, reaching below $ze^{-U}$ needs a descent of at most $U$; with the sandwich corrections, which are at most $1$, the comparison walk started at $\widetilde\Lambda\le0$ achieves it once $S_j\ge U+1$. So on $E_2$ the actual orbit passes below $ze^{-U}$ within $n_+$ steps, and every valuation the window uses is uncensored and equal to the coupled one. This gives (ii) and (iii).
+\end{proof}
+
+The remaining bookkeeping bounds the bad event.
+
+\begin{lemma}[Good event]\label{lem:goodevent}
+For large $z$, $\Pp(\{J_z(W_b)<\infty\}\setminus G_z)\le\varepsilon_B(z):=2^{2-\omega}+C\ell_z^{-2}+Cz^{-c}$.
+\end{lemma}
+
+\begin{proof}
+\emph{Condition (1).} Valuations of total at most $N_1$ are determined by $W$ modulo $2^{N_1+1}$, and $W$ is uniform on the odd residues modulo $2^{N_1+1}$ up to boundary terms $O(2^{N_1+1}/b)\le z^{-1/2}$. By Terras exactness in censored form, the passage word is compared with an i.i.d.\ geometric word. The passage needs a logarithmic descent in $[(\alpha-1)\ell_z,(\alpha-1)\ell_z+\log2]$, so Chernoff bounds give $\Pp(s>N_1)\le z^{-c}$ and $\Pp(k>K_1)\le z^{-c}$ with $K_1=\lceil2(\alpha-1)\ell_z/d\rceil+\omega$; and $\Pp(\max_{i\le K_1}a_i>m_z)\le K_12^{-m_z}\le C\ell_z^{-2}$ by Lemma~\ref{lem:walk}(e).
+
+\emph{Condition (2).} Words with $\#\mathcal J_{\mathbf a}<2^{\mathsf M+\omega}$ carry total probability at most $2^{N_1+1}\cdot2^{\mathsf M+\omega}\cdot(2/b)(1+o(1))\le2^{-\omega}$, since there are at most $2^{N_1+1}$ words of total at most $N_1$. In the other words, incomplete blocks carry a fraction at most $2^{-\omega}$.
+
+\emph{Condition (3).} These bounds are computed under the exactly i.i.d.\ law of $(\xi_i)$ from Lemma~\ref{lem:window}. $S_{n_+}$ has mean $n_+d\ge(1+\epsilon_0/2)D_z$, so $E_2^c$ is a linear deviation of size $(\epsilon_0/2)D_z$, and Bernstein's inequality for the sub-exponential steps gives $\Pp(E_2^c)\le\exp(-c\epsilon_0^2D_z)\le z^{-c}$. The valuations up to $n_+$ have mean $2n_+\le(1+\epsilon_0/2)2D_z/d+2$, while $\mathsf M-1\ge(1+\epsilon_0)2D_z/d+\omega-2$; the excess is a linear deviation of order $\epsilon_0D_z$, so $\Pp(E_1^c)\le z^{-c}$.
+\end{proof}
+
+\emph{The early window.} For the source itself take $W=W_Y$, thresholds $Ye^{-u}$ for $u\in[0,wL]$ with $L=\log Y$, and the same $\mathsf M$ with $\ell_z$ replaced by $L$. Partition the odd integers of $[Y,2Y)$ into consecutive blocks of $2^{\mathsf M}$ odd numbers; each complete block meets every odd residue modulo $2^{\mathsf M+1}$ once. Let $\widetilde\Lambda=\log(\text{block left end}/Y)\in[0,\log2)$; then $0\le\Lambda-\widetilde\Lambda\le2^{\mathsf M+1}/Y\le Y^{-1/4}$, the incomplete block has probability at most $2^{\mathsf M+2}/Y$, and the budget $\mathsf M\approx0.7228(1+\epsilon_0)\log_2Y$ is below $\log_2Y-\omega$. The window events are the same two-tail pair with $D_Y=U+2+\log2$, since the start can lie above $Y$. Conclusions (i)--(iii) of Lemma~\ref{lem:window} hold, and so does Lemma~\ref{lem:goodevent}, without the term $\ell_z^{-2}$.
+
+\section{Tightness}\label{sec:tight}
+For real $Y\ge2$ let $L=\log Y$ and $s_*=1-1/\alpha=1/1001$. The Syracuse clock of the octave source is, for $0\le s<1$,
+\[
+ \mathcal C_Y(s)=\min\bigl(J_{Y^{1-s}}(W_Y),J_*(W_Y)\bigr),\qquad\mathcal C_Y(1)=J_*(W_Y),\qquad Z_Y(s)=\frac{\mathcal C_Y(s)-sL/d}{\sigma_J\sqrt L}.
+\]
+It is nondecreasing, every exact identity of Sections~\ref{sec:indep} and~\ref{sec:windows} holds for it, and $\mathcal C_Y(s)=J_{Y^{1-s}}(W_Y)$ when $Y^{1-s}\ge m(W_Y)$, because the orbit attains its minimum only after it has been at or below every threshold that is at least $m$. It is internal notation; Section~\ref{sec:transfer} converts it to the shortcut clock. For a function $f$ on $[0,1]$ let $\varpi(f,\delta)=\sup\{|f(s)-f(s')|:|s-s'|\le\delta\}$.
+
+The tightness argument uses grid anchors $Y_j=Y^{\alpha^{-j}}$, so that it needs only Lemmas~\ref{lem:gridA} and~\ref{lem:densities}(a), that is, Input~\ref{in:timed} at its two endpoint sources.
+
+\begin{proposition}[Tightness]\label{prop:tight}
+$Z_Y(0)\to0$ in probability, and for every $\varepsilon>0$,
+\[
+ \lim_{\delta\to0}\limsup_{Y\to\infty}\Pp\bigl(\varpi(Z_Y,\delta)>12\varepsilon\bigr)=0.
+\]
+That is, $(Z_Y)$ is asymptotically uniformly equicontinuous in probability \cite[\S1.5]{vdVW}.
+\end{proposition}
+
+\begin{proof}
+Fix $\eta_0\in(0,\frac12)$, an integer $R$ beyond the onsets of Lemmas~\ref{lem:gridA} and~\ref{lem:window}, and $\delta\le w\eta_0/4$. Let $G_R=\{m(W_Y)\le R\}$; by Lemma~\ref{lem:densities}(a), $\Pp(G_R^c)\le C(\log R)^{-c}$. On $G_R$ every passage to a threshold above $R$ succeeds and the cap is inactive there.
+
+\emph{The start.} $\mathcal C_Y(0)$ is the early-window clock at $u=0$, which is $O_P(1)$ by the early window and Lemma~\ref{lem:walk}(d). So $Z_Y(0)=O_P(L^{-1/2})$.
+
+\emph{Step 1: bulk, $s\in[0,1-\eta_0/2]$.} The early window covers $s\in[0,w]$, with source $W_Y$. For each $j\ge1$ with $z_j=Y_j\ge Y^{\eta_0/2}$, window $j$ covers $s\in[s_j,s_j+w(1-s_j)]$, where $s_j=1-\alpha^{-j}$. If $s\le s'\le s+\delta$ with $s\le1-\eta_0/2$, and $j$ is the largest index with $s_j\le s$ (or the early window), then $s'-s_j\le(1-1/\alpha)(1-s_j)+\delta\le(0.001+w/2)(1-s_j)<w(1-s_j)$, using $\delta\le w\eta_0/4\le(w/2)(1-s_j)$. So the pair lies in one window. There are at most $J_0+1$ windows, $J_0=\lceil\log(2/\eta_0)/\log\alpha\rceil$. On $\{J_{z_j}(W_Y)<\infty\}$, \eqref{eq:split} gives $Z_Y(s)-Z_Y(s_j)=(V_j(u)-u/d)/(\sigma_J\sqrt L)$ with $u=(s-s_j)L$, where $V_j$ is the window clock of the landing point $\Pass_{z_j}(W_Y)$. Let $E_j$ be the event that $\sup_{|u-u'|\le\delta L}|V_j(u)-V_j(u')-(u-u')/d|>7\varepsilon\sigma_J\sqrt L$. It is determined by the landing point, so by Lemma~\ref{lem:gridA} its probability under $W_Y$ is within $C\ell_{z_j}^{-c}$ of its probability under the fresh source $b_j=z_j^\alpha$. Under $b_j$, Lemma~\ref{lem:window} sandwiches $V_j$ between $N^{\widetilde\Lambda}$ and $N^{\widetilde\Lambda}(\cdot+\delta'_z)$ with $\widetilde\Lambda$ independent of the walk and $|\widetilde\Lambda|\le m_{z_j}\log2+1\le4\log_2L$; for $|u-u'|\le\delta L$ this bounds the $\delta$-oscillation of $V_j$ by $\operatorname{osc}_{2\delta}(\widetilde\Lambda)+\delta'_z/d$. By Lemma~\ref{lem:walk}(c) with $\mathsf h=w$,
+\[
+ \limsup_{Y\to\infty}\Pp\bigl(\varpi_{[0,1-\eta_0/2]}(Z_Y,\delta)>7\varepsilon\bigr)\le(J_0+1)\,\bar\rho(2\delta,\varepsilon)+C(\log R)^{-c},
+\]
+which tends to $C(\log R)^{-c}$ as $\delta\to0$ for fixed $\eta_0$.
+
+\emph{Step 2: the end of the descent, $s\in[1-\eta_0,1]$.} Let $z^{(0)}$ be the smallest grid level at least $Y^{\eta_0}$, so that $s(z^{(0)})\le1-\eta_0$ and $\ell_{z^{(0)}}\le\alpha\eta_0L$, where $s(x)=1-\log x/L$; and let $z^{(i+1)}$ be the smallest grid level at least $(z^{(i)})^{1-w/2}$. Consecutive grid levels have logarithmic ratio $\alpha$, so $\ell_{z^{(i+1)}}\le\mathsf r\,\ell_{z^{(i)}}$ with $\mathsf r=\alpha(1-w/2)=0.925925\ldots$, and $\ell_{z^{(i)}}\le\alpha\mathsf r^i\eta_0L$. Since $(z^{(i)})^{1-w}<(z^{(i)})^{1-w/2}\le z^{(i+1)}<z^{(i)}$, window $i$ (thresholds from $z^{(i)}$ down to $(z^{(i)})^{1-w}$) contains the next anchor. Let $i^*$ be the first $i$ with $z^{(i)}\le R^{1/(1-w)}$; then $z^{(i)}>R$ for $i\le i^*$, window $i^*$ reaches below $R$, and windows $0,\ldots,i^*$ cover all thresholds in $[R,z^{(0)}]$. Since $s(z^{(0)})\le1-\eta_0$, the chain covers the whole terminal segment, with no separate bulk term. Let $\operatorname{osc}_i$ be the supremum of $|Z_Y(s(x))-Z_Y(s(z^{(i)}))|$ over thresholds $x\in[\max(R,(z^{(i)})^{1-w}),z^{(i)}]$; thresholds below $R$ are excluded, which disposes of the cap. Chaining through the anchors,
+\[
+ \sup_{s(z^{(0)})\le s\le s(R)}|Z_Y(s)-Z_Y(s(z^{(0)}))|\le2\sum_{i\le i^*}\operatorname{osc}_i.
+\]
+By Lemmas~\ref{lem:gridA}, \ref{lem:window}, \ref{lem:goodevent} and \ref{lem:walk}(d), with $\mathsf hL=H_i=w\ell_{z^{(i)}}\le w\alpha\eta_0\mathsf r^iL$ and $\Lambda_{\max}=m_{z^{(i)}}\log2+1\le C\log L$, and provided $2\Lambda_{\max}/d\le\varepsilon_i\sigma_J\sqrt L/2$ and $\varepsilon_i\sqrt L\ge C$ (both verified below),
+\[
+ \Pp(\operatorname{osc}_i>\varepsilon_i)\le4\exp\Bigl(-c\min\Bigl(\frac{\varepsilon_i^2L}{2H_i},\varepsilon_i\sqrt L\Bigr)\Bigr)+C\ell_{z^{(i)}}^{-c}+\varepsilon_B(z^{(i)}).
+\]
+Take $\varepsilon_i=\varepsilon(1-\varrho)\varrho^i$ with $\varrho^2=(1+\mathsf r)/2$, so $\varrho=0.98131\ldots$ and $\sum_i\varepsilon_i\le\varepsilon$. Then $\varepsilon_i^2L/(2H_i)\ge A_0\,\mathsf q^i$ with $A_0=\varepsilon^2(1-\varrho)^2/(2w\alpha\eta_0)$ and $\mathsf q=\varrho^2/\mathsf r=1.0400\ldots>1$. Since $\ell_{z^{(i)}}$ decreases at least by the factor $\mathsf r$ per step, $i^*\le C\log L$ and $\varrho^{i^*}\ge c(\ell_R/(\eta_0L))^{\mathsf p}$ with $\mathsf p=\log\varrho/\log\mathsf r=0.2452\ldots<\frac12$; hence $\varepsilon_i\sqrt L\ge c\varepsilon L^{1/2-\mathsf p}(\ell_R/\eta_0)^{\mathsf p}\to\infty$ uniformly in $i\le i^*$, which also dominates $\Lambda_{\max}\le C\log L$. Summing,
+\[
+ \Pp\Bigl(\sum_{i\le i^*}\operatorname{osc}_i>\varepsilon\Bigr)\le C_{\mathsf q}e^{-A_0}+i^*e^{-c\varepsilon L^{1/2-\mathsf p}}+\sum_{i\le i^*}\bigl(C\ell_{z^{(i)}}^{-c}+\varepsilon_B(z^{(i)})\bigr),
+\]
+and since $\ell_{z^{(i)}}\ge\ell_R$ decreases geometrically, the last sum is at most $C(\ell_R^{-c}+\ell_R^{-2}+2^{-\sqrt{\ell_R}})$. Below $R$: on $G_R$ and for $s\in[s(R),1]$, $\mathcal C_Y(s)$ lies between $J_R(W_Y)$ and $J_*(W_Y)$, and $J_*-J_R\le G(R):=\max_{v\le R\text{ odd}}J_*(v)<\infty$; so $|Z_Y(s)-Z_Y(s(R))|\le(G(R)+1+\ell_R/d)/(\sigma_J\sqrt L)\to0$. Since $s(z^{(0)})\le1-\eta_0$, $\sup_{s\ge1-\eta_0}|Z_Y(s)-Z_Y(1-\eta_0)|\le2\sup_{s\ge s(z^{(0)})}|Z_Y(s)-Z_Y(s(z^{(0)}))|$. Altogether,
+\[
+ \limsup_{Y\to\infty}\Pp\Bigl(\sup_{s\in[1-\eta_0,1]}|Z_Y(s)-Z_Y(1-\eta_0)|>6\varepsilon\Bigr)\le C_{\mathsf q}e^{-A_0(\eta_0)}+C(\ell_R^{-c}+\ell_R^{-2})+C(\log R)^{-c},
+\]
+and the right side tends to $0$ as $\eta_0\to0$ and then $R\to\infty$.
+
+\emph{Step 3.} Every pair with $|s-s'|\le\delta\le w\eta_0/4$ lies in $[0,1-\eta_0/2]$ or in $[1-\eta_0,1]$; in the second case $|Z_Y(s)-Z_Y(s')|\le2\sup_{[1-\eta_0,1]}|Z_Y-Z_Y(1-\eta_0)|$. Choose $\eta_0$ small, then $R$ large, then $\delta$ small.
+\end{proof}
+
+\section{Finite-dimensional laws and the invariance principle on octaves}\label{sec:fidi}
+\subsection{The endpoint}
+\begin{lemma}[Clock law on an invariant set]\label{lem:inv-endpoint}
+Let $A$ be invariant above $R_0$, and suppose that every member of $A$ enters $[1,R_0]$. For every $u\in\R$, with $\theta_Y=u/(\sigma_J\sqrt{\log Y})$,
+\[
+ \E\bigl[\ind_A(W_Y)\,e^{i\theta_Y(J_{R_0}(W_Y)-\log Y/d)}\bigr]\longrightarrow\dens(A)\,e^{-u^2/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+For real $y$ put $F_y(\theta)=\E[\ind_A(W_y)e^{i\theta(J_{R_0}(W_y)-\log y/d)}]$. Let $x\ge R_0$ and $y\in\{x^\alpha,x^{\alpha^2}\}$. Members of $A$ pass below $x$, so Lemma~\ref{lem:landing} gives $F_y(\theta)=Q_{y,x}(\theta,g_x)$ with the landing test $g_x(P)=\ind_A(\widehat E(P))e^{i\theta(J_{R_0}(P)-\log x/d)}$, with $g_x(P)=0$ when $\widehat E(P)\notin A$. Input~\ref{in:timed} at the two sources $x^\alpha,x^{\alpha^2}$, multiplied and subtracted as in the proof of Proposition~\ref{prop:transport}, gives
+\[
+ F_{x^{\alpha^2}}(\theta)=e^{-\sigma_J^2\theta^2(\alpha^2-\alpha)\log x/2}F_{x^\alpha}(\theta)+O((\log x)^{-c})\qquad(|\theta|\le\Theta(\log x)^{-1/2}).
+\]
+Fix a large $N\ge R_0$. Descend through $Y_i=Y^{\alpha^{-i}}$ to the first $b_N=Y_k$ in $[N^\alpha,N^{\alpha^2})$; every threshold used is at least $N$, the errors form a geometric series, and the multipliers are at most one. Thus
+\[
+ F_Y(\theta_Y)=e^{-u^2(1-\log b_N/\log Y)/2}F_{b_N}(\theta_Y)+O_u((\log N)^{-c}).
+\]
+For fixed $N$ the source $W_{b_N}$ ranges over a finite set on which $J_{R_0}$ is finite on $A$, so $F_{b_N}(\theta_Y)-\Pp(W_{b_N}\in A)\to0$ as $Y\to\infty$, while $\log b_N/\log Y\to0$. By Lemma~\ref{lem:densities}(b), $\Pp(W_{b_N}\in A)\to\dens(A)$ as $N\to\infty$, uniformly over the possible $b_N$. Let $Y\to\infty$, then $N\to\infty$.
+\end{proof}
+
+From now on $\zeta$ is a fixed terminal label, with values in $\mathcal S$ and invariant above $R_0$; the constant label gives the statements used for Theorem~\ref{thm:main}.
+
+\begin{corollary}[Time to the minimum on octaves]\label{cor:endpoint}
+For every $r\ge1$, $\mathsf k\in\mathcal S$ and $u\in\R$, $\E[\ind\{m(W_Y)=r,\zeta(W_Y)=\mathsf k\}e^{i\theta_Y(J_*(W_Y)-\log Y/d)}]\to p_{r,\mathsf k}e^{-u^2/2}$.
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{lem:inv-endpoint} to the cell $A=\{m=r,\zeta=\mathsf k\}$, which is invariant above $R'=\max(r,R_0)$ with all members entering $[1,R']$ (Corollary~\ref{cor:labelled}). On $A$, \eqref{eq:split-min} gives $0\le J_*-J_{R'}\le G(R'):=\max_{v\le R'\text{ odd}}J_*(v)$, and $|\theta_Y|G(R')\to0$, so $J_{R'}$ may be replaced by $J_*$.
+\end{proof}
+
+\subsection{One induction}
+The induction iterates Theorem~\ref{thm:indep}, carrying the final landing point as a factor.
+
+\begin{proposition}[Clock induction in factorized form]\label{prop:factored}
+Fix exponents $1>e_1>\cdots>e_q>e_*>0$ $(q\ge0)$, put $x_a=Y^{e_a}$, and let $|\theta_a|\le K/\sqrt{\log Y}$ for $a\in\{1,\ldots,q,*\}$. For a landing test $|g|\le1$ let
+\begin{gather*}
+ \mathcal J_Y(g)=\E\Bigl[\exp\Bigl(i\sum_a\theta_a\bigl(J_{x_a}(W_Y)-\log(Y/x_a)/d\bigr)\Bigr)g(\Pass_{x_*}(W_Y));\,J_{x_*}(W_Y)<\infty\Bigr],\\
+ \Gamma=\sum_{a,c}\theta_a\theta_c\log\frac Y{\max(x_a,x_c)}.
+\end{gather*}
+Then $\mathcal J_Y(g)=e^{-\sigma_J^2\Gamma/2}H_{x_*}(g)+o(1)$ as $Y\to\infty$, uniformly in the $\theta_a$ and in $g$.
+\end{proposition}
+
+\begin{proof}
+Induction on $q$. For $q=0$, $\mathcal J_Y(g)=Q_{Y,x_*}(\theta_*,g)$, and Theorem~\ref{thm:indep} applies. For $q\ge1$, let $\bar\theta=\sum_a\theta_a$ over all indices, $\bar\theta'=\bar\theta-\theta_1$, and put $G(v)=\exp(i\sum_{a\ne1}\theta_a(J_{x_a}(v)-\log(x_1/x_a)/d))g(\Pass_{x_*}(v))$ on $\{J_{x_*}(v)<\infty\}$ and $G=0$ otherwise. By \eqref{eq:split}, $\mathcal J_Y(g)=Q_{Y,x_1}(\bar\theta,G)$, and Theorem~\ref{thm:indep} at the exponent $e_1$ gives $\mathcal J_Y(g)=e^{-\sigma_J^2\bar\theta^2\log(Y/x_1)/2}H_{x_1}(G)+o(1)$. Let $b=x_1^\alpha$. The future transform $K_b=Q_{b,x_1}(\bar\theta',G)$ is the quantity $\mathcal J_b(g)$ for the source $b$, the $q-1$ thresholds $x_2,\ldots,x_q,x_*$, and the same frequencies; relative to $b$ these thresholds have the fixed exponents $e_a/(\alpha e_1)<1/\alpha$, so Appendix~\ref{app:alpha} is not needed for them, and $|\theta_a|\le K\sqrt\alpha/\sqrt{\log b}$. So the induction hypothesis gives $K_b=e^{-\sigma_J^2\Gamma_b/2}H_{x_*}(g)+o(1)$, with $\Gamma_b=\sum_{a,c\ne1}\theta_a\theta_c\log(b/\max(x_a,x_c))$. On the other hand, the threshold $x_1=b^{1/\alpha}$ has the fixed exponent $1/\alpha$ relative to $b$, so Theorem~\ref{thm:indep} gives $K_b=e^{-\sigma_J^2\bar\theta'^2\log(b/x_1)/2}H_{x_1}(G)+o(1)$, and the Gaussian factor is at least $e^{-\sigma_J^2q^2K^2(\alpha-1)e_1/2}$, a positive constant. Hence
+\[
+ H_{x_1}(G)=\exp\Bigl(-\frac{\sigma_J^2}2\sum_{a,c\ne1}\theta_a\theta_c\log\frac{x_1}{\max(x_a,x_c)}\Bigr)H_{x_*}(g)+o(1).
+\]
+Finally $\bar\theta^2\log(Y/x_1)+\sum_{a,c\ne1}\theta_a\theta_c\log(x_1/\max(x_a,x_c))=\Gamma$, since every pair involving the index $1$ has maximum $x_1$.
+\end{proof}
+
+The proof divides only by a fixed Gaussian constant, never by $H_{x_*}(g)$ or by a minimum-cell mass, and Appendix~\ref{app:alpha} enters only at the first threshold, when its exponent exceeds $1/\alpha$.
+
+\begin{proposition}[Finite-dimensional laws]\label{prop:fidi}
+Let $q\ge0$, $0<s_1<\cdots<s_q<1$, $s_{q+1}=1$, $u_1,\ldots,u_{q+1}\in\R$, $r\ge1$ and $\mathsf k\in\mathcal S$. Then
+\begin{equation}\label{eq:fidi}
+ \E\Bigl[\ind\{m(W_Y)=r,\zeta(W_Y)=\mathsf k\}\exp\Bigl(i\sum_{a=1}^{q+1}u_aZ_Y(s_a)\Bigr)\Bigr]
+ \longrightarrow p_{r,\mathsf k}\exp\Bigl(-\frac12\sum_{a,c=1}^{q+1}u_au_c\min(s_a,s_c)\Bigr).
+\end{equation}
+Consequently
+\[
+ \bigl(Z_Y(s_1),\ldots,Z_Y(s_q),Z_Y(1),m(W_Y),\zeta(W_Y)\bigr)\Longrightarrow\bigl(\mathbf B(s_1),\ldots,\mathbf B(s_q),\mathbf B(1),M,\zeta_\infty\bigr),
+\]
+with $(M,\zeta_\infty)$ independent of $\mathbf B$ and $\Pp(M=r,\zeta_\infty=\mathsf k)=p_{r,\mathsf k}$.
+\end{proposition}
+
+\begin{proof}
+For $q=0$, \eqref{eq:fidi} is Corollary~\ref{cor:endpoint}. Let $q\ge1$ and $L=\log Y$; put $x_a=Y^{1-s_a}$ and $\theta_a=u_a/(\sigma_J\sqrt L)$, let $x_*=x_q$, $b=x_*^\alpha$, $R'=\max(r,R_0)$, let $\widehat E$ be the map of Lemma~\ref{lem:landing} with $R'$ in place of $R_0$, and define the landing test
+\[
+ g(v)=\ind\{m(v)=r,\ \zeta(\widehat E(v))=\mathsf k\}\,e^{i\theta_{q+1}(J_*(v)-\log x_*/d)}.
+\]
+For large $Y$ every $x_a$ exceeds $R'$. By the minimum rule after \eqref{eq:split-min} and Lemma~\ref{lem:landing}, applied to the set $\{\zeta=\mathsf k\}$, which is invariant above $R'$, $\{m(W_Y)=r,\zeta(W_Y)=\mathsf k\}=\{J_{x_*}(W_Y)<\infty,\ m(P)=r,\ \zeta(\widehat E(P))=\mathsf k\}$ with $P=\Pass_{x_*}(W_Y)$; on this event every clock in \eqref{eq:fidi} is a passage time, $s_aL/d=\log(Y/x_a)/d$, and by \eqref{eq:split-min}
+\[
+ J_*(W_Y)-\frac Ld=\Bigl[J_{x_*}(W_Y)-\frac{\log(Y/x_*)}d\Bigr]+\Bigl[J_*(\Pass_{x_*}(W_Y))-\frac{\log x_*}d\Bigr].
+\]
+So the left side of \eqref{eq:fidi} is exactly $\mathcal J_Y(g)$ of Proposition~\ref{prop:factored}, with the thresholds $x_1,\ldots,x_{q-1}$, the final threshold $x_*$, the frequencies $\theta_1,\ldots,\theta_{q-1}$, and the frequency $\theta_q+\theta_{q+1}$ at $x_*$. Since $\log(Y/\max(x_a,x_c))=\min(s_a,s_c)L$, Proposition~\ref{prop:factored} gives
+\[
+ \mathcal J_Y(g)=\exp\Bigl(-\frac12\sum_{a,c\le q}u'_au'_c\min(s_a,s_c)\Bigr)H_{x_*}(g)+o(1),\qquad u'_a=u_a\ (a<q),\quad u'_q=u_q+u_{q+1}.
+\]
+\emph{Identification of $H_{x_*}(g)$.} The source $W_b$ exceeds $x_*\ge R'$, so the same splitting gives $\E[\ind\{m(W_b)=r,\zeta(W_b)=\mathsf k\}e^{i\theta_{q+1}(J_*(W_b)-\log b/d)}]=Q_{b,x_*}(\theta_{q+1},g)$. Here $\theta_{q+1}=u'/(\sigma_J\sqrt{\log b})$ with $u'=u_{q+1}\sqrt{\alpha(1-s_q)}$ fixed, so Corollary~\ref{cor:endpoint} at the source $b$ gives the limit $p_{r,\mathsf k}e^{-u_{q+1}^2\alpha(1-s_q)/2}$. On the other hand, $x_*$ has the fixed exponent $1/\alpha$ relative to $b$, and Theorem~\ref{thm:indep} gives $Q_{b,x_*}(\theta_{q+1},g)=e^{-u_{q+1}^2(\alpha-1)(1-s_q)/2}H_{x_*}(g)+o(1)$. The Gaussian factor is a fixed positive constant, so
+\[
+ H_{x_*}(g)\longrightarrow p_{r,\mathsf k}\,e^{-u_{q+1}^2(1-s_q)/2}.
+\]
+\emph{Covariance.} In $\sum_{a,c\le q}u'_au'_c\min(s_a,s_c)+u_{q+1}^2(1-s_q)$ the terms that contain $u_{q+1}$ are
+\[
+ 2u_{q+1}\sum_{a\le q}u_as_a+u_{q+1}^2s_q+u_{q+1}^2(1-s_q),
+\]
+because $\min(s_a,s_q)=s_a$ for $a\le q$. Since also $\min(s_a,s_{q+1})=s_a$, the sum equals $\sum_{a,c\le q+1}u_au_c\min(s_a,s_c)$. This proves \eqref{eq:fidi}.
+
+\emph{Weak convergence.} For fixed $(r,\mathsf k)$ the laws of $(Z_Y(s_a))_{a\le q+1}$ restricted to $\{m(W_Y)=r,\zeta(W_Y)=\mathsf k\}$ are subprobability measures; by \eqref{eq:fidi} their masses (at $u=0$) tend to $p_{r,\mathsf k}$ and their characteristic functions converge to $p_{r,\mathsf k}$ times that of $(\mathbf B(s_a))_a$, so they converge weakly by L\'evy's theorem. For each $r$ only finitely many cells are nonempty (Corollary~\ref{cor:labelled}); summing over them and over $r\le R$, and using Lemma~\ref{lem:densities}(a), gives the joint statement.
+\end{proof}
+
+\subsection{The invariance principle on octaves}
+\begin{theorem}\label{thm:octave}
+$(Z_Y,m(W_Y),\zeta(W_Y))\Rightarrow(\mathbf B,M,\zeta_\infty)$ in $\ell^\infty[0,1]\times\N\times\mathcal S$ with the uniform topology on the first factor, where $(M,\zeta_\infty)$ is independent of $\mathbf B$ and $\Pp(M=r,\zeta_\infty=\mathsf k)=p_{r,\mathsf k}$.
+\end{theorem}
+
+\begin{proof}
+Fix an injection $\mathsf j:\N\times\mathcal S\to\N$ and put $\mathsf m_Y=\mathsf j(m(W_Y),\zeta(W_Y))$. Index the pair by $T=[0,1]\cup\{\dagger\}$, putting $X_Y(s)=Z_Y(s)$ for $s\in[0,1]$ and $X_Y(\dagger)=\mathsf m_Y$, and give $T$ the semimetric $\rho(s,t)=|s-t|$ on $[0,1]$ and $\rho(\dagger,s)=2$; then $(T,\rho)$ is totally bounded, and $\ell^\infty(T)$ is $\ell^\infty[0,1]\times\R$ with the maximum norm. Each coordinate $X_Y(t)$ is asymptotically tight: $Z_Y(0)\to0$ in probability by Proposition~\ref{prop:tight}, $Z_Y(s)$ converges in law for $s>0$ by Proposition~\ref{prop:fidi}, and $\mathsf m_Y$ converges in law by Corollary~\ref{cor:labelled}. Pairs at $\rho$-distance less than $1$ lie in $[0,1]$, so Proposition~\ref{prop:tight} says that $X_Y$ is asymptotically uniformly $\rho$-equicontinuous in probability. By \cite[Theorem 1.5.7]{vdVW}, $X_Y$ is asymptotically tight; by Proposition~\ref{prop:fidi} its finite-dimensional laws converge to those of $(\mathbf B,\mathsf j(M,\zeta_\infty))$; so by \cite[Theorem 1.5.4]{vdVW} it converges weakly to a tight Borel limit with these marginals, whose paths on $[0,1]$ may be taken uniformly continuous \cite[Addendum 1.5.8]{vdVW}. A tight Borel law on $\ell^\infty(T)$ is determined by its finite-dimensional marginals \cite[Lemma 1.5.3]{vdVW}, so the limit is $(\mathbf B,\mathsf j(M,\zeta_\infty))$. Since $\mathsf m_Y$ takes integer values, every bounded continuous function $F$ on $\ell^\infty[0,1]\times\N\times\mathcal S$ gives the bounded continuous function $(z,k)\mapsto F(z,\mathsf j^{-1}(k))$ on $\ell^\infty[0,1]\times\mathsf j(\N\times\mathcal S)$, which extends by $0$ to $\ell^\infty[0,1]\times\N$ and then, by linear interpolation in the second variable, to $\ell^\infty[0,1]\times\R$; this gives the claim.
+\end{proof}
+
+\section{All integers, the shortcut clock, and the height process}\label{sec:transfer}
+\subsection{The shortcut clock}
+\begin{lemma}[Clock dictionary]\label{lem:dictionary}
+Let $v$ be odd, $x\ge1$, $v>x$ and $J=J_x(v)<\infty$. Then the first shortcut time $\tau^T_{\le x}(v)$ with $T^k(v)\le x$ satisfies
+\[
+ 0\le\tau^T_{\le x}(v)-J\log_23-\log_2(v/x)\le1+\log_2(J+1).
+\]
+Moreover $\tau_*(v)=J_*(v)\log_23+\log_2(v/m(v))+R_*(v)$ with $0\le R_*(v)\le\log_2(J_*(v)+1)$. For the ordinary map, add $J$, respectively $J_*(v)$.
+\end{lemma}
+
+\begin{proof}
+A Syracuse step from an odd $u$ with valuation $a$ visits the shortcut values $2^{a-1}S(u)$, \dots, $2S(u)$, $S(u)$, all at least $S(u)$. Hence the first shortcut value at most $x$ occurs in the $J$-th Syracuse step, at the value $2^{i^*}P$ with $P=\Pass_x(v)$ and $i^*=\lfloor\log_2(x/P)\rfloor$; note that $i^*<a_J$, because $2^{a_J-1}P=(3S^{J-1}(v)+1)/2>x$. Therefore $\tau^T_{\le x}(v)=a_1+\cdots+a_J-i^*$. By \eqref{eq:product},
+\[
+ a_1+\cdots+a_J=\log_2v+J\log_23-\log_2P+\epsilon_J,\qquad\epsilon_J=\log_2\prod_{i<J}\Bigl(1+\frac1{3S^i(v)}\Bigr).
+\]
+The values $S^i(v)$, $i<J$, are distinct, since a repetition would trap the orbit above $x$; so $0\le\epsilon_J\le\log_2(J+1)$ by the argument of \cite[Lemma 8.1]{L}, which bounds this product for any $J$ distinct positive integers. Finally $0\le\log_2(x/P)-i^*<1$. The minimum is odd, so it is first attained at the end of a Syracuse step, and the same computation applies with $P=m(v)$, $i^*=0$ and $\epsilon_{J_*(v)}=R_*(v)$: the states before $J_*(v)$ are distinct, since a repetition would make the orbit periodic and attain its minimum before the repetition. Each Syracuse step has one more ordinary step than shortcut steps.
+\end{proof}
+
+Since $(\log_23)/d+1/\log2=2/d=\mu$ and $(\log_23)^2\sigma_J^2=\sigma^2$, Lemma~\ref{lem:dictionary} and Proposition~\ref{prop:tight} give, on octaves,
+\begin{equation}\label{eq:shortcut-octave}
+ \sup_{0\le s\le1}\left|\frac{\min(\tau^T_{\le Y^{1-s}}(W_Y),\tau_*(W_Y))-\mu sL}{\sigma\sqrt L}-Z_Y(s)\right|\longrightarrow0\quad\text{in probability}.
+\end{equation}
+Indeed, on $G_R$ and for $Y^{1-s}\ge R$ the error is $O(\log(J_*(W_Y)+1)/\sqrt L)+O(L^{-1/2})$, and $J_*(W_Y)=O_P(L)$ by Corollary~\ref{cor:endpoint}; below $R$ both processes move by $O_R(L^{-1/2})$.
+
+\subsection{Natural density}
+\begin{lemma}[Octaves and powers of two]\label{lem:octave-laws}
+Let $\Psi$ map the positive integers to a metric space and let $\vartheta$ be a tight Borel probability measure on it. If $\Psi(2^e W_Y)\Rightarrow\vartheta$ as $Y\to\infty$ for every fixed $e\ge0$, then $\Psi(N_X)\Rightarrow\vartheta$.
+\end{lemma}
+
+\begin{proof}
+By the portmanteau theorem \cite[Theorem 1.3.4]{vdVW} it suffices to take $F$ bounded and Lipschitz. Write $n=2^e v$ with $v$ odd and split the odd $v<X/2^e$ into the octaves $[X/2^{e+j+1},X/2^{e+j})$. Each octave holds a proportion $2^{-e-j-2}+O(1/X)$ of $[1,X]$, and on it the average of $F(\Psi(2^e v))$ is $\E F(\Psi(2^e W_y))$ with $y=X/2^{e+j+1}$. The pairs with $e+j>m$ carry total weight at most $\sum_{t>m}(t+1)2^{-t-2}+o_X(1)=(m+3)2^{-m-2}+o_X(1)$, the error coming from integer endpoints. For fixed $m$ the finitely many remaining averages converge to $\int F\,d\vartheta$, and $\sum_{e,j\ge0}2^{-e-j-2}=1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} and Theorem~\ref{thm:terminal}(a)]
+We prove $(\widehat Z_{N_X},m(N_X),\zeta(N_X))\Rightarrow(\mathbf B,M,\zeta_\infty)$ for the terminal label $\zeta$ fixed in Section~\ref{sec:fidi}, with the limit of Theorem~\ref{thm:octave}; the constant label gives Theorem~\ref{thm:main}, and the densities $p_{r,\mathsf k}$ are those of Corollary~\ref{cor:labelled}. Let $\Psi(n)=(\widehat Z_n,m(n),\zeta(n))$. Fix $e\ge0$ and let $n=2^e v$ with $v=W_Y$. The shortcut orbit of $n$ halves $e$ times and then follows $v$, so $\tau_*(n)=e+\tau_*(v)$ and $m(n)=m(v)$; and $\zeta(n)=\zeta(v)$ once $v>R_0$, because $C(2u)=u$. Define $s'$ by $n^{1-s}=Y^{1-s'}$; then $s'-s=-(1-s)\log(n/Y)/L\in[-(e+1)/L,0]$, and $s\log n-s'L=\log(n/Y)\in[0,(e+1)\log2)$. Write $\widehat Z^{\rm oct}_Y$ for the process in \eqref{eq:shortcut-octave}.
+
+If $s'>0$, then $n^{1-s}<Y\le v$, so $\tau_n(s)=e+\min(\tau^T_{\le Y^{1-s'}}(v),\tau_*(v))$ and, exactly,
+\[
+ \widehat Z_n(s)-\sqrt{\tfrac L{\log n}}\,\widehat Z^{\rm oct}_Y(s')=\frac{e-\mu\log(n/Y)}{\sigma\sqrt{\log n}}=O\Bigl(\frac{e+1}{\sqrt L}\Bigr).
+\]
+If $s'\le0$, then $s\le(e+1)/L$, the threshold $n^{1-s}$ is at least $Y$, and
+\[
+ 0\le\tau_n(s)\le e+\min\bigl(\tau^T_{\le Y}(W_Y),\tau_*(W_Y)\bigr),\qquad0\le\mu s\log n\le2\mu(e+1),
+\]
+for large $Y$, where $\min(\tau^T_{\le Y}(W_Y),\tau_*(W_Y))=\sigma\sqrt L\,\widehat Z^{\rm oct}_Y(0)=o_P(\sqrt L)$ by \eqref{eq:shortcut-octave} and $Z_Y(0)\to0$ (Proposition~\ref{prop:tight}); so $\sup_{s'\le0}|\widehat Z_n(s)|\to0$ in probability, and $\widehat Z^{\rm oct}_Y(0)\to0$ in probability. Since $|s'_+-s|\le(e+1)/L$ with $s'_+=\max(s',0)$, and $\sqrt{L/\log n}\to1$,
+\[
+ \sup_s\bigl|\widehat Z_n(s)-\widehat Z^{\rm oct}_Y(s)\bigr|\le\varpi\bigl(\widehat Z^{\rm oct}_Y,(e+1)/L\bigr)+o_P(1),
+\]
+which tends to $0$ in probability by \eqref{eq:shortcut-octave} and Proposition~\ref{prop:tight}. By Theorem~\ref{thm:octave} and \eqref{eq:shortcut-octave}, $\Psi(2^eW_Y)\Rightarrow(\mathbf B,M,\zeta_\infty)$ for each fixed $e$. Lemma~\ref{lem:octave-laws}, which truncates the dyadic decomposition at $e+j\le m$ and bounds the remaining weight by $(m+3)2^{-m-2}$, transfers this to $N_X$.
+\end{proof}
+
+\begin{remark}[Jumps and continuous versions]\label{rem:jumps}
+For $\delta>0$ the modulus $\varpi(\cdot,\delta)$ is $2$-Lipschitz on $\ell^\infty[0,1]$, and $\varpi(\mathbf B,\delta)\to0$ almost surely as $\delta\to0$. So Theorem~\ref{thm:main} and the portmanteau theorem give $\lim_{\delta\to0}\limsup_X\Pp(\varpi(\widehat Z_{N_X},\delta)\ge\varepsilon)=0$ for every $\varepsilon>0$. Every jump of $\widehat Z_n$, including a right jump at $s=0$, is at most $\varpi(\widehat Z_n,\delta)$ for every $\delta>0$; hence the largest jump of $\widehat Z_{N_X}$ tends to $0$ in probability. Now let $\delta_n\to0$, and let $\widetilde Z_n$ be the continuous function that agrees with $\widehat Z_n$ at the points $\min(k\delta_n,1)$, $k\ge0$, and is linear between consecutive ones. Each value $\widetilde Z_n(s)$ is a convex combination of two values of $\widehat Z_n$ at points within $\delta_n$ of $s$, so $\norm{\widetilde Z_n-\widehat Z_n}_\infty\le\varpi(\widehat Z_n,\delta_n)$; since $N_X\to\infty$ in probability, $\delta_{N_X}\le\delta$ with probability tending to $1$ for each fixed $\delta>0$, and so $\varpi(\widehat Z_{N_X},\delta_{N_X})\to0$ in probability. Hence $(\widetilde Z_{N_X},m(N_X))\Rightarrow(\mathbf B,M)$ in $C[0,1]\times\N$.
+\end{remark}
+
+\begin{remark}[Perturbed thresholds]\label{rem:perturb}
+Let $c_n(s)>0$ for $n\ge2$ and $0\le s<1$, with $\varepsilon_n=\sup_s|\log c_n(s)|/\log n=o(1/\sqrt{\log n})$; for instance $c_n(s)=c$, or $c_n(s)=(\log n)^A$, or the factor that turns ``$\le n^{1-s}$'' into ``$<n^{1-s}$'' for integer values. Let $\widehat Z^c_n$ be defined as $\widehat Z_n$, with centering $\mu s\log n$, but with the threshold $n^{1-s}$ replaced by $c_n(s)n^{1-s}$ for $s<1$. Extending $\tau_n(s)$ to real $s$ by the same formula gives $\tau_n(s)=0$ for $s\le0$ and $\tau_n(s)=\tau_*(n)$ for $s\ge1$, so the new clock at $s$ is $\tau_n(\pi(s-\log c_n(s)/\log n))$, where $\pi$ is the projection of $\R$ onto $[0,1]$. Hence $\norm{\widehat Z^c_n-\widehat Z_n}_\infty\le\varpi(\widehat Z_n,\varepsilon_n)+(\mu/\sigma)\varepsilon_n\sqrt{\log n}$, which tends to $0$ in probability under $N_X$ by Remark~\ref{rem:jumps}. So Theorems~\ref{thm:main}, \ref{thm:AP} and~\ref{thm:terminal} and Corollary~\ref{cor:shape}(a) hold for $\widehat Z^c$.
+\end{remark}
+
+\begin{remark}[Logarithmic density]\label{rem:logdens}
+Let $\vartheta$ be the limit law, given by Theorem~\ref{thm:main} or~\ref{thm:terminal}, of $\Psi(N_X)$, where $\Psi(n)$ is one of $(\widehat Z_n,m(n))$, $(\widehat Z_n,m(n),\zeta(n))$ and $(\widehat Z_n,m(n),R_*(n))$. For bounded continuous $F$, the sum $A(X)=\sum_{2\le n\le X}F(\Psi(n))$ is $X\int F\,d\vartheta+o(X)$, and partial summation gives
+\[
+ \sum_{2\le n\le X}\frac{F(\Psi(n))}n=\frac{A(X)}X+\int_2^X\frac{A(u)}{u^2}\,du=\log X\int F\,d\vartheta+o(\log X).
+\]
+So the limit laws hold in logarithmic density; this uses no input beyond those of Theorems~\ref{thm:main} and~\ref{thm:terminal}.
+\end{remark}
+
+\begin{remark}[The ordinary clock]\label{rem:ordinary}
+For the ordinary map let $\tau^{\rm ord}_*(n)$ be the first $k$ with $C^k(n)=m(n)$, $\tau^{\rm ord}_n(s)=\min(\min\{k\ge0:C^k(n)\le n^{1-s}\},\tau^{\rm ord}_*(n))$ for $s<1$, $\tau^{\rm ord}_n(1)=\tau^{\rm ord}_*(n)$, and $\widehat Z^{\rm ord}_n(s)=(\tau^{\rm ord}_n(s)-(3/d)s\log n)/(\sigma_6\sqrt{\log n})$ with $\sigma_6^2=2(\log6)^2/d^3$. Lemma~\ref{lem:dictionary} adds $J$, respectively $J_*$, to the shortcut clock, and $(\log_26)/d+1/\log2=3/d$, $(\log_26)^2\sigma_J^2=\sigma_6^2$. With these changes the proof above gives Theorem~\ref{thm:main} for $(\widehat Z^{\rm ord}_{N_X},m(N_X))$, jointly with any terminal label, Remark~\ref{rem:jumps} applies verbatim, Section~\ref{sec:AP} gives Theorems~\ref{thm:AP} and~\ref{thm:terminal}(b) for this process (in the proof of Theorem~\ref{thm:AP}, the merged orbits reach their common value at the same ordinary time $t+j\le2t$, because they have the same number of odd steps, and $t$ is replaced by $2t$ in $s_t(n)$ and in the definition of $G_t$), and the proofs in Section~\ref{sec:invariant} give Theorem~\ref{thm:invariant} for $\tau_{\le R_0}$ and Corollary~\ref{cor:target} for $\operatorname{Pred}_C(a)$ and the first ordinary visit time $\tau^C_a$, with $(\mu,\sigma^2)$ replaced by $(3/d,\sigma_6^2)$.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:min}]
+The projection to the endpoint is continuous, so Theorem~\ref{thm:main} gives the convergence $(\widehat Z_{N_X}(1),m(N_X))\Rightarrow(\mathbf B(1),M)$. The event $\{m=r,\widehat Z(1)\le t\}$ has a boundary of limit probability zero. A change of threshold by $o(\sqrt{\log n})$ is handled by \cite[Lemma 2.1]{L}. The statement also follows from Theorem~\ref{thm:invariant} applied to the cells $\{m=r\}$ (Section~\ref{sec:invariant}).
+\end{proof}
+
+\subsection{The height process}
+Let $\ell_n(k)=\log T^k(n)$, $L_n=\log n$, $\varsigma=\tau_*(n)$, and for $0\le u\le1$
+with $k=\lfloor u\varsigma\rfloor$,
+\[
+ \mathcal K_n(u)=\frac{\ell_n(k)-(1-k/\varsigma)L_n-(k/\varsigma)\log m(n)}{(d/2)\sigma\sqrt{L_n}},\qquad
+ \mathcal D_n(u)=\frac{\ell_n(k)-L_n+kd/2}{(d/2)\sigma\sqrt{L_n}}.
+\]
+$\mathcal K_n$ is the deviation from the chord, evaluated at the step $k$, and $\mathcal D_n$ is the lag behind the average schedule; both are constant on each interval $[k/\varsigma,(k+1)/\varsigma)$. When $\varsigma=0$, that is $m(n)=n$, we set $\mathcal K_n=\mathcal D_n=0$; since $\widehat Z_{N_X}(1)$ is tight, $\tau_*(N_X)/\log N_X\to\mu$ in probability, so this happens with probability tending to $0$. The passage from the clock to the height is an inversion of the type studied by Vervaat \cite{Vervaat}.
+
+\begin{proposition}[Height process]\label{prop:height}
+$\sup_{u\in[0,1]}|\mathcal D_n(u)-\widehat Z_n(u)|$ and $\sup_{u\in[0,1]}|\mathcal K_n(u)-(\widehat Z_n(u)-u\widehat Z_n(1))|$ tend to $0$ in probability under $N_X$. Consequently
+\[
+ \bigl(\mathcal K_{N_X},\mathcal D_{N_X},\widehat Z_{N_X}(1),m(N_X)\bigr)\Longrightarrow\bigl(\mathbf B(u)-u\mathbf B(1),\ \mathbf B(u),\ \mathbf B(1),\ M\bigr)
+\]
+for the uniform topology.
+\end{proposition}
+
+\begin{proof}
+Let $r_n(k)=\min_{j\le k}\ell_n(j)$ and $c_*=(d/2)\sigma$, so that $\mu c_*=\sigma$. For $k\le\varsigma$ let $j(k)=\min\{i\le k:\ell_n(i)=r_n(k)\}$ and $s(k)=1-r_n(k)/L_n\in[0,s_m]$, where $s_m=1-\log m(n)/L_n$. Every height before $j(k)$ exceeds $r_n(k)$, so $\tau_n(s(k))=j(k)$. For $k<\varsigma$ the minimum has not been attained, so $s(k)<s_m\le1$; no height below $r_n(k)$ is reached by time $k$, so $j(k)\le k\le\tau_n(s(k)+)$, the right limit of $\tau_n$ at $s(k)$. For $k=\varsigma$, $j(k)=k$. Hence $0\le k-j(k)\le\Delta_n$, the largest jump of $\tau_n$, including a right jump at $s=0$, and since $T(m)\le2m$ for every $m\ge1$, also $0\le\ell_n(k)-r_n(k)\le(k-j(k))\log2\le\Delta_n\log2$. By Remark~\ref{rem:jumps}, $\Delta_n/\sqrt{L_n}\to0$ in probability under $N_X$.
+
+\emph{An exact identity.} Writing the lag at time $k$ as $\mathcal D(k)=(\ell_n(k)-L_n+kd/2)/(c_*\sqrt{L_n})$ and using $1/\mu=d/2$, one checks directly that
+\[
+ \mathcal D(k)=\widehat Z_n(s(k))+\frac{\ell_n(k)-r_n(k)}{c_*\sqrt{L_n}}+\frac{k-j(k)}{\sigma\sqrt{L_n}},\qquad
+ \frac{k}{\mu L_n}-s(k)=\frac{\sigma\sqrt{L_n}\,\widehat Z_n(s(k))+k-j(k)}{\mu L_n}.
+\]
+Since $\sup_s|\widehat Z_n(s)|=O_P(1)$, $\sup_{k\le\varsigma}|\mathcal D(k)-\widehat Z_n(s(k))|\to0$ and $\sup_k|k/(\mu L_n)-s(k)|=O_P(L_n^{-1/2})$ in probability.
+
+\emph{Time change.} $\mathcal D_n(u)=\mathcal D(\lfloor u\varsigma\rfloor)$, and $\lfloor u\varsigma\rfloor/(\mu L_n)=u+u\sigma\,\widehat Z_n(1)/(\mu\sqrt{L_n})+O(L_n^{-1})$ differs from $u$ by $O_P(L_n^{-1/2})$ uniformly. Since $s(k)\le1$, the modulus of $\widehat Z_n$ at mesh $O_P(L_n^{-1/2})$ gives $\sup_u|\mathcal D_n(u)-\widehat Z_n(u)|\to0$. Finally $\varsigma d/2=L_n+c_*\sqrt{L_n}\,\widehat Z_n(1)$ exactly, so with $k=\lfloor u\varsigma\rfloor$, $kd/2=(k/\varsigma)(L_n+c_*\sqrt{L_n}\,\widehat Z_n(1))$ and
+\[
+ \mathcal K_n(u)=\mathcal D_n(u)-\frac k\varsigma\Bigl(\widehat Z_n(1)+\frac{\log m(n)}{c_*\sqrt{L_n}}\Bigr),\qquad\Bigl|\frac k\varsigma-u\Bigr|\le\frac1\varsigma;
+\]
+since $m(N_X)$ is tight, $\sup_u|\mathcal K_n(u)-(\widehat Z_n(u)-u\widehat Z_n(1))|\to0$ in probability. The joint limit follows from Theorem~\ref{thm:main} by continuous mapping.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:shape}]
+(a) $\tau_n(\frac12)-\tau_*(n)/2=\sigma\sqrt{L_n}(\widehat Z_n(\frac12)-\frac12\widehat Z_n(1))$, and Theorem~\ref{thm:main} with continuous mapping gives the joint limit $(\mathbf B(\frac12)-\frac12\mathbf B(1),\mathbf B(1),M)$; the first component is $N(0,\frac14)$, uncorrelated with $\mathbf B(1)$ and hence independent of it, and $M$ is independent of $\mathbf B$. The same continuous-mapping argument, with $M$ carried along, gives the joint statements for (b)--(d). For (b)--(d) we use Proposition~\ref{prop:height}. (b) $\ell_n(k)$ exceeds the chord at time $k$ exactly when $\mathcal K_n(k/\varsigma)>0$, and $\mathcal K_n$ is constant on $[k/\varsigma,(k+1)/\varsigma)$; so the fraction equals the Lebesgue measure of $\{u:\mathcal K_n(u)>0\}$. This functional is continuous at every continuous path whose zero set is Lebesgue-null, which holds almost surely for the Brownian bridge, and by L\'evy's theorem the time a Brownian bridge spends above zero is uniform on $[0,1]$. (c) Likewise with $\mathcal D_n$ and $\mathbf B$; the time Brownian motion on $[0,1]$ spends above zero has the arcsine law. Since $\mathcal D_n$ is constant on the intervals $[k/\varsigma,(k+1)/\varsigma)$, $k^*/\varsigma$ is the left end of the first interval on which $\mathcal D_n$ attains its supremum; the location of the maximum of Brownian motion on $[0,1]$ is almost surely unique and has the arcsine law, and the first argmax is continuous at paths with a unique maximum. (d) $\sup_{[0,1]}\mathbf B$ has the law of $|\mathbf B(1)|$.
+\end{proof}
+
+\subsection{A numerical illustration}\label{sec:numerics}
+For $n$ uniform in $[2^{1000},2^{1001})$ ($4000$ starts, iterated to the first attainment of the minimum; every orbit reached $1$), the empirical values of the statistics in Corollary~\ref{cor:shape}, with their limits in parentheses, were: $\Var\widehat Z(1)=0.9912$ $(1)$; $\Var[\widehat Z(\frac12)-\frac12\widehat Z(1)]=0.2516$ $(\frac14)$, with correlation $-0.0234$ $(0)$ with $\widehat Z(1)$; chord fraction mean $0.5365$ $(\frac12)$ and variance $0.0819$ $(\frac1{12})$; behind-schedule fraction mean $0.5006$ $(\frac12)$ and variance $0.1254$ $(\frac18)$; $\Pp(\text{maximal lag}\le1)=0.6825$ $(0.6827)$. The chord-fraction mean carries a finite-size bias, which the i.i.d.\ random walk shows as well. For the map $3x-1$, $30000$ starts in $[2^{200},2^{201})$, all of which fell into its three known cycles, gave normalized times to the minimum with means $-0.18$, $-0.18$, $-0.17$ and variances $0.98$, $0.95$, $0.97$ in the three basins: equal within sampling error. These computations illustrate the theorems and are not used in any proof.
+
+\begin{remark}[The map $3x-1$]\label{rem:twins}
+For $T_{-1}(n)=n/2$ or $(3n-1)/2$, which maps positive integers to positive integers, Theorem~\ref{thm:main} would make fate independence a statement about several fates. Terras exactness, the window lemma, Lemma~\ref{lem:walk}, tightness and Proposition~\ref{prop:factored} transfer with sign changes (the correction in \eqref{eq:product} becomes negative, and \eqref{eq:B0} and Lemma~\ref{lem:landing} need $v>1$). The missing input is a $3x-1$ version of Input~\ref{in:timed}: the statement of Tao's mixing input is invariant under multiplication of the offset by the $3$-adic unit $-1$, but the passage analysis of \cite[\S5]{L} has not been redone. We do not claim Theorem~\ref{thm:main} for $T_{-1}$.
+\end{remark}
+
+\section{Every invariant set}\label{sec:invariant}
+\begin{proof}[Proof of Theorem~\ref{thm:invariant}]
+\emph{Densities.} For $R\ge R_0$ let $A_R=A\cap\{m\le R\}$. For $n>R$, $n\in A\iff C(n)\in A$, and $m(n)=\min(n,m(C(n)))$ gives $m(n)\le R\iff m(C(n))\le R$; so $A_R$ is invariant above $R$, and its members enter $[1,R]$. By Lemma~\ref{lem:densities}(b), $A_R$ has a density $d_R$, nondecreasing in $R$. The set $\{m\le R\}$ is a finite union of cells, so $A\setminus A_R$ lies in $\{m>R\}$, whose density is $\varepsilon_R=\sum_{r>R}p_r$, and $\varepsilon_R\to0$ by Corollary~\ref{cor:ML}. Hence the lower and upper densities of $A$ lie in $[d_R,d_R+\varepsilon_R]$ for every $R$, so $\dens(A)=\lim_Rd_R$ exists and $\dens(A)-d_R\le\varepsilon_R$. An orbit enters $[1,R_0]$ if and only if $m(n)\le R_0$, so $A'=A_{R_0}$, which gives the bound on $\dens(A)-\dens(A')$.
+
+\emph{Clock law.} Members of $A\setminus A'$ have $\tau^T_{\le R_0}=\infty$, so the set in the display is a subset of $A'$, to which Lemma~\ref{lem:inv-endpoint} applies. With L\'evy's theorem it gives $\Pp(W_Y\in A',\ (J_{R_0}(W_Y)-\log Y/d)/(\sigma_J\sqrt{\log Y})\le t)\to\dens(A')\Phi(t)$.
+
+\emph{Clocks.} We write $A$ for $A'$. For odd $v\in A$ with $v>R_0$, Lemma~\ref{lem:dictionary} with $x=R_0$ gives $|\tau^T_{\le R_0}(v)-J_{R_0}(v)\log_23-\log_2(v/R_0)|\le1+\log_2(J_{R_0}(v)+1)$, and the transfer of \cite[Proposition 8.2]{L} applies verbatim. For $n=2^e v$ with $v>R_0$ odd, $\tau^T_{\le R_0}(n)=e+\tau^T_{\le R_0}(v)$ and $n\in A\iff v\in A$, and \cite[Lemma 2.2]{L} gives the density statement. For the ordinary clock, $\tau_{\le R_0}(v)=\tau^T_{\le R_0}(v)+J_{R_0}(v)$, which gives the centering $(3/d)\log n$ and the variance $2(\log6)^2d^{-3}\log n$.
+\end{proof}
+
+\begin{lemma}[Ordinary and shortcut predecessors]\label{lem:predT}
+Let $a\ge1$.
+\begin{enumerate}
+\item $\operatorname{Pred}_C(a)$ and $\operatorname{Pred}_T(a)$ are invariant above $a$, and their members enter $[1,a]$.
+\item $\operatorname{Pred}_C(2a)\subseteq\operatorname{Pred}_T(a)$.
+\item If $a\not\equiv4\pmod6$, then $\operatorname{Pred}_T(a)=\operatorname{Pred}_C(a)$. If $a\equiv4\pmod6$, then $\operatorname{Pred}_T(a)=\operatorname{Pred}_C(2a)\cup\{a\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $n\ne a$, the ordinary orbit of $n$ visits $a$ if and only if that of $C(n)$ does. For the shortcut orbit and $n>a$: if $n$ is even, $T(n)=C(n)$; if $n$ is odd, the shortcut orbits of $n$ and of $C(n)=3n+1$ are $\{n\}$, respectively $\{3n+1\}$, followed by the shortcut orbit of $(3n+1)/2$, and neither $n$ nor $3n+1$ equals $a$. (b) If the ordinary orbit visits $2a$, it next visits $a$ by a halving. The shortcut orbit omits only values $3u+1$ entered from an odd $u$; it does not omit $a$, which is entered from $2a$, and if $2a=3u+1$ then $T(u)=a$. (c) If $a\not\equiv4\pmod6$, then $a$ is not of the form $3u+1$ with $u$ odd, so the shortcut orbit omits no visit to $a$. If $a\equiv4\pmod6$, the only shortcut preimage of $a$ is $2a$, because $(2a-1)/3$ is not an integer.
+\end{proof}
+
+For instance, if $a\equiv4,16\pmod{18}$ and $a\ge16$, then $a=3u+1$ with $u$ odd and $3\nmid u$, and unless $a$ lies on a cycle, $\operatorname{Pred}_C(a)$ contains the disjoint sets $\operatorname{Pred}_C(u)$ and $\operatorname{Pred}_C(2a)$, so $h_C(a)\ge h_C(u)+h_T(a)$, which exceeds $h_T(a)$ when $h_C(u)>0$ (Remark~\ref{rem:positivity}). Using $\operatorname{Pred}_C(a)$ with the shortcut clock would then be wrong.
+
+\begin{proof}[Proof of Corollary~\ref{cor:target}]
+By Lemma~\ref{lem:predT}(a), Theorem~\ref{thm:invariant} applies with $R_0=a$ to $\operatorname{Pred}_C(a)$ with the ordinary entrance clock, and to $\operatorname{Pred}_T(a)$ with the shortcut entrance clock. In either case the first value $w$ of the orbit in $[1,a]$ occurs no later than the first visit to $a$, so $w$ lies in the same predecessor set, and $\tau_a(n)=\tau_{\le a}(n)+\tau_a(w)$ with $\tau_a(w)\le G_a=\max\{\tau_a(w'):w'\le a\text{ in the set}\}<\infty$. A bounded change of clock does not affect a $\sqrt{\log n}$-scaled law \cite[Lemma 2.1]{L}. If $3\mid a$, then $a\not\equiv4\pmod6$ and $a\ne3u+1$, so both sets equal $\{2^ka:k\ge0\}$, of density $0$. The relation between $h_T$ and $h_C$ is Lemma~\ref{lem:predT}(c).
+\end{proof}
+
+\begin{remark}[Positivity]\label{rem:positivity}
+For $3\nmid a$, $h_C(a)>0$, and hence $h_T(a)\ge h_C(2a)>0$ by Lemma~\ref{lem:predT}(b). This is positive predecessor density: Mazur \cite{MazurPred} proves it for every such $a$ in a Lean development with a written account accompanying it, and Shaik \cite{ShaikRate} also states the all-target form; the author's Lean development contains a kernel-checked adaptation of Mazur's fixed-seed construction \cite{MazurPos} to arbitrary targets. We know of no refereed proof. No result of this paper uses it.
+\end{remark}
+
+For a fate cell $A=\{m=r\}$ and $n>r$, $m(n)=r\iff m(C(n))=r$, so $A$ is invariant above $r$, and the first value of an orbit in $[1,r]$ is at least $m(n)=r$, hence equals $r$: the entrance time is exactly $\tau_*(n)$. Theorem~\ref{thm:invariant} therefore gives Corollary~\ref{cor:min} cell by cell, and summing over $r\le R$ and letting $R\to\infty$ gives the unconditional half-density statement.
+
+\section{Arithmetic progressions and the terminal residue}\label{sec:AP}
+\begin{proof}[Proof of Theorem~\ref{thm:terminal}(b)]
+Fix $N$, let $w_N$ be the first-entrance label of Section~\ref{sec:indep}, a terminal label with $R_0=N$, and put $\rho_N(n)=R_*(w_N(n))$ if $m(n)\le N$ and $\rho_N(n)=0$ otherwise. Let $m(n)\le N$ and $w=w_N(n)$. The values of the ordinary orbit before $w$ exceed $N\ge m(n)$, so the minimum is first attained at or after $w$, $m(w)=m(n)$, and $R_*(n)-R_*(w)$ is the sum of $\log_2(1+\frac1{3u})$ over the odd values $u$ before $w$. These values are distinct, since a repetition $C^i(n)=C^j(n)$ with $i<j<k$, where $C^k(n)=w$, would give $C^{k-j+i}(n)=w$; and they are odd elements, larger than $N$, of the orbit set of $n$. So $0\le R_*(n)-\rho_N(n)\le\operatorname{tail}(N)$ whenever $m(n)\le N$, by the definition of $\operatorname{tail}$. Likewise, the odd values before the minimum are distinct and at least $3$, so $0\le R_*\le\operatorname{tail}(2)$, which is finite by Input~\ref{in:OS}.
+
+Let $F$ be a function on $\ell^\infty[0,1]\times\N\times\R$ with $|F|\le1$ that is $1$-Lipschitz for the sum of the uniform, discrete and Euclidean distances, and put $\varepsilon_N=\operatorname{tail}(N)+2\sum_{r>N}p_r$. By the above and Corollary~\ref{cor:ML},
+\begin{equation}\label{eq:residue-approx}
+ \limsup_{X\to\infty}\bigl|\E F(\widehat Z_{N_X},m(N_X),R_*(N_X))-\E F(\widehat Z_{N_X},m(N_X),\rho_N(N_X))\bigr|\le\varepsilon_N.
+\end{equation}
+Part (a) for the label $w_N$ gives $\E F(\widehat Z_{N_X},m(N_X),\rho_N(N_X))\to\E F(\mathbf B,M,\varrho_N)$, where $\varrho_N$ is the corresponding function of the limit label and $(M,\varrho_N)$ is independent of $\mathbf B$. For $F$ that does not depend on its first argument, \eqref{eq:residue-approx} shows that the upper and lower limits of $\E F(m(N_X),R_*(N_X))$ differ by at most $2\varepsilon_N$, and $\varepsilon_N\to0$ by Input~\ref{in:OS} and Corollary~\ref{cor:ML}. As $m(N_X)$ is tight and $R_*$ is bounded, the laws of $(m(N_X),R_*(N_X))$ converge weakly to the law of a pair $(M,\varrho)$, which we take independent of $\mathbf B$; and $|\E f(M,\varrho_N)-\E f(M,\varrho)|\le\varepsilon_N$ for every such $f$. For general $F$, the function $f(r,\rho)=\E F(\mathbf B,r,\rho)$ is again $1$-Lipschitz and bounded by $1$, so $|\E F(\mathbf B,M,\varrho_N)-\E F(\mathbf B,M,\varrho)|\le\varepsilon_N$, and with \eqref{eq:residue-approx},
+\[
+ \limsup_{X\to\infty}\bigl|\E F(\widehat Z_{N_X},m(N_X),R_*(N_X))-\E F(\mathbf B,M,\varrho)\bigr|\le2\varepsilon_N.
+\]
+Let $N\to\infty$; the portmanteau theorem \cite[Theorem 1.3.4]{vdVW} gives the convergence. Testing with $\ind\{r=1\}f(\rho)$ identifies $\Pp(M=1,\varrho\in\cdot)$ with $\nu$, since $B=\{m=1\}$.
+\end{proof}
+
+\begin{lemma}[Shift invariance]\label{lem:shift}
+Let $\Psi$ map the positive integers to a metric space $(E,\mathsf d)$, let $\vartheta$ be a tight Borel probability measure on $E$ with $\Psi(N_X)\Rightarrow\vartheta$, and suppose that $\mathsf d(\Psi(N_X+1),\Psi(N_X))\to0$ in probability. Then $\Psi(N^{q,b}_X)\Rightarrow\vartheta$ for all integers $q\ge1$ and $b$.
+\end{lemma}
+
+\begin{proof}
+By the portmanteau theorem it suffices to take $F$ bounded by $1$ and $1$-Lipschitz. Let $I_b=\{n\in[2,X]:n\equiv b\ (q)\}$ and $E_b(X)=(\#I_b)^{-1}\sum_{n\in I_b}F(\Psi(n))$. Since $n\mapsto n+1$ maps $I_b$ onto $I_{b+1}$ up to $O(1)$ elements, and $\#I_b=X/q+O(1)$,
+\[
+ |E_{b+1}(X)-E_b(X)|\le\frac{q+o(1)}X\sum_{2\le n\le X}\min\bigl(2,\mathsf d(\Psi(n+1),\Psi(n))\bigr)+O\Bigl(\frac qX\Bigr)\longrightarrow0.
+\]
+So the $q$ averages $E_b(X)$ differ by $o(1)$, and their mean is $\E F(\Psi(N_X))+O(q/X)\to\int F\,d\vartheta$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:AP}]
+By Theorems~\ref{thm:main} and~\ref{thm:terminal} and Lemma~\ref{lem:shift}, applied to $\Psi(n)=(\widehat Z_n,m(n),\zeta(n))$ for a terminal label $\zeta$ invariant above $R_0$ (the constant label included) and to $\Psi(n)=(\widehat Z_n,m(n),R_*(n))$, with $\mathsf d$ the sum of the uniform distance, the discrete distances on $\N$ and $\mathcal S$, and the Euclidean distance, it suffices to show that $\mathsf d(\Psi(N_X+1),\Psi(N_X))\to0$ in probability. The statement with $N_X\bmod q$ follows, since $\Pp(N_X\equiv b\ (q))\to1/q$.
+
+\emph{Merger.} Fix $t\ge1$, and let $\mathcal R_t$ be the set of residues $r\in[0,2^t-2]$ such that $T^t(r)=T^t(r+1)$ and the orbits of $r$ and $r+1$ have the same number $j_r$ of odd terms among their first $t$ terms; by Input~\ref{in:gao}, $\#\mathcal R_t\ge(c_t-2^{-t})2^t$. The first $t$ parities of $r+2^tk$ are those of $r$, and $T^t(r+2^tk)=3^{j_r}k+T^t(r)$ for $k\ge0$ \cite{Terras}. Applying this to $r$ and $r+1$, which have the same slope $3^{j_r}$, shows that $T^t(n)=T^t(n+1)$ whenever $n\bmod2^t\in\mathcal R_t$; the two orbits then coincide from time $t$ on, and the two ordinary orbits reach the common value $T^t(n)$ at the same ordinary time $t+j_r\le2t$. Let $G_t$ be the set of such $n$ with $n>2^{2t}(R_0+1)$ and $m(n)\le n2^{-t}$. As $N_X\bmod2^t$ is asymptotically uniform and $m(N_X)$ is tight, $\liminf_X\Pp(N_X\in G_t)\ge c_t-2^{-t}$.
+
+\emph{Fate and labels.} Let $n\in G_t$. Since $T(u)\ge u/2$ and $C(u)\ge u/2$, the ordinary values of either orbit before the merger exceed $n2^{-2t}>R_0$, and the shortcut values of either orbit before time $t$ are at least $n2^{1-t}>m(n)$. So both minima are attained at times at least $t$, where the orbits agree; hence $m(n+1)=m(n)$ and $\tau_*(n+1)=\tau_*(n)$. Also $\zeta(n)=\zeta(T^t(n))=\zeta(n+1)$. The odd values before the minima agree except for at most $t$ values of each orbit, all at least $n2^{1-t}$, so $|R_*(n+1)-R_*(n)|\le t2^t/n$.
+
+\emph{Clocks.} Let $s_t(n)=(t+1)\log2/\log n$. If $s_t(n)\le s<1$, then $(n+1)^{1-s}\le2n^{1-s}\le n2^{-t}$, so neither orbit reaches its threshold before time $t$, and $\tau_{n+1}(s)=\tau_n(s')$ with $n^{1-s'}=(n+1)^{1-s}$; this holds also for $s=s'=1$. Here $0\le s-s'\le1/(n\log n)$ and $s\log(n+1)-s'\log n=\log(1+1/n)$, so
+\[
+ \widehat Z_{n+1}(s)=c_n\widehat Z_n(s')-\frac{\mu\log(1+1/n)}{\sigma\sqrt{\log(n+1)}},\qquad c_n=\Bigl(\frac{\log n}{\log(n+1)}\Bigr)^{1/2}.
+\]
+If $s<s_t(n)$, then $|\widehat Z_n(s)|\le\varpi(\widehat Z_n,s_t(n))$ and $|\widehat Z_{n+1}(s)|\le\varpi(\widehat Z_{n+1},s_t(n))$, since both processes vanish at $0$. As $\mu<\sigma$ and $1/(n\log n)\le s_t(n)$,
+\[
+ \norm{\widehat Z_{n+1}-\widehat Z_n}_\infty\le\varpi(\widehat Z_n,s_t(n))+\varpi(\widehat Z_{n+1},s_t(n))+(1-c_n)\norm{\widehat Z_n}_\infty+\frac1n\qquad(n\in G_t).
+\]
+The law of $N_X+1$ is within total variation $O(1/X)$ of that of $N_{X+1}$, so Remark~\ref{rem:jumps}, with $\delta_n=s_t(n)$ and $\delta_n=s_t(n-1)$, and the tightness of $\norm{\widehat Z_{N_X}}_\infty$ show that the right side tends to $0$ in probability. Hence $\limsup_X\Pp(\mathsf d(\Psi(N_X+1),\Psi(N_X))>\varepsilon)\le1-c_t+2^{-t}$ for every $\varepsilon>0$ and every $t$; let $t\to\infty$.
+\end{proof}
+
+\input{collatz-brownian-motion-md}
+
+\section*{Dependencies and formal cross-checks}
+\emph{Dependencies.} The paper depends on the preprint \cite{L}, in its version~1, through the statement of its timed passage theorem \cite[Theorem 5.3, Corollary 5.4]{L} (Input~\ref{in:timed}, used in Section~\ref{sec:md} in its relative form); the elementary \cite[Lemmas 2.1, 2.2, 6.1 and 8.1, Proposition 8.2]{L}; the proof of \cite[Lemma 5.2]{L}, which Lemma~\ref{lem:PE} and Section~\ref{sec:md} repeat with other weights; and the proof of \cite[Theorem 5.3]{L}, including \cite[Propositions 3.2 and 3.3]{L}, which Appendix~\ref{app:alpha} adapts and Section~\ref{sec:md} re-runs. The other two inputs are the coalescence of consecutive integers (Input~\ref{in:gao}), deduced in Section~\ref{sec:inputs} from the author's proof of Gao's conjecture in the preprint \cite{GaoDensity}, which rests on the pair absorption theorem of \cite{Sync}, and also Corollary~C of Said Duran's earlier preprint \cite{Duran}; and the sparsity of orbit sets proved without computation in \cite{Teeth} (Input~\ref{in:OS}); Section~\ref{sec:inputs} gives their status. No positivity of a density is used, and the argument uses no numerical computation; Section~\ref{sec:numerics} is an illustration only. Table~\ref{tab:deps} records which result uses which input.
+
+\begin{table}[ht]
+\centering\small
+\caption{Inputs used by each result; a mark means that the input is used. The second and third columns are the re-runs of the proofs of \cite[Lemma 5.2]{L} (in Lemmas~\ref{lem:PE} and~\ref{lem:md-shell}) and of \cite[Theorem 5.3]{L} (in Appendix~\ref{app:alpha}, marked A, and in Section~\ref{sec:md}, marked \S). Section~\ref{sec:md} uses Input~\ref{in:timed} in the relative form of \cite[Theorem 5.3]{L}; Corollary~\ref{cor:md-tail} also uses the bound \cite[(21)]{L}, and Appendix~\ref{app:alpha}, Input~\ref{in:gao} and Input~\ref{in:OS} are not used there. Every result also uses the elementary lemmas of \cite{L} listed above. Theorem~\ref{thm:AP} and Remark~\ref{rem:logdens} jointly with $R_*$ also use Input~\ref{in:OS}.}\label{tab:deps}
+\begin{tabular}{>{\raggedright\arraybackslash}p{6.6cm}ccccc}
+\toprule
+ & Input~\ref{in:timed} & \cite[L.\,5.2]{L} & \cite[Th.\,5.3]{L} & Input~\ref{in:gao} & Input~\ref{in:OS}\\
+\midrule
+Corollaries~\ref{cor:ML} and~\ref{cor:target}, Theorem~\ref{thm:invariant}, and Corollary~\ref{cor:min} through Theorem~\ref{thm:invariant} & $\times$ & & & & \\
+Theorem~\ref{thm:main} for $s\in[1/1001,1]$ & $\times$ & $\times$ & & & \\
+Theorem~\ref{thm:main}, Corollary~\ref{cor:shape}, Theorem~\ref{thm:terminal}(a), Remark~\ref{rem:logdens} & $\times$ & $\times$ & A & & \\
+Theorem~\ref{thm:AP} & $\times$ & $\times$ & A & $\times$ & \\
+Theorem~\ref{thm:terminal}(b) & $\times$ & $\times$ & A & & $\times$\\
+Corollaries~\ref{cor:md-landing} and~\ref{cor:md-tail} & $\times$ & & & & \\
+Section~\ref{sec:md} from Theorem~\ref{thm:md-joint} on & $\times$ & $\times$ & \S & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Formal cross-checks.} Some of these inputs and results are also formalized in Lean 4 with Mathlib: Input~\ref{in:timed} at the two endpoint sources (\nolinkurl{Collatz.GaussianSourceToShell.timedApproximation}); the existence and summation of the minimum law of Corollary~\ref{cor:ML} (\nolinkurl{Collatz.FateLaw.minLaw_spec} and \nolinkurl{Collatz.FateLaw.minLaw_hasSum}); the density clause of Theorem~\ref{thm:invariant}, by a different flux argument (\nolinkurl{Collatz.FluxDensity.hasNatDensity_of_stepInvariantAbove}); and, independently of \cite{Duran}, the uniform pair absorption estimate (\nolinkurl{Collatz.ShortcutPair.square_root_tail}), Gao's dyadic limit $\bar d_t\to1$ from which Input~\ref{in:gao} is deduced (\nolinkurl{Collatz.GaoCoalescence.dyadicProportion_tendsto_one}), and the density of consecutive integers that merge at a common ordinary time (\nolinkurl{Collatz.ShortcutPair.same_clock_density}). These declarations are kernel-checked in the author's Lean development, which is not yet public. The proofs in this paper do not depend on these formalizations.
+
+\emph{Not claimed.} No cycle or divergent orbit is excluded, and $p_1=\dens(B)$ is not determined. Theorem~\ref{thm:md-rates} gives rates for the one-dimensional marginals at fixed $s<1$, namely $(\log X)^{-1/2}\log\log X$ for $s\le0.15$ and $(\log X)^{-c}$ for every $c<\gamma/2$ when $s>1/1001$; no rate is claimed at $s=1$, for the process in Theorem~\ref{thm:main}, or for Theorems~\ref{thm:invariant}--\ref{thm:terminal}. The slow-side moderate-deviation upper bound at $s=1$ is not proved (Proposition~\ref{prop:md-gap}). The theorems describe orbits up to the time of the minimum.
+
+\section*{Acknowledgment}
+AI assistance was used in the mathematical research and preparation of this manuscript.
+
+\appendix
+\section{The timed passage theorem for general source exponents}\label{app:alpha}
+This appendix extends Input~\ref{in:timed} from the source interval $[x^\alpha,x^{\alpha^2}]$, $\alpha=1001/1000$, to $[x^{e_-},x^{e_+}]$ for any fixed $1<e_-\le e_+<1+0.02d$, and derives the factorization at early thresholds used in Theorem~\ref{thm:indep} for $e>1/\alpha$. It is an adaptation of the proof of \cite[Theorem 5.3]{L} in version~1 of \cite{L}, run with the new interval: the proof below indicates every place where the exponents enter, citing the lemmas and numbered equations of that version, and leaves the rest of that proof unchanged. The full Theorem~\ref{thm:main} uses this appendix only at the first threshold of a time set below $1/1001$ (Proposition~\ref{prop:factored}); its restriction to $[1/1001,1]$ does not use it. Throughout, $L=\log x$, $\ell=\lfloor L^{4/5}\rfloor$, $n_0=\lfloor L/(10\log2)\rfloor$, $k=n-\ell$ for a passage time $n$, $\upsilon_\pm=(e_\pm-1)/d$, and $\gamma=10/143$.
+
+The binding constraints are $e_->1$ and $e_+<\gamma_W:=1+0.02d$. For a pair of sources $x^\alpha,x^{\alpha^2}$ this means $\alpha<\alpha_0=\sqrt{1+0.02\log(4/3)}=1.0028726945\ldots$. The onset and constants degrade as $e_-\downarrow1$, through \cite[Lemma 5.1]{L}, the noncentral totals, the kernel error $(\upsilon_-L)^{-\gamma/2}$ and the onset $L^{1/5}\gtrsim1/\upsilon_-$; no uniformity as $e_-\to1$ is claimed or needed.
+
+\begin{theorem}[Timed relative passage on a general source interval]\label{thm:A1}
+Let $1<e_-\le e_+<1+0.02d$. Fix $\Theta\ge1$, $A>0$ and $0<c<\min(1/10,\gamma/2)$. There are $C$ and $x_0$, depending only on $(e_-,e_+,\Theta,A,c)$, such that for all $x\ge x_0$, all real $y$ with $x^{e_-}\le y\le x^{e_+}$, all $|\theta|\le\Theta L^{-1/2}$ and all landing tests $|g|\le1$,
+\[
+ \Bigl|\E\bigl[e^{i\theta(J_x(W_y)-c_y)}g(\Pass_x(W_y));J_x(W_y)<\infty\bigr]-e^{-\sigma_J^2\theta^2\log(2y/x)/2}\,\widehat H^\theta_x(g)\Bigr|\le C\bigl(L^{-c}H_x(|g|)+L^{-A}\bigr),
+\]
+with $c_y=\log(2y/x)/d$ and the functionals of \cite[(14)--(15)]{L}, which depend neither on $y$ nor on $(e_-,e_+)$.
+\end{theorem}
+
+\begin{proof}
+We follow the proof of \cite[Theorem 5.3]{L} with its preliminaries, indicating every change; ``eventually'' means for $L\ge L_0(e_-,e_+,\Theta,A,c)$.
+
+\emph{Step 0: window.} For $x^{e_-}\le y\le x^{e_+}$, \cite[(19)]{L} gives $\mathcal T_y\subseteq[\upsilon_-L-L^{4/5},\ \upsilon_+L+(\log2)/d+L^{4/5}]$.
+
+\emph{Step 1: good prefix.} Unchanged: replacing the residue of $W_y$ modulo $2^{3n_0+1}=x^{3/10+o(1)}$ by a uniform odd residue costs at most $2^{3n_0+2}/y\le x^{-7/10+o(1)}$ in total variation, and the rest of the proof of \cite[(21)]{L} does not involve $y$.
+
+\emph{Step 2: first passage.} On $\mathcal G$, $S^{n_0}(W_y)\le2x^{e_+}\exp(-dn_0+(\log2)L^{3/5})+3^{n_0}$; since $dn_0=(\beta/10)L+O(1)$, the two terms are $x^{e_+-\beta/10+o(1)}$ and $x^{(\log_23)/10}$, both $o(x)$ because $e_+-1<0.02d<\beta/10$. The product identity places $J_x(W_y)$ in $\mathcal T_y$, and $\max\mathcal T_y\le\upsilon_+L+O(L^{4/5})<n_0$ eventually, because $\upsilon_+<0.02<1/(10\log2)$.
+
+\emph{Step 3: reduction.} \cite[(22)]{L} needs $0\le n-\ell\le n_0$ on $\mathcal T_y$. The upper bound is Step 2. By Step 0, $\min\mathcal T_y-\ell\ge\upsilon_-L-2L^{4/5}-1\ge\upsilon_-L/2$ eventually; this is the first use of $e_->1$. The earlier-crossing bound uses only $3^{n_0}=o(x)$. So \cite[(22)--(23)]{L} hold verbatim.
+
+\emph{Step 4: horizon.} For $n\in\mathcal T_y$, eventually $\upsilon_-L/2\le k\le\upsilon_+L+(\log2)/d+1\le0.02L$, where the $1$ comes from $\ell=\lfloor L^{4/5}\rfloor$, and the last inequality is the hypothesis $e_+<\gamma_W$. Hence $k\asymp L$, $\ell\asymp k^{4/5}$ with constants depending on $\upsilon_-$, and eventually $k^{3/4}<\ell\le k$. So \cite[Lemma 5.2]{L} applies at modulus $3^k$, \cite[Lemma 5.1]{L} applies, and \cite[Proposition 3.2]{L} is in its range with central totals.
+
+\emph{Step 5: fibres.} $0<F_k<3^k\le x^{0.022}<x\le M$, so the start \cite[(24)]{L} is positive, and \cite[(25)]{L} holds off an exceptional arc of length $O(3^k/x)$, inside the $O(x^{-1/2})$ of \cite{L}. Each odd start in $[y,2y)$ has probability $(2/y)(1+O(1/y))$.
+
+\emph{Step 6: the four items of the proof.} Item (1) uses Step 2 and is unchanged. Item (2): by Step 4, $p_k(s)\ll(\upsilon_-L/2)^{-K^2/4}$ on noncentral totals, so with $K=K(A)$ large the bound $L^{-A-4}$ holds with a constant depending on $\upsilon_-$, and \cite[(18)]{L} gives $O(L^{-A})$. Item (3) is unchanged, with the constants of Step 4. Item (4): $\eta=O_{\upsilon_-}(L^{-1/10}\log L)$, since $\sqrt{\ell/k}\le(2/\upsilon_-)^{1/2}L^{-1/10}$; the arc bound \cite[(11)]{L} and the reinsertion of noncentral $k$ are unchanged.
+
+\emph{Step 7: kernel.} $N=\lfloor u_M/\beta\rfloor=c_y-\ell+\delta(M)+O(1)$ satisfies $\upsilon_-L/2\le N\le\upsilon_+L+O(L^{7/10})\le L$ eventually. The interval $\mathcal T_y-\ell$ contains $[N-\sqrt N\log N,N+\sqrt N\log N]$ and lies in $[N/2,2N]$ eventually, and $|\theta|\le\Theta L^{-1/2}\le\Theta N^{-1/2}$. So \cite[Lemma 4.2]{L} applies with error $O_\Theta((\upsilon_-L/2)^{-\gamma/2})$, and the rest of the computation does not involve the exponents.
+
+\emph{Step 8: assembly.} As in \cite{L}, all relative errors are $O(L^{-c})$ against $H_x(|g|)$, and the main term is the Gaussian factor times $\widehat H^\theta_x(g)$, which involves neither $y$ nor $e_\pm$.
+\end{proof}
+
+\begin{corollary}\label{cor:A-additive}
+$H_x(1)=1+O(L^{-c})$, and uniformly in $x^{e_-}\le y\le x^{e_+}$, $|\theta|\le\Theta L^{-1/2}$ and $|g|\le1$, the expectation in Theorem~\ref{thm:A1} equals $e^{-\sigma_J^2\theta^2\log(2y/x)/2}\widehat H^\theta_x(g)+O(L^{-c})$.
+\end{corollary}
+
+\begin{proof}
+The proof of \cite[Corollary 5.4]{L} applies verbatim: take $\theta=0$ and $g\equiv1$ in Theorem~\ref{thm:A1} at any admissible source $y$; the expectation is then $\Pp(J_x(W_y)<\infty)$, which lies between $1-O(L^{-A})$ and $1$ by Step~1, so $H_x(1)=1+O(L^{-c})$, and $H_x(|g|)\le H_x(1)$ turns the error of Theorem~\ref{thm:A1} into $O(L^{-c})$, uniformly in $y$.
+\end{proof}
+
+\begin{corollary}[Cross-exponent source swap]\label{cor:A-swap}
+For any two sources $y,y'\in[x^{e_-},x^{e_+}]$, uniformly in $|\theta|\le\Theta L^{-1/2}$ and $|g|\le1$, $Q_{y,x}(\theta,g)=e^{-\sigma_J^2\theta^2\log(y/y')/2}Q_{y',x}(\theta,g)+O(L^{-c})$.
+\end{corollary}
+
+\begin{proof}
+$Q_{y,x}$ is $e^{i\theta\log2/d}$ times the expectation of Corollary~\ref{cor:A-additive}. Apply it at $y$ and $y'$, which share $\widehat H^\theta_x(g)$, multiply the second by $e^{-\sigma_J^2\theta^2\log(y/y')/2}\in[e^{-\sigma_J^2\Theta^2(e_+-e_-)/2},e^{\sigma_J^2\Theta^2(e_+-e_-)/2}]$, and subtract.
+\end{proof}
+
+\subsection{The early segment}
+\begin{lemma}[Factorization at early thresholds]\label{lem:early-fact}
+Fix $r\in(0,s_*)$ and $K\ge1$, put $z=Y^{1-r}$ and $b=z^\alpha$. Uniformly in $|\theta|\le K/\sqrt{\log Y}$ and $|g|\le1$,
+\[
+ Q_{Y,z}(\theta,g)=e^{-\sigma_J^2\theta^2\log(Y/z)/2}\Lambda_{b,z}(g)+o(1),\qquad \Lambda_{Y,z}(g)=\Lambda_{b,z}(g)+o(1)=H_z(g)+o(1).
+\]
+\end{lemma}
+
+\begin{proof}
+The source $Y=z^e$ has exponent $e=1/(1-r)\in(1,\alpha)$, and $b$ has exponent $\alpha$. Since $\log z=(1-r)\log Y$, $|\theta|\le K(\log z)^{-1/2}$. Corollary~\ref{cor:A-swap} with $(e_-,e_+)=(e,\alpha)$ gives $Q_{Y,z}(\theta,g)=e^{\sigma_J^2\theta^2\log(b/Y)/2}Q_{b,z}(\theta,g)+O((\log z)^{-c})$, the factor being $O(1)$. Proposition~\ref{prop:factor} at the exact source $b=z^\alpha$ gives $Q_{b,z}(\theta,g)=e^{-\sigma_J^2\theta^2\log(b/z)/2}\Lambda_{b,z}(g)+O((\log z)^{-c})$. Multiply. At $\theta=0$, Corollary~\ref{cor:A-additive} gives $\Lambda_{y,z}(g)=H_z(g)+O((\log z)^{-c})$ for $y\in\{Y,b\}$.
+\end{proof}
+
+\section{Proof of the random-walk estimates}\label{app:walk}
+This appendix proves Lemma~\ref{lem:walk}.
+
+\begin{proof}
+(a) If $N(h)>h/d+x$ for some $h\le H$, let $m=\lceil h/d+x\rceil-1$; then $S_m<h$, so $S_m-md\le-(x-1)d$. If $N(h)<h/d-x$, then $m=N(h)\le H/d$ satisfies $S_m\ge h$, so $S_m-md\ge xd$. Either way $\max_{m\le H/d+x}|S_m-md|\ge(x-1)d$. The centered steps have exponential moments near $0$, so $\E e^{\pm\vartheta(S_m-md)}\le e^{C\vartheta^2m}$ for $0\le\vartheta\le\vartheta_0$, and Doob's inequality for the submartingales $e^{\pm\vartheta(S_m-md)}$ with $\vartheta=\min(y/(2CK),\vartheta_0)$ gives $\Pp(\max_{m\le K}|S_m-md|\ge y)\le2\exp(-c\min(y^2/K,y))$. Take $K=H/d+x$ and $y=(x-1)d$.
+
+(b) The walk has positive drift, so $\tau_h<\infty$ almost surely; for $h=0$, $o_h=0$. Let $h>0$ and $j\ge1$, and let $\mathcal F_{j-1}$ be generated by $a_1,\ldots,a_{j-1}$. On $\{\tau_h=j\}$ we have $S_{j-1}<h\le S_{j-1}+a_j\log2-\log3$, that is $a_j\ge k_0$ with $k_0=\lceil(h-S_{j-1}+\log3)/\log2\rceil$, an $\mathcal F_{j-1}$-measurable integer, and $o_h=(a_j-k_0)\log2+\eta$ with $0\le\eta<\log2$. So $o_h>y$ forces $a_j\ge k_0+i_y$, where $i_y$ is the least integer exceeding $y/\log2-1$. Since $a_j$ is geometric and independent of $\mathcal F_{j-1}$, memorylessness gives $\Pp(a_j\ge k_0+i_y\mid\mathcal F_{j-1})=2^{-i_y}\Pp(a_j\ge k_0\mid\mathcal F_{j-1})$, hence $\Pp(o_h>y,\tau_h=j\mid\mathcal F_{j-1})\le2^{-i_y}\Pp(\tau_h=j\mid\mathcal F_{j-1})$. Summing over $j$ gives $\Pp(o_h>y)\le2^{-i_y}\le2^{1-y/\log2}=2e^{-y}$. The second statement is the strong Markov property.
+
+(c) The part of $[\lambda,\mathsf hL+\lambda]$ below $0$ contributes at most $\Lambda_{\max}/d\le\varepsilon\sigma_J\sqrt L$ to the oscillation of $f$, once $L$ is large. Cover $[0,\mathsf hL+\log2]$ by the blocks $[h_b,h_b+2\delta L]$ with $h_b=b\delta L$, $0\le b\le\mathsf h/\delta+2$; every pair at distance at most $\delta L$ lies in one block. By (b), on block $b$, $f(h)-f(h_b)=[N'(h-h_b-o_b)-(h-h_b-o_b)/d]-o_b/d$ with $N'$ the passage process of the restarted walk, so the supremum over the block of $|f-f(h_b)|$ is at most $\sup_{0\le h'\le2\delta L}|N'(h')-h'/d|+2o_b/d$. The oscillation is at most twice the largest block supremum, so the event forces, for some $b$, either $\sup_{h'\le2\delta L}|N'(h')-h'/d|\ge\varepsilon\sigma_J\sqrt L$ or $o_b\ge\varepsilon\sigma_Jd\sqrt L/2$. Apply (a) with $H=2\delta L$, $x=\varepsilon\sigma_J\sqrt L$, and (b), and take a union over the blocks. The overshoot terms are $O(\delta^{-1}e^{-c\sqrt L})$, which vanish as $L\to\infty$.
+
+(d) $|N^\lambda(u)-N^\lambda(0)-u/d|\le|f(u+\lambda)|+|f(\lambda)|$. On $h\le0$, $|f(h)|\le\Lambda_{\max}/d\le x/2$. So the event forces $\sup_{0\le h\le\mathsf hL+\log2}|f(h)|\ge x$; apply (a).
+
+(e) is a union bound, since $\Pp(a_1>y)=2^{-\lfloor y\rfloor}\le2^{1-y}$.
+\end{proof}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Allikvere}
+J. Allikvere,
+\emph{Almost all Collatz orbits attain almost bounded values in natural density},
+preprint, Zenodo, version 2, 2026.
+\url{https://zenodo.org/records/21499244}.
+
+\bibitem{Billingsley}
+P. Billingsley,
+\emph{The probability theory of additive arithmetic functions},
+Ann. Probab. \textbf{2} (1974), 749--791.
+
+\bibitem{BP}
+K. Borovkov and D. Pfeifer,
+\emph{Estimates for the Syracuse problem via a probabilistic model},
+Theory Probab. Appl. \textbf{45} (2000), 300--310.
+
+\bibitem{Duran}
+O.~J. Said Duran,
+\emph{Consecutive integers coalesce with density one under the Collatz map: a formally verified proof of a conjecture of Gao},
+preprint, Zenodo, version~1, 2026.
+\url{https://doi.org/10.5281/zenodo.23003524}.
+
+\bibitem{Gao}
+G.-G. Gao,
+\emph{On consecutive numbers of the same height in the Collatz problem},
+Discrete Math. \textbf{112} (1993), 261--267.
+
+\bibitem{GaoDensity}
+D.~Leen, \emph{Gao's dyadic density-one coalescence conjecture}, preprint, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.23268762}.
+
+\bibitem{KL}
+A. V. Kontorovich and J. C. Lagarias,
+\emph{Stochastic models for the $3x+1$ and $5x+1$ problems},
+2009. \href{https://arxiv.org/abs/0910.1944v1}{arXiv:0910.1944v1}.
+A revised version is a chapter of \emph{The Ultimate Challenge: The $3x+1$ Problem}, American Mathematical Society, 2010.
+
+\bibitem{KS}
+A. V. Kontorovich and Ya. G. Sinai,
+\emph{Structure theorem for $(d,g,h)$-maps},
+Bull. Braz. Math. Soc. (N.S.) \textbf{33} (2002), 213--224.
+
+\bibitem{Levy}
+P. L\'evy,
+\emph{Sur certains processus stochastiques homog\`enes},
+Compositio Math. \textbf{7} (1939), 283--339.
+
+\bibitem{LS}
+J. C. Lagarias and K. Soundararajan,
+\emph{Benford's law for the $3x+1$ function},
+J. London Math. Soc. \textbf{74} (2006), 289--303.
+
+\bibitem{LW}
+J. C. Lagarias and A. Weiss,
+\emph{The $3x+1$ problem: two stochastic models},
+Ann. Appl. Probab. \textbf{2} (1992), 229--261.
+
+\bibitem{L}
+D. Leen,
+\emph{A Gaussian law for Collatz total stopping times},
+preprint, version~1, Zenodo record 23046896, 2026.
+\url{https://zenodo.org/records/23046896}.
+
+\bibitem{MazurPred}
+L.~Mazur, \emph{Positive lower density of Collatz predecessors}, ProofAtlas Lean development, version 1.0 of 6 September 2026 with source supplement v1.1, listed as an accepted formalization on 7 September 2026; announced in a comment on T.~Tao's blog, 6 September 2026. \url{https://proofatlas.ai/formalizations/positive-lower-density-collatz-predecessors/}.
+
+\bibitem{MazurPos}
+L. Mazur,
+\emph{Explicit positive-density Collatz convergence in logarithmic time},
+ProofAtlas source package, version 2, 2026.
+\url{https://proofatlas.ai/formalizations/positive-density-log-time-collatz/}.
+
+\bibitem{MazurND}
+L. Mazur and ProofAtlas,
+\emph{Natural-density Collatz descent (logarithmic time)},
+Lean development, 2026.
+\url{https://proofatlas.ai/formalizations/natural-density-log-time-collatz/}.
+
+\bibitem{Mghirbi}
+N. Mghirbi,
+\emph{The critical clock for Collatz orbits},
+preprint, Zenodo, 2026.
+\url{https://zenodo.org/records/22777268}.
+
+\bibitem{Philipp}
+W. Philipp,
+\emph{Arithmetic functions and Brownian motion},
+in: Analytic Number Theory, Proc. Sympos. Pure Math. \textbf{24}, Amer. Math. Soc., 1973.
+
+\bibitem{ShaikPolylog}
+I. A. Shaik,
+\emph{Polylogarithmic descent for almost all Collatz orbits in natural density},
+preprint, Zenodo, version 4.0.2, 2026.
+\url{https://doi.org/10.5281/zenodo.23132901}.
+
+\bibitem{ShaikRate}
+I. A. Shaik,
+\emph{Positive density of Collatz convergence at every rate above $3/\log(4/3)$},
+preprint, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.22871622}.
+
+\bibitem{Sinai}
+Ya. G. Sinai,
+\emph{Statistical $(3x+1)$ problem},
+Comm. Pure Appl. Math. \textbf{56} (2003), no.~7, 1016--1028.
+\href{https://doi.org/10.1002/cpa.10084}{doi:10.1002/cpa.10084}; quotations from \href{https://arxiv.org/abs/math/0201102v2}{arXiv:math/0201102v2}.
+
+\bibitem{Structure}
+D.~Leen, \emph{The stochastic $3x+1$ model is a theorem: Brownian structure of Collatz orbits}, preprint, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.23268765}.
+
+\bibitem{Sync}
+D.~Leen, \emph{Quantitative synchronization of Collatz trajectories}, preprint, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.23268755}.
+
+\bibitem{Tao}
+T. Tao,
+\emph{Almost all orbits of the Collatz map attain almost bounded values},
+Forum Math. Pi \textbf{10} (2022), e12.
+
+\bibitem{Teeth}
+D.~Leen, \emph{Gaussian but not locally Gaussian: the teeth of the Collatz stopping-time histogram}, preprint, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.23252397}.
+
+\bibitem{Terras}
+R. Terras,
+\emph{A stopping time problem on the positive integers},
+Acta Arith. \textbf{30} (1976), 241--252.
+
+\bibitem{Vervaat}
+W. Vervaat,
+\emph{Functional central limit theorems for processes with positive drift and their inverses},
+Z. Wahrscheinlichkeitstheorie verw. Gebiete \textbf{23} (1972), 245--253.
+
+\bibitem{vdVW}
+A.~W. van der Vaart and J.~A. Wellner, \emph{Weak Convergence and Empirical Processes}, Springer, New York, 1996.
+
+\bibitem{Valbuena}
+L. Valbuena,
+\emph{Collatz basin densities and canonical traces from first-passage stabilization},
+in: \emph{Collatz matrix obstructions, synchronization, and basin densities: three papers and Lean artifacts},
+preprint, Zenodo, 2026.
+\url{https://zenodo.org/records/23025885}.
+
+\input{collatz-brownian-motion-mdbib}
+
+\end{thebibliography}
+\end{document}

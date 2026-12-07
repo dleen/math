@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "title": "Factor Complexity of Greedy \u03b2-Expansions in Every Algebraic Base and Exact-Overlap Transcendence",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-07",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "Let $\\beta > 1$ and $x \\in \\mathbb{R}$ be real algebraic numbers, and define the floor $\\beta$-expansion of $x$ by $x_0 = x$, $d_{n+1} = \\lfloor \\beta x_n \\rfloor$, and $x_{n+1} = \\beta x_n - d_{n+1}$ (the greedy $\\beta$-expansion on $[0,1]$). We prove that either the digit word $d = (d_n)_{n \\ge 1}$ is eventually periodic, or its factor complexity satisfies $p_d(n)/n \\to \\infty$. This removes the Pisot and Salem restriction $M(\\beta) = \\beta$ from Adamczewski and Bugeaud's qualitative complexity dichotomy. The proof rests on a three-way tail-height equivalence for words over a finite subset of a number field $K$: if $\\liminf p_a(n)/n < \\infty$ and $\\sum_{j \\ge 0} a_j t^j$ is algebraic over $K$ at a single contracting place $v_0$ ($|t|_{v_0} < 1$), then the tails $X_n = t^{-n}(\\alpha - \\sum_{j<n} a_j t^j)$ satisfy $\\liminf h(X_n)/n = 0$, equivalently $\\alpha \\in K$ agrees with $\\sum_{j \\ge 0} a_j t^j$ at every contracting place of $K$, equivalently $h(X_n) = O(\\log(n+2))$. As a two-line local consequence, every rational seed $x$ with $v_\\ell(x) < v_\\ell(Q)$ at some prime $\\ell \\mid Q$ (in particular $x = 1$) has $p_d(n)/n \\to \\infty$ in every reduced rational base $P/Q > 1$. For arbitrary integer alphabets $\\mathcal{A} \\subset \\mathbb{Z}$ at $t = Q/P$ ($1 \\le Q < P$, $\\gcd(P,Q)=1$), we prove an exact-overlap dichotomy decided by a finite directed graph on $\\{-H,\\dots,H\\}$ with $H = \\lfloor (\\max \\mathcal{A} - \\min \\mathcal{A})/(P-Q) \\rfloor$. Lean 4 (`DleenMath.AlgebraicBaseComplexity`) verifies the finite carry-graph equivalence, both residue criteria, the infinite-word overlap converse, periodicity from finite tails without overlap, rational-base non-periodicity, and the complexity limit (indeed an exponential lower bound) under polynomial state separation; the powered-block decomposition, Subspace Theorem argument, and arithmetic derivation of separation are proved in the text.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "beta-expansions",
+      "factor complexity",
+      "Subspace Theorem",
+      "transcendence",
+      "rational bases",
+      "Lean 4"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/tree/main/preprints/01-algebraic-base-complexity",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      }
+    ]
+  }
+}

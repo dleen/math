@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "title": "Exterior-Commutator Independence and Centered-Height Packing in Division Towers",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-07",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "We isolate two general, self-contained algebraic and analytic mechanisms for forcing large Galois images in division towers without requiring linear independence of abelian Kummer classes or a uniform Kummer theorem. Part I treats overlapping class-$2$ extensions: linear independence of scalar functions (specialized to alternating $k$-forms and commutator brackets) gives exact surjectivity onto a central product, greedy selection over any finite field $\\mathbb{F}_q$ extracts $k \\ge \\lceil \\frac{1}{d}\\log_q(1 + (q-1)N/C)\\rceil$ jointly independent $d$-subspaces whose basis wedge forms are linearly independent, and a three-line *stable-endomorphism Nakayama lemma* lifts full first-layer surjectivity to every finite depth $\\varphi^h L \\le H$ even when block-rotation characters coincide or satisfy arbitrary relations (together with a $2$-dimensional counterexample showing $\\varphi$-stability of $H$ is strictly necessary). Part II proves a general centered-height packing theorem: for any superincreasing (in particular, ratio-$\\le 1/2$) real weights, exact telescoping bounds separate all nonzero sign sums; centered quadratic-form averaging places at least $2^{r-1}$ subset sums inside an open height ball of squared pairwise diameter $< 2rR$ (saving a factor $r/2$ over the triangle inequality); and for *any* finite group $G$ and rank $d \\ge 1$, $|\\operatorname{Hom}(G, (\\mathbb{Z}/m\\mathbb{Z})^d)| \\le |G|^d$ forces $|G|^d \\ge 2^{r-1}$ whenever character collisions have difference height $\\ge 2rR$. Every theorem, lemma, and sharpness control in Parts I and II is formally verified in Lean 4 (`DleenMath.DivisionTowerBook`, `Mathlib`-only); Section 4 records the precise arithmetic divisibility-descent interface required to apply Part II to abelian varieties over number fields.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "division fields",
+      "Kummer theory",
+      "elliptic curves",
+      "abelian varieties",
+      "Nakayama lemma",
+      "canonical heights",
+      "Lean 4"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/tree/main/preprints/03-elliptic-division-towers",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      }
+    ]
+  }
+}

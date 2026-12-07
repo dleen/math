@@ -1,0 +1,706 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage{xurl}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={The stochastic 3x+1 model is a theorem: Brownian structure of Collatz orbits},pdfauthor={David Leen}}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{partthm}{Theorem}
+\renewcommand{\thepartthm}{A.\Roman{partthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dens}{\operatorname{dens}}
+\newcommand{\Pred}{\operatorname{Pred}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\aaa}{\mathsf a}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\title[Brownian structure of Collatz orbits]{The stochastic $3x+1$ model is a theorem:\\ Brownian structure of Collatz orbits}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{October 25, 2026 (version 2)}
+\subjclass[2020]{11B83, 11K65, 37A44, 60F05, 60F17}
+\keywords{Collatz problem, stochastic model, Brownian motion, natural density, local limit theorem, coalescence, extremal stopping time, $3$-adic Syracuse law}
+\begin{document}
+\begin{abstract}
+The stochastic models of the $3x+1$ problem of Lagarias and Weiss, Borovkov and Pfeifer, Kontorovich and Sinai, and Kontorovich and Lagarias treat the logarithm of an orbit as a random walk. The title is meant in the following sense. For natural-density-typical $n$, the model's predictions for the descent of the orbit of $n$ to its minimum $m(n)$ hold at the scale $\sqrt{\log n}$: the time to the minimum, centered at the model's mean $\mu\log n$ and rescaled by $\sigma\sqrt{\log n}$, converges in distribution to the model's standard Gaussian, and the rescaled descent converges to the model's Brownian motion, independently of $m(n)$ and of residues modulo any fixed $q$. On the convergent set this time is the total stopping time. Two predictions of the model are not proved: its extremal constant $\gamma_{\rm RW}\approx41.68$, where every coefficient below $7.6269$ is proved, and its prediction that almost every orbit reaches $1$, which, given positive predecessor density (proved in a Lean development of Mazur, not refereed), is equivalent to the Collatz conjecture.
+
+We assemble, from results proved in companion preprints and in the work of Said Duran and of Mazur, a five-part theorem on the orbits of natural-density-typical integers that assumes nothing about the Collatz conjecture. (I)~The descent of one orbit to its minimum is a Brownian motion, independent of the minimum, on every arithmetic progression, with Gaussian moderate deviations for the capped clock at every fixed fraction $s<1$ of the descent. (II)~At unit scale the stopping-time histogram on the convergent set is a Gaussian times a periodic profile of period $\log_23$, an average of translates of one sawtooth; its total variation along clocks is at most $\frac12$ and its $\ell^1$ distance to slowly varying sequences at most $2-\sqrt3$, with equality exactly when the terminal residue law modulo $\log_23$ is a point mass. (III)~Consecutive integers coalesce, Gao's deficiency is $\Theta(k^{-1/2})$ with leading constant $\sqrt6\,\E M/\sqrt\pi$, where $M\ge1$ is the departure count of the canonical pair process and $\E M$ is not known numerically, late mergers have a Brownian-meander shape, and blocks of $o(\sqrt{\log n})$ consecutive starts share their minimum and its exact first-attainment time. (IV)~Every large octave $[X,2X)$ contains at least $X^{e}$ convergent integers with stopping time at least $c\log n$, for every $c<7.6269$ with an exact window certificate and for every $c<7.503325$ without any Collatz computation. (V)~The tilted $3$-adic Syracuse laws are absolutely continuous with finite relative entropy at tilt $\frac14$ (kernel-checked) and for every tilt in $[\frac12,0.550024]$, which contains Tao's fair tilt; at every tilt $\theta$ their entropy dimension is $\min(1,h(\theta)/(\theta\log3))$, $h$ the binary entropy in nats, and at no tilt $\theta\ge\frac12$ do they have a square-integrable density.
+
+Our main new result is a fate--phase theorem, proved in full. Over all integers, with no hypothesis on the Collatz conjecture and no positivity input, the histogram of the time to the minimum is, in $\ell^1$, a Gaussian times a periodic profile of period $\log_23$: the mixture, over the fates $r=m(n)$, of profiles shifted by $\log_2r$. On every set $\{m=r\}$ of positive density the time to the minimum has the corresponding shifted local law. At the scale $\sqrt{\log n}$ the fates are indistinguishable; among the statistics considered, the clock sees the fate only through this lattice phase. We list which model predictions are now theorems, in which density, and which remain open; the open ones are the extremal constant $\gamma_{\rm RW}\approx41.68$, the slow-side moderate-deviation bound for the time to the minimum, and density-one convergence, which, given positive predecessor density, is equivalent to the Collatz conjecture. Nothing here proves the Collatz conjecture.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+Let $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$ be the shortcut Collatz map, and $C(n)=n/2$ or $3n+1$ the ordinary map. An odd step multiplies $n$ by about $\frac32$ and an even step by $\frac12$. If the parities were independent fair bits, $\log T^k(n)$ would be a random walk with steps $\log\frac32$ and $-\log2$, of mean $-\frac d2$ and variance $\frac14(\log3)^2$, where $d=\log\frac43$. This heuristic is the stochastic model of the $3x+1$ problem. Lagarias and Weiss \cite{LW} analysed it and a branching variant by large deviations; Borovkov and Pfeifer \cite{BP} proved the Gaussian law of its stopping time; Kontorovich and Sinai \cite{KS} and Sinai \cite{Sinai} proved finite-dimensional Brownian limits for actual iterates in a regime where the density limit is taken first; Kontorovich and Lagarias \cite{KL} surveyed the models and their predictions. Tao \cite{Tao} proved that almost all orbits, in logarithmic density, attain almost bounded values, through a fine-scale mixing estimate for the $3$-adic Syracuse random variables of the model.
+
+This paper assembles what is now proved about the model's predictions for actual orbits. Theorem~A is a summary of results proved in the cited sources: it is the conjunction of Theorems~\ref{thm:I}--\ref{thm:V} of Section~\ref{sec:A}, each quoted exactly from its source with its hypotheses, its notion of density and its assurance. Theorem~B (Section~\ref{sec:fp}) is new and is proved here in full. Section~\ref{sec:deps} lists the assurance of every component.
+
+\subsection{The predictions}
+In the units used throughout, shortcut steps per natural logarithm, the model predicts the following.
+\begin{enumerate}
+\item[(P1)] \emph{Gaussian stopping time.} The time to descend from $n$ is about $\mu\log n+\sigma\sqrt{\log n}\,N(0,1)$, with $\mu=2/d=6.95211\ldots$ and $\sigma^2=2(\log3)^2/d^3$ \cite[Theorem 5]{BP}, \cite[Theorem 3.2]{KL}; in particular half of all integers take at least $\mu\log n$ steps \cite[\S2.3]{KL}.
+\item[(P2)] \emph{Brownian path.} The rescaled logarithmic trajectory is a Brownian motion with drift \cite[Theorem 5]{KS}, \cite[Theorem 3.1]{Sinai}.
+\item[(P3)] \emph{Extremes.} $\limsup\sigma_\infty(n)/\log n=\gamma_{\rm RW}=41.677647\ldots$, where $\sigma_\infty$ is the total stopping time \cite[Theorem~2.1]{LW}, \cite[Theorem~4.1]{KL}.
+\item[(P4)] \emph{Convergence.} Every model walk drifts to $-\infty$; almost every orbit should reach $1$.
+\item[(P5)] \emph{Equidistribution.} The $3$-adic offset accumulated by the walk, the Syracuse random variable, should be close to Haar measure at fine scales. Tao proved this in a fine-scale mixing form \cite[Proposition~1.14]{Tao} and deduced almost bounded values.
+\end{enumerate}
+
+\subsection{What is proved}
+Write $m(n)$ for the least value of the orbit of $n$ and $\tau_*(n)$ for the first shortcut time at which it is attained. Both are finite for every $n$, whether or not the orbit is bounded; the Collatz conjecture is the statement $m\equiv1$. Theorem~A says the following.
+\begin{itemize}
+\item (P1) and (P2) hold for the descent to the minimum, as a functional limit theorem in natural density, independently of $m(n)$, on every arithmetic progression, with the model's constants (Theorem~\ref{thm:I}). Kontorovich and Sinai had finite-dimensional laws with the density limit taken first.
+\item At unit scale the stopping time on the convergent set is a Gaussian times a $\log_23$-periodic profile set by the terminal residue law $\nu$, which the central limit theorem does not see; it is not locally Gaussian, by a computer-assisted census (Theorem~\ref{thm:II}).
+\item Consecutive integers coalesce at an exact square-root rate, and blocks of $o(\sqrt{\log n})$ consecutive starts share the minimum and its exact clock (Theorem~\ref{thm:III}).
+\item (P3) is open; every large octave has $X^{e}$ convergent starts with stopping time at least $c\log n$, for every $c<7.6269$ (Theorem~\ref{thm:IV}), against the model's $\gamma_{\rm RW}=41.68$; the covering method cannot pass $8.154$ \cite[Theorem~4(c)]{EXT}.
+\item (P5) holds in Tao's fine-scale form \cite{Tao}; at the fair tilt the $3$-adic law is moreover absolutely continuous with finite relative entropy, with no $L^2$ density (Theorem~\ref{thm:V}(b),(d)). Absolute continuity extends to tilt $\frac14$ and to $[\frac12,0.550024]$.
+\item (P4) is open, and given positive predecessor density it is equivalent to the Collatz conjecture (Proposition~\ref{prop:p4}).
+\end{itemize}
+Theorem~B (Section~\ref{sec:fp}) is new, and its strongest part is Theorem~B(b): over all integers, the histogram of the time to the minimum is, in $\ell^1$, a Gaussian times the mixture over the fates $r$ of profiles shifted by $\log_2r$ modulo $\log_23$. Theorem~B(b) uses no positivity input, neither $h>0$ nor positive predecessor density, and no hypothesis on the conjecture. Theorem~B(a) gives the shifted local law on every set $\{m=r\}$ of positive density. The fates that Theorem~\ref{thm:I} cannot separate at the scale $\sqrt{\log n}$ enter the unit-scale law only through this lattice phase (Theorem~\ref{thm:fp-separation}). Corollary~\ref{cor:fp-large-r}, on cells with a large minimum, uses no input of Mazur, but it has content only if $h<1$.
+Table~\ref{tab:status} gives the status of each prediction. The title refers to the first two rows of Table~\ref{tab:status}, in this sense: for $N$ uniform on $[2,X]$, the time $\tau_*(N)$ to the minimum and the descent process $\widehat Z_N$ converge in natural density to the model's Gaussian and Brownian limits, with the model's constants $\mu$ and $\sigma^2$, independently of $m(N)$ and of $N\bmod q$ (Theorem~\ref{thm:I}). This is a statement about the time to the minimum, which equals the model's total stopping time only on $B$, a set whose density is not known to be $1$. It holds at the scale $\sqrt{\log n}$. At unit scale the law is not the model's (Theorem~\ref{thm:II}), and for moderate deviations at $s=1$ only three of the four one-sided bounds are proved. The model's extremal prediction (P3) and its convergence prediction (P4) are open.
+
+\begin{table}[!t]
+\centering\footnotesize
+\caption{The model predictions and their status. ``Natural'' means natural density over the stated population; ``Haar'' means a statement about the two-adic or three-adic model law itself.}\label{tab:status}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{4.3cm}}
+\toprule
+Prediction & Status & Density, source\\
+\midrule
+(P1) Gaussian time, $\mu$, $\sigma^2$ & Theorem, for $\tau_*$ on all $n$; for $\tau$ on the convergent set $B$ & natural, logarithmic; \cite{L}, Thm.~\ref{thm:I}\\
+(P1) half take $\ge\mu\log n$ & Theorem, for $\tau_*$ & natural; Thm.~\ref{thm:I}(b)\\
+(P2) Brownian path & Theorem, functional, whole descent, independent of the fate & natural, every progression; Thm.~\ref{thm:I}\\
+Local law at unit scale & Gaussian times a $\log_23$-periodic profile; not locally Gaussian on $B$ (census) & natural on $B$; Thm.~\ref{thm:II}\\
+Neighbouring orbits & Coalesce; rate $\beta/\sqrt k$; blocks of $o(\sqrt{\log n})$ share $(m,\tau^{\rm ord}_*)$ & dyadic, natural, Haar; Thm.~\ref{thm:III}\\
+(P3) $\gamma_{\rm RW}\approx41.68$ & Open; every $c<7.6269$ in every large octave, with a power count & Thm.~\ref{thm:IV}\\
+(P4) almost all converge & Open; equivalent to Collatz given positive predecessor density & Prop.~\ref{prop:p4}\\
+(P5) $3$-adic equidistribution & Fine-scale mixing at tilt $\frac12$; absolutely continuous at tilt $\frac14$ and on $[\frac12,0.550024]$; no $L^2$ density for tilts $\ge\frac12$ & Haar; \cite{Tao}, Thm.~\ref{thm:V}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The open prediction (P4)}
+Let $B=\{n:m(n)=1\}$ be the convergent set, and $p_r=\dens\{n:m(n)=r\}$, which exists for every $r$, with $\sum_rp_r=1$ \cite[Corollary~3.8]{BM}, \cite{Valbuena}. The density $h=p_1=\dens(B)$ is positive \cite[Theorem 1.1]{L}, through Mazur's target-one theorem \cite{MazurPos}. Positive predecessor density is the statement that for every $a\ge1$ with $3\nmid a$ the set $\Pred_C(a)$ of $n$ whose ordinary orbit visits $a$ has positive lower density. It is proved by Mazur in a Lean development with a written account \cite{MazurPred}, and an adaptation of Mazur's fixed-seed construction to all targets is also kernel-checked in the author's Lean development; we know of no refereed proof.
+
+\begin{proposition}\label{prop:p4}
+Assume positive predecessor density. Then $\dens(B)=1$ if and only if every positive integer reaches $1$. Equivalently, $p_1=1$ if and only if the Collatz conjecture holds.
+\end{proposition}
+
+\begin{proof}
+If some $n_0$ does not reach $1$, its orbit is not contained in the powers of $2$, so it has an odd value $u$; then $a=3u+1$ is a value of the ordinary orbit of $n_0$ with $3\nmid a$, and $a\notin B$. Every member of $\Pred_C(a)$ passes through $a$, so $\Pred_C(a)\cap B=\emptyset$. Hence the complement of $B$ has positive lower density, and $\dens(B)<1$. The converse is trivial.
+\end{proof}
+
+So a proof of (P4) in natural density would prove the Collatz conjecture.
+
+\subsection{Notation}\label{sec:notation}
+All logarithms are natural, and
+\begin{equation}\label{eq:constants}
+ d=\log\tfrac43,\qquad\aaa=\log_23,\qquad\mu=\frac2d,\qquad\sigma^2=\frac{2(\log3)^2}{d^3},\qquad\sigma_6^2=\frac{2(\log6)^2}{d^3}.
+\end{equation}
+For a set $A$ of positive integers, $\dens(A)=\lim_XX^{-1}\#(A\cap[1,X])$ when the limit exists; $\Phi$ is the standard normal distribution function and $\overline\Phi=1-\Phi$. $N_X$ is uniform on the integers in $[2,X]$. For $n\ge1$ let $J_*(n)$ be the number of odd values of the shortcut orbit of $n$ before its minimum and
+\[
+ R_*(n)=\sum_u\log_2\Bigl(1+\frac1{3u}\Bigr),
+\]
+the sum over those odd values $u$. Then, exactly \cite[Lemma~7.1]{BM} (stated there for odd $n$; the even case follows from $\tau_*(2n)=1+\tau_*(n)$),
+\begin{equation}\label{eq:lattice}
+ \tau_*(n)=J_*(n)\,\aaa+\log_2n-\log_2m(n)+R_*(n).
+\end{equation}
+On $B$, $\tau_*=\tau$ is the total stopping time, $J_*=J$ and $R_*=R$ is the base-$2$ logarithm of Roosendaal's residue \cite{Teeth}; the ordinary stopping time is $\tau_{\rm ord}=\tau+J$. A set $A$ is \emph{invariant above} $R_0$ if $n\in A\iff C(n)\in A$ for every $n>R_0$. Citations of the form \cite[Theorem~1]{BM} refer to the numbering of the cited source.
+
+\section{The Brownian structure theorem}\label{sec:A}
+This section summarizes results proved in the cited sources; nothing in it is proved here.
+
+\begin{maintheorem}[Brownian structure theorem (proved in the cited sources)]\label{thm:A}
+Theorems~\ref{thm:I}--\ref{thm:V} below hold.
+\end{maintheorem}
+Each part is quoted from its source with the notation adapted to Section~\ref{sec:notation}; the source of each clause is given in brackets, and its assurance in Section~\ref{sec:deps}.
+
+\subsection{One orbit}
+For $n\ge2$ and $0\le s<1$ let $\tau_n(s)=\min(\min\{k\ge0:T^k(n)\le n^{1-s}\},\tau_*(n))$, $\tau_n(1)=\tau_*(n)$, and
+\[
+ \widehat Z_n(s)=\frac{\tau_n(s)-\mu s\log n}{\sigma\sqrt{\log n}}\qquad(0\le s\le1).
+\]
+A \emph{terminal label} is a function $\zeta$ on the positive integers, with values in a countable set, such that $\zeta(C(n))=\zeta(n)$ for all $n>R_0$, for some $R_0$.
+
+\begin{partthm}[One orbit]\label{thm:I}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Fate--clock invariance principle \cite[Theorem~1, Corollary~3.8]{BM}.)} Each set $\{n:m(n)=r\}$ has a natural density $p_r$, and $\sum_rp_r=1$. As $X\to\infty$, $(\widehat Z_{N_X},m(N_X))\Rightarrow(\mathbf B,M)$ for the uniform topology on $\ell^\infty[0,1]\times\N$, where $\mathbf B$ is a standard Brownian motion and $M$ is independent of $\mathbf B$ with $\Pp(M=r)=p_r$. Moreover $\sum_{r>R}p_r\le C_A(\log R)^{-A}$ for every $A>0$ \cite[Corollary~10.2]{BM}.
+\item \emph{(Time to the minimum \cite[Corollary~1.1]{BM}.)} For every $r\ge1$ and $t\in\R$, $\dens\{n\ge2:m(n)=r,\ \tau_*(n)\le\mu\log n+t\sigma\sqrt{\log n}\}=p_r\Phi(t)$. In particular $\dens\{n:\tau_*(n)\ge\mu\log n\}=\frac12$.
+\item \emph{(Progressions and terminal data \cite[Theorems~3 and~4]{BM}.)} For all integers $q\ge1$, $(\widehat Z_{N_X},m(N_X),N_X\bmod q)\Rightarrow(\mathbf B,M,U)$ with $\mathbf B$, $M$, $U$ independent and $U$ uniform on $\Z/q\Z$. For every terminal label $\zeta$, $(\widehat Z_{N_X},m(N_X),\zeta(N_X))\Rightarrow(\mathbf B,M,\zeta_\infty)$ with $(M,\zeta_\infty)$ independent of $\mathbf B$ and $\Pp(M=r,\zeta_\infty=\mathsf k)=\dens\{m=r,\zeta=\mathsf k\}$. The pair $(m(N_X),R_*(N_X))$ converges in law to some $(M,\varrho)$, and $(\widehat Z_{N_X},m(N_X),R_*(N_X))\Rightarrow(\mathbf B,M,\varrho)$ with $(M,\varrho)$ independent of $\mathbf B$; this holds jointly with the residue modulo $q$. The same holds in logarithmic density, and for the ordinary map with $(\mu,\sigma^2)$ replaced by $(3/d,\sigma_6^2)$ \cite[Remarks~7.5 and~7.6]{BM}.
+\item \emph{(Invariant sets \cite[Theorem~2]{BM}.)} Every set $A$ invariant above some $R_0$ has a natural density. The members of $A$ whose orbits enter $[1,R_0]$ form a set $A'$ with $0\le\dens(A)-\dens(A')\le\sum_{r>R_0}p_r$, and $\dens\{n\in A:\tau^T_{\le R_0}(n)\le\mu\log n+t\sigma\sqrt{\log n}\}=\dens(A')\Phi(t)$ for every $t$, where $\tau^T_{\le R_0}(n)$ is the first shortcut time with $T^k(n)\le R_0$.
+\item \emph{(Moderate deviations \cite[Corollary~10.8, Theorem~10.11]{BM}.)} Fix $s\in(0,1)$ and $K\ge1$. Uniformly for $0\le t\le K\sqrt{\log\log X}$,
+\[
+ \Pp\bigl(\widehat Z_{N_X}(s)\ge t\sqrt s\bigr)=\overline\Phi(t)(1+o(1)),\qquad\Pp\bigl(\widehat Z_{N_X}(s)\le-t\sqrt s\bigr)=\overline\Phi(t)(1+o(1)).
+\]
+If $s\in(1/1001,1)$ and $p_r>0$, the same holds with the event $\{m(N_X)=r\}$ added and the factor $p_r$ on the right. At $s=1$, uniformly in the same range, the proportion of $n\in[2,X]$ with $\tau_*(n)\ge\mu\log n+t\sigma\sqrt{\log n}$ is at least $\overline\Phi(t)(1-o(1))$, and the proportion with $\tau_*(n)\le\mu\log n-t\sigma\sqrt{\log n}$ is $\overline\Phi(t)(1+o(1))$; the two lower bounds hold on $\{m=r\}$ with the factor $p_r$ when $p_r>0$.
+\end{enumerate}
+\end{partthm}
+
+The sharp slow-side upper bound at $s=1$ is not proved. Its $J_*$ formulation on odd octaves, at logarithmic precision, is equivalent to an a priori bound (BS$'$) on the bottom of the descent, and the all-integer consequence is one-way \cite[Proposition~10.12]{BM}. By (a), if a nontrivial cycle or a family of divergent orbits attracted a set of positive density, the descents into it would be indistinguishable from convergent ones in every continuous statistic at the scale $\sqrt{\log n}$ \cite[\S1.1]{BM}. Theorem~B shows that at unit scale the clock carries the fate through a lattice phase shifted by $\log_2r$; whether that phase law differs between cells is open, and the question is vacuous if $h=1$.
+
+\subsection{The lattice}
+For $n\in B$ write $\tau=\tau_*$ and $R=R_*$, so that \eqref{eq:lattice} reads $\tau(n)=J(n)\aaa+\log_2n+R(n)$. Let $\pi_X$ be the law of $\tau(N)$ for $N$ uniform on $B\cap(1,X)$, $g_V(u)=(2\pi V)^{-1/2}e^{-u^2/2V}$, $G_X(k)=g_{\sigma^2\log X}(k-\mu\log X)$, $[z]\in[0,\aaa)$ the reduction of $z$ modulo $\aaa$, and $q(z)=\frac{\log2}2\,2^{[z]}$, a function of mean $1/\aaa$. For a period $\mathsf L>1$ and an $\mathsf L$-periodic function $\Omega$ of bounded variation put
+\[
+ \TV_1(\Omega)=\frac1{\mathsf L}\int_0^{\mathsf L}|\Omega(z+1)-\Omega(z)|\,dz,\qquad D(\Omega)=\min_{c\in\R}\frac1{\mathsf L}\int_0^{\mathsf L}|\Omega(z)-c|\,dz;
+\]
+the period is $\aaa$ unless stated otherwise.
+A \emph{slowly varying family} is a family of nonnegative sequences $S_X$ on $\Z$ with $\sum_k|S_X(k+1)-S_X(k)|\to0$. Let $\Omega_\infty(z)=\frac{\log3}2\,2^{[z]}$, the sawtooth.
+
+\begin{partthm}[The lattice]\label{thm:II}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Modulated local law \cite[Theorem~A]{Teeth}.)} For every bounded Lipschitz $f$ on $[0,\infty)$ the limit $\nu(f)=\lim_XX^{-1}\sum_{n<X,\,n\in B}f(R(n))$ exists, and $\sup_{n\in B}R(n)<\infty$; so $\nu$, the terminal law, is a measure of mass $h$. The measures $X^{-1}\sum_{n\in B\cap(1,X)}\delta_{(\widehat\tau(n),R(n))}$, with $\widehat\tau(n)=(\tau(n)-\mu\log n)/(\sigma\sqrt{\log n})$, converge weakly to $N(0,1)\otimes\nu$. The function $\Omega=(\aaa/h)(\nu*q)$ is $\aaa$-periodic, of bounded variation, with mean $1$ and $\frac12\log3\le\Omega\le\frac32\log3$, and
+\[
+ \sum_{j\in\Z}\bigl|\pi_X(j)-\Omega(j-\log_2X)\,G_X(j)\bigr|\longrightarrow0.
+\]
+\item \emph{(Ordinary clock \cite[Theorem~A.3]{Teeth}.)} The histogram of $\tau_{\rm ord}$ on $B\cap(1,X)$ is, in $\ell^1$, a Gaussian of centre $(3/d)\log X$ and variance $\sigma_6^2\log X$ times $\Omega_{\log_26}(j-\log_2X)$, where $\Omega_{\log_26}=(\log_26/h)(\nu*q_{\log_26})$ and $q_{\log_26}(z)=\frac{\log2}5\,2^{[z]_{\log_26}}$.
+\item \emph{(Maximal teeth \cite[Theorem~D]{Teeth}.)} Let $A\subseteq B$ be invariant above some $R_0$, with positive density $d_A$, terminal law $\nu_A$ and profile $\Omega_A=(\aaa/d_A)(\nu_A*q)$. Then $\Omega_A(z)=d_A^{-1}\int\Omega_\infty(z-r)\,d\nu_A(r)$, and
+\[
+ \TV_1(\Omega_A)\le\tfrac12,\qquad D(\Omega_A)\le2-\sqrt3,\qquad D_{\rm pr}(\Omega_A)\le0.2701690\ldots,
+\]
+the values for $\Omega_\infty$, where $D_{\rm pr}(\Omega)=\aaa^{-1}\int_0^\aaa|\Omega-1|$. Each equality holds if and only if the image of $\nu_A$ on $\R/\aaa\Z$ is a point mass. Under positive predecessor density, all three inequalities are strict for $A=B$.
+\item \emph{(The teeth are observable \cite[Theorem~F(a)]{Teeth}.)} $\sum_k|\pi_X(k+1)-\pi_X(k)|\to\TV_1(\Omega)$, and $\liminf_X\sum_k|\pi_X(k)-S_X(k)|\ge D(\Omega)$ for every slowly varying family $S_X$, with equality in the limit for $S_X=mG_X$, $m$ a median of $\Omega$. The laws $\pi_X$ admit a slowly varying $\ell^1$ approximation if and only if the image of $\nu$ on $\R/\aaa\Z$ is $h/\aaa$ times Lebesgue measure.
+\item \emph{(The full basin, with a computer-assisted census \cite[Corollary~6.1]{Teeth}.)} The census bound $\sup_{n\in B}R(n)\le1.258374187571$ of \cite{Supp} implies $D(\Omega)\ge\frac12(\sqrt3\,2^{-1.258374187571/2}-1)^2=0.0071809\ldots$; so every slowly varying family stays at $\ell^1$ distance at least $0.00718$ from $\pi_X$. It also implies that for every $\delta\in(0,\,3\cdot2^{-1.258374187571}-1)=(0,0.25404\ldots)$, the proportion of central clocks $j$, $|j-\mu\log X|\le K\sqrt{\log X}$, that are the stopping time of no $n\in B\cap[X,(1+\delta)X)$ has lower limit at least $1-(\log_2(1+\delta)+1.258374187571)/\aaa>0$ \cite[Theorem~E]{Teeth}.
+\end{enumerate}
+\end{partthm}
+
+Given positive predecessor density, the constants of (c) are approached on $\Pred_C(2^j)$ as $j\to\infty$ \cite[Theorem~C(e)]{Teeth}. Under uniform sampling from $(1,X)$ every central clock is occupied \cite[Theorem~A.5]{Teeth}, and sampling $n\in B\cap[X,3X)$ with probability proportional to $1/n$ makes $\tau$ locally Gaussian \cite[Theorem~A.15]{Teeth}.
+
+\subsection{Two and more orbits}
+For $t\ge1$ let $c_t$ be the proportion of residues $0\le r<2^t$ such that $T^t(r)=T^t(r+1)$ and the same number of the terms $T^i(r)$ and $T^i(r+1)$, $0\le i<t$, are odd. Following Gao \cite{Gao}, let $H(n,m)$ be the number of even values among $C^j(n)$, $0\le j<m$, write $G(n,k)$ if some $m\le k$ has $C^m(n)=C^m(n+1)$, $H(n,m)=H(n+1,m)$ and $C^j(n),C^j(n+1)>1$ for $0\le j\le m$, and put $\bar d_k=2^{-k}\#\{1\le n<2^k-1:G(n,k)\}$. Under a Haar-random $x\in\Z_2$, let $o_t(x)$ be the number of odd values among $T^j(x)$, $j<t$, and
+\[
+ A=\inf\{t:T^t(x)=T^t(x+1),\ o_t(x)=o_t(x+1)\},\qquad U=\inf\{m:C^m(x)=C^m(x+1)\}.
+\]
+Write the pair at time $t$ as $T^t(x+1)=3^{s_t}X_t+D_t$ or the same with the entries exchanged, in the canonical orientation of \cite[\S2]{Rates}; $s_t=|o_t(x+1)-o_t(x)|$ is the level, and $M\ge1$ is the number of all odd-offset level-zero departures before absorption \cite[\S1]{Rates}. For $n\ge1$ let $\tau^{\rm ord}_*(n)$ be the first ordinary time at which $C^k(n)=m(n)$.
+
+\begin{partthm}[Two and more orbits]\label{thm:III}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Coalescence \cite[Corollary~C]{Duran}.)} $c_t\to1$ as $t\to\infty$; Gao's conjecture $\bar d_k\to1$ holds \cite{Duran}, \cite[Theorem~3.1]{GDO}, \cite[Theorem~1.2]{GT}.
+\item \emph{(Sharp deficiency \cite[Theorem~8.2]{GT}.)} There are absolute constants $c,C>0$ with $ck^{-1/2}\le1-\bar d_k\le Ck^{-1/2}$ for $k\ge1$.
+\item \emph{(Exact constants \cite[Theorem~A]{Rates}.)} Put $\kappa=2\E M/\sqrt\pi$ and $\beta=\sqrt{3/2}\,\kappa=\sqrt6\,\E M/\sqrt\pi$; then $1\le\E M<\infty$, and
+\[
+ \sqrt t\,\Pp(A>t)\to\kappa,\qquad\sqrt t\,\Pp(U>t)\to\beta,\qquad\sqrt k\,(1-\bar d_k)\to\beta.
+\]
+Since $\Pp(A>t)=1-c_t$ \cite[(1)]{Rates}, $1-c_t\sim\kappa/\sqrt t$. Moreover the fraction of $n<N$ whose orbit and that of $n+1$ do not meet at a common ordinary time $j\le\lfloor\log_2n\rfloor$ is $\sim\beta/\sqrt{\log_2N}$.
+\item \emph{(Late mergers are Brownian meanders \cite[Theorem~2.1]{Geometry}.)} Let $\mathfrak m$ be a standard Brownian meander on $[0,1]$, continued after time $1$ by an independent Brownian motion from $\mathfrak m(1)$ up to its first zero $\zeta$, and frozen at $0$ afterwards; call this path $\mathcal X$. Conditionally on $A>t$, $\bigl((s_{\lfloor tu\rfloor}/\sqrt{t/2})_{u\ge0},A/t,U/t\bigr)\Rightarrow(\mathcal X,\zeta,3\zeta/2)$, uniformly on compact time intervals after linear interpolation; $\Pp(\zeta>y)=y^{-1/2}$ for $y\ge1$, and, conditionally on $A>t$, $s_{\lfloor t\rfloor}/\sqrt{t/2}\Rightarrow\mathrm{Rayleigh}(1)$.
+\item \emph{(Blocks share the minimum and its clock \cite[Theorems~1.1 and~1.3]{JointLaw}, \cite[Theorem~8.4]{GT}.)} Let $L_X=o(\sqrt{\log X})$ and $\log q_X=o(\log X)$, and let $N$ be uniform on $\{0,\ldots,X-1\}$, with the conventions $m(0)=0$ and $Z(0)=Z(1)=0$ of \cite{JointLaw}. Then
+\[
+ \Pp\{m(N+j)=m(N),\ \tau^{\rm ord}_*(N+j)=\tau^{\rm ord}_*(N)\ \text{for all }0\le j\le L_X\}\to1,
+\]
+and the joint law of $((m(N+j),\tau^{\rm ord}_*(N+j)))_{j\le L_X}$ and $N\bmod q_X$ is within $o(1)$ in $\ell^1$ of the product of the law of the constant vector $((m(N),\tau^{\rm ord}_*(N)))_{j\le L_X}$ and the uniform law on $\Z/q_X\Z$. With $Z(n)=(\tau^{\rm ord}_*(n)-(3/d)\log n)/(\sigma_6\sqrt{\log n})$, uniformly in $\boldsymbol t\in\R^{L_X+1}$,
+\[
+ \sum_{\boldsymbol r}\sum_{a<q_X}\Bigl|\Pp\{m(N+j)=r_j,\ Z(N+j)\le t_j\ (j\le L_X),\ N\equiv a\}-\ind_{\{r_0=\cdots=r_{L_X}\}}\frac{p_{r_0}\Phi(\min_jt_j)}{q_X}\Bigr|\to0.
+\]
+Pointwise in $n$: for every $L(n)=o(\sqrt{\log n})$ and $f(n)\to\infty$, natural-density-almost every $n$ has $m(n)<f(n)$, and the vector $(m,\tau^{\rm ord}_*,H(\cdot,\tau^{\rm ord}_*),\tau^{\rm ord}_*-H(\cdot,\tau^{\rm ord}_*))$ takes the same value at $n+d$ for all $0\le d\le L(n)$.
+\end{enumerate}
+\end{partthm}
+
+The tail $\sqrt t\,\Pp(A>t)\to\kappa$ is also kernel-checked in the author's development for the canonical absorption time from $(0,1)$ (\nolinkurl{Collatz.N04CanonicalHaarTail.canonical_haar_absorption_tail}, with the coefficient identified as $2\E M/\sqrt\pi$ and $1\le\E M$ in \nolinkurl{Collatz.N04HaarDepartureCount}); its identification with $A$ is \cite[Lemma~2.3]{Rates}, a written proof. The first two limits of (c), and (d), are statements about Haar measure; (a), (b), the third limit and the last clause of (c), and (e) concern integers or exact residue proportions. In (e) the inputs of \cite{JointLaw} are a uniform pair-coalescence estimate \cite[Theorem~1.5 and Lemmas~2.1--2.2]{GT}, the minimum law of Theorem~\ref{thm:I}(a), and, for the Gaussian clauses, the ordinary-clock form of Theorem~\ref{thm:I}(b) \cite[Remark~7.6]{BM}. The block law has $\Phi(\min_jt_j)$, not $\prod_j\Phi(t_j)$: within a block the clocks are equal, not independent.
+
+\subsection{Extremes}
+Let $c(\theta)=(1+\mu\theta\log3)/\log2$, increasing in $\theta$, with $c(\frac12)=\mu$.
+
+\begin{partthm}[Extremes]\label{thm:IV}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Computer-certified \cite[Theorem~1]{EXT}.)} Let $\theta_{16}=561240/10^6$. For every $c<c(\theta_{16})=7.6269132\ldots$ there is $e=e(c)>0$ such that every sufficiently large octave $[X,2X)$ contains at least $X^{e}$ integers $n\in B$ with $\tau(n)\ge c\log n$. More precisely, for $\mu<c<c(\theta_{16})$ and $\varepsilon>0$, every large octave contains at least $X^{\delta_{16}(c)-\varepsilon}$ such $n$, where $\delta_{16}(c)=(1-ca_{16})/(1-\mu a_{16})$ and $a_{16}=\log2-\theta_{16}\log3$.
+\item \emph{(Without Collatz computation \cite[Theorem~2]{EXT}.)} For every $c<c(68753/125000)=7.5033258\ldots$, in particular every $c<7.503325$, there is $e=e(c)>0$ such that every sufficiently large octave contains at least $X^{e}$ integers $n\in B$ with $\tau(n)\ge c\log n$; see also \cite[Corollary~F]{TIL}.
+\end{enumerate}
+\end{partthm}
+
+The proof of (a) uses a drift certificate for an adaptive window policy on the $28\,697\,814$ unit residues modulo $3^{16}$, verified in exact integer arithmetic \cite[Proposition~6.4 and Appendix~A]{EXT}. The proof of (b) uses no census, window or other Collatz computation; its one numerical input is an exact rational verification of one scalar inequality at $\theta''=68753/125000$, with margin $2.1\times10^{-7}$ \cite[Theorem~2]{EXT}, a point of the interval certificate of Theorem~\ref{thm:V}(b). Both are stated for the shortcut map, whose total stopping time is the $\sigma_\infty$ of \cite{AL,LW}.
+
+\emph{Comparison.} Applegate and Lagarias proved, by a search of all $3x+1$ trees to depth $60$, that infinitely many $n$ have a finite total stopping time with $\sigma_\infty(n)\ge\frac{29}{29\log2-14\log3}\log n\approx6.14316\log n$ \cite[Theorem~1.1]{AL}. Amano extended the search to depth $74$, with a certificate of $19\,065\,883\,794$ critical paths, and obtained $\sigma_\infty(n)\ge\mu\log n$ for infinitely many $n$ \cite{Amano}; this is a technical report, and its computation has not been independently reproduced. Some coefficient strictly above $\mu$ occurs infinitely often by a kernel-checked theorem of the author's development, \nolinkurl{Collatz.D06Covering.exists_coefficient_gt_threshold} \cite[Theorem~3]{EXT}. Theorem~\ref{thm:IV} gives larger coefficients, in every large octave rather than infinitely often, and with a power count.
+
+\subsection{The model laws}
+For $\theta\in(0,1)$ let $g_1,g_2,\ldots$ be independent with $\Pp(g_j=k)=\theta(1-\theta)^{k-1}$ for $k\ge1$, $l_j=g_1+\cdots+g_j$, and
+\[
+ \rho=\sum_{j\ge1}3^{j-1}2^{-l_j}\in\Z_3,\qquad\mu_\theta=\operatorname{Law}(\rho).
+\]
+At $\theta=\frac12$ the gaps are the valuations of a Haar-random odd $2$-adic start, and the reductions of $\rho$ modulo $3^n$ have the laws of Tao's Syracuse random variables \cite{Tao}. Let $H_b(\theta)=-\theta\log\theta-(1-\theta)\log(1-\theta)$ be the binary entropy in nats, so that the binary entropy in bits is $H_2(\theta)=H_b(\theta)/\log2$. Let $\theta^*=0.6090897\ldots$ be the root of $H_b(\theta)=\theta\log3$ in $(\frac12,1)$, let $W_n(x)=3^n\mu_\theta(x+3^n\Z_3)$ be the cylinder density, and let $I_n(\mu_\theta)$ be the information gained by refining one ternary digit, as defined in \cite[\S1]{TIL}.
+
+\begin{partthm}[The model laws]\label{thm:V}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Tilt $\frac14$ \cite[Theorem~A]{TIL}.)} $\mu_{1/4}=f\,m$ with $f\ge0$, $\int f\,dm=1$ and $\int f\log f\,dm<\infty$, where $m$ is the normalized Haar measure on $\Z_3$. Moreover $I_n(\mu_{1/4})=O(n^{-27/25})$, $\norm{f-W_n}_{L^1(m)}=O(n^{-1/25})$, and $f\in L^{41/20}(m)$ with $\norm f_2<15/2$.
+\item \emph{(Tilts in $[\frac12,0.550024]$ \cite[Theorem~B]{TIL}.)} For every $\theta\in[\frac12,\frac{68753}{125000}]$, $\mu_\theta$ is absolutely continuous with finite relative entropy. At $\theta=\frac12$, $\norm{f-W_n}_1=O(n^{-A})$ for every $A>0$.
+\item \emph{(Dimension \cite[Theorem~C]{TIL}.)} For every $\theta\in(0,1)$, with $H$ the Shannon entropy,
+\[
+ \lim_{n\to\infty}\frac{H(\rho\bmod3^n)}{n\log3}=\min\Bigl(1,\frac{H_b(\theta)}{\theta\log3}\Bigr).
+\]
+So $\mu_\theta$ has entropy dimension $1$ for every $\theta\le\theta^*$, and is singular with respect to Haar measure for every $\theta>\theta^*$.
+\item \emph{(No $L^2$ density for $\theta\ge\frac12$ \cite[Theorem~D]{TIL}.)} For every $\theta\ge\frac12$, $\mu_\theta$ has no density in $L^2(m)$; for $\theta>\frac12$, $\norm{W_n}_2^2\ge(3\theta/(2-\theta))^n$.
+\end{enumerate}
+\end{partthm}
+
+By (b) and (d), the $3$-adic limit of Tao's Syracuse variables is absolutely continuous, with a density of finite entropy that is not square-integrable, whereas at tilt $\frac14$ the density lies in $L^{41/20}$. Absolute continuity of $\mu_\theta$ at some $\theta>\frac12$ yields, through a corridor argument, every coefficient $c<c(\theta)$ in every large octave; (b) at $\theta=68753/125000$ is how Theorem~\ref{thm:IV}(b) is proved \cite[Theorem~7.1]{EXT}. The statements of (a) other than the $L^{41/20}$ and $L^2$ bounds are kernel-checked in the author's development, for instance as \nolinkurl{Collatz.N03Theorem.absolutelyContinuous} and \nolinkurl{Collatz.N03StrongTheorem.information_isBigO_rpow}, and so is the general criterion behind (b), as \nolinkurl{Collatz.N03GeneralTheorem.absolutelyContinuous}. The $L^{41/20}$ and $L^2$ bounds rest on an exact integer table at conductor $3^{17}$ computed by one implementation, and the interval certificate and the continuity step used in (b) are not formalized \cite[Remark~4.2 and the section on sources and assurance]{TIL}.
+
+\begin{remark}\label{rem:thetastar}
+In the multiplicative model, a trajectory whose proportion of odd steps is $\theta<1/\aaa$ descends by $(1-\theta\aaa)\log2$ per shortcut step. Rozier \cite[Lemma~4.2 and Corollary~4.3]{Rozier} proved the exact identity $\gamma_{\rm RW}=1/((1-\theta^*\aaa)\log2)=41.6776476\ldots$. To recall the calculation, \cite[Theorem~4.1]{KL} defines $\gamma_{\rm RW}$ as the root $\gamma>\mu$ of $\gamma\Lambda^*(1/\gamma)=1$, with $\Lambda^*$ the Cram\'er rate function of the step law $\frac12(\delta_{\log2}+\delta_{\log(2/3)})$, and $\Lambda^*((1-\rho\aaa)\log2)=\log2-H_b(\rho)$, so the equation is $H_b(\rho)=\rho\log3$, or equivalently $H_2(\rho)=\rho\log_23$ in Rozier's base-two convention. Thus the parity frequency of the model's extremal descents is the tilt above which, by (c), the $3$-adic law has dimension below $1$ and is singular; the same $\theta^*$ caps the covering method of Theorem~\ref{thm:IV}(a) at $c(\theta^*)=8.15416\ldots$ \cite[Theorem~4(c)]{EXT}. We do not use these observations.
+\end{remark}
+
+\section{The fate--phase theorem}\label{sec:fp}
+By Theorem~\ref{thm:I}, no statistic of the descent at the scale $\sqrt{\log n}$ distinguishes one fate from another; this section shows how the fate enters at unit scale. The local law on a cell is a transfer of the proof of \cite[Appendix~A]{Teeth}, and we list every step at which that proof uses the basin or the endpoint $1$. No computation is performed; an external computation enters only in Proposition~\ref{prop:fp-fates}(c).
+
+Throughout, $\mathsf L\in\{\aaa,\log_26\}$, $\sigma_J^2=2(\log2)^2/d^3$, $\mu_{\mathsf L}=\mathsf L/d+1/\log2$ and $\sigma_{\mathsf L}=\mathsf L\sigma_J$, so that $(\mu_\aaa,\sigma_\aaa)=(\mu,\sigma)$ and $(\mu_{\log_26},\sigma_{\log_26})=(3/d,\sigma_6)$. Let $[z]_{\mathsf L}\in[0,\mathsf L)$ be the reduction modulo $\mathsf L$, $q_{\mathsf L}(z)=\frac{\log2}{2^{\mathsf L}-1}2^{[z]_{\mathsf L}}$ (so $q_\aaa=q$), $\Omega^{\mathsf L}_\infty=\mathsf L\,q_{\mathsf L}$, and $G^{\mathsf L}_X(j)=g_{\sigma_{\mathsf L}^2\log X}(j-\mu_{\mathsf L}\log X)$. For a finite measure $\lambda$ on $\R$ and an $\mathsf L$-periodic $f$, $(\lambda*f)(z)=\int f(z-\rho)\,d\lambda(\rho)$. We use the Syracuse notation of \cite[\S2]{Teeth}: $S(v)=(3v+1)/2^{\nu_2(3v+1)}$ on odd $v$, the passage time $J_x(v)$ and landing point $\operatorname{Pass}_x(v)$ below $x$, and $W_y$ uniform on the odd integers of $[y,2y)$. For $x\ge1$, $\operatorname{tail}(x)$ is the supremum over orbit sets $O$ of $\sum_{u\in O,\,u\text{ odd},\,u>x}\log_2(1+\frac1{3u})$; by definition $\operatorname{tail}(1)=\operatorname{tail}(2)$, and $\operatorname{tail}(x)$ is finite and tends to $0$ \cite[Lemma~2.1]{Teeth}.
+
+\subsection{Fates and cells}
+The \emph{fate set} is $\mathfrak F=\{r\ge1:m(r)=r\}$, and the \emph{cell} of $r$ is $\mathcal C_r=\{n:m(n)=r\}$, of density $p_r$. Let $\tau^{\rm ord}_*(n)$ be the first ordinary time with $C^k(n)=m(n)$, and put
+\[
+ \tau_{*,\mathsf L}=\tau_*+(\mathsf L-\aaa)J_*,\qquad\widetilde R(n)=R_*(n)-\log_2m(n),\qquad\psi_{\mathsf L}(n)=\widetilde R(n)\bmod\mathsf L\in\R/\mathsf L\Z.
+\]
+We call $\widetilde R$ the \emph{lattice defect} and $\psi_{\mathsf L}$ the \emph{lattice phase}.
+
+\begin{lemma}\label{lem:fp-facts}
+\leavevmode
+\begin{enumerate}
+\item $m(n)$ is odd; $\mathcal C_r\ne\emptyset$ if and only if $r\in\mathfrak F$, and then $r\in\mathcal C_r$.
+\item For all $n\ge1$ and $e\ge0$: $m(2^en)=m(n)$, $\tau_*(2^en)=e+\tau_*(n)$, $\tau^{\rm ord}_*(2^en)=e+\tau^{\rm ord}_*(n)$, $J_*(2^en)=J_*(n)$ and $R_*(2^en)=R_*(n)$.
+\item The values $T^k(n)$, $0\le k\le\tau_*(n)$, are distinct, and those with $k<\tau_*(n)$ exceed $m(n)$. Hence $0\le R_*(n)\le\operatorname{tail}(m(n))$.
+\item $\mathcal C_r$ is invariant above $r$, and the first value of the orbit of each of its members in $[1,r]$ is $r$.
+\item If $3\mid r$, then $\mathcal C_r\subseteq\{2^kr:k\ge0\}$, so $p_r=0$.
+\item Let $x\ge r$ and let $W>x$ be odd. Then $W\in\mathcal C_r$ if and only if $J_x(W)<\infty$ and $P=\operatorname{Pass}_x(W)\in\mathcal C_r$; in that case $J_*(W)=J_x(W)+J_*(P)$ and $0\le R_*(W)-R_*(P)\le\operatorname{tail}(x)$.
+\item $\tau_{*,\mathsf L}(n)=J_*(n)\mathsf L+\log_2n+\widetilde R(n)$ for both values of $\mathsf L$, and $\tau_{*,\log_26}=\tau^{\rm ord}_*$. In particular $\psi_{\mathsf L}(n)=(\tau_{*,\mathsf L}(n)-\log_2n)\bmod\mathsf L$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $m(n)$ were even, $m(n)/2$ would be a smaller orbit value. If $n\in\mathcal C_r$, the orbit of $r$ is a tail of that of $n$, so $m(r)=r$; conversely $m(r)=r$ gives $r\in\mathcal C_r$. (b) The shortcut orbit of $2^en$ is $2^en,\ldots,2n$ followed by the orbit of $n$; the first $e$ values are even and exceed $n\ge m(n)$, which is odd. (c) If $T^i(n)=T^j(n)$ with $i<j\le\tau_*(n)$, the orbit is periodic from time $i$, so $m(n)$ occurs at a time in $[i,j)$ before $\tau_*(n)$, which is impossible. The odd values before $\tau_*(n)$ are therefore distinct elements of an orbit set, larger than $m(n)$. (d) For $n>r$, $m(n)=\min(n,m(C(n)))$ and $n$ is not the minimum. (e) The $T$-preimages of a multiple $a$ of $3$ are $2a$ only, so every backward path from $r$ is $r,2r,4r,\ldots$, and $r$ lies on the shortcut orbit of every member of $\mathcal C_r$. (f) This is \cite[(4) and the sentence after it]{BM}, since $r\le x$; the odd values before the minimum are the $S^i(W)$, $i<J_x(W)$, which are distinct and exceed $x$, followed by those of the orbit of $P$ before $r$. (g) Multiply the ratios $x_{k+1}/x_k\in\{\frac12,\frac32(1+\frac1{3x_k})\}$ along the shortcut orbit up to $\tau_*$ and take $\log_2$. In the ordinary orbit each odd value $x_k$ is followed by the even value $3x_k+1\ne m(n)$, so $\tau^{\rm ord}_*=\tau_*+J_*$.
+\end{proof}
+
+Part (g) is \cite[Lemma~7.1]{BM}, and for $r=1$, where $\mathcal C_1=B$, it is \cite[(2)]{Teeth}.
+
+\begin{lemma}\label{lem:fp-tower}
+Let $v,N\ge1$. There is $j_0$ such that for every $j\ge j_0$ no ordinary orbit of an integer $w\le N$ contains $2^jv$. Consequently every $n\in\Pred_C(2^jv)$, $j\ge j_0$, has all its orbit values before its first visit to $2^jv$ larger than $N$.
+\end{lemma}
+
+\begin{proof}
+Suppose the orbit of $w$ contains $2^jv$ for infinitely many $j$, and let it visit $2^{j_1}v$ at time $t_1$, hence $v$ at time $t_1+j_1$. Some $2^{j'}v$ not visited by time $t_1+j_1$ is visited later; then $j'\ge1$, it lies on the forward orbit of $v$, and $v$ recurs. So the orbit of $w$ is finite, a contradiction. Let $j_0$ exceed the largest such $j$ over all $w\le N$. If a value $w\le N$ preceded the first visit of $n$ to $2^jv$, the orbit of $w$ would contain $2^jv$.
+\end{proof}
+
+\begin{proposition}\label{prop:fp-fates}
+\leavevmode
+\begin{enumerate}
+\item If $p_r>0$, then $r\in\mathfrak F$, $r$ is odd and $3\nmid r$.
+\item $1\in\mathfrak F$ and $p_1=h>0$; so some $r\ne1$ has $p_r>0$ if and only if $h<1$.
+\item Every $r\in\mathfrak F\setminus\{1\}$ exceeds $2^{68}$, and is the minimum of a nontrivial cycle, a point whose orbit enters a nontrivial cycle all of whose elements exceed $r$, or the minimum of an unbounded orbit.
+\item Assume positive predecessor density. Then every $r\in\mathfrak F$ with $3\nmid r$ has $p_r>0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) is Lemma~\ref{lem:fp-facts}(a),(e), and (b) is \cite[Theorem~1.1]{L} with $\sum_rp_r=1$. (c) If $r>1$ and $m(r)=r$, the orbit of $r$ never reaches $1$, while every $n<2^{68}$ does, by Barina's verification \cite{Barina}; this is the only computation used in this section, and only here. The trichotomy is that of the orbit of $r$. (d) Apply Lemma~\ref{lem:fp-tower} with $v=N=r$ and $t=2^jr$, $j\ge j_0$. A member $n$ of $\Pred_C(t)$ has its values before $t$ above $r$, and later the values $t,t/2,\ldots,r$ and the orbit of $r$, all at least $r$; so $n\in\mathcal C_r$. By \cite[Corollary~1.3]{BM} $\Pred_C(t)$ has a density, positive by the hypothesis since $3\nmid t$.
+\end{proof}
+
+No cell with $r\ne1$ is known to be nonempty, so the statements below about a cell $r\ne1$ have content only if $h<1$; Theorem~\ref{thm:B}(b) and Theorem~\ref{thm:fp-separation}(a),(b) concern all integers and assume nothing about the conjecture.
+
+\subsection{The terminal law of a cell}
+For $N\ge1$ let $w_N(n)$ be the first value of the ordinary orbit of $n$ in $[1,N]$, or $\infty$; it is a terminal label, invariant above $N$ \cite[\S3]{BM}.
+
+\begin{theorem}\label{thm:fp-terminal}
+Let $r\ge1$.
+\begin{enumerate}
+\item For every bounded Lipschitz $f$ on $\R$ the limit $\nu_r(f)=\lim_XX^{-1}\sum_{n<X,\,n\in\mathcal C_r}f(R_*(n))$ exists, and $\E[f(R_*(W_y))\ind_{\mathcal C_r}(W_y)]\to\nu_r(f)$ as real $y\to\infty$. So $\nu_r$ is a measure of mass $p_r$ on $[0,\operatorname{tail}(r)]$.
+\item For every $N\ge r$, $|\nu_r(f)-\sum_{w\in\mathcal C_r\cap[1,N]}f(R_*(w))p_{r,w}|\le\operatorname{Lip}(f)\operatorname{tail}(N)p_r$, where $p_{r,w}=\dens\{m=r,w_N=w\}$.
+\item $\nu_r=\Pp(M=r,\varrho\in\cdot)$ for the limit pair $(M,\varrho)$ of Theorem~\ref{thm:I}(c).
+\item For bounded Lipschitz $f$ and $u\in\R$, with $\theta_Y=u/(\sigma_J\sqrt{\log Y})$,
+\[
+ \E\bigl[\ind_{\mathcal C_r}(W_Y)\,e^{i\theta_Y(J_*(W_Y)-\log Y/d)}f(R_*(W_Y))\bigr]\longrightarrow e^{-u^2/2}\nu_r(f).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(b) Let $N\ge r$ and $w_N(n)=w$. Every value of the orbit of $n$ before $w$ exceeds $N\ge r$, so $m(n)=m(w)$, and the odd values before the minimum are those before $w$, distinct and above $N$, followed by those of the orbit of $w$ before $r$. Hence $n\in\mathcal C_r\iff w\in\mathcal C_r$, and $R_*(n)=R_*(w)+\vartheta$ with $0\le\vartheta\le\operatorname{tail}(N)$. By \cite[Corollary~3.9]{BM} the sets $\{m=r,w_N=w\}$ have densities $p_{r,w}$, finitely many are nonempty, $\sum_wp_{r,w}=p_r$, and $\Pp(m(W_y)=r,w_N(W_y)=w)\to p_{r,w}$. Summing over $w$ gives (b) for the upper and lower limits. (a) follows from (b), since $\operatorname{tail}(N)\to0$, and its octave form in the same way from the octave limits of $p_{r,w}$; the empirical measures live on the compact interval $[0,\operatorname{tail}(r)]$ (Lemma~\ref{lem:fp-facts}(c)), so the limit functional is a measure. (c) The function $(k,\rho)\mapsto\ind\{k=r\}f(\rho)$ is bounded and continuous, and \cite[Theorem~4(b)]{BM} gives $(m(N_X),R_*(N_X))\Rightarrow(M,\varrho)$. (d) By \cite[Corollary~6.2]{BM} for the label $w_N$, $\E[\ind\{m(W_Y)=r,w_N(W_Y)=w\}e^{i\theta_Y(J_*(W_Y)-\log Y/d)}]\to p_{r,w}e^{-u^2/2}$ for each $w$. On $\mathcal C_r$, $|f(R_*(W))-f(R_*(w_N(W)))|\le\operatorname{Lip}(f)\operatorname{tail}(N)$; summing over the finitely many $w$ and using (b), the left side of (d) is within $2\operatorname{Lip}(f)\operatorname{tail}(N)$ of $e^{-u^2/2}\nu_r(f)$ in the limit. Let $N\to\infty$.
+\end{proof}
+
+By Theorem~\ref{thm:I}(c), on each cell of positive density the normalized clock and the residue are asymptotically independent: $X^{-1}\sum_{n\in\mathcal C_r\cap(1,X)}\delta_{(\widehat Z_n(1),R_*(n))}\Rightarrow N(0,1)\otimes\nu_r$.
+
+\subsection{The theorem}
+Let $\widetilde\nu_r$ be the image of $\nu_r$ under $\rho\mapsto\rho-\log_2r$, a measure of mass $p_r$ on $[-\log_2r,\operatorname{tail}(r)-\log_2r]$, and for $p_r>0$ let $\widetilde\eta_{r,\mathsf L}$ be the image of $\widetilde\nu_r/p_r$ on $\R/\mathsf L\Z$, the law of the lattice phase on the cell. Put
+\[
+ \Omega_{r,\mathsf L}=\frac{\mathsf L}{p_r}(\widetilde\nu_r*q_{\mathsf L}),\qquad\text{that is,}\qquad\Omega_{r,\mathsf L}(z)=\frac{\mathsf L}{p_r}(\nu_r*q_{\mathsf L})(z+\log_2r).
+\]
+Let $\widetilde\nu=\sum_r\widetilde\nu_r$, the limit law of $\widetilde R(N_X)$ (Theorem~\ref{thm:fp-terminal}(c)), a probability measure, and $\Omega_{*,\mathsf L}=\mathsf L(\widetilde\nu*q_{\mathsf L})$. Let $\pi^{r,\mathsf L}_X$ be the law of $\tau_{*,\mathsf L}(N)$ for $N$ uniform on $\mathcal C_r\cap(1,X)$, and $\pi^{*,\mathsf L}_X$ the same for $N$ uniform on the integers in $(1,X)$. Write $z_j=j-\log_2X$, and $I_X=\{j:|j-\mu_{\mathsf L}\log X|\le K\sqrt{\log X}\}$ for a fixed $K>0$.
+
+\begin{maintheorem}[Fate--phase correspondence]\label{thm:B}
+Let $\mathsf L\in\{\log_23,\log_26\}$.
+\begin{enumerate}
+\item \emph{(Each cell.)} Let $p_r>0$. Then $\Omega_{r,\mathsf L}$ is $\mathsf L$-periodic, right-continuous, of bounded variation, with mean $1$ and $\frac{\mathsf L\log2}{2^{\mathsf L}-1}\le\Omega_{r,\mathsf L}\le\frac{2^{\mathsf L}\mathsf L\log2}{2^{\mathsf L}-1}$; and
+\[
+ \sum_{j\in\Z}\bigl|\pi^{r,\mathsf L}_X(j)-\Omega_{r,\mathsf L}(z_j)\,G^{\mathsf L}_X(j)\bigr|\longrightarrow0.
+\]
+There are $A_X\subseteq I_X$ with $\#A_X=(1-o(1))\#I_X$ and $\sup_{j\in A_X}|\pi^{r,\mathsf L}_X(j)/(\Omega_{r,\mathsf L}(z_j)G^{\mathsf L}_X(j))-1|\to0$, and every central clock $j\in I_X$ is the value of $\tau_{*,\mathsf L}$ at $\gg_KX/\sqrt{\log X}$ members of $\mathcal C_r\cap(1,X)$. The same holds on every set $A\subseteq\mathcal C_r$ of positive density that is invariant above some $R_0$, with the terminal law of $A$ in place of $\nu_r$.
+\item \emph{(All integers.)} $\Omega_{*,\mathsf L}=\sum_rp_r\Omega_{r,\mathsf L}$, the sum over $r$ with $p_r>0$, has the function properties stated for $\Omega_{r,\mathsf L}$ in (a), and
+\[
+ \sum_{j\in\Z}\bigl|\pi^{*,\mathsf L}_X(j)-\Omega_{*,\mathsf L}(z_j)\,G^{\mathsf L}_X(j)\bigr|\longrightarrow0.
+\]
+\item \emph{(The phase.)} Let $p_r,p_{r'}>0$. Then $\Omega_{r,\mathsf L}(z)=p_r^{-1}\int\Omega^{\mathsf L}_\infty(z+\log_2r-\rho)\,d\nu_r(\rho)$, a profile whose phase is shifted by $\log_2r$ modulo $\mathsf L$, that is by $\aaa\{\log_3r\}$ for the shortcut clock and $\log_26\cdot\{\log_6r\}$ for the ordinary clock. Moreover $\Omega_{r,\mathsf L}=\Omega_{r',\mathsf L}$ if and only if $\widetilde\eta_{r,\mathsf L}=\widetilde\eta_{r',\mathsf L}$, and
+\[
+ \sum_j\bigl|\pi^{r,\mathsf L}_X(j)-\pi^{r',\mathsf L}_X(j)\bigr|\longrightarrow\frac1{\mathsf L}\int_0^{\mathsf L}|\Omega_{r,\mathsf L}-\Omega_{r',\mathsf L}|.
+\]
+If $r\ne r'$ and the residue laws $\nu_r/p_r$ and $\nu_{r'}/p_{r'}$ have the same image on $\R/\mathsf L\Z$, then $\Omega_{r,\mathsf L}=\Omega_{r',\mathsf L}$ only if both are identically $1$, which is impossible if $\operatorname{tail}(r)<\mathsf L$. Without any assumption on the residue laws, if $\operatorname{tail}(r),\operatorname{tail}(r')<\mathsf L$ and $\Omega_{r,\mathsf L}=\Omega_{r',\mathsf L}$, then $\log_2(r/r')$ lies within $\max(\operatorname{tail}(r),\operatorname{tail}(r'))$ of $\mathsf L\Z$.
+\end{enumerate}
+\end{maintheorem}
+
+Part (b) uses no hypothesis on the Collatz conjecture and no positivity input; its inputs are the timed passage theorem and the fibre estimates (L1)--(L5) of \cite{L} and the sparsity of orbit sets. If $h=1$, then $\Omega_{*,\aaa}=\Omega$ and (b) is Theorem~\ref{thm:II}(a). For $r=1$, (a) is \cite[Theorems~A.3, A.5 and~A.16 and Corollary~A.4]{Teeth}. The last clause of (c) does not say that different cells have different profiles; equality would require an exact rotation relation between two terminal laws about which nothing is known.
+
+The next statement makes precise the sense in which, among the statistics it lists, the clock sees the fate only through the lattice phase. Let $\Psi_{\mathsf L}=(\varrho-\log_2M)\bmod\mathsf L$, with $(M,\varrho)$ as in Theorem~\ref{thm:I}(c).
+
+\begin{theorem}\label{thm:fp-separation}
+\leavevmode
+\begin{enumerate}
+\item $(\widehat Z_{N_X},m(N_X),\psi_\aaa(N_X),\psi_{\log_26}(N_X))\Rightarrow(\mathbf B,M,\Psi_\aaa,\Psi_{\log_26})$, where $\mathbf B$ is independent of the triple $(M,\Psi_\aaa,\Psi_{\log_26})$, and $\Pp(M=r,\Psi_{\mathsf L}\in\cdot)=p_r\widetilde\eta_{r,\mathsf L}$.
+\item For every $q\ge1$, jointly with $N_X\bmod q$, the limit is $(\mathbf B,M,\Psi_\aaa,\Psi_{\log_26},U)$, where $\mathbf B$, the triple and $U$ are independent and $U$ is uniform on $\Z/q\Z$.
+\item Among the cells of positive density, the conditional limit laws of the descent process and its continuous functionals, of the normalized clock, of the capped clock in the moderate-deviation zone for $s\in(1/1001,1)$, of the residue modulo $q$, and of neighbour and block synchronization do not depend on $r$. The local law of $\tau_{*,\mathsf L}$ on $\mathcal C_r$ is $\Omega_{r,\mathsf L}(z_j)G^{\mathsf L}_X(j)$, where $G^{\mathsf L}_X$ does not depend on $r$ and $\Omega_{r,\mathsf L}$ determines and is determined by $\widetilde\eta_{r,\mathsf L}$. So the local laws coincide on all cells of positive density if and only if $\Psi_{\mathsf L}$ is independent of $M$.
+\item The phase is invisible, on every cell of positive density, to the central-limit scale; to logarithmic sampling over whole periods (drawing $n\in\mathcal C_r\cap[X,2^{\mathsf L}X)$ with probability proportional to $1/n$ makes $\tau_{*,\mathsf L}$ locally Gaussian); to block aggregates, in that for $K_X\to\infty$ with $K_X=o(\sqrt{\log X})$ and $I_b=\{bK_X,\ldots,bK_X+K_X-1\}$,
+\[
+ \sum_{b\in\Z}\bigl|\pi^{r,\mathsf L}_X(I_b)-G^{\mathsf L}_X(I_b)\bigr|\longrightarrow0;
+\]
+and, through the sizes $\TV_1$ and $D$ of the teeth, to the shift by $\log_2r$: $\TV_1$ and $D$ are rotation-invariant, so they depend on $\widetilde\eta_{r,\mathsf L}$ only up to rotation.
+\end{enumerate}
+\end{theorem}
+
+Windows of fixed length see the phase whenever two profiles differ (Theorem~\ref{thm:B}(c)); we claim nothing about statistics not listed, such as the slow-side moderate deviations at $s=1$. Whether $\Psi_{\mathsf L}$ depends on $M$ is open, and vacuous if $h=1$. Terminal data such as $R_*$ and $w_N$ can carry the fate: $w_N(n)$ determines it when $N\ge m(n)$, and Theorem~\ref{thm:I}(c) says only that the descent is independent of the pair (fate, label).
+
+Part (b), and the residue modulo $q$ in (c), use Theorem~\ref{thm:I}(c) on progressions, whose proof in \cite{BM} uses Duran's coalescence. The following replaces that input by a written theorem of \cite{GT} that is also kernel-checked. Let $\omega(x)=\sqrt{\log\max(x,2)}$.
+
+\begin{lemma}\label{lem:fp-merge}
+There is a set $E$ of natural density $1$ such that every $n\in E$ has a shortcut time $t(n)\le\omega(n)+1$ with $T^{t(n)}(n)=T^{t(n)}(n+1)$, and every value of either orbit, shortcut or ordinary, before that common time is at least $n2^{-\omega(n)-1}$.
+\end{lemma}
+
+\begin{proof}
+By \cite[Corollary~1.6]{GT}, with offset $1$ and deadline $\omega$, the set $E_0$ of $n$ with $C^m(n)=C^m(n+1)=:y$ for some $1\le m\le\omega(n)$ has natural density $1$; the common-clock part of this statement is also kernel-checked, as \nolinkurl{Collatz.ShortcutPair.same_clock_density}. The merger in \cite[Corollary~1.6]{GT} is moreover balanced, which gives $j=j'$ below at once; the size argument derives it from the common clock alone, as in the Lean statement. Since $C(u)\ge u/2$, the ordinary values at times $i\le m+1$ are at least $n2^{-m-1}$. Let $j$ and $j'$ count the odd values among $C^i(n)$ and $C^i(n+1)$, $i<m$. An odd step multiplies by $3(1+\frac1{3u})$, so $y=n3^j2^{-(m-j)}\Pi=(n+1)3^{j'}2^{-(m-j')}\Pi'$ with $0\le\log\Pi,\log\Pi'\le m2^m/(3n)$. Hence $6^{j-j'}=(1+\frac1n)\Pi'/\Pi$, so $|j-j'|\log6\le(1+\omega(n)2^{\omega(n)})/n<\log6$ for $n\ge n_0$, and $j=j'$. Let $m'=m$ if $y$ is odd and $m'=m+1$ otherwise, and $y'=C^{m'}(n)=C^{m'}(n+1)$. The last step into $y'$ is a halving in both orbits, so each odd value at a time $i<m'$ is followed by $3u+1$ and $(3u+1)/2$ at times at most $m'$. Both ordinary paths to $y'$ therefore consist of $j$ pairs (odd step, halving) and $m'-2j$ halvings, so both shortcut orbits reach $y'$ at time $t=m'-j\le\omega(n)+1$, and their earlier values are ordinary values at times before $m'$. Put $E=E_0\cap[n_0,\infty)$.
+\end{proof}
+
+\begin{proposition}\label{prop:fp-AP}
+Let $\Psi(n)$ be $(\widehat Z_n,m(n),R_*(n))$, or $(\widehat Z_n,m(n),\zeta(n))$ for a terminal label $\zeta$. For every $q\ge1$, $(\Psi(N_X),N_X\bmod q)$ converges in law to the limit of $\Psi(N_X)$ in Theorem~\ref{thm:I}(c) times an independent uniform $U$ on $\Z/q\Z$. The proof does not use Duran's coalescence.
+\end{proposition}
+
+\begin{proof}
+We follow the proof of \cite[Theorem~3]{BM}, which by \cite[Lemma~9.1]{BM} reduces the claim to $\mathsf d(\Psi(N_X+1),\Psi(N_X))\to0$ in probability for the metric $\mathsf d$ used there, and replace its merger step by Lemma~\ref{lem:fp-merge}. Let $\zeta$ be invariant above $R_0$, and let $E'$ be the set of $n\in E$ with $m(n)\le n2^{-\omega(n)-2}$ and $n>2^{\omega(n)+1}(R_0+1)$; then $\Pp(N_X\in E')\to1$, since $m(N_X)$ is tight \cite[Corollary~3.8]{BM}. Let $n\in E'$ and $t=t(n)$. All values of either orbit before $t$ exceed $n2^{-\omega(n)-1}>m(n)$, and the orbits agree from $t$ on; so $m(n+1)=m(n)$ and $\tau_*(n+1)=\tau_*(n)$. The ordinary values before the common time exceed $R_0$, so $\zeta(n+1)=\zeta(n)$. The residues differ only through the at most $t$ odd values of each orbit before $t$, so $|R_*(n+1)-R_*(n)|\le2(\omega(n)+1)2^{\omega(n)+1}/(3n\log2)\to0$. For the clocks put $s(n)=(\omega(n)+3)\log2/\log n\to0$. For $s(n)\le s<1$, $(n+1)^{1-s}\le2n^{1-s}\le n2^{-\omega(n)-2}$ lies below every value before $t$, so $\tau_{n+1}(s)=\tau_n(s')$ with $n^{1-s'}=(n+1)^{1-s}$, and also $\tau_{n+1}(1)=\tau_n(1)$. The rest of the clock estimate in the proof of \cite[Theorem~3]{BM} applies with $s(n)$ in place of $s_t(n)$, by \cite[Remark~7.3]{BM} and the tightness of $\norm{\widehat Z_{N_X}}_\infty$.
+\end{proof}
+
+\begin{corollary}[Maximal teeth on each cell]\label{cor:fp-maxteeth}
+Let $p_r>0$ and let $A$ be $\mathcal C_r$ or a set as in Theorem~\ref{thm:B}(a), with terminal law $\nu_A$ of mass $d_A$, and $\widetilde\nu_A$ its image under $\rho\mapsto\rho-\log_2r$. Then $\Omega_{A,\mathsf L}=\mathsf L(\widetilde\nu_A*q_{\mathsf L})/d_A$ is an average of translates of $\Omega^{\mathsf L}_\infty$, and $\TV_1(\Omega_{A,\mathsf L})\le\frac{2^{\mathsf L}-2}{2^{\mathsf L}-1}$ and $D(\Omega_{A,\mathsf L})\le\tanh\frac{\mathsf L\log2}4$, with equality if and only if the image of $\widetilde\nu_A$ on $\R/\mathsf L\Z$ is a point mass; for $\mathsf L=\aaa$ these bounds are $\frac12$ and $2-\sqrt3$. These constants are the limits of the total variation of $\pi^{A,\mathsf L}_X$ and of its $\ell^1$ distance to slowly varying families. The same holds for $\Omega_{*,\mathsf L}$ and $\pi^{*,\mathsf L}_X$, with the probability measure $\widetilde\nu$ in place of $\widetilde\nu_A/d_A$. Under positive predecessor density the inequalities are strict for $A=\mathcal C_r$ and for $\Omega_{*,\mathsf L}$.
+\end{corollary}
+
+\begin{corollary}[Cells with a large minimum]\label{cor:fp-large-r}
+Let $p_r>0$ and $\rho=\operatorname{tail}(r)$, which tends to $0$ as $r\to\infty$, with no numerical threshold supplied here. No bound $\operatorname{tail}(1)<\aaa$ is known, so the corollary has content only if $h<1$. No positivity input is used.
+\begin{enumerate}
+\item If $\rho<\mathsf L$, then, for this $\mathsf L$, $\pi^{r,\mathsf L}_X$ admits no slowly varying $\ell^1$ approximation, and $\TV_1(\Omega_{r,\mathsf L})>0$ and $D(\Omega_{r,\mathsf L})>0$.
+\item If $\rho<\aaa$, then $D(\Omega_{r,\aaa})\ge\frac12(\sqrt3\,2^{-\rho/2}-1)^2$. If $\rho\le\aaa-1$, then $\TV_1(\Omega_{r,\aaa})\ge\frac14(5\cdot2^{-\rho}-3)$. If $\rho\le1$, then $\aaa^{-1}\int_0^\aaa|\Omega_{r,\aaa}(z)-\Omega_\infty(z+\log_2r)|\,dz\le2\rho\log2$.
+\item Along fate values $r\to\infty$ with $p_r>0$, the profile $\Omega_{r,\mathsf L}$ tends in $L^1$ to the sawtooth $\Omega^{\mathsf L}_\infty(\cdot+\log_2r)$, and the teeth constants tend to their maximal values: $\frac12$ and $2-\sqrt3$ for the shortcut clock, $\frac45$ and $\frac{7-2\sqrt6}5$ for the ordinary clock.
+\end{enumerate}
+\end{corollary}
+
+\subsection{Proof of Theorem~\ref{thm:B}(a)}
+Fix $r$ with $p_r>0$. By Lemma~\ref{lem:fp-facts}(g), $\tau_{*,\mathsf L}=J_*\mathsf L+\log_2n+\widetilde R$ on $\mathcal C_r$, which is \cite[(2)]{Teeth} with $(B,J,R,\tau_{\mathsf L})$ replaced by $(\mathcal C_r,J_*,\widetilde R,\tau_{*,\mathsf L})$. We follow the proof of \cite[Theorems~A.2--A.5]{Teeth} with this replacement, and with every object built there from $\nu$ built from $\widetilde\nu_r$, a measure of mass $p_r$ on a bounded interval. Each step either concerns the source $W_y$ or one state of the shell $\mathcal M_x$ of \cite[\S2.2]{Teeth}, or is a statement about Gaussians and periodic functions, and is used verbatim, or it is one of the following.
+
+\emph{Inputs.} The inputs (M1)--(M6) of \cite[\S A.1]{Teeth} are replaced as follows: (M1) is unchanged; (M2) becomes Theorem~\ref{thm:fp-terminal}(a),(d), in place of \cite[Propositions~3.5 and~3.6]{Teeth}; (M3) becomes $p_r>0$ with $\#(\mathcal C_r\cap(1,X))=p_rX+o(X)$ and $\Pp(W_y\in\mathcal C_r)\to p_r$ \cite[Corollary~3.8]{BM}; (M4) is unchanged; (M5) becomes the boundedness of $\widetilde R$ on $\mathcal C_r$; (M6) becomes Lemma~\ref{lem:fp-facts}(g). The estimates (L1)--(L5) from the proof of \cite[Theorem~5.3]{L} concern $W_y$, valuation words and the shell, and are unchanged.
+
+\emph{Generic lemmas.} \cite[Lemma~A.1]{Teeth} holds for every finite measure of positive mass on $\R$: its proof uses dominated convergence, Fatou's lemma and Fubini's theorem, and not the support. With $\nu'=\widetilde\nu_r$ it gives the properties of $\Omega_{r,\mathsf L}$ in (a), and $\widehat{\Omega_{r,\mathsf L}}(l)=p_r^{-1}\widehat{\widetilde\nu_r}(l)\log2/(\log2-2\pi il/\mathsf L)$ with $\widehat{\widetilde\nu_r}(l)=e^{2\pi il\log_2r/\mathsf L}\widehat{\nu_r}(l)$. \cite[Lemmas~A.6, A.7 and~A.13]{Teeth} concern Gaussians, periodic functions and finite measures on $\R$ or $\R^2$, and \cite[Lemma~A.8]{Teeth} holds for every finite Borel measure on $\R$ by Tonelli's theorem.
+
+\emph{Membership.} In the orbit facts of \cite[Lemma~A.9]{Teeth}, ``$W\in B$ if and only if $\operatorname{Pass}_x(W)\in B$'' is replaced by Lemma~\ref{lem:fp-facts}(f), valid for $x\ge r$.
+
+\emph{The clock dictionary} replaces \cite[Lemma~A.10]{Teeth}.
+
+\begin{lemma}\label{lem:fp-dict}
+Let $v$ be odd and $k\ge1$, with $S^k(v)=M\in\mathcal C_r$ and valuations of total $s$, and suppose $S^i(v)>r$ for $0\le i<k$. Then $v\in\mathcal C_r$, $J_*(v)=k+J_*(M)$ and $\tau_{*,\mathsf L}(v)=s+(\mathsf L-\aaa)k+\tau_{*,\mathsf L}(M)$.
+\end{lemma}
+
+\begin{proof}
+From an odd $u$ with valuation $a$ the shortcut orbit passes through $2^{a-1}S(u),\ldots,2S(u)$ to $S(u)$, so $T^s(v)=M$. The values $T^i(v)$, $i<s$, are the $S^i(v)$, $i<k$, which exceed $r$, and even values $2^bS^i(v)$, $b\ge1$, $1\le i\le k$, which exceed $S^i(v)\ge r$. So the minimum of the orbit of $v$ is $m(M)=r$, first attained at time $s+\tau_*(M)$, and the odd values before it are $S^0(v),\ldots,S^{k-1}(v)$ followed by the $J_*(M)$ odd values of the orbit of $M$.
+\end{proof}
+
+In the reassembly of \cite[Proposition~A.11]{Teeth}, let $n\in\mathcal T_y$, $M\in\mathcal M_x\cap\mathcal C_r$ and $k=n-\ell$, in the notation of \cite[\S A.1]{Teeth}. On the event $\mathcal F_{n,M}$ of (L2), $J_x(W_y)=n$ and $\operatorname{Pass}_x(W_y)=\operatorname{Pass}_x(M)$ \cite[(22)]{L}, so every $S^i(W_y)$ with $i<n$ exceeds $x\ge r$, and $S^k(W_y)=M$. Lemma~\ref{lem:fp-dict} gives $W_y\in\mathcal C_r$ and $\tau_{*,\mathsf L}(W_y)=\Sigma_k+(\mathsf L-\aaa)k+\tau_{*,\mathsf L}(M)$. This is the only place where the hypothesis that no earlier value is at most $r$ is needed; the passage event supplies it, not $S^k(v)=M$ alone.
+
+\emph{The shell law} replaces \cite[Lemma~A.9]{Teeth}.
+
+\begin{lemma}\label{lem:fp-shell}
+With the weights $\varphi_x$ of \cite[\S A.1]{Teeth}, put $\zeta_M=(\tau_{*,\mathsf L}(M)-\mu_{\mathsf L}\log M)/\sqrt{\log x}$ for $M\in\mathcal M_x\cap\mathcal C_r$, and
+\[
+ \Xi^r_x=\sum_{M\in\mathcal M_x\cap\mathcal C_r}\varphi_x(M)\,\delta_{(\zeta_M,\widetilde R(M))}.
+\]
+Then $\Xi^r_x\Rightarrow N(0,\sigma_{\mathsf L}^2)\otimes\widetilde\nu_r$.
+\end{lemma}
+
+\begin{proof}
+Let $x\ge r$, $\lambda=\log x$, $y=x^\alpha$, fix $t,\phi\in\R$, put $\theta=t/(\sigma_J\sqrt\lambda)$ and $f_\phi(\rho)=e^{i\phi(\rho-\log_2r)}$, and use the landing test $\Gamma(P)=\ind\{m(P)=r\}e^{i\theta(J_*(P)-\lambda/d)}f_\phi(R_*(P))$, with $|\Gamma|\le1$.
+
+\emph{Source side.} For odd $W\ge y>x$, Lemma~\ref{lem:fp-facts}(f) gives $W\in\mathcal C_r$ if and only if $J_x(W)<\infty$ and $\Gamma(\operatorname{Pass}_x(W))\ne0$, and then $J_*(W)=J_x(W)+J_*(P)$ and $|f_\phi(R_*(W))-f_\phi(R_*(P))|\le|\phi|\operatorname{tail}(x)$. Since $\log(2y)/d=c_y+\lambda/d$, with $c_y=\log(2y/x)/d$,
+\begin{multline*}
+ \E\bigl[\ind_{\mathcal C_r}(W_y)e^{i\theta(J_*(W_y)-\log(2y)/d)}f_\phi(R_*(W_y))\bigr]\\
+ =\E\bigl[e^{i\theta(J_x(W_y)-c_y)}\Gamma(\operatorname{Pass}_x(W_y));J_x(W_y)<\infty\bigr]+O(|\phi|\operatorname{tail}(x)).
+\end{multline*}
+\emph{Shell side.} For $M\in\mathcal M_x$, $J_x(M)=\ell$ and Lemma~\ref{lem:fp-facts}(f) gives $m(\operatorname{Pass}_x(M))=r$ if and only if $M\in\mathcal C_r$, and then $J_*(M)=\ell+J_*(\operatorname{Pass}_x(M))$. With $\delta(M)=\ell-\log(M/x)/d$ this gives $\delta(M)+J_*(\operatorname{Pass}_x(M))-\lambda/d=J_*(M)-\log M/d$, so the functional $\widehat H^\theta_x$ of Input~I1 in \cite{Teeth} satisfies
+\[
+ \widehat H^\theta_x(\Gamma)=\sum_{M\in\mathcal M_x\cap\mathcal C_r}\varphi_x(M)e^{i\theta(J_*(M)-\log M/d)}f_\phi(R_*(M))+O(|\phi|\operatorname{tail}(x)H_x(1)).
+\]
+\emph{Comparison.} The timed passage theorem \cite[Theorem~5.3, Corollary~5.4]{L} at $y=x^\alpha$ equates the right side of the source identity with $e^{-\sigma_J^2\theta^2\log(2y/x)/2}\widehat H^\theta_x(\Gamma)+O(\lambda^{-c})$, and the exponent tends to $(\alpha-1)t^2/2$. By Theorem~\ref{thm:fp-terminal}(d) at $Y=y$, applied to the real and imaginary parts of $f_\phi$ with $u=t\sqrt\alpha$ (the centres $\log(2y)/d$ and $\log y/d$ differ by a constant), the left side tends to $e^{-\alpha t^2/2}\int e^{i\phi\rho}\,d\widetilde\nu_r(\rho)$. Hence the measures $\sum_{M\in\mathcal M_x\cap\mathcal C_r}\varphi_x(M)\delta_{(\xi_M,\widetilde R(M))}$, with $\xi_M=(J_*(M)-\log M/d)/(\sigma_J\sqrt\lambda)$, have Fourier transforms tending to $e^{-t^2/2}\widehat{\widetilde\nu_r}(\phi)$, and masses tending to $p_r>0$; by L\'evy's theorem they converge to $N(0,1)\otimes\widetilde\nu_r$. Finally Lemma~\ref{lem:fp-facts}(g) and $\mathsf L/d+1/\log2=\mu_{\mathsf L}$ give $\zeta_M=\sigma_{\mathsf L}\xi_M+\widetilde R(M)/\sqrt\lambda$, and $\widetilde R$ is bounded on $\mathcal C_r$.
+\end{proof}
+
+\emph{Fibres.} \cite[Proposition~A.11]{Teeth} holds with $\varpi^r_y(j)=\Pp(W_y\in\mathcal C_r,\tau_{*,\mathsf L}(W_y)=j)$ in place of $\varpi_y(j)$ and $\mathcal M_x\cap\mathcal C_r$ in place of $\mathcal M_x\cap B$, with the same $\eta_x$ and $e_x$: the reassembly is the paragraph after Lemma~\ref{lem:fp-dict}, and (L1)--(L5) concern one shell state at a time, so restricting the sums to $\mathcal M_x\cap\mathcal C_r$ only decreases the subtracted terms. In \cite[Lemma~A.12]{Teeth}, with $R(M)$ replaced by $\widetilde R(M)$, part (a) uses the lattice identity: by Lemma~\ref{lem:fp-facts}(g), for $M\in\mathcal C_r$,
+\[
+ u_{k,M}-\bigl(j-(\mathsf L-\aaa)k-\tau_{*,\mathsf L}(M)\bigr)=\widetilde R(M)-z'_j+\mathsf L\bigl(k+J_*(M)\bigr),\qquad z'_j=j-\log_2(2y),
+\]
+which runs over the coset $\widetilde R(M)-z'_j+\mathsf L\Z$ as $k$ runs over $\Z$; so at most one $k$ is admissible, and it exists if and only if $[\widetilde R(M)-z'_j]_{\mathsf L}<1$. Parts (b) and (c) use only (a), the local limit theorem \cite[(5)]{Teeth} and the identities $c_j-\sqrt\lambda\,\zeta_M=\mathsf L(k-N_M)-t_{k,M}$ and $s_{k,M}-2k=\beta(N_M-k)-t_{k,M}$, $\beta=2-\aaa$, which follow from the definitions as there.
+
+\emph{Octaves.} The proof of \cite[Theorem~A.2]{Teeth} applies with $S^r_x(j)=\mathsf L\sum_{M\in\mathcal M_x\cap\mathcal C_r}\varphi_x(M)q_o^\epsilon(z'_j-\widetilde R(M))g_{V_M}(c_j-\sqrt\lambda\,\zeta_M)$: the shell limit is Lemma~\ref{lem:fp-shell} with \cite[Lemma~A.13(b)]{Teeth}; the minorant uses $\widetilde\nu_r*q_o\le2p_r\log2$ and $\widetilde\nu_r*(q_o-q_o^\epsilon)$ of mean at most $4p_r\epsilon\log2/\mathsf L$; and in Scheff\'e's step $\sum_j\varpi^r_y(j)=\Pp(W_y\in\mathcal C_r)\to p_r$, while $\sum_jP^{{\rm o},r}_y(j)\to p_r$ by \cite[Lemma~A.7]{Teeth}, where $P^{{\rm o},r}_y(j)=\mathsf L(\widetilde\nu_r*q_o)(z'_j)g_{\sigma_{\mathsf L}^2\log y}(j-\mu_{\mathsf L}\log(2y))$. This gives $\sum_j|\varpi^r_y(j)-P^{{\rm o},r}_y(j)|\to0$, and \cite[Proposition~A.14]{Teeth} holds in the same way.
+
+\emph{All of $\mathcal C_r$.} In the proof of \cite[Theorem~A.3]{Teeth}, write $n=2^em$ with $m$ odd; by Lemma~\ref{lem:fp-facts}(b), $n\in\mathcal C_r$ if and only if $m\in\mathcal C_r$, and $\tau_{*,\mathsf L}(n)=e+\tau_{*,\mathsf L}(m)$, for all $m$. So $\#\{n\in\mathcal C_r\cap(1,X):\tau_{*,\mathsf L}(n)=j\}=\sum_{e,b\ge0}C^r_{y_{e,b}}(j-e)-\ind\{r=1,j=0\}$, where $C^r_y(i)$ counts the odd $m\in[y,2y)\cap\mathcal C_r$ with $\tau_{*,\mathsf L}(m)=i$ and $y_{e,b}=X2^{-e-b-1}$. The truncation, the octave law, the recentring by \cite[Lemma~A.6(b)]{Teeth} and the dyadic sum by \cite[Lemma~A.8]{Teeth} are as there; the atoms $\lambda_{z_j}$ of $\widetilde\nu_r$ on the disjoint classes $z_j+\mathsf L\Z$ sum to at most $p_r$, as $\mathsf L$ is irrational. The normalization uses $\#(\mathcal C_r\cap(1,X))/X\to p_r>0$. This proves the $\ell^1$ law.
+
+\emph{Point law and occupancy.} The proof of \cite[Corollary~A.4]{Teeth} uses only the $\ell^1$ law and the lower bound for the profile. The proof of \cite[Theorem~A.5]{Teeth} uses the pointwise octave bound, the profile, and shifted cells on which $2^em\in\mathcal C_r\iff m\in\mathcal C_r$ for every $m$; its claim that the continuous minorants reach $\Omega_{r,\mathsf L}$ uses only that $\widetilde\nu_r$ has countably many atoms and that $q_{\mathsf L}$ is right-continuous.
+
+\emph{Invariant subsets.} Let $A\subseteq\mathcal C_r$ be invariant above $R_0\ge r$, of density $d_A>0$. The changes are those of \cite[Appendix~B]{Teeth} relative to \cite[Appendix~A]{Teeth}. For $N\ge R_0$, every value before $w_N(n)$ exceeds $R_0$, so $n\in A\iff w_N(n)\in A$, and the proof of Theorem~\ref{thm:fp-terminal} applies with sums over $w\in A\cap[1,N]$. For $x\ge R_0$ and odd $W>x$, $W\in A$ if and only if $J_x(W)<\infty$ and $\widehat E(\operatorname{Pass}_x(W))\in A$, with $\widehat E$ the map of \cite[Lemma~3.6]{BM}, and then $\operatorname{Pass}_x(W)\in\mathcal C_r$ by Lemma~\ref{lem:fp-facts}(b); on $\mathcal F_{n,M}$, $\ind_A(W_y)=\ind_A(M)$ by the proof of \cite[Lemma~B.2(b)]{Teeth}; and the shell law uses the landing test $\ind_A(\widehat E(P))e^{i\theta(J_*(P)-L/d)}f_\phi(R_*(P))$, as in \cite[Lemma~B.4]{Teeth}. The octave limit $\Pp(W_y\in A)\to d_A$ is \cite[Lemma~3.7(b)]{BM}. Everything else is per shell state. $\square$
+
+\subsection{Proofs of Theorem~\ref{thm:B}(b),(c), Theorem~\ref{thm:fp-separation} and the corollaries}
+\begin{proof}[Proof of Theorem~\ref{thm:B}(b)]
+Each $\Omega_{r,\mathsf L}$ lies between $0$ and $2^{\mathsf L}\mathsf L\log2/(2^{\mathsf L}-1)$ and $\sum_rp_r=1$, so $\sum_rp_r\Omega_{r,\mathsf L}$ converges uniformly, and equals $\mathsf L\sum_r(\widetilde\nu_r*q_{\mathsf L})=\Omega_{*,\mathsf L}$ by monotone convergence; \cite[Lemma~A.1]{Teeth} applies to the probability measure $\widetilde\nu$. Fix $R$ and let $F_R=\{r\le R:p_r>0\}$. The integers in $(1,X)$ split into the cells $\mathcal C_r$, $r\le R$, and the set $\{m>R\}$; the cells with $p_r=0$ have density $0$, and $\{m>R\}$ has density $\sum_{r>R}p_r$, as $\{m\le R\}$ is a finite union of cells. Write $c^*_X(j)$ and $c^r_X(j)$ for the numbers of $n$ in $(1,X)$, respectively in $\mathcal C_r\cap(1,X)$, with $\tau_{*,\mathsf L}(n)=j$. Then
+\[
+ \Bigl\|\frac{c^*_X}X-\sum_{r\in F_R}p_r\Omega_{r,\mathsf L}(z_\cdot)G^{\mathsf L}_X\Bigr\|_1\le\sum_{r\in F_R}\Bigl\|\frac{c^r_X}X-p_r\Omega_{r,\mathsf L}(z_\cdot)G^{\mathsf L}_X\Bigr\|_1+\frac{\#\{n<X:m(n)>R\}}X+o(1),
+\]
+and each term of the finite sum tends to $0$ by (a). Since $\sum_jG^{\mathsf L}_X(j)\le2$, $\|\sum_{r\notin F_R}p_r\Omega_{r,\mathsf L}(z_\cdot)G^{\mathsf L}_X\|_1\le C\sum_{r>R}p_r$. So the $\limsup$ of $\|c^*_X/X-\Omega_{*,\mathsf L}(z_\cdot)G^{\mathsf L}_X\|_1$ is at most $C'\sum_{r>R}p_r$, which tends to $0$ as $R\to\infty$. Divide by $\#((1,X)\cap\Z)/X\to1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}(c)]
+The first formula is the definition, with $\Omega^{\mathsf L}_\infty=\mathsf Lq_{\mathsf L}$, and $\log_2r/\aaa=\log_3r$, $\log_2r/\log_26=\log_6r$. By the Fourier formula in the proof of (a), $\widehat{\Omega_{r,\mathsf L}}(l)$ is the $l$-th Fourier coefficient of $\widetilde\eta_{r,\mathsf L}$ times $\log2/(\log2-2\pi il/\mathsf L)\ne0$; right-continuous functions of bounded variation and measures on the circle are determined by their Fourier coefficients, so $\Omega_{r,\mathsf L}=\Omega_{r',\mathsf L}$ if and only if $\widetilde\eta_{r,\mathsf L}=\widetilde\eta_{r',\mathsf L}$. By (a), the two histograms are within $o(1)$ in $\ell^1$ of $\Omega_{r,\mathsf L}(z_j)G^{\mathsf L}_X(j)$ and $\Omega_{r',\mathsf L}(z_j)G^{\mathsf L}_X(j)$, and \cite[Lemma~A.7]{Teeth}, applied to the bounded function of bounded variation $|\Omega_{r,\mathsf L}-\Omega_{r',\mathsf L}|$, gives the limit of the $\ell^1$ distance.
+
+For the last clause, let $\eta$ be the common image of $\nu_r/p_r$ and $\nu_{r'}/p_{r'}$, so that $\widetilde\eta_{r,\mathsf L}$ and $\widetilde\eta_{r',\mathsf L}$ are its rotations by $-\log_2r$ and $-\log_2r'$. They are equal if and only if $\eta$ is invariant under the rotation by $\vartheta=\log_2(r/r')$, that is $\widehat\eta(l)(1-e^{-2\pi il\vartheta/\mathsf L})=0$ for every $l$. Now $r,r'$ are odd and prime to $3$ (Proposition~\ref{prop:fp-fates}(a)), so $\vartheta/\mathsf L$ is irrational: $\log(r/r')/\log3=p/q$ would give $r^q=3^pr'^q$, and $\log(r/r')/\log6=p/q$ would give $r^q=6^pr'^q$, which force $p=0$ and $r=r'$. Hence $\widehat\eta(l)=0$ for $l\ne0$, $\eta$ is uniform, and both profiles are identically $1$; this is excluded when $\operatorname{tail}(r)<\mathsf L$ by Corollary~\ref{cor:fp-large-r}. Finally, by Lemma~\ref{lem:fp-facts}(c), $\widetilde\eta_{r,\mathsf L}$ is carried by the image of $[-\log_2r,-\log_2r+\operatorname{tail}(r)]$, and $\widetilde\eta_{r',\mathsf L}$ by that of $[-\log_2r',-\log_2r'+\operatorname{tail}(r')]$. Equal profiles give equal measures, hence equal nonempty supports, so the two arcs meet modulo $\mathsf L$, and $\log_2(r/r')\equiv a-b\pmod{\mathsf L}$ with $a\in[0,\operatorname{tail}(r)]$, $b\in[0,\operatorname{tail}(r')]$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fp-separation}]
+(a) By \cite[Theorem~4(b)]{BM}, $(\widehat Z_{N_X},m(N_X),R_*(N_X))\Rightarrow(\mathbf B,M,\varrho)$ with $\mathbf B$ independent of $(M,\varrho)$. The map $(z,k,\rho)\mapsto(z,k,(\rho-\log_2k)\bmod\aaa,(\rho-\log_2k)\bmod\log_26)$ is continuous on $\ell^\infty[0,1]\times\N\times\R$ and, by Lemma~\ref{lem:fp-facts}(g), sends $(\widehat Z_n,m(n),R_*(n))$ to the vector on the left. The identification of $\Pp(M=r,\Psi_{\mathsf L}\in\cdot)$ is Theorem~\ref{thm:fp-terminal}(c). (b) The same map, extended by the identity on $\Z/q\Z$, applied to Proposition~\ref{prop:fp-AP} (or to \cite[Theorem~3]{BM}). (c) The listed statistics have limits independent of $M$ by Theorem~\ref{thm:I}(a),(c),(e), by (b), and by Theorem~\ref{thm:III}(e), where $\Pp(\text{no synchronization},\,m=r)\le\Pp(\text{no synchronization})\to0$; the conditional law given $\{m=r\}$ is obtained by dividing by $p_r>0$. The rest is (a) and (c) of Theorem~\ref{thm:B}, since $\widetilde\eta_{r,\mathsf L}$ is the conditional law of $\Psi_{\mathsf L}$ given $M=r$. (d) The central-limit scale is Theorem~\ref{thm:I}(b) on $\{m=r\}$. The sampling statement is \cite[Theorem~A.15]{Teeth} on $\mathcal C_r$, whose proof uses only the local law at $tX$ and $\#(\mathcal C_r\cap(1,tX))=p_rtX+o(X)$, with the weight $w(t)=t^{-1}\ind_{[1,2^{\mathsf L})}(t)$, for which the kernel is constant \cite[Example~(iii) after Theorem~A.15]{Teeth}. Rotation invariance of $\TV_1$ and $D$ is immediate from their definitions. For the block aggregates write $\Omega=\Omega_{r,\mathsf L}$, $G=G^{\mathsf L}_X$ and $K=K_X$. By Theorem~\ref{thm:B}(a), and since aggregation does not increase $\ell^1$ norms, it suffices that $\sum_b|\sum_{j\in I_b}(\Omega(z_j)-1)G(j)|\to0$. Replacing $G(j)$ by $G(bK)$ on each block costs at most $\norm{\Omega-1}_\infty K\sum_j|G(j+1)-G(j)|=O(K/\sqrt{\log X})$ in total. The remainder is at most $\epsilon_K\sum_bKG(bK)$, where $\epsilon_K=\sup_c|K^{-1}\sum_{i<K}\Omega(i-c)-1|\to0$ by Weyl's theorem for the Riemann-integrable function $\Omega$ of mean $1$, uniformly in $c$ (first part of the proof of \cite[Lemma~A.7]{Teeth}); and $\sum_bKG(bK)\le\sum_jG(j)+K\sum_j|G(j+1)-G(j)|=O(1)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:fp-maxteeth}]
+By the definitions, $\Omega_{A,\mathsf L}(z)=d_A^{-1}\int\Omega^{\mathsf L}_\infty(z-\rho)\,d\widetilde\nu_A(\rho)$. The bounds and the equality case are \cite[Theorem~D(b),(d) and Lemma~4.3]{Teeth}, whose proofs use only that $\widetilde\nu_A/d_A$ is a probability measure on the circle; the identification with the limits is \cite[Corollary~B.7]{Teeth}, whose proof uses only the local law of Theorem~\ref{thm:B}(a), \cite[Lemmas~A.6 and~A.7]{Teeth}, right-continuity and the irrationality of $\mathsf L$. For strictness on $\mathcal C_r$ under positive predecessor density, let $k\ge3$ with $2^kr\equiv4\pmod9$; it exists, since $2$ has order $6$ modulo $9$ and $3\nmid r$. Then $v_r=(2^kr-1)/3$ is an odd integer, $v_r\equiv1\pmod 3$, $v_r>r$ and $S(v_r)=r$, so $v_r\in\mathcal C_r$ and $R_*(v_r)=\log_2(1+\frac1{3v_r})\in(0,1)$. By Lemma~\ref{lem:fp-tower} applied to $v\in\{r,v_r\}$ and $N\ge v_r$ with $\operatorname{tail}(N)<\epsilon$, every member of $\Pred_C(2^jv)$, $j$ large, lies in $\mathcal C_r$ with $R_*\in[R_*(v),R_*(v)+\epsilon]$, and these sets have positive density by the hypothesis. So, by Theorem~\ref{thm:fp-terminal}(a), $0$ and $R_*(v_r)$ lie in the support of $\nu_r$, and they are distinct modulo $\mathsf L>1$; the image of $\widetilde\nu_r$ is not a point mass. For $\Omega_{*,\mathsf L}$ the same argument applies to $\widetilde\nu\ge\widetilde\nu_r$ for any $r$ with $p_r>0$, which exists since $\sum_rp_r=1$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:fp-large-r}]
+By Lemma~\ref{lem:fp-facts}(c), $\nu_r$ is carried by $[0,\rho]$. \cite[Theorem~D(c) and Corollaries~B.6(a) and~B.7]{Teeth} are stated for invariant subsets of $B$, but their proofs use only that $\nu_A/d_A$ is a probability measure carried by an interval, together with the local law, here Theorem~\ref{thm:B}(a); none uses $h>0$ or positive predecessor density.
+
+(a) If $\rho<\mathsf L$, the image $\widetilde\eta_{r,\mathsf L}$ of $\widetilde\nu_r/p_r$ on $\R/\mathsf L\Z$ is carried by an arc shorter than the circle, so it is not uniform and $\Omega_{r,\mathsf L}\not\equiv1$. By \cite[Corollary~B.7]{Teeth} with period $\mathsf L$, a slowly varying approximation exists only if $\Omega_{r,\mathsf L}\equiv1$; and $\TV_1=0$ or $D=0$ would make $\Omega_{r,\mathsf L}$ constant (invariant under the irrational rotation by $1$, or constant almost everywhere), hence $\equiv1$ by right-continuity.
+
+(b) These bounds concern the shortcut period $\aaa$ only. The first two are \cite[Theorem~D(c)]{Teeth}, which requires an interval of length less than $\aaa$ and is invariant under translation, so the shift by $-\log_2r$ does not affect it. The $L^1$ bound is \cite[Corollary~B.6(a)]{Teeth} for $\nu_r$, carried by $[0,\rho]$ with $\rho\le1$, after the translation $z\mapsto z+\log_2r$.
+
+(c) For either $\mathsf L$, $\Omega_{r,\mathsf L}(z)-\Omega^{\mathsf L}_\infty(z+\log_2r)=p_r^{-1}\int\bigl(\Omega^{\mathsf L}_\infty(z+\log_2r-\rho')-\Omega^{\mathsf L}_\infty(z+\log_2r)\bigr)\,d\nu_r(\rho')$, whose normalized $L^1$ norm is at most $\sup_{0\le\rho'\le\rho}\norm{\Omega^{\mathsf L}_\infty(\cdot-\rho')-\Omega^{\mathsf L}_\infty}$, which tends to $0$ with $\rho$. Since $\operatorname{tail}(r)\to0$ as $r\to\infty$, and $\TV_1$ and $D$ are Lipschitz for the normalized $L^1$ norm and invariant under translation, the teeth constants tend to those of $\Omega^{\mathsf L}_\infty$, which are the maximal values of Corollary~\ref{cor:fp-maxteeth}.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+Given positive predecessor density, (P4) is the Collatz conjecture (Proposition~\ref{prop:p4}), and (P3) asks for $\gamma_{\rm RW}=41.677647$ against every $c<7.6269132\ldots$ (Theorem~\ref{thm:IV}(a)). Nearer questions: the slow-side moderate-deviation upper bound at $s=1$, where the $J_*$ formulation on odd octaves at logarithmic precision is equivalent to (BS$'$) and the all-integer consequence is one-way \cite[Proposition~10.12]{BM}; whether $\nu$ is absolutely continuous, and whether its image on $\R/\aaa\Z$ is non-uniform without computation \cite[Remark~6.3]{Teeth}; absolute continuity of $\mu_\theta$ for $\theta\in(0.550024,\theta^*]$, where the criterion of \cite[Theorem~B]{TIL} has a numerically estimated limit near $0.5500244$ for geometric gaps; a numerical value of $\E M$; and whether the lattice phase $\Psi_\aaa$ is independent of the fate $M$ (Theorem~\ref{thm:fp-separation}), a question with content only if $h<1$.
+
+\section{Dependencies and assurance}\label{sec:deps}
+Table~\ref{tab:deps} gives, for each component, its source, the kind of proof, and its review status. \emph{Written} means a complete written proof. \emph{Reviewed} means that the written proof was checked by independent internal reviews recorded with the author's research repository; none of these is a journal referee report, and none of the author's preprints is refereed. \emph{Kernel-checked} means a Lean~4 theorem of the author's development, with its statement and axiom audit retained; the development is not yet public. \emph{Computer-assisted} means that a finite exact computation enters the proof. All Lean declarations named in this paper are cross-checks in that non-public development; apart from Lemma~\ref{lem:fp-merge}, which also has the written source \cite[Corollary~1.6]{GT}, no proof here depends on them.
+
+\emph{Not claimed.} No cycle or divergent orbit is excluded; $p_1=\dens(B)$ and $\E M$ are not determined; the limit theorems are qualitative except where a rate is stated.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Assurance of each component. Every row inherits the inputs of the rows it cites. ``Preprint'' means not refereed.}\label{tab:deps}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{9.6cm}}
+\toprule
+Component & Source & Assurance\\
+\midrule
+Thm.~\ref{thm:I}(a),(b),(d); (c) for labels & \cite{BM}, \cite{L} & Written, reviewed; preprints; uses \cite{L} only, no computation. The existence and summation of the minimum law, and \cite{L} at its two endpoint sources, are also kernel-checked.\\
+Thm.~\ref{thm:I}(c), progressions & \cite{BM}, \cite{Duran} & As the first row, plus Duran's Corollary~C, derived in writing from two Lean-formalized theorems (build not repeated). Proposition~\ref{prop:fp-AP} replaces it by \cite[Cor.~1.6]{GT}: common-clock part kernel-checked; equal halving counts and the before-one condition by the written argument.\\
+Thm.~\ref{thm:I}(c), residue $R_*$ & \cite{BM}, \cite{Teeth} & As the first row, plus the sparsity of orbit sets, proved in writing without computation.\\
+Thm.~\ref{thm:I}(e) & \cite[\S10]{BM} & Written, reviewed; preprint.\\
+Thm.~\ref{thm:II}(a)--(d) & \cite{Teeth}, \cite{L} & Written, reviewed; preprints; no computation. Uses $h>0$ from \cite[Thm.~1.1]{L}, which rests on Mazur's target-one theorem \cite{MazurPos} (no refereed proof). Strictness for $A=B$ in (c) uses positive predecessor density.\\
+Thm.~\ref{thm:II}(e) & \cite{Teeth}, \cite{Supp} & Computer-assisted census of $n<2^{39}$ with an analytic tail bound; reviewed; not kernel-checked. The bound on $D(\Omega)$ also uses $h>0$; the empty-clock bound uses only the census and sparsity.\\
+Thm.~\ref{thm:III}(a) & \cite{Duran}, \cite{GDO}, \cite{GT} & $c_t\to1$: \cite[Cor.~C]{Duran}, written from two Lean-formalized theorems; also from (c), and from \cite{GDO} as $c_t\ge\bar d_t$ \cite[Lemma~8.1]{GT}. $\bar d_k\to1$: Lean-formalized \cite[Thm.~B]{Duran}; written \cite{GDO,GT}; kernel-checked.\\
+Thm.~\ref{thm:III}(b) & \cite{GT} & Upper bound written, reviewed, from a kernel-checked pair bound; lower bound written, reviewed; both also follow from (c).\\
+Thm.~\ref{thm:III}(c) & \cite{Rates} & Written, independently reviewed; preprint. The tail of $A$ is also kernel-checked for the canonical process; its identification with $A$ is written \cite[Lemma~2.3]{Rates}.\\
+Thm.~\ref{thm:III}(d) & \cite{Geometry} & Written, independently reviewed; preprint.\\
+Thm.~\ref{thm:III}(e) & \cite{JointLaw}, \cite{GT} & \cite{JointLaw}: written, reviewed, transfer interfaces kernel-checked. \cite[Thm.~8.4]{GT}: written, reviewed. Preprints.\\
+Thm.~\ref{thm:IV}(a) & \cite[Thm.~1]{EXT} & Written; reviewed (see the companion paper). Computer-assisted: exact drift certificate on the unit residues modulo $3^{16}$, checked by three implementations (two int64 NumPy, one Python-integer) on two hosts. Uses \cite{L} and density-one coalescence.\\
+Thm.~\ref{thm:IV}(b), \ref{thm:V}(b) & \cite[Thm.~2]{EXT}, \cite[Thm.~B]{TIL} & Written; reviewed (see the companion papers). Kernel-checked criterion; exact rational certificate and continuity step not formalized; V(b) at $\theta=\frac12$ is a two-line deduction. IV(b) also uses \cite{L} and density-one coalescence.\\
+Thm.~\ref{thm:V}(a) & \cite[Thm.~A]{TIL} & Absolute continuity, finite entropy and rates kernel-checked. The $L^{41/20}$ and $L^2$ bounds: computer-assisted (exact table at conductor $3^{17}$, one implementation; exact scalar certificate); reviewed.\\
+Thm.~\ref{thm:V}(c),(d) & \cite[Thms.~C,~D]{TIL} & Written; reviewed (see the companion paper); (d) for $\theta>\frac12$ is elementary.\\
+Prop.~\ref{prop:p4} & \cite{MazurPred} & Elementary given positive predecessor density: a Lean development of Mazur, also kernel-checked in the author's adaptation; no refereed proof.\\
+Thm.~\ref{thm:B}, Thm.~\ref{thm:fp-separation}, Lem.~\ref{lem:fp-merge}, Prop.~\ref{prop:fp-AP}, Cors.~\ref{cor:fp-maxteeth}, \ref{cor:fp-large-r} & this paper & Written; no computation. Reviewed before Lem.~\ref{lem:fp-merge}, Prop.~\ref{prop:fp-AP}, Cor.~\ref{cor:fp-large-r}, Thm.~\ref{thm:fp-separation}(d) and the last clauses of Thm.~\ref{thm:B}(c) were added, and again by a review of this paper that verified them. Uses \cite{L}, (L1)--(L5), sparsity, \cite{BM,Teeth}; Thm.~\ref{thm:fp-separation}(c) also \cite{JointLaw,GT}; Lem.~\ref{lem:fp-merge} uses \cite[Cor.~1.6]{GT}. Thm.~\ref{thm:B}(b) and Cor.~\ref{cor:fp-large-r} use no positivity input; strictness in Cor.~\ref{cor:fp-maxteeth} uses positive predecessor density.\\
+Prop.~\ref{prop:fp-fates} & this paper, \cite{Barina} & (b) uses $h>0$; (c) uses Barina's verification below $2^{68}$; (d) uses positive predecessor density.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section*{Acknowledgment}
+AI assistance was used in the mathematical research and preparation of this manuscript.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Amano}
+K. Amano,
+\emph{Lower bounds for the total stopping time of $3x+1$ iterates revisited},
+IEICE Technical Report COMP2021-29, 2021,
+\url{https://ama.inf.gunma-u.ac.jp/~amano/paper/3x+1_Oct21.pdf}.
+
+\bibitem{AL}
+D. Applegate and J. C. Lagarias,
+\emph{Lower bounds for the total stopping time of $3X+1$ iterates},
+Math. Comp. \textbf{72} (2003), 1035--1049.
+\href{https://doi.org/10.1090/S0025-5718-02-01425-4}{doi:10.1090/S0025-5718-02-01425-4}.
+
+\bibitem{Barina}
+D. Barina,
+\emph{Convergence verification of the Collatz problem},
+J. Supercomput. \textbf{77} (2021), 2681--2688.
+\href{https://doi.org/10.1007/s11227-020-03368-x}{doi:10.1007/s11227-020-03368-x}.
+
+\bibitem{BP}
+K. Borovkov and D. Pfeifer,
+\emph{Estimates for the Syracuse problem via a probabilistic model},
+Theory Probab. Appl. \textbf{45} (2000), 300--310.
+\href{https://doi.org/10.1137/S0040585X97978245}{doi:10.1137/S0040585X97978245}.
+
+\bibitem{Duran}
+O.~J. Said Duran,
+\emph{Consecutive integers coalesce with density one under the Collatz map: a formally verified proof of a conjecture of Gao},
+preprint, Zenodo, version~1, 2026.
+\href{https://doi.org/10.5281/zenodo.23003524}{doi:10.5281/zenodo.23003524}.
+
+\bibitem{Gao}
+G.-G. Gao,
+\emph{On consecutive numbers of the same height in the Collatz problem},
+Discrete Math. \textbf{112} (1993), 261--267.
+\href{https://doi.org/10.1016/0012-365X(93)90240-T}{doi:10.1016/0012-365X(93)90240-T}.
+
+\bibitem{KL}
+A. V. Kontorovich and J. C. Lagarias,
+\emph{Stochastic models for the $3x+1$ and $5x+1$ problems},
+in: \emph{The Ultimate Challenge: The $3x+1$ Problem}, AMS, 2010, 131--188; numbering of \href{https://arxiv.org/abs/0910.1944v1}{arXiv:0910.1944v1}.
+
+\bibitem{KS}
+A. V. Kontorovich and Ya. G. Sinai,
+\emph{Structure theorem for $(d,g,h)$-maps},
+Bull. Braz. Math. Soc. (N.S.) \textbf{33} (2002), 213--224.
+\href{https://doi.org/10.1007/s005740200010}{doi:10.1007/s005740200010}.
+
+\bibitem{LW}
+J. C. Lagarias and A. Weiss,
+\emph{The $3x+1$ problem: two stochastic models},
+Ann. Appl. Probab. \textbf{2} (1992), 229--261.
+\href{https://doi.org/10.1214/aoap/1177005779}{doi:10.1214/aoap/1177005779}.
+
+\bibitem{Rozier}
+O. Rozier,
+\emph{The $3x+1$ problem: a lower bound hypothesis},
+Funct. Approx. Comment. Math. \textbf{56} (2017), no.~1, 7--23.
+\href{https://doi.org/10.7169/facm/1583}{doi:10.7169/facm/1583}.
+
+\bibitem{EXT}
+D. Leen,
+\emph{Extremal stopping-time coefficients for the Collatz map},
+preprint, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.23268829}{doi:10.5281/zenodo.23268829}.
+
+\bibitem{TIL}
+D. Leen,
+\emph{Tilted $3$-adic Syracuse laws: absolute continuity, dimension and the limits of $L^2$},
+preprint, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.23268832}{doi:10.5281/zenodo.23268832}.
+
+\bibitem{GDO}
+D. Leen,
+\emph{Gao's dyadic density-one coalescence conjecture},
+preprint, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.23268762}{doi:10.5281/zenodo.23268762}.
+
+\bibitem{L}
+D. Leen,
+\emph{A Gaussian law for Collatz total stopping times},
+preprint, version~1, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.23046896}{doi:10.5281/zenodo.23046896}.
+
+\bibitem{BM}
+D. Leen,
+\emph{Brownian motion in Collatz orbits},
+preprint, version~1, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.23252395}{doi:10.5281/zenodo.23252395}.
+
+\bibitem{Teeth}
+D. Leen,
+\emph{Gaussian but not locally Gaussian: the teeth of the Collatz stopping-time histogram},
+preprint, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.23252397}{doi:10.5281/zenodo.23252397}.
+
+\bibitem{Supp}
+D. Leen,
+\emph{Supplement to `Gaussian but not locally Gaussian': a computer-assisted bound for the terminal residue},
+code and data, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.23252399}{doi:10.5281/zenodo.23252399}.
+
+\bibitem{GT}
+D. Leen,
+\emph{Quantitative synchronization of Collatz trajectories},
+preprint, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.23268755}{doi:10.5281/zenodo.23268755}.
+
+\bibitem{Rates}
+D. Leen,
+\emph{Exact rates in Collatz synchronization},
+preprint, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.23268751}{doi:10.5281/zenodo.23268751}.
+
+\bibitem{Geometry}
+D. Leen,
+\emph{Late synchronization and the geometry of Collatz families},
+preprint, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.23268753}{doi:10.5281/zenodo.23268753}.
+
+\bibitem{JointLaw}
+D. Leen,
+\emph{Joint laws and local synchronization for Collatz minima and arrival times},
+preprint, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.23268759}{doi:10.5281/zenodo.23268759}.
+
+\bibitem{MazurPred}
+L.~Mazur, \emph{Positive lower density of Collatz predecessors}, ProofAtlas Lean development, version 1.0 of 6 September 2026, source package revision 1.1; not archival.
+\url{https://proofatlas.ai/formalizations/positive-lower-density-collatz-predecessors/}.
+
+\bibitem{MazurPos}
+L. Mazur,
+\emph{Explicit positive-density Collatz convergence in logarithmic time},
+ProofAtlas source package, manuscript version 2.1 of 6 September 2026; not archival.
+\url{https://proofatlas.ai/formalizations/positive-density-log-time-collatz/}.
+
+\bibitem{Sinai}
+Ya. G. Sinai,
+\emph{Statistical $(3x+1)$ problem},
+Comm. Pure Appl. Math. \textbf{56} (2003), 1016--1028.
+\href{https://doi.org/10.1002/cpa.10084}{doi:10.1002/cpa.10084}.
+
+\bibitem{Tao}
+T. Tao,
+\emph{Almost all orbits of the Collatz map attain almost bounded values},
+Forum Math. Pi \textbf{10} (2022), e12.
+\href{https://doi.org/10.1017/fmp.2022.8}{doi:10.1017/fmp.2022.8}.
+
+\bibitem{Valbuena}
+L. Valbuena,
+\emph{Collatz basin densities and canonical traces from first-passage stabilization},
+preprint, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.23025885}{doi:10.5281/zenodo.23025885}.
+
+\end{thebibliography}
+\end{document}

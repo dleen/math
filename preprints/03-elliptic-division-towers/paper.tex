@@ -1,0 +1,200 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\hhat}{\widehat{h}}
+
+\title[Exterior Commutators and Clustering in Division Towers]{Exterior-Commutator Independence and Centered-Height Packing in Division Towers}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We isolate two general, self-contained algebraic and analytic mechanisms for forcing large Galois images in division towers without requiring linear independence of abelian Kummer classes or a uniform Kummer theorem. Part~I treats overlapping class-$2$ extensions: linear independence of scalar functions (specialized to alternating $k$-forms and commutator brackets) gives exact surjectivity onto a central product, greedy selection over any finite field $\F_q$ extracts $k \ge \lceil \frac{1}{d}\log_q(1 + (q-1)N/C)\rceil$ jointly independent $d$-subspaces whose basis wedge forms are linearly independent, and a three-line \emph{stable-endomorphism Nakayama lemma} lifts full first-layer surjectivity to every finite depth $\varphi^h L \le H$ even when block-rotation characters coincide or satisfy arbitrary relations (together with a $2$-dimensional counterexample showing $\varphi$-stability of $H$ is strictly necessary). Part~II proves a general centered-height packing theorem: for any superincreasing (in particular, ratio-$\le 1/2$) real weights, exact telescoping bounds separate all nonzero sign sums; centered quadratic-form averaging places at least $2^{r-1}$ subset sums inside an open height ball of squared pairwise diameter $< 2rR$ (saving a factor $r/2$ over the triangle inequality); and for \emph{any} finite group $G$ and rank $d \ge 1$, $|\operatorname{Hom}(G, (\Z/m\Z)^d)| \le |G|^d$ forces $|G|^d \ge 2^{r-1}$ whenever character collisions have difference height $\ge 2rR$. Every theorem, lemma, and sharpness control in Parts~I and~II is formally verified in Lean~4 (\texttt{DleenMath.DivisionTowerBook}, \texttt{Mathlib}-only); Section~4 records the precise arithmetic divisibility-descent interface required to apply Part~II to abelian varieties over number fields.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+In classical Kummer theory for elliptic curves and abelian varieties~\cite{Ribet1979}, large division-field degrees are deduced from linear independence of points and disjointness of abelian radical extensions. When points arise from overlapping algebraic families or clustered archimedean coordinates, abelian Kummer spaces overlap heavily and the ambient point fields may repeat.
+
+This monograph isolates two clean, modular engines — both formally verified in Lean~4 — that bypass those requirements:
+\begin{enumerate}
+  \item \textbf{Non-abelian central surjectivity and stable-endomorphism Nakayama lifting} (Section~\ref{sec:part1}): independence of central $2$-forms determines the full commutator image, direct-sum subspaces over $\F_q$ furnish such forms automatically, and a single block-isolating endomorphism lifts the first layer through arbitrary finite nilpotent depth.
+  \item \textbf{Telescoping separation and centered quadratic-form packing} (Section~\ref{sec:part2}): exact centered averaging reduces the pairwise height diameter of $2^{r-1}$ subset sums from $r^2 R$ to $< 2rR$, forcing exponential group order $|G| \ge 2^{(r-1)/d}$ under any rank-$d$ character map with a $\ge 2rR$ collision height gap.
+\end{enumerate}
+
+\section{Part I: Commutator Surjectivity, Greedy Direct Sums, and Stable-Endomorphism Nakayama}\label{sec:part1}
+
+\subsection{Function-evaluation duality and class-$2$ commutators}
+
+\begin{theorem}[Function-evaluation duality]\label{thm:eval}
+Let $F$ be a field, $X$ any set, $\iota$ a finite index set, and $f : \iota \to F^X$ an indexed family of scalar functions. The evaluation linear map
+\[
+  T : F^{(X)} \longrightarrow F^\iota, \qquad T([x]) := \bigl(f_i(x)\bigr)_{i \in \iota},
+\]
+is surjective if and only if $\{f_i\}_{i \in \iota}$ is linearly independent in $F^X$. In particular, for any $F$-vector space $V$ and any $k \ge 0$, an indexed family of alternating $k$-forms $\omega_i \in \operatorname{Alt}^k_F(V, F)$ has surjective evaluation on $V^k$ if and only if $\{\omega_i\}$ is linearly independent.
+\end{theorem}
+
+\begin{proof}
+The image $\operatorname{im}(T) \subseteq F^\iota$ is proper iff there exists a nonzero linear functional $\lambda(u) = \sum_{i \in \iota} c_i u_i$ vanishing on $\operatorname{im}(T)$, iff $\sum_{i \in \iota} c_i f_i(x) = 0$ for every $x \in X$ with $c \neq 0$, iff $\{f_i\}$ is linearly dependent.
+\end{proof}
+
+\begin{corollary}[Class-$2$ central surjectivity]\label{cor:class2}
+Let $p$ be an odd prime, and let $G \le \prod_{i=1}^k G_i$ be a subgroup of a product of class-$2$ groups surjecting onto an $\F_p$-vector space $V$ with central kernel $K := \ker(G \to V) \le \prod_{i=1}^k C_i$, where each $C_i$ is an elementary abelian $p$-group. Let $\{\omega_j\}_{j \in \iota}$ be the coordinate alternating bilinear forms on $V \times V \to \F_p$ induced by lifting pairs from $V$ to $G$ and taking commutators in $\prod_i C_i$. If $\{\omega_j\}_{j \in \iota}$ is linearly independent over $\F_p$, then products of commutators fill $\prod_i C_i$:
+\[
+  G' = K = \prod_{i=1}^k C_i \qquad \text{and} \qquad G^{\mathrm{ab}} \cong V.
+\]
+\end{corollary}
+
+\begin{proof}
+Since $K$ is central and of exponent $p$, the commutator $[g, h]$ depends only on the images of $g, h$ in $V$ and defines a bilinear alternating map $V \times V \to \prod_i C_i$. Products of commutators generate the $\F_p$-linear span of its image, which equals $\prod_i C_i$ by Theorem~\ref{thm:eval}. Hence $\prod_i C_i \subseteq G' \subseteq K \subseteq \prod_i C_i$.
+\end{proof}
+
+\subsection{Greedy direct-sum selection over $\F_q$ and wedge independence}
+
+\begin{theorem}[Greedy direct-sum subspace selection and wedge independence]\label{thm:greedy-subspace}
+Let $F$ be a finite field of cardinality $q$, let $V$ be a finite-dimensional $F$-vector space, and let $d \ge 1$.
+\begin{enumerate}
+  \item Let $\{U_a\}_{a \in \Omega}$ be a finite family of $N = |\Omega|$ nonzero subspaces of $V$ with $1 \le \dim_F U_a \le d$, such that every $1$-dimensional subspace $\ell \le V$ is contained in at most $C$ members $U_a$. Then every maximal subfamily $S \subseteq \Omega$ whose subspaces $\{U_a\}_{a \in S}$ form a direct sum satisfies
+  \[
+    (q - 1) N \le C \bigl(q^{d|S|} - 1\bigr).
+  \]
+  \item If $d = 2$ and $\{P_i\}_{i=1}^k$ are $2$-dimensional subspaces of $V$ in direct sum with dual coordinate functionals $\alpha_i, \beta_i \in V^*$ (so $\alpha_i, \beta_i$ form a dual basis on $P_i$ and vanish on $P_j$ for $j \neq i$), then the alternating $2$-forms $\omega_i(x,y) := \alpha_i(x)\beta_i(y) - \alpha_i(y)\beta_i(x)$ are linearly independent over $F$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Let $W := \bigoplus_{a \in S} U_a$, so $\dim_F W \le d|S|$. By maximality of $S$, every $U_a$ ($a \in \Omega$) intersects $W$ nontrivially (trivially for $a \in S$ if $U_a \neq 0$, and by failure of direct-sum independence for $a \notin S$), hence contains at least one $1$-dimensional subspace $\ell \le W$. The number of $1$-dimensional subspaces of $W$ is $(q^{\dim W} - 1)/(q - 1) \le (q^{d|S|} - 1)/(q - 1)$, and each lies in at most $C$ members $U_a$, yielding $N \le C (q^{d|S|} - 1)/(q - 1)$.
+
+(2) Evaluating any relation $\sum_{i=1}^k c_i \omega_i = 0$ on the basis pair $(u_j, v_j)$ of $P_j$ gives $c_j = 0$.
+\end{proof}
+
+\subsection{Stable-endomorphism Nakayama lifting}
+
+\begin{theorem}[Stable-endomorphism Nakayama lemma]\label{thm:nakayama}
+Let $L$ be an additive abelian group, $H, M_0 \le L$ subgroups, $\varphi : L \to L$ an additive endomorphism, and $h \in \N$.
+\begin{enumerate}
+  \item \textbf{Core lifting step.} If $\varphi(H) \subseteq H$, $\varphi^h(L) \subseteq H$, and $L = H + \varphi(L)$, then $H = L$.
+  \item \textbf{$\Phi$-family criterion.} Suppose $\varphi(H) \subseteq H$, $\varphi^h(L) \subseteq H$, and $H + M_0 = L$. If a family $\Phi \subseteq \operatorname{End}(L)$ satisfies $\tau(H) \subseteq H$ and $\tau(M_0) \subseteq \varphi(L)$ for all $\tau \in \Phi$, and $M_0 \subseteq \sum_{\tau \in \Phi} \tau(L)$, then $H = L$.
+  \item \textbf{Block-rotation corollary.} Let $L = \prod_{i \in \iota} L_i$ be a finite product with $M_0 = \prod_i M_{0,i}$ and diagonal $\varphi = \prod_i \varphi_i$ stabilizing $H$ with $\varphi^h(L) \subseteq H$ and $H + M_0 = L$. Suppose a family of diagonal endomorphisms $\{\operatorname{act}_\gamma\}_{\gamma \in \Gamma}$ stabilizes $H$, maps $(\operatorname{act}_\gamma^{(i)} - \mathrm{id})(M_{0,i}) \subseteq \varphi_i(L_i)$ for all $\gamma, i$, and for every $i \in \iota$ and $m \in M_{0,i}$ there exist $\gamma \in \Gamma$ and $x_i \in L_i$ with $(\operatorname{act}_\gamma^{(i)} - \mathrm{id})(x_i) = m$ (with no restriction on $\operatorname{act}_\gamma^{(j)}$ for $j \neq i$). Then $H = L$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Induction on $k \ge 0$ gives $L = H + \varphi^k(L)$ using $\varphi(H) \subseteq H$; at $k = h$, $\varphi^h(L) \subseteq H$ yields $H = L$.
+(2) For any $\tau \in \Phi$ and $x \in L$, write $x = y + w$ ($y \in H, w \in M_0$); then $\tau(x) = \tau(y) + \tau(w) \in H + \varphi(L)$. Hence $M_0 \subseteq H + \varphi(L)$, so $L = H + M_0 \subseteq H + \varphi(L)$, and~(1) applies.
+(3) Apply~(2) to $\Phi = \{\operatorname{act}_\gamma - \mathrm{id} : \gamma \in \Gamma\}$ using coordinate-supported vectors $e_i(x_i)$, where $(\operatorname{act}_\gamma - \mathrm{id})(e_i(x_i)) = e_i(m)$ isolates block $i$ regardless of how $\gamma$ acts on $j \neq i$.
+\end{proof}
+
+\begin{example}[Non-scalar content and necessity of $\varphi$-stability]\label{ex:nakayama-controls}
+If $\operatorname{act}_\gamma$ acts on $L_i$ by a scalar $u \in \Z$, then hypotheses~(3) give $(u-1)L_i \subseteq M_{0,i}$ and $(u-1)M_{0,i} \subseteq \varphi_i(L_i)$, reducing to ordinary Nakayama when $u-1$ is a unit. Genuine leverage arises for \emph{non-scalar} rotations such as unipotent or order-$3$ CM rotations: e.g.\ on $L_i = \Z_p^2$ with $\varphi_i = p$, $M_{0,i} = p\Z_p e_1 \oplus \Z_p e_2$, and $\gamma = \bigl(\begin{smallmatrix} 1 & 0 \\ 1 & 1 \end{smallmatrix}\bigr)$, where $(\gamma - 1)(e_1) = e_2 \in M_{0,i}$ while $(\gamma - 1)(M_{0,i}) \subseteq p L_i$.
+
+Furthermore, the stability condition $\varphi(H) \subseteq H$ in Theorem~\ref{thm:nakayama}(1)--(2) is indispensable: on $L = \F_3^2$ with $H = \langle e_1 \rangle$, $M_0 = \langle e_2 \rangle$, $\varphi(a,b) = (0,a)$, and $\gamma(a,b) = (a, -b)$, every hypothesis except $\varphi(H) \subseteq H$ holds ($\varphi^2 L = 0$, $H + M_0 = L$, $\gamma(H) \subseteq H$, $(\gamma-1)(M_0) = M_0 = \varphi(L)$), yet $H \neq L$.
+\end{example}
+
+\section{Part II: Telescoping Separation and Centered-Height Packing}\label{sec:part2}
+
+\begin{lemma}[Telescoping separation and sharpness]\label{lem:lacunary}
+Let $r \ge 1$ and $w_1,\dots,w_r > 0$.
+\begin{enumerate}
+  \item If $w$ is superincreasing ($w_i > \sum_{j > i} w_j$ for every $1 \le i \le r$), then every nonzero $\eta \in \{-1, 0, 1\}^r$ satisfies $0 < |\sum_{i=1}^r \eta_i w_i| \le \sum_{i=1}^r w_i$.
+  \item In particular, if $2 w_{i+1} \le w_i$ for all $1 \le i < r$, then every nonzero $\eta \in \{-1,0,1\}^r$ satisfies
+  \[
+    w_r \le \left|\sum_{i=1}^r \eta_i w_i\right| \le 2 w_1 - w_r.
+  \]
+  \item \textbf{Sharpness of both constants.} For $w_i = 2^{1-i}$ and $\eta_i = 1$, $\sum w_i = 2 - 2^{1-r} \to 2 w_1$. For every $n \ge 2$, the $(n+1)$-tuple $w = (2^n - 1, 2^{n-1}, 2^{n-2}, \dots, 2, 1)$ has maximal adjacent ratio $2^{n-1}/(2^n - 1) \downarrow 1/2$ and exact collision $(1, -1, \dots, -1) \cdot w = 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) At the least index $i_0$ with $\eta_{i_0} \neq 0$, $|\sum \eta_i w_i| \ge w_{i_0} - \sum_{j > i_0} w_j > 0$.
+(2) Rewriting $2 w_{j+1} \le w_j$ as $w_{j+1} \le w_j - w_{j+1}$ and summing telescopes immediately to $\sum_{j > i} w_j \le w_i - w_r$. Applying this at $i = i_0$ gives $|\sum \eta_i w_i| \ge w_{i_0} - (w_{i_0} - w_r) = w_r$, and at $i = 1$ gives $|\sum \eta_i w_i| \le w_1 + (w_1 - w_r) = 2 w_1 - w_r$.
+(3) Direct calculation.
+\end{proof}
+
+\begin{lemma}[Open-ball centered quadratic-form averaging]\label{lem:averaging}
+Let $q(x) = \langle x, x \rangle \ge 0$ be the quadratic form of a positive-semidefinite bilinear form on a real vector space $V$, and let $D_1,\dots,D_r \in V$ ($r \ge 1$) satisfy $q(D_i) \le R$ with $R > 0$. For $\varepsilon \in \{0,1\}^r$, set $y_\varepsilon := \sum_{i=1}^r \varepsilon_i D_i$ and $\bar{y}_\varepsilon := y_\varepsilon - \frac{1}{2}\sum_{i=1}^r D_i$. Then
+\[
+  \frac{1}{2^r} \sum_{\varepsilon \in \{0,1\}^r} q(\bar{y}_\varepsilon)
+  = \frac{1}{4} \sum_{i=1}^r q(D_i) \le \frac{r R}{4}.
+\]
+Consequently, the \emph{open} ball $\mathcal{S} := \{\varepsilon \in \{0,1\}^r : q(\bar{y}_\varepsilon) < rR/2\}$ has cardinality $|\mathcal{S}| \ge 2^{r-1}$, and every pair $\varepsilon, \varepsilon' \in \mathcal{S}$ satisfies the strict pairwise bound
+\[
+  q(y_\varepsilon - y_{\varepsilon'}) < 2 r R.
+\]
+\end{lemma}
+
+\begin{proof}
+With $s_i(\varepsilon) = \varepsilon_i - \frac{1}{2} \in \{\pm \frac{1}{2}\}$, cross terms $i \neq j$ cancel by sign symmetry while $s_i(\varepsilon)^2 = 1/4$, proving the identity. Since each label outside $\mathcal{S}$ contributes at least $rR/2$, at most $2^{r-1}$ labels can be excluded (indeed, strictly fewer unless equality holds throughout with $q = 0$ on $\mathcal{S}$), giving $|\mathcal{S}| \ge 2^{r-1}$. For $\varepsilon, \varepsilon' \in \mathcal{S}$, the parallelogram identity gives $q(y_\varepsilon - y_{\varepsilon'}) = q(\bar{y}_\varepsilon - \bar{y}_{\varepsilon'}) = 2q(\bar{y}_\varepsilon) + 2q(\bar{y}_{\varepsilon'}) - q(\bar{y}_\varepsilon + \bar{y}_{\varepsilon'}) < 2(rR/2) + 2(rR/2) = 2rR$.
+\end{proof}
+
+\begin{remark}[Value over the triangle inequality]
+The crude triangle inequality bounds $q(y_\varepsilon - y_{\varepsilon'}) \le r^2 R$ on all $2^r$ labels. Centering saves a factor of $r/2$ in squared height (hence $\frac{1}{2}\log_p(r/2)$ in division depth) at the cost of only half the labels.
+\end{remark}
+
+\begin{lemma}[Rank-$d$ character count for arbitrary finite groups]\label{lem:char-count}
+Let $G$ be any finite group and $m \ge 1$, $d \ge 0$ integers. Then
+\[
+  \bigl|\operatorname{Hom}\bigl(G, (\Z/m\Z)^d\bigr)\bigr| \le |G|^d,
+\]
+with equality whenever $G$ is abelian of exponent dividing $m$.
+\end{lemma}
+
+\begin{proof}
+Splitting into $d$ coordinates reduces to $d = 1$. Every homomorphism $G \to \Z/m\Z$ factors uniquely through $G^{\mathrm{ab}} / m G^{\mathrm{ab}}$, a finite abelian group of exponent dividing $m$ and order $\le |G|$. By cyclic decomposition $A \cong \bigoplus_j \Z/e_j\Z$ with $e_j \mid m$, $|\operatorname{Hom}(A, \Z/m\Z)| = \prod_j \gcd(e_j, m) = |A| \le |G|$, with equality when $G = A$.
+\end{proof}
+
+\begin{theorem}[Centered-height packing bound]\label{thm:packing}
+Let $r \ge 1$, $R > 0$, $d \ge 0$, $m \ge 1$, let $D_1,\dots,D_r \in V$ satisfy $q(D_i) \le R$, let $w_1,\dots,w_r > 0$ satisfy $2 w_{i+1} \le w_i$ with $2 w_1 \le \delta_{\mathrm{tors}}$, and let $G$ be any finite group equipped with a map $\kappa : \{0,1\}^r \to \operatorname{Hom}(G, (\Z/m\Z)^d)$. Suppose that whenever $\varepsilon \neq \varepsilon'$ satisfy $\kappa(\varepsilon) = \kappa(\varepsilon')$ and $0 < |\sum_i (\varepsilon_i - \varepsilon_i') w_i| < \delta_{\mathrm{tors}}$, one has $q(y_\varepsilon - y_{\varepsilon'}) \ge 2 r R$. Then
+\[
+  |G|^d \ge 2^{r-1} \qquad (\text{so } |G| \ge 2^{(r-1)/d} \text{ for } d \ge 1).
+\]
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:lacunary}(2), every distinct pair $\varepsilon \neq \varepsilon'$ has $0 < |\sum_i (\varepsilon_i - \varepsilon_i') w_i| < 2 w_1 \le \delta_{\mathrm{tors}}$. By Lemma~\ref{lem:averaging}, every distinct pair in the open ball $\mathcal{S}$ satisfies $q(y_\varepsilon - y_{\varepsilon'}) < 2 r R$, so $\kappa$ is injective on $\mathcal{S}$. Applying Lemma~\ref{lem:char-count} gives $2^{r-1} \le |\mathcal{S}| \le |\operatorname{Hom}(G, (\Z/m\Z)^d)| \le |G|^d$.
+\end{proof}
+
+\section{Arithmetic Interface and Lean 4 Verification Scope}\label{sec:interface}
+
+\subsection{How Part~II applies to abelian varieties over number fields}
+Let $A$ be a $g$-dimensional abelian variety over a number field $F$, $L \subseteq F^{\mathrm{ab}}$ a point field containing $D_1,\dots,D_r \in A(L)$ with canonical heights $\hhat(D_i) \le R$, and $K \supseteq L(A[p^n])$ a base field over which $A[p^n] \cong (\Z/p^n\Z)^{2g}$ is rational, so the joint $p^n$-division Galois group $G_n = \operatorname{Gal}(K([p^n]^{-1} D_1,\dots,[p^n]^{-1} D_r)/K)$ receives genuine Kummer homomorphisms $\kappa_\varepsilon \in \operatorname{Hom}(G_n, A[p^n])$. Applying Theorem~\ref{thm:packing} (with $d = 2g$) requires three arithmetic inputs:
+\begin{enumerate}
+  \item \emph{Finite point-field torsion:} $A(L)_{\mathrm{tors}}$ is finite (for non-CM elliptic curves over $F^{\mathrm{ab}}$, by Serre/Ribet/Zarhin, and indeed over the strictly larger maximal Kummer extension $F^{\mathrm{Kum}}$ by Lombardo--Szamuely~\cite{LombardoSzamuely2025}; conversely, Kim~\cite{Kim2026} proved unconditionally that uniform bounds on prime levels of abelian elliptic division fields over $F$ hold if and only if $F$ admits no rationally defined CM, while CM abelian varieties with $F$-rational endomorphisms have $A_{\mathrm{tors}} \subseteq A(F^{\mathrm{ab}})$~\cite[Theorem~9.2]{BakerSilverman2004}, destroying $\delta_{\mathrm{tors}}$!). Under a simultaneous real/complex embedding putting the $D_i$ in an injective logarithm chart with lacunary projections below $\delta_{\mathrm{tors}}/2$, distinct $y_\varepsilon - y_{\varepsilon'}$ are nontorsion.
+  \item \emph{Uniform abelian height gap:} $\hhat(Y) \ge c_h > 0$ for all nontorsion $Y \in A(F^{\mathrm{ab}})$ (Silverman~\cite{Silverman2004} for non-CM elliptic curves; Baker--Silverman~\cite{BakerSilverman2004} for general abelian varieties).
+  \item \emph{Divisibility descent from $K$ back to $F^{\mathrm{ab}}$:} equality $\kappa_\varepsilon = \kappa_{\varepsilon'}$ makes $P = y_\varepsilon - y_{\varepsilon'}$ divisible by $p^n$ over $K$ (not automatically over $F^{\mathrm{ab}}$!). One needs a bounded-loss descent theorem (e.g.\ via Serre's open-image theorem and a common scalar when $L/F$ has bounded exponent) showing $P = [p^{n-c}] Y$ modulo torsion for some $Y \in A(F^{\mathrm{ab}})$, whence $\hhat(P) \ge p^{2(n-c)} c_h$.
+\end{enumerate}
+Once~(1)--(3) hold, choosing the exact ceiling $n := c + \lceil \frac{1}{2}\log_p(2rR/c_h) \rceil$ gives $p^{2(n-c)} c_h \ge 2rR$, so the open-ball Theorem~\ref{thm:packing} forces $|G_n| \ge 2^{(r-1)/(2g)}$ with no endpoint slack lost.
+
+\subsection{Lean 4 verification scope}
+Every statement in Sections~2 and~3 — Theorems~\ref{thm:eval}, \ref{thm:greedy-subspace}, \ref{thm:nakayama}, \ref{thm:packing}, Example~\ref{ex:nakayama-controls} (2D counterexample), and Lemmas~\ref{lem:lacunary}, \ref{lem:averaging}, \ref{lem:char-count} — is formally verified in \texttt{lean/DleenMath/DivisionTowerBook.lean} (\texttt{Mathlib}-only, zero warnings, zero \texttt{sorry}, zero \texttt{native\_\allowbreak decide}, axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only). Corollary~\ref{cor:class2} and Section~4.1 are written arithmetic bridges connecting those verified theorems to Galois theory and abelian varieties.
+
+\begin{thebibliography}{9}
+\bibitem{BakerSilverman2004} M.~H.~Baker and J.~H.~Silverman, \emph{A lower bound for the canonical height on abelian varieties over abelian extensions}, Math.\ Res.\ Lett.\ \textbf{11} (2004), 377--396.
+\bibitem{Ribet1979} K.~A.~Ribet, \emph{Kummer theory on extensions of abelian varieties by tori}, Duke Math.\ J.\ \textbf{46} (1979), 745--761.
+\bibitem{Silverman2004} J.~H.~Silverman, \emph{A lower bound for the canonical height on elliptic curves over abelian extensions}, J.\ Number Theory \textbf{104} (2004), 353--372.
+\bibitem{Kim2026} H.~Kim, \emph{Uniform bounds on prime levels of abelian division fields of elliptic curves over number fields without rationally defined CM}, arXiv:2608.12709 (2026).
+\bibitem{LombardoSzamuely2025} D.~Lombardo and T.~Szamuely, \emph{Cohomology of varieties over the maximal Kummer extension of a number field}, arXiv:2512.18759 (2025).
+\end{thebibliography}
+
+\end{document}

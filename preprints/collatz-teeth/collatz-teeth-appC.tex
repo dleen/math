@@ -1,0 +1,184 @@
+\section{The local law on invariant sets}\label{app:invariant}
+
+This appendix extends Theorem~\ref{thm:A}(c) to invariant subsets of the basin and makes the teeth explicit on the sets $P_j$ of Theorem~\ref{thm:C}. Throughout, $A\subseteq B$ is a set with $d_A=\dens(A)>0$ that is invariant above some $R_0\ge1$: $n\in A\iff C(n)\in A$ for every $n>R_0$. Examples are $B$ itself ($R_0=1$), the sets $P_j=\operatorname{Pred}_C(2^j)$ ($R_0=2^j$), and $\operatorname{Pred}_C(t)$ for $t\in B$ with $3\nmid t$ ($R_0=t$), which has positive density by Input~\ref{in:pos}. Let $\pi^A_X$ be the law of $\tau(N)$ for $N$ uniform on $A\cap(1,X)$. We keep the notation of Appendix~\ref{app:local} at $\mathsf L=\log_23$ and write
+\[
+ z_k=k-\log_2X,\qquad G_X(k)=g_{\sigma^2\log X}(k-\mu\log X),\qquad\Omega_\infty(z)=\frac{\log3}2\,2^{[z]}=\aaa\,q(z),
+\]
+and $I_X=\{k\in\Z:|k-\mu\log X|\le K\sqrt{\log X}\}$ for a fixed $K>0$.
+
+\begin{theorem}[Local law on invariant sets]\label{thm:C-local}
+\leavevmode
+\begin{enumerate}
+\item For every bounded Lipschitz $f$ on $[0,\infty)$ the limit $\nu_A(f)=\lim_XX^{-1}\sum_{n<X,\,n\in A}f(R(n))$ exists, and $\E[f(R(W_y))\ind_A(W_y)]\to\nu_A(f)$ as $y\to\infty$. Thus $\nu_A$ is a measure of mass $d_A$ on $[0,\rho^*]$, and $\nu_A\le\nu$.
+\item $\Omega_A=(\aaa/d_A)(\nu_A*q)$ is $\aaa$-periodic, right-continuous and of bounded variation, with mean $1$ and $\frac12\log3\le\Omega_A\le\frac32\log3$, and
+\[
+ \sum_{k\in\Z}\bigl|\pi^A_X(k)-\Omega_A(z_k)\,G_X(k)\bigr|\longrightarrow0\qquad(X\to\infty).
+\]
+\item There are sets $\mathcal G_X\subseteq I_X$ with $\#\mathcal G_X=(1-o(1))\#I_X$ and $\sup_{k\in\mathcal G_X}|\pi^A_X(k)/(\Omega_A(z_k)G_X(k))-1|\to0$.
+\end{enumerate}
+\end{theorem}
+
+For $A=B$ this is Theorem~\ref{thm:A}(c) with Corollary~\ref{cor:B-point}: $\nu_B=\nu$ and $\Omega_B=\Omega$.
+
+\subsection{Proof of Theorem~\ref{thm:C-local}}
+The proof is that of Appendix~\ref{app:local}, with $\ind_A$ carried in every landing test. We isolate the one place where membership in $A$ must be transported along an orbit.
+
+\begin{lemma}[Membership at a landing]\label{lem:C-landing}
+Let $x\ge R_0$.
+\begin{enumerate}
+\item For odd $W>x$: $W\in A$ if and only if $J_x(W)<\infty$ and $\widehat E(\Pass_x(W))\in A$, with $\widehat E$ as in Lemma~\ref{lem:landing}; and then $\Pass_x(W)\in B$.
+\item With the notation of (L2), let $y=x^\alpha$, $n\in\mathcal T_y$ and $M\in\mathcal M_x$. On the event $\mathcal F_{n,M}$, $\ind_A(W_y)=\ind_A(M)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $J_x(W)=\infty$, the orbit of $W$ never reaches $1\le x$, so $W\notin B\supseteq A$. Otherwise Lemma~\ref{lem:landing} gives the equivalence. If $\widehat E(P)\in A\subseteq B$, then $P\in B$, because $\widehat E(P)$ is $P$ or $2^{i^*}P$, whose orbit passes through $P$. (b) By \cite[(22)]{L}, $\mathcal F_{n,M}\subseteq\{J_x(W_y)=n,\ \Pass_x(W_y)=\Pass_x(M)\}$. Both $W_y\ge y>x$ and $M>x$ are odd, and $J_x(M)=\ell<\infty$, so (a) gives $\ind_A(W_y)=\ind_A(\widehat E(\Pass_x(W_y)))=\ind_A(\widehat E(\Pass_x(M)))=\ind_A(M)$.
+\end{proof}
+
+\begin{lemma}[Terminal and joint laws on $A$]\label{lem:C-joint}
+Theorem~\ref{thm:C-local}(a) holds, and for every bounded Lipschitz $f$ and $\omega\in\R$, with $\theta_Y=\omega/(\sigma_J\sqrt{\log Y})$,
+\[
+ \E\bigl[e^{i\theta_Y(J(W_Y)-\log Y/d)}f(R(W_Y))\ind_A(W_Y)\bigr]\longrightarrow e^{-\omega^2/2}\nu_A(f).
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Terminal law.} Let $N\ge R_0$ and, as in the proof of Proposition~\ref{prop:terminal}, let $A_w$ be the set of $n$ whose orbit first enters $[1,N]$ at $w$. Every orbit value before the entrance value exceeds $N\ge R_0$, so invariance applied along the orbit gives $n\in A\iff w\in A$ for $n\in A_w$: each $A_w$ is contained in $A$ or disjoint from it. Every $n\in A\subseteq B$ lies in exactly one $A_w$, and $R(n)=R(w)+\theta_N(n)$ with $0\le\theta_N(n)\le\operatorname{tail}(N)$. Hence
+\[
+ \frac1X\sum_{n<X,\,n\in A}f(R(n))=\sum_{w\le N,\,w\in A}f(R(w))\frac{\#(A_w\cap[1,X))}X+O\bigl(\mathrm{Lip}(f)\operatorname{tail}(N)\bigr),
+\]
+and the rest of the proof of Proposition~\ref{prop:terminal}, including the octave form, applies verbatim. Taking $f\equiv1$ gives mass $d_A$; $R\le\rho^*$ on $A$ gives the support; and $\nu_A\le\nu$ because $A\subseteq B$.
+
+\emph{Joint law.} For $x\ge R_0$ use the landing test $g(P)=\ind_A(\widehat E(P))e^{i\theta(J(P)-\log x/d)}f(R(P))$, of modulus at most $\norm f_\infty$; by Lemma~\ref{lem:C-landing}(a), $J(P)$ and $R(P)$ are defined wherever $\ind_A(\widehat E(P))=1$. For odd $W>x$ in $A$, $J(W)=J_x(W)+J(\Pass_x(W))$ and $|f(R(W))-f(R(\Pass_x(W)))|\le\mathrm{Lip}(f)\operatorname{tail}(x)$, so Lemma~\ref{lem:C-landing}(a) gives, for $y\in\{x^\alpha,x^{\alpha^2}\}$,
+\[
+ \E\bigl[e^{i\theta(J(W_y)-\log y/d)}f(R(W_y))\ind_A(W_y)\bigr]=Q_{y,x}(\theta,g)+O\bigl(\mathrm{Lip}(f)\operatorname{tail}(x)\bigr).
+\]
+Hence Lemma~\ref{lem:chain} applies with $\Psi=\ind_A\cdot f\circ R$, $\varphi_x=(\ind_A\circ\widehat E)\cdot f\circ R$ and $\kappa=1-\vartheta$, by Lemmas~\ref{lem:landing} and~\ref{lem:tail} and the octave form just proved; the chain uses Input~\ref{in:timed} only at its two endpoint sources, while the octave form uses its full source interval through Proposition~\ref{prop:density}. For $f\equiv1$ this is Lemma~\ref{lem:invclt}.
+\end{proof}
+
+\begin{lemma}[Shell law on $A$]\label{lem:C-shell}
+As $x\to\infty$, $\Xi^A_x=\sum_{M\in\mathcal M_x\cap A}\varphi_x(M)\,\delta_{(\zeta_M,R(M))}\Rightarrow N(0,\sigma^2)\otimes\nu_A$.
+\end{lemma}
+
+\begin{proof}
+Repeat the proof of Lemma~\ref{lem:B-shell} for $x\ge R_0$ with the landing test
+\[
+ g(P)=\ind_A(\widehat E(P))\,e^{i\theta(J(P)-L/d)}f_\phi(R(P)).
+\]
+
+\emph{Source side.} By Lemma~\ref{lem:C-landing}(a),
+\begin{multline*}
+ \E\bigl[\ind_A(W_y)e^{i\theta(J(W_y)-\log(2y)/d)}f_\phi(R(W_y))\bigr]\\
+ =\E\bigl[e^{i\theta(J_x(W_y)-c_y)}g(\Pass_x(W_y));\,J_x(W_y)<\infty\bigr]+O(|\phi|\operatorname{tail}(x)).
+\end{multline*}
+\emph{Shell side.} For $M\in\mathcal M_x$, Lemma~\ref{lem:C-landing}(a) applied to $W=M$ gives $\ind_A(\widehat E(\Pass_x(M)))=\ind_A(M)$, and for $M\in A\subseteq B$ the phase is absorbed exactly as before; so
+\[
+ \widehat H^\theta_x(g)=\sum_{M\in\mathcal M_x\cap A}\varphi_x(M)\,e^{i\theta(J(M)-\log M/d)}f_\phi(R(M))+O\bigl(|\phi|\operatorname{tail}(x)H_x(1)\bigr).
+\]
+\emph{Comparison.} Use Input~\ref{in:timed} at $y=x^\alpha$, and Lemma~\ref{lem:C-joint} at $Y=y$ in place of Proposition~\ref{prop:product}. The masses tend to $d_A>0$, and L\'evy's theorem and the final change of variables are unchanged.
+\end{proof}
+
+\begin{proposition}[Octave law on $A$]\label{prop:C-octave}
+Let $\varpi^A_y(k)=\Pp(W_y\in A,\ \tau(W_y)=k)$ and $P^{{\rm o},A}_y(k)=\aaa\,(\nu_A*q_o)(k-\log_2(2y))\,g_{\sigma^2\log y}(k-\mu\log(2y))$. Then $\sum_k|\varpi^A_y(k)-P^{{\rm o},A}_y(k)|\to0$ as $y\to\infty$.
+\end{proposition}
+
+\begin{proof}
+We follow the proof of Theorem~\ref{thm:B-octave} step by step, with $x=y^{1/\alpha}\ge R_0$.
+
+\emph{Lower bound at a fixed clock.} Proposition~\ref{prop:B-lower} holds with $\varpi_y$ replaced by $\varpi^A_y$ and $\mathcal M_x\cap B$ by $\mathcal M_x\cap A$, with the same $\eta_x$ and $e_x$. In its reassembly, for $M\in\mathcal M_x\cap A$ and $n\in\mathcal T_y$, Lemma~\ref{lem:C-landing}(b) shows that $W_y\in A$ on $\mathcal F_{n,M}$, and Lemma~\ref{lem:B-dict} gives $\tau(W_y)=\Sigma_{n-\ell}+\tau(M)$ there; since the $\mathcal F_{n,M}$ are disjoint, $\varpi^A_y(k)\ge\sum_{M\in\mathcal M_x\cap A}\sum_{k'\in\mathcal K_M}\Pp(\mathcal F_{k'+\ell,M},\Sigma_{k'}=k-\tau(M))$. Every later step (the prefix condition, the fibre formula (L3), the coarse comparison (L4), and the remainders, bounded through (L1) and (L5)) concerns one shell state at a time and uses no property of $M$ beyond $M\in\mathcal M_x\cap B$; restricting the sum to the subset $\mathcal M_x\cap A$ only decreases the subtracted quantities.
+
+\emph{Selected fibres.} Lemma~\ref{lem:B-kernel} is a statement about a single $M\in\mathcal M_x\cap B$, so it holds for every $M\in\mathcal M_x\cap A$.
+
+\emph{Assembly.} Put $S^A_x(k)=\sum_{M\in\mathcal M_x\cap A}2d\,\varphi_x(M)G_M(k)$. The steps \emph{lower bound}, \emph{common variance}, \emph{shell limit} and \emph{minorant} of the proof of Theorem~\ref{thm:B-octave} go through with $\Xi_x$, $\nu$ and $h$ replaced by $\Xi^A_x$, $\nu_A$ and $d_A$: the bound $\sum_{M\in\mathcal M_x\cap A}2d\varphi_x(M)\le2dH_x(1)$ holds, Lemma~\ref{lem:B-uniform} applies to the weakly convergent sequence of Lemma~\ref{lem:C-shell}, its limit gives $\aaa(\nu_A*q_o^\epsilon)(z)g_{\sigma^2\log(2y)}(c)$, and $\nu_A*q_o\le2d_A\log2$. Hence
+\[
+ \limsup_{y\to\infty}\sum_k\bigl(P^{{\rm o},A}_y(k)-\varpi^A_y(k)\bigr)^+\le4d_A\epsilon\log2+4\log2\Bigl(1-\Phi\Bigl(\frac{\beta\Delta}2\Bigr)\Bigr)
+\]
+for all $\epsilon$ and $\Delta$, so the left side is $0$.
+
+\emph{Scheff\'e.} $\sum_k\varpi^A_y(k)=\Pp(W_y\in A)\to d_A$ by Lemma~\ref{lem:C-joint} with $f\equiv1$ and $\omega=0$. The function $\nu_A*q_o$ has bounded variation and mean $(d_A/\aaa)\int_0^\aaa q_o=d_A/\aaa$, so $\sum_kP^{{\rm o},A}_y(k)\to d_A$ by Lemma~\ref{lem:B-rotation}. Both masses tend to $d_A$, and Scheff\'e's identity gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C-local}]
+(a) is Lemma~\ref{lem:C-joint}. For (b), the properties of $\Omega_A$ follow as in Proposition~\ref{prop:shape}(a): $\int_0^\aaa q=1$ and $\nu_A$ has mass $d_A$, $q$ takes values in $[\frac12\log2,\frac32\log2)$ and is right-continuous, and $\aaa\log2=\log3$. For the limit, follow the proof of Theorem~\ref{thm:B-local} with $c^A_X(k)=\#\{n\in A\cap(1,X):\tau(n)=k\}$. Write $n=2^em$ with $m$ odd. If $m>R_0$, each halving $2^im\mapsto2^{i-1}m$, $i\ge1$, starts above $R_0$, so $2^em\in A\iff m\in A$; and $\tau(2^em)=e+\tau(m)$ on $B$. For fixed $e,b\le B_0$ and large $X$, $y_{e,b}>R_0$, so the cell $(e,b)$ contributes $N_{y_{e,b}}\varpi^A_{y_{e,b}}(k-e)$ to $c^A_X(k)$; the remaining cells contribute at most their number of odd integers, as before. Proposition~\ref{prop:C-octave} replaces $\varpi^A_{y_{e,b}}$ by $P^{{\rm o},A}_{y_{e,b}}$; the Gaussian recentring is unchanged; Lemma~\ref{lem:B-dyadic} holds for every finite measure in place of $\nu$, so the dyadic sum is $(\nu_A*q)(z_k)+\log2\cdot\nu_A(\{r:r-z_k\in\aaa\Z\})$, and these point masses sum to at most $d_A$ over $k$. Finally $\#(A\cap(1,X))/X\to d_A>0$. (c) follows from (b) and $\Omega_A\ge\frac12\log3$ exactly as Corollary~\ref{cor:B-point}.
+\end{proof}
+
+\subsection{Explicit profiles}
+\begin{corollary}[Profiles near a point mass]\label{cor:C-explicit}
+Suppose $\nu_A$ is carried by $[r_0,r_0+\varepsilon]$ with $r_0\ge0$ and $0\le\varepsilon\le1$.
+\begin{enumerate}
+\item $|\Omega_A(z)-\Omega_\infty(z-r_0)|\le\frac32\log3\,(1-2^{-\varepsilon})$ whenever $[z-r_0]\ge\varepsilon$, and $\aaa^{-1}\int_0^\aaa|\Omega_A(z)-\Omega_\infty(z-r_0)|\,dz\le2\varepsilon\log2$.
+\item $\lim_{X\to\infty}\sum_k\bigl|\pi^A_X(k)-\Omega_\infty(z_k-r_0)G_X(k)\bigr|=\aaa^{-1}\int_0^\aaa|\Omega_A(z)-\Omega_\infty(z-r_0)|\,dz\le2\varepsilon\log2$.
+\end{enumerate}
+In particular, with $\varepsilon_j\to0$ as in Theorem~\ref{thm:C}(a): for every $j$ with $\varepsilon_j\le1$,
+\[
+ \lim_{X\to\infty}\sum_k\bigl|\pi^{P_j}_X(k)-\Omega_\infty(k-\log_2X)\,G_X(k)\bigr|\le2\varepsilon_j\log2,
+\]
+and $\sup_{[z]\ge\eta}|\Omega_{P_j}(z)-\Omega_\infty(z)|\to0$ as $j\to\infty$ for every $\eta>0$. Hence for every $\eta>0$ there is $j_0$ such that for every $j\ge j_0$ there is $X_0(j)$ with $\sum_k|\pi^{P_j}_X(k)-\Omega_\infty(k-\log_2X)G_X(k)|\le\eta$ for all $X\ge X_0(j)$. Likewise, for $v\in B$ with $3\nmid v$ and $N$ so large that $\operatorname{tail}(N)\le1$, the sets $\operatorname{Pred}_C(2^jv)$ of Lemma~\ref{lem:avoid} satisfy (a) and (b) with $r_0=R(v)$ and $\varepsilon=\operatorname{tail}(N)$.
+\end{corollary}
+
+\begin{proof}
+(a) Let $[z-r_0]\ge\varepsilon$ and $r\in[r_0,r_0+\varepsilon]$. Then $[z-r_0]-(r-r_0)\in[0,\aaa)$, so $[z-r]=[z-r_0]-(r-r_0)$ and $q(z-r)=2^{-(r-r_0)}q(z-r_0)$. Integrating against $\nu_A$,
+\[
+ \Omega_A(z)=\Omega_\infty(z-r_0)\cdot\frac1{d_A}\int2^{-(r-r_0)}\,d\nu_A(r)\in\bigl[2^{-\varepsilon}\Omega_\infty(z-r_0),\ \Omega_\infty(z-r_0)\bigr],
+\]
+which gives the pointwise bound since $\Omega_\infty\le\frac32\log3$. On the remaining arc, of length $\varepsilon$, both functions lie in $[\frac12\log3,\frac32\log3]$. As $\int_0^\aaa\Omega_\infty=\aaa$, the integral is at most $\aaa(1-2^{-\varepsilon})+\varepsilon\log3$; divide by $\aaa$ and use $1-2^{-\varepsilon}\le\varepsilon\log2$ and $\log3/\aaa=\log2$. (b) By Theorem~\ref{thm:C-local}(b) the sum differs by $o(1)$ from $\sum_kF(z_k)G_X(k)$ with $F=|\Omega_A-\Omega_\infty(\cdot-r_0)|$, which has bounded variation, and Lemma~\ref{lem:B-rotation} gives the limit. For $P_j$, $R\le\varepsilon_j$ on $P_j$, so $\nu_{P_j}$ is carried by $[0,\varepsilon_j]$. Once $\varepsilon_j\le\eta$, (a) bounds $\sup_{[z]\ge\eta}|\Omega_{P_j}(z)-\Omega_\infty(z)|$ by $\frac32\log3\,(1-2^{-\varepsilon_j})\to0$; and (b) gives the $\ell^1$ statement, the order of quantifiers being forced by the limit in $X$ at fixed $j$. For $\operatorname{Pred}_C(2^jv)$, Lemma~\ref{lem:avoid} gives $R\in[R(v),R(v)+\operatorname{tail}(N)]$ on the set.
+\end{proof}
+
+No numerical thresholds $j_0$, $X_0(j)$ and no uniform rate of convergence in $X$ have been supplied: the width $\varepsilon_j$ obeys the explicit bound of Theorem~\ref{thm:C}(a) once orbit heights are verified up to $N$, while the convergence in Theorem~\ref{thm:C-local} is qualitative.
+
+\subsection{Teeth constants}
+For a bounded $\aaa$-periodic function $\Omega$ of bounded variation put
+\[
+ D(\Omega)=\min_{c\in\R}\frac1\aaa\int_0^\aaa|\Omega(z)-c|\,dz,\qquad\operatorname{TV}_1(\Omega)=\frac1\aaa\int_0^\aaa|\Omega(z+1)-\Omega(z)|\,dz,
+\]
+and, for $\Omega$ of mean $1$, $D_{\rm pr}(\Omega)=\aaa^{-1}\int_0^\aaa|\Omega-1|$. The minimum is attained exactly at the medians of $\Omega$ for normalized Lebesgue measure on $\R/\aaa\Z$. These functionals are translation invariant and Lipschitz for the normalized $L^1$ norm, with constant $1$ for $D$ and $D_{\rm pr}$ and $2$ for $\operatorname{TV}_1$; the same holds for any period.
+
+\begin{corollary}[Teeth constants]\label{cor:C-constants}
+Let $A$ be as in Theorem~\ref{thm:C-local}, and let $m_A$ be a median of $\Omega_A$.
+\begin{enumerate}
+\item \emph{(Distance to slowly varying families.)} For every family of nonnegative sequences $S_X$ on $\Z$ with $\sum_k|S_X(k+1)-S_X(k)|\to0$, without any constraint on their mass,
+\[
+ \liminf_{X\to\infty}\sum_k|\pi^A_X(k)-S_X(k)|\ge D(\Omega_A),
+\]
+and $\sum_k|\pi^A_X(k)-m_AG_X(k)|\to D(\Omega_A)$. If moreover every $S_X$ is a probability law, then $\liminf_X\sum_k|\pi^A_X(k)-S_X(k)|\ge D_{\rm pr}(\Omega_A)$, with equality in the limit for $S_X=G_X/\sum_iG_X(i)$.
+\item \emph{(Total variation.)} $\sum_k|\pi^A_X(k+1)-\pi^A_X(k)|\to\operatorname{TV}_1(\Omega_A)$.
+\item The following are equivalent: $D(\Omega_A)>0$; $\operatorname{TV}_1(\Omega_A)>0$; $\Omega_A$ is not constant; the laws $\pi^A_X$ admit no slowly varying $\ell^1$ approximation.
+\item $D(\Omega_\infty)=2-\sqrt3=0.2679491924\ldots$, $\operatorname{TV}_1(\Omega_\infty)=\frac12$ and $D_{\rm pr}(\Omega_\infty)=1+\frac2{\log3}\bigl(\log\frac2{\log3}-1\bigr)=0.2701690101\ldots$. For general $A$ these are upper bounds (Theorem~\ref{thm:maxteeth}(b)). If $\nu_A$ is carried by $[r_0,r_0+\varepsilon]$ with $\varepsilon\le1$, then $D_{\rm pr}(\Omega_A)\ge D_{\rm pr}(\Omega_\infty)-2\varepsilon\log2$, and $D$ and $\operatorname{TV}_1$ have the lower bounds of Theorem~\ref{thm:maxteeth}(c); in particular $D_{\rm pr}(\Omega_{P_j})\to D_{\rm pr}(\Omega_\infty)$ as $j\to\infty$.
+\item \emph{(Empty bins on $P_j$.)} Let $\delta\in(0,1]$, $\lambda=\log_2(1+\delta)$, and let $E^j_X$ be the proportion of $k\in I_X$ such that no $n\in P_j\cap[X,(1+\delta)X)$ has $\tau(n)=k$. The support $\mathcal S_j$ of $\nu_{P_j}$ is the closure of $\{0\}\cup\{R(u):u\in P_j,\ 3\nmid u\}$, and
+\[
+ E^j_X\longrightarrow1-\frac{\operatorname{Leb}\bigl((\mathcal S_j+[0,\lambda))\bmod\aaa\bigr)}\aaa.
+\]
+\item \emph{(The full basin.)} For $A=B$, (a)--(c) hold with $\Omega_B=\Omega$: $D(\Omega)$ is the asymptotic $\ell^1$ distance from $\pi_X$ to the slowly varying families, $\operatorname{TV}_1(\Omega)$ the limit of the total variation of $\pi_X$, and both are positive if and only if $\Omega$ is not constant. Under the numerical input (N) both are positive, by Theorem~\ref{thm:basin}(b); without it, whether they are positive is the open question of Theorem~\ref{thm:basin}(a).
+\item \emph{(The ordinary clock.)} Let $\Omega_{A,\log_26}=(\log_26/d_A)(\nu_A*q_{\log_26})$ and $\pi^{A,\log_26}_X$ be as in Theorem~\ref{thm:B-inv}. Then (a)--(c) hold for $\tau_{\rm ord}$, with $\pi^{A,\log_26}_X$, $\Omega_{A,\log_26}$, $G^{\log_26}_X$ and the period $\log_26$ in place of $\pi^A_X$, $\Omega_A$, $G_X$ and $\aaa$. For $A=P_j$, $\operatorname{TV}_1(\Omega_{P_j,\log_26})\to\frac45$ and $D(\Omega_{P_j,\log_26})\to\frac{7-2\sqrt6}5$ as $j\to\infty$.
+\end{enumerate}
+\end{corollary}
+
+For a slowly varying family the total variation in (b) tends to $0$; the teeth make it tend to a positive constant, which is $\frac12$ in the limit $j\to\infty$ on $P_j$.
+
+\begin{proof}
+Write $P_X(k)=\Omega_A(z_k)G_X(k)$; by Theorem~\ref{thm:C-local}(b), $\norm{\pi^A_X-P_X}_1\to0$, and $\sum_k|G_X(k+1)-G_X(k)|=2\max G_X\to0$.
+
+(a) \emph{Lower bound.} It suffices to bound $\sum_k|P_X(k)-S_X(k)|$ from below. Fix $m\ge1$ and cut $\Z$ into the blocks $\{bm,\ldots,bm+m-1\}$. Replacing $S_X(k)$ by $s_b=S_X(bm)$ and $G_X(k)$ by $g_b=G_X(bm)$ on each block costs at most $m\sum_k|S_X(k+1)-S_X(k)|+\frac32\log3\cdot m\sum_k|G_X(k+1)-G_X(k)|$, which tends to $0$ for fixed $m$. On a block,
+\[
+ \sum_{k=bm}^{bm+m-1}|\Omega_A(z_k)g_b-s_b|=g_b\sum_{k=bm}^{bm+m-1}|\Omega_A(z_k)-s_b/g_b|\ge g_b\,m\,\bigl(D(\Omega_A)-\epsilon'_m\bigr),
+\]
+where $\epsilon'_m$ is the supremum, over $c\ge0$ and over the starting phase, of $\aaa^{-1}\int_0^\aaa|\Omega_A-c|$ minus the average of $|\Omega_A-c|$ over $m$ consecutive points of the rotation by $1$. We claim $\epsilon'_m\to0$. For each $c$ the function $|\Omega_A-c|$ is Riemann integrable, so the average converges uniformly in the starting phase, as in the proof of Lemma~\ref{lem:B-rotation}; since $c\mapsto|\Omega_A-c|$ is $1$-Lipschitz in the supremum norm, a finite net of $c\in[0,\frac32\log3]$ gives uniformity there; and for $c>\frac32\log3$ the function is $c-\Omega_A$, whose deviation is that of $\Omega_A$. Finally $m\sum_bg_b=\sum_kG_X(k)+O(m\max G_X)\to1$. Hence $\liminf\sum_k|P_X-S_X|\ge D(\Omega_A)-\epsilon'_m$ for every $m$. \emph{Upper bound.} $S_X=m_AG_X$ is nonnegative and slowly varying, and $\sum_k|\pi^A_X(k)-m_AG_X(k)|=\sum_k|\Omega_A(z_k)-m_A|G_X(k)+o(1)\to D(\Omega_A)$ by Lemma~\ref{lem:B-rotation}, applied to the function $|\Omega_A-m_A|$ of bounded variation. \emph{Probability laws.} Let $\phi(c)=\aaa^{-1}\int_0^\aaa|\Omega_A-c|$, a convex $1$-Lipschitz function, and keep the blocks. The block bound above reads $g_bm(\phi(c_b)-\epsilon'_m)$ with $c_b=s_b/g_b\ge0$. The weights $w_b=mg_b$ have $W=\sum_bw_b\to1$, and $\sum_bw_bc_b=m\sum_bs_b=\sum_kS_X(k)+O(m\sum_k|S_X(k+1)-S_X(k)|)\to1$. By Jensen's inequality $\sum_bw_b\phi(c_b)\ge W\phi(W^{-1}\sum_bw_bc_b)\to\phi(1)=D_{\rm pr}(\Omega_A)$, so $\liminf\sum_k|P_X-S_X|\ge D_{\rm pr}(\Omega_A)-\epsilon'_m$ for every $m$. For $S_X=G_X/\sum_iG_X(i)$, which is slowly varying, $\sum_iG_X(i)\to1$ by Lemma~\ref{lem:B-gauss}(a), and Lemma~\ref{lem:B-rotation} applied to $|\Omega_A-1|$ gives the limit $D_{\rm pr}(\Omega_A)$.
+
+(b) $|\sum_k|\pi^A_X(k+1)-\pi^A_X(k)|-\sum_k|P_X(k+1)-P_X(k)||\le2\norm{\pi^A_X-P_X}_1$. Next $P_X(k+1)-P_X(k)=[\Omega_A(z_k+1)-\Omega_A(z_k)]G_X(k)+\Omega_A(z_k+1)[G_X(k+1)-G_X(k)]$, whose second term sums to at most $\frac32\log3\sum_k|G_X(k+1)-G_X(k)|\to0$; and Lemma~\ref{lem:B-rotation}, applied to $|\Omega_A(\cdot+1)-\Omega_A|$, gives the limit of the first.
+
+(c) $D(\Omega_A)=0$ if and only if $\Omega_A$ is almost everywhere constant, hence constant, since it is right-continuous. If $\operatorname{TV}_1(\Omega_A)=0$, then $\Omega_A(z+1)=\Omega_A(z)$ almost everywhere, so the Fourier coefficients satisfy $\widehat\Omega_A(k)(e^{2\pi ik/\aaa}-1)=0$; as $\aaa$ is irrational, $\widehat\Omega_A(k)=0$ for $k\ne0$, and $\Omega_A$ is constant. A constant $\Omega_A$ gives $D=\operatorname{TV}_1=0$. By (a), a slowly varying $\ell^1$ approximation exists if and only if $D(\Omega_A)=0$: if $D(\Omega_A)=0$, take $S_X=m_AG_X$; if one exists, the lower bound in (a) forces $D(\Omega_A)=0$.
+
+(d) On $[0,\aaa)$, $\Omega_\infty(z)=\frac{\log3}2\,2^z$ is increasing, so its median is $\Omega_\infty(\aaa/2)=\frac{\sqrt3}2\log3$, and $D(\Omega_\infty)=\aaa^{-1}\bigl(\int_{\aaa/2}^\aaa\Omega_\infty-\int_0^{\aaa/2}\Omega_\infty\bigr)$, the median terms cancelling. Since $\frac{\log3}{2\log2}=\frac\aaa2$ and $2^\aaa=3$, $\int_0^{\aaa/2}\Omega_\infty=\frac\aaa2(\sqrt3-1)$ and $\int_{\aaa/2}^\aaa\Omega_\infty=\frac\aaa2(3-\sqrt3)$, so $D(\Omega_\infty)=\frac12(4-2\sqrt3)=2-\sqrt3$. For $\operatorname{TV}_1$: if $z\in[0,\aaa-1)$, then $[z+1]=z+1$ and $\Omega_\infty(z+1)=2\Omega_\infty(z)$; if $z\in[\aaa-1,\aaa)$, then $[z+1]=z+1-\aaa$ and $\Omega_\infty(z+1)=\frac23\Omega_\infty(z)$. Hence $\aaa\operatorname{TV}_1(\Omega_\infty)=\int_0^{\aaa-1}\Omega_\infty+\frac13\int_{\aaa-1}^\aaa\Omega_\infty=\frac\aaa2\cdot\frac12+\frac13\cdot\frac\aaa2\cdot\frac32=\frac\aaa2$. For $D_{\rm pr}$, $\Omega_\infty=1$ at $z_1=\log_2(2/\log3)$, and $\int_0^{z_1}\Omega_\infty=\frac\aaa2(\frac2{\log3}-1)$, $\int_{z_1}^\aaa\Omega_\infty=\frac\aaa2(3-\frac2{\log3})$; so $\aaa D_{\rm pr}(\Omega_\infty)=z_1-\int_0^{z_1}\Omega_\infty+\int_{z_1}^\aaa\Omega_\infty-(\aaa-z_1)=2z_1+\aaa-\frac{2\aaa}{\log3}$, and $z_1/\aaa=\log(2/\log3)/\log3$. The lower bound for $D_{\rm pr}(\Omega_A)$ follows from Corollary~\ref{cor:C-explicit}(a), translation invariance and the Lipschitz constant $1$; for $P_j$ take $r_0=0$ and $\varepsilon=\varepsilon_j\to0$, and use Theorem~\ref{thm:maxteeth}(b) for the upper bound.
+
+(e) \emph{The support.} For $j'\ge j$, $P_{j'}\subseteq P_j$ has positive density (Theorem~\ref{thm:C}(a)) and $R\le\varepsilon_{j'}$ on it, so $\nu_{P_j}([0,\varepsilon_{j'}+\eta))\ge\dens(P_{j'})>0$ for every $\eta>0$; as $\varepsilon_{j'}\to0$, $0\in\mathcal S_j$. If $u\in P_j$, $u\ne1$ and $3\nmid u$, Lemma~\ref{lem:avoid} with $v=u$ gives, for every $\eta>0$, a set $\operatorname{Pred}_C(2^iu)$ of positive density with residues in $[R(u),R(u)+\eta]$; it is contained in $P_j$, since its orbits pass through $u$. So the closure $\mathcal S'_j$ of $\{0\}\cup\{R(u):u\in P_j,\ 3\nmid u\}$ lies in $\mathcal S_j$. Conversely, let $n\in P_j$ have odd part $m$. If $3\nmid m$, then either $m=1$ and $R(n)=0$, or $m\ne1$, the orbit of $n$ reaches $2^j$ after $m$, and $R(n)=R(m)$ with $m\in P_j$. If $3\mid m$, the orbit reaches $2^j$ after its next odd value $S(m)$, unless $S(m)=1$; either way $R(S(m))\in\mathcal S'_j$, and $R(n)=\log_2(1+1/(3m))+R(S(m))$. Hence every $n\in P_j$ with $\operatorname{dist}(R(n),\mathcal S'_j)\ge\eta$ has an odd part that is a multiple of $3$ at most $m_0(\eta)$. These $n$ form a set of density zero, so $\mathcal S_j\subseteq\mathcal S'_j$ as in the proof of Theorem~\ref{thm:B}(a).
+
+\emph{The limit.} Proposition~\ref{prop:windowlaw} holds for $A$, with $h$, $\nu$, $\Omega$ and Corollary~\ref{cor:B-point} replaced by $d_A$, $\nu_A$, $\Omega_A$ and Theorem~\ref{thm:C-local}(c): its proof uses only the point law at $Y=X$ with the constant $K$ and at $Y=(1+\delta)X$ with $K+1$, whose central range contains $I_X$ for large $X$, so that the two sets of good clocks, intersected with $I_X$, leave out $o(\#I_X)$ clocks; the count $\#(A\cap(1,Y))=d_AY+o(Y)$, the identity $c^{\delta,A}_X=c^A_{(1+\delta)X}-c^A_X+O(1)$ for the window counts on $A$, and the linearity of Lemma~\ref{lem:windowkernel} in the measure. With it, the proof of Theorem~\ref{thm:empty}(a) applies to $A=P_j$, with $\nu_{P_j}$ and $\mathcal S_j$ in place of $\nu$ and $\mathcal S$. In the occupied bins, $\{F>0\}=(\mathcal S_j+(0,\lambda))\bmod\aaa$ by the definition of the support. In the empty bins, the $n\in P_j\cap[X,(1+\delta)X)$ with $\operatorname{dist}(R(n),\mathcal S_j)\ge\varepsilon$ have odd parts that are multiples of $3$ at most $m_0(\varepsilon)$, by the support argument, and so occupy at most $m_0(\varepsilon)$ clocks.
+
+(f) $B$ is invariant above $1$ and $d_B=h>0$, so (a)--(c) apply with $\nu_B=\nu$ and $\Omega_B=\Omega$. Under (N), Theorem~\ref{thm:basin}(b) shows that $\Omega$ is not constant, so both constants are positive by (c).
+
+(g) The proofs of (a)--(c) use only the local law on $A$, Lemmas~\ref{lem:B-gauss} and~\ref{lem:B-rotation}, right-continuity of the profile and the irrationality of the period. Theorem~\ref{thm:B-inv} gives the local law for $\tau_{\rm ord}$ on $A$, Lemma~\ref{lem:B-rotation} holds for every period, and Lemma~\ref{lem:B-profile} gives right-continuity. For $A=P_j$ put $\mathsf L=\log_26$. As in Theorem~\ref{thm:maxteeth}(a), $\Omega_{P_j,\mathsf L}(z)=\int\Omega^{\mathsf L}_\infty(z-r)\,d\nu_{P_j}(r)/d_{P_j}$ with $\nu_{P_j}$ carried by $[0,\varepsilon_j]$, so its normalized $L^1$ distance to $\Omega^{\mathsf L}_\infty$ is at most the supremum over $0\le r\le\varepsilon_j$ of that of the translate $\Omega^{\mathsf L}_\infty(\cdot-r)$, which tends to $0$ with $\varepsilon_j$. As $\operatorname{TV}_1$ and $D$ are Lipschitz for this norm, they converge to the values $\frac45$ and $\frac{7-2\sqrt6}5$ of Theorem~\ref{thm:maxteeth}(d).
+\end{proof}
+
+\begin{remark}[Order of limits]\label{rem:C-limits}
+Every statement about $P_j$ takes $X\to\infty$ at fixed $j$ first and then $j\to\infty$. The inner limits exist for (a), (b), (e) and Corollary~\ref{cor:C-explicit}(b); no rate in $j$ is claimed beyond the bound on $\varepsilon_j$. At fixed $j$ the profile $\Omega_{P_j}$ is not $\Omega_\infty$, and Theorem~\ref{thm:maxteeth} brackets the exact limits $D(\Omega_{P_j})$ and $\operatorname{TV}_1(\Omega_{P_j})$ between explicit functions of $\varepsilon_j$ and the constants of $\Omega_\infty$.
+\end{remark}

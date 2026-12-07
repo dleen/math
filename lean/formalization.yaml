@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Catalog of papers in dleen/math with Lean 4 formalizations. Paths are relative to lean/.
+version: "v0.4"
+
+project:
+  name: "dleen/math Lean 4 formalizations"
+  description: "Standalone Mathlib-only Lean 4 formalizations accompanying the manuscripts in dleen/math."
+  authors: ["David Leen"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Factor Complexity of Greedy β-Expansions in Every Algebraic Base and Exact-Overlap Transcendence"
+    authors: ["David Leen"]
+    id: ../preprints/01-algebraic-base-complexity/paper.pdf
+    type: article
+    module: DleenMath.AlgebraicBaseComplexity
+
+  - title: "Multi-Scale Preimage Rigidity on Compact Abelian Groups: Polynomial-Logarithmic Gauges, Diophantine Genericity, Entropy Dimension, and Mahler Boundaries"
+    authors: ["David Leen"]
+    id: ../preprints/02-multiscale-preimage-rigidity/paper.pdf
+    type: article
+    module: DleenMath.MultiScale.MultiScaleDeepBook
+
+  - title: "Exterior-Commutator Independence and Centered-Height Packing in Division Towers"
+    authors: ["David Leen"]
+    id: ../preprints/03-elliptic-division-towers/paper.pdf
+    type: article
+    module: DleenMath.DivisionTowerBook

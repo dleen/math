@@ -1,0 +1,742 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\PP}{\mathcal P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+
+\title{A question of Gao on neighboring Collatz trajectories}
+\author{}
+\date{Draft}
+
+\begin{document}
+\begin{abstract}
+Gao asked whether consecutive positive integers with the same finite
+Collatz height necessarily undergo the same number of halvings before
+reaching one. We answer this question affirmatively. The height here counts
+ordinary steps: an odd step is $n\mapsto 3n+1$, not
+$n\mapsto(3n+1)/2$. The proof separates an arithmetic rigidity argument
+from an analytic estimate. On every trajectory stopped at its first visit
+to one, the product of the odd-step correction factors is less than
+$(10/9)\exp(5/3)<6$. Under a local product cap of six, unequal counts for
+neighboring starts would force a small integer deficit to be a power of
+two. A finite parity comparison with a positive rational then gives a
+contradiction. The product estimate is proved by charging disjoint
+intervals of the actual trajectory and bounding only the residual terms
+by auxiliary binary-word averages. No assumption of universal termination
+or computational premise is used.
+\end{abstract}
+\maketitle
+
+\section{The question and the two main results}
+
+Let $C$ be the ordinary Collatz map on the positive integers,
+\[
+ C(n)=\begin{cases}n/2,&n\text{ even},\\3n+1,&n\text{ odd}.
+ \end{cases}
+\]
+Define the height of $n$ by
+\[
+ h(n)=\min\{j\geq 0:C^j(n)=1\},
+\]
+with $h(n)=\infty$ if the set is empty. When $h(n)<\infty$, write $K(n)$
+for the number of odd inputs among these $h(n)$ steps, and $H(n)$ for
+the number of halvings. Thus
+\begin{equation}\label{eq:ordinary-clock}
+ h(n)=K(n)+H(n).
+\end{equation}
+All three quantities refer to the first visit to one. In particular,
+$h(1)=K(1)=H(1)=0$.
+
+Gao uses this ordinary height and calls the halving count the total
+stopping time \cite[p.~262]{Gao}. At the end of his paper he asks whether
+equality of the heights of $n$ and $n+1$ implies equality of their total
+stopping times \cite[p.~266]{Gao}. He reports verification up to $2^{18}$
+and gives a heuristic based on the relative numbers of the two kinds of
+steps. The issue in making that heuristic exact is the accumulated effect
+of the additive term in $3n+1$.
+
+For a terminating start define the endpoint-excluded correction product
+\begin{equation}\label{eq:product-definition}
+ P(n)=\prod_{\substack{0\leq j<h(n)\\ C^j(n)\ \mathrm{odd}}}
+       \left(1+\frac{1}{3C^j(n)}\right).
+\end{equation}
+The empty product is one. This is also called the residue of $n$ in
+Roosendaal's terminology \cite{Roosendaal}. Related residue estimates and
+a proposed bound below two are discussed by Luo \cite{Luo}. We assume no
+residue conjecture. Our analytic result controls precisely this additive
+correction.
+
+\begin{theorem}[Uniform correction bound]\label{thm:product}
+For every positive integer $n$ with $h(n)<\infty$,
+\[
+ 1\leq P(n)<\frac{10}{9}\exp(5/3)<6.
+\]
+\end{theorem}
+
+\begin{theorem}[Gao's question]\label{thm:gao}
+If $n\geq1$ and $h(n)=h(n+1)<\infty$, then
+\[
+ K(n)=K(n+1),\qquad H(n)=H(n+1).
+\]
+\end{theorem}
+
+Applying the theorem successively shows that a finite consecutive run of
+integers of the same finite height automatically has a constant halving
+count as well.
+
+A preprint of Said Duran \cite{Duran} concerns density-one coalescence of
+consecutive trajectories. In its version~1, dated 27 September 2026,
+Section~7(3) discusses the equal-height question separately and states
+that its fast-meeting argument does not settle the question in general.
+No density-one result is used here: our argument applies to each pair satisfying the finite first-height
+hypothesis.
+
+We first prove the arithmetic implication of a local cap of six, allowing
+explicitly supplied finite paths. We then prove
+Theorem~\ref{thm:product} for first-hit paths. This separation identifies
+where first hitting is essential and keeps the two time conventions
+visible throughout. All logarithms below are natural unless a base is
+shown.
+
+\section{Arithmetic rigidity from a local product cap}
+
+It is useful to compress each odd ordinary step together with its forced
+halving. The resulting shortcut map is
+\[
+ T(n)=\begin{cases}n/2,&n\text{ even},\\(3n+1)/2,&n\text{ odd}.
+ \end{cases}
+\]
+Consider a supplied finite ordinary segment starting at $n$ and ending at
+one. For the moment the endpoint need not be the first visit to one.
+Let $K,H$ be its odd-input and halving counts, and put
+\[
+ P=\prod_{\text{odd inputs }u\text{ before the supplied endpoint}}
+        \left(1+\frac1{3u}\right).
+\]
+If there are earlier visits to one, their odd inputs are included in both
+$K$ and $P$. An odd ordinary step cannot itself end at one, so its forced
+halving is inside the supplied segment. Compression therefore gives a
+shortcut segment of length $H$, containing $K$ odd inputs. Multiplying
+its step ratios gives the exact identities
+\begin{equation}\label{eq:telescope}
+ 2^H=3^K nP,\qquad 2^{H+K}=6^K nP.
+\end{equation}
+In particular, equal ordinary lengths mean equal $H+K$, not necessarily
+equal shortcut lengths $H$.
+
+\subsection{An integer deficit}
+
+\begin{lemma}\label{lem:deficit}
+For a supplied shortcut segment from $n$ to one, of length $H$ with $K$
+odd inputs, set
+\[
+ \Delta(n;H,K)=3^K(n+1)-2^H.
+\]
+If $\Delta(n;H,K)\geq0$, then $\Delta(n;H,K)=2^r$ for an integer
+$0\leq r\leq K$.
+\end{lemma}
+
+\begin{proof}
+Induct on the supplied length $H$. When $H=0$ we have $n=1$, $K=0$, and
+$\Delta=1$. Put $y=T(n)$. If $n$ is odd, the identity
+$3(n+1)=2(y+1)$ gives
+\begin{equation}\label{eq:odd-deficit}
+ \Delta(n;H,K)=2\Delta(y;H-1,K-1).
+\end{equation}
+Nonnegativity passes to the child deficit, and the conclusion follows by
+induction.
+
+If $n$ is even, then
+\begin{equation}\label{eq:even-deficit}
+ \Delta(n;H,K)=2\Delta(y;H-1,K)-3^K.
+\end{equation}
+A nonnegative parent forces a positive child. By induction that child is
+a power of two at most $2^K$. For $K\geq2$, the parent would consequently
+be at most $2^{K+1}-3^K<0$, a contradiction. For $K=0$, the child must be
+one and the parent is one. For $K=1$, the child is one or two; only two
+can give a nonnegative parent, and then the parent is one. This also
+excludes a zero deficit.
+\end{proof}
+
+\subsection{The capped-prefix implication}
+
+\begin{proposition}\label{prop:cap-rigidity}
+Suppose supplied ordinary segments from $n$ and $n+1$ both end at one
+and have the same ordinary length. If both supplied correction products
+are at most six, then the two segments have equal odd-input counts and
+equal halving counts.
+\end{proposition}
+
+\begin{proof}
+Use subscripts $0,1$ for the segments from $n,n+1$. Equal ordinary
+lengths give the integer
+\[
+ d=H_1-H_0=K_0-K_1.
+\]
+By \eqref{eq:telescope},
+\begin{equation}\label{eq:six-quotient}
+ 6^d=\frac{(n+1)P_1}{nP_0}\in(1/6,12],
+\end{equation}
+since $1\leq P_0,P_1\leq6$ and $1<(n+1)/n\leq2$. Hence $d$ is zero
+or one. We must exclude one.
+
+Suppose $d=1$ and write $K=K_0$, $H=H_0$. Then $K\geq1$ and
+\[
+ nP_0=\frac{(n+1)P_1}{6}\leq n+1.
+\]
+Thus the deficit of the lower segment is nonnegative. By
+Lemma~\ref{lem:deficit},
+\[
+ 3^K(n+1)-2^H=2^r\leq2^K
+\]
+for an integer $r\geq0$. Moreover,
+$2^H=3^KnP_0\geq3^K>2^K$, so $H>r$. Factoring out $2^r$ gives
+\begin{equation}\label{eq:cofactor}
+ n+1=2^r a,\qquad 3^K a=2^q+1,\qquad q=H-r\geq1,
+\end{equation}
+where $a$ is a positive odd integer. Removing the upper segment's $r$
+initial halvings leaves a supplied shortcut segment from $a$ to one of
+length $H_1-r=q+1$, with $K_1=K-1$ odd inputs.
+
+We next obtain a lower bound on $q$. Divisibility of $2^q+1$ by three
+makes $q$ odd, and
+\begin{equation}\label{eq:three-valuation}
+ v_3(2^q+1)=1+v_3(q),\qquad q\geq3^{K-1}.
+\end{equation}
+Here $v_3$ denotes the exponent of three in an integer. For completeness,
+if an odd exponent $m$ is not divisible by three, reduction modulo nine
+gives $v_3(2^m+1)=1$. Tripling an odd exponent adds exactly one to the
+valuation: for $x\equiv-1\pmod3$,
+\[
+ x^3+1=(x+1)(x^2-x+1),\qquad
+ x^2-x+1=3(1-3t+3t^2)\quad(x=-1+3t).
+\]
+Removing all factors of three from $q$ proves the valuation identity;
+\eqref{eq:cofactor} then gives the stated lower bound.
+
+Extend $T$ to positive rationals with odd denominator by taking parity
+from the numerator in lowest terms. Follow this map starting at $3^{-K}$,
+but only until its denominator clears. At denominator $3^j$, an even
+numerator $b$ is replaced by $b/2$, while an odd numerator is replaced by
+\[
+ \frac{b+3^{j-1}}2,
+\]
+with the denominator dropping to $3^{j-1}$ in this odd case. For
+$j\geq2$ the new numerator is still coprime to three, so precisely one
+denominator factor is removed at each odd step. At $j=1$ an integer is reached.
+All numerators through this process are positive and at most
+$M=3^{K-1}$: the odd update averages two numbers at most $M$, and the even
+update decreases the numerator. Positivity also ensures that every gap
+of even steps is finite.
+
+Let $t_K$ be the number of steps through the $K$th odd input. The initial
+numerator is odd, so there are only $K-1$ intervening even gaps. For
+$K\geq2$, each has length at most
+$\lfloor\log_2 M\rfloor\leq2K-3$. Consequently
+\begin{equation}\label{eq:clearing-bound}
+ t_K\leq K+(K-1)(2K-3)=2(K-1)^2+1\leq3^{K-1}\leq q.
+\end{equation}
+The middle inequality follows by induction from $2j^2+1\leq3^j$ for
+integers $j\geq0$: the induction difference is $4j(j-1)\geq0$ for
+$j\geq1$, and the cases $j=0,1$ are equalities. For $K=1$, directly
+$t_K=1\leq q$.
+
+Finally, \eqref{eq:cofactor} says
+\[
+ a-3^{-K}=2^q3^{-K}.
+\]
+Compare the integer trajectory from $a$ only with the rational prefix of
+length $t_K$. If their branches agree for the first $j$ steps, their
+difference is
+\[
+ 3^{o_j}\,2^{q-j}\,3^{-K},
+\]
+where $o_j$ is the common odd-input count in those steps. For $j<t_K\leq q$
+this difference has even numerator and odd denominator, so the next
+parities agree. Induction therefore matches all $t_K$ branches. The
+integer prefix contains $K$ odd inputs, contradicting the total of only
+$K-1$ in its supplied $(q+1)$-step segment. The rational trajectory is
+never continued beyond denominator clearing.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gao}, assuming
+Theorem~\ref{thm:product}]
+Take the supplied segments to be the two first-hit ordinary paths.
+Their products are less than six by Theorem~\ref{thm:product}, and their
+ordinary lengths agree by hypothesis. Proposition~\ref{prop:cap-rigidity}
+applies.
+\end{proof}
+
+\section{Charging reciprocal mass on a first-hit path}
+
+We now prove the analytic bound. The main estimate concerns odd inputs
+not divisible by three, which we call odd ternary units.
+
+\begin{lemma}\label{lem:reciprocal}
+Let $n>1$ be an odd ternary unit whose trajectory reaches one. Along its
+first-hit path, put
+\[
+ S=\sum_{\text{odd inputs }u\text{ before first }1}\frac1u.
+\]
+Then $S<5$.
+\end{lemma}
+
+The proof occupies this section and the next two. Fix such a start, and
+write its shortcut first-hit path as
+$x_0=n,\ldots,x_\tau=1$. All its values are ternary units. Its preterminal
+values are distinct, since a repetition before the first visit to one
+would preclude that visit. In particular, its odd inputs are distinct
+integers at least five. Every sum over this path is finite.
+
+\subsection{A size clock and disjoint actual image intervals}
+
+Define the integer clock
+\[
+ b_i=i+\left\lfloor\log_2(x_i/9)\right\rfloor.
+\]
+An even step leaves this clock unchanged, while an odd step advances it
+by one or two. Also $b_\tau=\tau-4$.
+For an odd source $u=x_i\geq18$, let
+\[
+ k=\left\lfloor\log_2(u/9)\right\rfloor\geq1.
+\]
+The integer times in $[b_i,b_{i+1})$ form its charged image interval.
+These intervals are pairwise disjoint because the clock is
+nondecreasing. They are genuine preterminal image times:
+$b_i=i+k\geq0$ and $b_{i+1}\leq b_\tau<\tau$.
+
+There are two bands:
+\begin{align*}
+ 9\cdot2^k\leq u<12\cdot2^k &: \quad
+       \text{one image }v=T^k(u)>27,\\
+ 12\cdot2^k\leq u<18\cdot2^k &: \quad
+       \text{two images }v=T^k(u)>36,\ T(v)>18.
+\end{align*}
+To see the split, the first odd step has
+$T(u)=(3u+1)/2$, and its logarithmic size index is $k$ in the lower band
+and $k+1$ in the upper band. At the lower band's upper boundary,
+integrality gives $u\leq12\cdot2^k-1$, so the positive affine term does
+not cross that boundary. The image bounds follow because the first step
+is greater than $3u/2$ and each later step decreases a positive value by
+at most a factor of two.
+
+Let $I(u)$ be the reciprocal mass of the charged interval. In the lower
+band $I(u)=1/v$. In the upper band an even $v$ gives $I(u)=3/v$, whereas
+an odd $v\geq5$ gives
+\[
+ I(u)=\frac1v+\frac1{T(v)}\geq\frac{13}{8v},
+ \qquad 1+\frac{2v}{3v+1}\geq\frac{13}{8}.
+\]
+All charged values exceed eighteen. If $W_{18}$ denotes the reciprocal
+mass of actual preterminal states at least eighteen, disjointness gives
+\begin{equation}\label{eq:image-budget}
+ \sum_{\text{selected sources }u} I(u)\leq W_{18}.
+\end{equation}
+We will pay one quarter of each interval's mass, and bound the remaining
+source mass separately.
+
+\subsection{Paying the affine intercept}
+
+For a length-$k$ parity word containing $r$ odd inputs,
+\begin{equation}\label{eq:affine-word}
+ T^k(u)=au+A,\qquad a=3^r2^{-k},\qquad
+ 0\leq A\leq(3/2)^r-1.
+\end{equation}
+Indeed, exchanging an odd step followed by an even step for an even
+step followed by an odd step changes the two-step affine map from
+$3x/4+1/4$ to $3x/4+1/2$. Subsequent affine maps preserve this increase.
+Moving the odd positions to the last $r$ places therefore maximizes the
+intercept and gives the indicated geometric sum. Parity words of length
+$k$ correspond bijectively to residues modulo $2^k$. Inductively, the two lifts of one residue modulo
+$2^j$ have the same first $j$ parities, and their $j$th iterates differ
+by the odd integer $3^r$, so their next parity bits are opposite.
+
+A source word starts odd, so $r\geq1$. For its residue $s$ modulo $2^k$,
+write the shell sources as
+\[
+ u=2^k(q+\alpha),\qquad q=9,\ldots,17,\qquad
+ \alpha=s/2^k\in[0,1).
+\]
+By \eqref{eq:affine-word}, $v=au(1+\epsilon)$ with
+\begin{equation}\label{eq:epsilon}
+ 0\leq\epsilon\leq
+       \frac{2^{-r}-3^{-r}}{q+\alpha}.
+\end{equation}
+For $g(t)=(1-t)_+$ and $\epsilon\geq0$,
+\begin{equation}\label{eq:soft-error}
+ g\bigl(t/(1+\epsilon)\bigr)\leq g(t)+\epsilon
+ \quad(t\geq0).
+\end{equation}
+For $t\leq1$ the difference is at most $\epsilon/(1+\epsilon)$;
+for $1<t<1+\epsilon$ the same bound holds, and for larger $t$ both
+positive parts vanish.
+
+Use the credit $\beta=1$ in the lower band, $\beta=13/8$ for an odd upper
+image, and $\beta=3$ for an even upper image. Since $I(u)\geq\beta/v$,
+the elementary inequality
+$1/u\leq I(u)/4+(1/u-I(u)/4)_+$ and
+\eqref{eq:soft-error} show that the residual is at most
+\begin{equation}\label{eq:residual}
+ \frac1u\pos{1-\frac{\beta}{4a}}
+ +2^{-k}\frac{2^{-r}-3^{-r}}{(q+\alpha)^2}.
+\end{equation}
+The second term explicitly pays for the positive affine intercept. Its
+negative $3^{-r}$ contribution will be retained.
+
+There are $\binom{k-1}{r-1}$ words starting odd and containing $r$ odd
+bits. Hence
+\begin{align}
+ \sum_{k\geq1}2^{-k}
+       \sum_{\text{words starting odd}}(2^{-r}-3^{-r})
+ &=\sum_{j\geq0}\left\{\frac14(3/4)^j-
+                              \frac16(2/3)^j\right\}
+   =\frac12.\label{eq:tax-words}
+\end{align}
+Enlarge only this nonnegative error to all nine cofactors and use
+$(q+\alpha)^{-2}\leq q^{-2}$. The total affine tax is less than
+\begin{equation}\label{eq:tax}
+ \frac12\sum_{q=9}^{17}q^{-2}
+ <\frac12\int_8^{17}x^{-2}\,dx
+ =\frac9{272}<\frac1{30}.
+\end{equation}
+
+\subsection{Keeping unit phase and image parity together}
+
+For the first term in \eqref{eq:residual}, enlarge the distinct actual
+sources to all odd ternary-unit sources in the shell, and use
+$(q+\alpha)^{-1}\leq q^{-1}$. This enlarges only a nonnegative residual
+sum, not the image mass in \eqref{eq:image-budget}.
+
+For a fixed word,
+\[
+ T^k(2^kq+s)=3^rq+T^k(s).
+\]
+Thus image parity alternates with $q$, while exactly one class of $q$
+modulo three is excluded by the condition $3\nmid u$. These are six
+joint possibilities. Image parity cannot be maximized independently of
+the excluded unit phase.
+
+One common phase dominates all ordered weights needed here. Its masses
+are
+\begin{equation}\label{eq:phase-masses}
+ D_1=\frac19+\frac1{10}=\frac{19}{90},\quad
+ D_o=\frac1{12}+\frac1{16}=\frac7{48},\quad
+ D_e=\frac1{13}+\frac1{15}=\frac{28}{195}.
+\end{equation}
+It excludes $11,14,17$ and assigns odd images to the even upper-band
+cofactors $12,16$. To verify the dominance, consider three cumulative
+masses: the lower-band mass, that mass plus the odd-image upper-band
+mass, and the total mass. The displayed phase maximizes the first and
+third: it deletes the smallest reciprocal in each consecutive triple.
+For the middle mass, exclusion of $0$ modulo three gives lower-band
+cofactors $10,11$, and either upper-band parity mass is smaller than
+$D_o$. Exclusion of $1$ modulo three gives lower-band cofactors $9,11$;
+its larger upper-band parity mass comes from $12,14$. The difference
+between our middle mass and this last competitor is
+\[
+ \left(\frac1{10}-\frac1{11}\right)
+ -\left(\frac1{14}-\frac1{16}\right)
+ =\frac1{110}-\frac1{112}>0.
+\]
+For exclusion of $2$ modulo three, $D_o>D_e$, so the stated orientation
+is the worse one. This covers all six phases.
+
+More explicitly, if $L,O,E$ are the three masses of any phase and
+$f_1\geq f_o\geq f_e\geq0$, then
+\[
+ f_1L+f_oO+f_eE
+ =f_e(L+O+E)+(f_o-f_e)(L+O)+(f_1-f_o)L.
+\]
+The cumulative comparisons therefore bound this by
+$f_1D_1+f_oD_o+f_eD_e$. In \eqref{eq:residual} the weights are
+\[
+ f_1=g(1/(4a)),\qquad f_o=g(13/(32a)),\qquad f_e=g(3/(4a)),
+\]
+and have precisely this order. The common phase bound is established
+before any averaging over words.
+
+\section{A potential for the residual word sum}
+
+Define the formal binary-word operator
+\[
+ \PP f(t)=\tfrac12 f(t/2)+\tfrac12 f(3t/2),\qquad
+ d=\tfrac12\log(4/3).
+\]
+We derive a potential rather than assume a bound on its word sum. The
+identities
+\[
+ (I-\PP)t=0,\qquad (I-\PP)\log t=d,\qquad
+ (I-\PP)t^{-1}=-\frac1{3t}
+\]
+show that
+\[
+ F(t)=\log\bigl(t/(6d)\bigr)+\frac{3d}{t}
+\]
+solves $(I-\PP)F=d(1-1/t)$. Its inflection point is $6d<1$, since
+$3\log(4/3)<1$, and its tangent there passes through the origin.
+Replace the convex part below that point by this tangent:
+\[
+ \Phi(t)=\begin{cases}
+ t/(12d),&0<t\leq6d,\\
+ \log\bigl(t/(6d)\bigr)+3d/t,&t\geq6d.
+ \end{cases}
+\]
+The values and first derivatives match. The resulting function is
+nonnegative and concave, and $\Phi\leq F$ everywhere. For $t\geq1$ the
+parent value is unchanged and the child values have only decreased, so
+$(I-\PP)\Phi(t)\geq d(1-1/t)$. For $t<1$, concavity and the mean-one
+identity $\tfrac12(t/2)+\tfrac12(3t/2)=t$ give nonnegative drift. Thus
+\begin{equation}\label{eq:potential-drift}
+ (I-\PP)\Phi(t)\geq d\pos{1-1/t}.
+\end{equation}
+
+Set $A_0=3/2$ and multiply successively by $1/2$ or $3/2$, with equal
+binary counting weights. For any $z>0$, finite telescoping of
+\eqref{eq:potential-drift} gives
+\[
+ d\sum_{j=0}^{N-1}\EE\pos{1-z/A_j}
+ \leq\Phi\bigl((3/2)/z\bigr)-\EE\Phi(A_N/z)
+ \leq\Phi\bigl((3/2)/z\bigr).
+\]
+Here $\EE$ means the exact average over the $2^j$ formal words of length
+$j$. Increasing the finite partial sums yields
+\begin{equation}\label{eq:word-occupation}
+ \sum_{j\geq0}\EE\pos{1-z/A_j}
+ \leq\frac{\Phi((3/2)/z)}{d}.
+\end{equation}
+This auxiliary binary law is not a distributional assertion about actual
+Collatz trajectories.
+
+For words starting odd, $a=3^r2^{-k}$ has the formal distribution of
+$A_{k-1}$. The source factor $2^{-k}$ leaves a factor $1/2$ after
+averaging the remaining $k-1$ bits. Applying
+\eqref{eq:word-occupation} to the three phase masses bounds the main
+residual by
+\begin{equation}\label{eq:B0}
+ B_0\leq
+ \frac{D_1\Phi(6)+D_o\Phi(48/13)+D_e\Phi(2)}{2d}.
+\end{equation}
+Let $B$ denote the bound obtained by adding the affine tax
+\eqref{eq:tax}. We next give elementary rational estimates sufficient for
+$B<20/7$.
+
+\subsection{An explicit scalar estimate}
+
+The positive series
+\begin{equation}\label{eq:log-series}
+ \log\frac{1+x}{1-x}=2\sum_{j\geq0}\frac{x^{2j+1}}{2j+1}
+ \quad(0<x<1)
+\end{equation}
+has tail after degree $2N-1$ at most
+$2x^{2N+1}/((2N+1)(1-x^2))$. In particular,
+\begin{equation}\label{eq:log-bounds}
+ d>\frac17+\frac1{3\cdot7^3}=\frac{148}{1029},\qquad
+ \log2<\frac{1123}{1620}<\frac{25}{36},\qquad
+ \log3>1+\frac1{12}+\frac1{80}=\frac{263}{240}.
+\end{equation}
+Use $x=1/7$ for the first inequality, $x=1/3$ with two terms and the
+stated tail for the second, and $x=1/2$ with three terms for the third.
+It follows also that $1/(2d)<87/25$.
+
+All three arguments in \eqref{eq:B0} exceed $1>6d$. The logarithmic
+parts of their potential values satisfy Table~\ref{tab:logs}.
+\begin{table}[ht]
+\centering
+\caption{Bounds for the logarithmic part of the potential.}
+\label{tab:logs}
+\begin{tabular}{@{}cll@{}}
+\toprule
+$t$ & Bound for $t/(6d)$ & Bound for $\log(t/(6d))$\\
+\midrule
+$6$ & $<7$ & $<39/20$\\
+$48/13$ & $<2058/481<30/7$ & $<92/63$\\
+$2$ & $<343/148<7/3$ & $<107/126$\\
+\bottomrule
+\end{tabular}
+\end{table}
+Here the first row uses
+\[
+ \log7=3\log2-\log(8/7)
+ <\frac{25}{12}-\frac2{15}=\frac{39}{20},
+\]
+since \eqref{eq:log-series} gives $\log(8/7)>2/15$.
+For the second row,
+\[
+ \log(30/7)=2\log2+\log(15/14)
+ <\frac{25}{18}+\frac1{14}=\frac{92}{63}.
+\]
+For the third row, the full geometric majorant of
+\eqref{eq:log-series} at $x=1/13$ gives $\log(7/6)<13/84$, whence
+\[
+ \log(7/3)<\frac{25}{36}+\frac{13}{84}=\frac{107}{126}.
+\]
+
+The weighted logarithmic terms therefore have sum less than
+\[
+ D_1\frac{39}{20}+D_o\frac{92}{63}+D_e\frac{107}{126}
+ =\frac{247}{600}+\frac{23}{108}+\frac{214}{1755}
+ =\frac{52409}{70200}<\frac{56}{75}.
+\]
+The reciprocal terms, after division by $2d$, contribute
+\begin{align*}
+ \frac32\left(\frac{D_1}{6}+\frac{D_o}{48/13}+\frac{D_e}{2}\right)
+ &=\frac{19}{360}+\frac{91}{1536}+\frac7{65}\\
+ &<\frac{19}{360}+\frac3{50}+\frac{13}{120}
+ =\frac{199}{900}<\frac29.
+\end{align*}
+Including \eqref{eq:tax}, we obtain
+\begin{equation}\label{eq:B-bound}
+ B<\frac{87}{25}\frac{56}{75}+\frac29+\frac1{30}
+  =\frac{32107}{11250}<\frac{20}{7},
+\end{equation}
+where the last comparison is
+$7\cdot32107=224749<225000=20\cdot11250$.
+
+\section{Closing the finite-path budget}
+
+\begin{proof}[Completion of the proof of Lemma~\ref{lem:reciprocal}]
+Let $W$ be the reciprocal sum over all preterminal shortcut states of
+our fixed first-hit path. Write its successive odd inputs as
+$u_0=n,\ldots,u_{m-1}$, set $u_m=1$, and put
+\[
+ 3u_j+1=2^{a_j}u_{j+1}.
+\]
+The intermediate even states after $u_j$ have reciprocal sum
+$1/u_{j+1}-2/(3u_j+1)$. Summing gives the exact same-path identity
+\begin{equation}\label{eq:W-identity}
+ W=\frac43S+1-\frac1n
+      +\frac23\sum_{j=0}^{m-1}\frac1{u_j(3u_j+1)}.
+\end{equation}
+Since the odd inputs are distinct and at least five, their square
+reciprocals sum to at most
+\[
+ \sum_{j=0}^{m-1}u_j^{-2}
+ \leq\frac1{25}+\frac12\int_5^\infty x^{-2}\,dx
+ =\frac7{50}.
+\]
+The last odd input $r>1$ satisfies $3r+1=2^a$. Reduction modulo three
+makes $a$ even, and $r\geq5$ gives $a\geq4$. Hence $8,4,2$ are mandatory
+final even values of this shortcut path.
+
+Let $S_{<18}$ be the reciprocal sum over odd inputs below eighteen.
+Removing those states and the three mandatory even values from
+\eqref{eq:W-identity}, and using $3u+1>3u$, gives
+\begin{equation}\label{eq:W18}
+ W_{18}\leq\frac43S-S_{<18}+C,
+ \qquad C=\frac18+\frac7{225}=\frac{281}{1800}.
+\end{equation}
+The only possible odd ternary units below eighteen are
+$5,7,11,13,17$. Distinctness alone therefore gives
+\begin{equation}\label{eq:head}
+ S_{<18}\leq\frac15+\frac17+\frac1{11}+\frac1{13}+\frac1{17}
+ <\frac47.
+\end{equation}
+No individual trajectory of any of these five integers has been used.
+
+Summing the residual bound \eqref{eq:residual} on our finite path and
+using \eqref{eq:image-budget} yields
+\[
+ S\leq S_{<18}+\frac14W_{18}+B
+ \leq\frac13S+\frac34S_{<18}+\frac C4+B.
+\]
+Now $C/4<1/25$, and \eqref{eq:head} and \eqref{eq:B-bound} imply
+\[
+ S<\frac13S+\frac37+\frac1{25}+\frac{20}{7}.
+\]
+Subtracting the finite quantity $S/3$ proves
+\[
+ S<\frac{873}{175}<5.
+\]
+There is no appeal to a preexisting uniform supremum over trajectories.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:product}]
+Initial halvings make no contribution to $P(n)$. There is at most one odd
+input divisible by three: if it occurs, it is the first odd input, since
+every odd step produces a ternary unit and halvings preserve that
+property. Its correction factor is at most $1+1/9=10/9$.
+
+The remaining odd inputs form a unit tail of the first-hit path. If
+nonempty, this tail begins at an odd ternary unit greater than one and
+Lemma~\ref{lem:reciprocal} applies. If it is empty, its reciprocal sum is
+zero. Thus, using $\log(1+x)<x$ for $x>0$, the product of all unit
+corrections is less than $\exp(5/3)$. Powers of two have empty correction
+product one. In all cases,
+\[
+ 1\leq P(n)<\frac{10}{9}\exp(5/3).
+\]
+To verify that the last bound is less than six, the geometric majorant
+in \eqref{eq:log-series} at $x=1/9$ gives $\log(5/4)<9/40$. Hence
+\eqref{eq:log-bounds} implies
+\[
+ \log(27/5)=3\log3-2\log2-\log(5/4)
+ >3\frac{263}{240}-2\frac{25}{36}-\frac9{40}
+ =\frac{241}{144}>\frac53.
+\]
+Therefore $\exp(5/3)<27/5$, as required. Together with
+Proposition~\ref{prop:cap-rigidity}, this also completes the proof of
+Theorem~\ref{thm:gao}.
+\end{proof}
+
+\section{Scope}
+
+The first-hit condition supplies distinctness, the static odd-unit head,
+and the mandatory terminal even mass in the analytic argument. The
+arithmetic proposition has a different domain: it allows supplied
+segments with earlier visits to one, provided both products and both
+counts are taken over those entire segments and both products are at
+most six. The uniform bound of Theorem~\ref{thm:product} is not asserted
+for such extended segments. In particular, the proposition does not say
+that arbitrary later common endpoints force equal counts.
+
+Every analytic charge used actual image times on a single finite path;
+only the nonnegative residual source sums were enlarged. The auxiliary
+binary averages entered after the joint unit-phase and image-parity
+comparison and after explicit payment of the affine intercept. They
+impose no random-parity hypothesis on the Collatz map. The conclusions
+are conditional on the stated starts reaching one and do not assert
+universal termination.
+
+\subsection*{AI assistance}
+Large language models assisted in the development and exposition of the
+argument and in preparing this draft.
+
+\begin{thebibliography}{9}
+\bibitem{Gao}
+Guo-Gang Gao,
+\emph{On consecutive numbers of the same height in the Collatz problem},
+Discrete Mathematics \textbf{112} (1993), 261--267.
+\href{https://doi.org/10.1016/0012-365X(93)90240-T}
+     {doi:10.1016/0012-365X(93)90240-T}.
+
+\bibitem{Duran}
+Omar Javier Said Duran,
+\emph{Consecutive integers coalesce with density one under the Collatz map:
+a formally verified proof of a conjecture of Gao},
+preprint, Zenodo, version~1, 27 September 2026.
+\href{https://doi.org/10.5281/zenodo.23003524}
+     {doi:10.5281/zenodo.23003524}.
+
+\bibitem{Roosendaal}
+Eric Roosendaal,
+\emph{On the $3x+1$ problem},
+\url{http://www.ericr.nl/wondrous/index.html},
+website, snapshot dated 28 September 2026.
+
+\bibitem{Luo}
+Youchun Luo,
+\emph{Iteration Steps of $3x+1$ Problem},
+preprint, \href{https://arxiv.org/abs/2506.23070v3}
+                  {arXiv:2506.23070v3}.
+\end{thebibliography}
+\end{document}

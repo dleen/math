@@ -1,0 +1,525 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage{xurl}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Joint laws and local synchronization for Collatz minima and arrival times},pdfauthor={David Leen}}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\PX}{\Prob_X}
+\newcommand{\EX}{\E_X}
+\newcommand{\diag}{\operatorname{Diag}}
+\title[Joint Collatz laws and synchronization]{Joint laws and local synchronization for Collatz minima and arrival times}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{October 2026}
+\subjclass[2020]{11B83, 11K38, 37A44, 60F05}
+\keywords{Collatz problem, orbit minimum, arrival time, coalescence, natural density, residue classes}
+\begin{document}
+\begin{abstract}
+Let $m(n)$ be the least value on the ordinary Collatz orbit of $n$, and let $\tau(n)$ be its first-attainment time. We prove a spatial transfer theorem for the entire discrete pair $(m(n),\tau(n))$. From uniform pair coalescence and a limiting minimum law, its empirical distribution becomes independent of the starting residue modulo every prescribed $q_X$ with $\log q_X=o(\log X)$. Simultaneously, almost every block of $L_X+1$ consecutive starts has identical minima and exact first-attainment times when $L_X=o(\sqrt{\log X})$. The proof combines merger before a truncated minimum with an elementary random-translation coupling, avoiding a loss proportional to the modulus. Composing this transfer with the Gaussian law of the time to the minimum gives joint asymptotic independence of the minimum, the normalized clock and the residue, uniformly in the clock threshold and in aggregate over all minima and residues. The Gaussian block limit is diagonal. We also prove weighted versions and an explicit spatial rate from a uniform minimum-tail bound. The transfer proofs are given in full. The pair-coalescence estimate, the minimum law, the Gaussian law and the minimum tail are theorems of companion papers, imported with their precise statements, and the deterministic transfer interfaces are kernel-checked. The same transfer gives growing-modulus laws for every label preserved by early merger, including the first hitting time of every fixed target.
+\end{abstract}
+\maketitle
+\begingroup\small
+\tableofcontents
+\endgroup
+
+\section{Introduction and main results}\label{sec:intro}
+The statistical study of Collatz trajectories asks how low a typical orbit descends, how long that descent takes, and how the answers vary with the starting integer. These questions involve different structures. Minimum laws concern the eventual orbit; arrival times retain the clock; residue classes constrain the initial arithmetic data. Separate statements about pairs of these observables do not establish a joint product law.
+
+This paper supplies that joint transfer. The decisive observation is that merger at the same ordinary time, before either orbit reaches a small minimum, preserves both the minimum and its first-attainment time. One exceptional set then controls every possible clock value. A random translation over one residue period makes the residue uniform, while the uniform dependence of the coalescence estimate on the translation keeps the error small for subpolynomial moduli.
+
+\subsection{Conventions}
+Write $\N=\{0,1,2,\ldots\}$ and extend the ordinary Collatz map to $0$ by
+\[
+ C(n)=\begin{cases}n/2,&n\text{ even},\\3n+1,&n\text{ odd}.\end{cases}
+\]
+For every $n\in\N$ define
+\[
+ m(n)=\min_{j\ge0}C^j(n),\qquad
+ \tau(n)=\min\{j\ge0:C^j(n)=m(n)\},\qquad F(n)=(m(n),\tau(n)).
+\]
+These quantities are finite: every nonempty subset of $\N$ has an attained least element. Their definitions require neither eventual periodicity nor convergence to $1$.
+
+For an integer $X\ge1$, $N$ is uniform on $\{0,\ldots,X-1\}$, and $\PX$, $\EX$, and $\law_X$ refer to this sampling. Removing the single start $0$ does not change the limiting statements. All unmarked logarithms are natural. For discrete signed measures, $\norm{\nu}_1$ is the sum of the absolute masses; for probability measures it is twice their total variation distance. Let $U_q$ be the uniform law on $\{0,\ldots,q-1\}$.
+
+Put $\lambda_X=\law_X(F(N))$. For $L\ge0$, $\diag_L\lambda_X$ is the law of the constant vector $(F(N),\ldots,F(N))$ with $L+1$ coordinates. Define
+\[
+ \eta_{X,L,q}=\law_X\bigl(F(N),F(N+1),\ldots,F(N+L),N\bmod q\bigr).
+\]
+Starts in the block may exceed $X-1$; the anchor $N$ alone is sampled below $X$.
+
+\subsection{Spatial independence and exact synchronization}
+We use two theorems from companion papers: the uniform pair-coalescence estimate \textup{(P)} of~\cite{PairSource} and the minimum law \textup{(M)} of~\cite{MinimumSource}, stated precisely in Section~\ref{sec:inputs}. They are the only inputs to the following theorem.
+
+\begin{theorem}[Marked spatial law]\label{thm:spatial}
+For every prescribed pair of integer schedules $q_X\ge1$ and $L_X\ge0$ such that
+\begin{equation}\label{eq:range}
+ \log q_X=o(\log X),\qquad L_X=o(\sqrt{\log X}),
+\end{equation}
+we have
+\begin{equation}\label{eq:spatial}
+ \norm{\eta_{X,L_X,q_X}-(\diag_{L_X}\lambda_X)\otimes U_{q_X}}_1\longrightarrow0.
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:sync}
+ \PX\{F(N+j)=F(N)\text{ for all }0\le j\le L_X\}\longrightarrow1.
+\end{equation}
+The proof uses only \textup{(P)} and \textup{(M)}; no Gaussian input or uniform finite-sample minimum-tail estimate is required.
+\end{theorem}
+
+The reference law in \eqref{eq:spatial} is the \emph{empirical} marked law. We do not assert that the unnormalized clock has a limiting probability law on $\N$. The theorem controls every event in the countable mark space, including events whose clock restrictions vary with $X$.
+
+The two restrictions in \eqref{eq:range} are separate; no product condition involving $q_XL_X$ is imposed. For example,
+\[
+ q_X=\lfloor\exp(\sqrt{\log X})\rfloor,\qquad
+ L_X=\lfloor(\log X)^{1/3}\rfloor
+\]
+are admissible for large $X$. The theorem does not assert equality at every member of a subpolynomial-length block. That stronger block quantifier is not supplied by averaging offset errors.
+
+\subsection{The joint Gaussian law}
+Let $p=(p_r)_{r\ge0}$ be the minimum law of \textup{(M)}, and write $\Phi$ for the standard normal distribution function. Set
+\begin{equation}\label{eq:constants}
+ c=\frac{3}{\log(4/3)},\qquad
+ \sigma^2=\frac{2(\log6)^2}{(\log(4/3))^3},\qquad
+ Z(n)=\frac{\tau(n)-c\log n}{\sigma\sqrt{\log n}}\quad(n\ge2),
+\end{equation}
+with $Z(0)=Z(1)=0$. These constants count \emph{ordinary} Collatz steps.
+
+\begin{theorem}[Joint minimum, clock and residue law]\label{thm:joint}
+If $\log q_X=o(\log X)$, then
+\begin{equation}\label{eq:joint}
+ \sup_{t\in\R}\sum_{r\ge0}\sum_{a=0}^{q_X-1}
+ \left|\PX\{m(N)=r,Z(N)\le t,N\bmod q_X=a\}
+             -\frac{p_r\Phi(t)}{q_X}\right|\longrightarrow0.
+\end{equation}
+In particular, for each fixed $q\ge1$, $a<q$, $r\ge0$ and $t\in\R$, the set of positive integers satisfying these three conditions has natural density $p_r\Phi(t)/q$.
+\end{theorem}
+
+The proof combines Theorem~\ref{thm:spatial} with the Gaussian law \textup{(G)} of~\cite{MinimumSource}, stated in Section~\ref{sec:inputs}. Thus the residue is independent of the \emph{pair} consisting of minimum and normalized clock, and that pair has the product limit given by \textup{(G)}. For growing $q_X$, \eqref{eq:joint} is an aggregate absolute estimate. It is not a relative error estimate in every cell of mass $p_r/q_X$.
+
+\begin{theorem}[Diagonal Gaussian block law]\label{thm:block}
+Under the schedules \eqref{eq:range}, put $L=L_X$, $q=q_X$, and
+\[
+ H_X(\boldsymbol r,a;\boldsymbol t)=
+ \PX\{m(N+j)=r_j,\ Z(N+j)\le t_j\ (0\le j\le L),\ N\bmod q=a\}.
+\]
+Then
+\begin{equation}\label{eq:block}
+ \sup_{\boldsymbol t\in\R^{L+1}}
+ \sum_{\boldsymbol r\in\N^{L+1}}\sum_{a=0}^{q-1}
+ \left|H_X(\boldsymbol r,a;\boldsymbol t)
+ -\ind_{\{r_0=\cdots=r_L\}}\frac{p_{r_0}\Phi(\min_jt_j)}q\right|
+ \longrightarrow0.
+\end{equation}
+\end{theorem}
+
+The clocks within the block share one Gaussian limit. They are not mutually independent. For example, two equal thresholds $t$ give $\Phi(t)$, rather than $\Phi(t)^2$.
+
+\subsection{Relation to earlier work}
+Terras~\cite{Terras1976} established almost-all finite stopping time. Korec~\cite{Korec1994} proved natural-density-one descent below $n^\theta$ for every $\theta>\log_4 3$. Tao~\cite[Theorem 1.3]{Tao2022} proved that the orbit minimum is below every prescribed function tending to infinity for logarithmic-density-almost every starting integer. Those theorems concern descent depth; the results here concern the distribution of the attained minimum, its first-attainment clock, and their joint arithmetic statistics.
+
+Gao~\cite{Gao1993} studied synchronized consecutive trajectories, and conjectured their density-one coalescence; Said Duran~\cite{Duran2026} gave the first public proof of that conjecture. The companion paper~\cite{PairSource} supplies the uniform offset estimate and its realization at the same ordinary time. Our use of that input differs from transferring a later small witness: we preserve the \emph{first time of the actual minimum}, without requiring the merger value to be a record low. The companion paper~\cite{MinimumSource} already gives the minimum law, its independence from every fixed residue \cite[Theorem~3]{MinimumSource}, and the joint Gaussian law of the minimum and the normalized clock \cite[Corollary~1.1]{MinimumSource}. The present contribution connects these results, retains every raw clock value, and permits subpolynomial moduli. An overview of the series of papers is~\cite{Umbrella}.
+
+Probabilistic models of Collatz dynamics predict Gaussian clock behavior; see Kontorovich and Lagarias~\cite{KontorovichLagarias2009}. A theorem about such a model does not by itself give an arrival law for the actual integers. Here that passage is the theorem \textup{(G)} of~\cite{MinimumSource}, not an assumption from a model. Standard tightness, continuous-limit distribution-function arguments, and uniform integrability are used in the transfer; see also Durrett~\cite{Durrett2019}.
+
+There are also actual-integer limit and clock results with different observables. Kontorovich and Sinai~\cite{KontorovichSinai2002} study normalized logarithmic paths at prescribed depth, rather than the first hitting of the eventual minimum. Applegate and Lagarias~\cite{ApplegateLagarias2003} give lower bounds for the total stopping time of infinitely many convergent starts, rather than a distribution law. Inselmann~\cite{Inselmann2024Approximation} proves trajectory envelopes and lower stopping-time estimates, and an average stopping-time law under an additional uniform logarithmic bound. These distinctions explain why the imported arrival theorem is a separate analytic ingredient. None of those statements is silently used as \textup{(G)}.
+
+This paper does not claim a new historical-priority comparison across all Collatz literature, or a direct strengthening of Tao's published theorem. Its new modulus range and exact marked synchronization are compared with their specific companion results. The analytic work establishing the imported inputs retains its own attribution and verification scope.
+
+\section{Inputs and dependency structure}\label{sec:inputs}
+We state precisely the interfaces used below. The transfer proofs do not need the full strength of the companion theorems.
+
+\subsection*{(P): uniform pair coalescence}
+For each integer offset $d\ge0$ and integer horizon $h\ge1$, there is a set $A_{d,h}\subseteq\N$, determined by residues modulo $2^h$, such that:
+\begin{enumerate}
+\item if $n\in A_{d,h}$, then $C^k(n)=C^k(n+d)$ for some common ordinary time $k\le2h$;
+\item the proportion $s_d(h)$ of residues outside $A_{d,h}$ satisfies, for an absolute $K$,
+\begin{equation}\label{eq:pair}
+ s_d(h)\le K\sqrt{\frac{1+\log(1+d)}h}.
+\end{equation}
+\end{enumerate}
+In~\cite{PairSource}, $A_{d,h}$ is absorption by binary horizon $h$ in the canonical pair process. Exact binary cylinders \cite[Lemma~2.1]{PairSource} supply its periodic counting law; clock realization \cite[Lemma~2.2]{PairSource} supplies the common ordinary time; and \eqref{eq:pair} is \cite[Theorem~1.5]{PairSource}. The dependence on $d$ in \eqref{eq:pair} is uniform. A collection of qualitative theorems for individually fixed offsets would not suffice here. For the assurance of \textup{(P)} see Appendix~\ref{app:assurance}.
+
+\subsection*{(M): a probability law for the minimum}
+There is a probability vector $p=(p_r)_{r\ge0}$ such that
+\begin{equation}\label{eq:M}
+ \PX\{m(N)=r\}\longrightarrow p_r\quad\text{for every }r,
+ \qquad \sum_{r\ge0}p_r=1.
+\end{equation}
+Since only $0$ has minimum $0$, $p_0=0$. This is \cite[Corollary~3.8]{MinimumSource}, which proves more, including the tail bounds used below, but coordinate convergence and conservation of mass are enough here. In particular,
+\begin{equation}\label{eq:tight-min}
+ \lim_{R\to\infty}\limsup_{X\to\infty}\PX\{m(N)>R\}=0.
+\end{equation}
+This is tightness of the empirical minimum laws, not an asserted finite-$X$ tail rate.
+
+\subsection*{(G): the Gaussian arrival law}
+With the constants in \eqref{eq:constants}, for every fixed $r$ and $t$,
+\begin{equation}\label{eq:G}
+ \PX\{m(N)=r,Z(N)\le t\}\longrightarrow p_r\Phi(t).
+\end{equation}
+This is \cite[Corollary~1.1]{MinimumSource} for the ordinary clock, in the form stated in \cite[Remark~7.6]{MinimumSource}. There the first ordinary time at which $C^k(n)=m(n)$ is our $\tau(n)$, and the centring and variance per $\log n$ are $3/\log(4/3)$ and $2(\log6)^2/(\log(4/3))^3$, the constants \eqref{eq:constants}. The sampling there is uniform on $[2,X]$, which changes the probabilities in \eqref{eq:G} by $O(1/X)$.
+
+All Gaussian statements in Sections~\ref{sec:intro}--\ref{sec:gaussian} are implications from \eqref{eq:G}. This paper supplies no new proof of \textup{(G)}. The spatial theorem is independent of \textup{(G)}.
+
+\subsection*{Optional inputs for weights and rates}
+Let $w:\N\to[1,\infty)$ have finite values. The weighted-tail condition is
+\begin{equation}\tag{W}\label{eq:W}
+ \lim_{R\to\infty}\limsup_{X\to\infty}T_w(R,X)=0,
+ \qquad T_w(R,X)=\EX[w(m(N))\ind_{\{m(N)>R\}}].
+\end{equation}
+For $w=1$, condition \textup{(W)} follows from \textup{(M)}. For quantitative bounds, we use a uniform-tail estimate: for every $A>0$ there is $K_A<\infty$ such that
+\begin{equation}\tag{$\mathrm{UM}_A$}\label{eq:UM}
+ \PX\{m(N)>R\}\le K_A(1+\log R)^{-A}\qquad(X,R\ge2).
+\end{equation}
+Indeed, \cite[Corollary~10.2]{MinimumSource} gives $\Prob(m(W_Y)>R)\le C_A(\log R)^{-A}$ for all $R\ge2$ and real $Y\ge R$, where $W_Y$ is uniform on the odd integers in $[Y,2Y)$. Write $n=2^ev$ with $v$ odd; then $m(n)=m(v)$, and $m(v)>R$ forces $v>R$. Summing over the dyadic blocks $[2^iR,2^{i+1}R)$ containing $v$ and over $e$ gives \textup{($\mathrm{UM}_A$)}. We use \textup{(W)} only for weighted conclusions, and \textup{($\mathrm{UM}_A$)} only for explicit spatial rates.
+
+\section{Preserving the minimum and its clock}\label{sec:marks}
+\begin{lemma}[Merger before the minimum]\label{lem:mark}
+Suppose $C^k(a)=C^k(b)=u$, that $C^j(a)>R$ and $C^j(b)>R$ for $0\le j<k$, and that $m(a)\le R$. Then
+\[
+ m(a)=m(b)=m(u),\qquad \tau(a)=\tau(b)=k+\tau(u).
+\]
+\end{lemma}
+\begin{proof}
+The minimum of the $a$-orbit cannot occur before time $k$. It therefore belongs to the common future starting at $u$, and equals $m(u)$. The $b$-prefix also lies strictly above it, so the same minimum is first attained after the same common clock shift $k$.
+\end{proof}
+
+The value $u$ need not be a record low. For example, $28$ and $29$ meet at $22$ at ordinary time $3$, although the $28$-orbit has already visited $14$. Both first reach $2$ at time $17$ and $1$ at time $18$. The lemma uses the position of the eventual minimum, not a first-entrance condition on the merger value.
+
+For $R\in\N$, truncate only the minimum label:
+\[
+ F_R(n)=\begin{cases}F(n),&m(n)\le R,\\ \star,&m(n)>R.\end{cases}
+\]
+The clock remains exact on every retained label. If both minima exceed $R$, the truncated labels agree automatically; otherwise Lemma~\ref{lem:mark} applies in one orientation.
+
+For a sequence $f$ with values in a countable set, define
+\[
+ B_f(X)=\#\{0\le n<X:f(n+1)\ne f(n)\},\qquad
+ D_f(d,X)=\PX\{f(N+d)\ne f(N)\}.
+\]
+
+\begin{lemma}[Uniform truncated offset estimate]\label{lem:offset}
+Under \textup{(P)}, for integers $X\ge1$, $R,d\ge0$ and $h\ge1$,
+\begin{equation}\label{eq:finite-offset}
+ D_{F_R}(d,X)\le\frac{2^{2h}(R+1)}X+s_d(h)+\frac{2^h}X.
+\end{equation}
+Consequently there is a constant $C$, independent of $R,d,X$, such that for $X\ge16$,
+\begin{equation}\label{eq:offset}
+ D_{F_R}(d,X)\le\frac{R+2}{\sqrt X}
+                 +C\sqrt{\frac{1+\log(1+d)}{\log X}}.
+\end{equation}
+For each fixed $R$,
+\begin{equation}\label{eq:boundary}
+ B_{F_R}(X)\ll_R\frac{X}{\sqrt{\log X}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every ordinary step satisfies $C(v)\ge v/2$, and hence $C^j(n)\ge n/2^j$. Put $H=2^{2h}(R+1)$. If $n\ge H$ and $n\in A_{d,h}$, the meeting time is at most $2h$, and both prefixes before that meeting lie above $R$. Thus $F_R(n)=F_R(n+d)$.
+
+There are at most $H$ small starts. Among the remaining starts, the nonabsorbed classes occupy at most $Xs_d(h)+2^h$ positions below $X$: count complete periods of length $2^h$ and one incomplete period. This proves \eqref{eq:finite-offset}. Notice that both starts are at least $n$, so $H$ has no offset dependence.
+
+Choose $h=\lfloor\tfrac14\log_2X\rfloor$. Then $2^{2h}\le\sqrt X$, $2^h\le\sqrt X$, and $h$ is bounded below by a positive constant times $\log X$ for $X\ge16$. Apply \eqref{eq:pair} to obtain \eqref{eq:offset}. Taking $d=1$ gives \eqref{eq:boundary}.
+\end{proof}
+
+This is a bound for the entire truncated mark, not for one clock cell at a time. Summing separate estimates over infinitely many possible values of $\tau$ would lose this feature.
+
+\section{Random translation and residue independence}\label{sec:translation}
+The next lemma is independent of Collatz dynamics.
+
+\begin{lemma}[Random-translation coupling]\label{lem:translation}
+Let $f:\N\to\mathcal S$, with $\mathcal S$ countable, and let $X,q\ge1$ be integers. Then
+\begin{equation}\label{eq:translation}
+ \norm{\law_X(f(N),N\bmod q)-\law_X(f(N))\otimes U_q}_1
+ \le\frac2q\sum_{d=0}^{q-1}D_f(d,X)+\frac{q-1}X.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $D$ be uniform on $\{0,\ldots,q-1\}$ and independent of $N$. Conditional on $N$, $(N+D)\bmod q$ is exactly uniform. Thus
+\[
+ A=(f(N),(N+D)\bmod q)
+\]
+has law $\law_X(f(N))\otimes U_q$. Couple $A$ with
+\[
+ B=(f(N+D),(N+D)\bmod q).
+\]
+Their total variation distance is at most
+$q^{-1}\sum_{d<q}D_f(d,X)$.
+For a fixed $d$, the uniform laws on $[d,X+d)\cap\N$ and $[0,X)\cap\N$ have total variation distance $\min(d/X,1)\le d/X$. Push these laws forward by $n\mapsto(f(n),n\bmod q)$ and average over $d$. The resulting endpoint cost is at most $(q-1)/(2X)$ in total variation. The triangle inequality and $\norm{\cdot}_1=2\TV$ prove the result.
+\end{proof}
+
+\begin{remark}[Why the modulus range improves]
+An adjacent-boundary argument gives an error of order $qB_f(X)/X$. With \eqref{eq:boundary}, this costs $q/\sqrt{\log X}$. Lemma~\ref{lem:translation} instead averages the uniform offset bound, whose cost is
+\[
+ O\left(\sqrt{\frac{1+\log q}{\log X}}+\frac qX\right)
+\]
+after minimum truncation. This is the reason for the range $\log q=o(\log X)$. No probabilistic independence of Collatz increments is invoked.
+\end{remark}
+
+\section{Blocks, weights and quantitative bounds}\label{sec:blocks}
+For a signed measure $\nu$ on marked blocks and residues, put
+\[
+ \norm{\nu}_w=\sum_{(f_0,\ldots,f_L),a}w(m_0)|\nu(f_0,\ldots,f_L,a)|,
+ \qquad f_0=(m_0,t_0).
+\]
+The weight is attached to the anchor minimum. Define $W_R=\max_{0\le r\le R}w(r)$.
+
+\begin{proposition}[Finite block estimate]\label{prop:finite}
+For every $X,q\ge1$ and $L,R\ge0$,
+\begin{align}\label{eq:finite-block}
+ &\norm{\eta_{X,L,q}-(\diag_L\lambda_X)\otimes U_q}_w\notag\\
+ &\quad\le4T_w(R,X)+2W_R\left[
+ \frac{L B_{F_R}(X+L)}X
+ +\frac1q\sum_{d=0}^{q-1}D_{F_R}(d,X)+\frac{q-1}{2X}\right].
+\end{align}
+Also, writing $\mathcal B_{X,L}$ for the event that some block mark differs from its anchor,
+\begin{equation}\label{eq:bad-block}
+ \EX[w(m(N))\ind_{\mathcal B_{X,L}}]
+ \le T_w(R,X)+W_R\frac{L B_{F_R}(X+L)}X.
+\end{equation}
+\end{proposition}
+\begin{proof}
+If $m(N)\le R$ and no boundary of $F_R$ occurs in the block, every raw mark in that block equals the anchor. Each boundary spoils at most $L$ possible anchors. This proves \eqref{eq:bad-block}.
+
+Project the actual block to the constant block at its anchor. Both the original and projected point carry weight $w(m(N))$, so the weighted $L^1$ cost is at most twice the right side of \eqref{eq:bad-block}. For the projected block it remains to decouple the anchor mark from the residue. On labels with $m\le R$, this costs at most $W_R$ times the discrepancy for $F_R$, bounded by Lemma~\ref{lem:translation}. The high-label part costs at most $2T_w(R,X)$ because both laws have the same anchor-minimum marginal. Adding the costs proves \eqref{eq:finite-block}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spatial}, including its weighted version]
+Fix $R$. Under \eqref{eq:range}, $X+L_X\sim X$, so \eqref{eq:boundary} makes the block-boundary term in \eqref{eq:finite-block} tend to zero. By \eqref{eq:offset},
+\[
+ \frac1{q_X}\sum_{d<q_X}D_{F_R}(d,X)
+ \le\frac{R+2}{\sqrt X}+C\sqrt{\frac{1+\log q_X}{\log X}}
+ \longrightarrow0.
+\]
+Also $q_X/X\to0$. First let $X\to\infty$ at fixed $R$, and then let $R\to\infty$ using \textup{(W)}. Proposition~\ref{prop:finite} gives both conclusions in weighted form. Taking $w=1$ and using \eqref{eq:tight-min} proves the stated theorem.
+\end{proof}
+
+The order of limits matters. For the qualitative theorem we require no effective choice of a moving truncation threshold and no clock moment. High-minimum tails are paid at the anchor a bounded number of times, independently of $q$ and $L$.
+
+\begin{theorem}[Explicit spatial rate]\label{thm:rate}
+Take $A=\tfrac12$ in \textup{($\mathrm{UM}_A$)}. There is a constant $C$ such that for $X\ge3$, $0\le L\le X$, and $q\ge1$,
+\begin{equation}\label{eq:rate}
+ \norm{\eta_{X,L,q}-(\diag_L\lambda_X)\otimes U_q}_1
+ \le C\left[\frac{L+\sqrt{1+\log q}}{\sqrt{\log X}}+\frac qX\right].
+\end{equation}
+If, additionally, $\sup_{X\ge3}\EX[w(m(N))^p]<\infty$ for some $p>1$, the weighted discrepancy is bounded by a constant times the right-hand bracket to the power $1-1/p$.
+\end{theorem}
+\begin{proof}
+An offset disagreement of $F$ outside that of $F_R$ requires $m(N)>R$. In \eqref{eq:finite-offset}, choose
+\[
+ h=\lfloor\tfrac18\log_2X\rfloor,\qquad R=\lfloor X^{1/8}\rfloor.
+\]
+For sufficiently large $X$, the small-start and period-remainder terms are $O(X^{-5/8})$ and $O(X^{-7/8})$, and the tail is $O((\log X)^{-A})$. Hence, uniformly in $d\ge0$,
+\begin{equation}\label{eq:raw-offset}
+ D_F(d,X)\le C\sqrt{\frac{1+\log(1+d)}{\log X}}.
+\end{equation}
+Increase $C$ to handle bounded $X$. Taking $d=1$ gives $B_F(X)\ll X/\sqrt{\log X}$. Project raw blocks to their anchors, paying at most $2LB_F(X+L)/X$, and use Lemma~\ref{lem:translation} with \eqref{eq:raw-offset}. Since $L\le X$, this proves \eqref{eq:rate}.
+
+Let $\nu$ be the difference of the two laws in \eqref{eq:rate}. Its absolute measure is dominated by their sum, and both laws have the same anchor-minimum marginal. H\"older's inequality therefore yields
+\[
+ \norm{\nu}_w
+ \le\left(2\EX[w(m(N))^p]\right)^{1/p}\norm{\nu}_1^{1-1/p},
+\]
+which proves the weighted assertion.
+\end{proof}
+
+For $w_s(r)=(1+\log\max(1,r))^s$, one uniformly bounded empirical moment of order $s+\varepsilon$ implies \textup{(W)}. Indeed, on $m>R$, divide that higher weight by $(1+\log R)^\varepsilon$. A finite moment of the \emph{limiting} law alone does not give this empirical uniform integrability. The all-order uniform tails \textup{($\mathrm{UM}_A$)} are sufficient, but unnecessary in their full strength for any one requested weight.
+
+The rate in Theorem~\ref{thm:rate} compares with the empirical marked marginal. By itself it gives neither a finite-$X$ rate of convergence to $p$ nor a rate of Gaussian approximation; neither is treated in this paper.
+
+\section{Normalizing the clock and composing the laws}\label{sec:gaussian}
+The spatial theorem applies to functions of the raw mark. Directly testing $Z(n)\le t$ would introduce the additional dependence on $n$ through $\log n$. We first normalize at the sampling cutoff:
+\[
+ Z_X(n)=\frac{\tau(n)-c\log X}{\sigma\sqrt{\log X}}\qquad(X\ge3).
+\]
+At a fixed $X$, this is a function of $\tau(n)$ alone.
+
+\begin{lemma}[Weighted cutoff normalization]\label{lem:normalization}
+Assume \textup{(W)}. Then, for every $\delta>0$,
+\begin{equation}\label{eq:close}
+ \EX[w(m(N))\ind_{\{|Z_X(N)-Z(N)|>\delta\}}]\longrightarrow0,
+\end{equation}
+and, writing $M_w=\sum_rw(r)p_r<\infty$,
+\begin{equation}\label{eq:cdf}
+ \sup_{t\in\R}\sum_rw(r)
+ \left|\PX\{m(N)=r,Z_X(N)\le t\}-p_r\Phi(t)\right|\longrightarrow0.
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:band}
+ \limsup_{X\to\infty}\sup_t
+ \EX[w(m(N))\ind_{\{t-\delta<Z_X(N)\le t+\delta\}}]
+ \le M_w\sup_t[\Phi(t+\delta)-\Phi(t-\delta)].
+\end{equation}
+\end{lemma}
+\begin{proof}
+Condition \textup{(W)} and finite-label convergence imply $M_w<\infty$ and convergence of the empirical minimum laws in weighted $L^1$: restrict first to $r\le R$, then bound both tails, using finite partial sums and \textup{(W)} for the limiting tail.
+
+The laws of $Z(N)$ are tight in weighted mass. To see this, discard $m>R$ using \textup{(W)}, and apply \textup{(G)} at $-K$ and $K$ on the finitely many remaining labels. First increase $K$, then remove the finite-label truncation.
+
+For $\varepsilon X\le n<X$ and $n\ge2$, the identity
+\begin{equation}\label{eq:normalization-identity}
+ Z_X(n)=\sqrt{\frac{\log n}{\log X}}Z(n)
+       +\frac{c(\log n-\log X)}{\sigma\sqrt{\log X}}
+\end{equation}
+shows uniform convergence of $Z_X(n)-Z(n)$ to zero when $|Z(n)|\le K$. On $m\le R$, the discarded initial segment has weighted mass at most $W_R(\varepsilon+1/X)$; outside that core use \textup{(W)}. Choose $R$ for the minimum tail, $K$ for the clock tail, then $\varepsilon$ for the initial segment, and finally $X$. This proves \eqref{eq:close}.
+
+For a fixed $r$, \eqref{eq:close} squeezes the cutoff-centered distribution function between those for $Z$ at $t-\delta$ and $t+\delta$, up to a vanishing error. Its limit is $p_r\Phi(t)$. This convergence is uniform in $t$: select a finite mesh on a compact interval, use monotonicity between mesh points and continuity of $\Phi$, and control the two tails by the limiting total mass $p_r$. When $p_r=0$, the whole cell mass tends to zero. Sum over finitely many labels and then remove the weighted tails to obtain \eqref{eq:cdf}. Subtract its values at $t+\delta$ and $t-\delta$ and sum the labels to prove \eqref{eq:band}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:joint}, including weights]
+Use the weighted spatial theorem with $L=0$. Push the raw mark forward by $(m,\tau)\mapsto(m,Z_X)$ and restrict to the event $Z_X\le t$. This contracts weighted $L^1$, uniformly in $t$. Apply \eqref{eq:cdf} to the resulting marginal; tensoring with $U_q$ leaves its norm unchanged. This proves \eqref{eq:joint} with $Z_X$ in place of $Z$.
+
+To replace $Z_X$ by $Z$, the summed weighted change of the distribution-function sublaw is bounded by
+\[
+ \EX[w(m)\ind_{\{|Z_X-Z|>\delta\}}]
+ +\EX[w(m)\ind_{\{t-\delta<Z_X\le t+\delta\}}].
+\]
+The sum over residues partitions these events, so no factor $q$ occurs. Let $X\to\infty$, then $\delta\downarrow0$, using Lemma~\ref{lem:normalization} and uniform continuity of $\Phi$. This proves the assertion with weights $w(r)$ multiplying the summands of \eqref{eq:joint}; $w=1$ gives the stated theorem.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:block}, including weights]
+The weighted synchronization statement discards nonconstant raw blocks at cost tending to zero. On an agreeing block, every minimum equals $m(N)$ and every raw clock equals $\tau(N)$. For fixed $\varepsilon,K>0$, on $\varepsilon X\le N<X$ and $|Z(N)|\le K$, the normalization identity and $L_X=o(X)$ imply
+\[
+ \max_{0\le j\le L_X}|Z(N+j)-Z_X(N)|\longrightarrow0
+\]
+uniformly on agreeing blocks. Use the same weighted tails and initial-segment truncation as in Lemma~\ref{lem:normalization} to remove these restrictions.
+
+With $t_*=\min_jt_j$, the block threshold event is squeezed between $Z_X(N)\le t_*-\delta$ and $Z_X(N)\le t_*+\delta$, outside an event of vanishing weighted mass. All off-diagonal minimum vectors are contained in the discarded nonconstant blocks. On diagonal vectors apply the cutoff-centered version of Theorem~\ref{thm:joint} and the aggregate band bound \eqref{eq:band}. The estimates are uniform over the entire vector $\boldsymbol t$, since they depend on it only through $t_*$. Let $X\to\infty$ and then $\delta\downarrow0$. This proves \eqref{eq:block}, also with weight $w(r_0)$ in its sum.
+\end{proof}
+
+The dimension of the block grows with $X$, but no union over separate clock-tail events is used: on an agreeing block there is only one raw clock. Likewise, the distribution-function conclusions are not total variation convergence of a discrete clock to a continuous normal variable, which would be impossible.
+
+
+\section{Stable labels and every fixed target}\label{sec:refinements}
+The transfer of Sections~\ref{sec:marks} and~\ref{sec:translation} applies to every label that early balanced merger preserves. The written proofs of this section were prepared in their present form for this version and have not yet been independently reviewed; the offset estimate in the proof of Theorem~\ref{thm:stable-labels} is kernel-checked (Appendix~\ref{app:assurance}).
+
+\subsection{Stable labels}
+Call a label $f$ \emph{stable above $R$} if equality at a common ordinary meeting time, equal halving counts at that time, and prefixes above $R$ imply equality of the labels. This includes invariant membership, every hit time of a fixed target at most $R$, and the complete trace of visits below $R$ with their ordinary and halving counts. A missing hit is recorded by a separate symbol. Products of stable labels are stable.
+
+\begin{theorem}[Stable labels and growing residues]\label{thm:stable-labels}
+For every label stable above $R$ and every $X\ge16$,
+\[
+ \norm{\law_X(f,N\bmod q)-\law_X(f)\otimes U_q}_1
+ \le \frac{2(R+2)}{\sqrt X}
+       +C\sqrt{\frac{1+\log q}{\log X}}+\frac{q-1}{X},
+\]
+with absolute $C$. No minimum-law or tail assumption is needed.
+\end{theorem}
+\begin{proof}
+In the source of \textup{(P)}, absorption gives a common ordinary meeting time with equal halving counts \cite[Lemma~2.2]{PairSource}. Beyond $2^{2h}(R+1)$, both prefixes stay above $R$ through the meeting time. As in the proof of Lemma~\ref{lem:offset}, the binary survival estimate \eqref{eq:pair} at $h=\lfloor\frac14\log_2X\rfloor$ therefore gives
+$\PX(f(N+D)\ne f(N))\le(R+2)/\sqrt X+C\sqrt{(1+\log(1+D))/\log X}$.
+Apply Lemma~\ref{lem:translation} over $0\le D<q$.
+\end{proof}
+
+\subsection{Every fixed target}
+Fix $a>0$, let $B_a$ be the set of $n$ whose ordinary orbit visits $a$, with density $h(a)$, and let $T_a$ be the ordinary time of the first visit. Put $\delta=\log(4/3)$ and
+\[
+ Z_a(n)=\frac{T_a(n)-(3/\delta)\log n}{\sigma\sqrt{\log n}}\qquad(n\in B_a,\ n\ge2),
+\]
+with $\sigma$ as in \eqref{eq:constants}. Then, for $q_X=X^{o(1)}$,
+\[
+ \sup_t\sum_{b<q_X}\left|\PX(B_a,Z_a\le t,N\bmod q_X=b)
+             -h(a)\Phi(t)/q_X\right|\longrightarrow0.
+\]
+Indeed, the label $(\ind_{B_a},T_a\ind_{B_a})$ is stable above $a$, and the ordinary-clock form \cite[Remark~7.6]{MinimumSource} of \cite[Corollary~1.3]{MinimumSource} gives $\PX(B_a,Z_a\le t)\to h(a)\Phi(t)$. Repeat the proofs of Lemma~\ref{lem:normalization} and Theorem~\ref{thm:joint}, with $w=1$, Theorem~\ref{thm:stable-labels} in place of Theorem~\ref{thm:spatial}, and this law in place of \textup{(G)}. The time $T_a$ is defined along the ordinary path; accelerated maps can skip an ordinary target.
+
+\subsection{Entering and surviving starts}
+Fix $R$. On $H_R=\{m\le R\}$, the first-minimum clock differs from the first entrance clock into $[1,R]$ by at most $\max_{v\le R}\tau(v)$. Thus the entering and survivor sublaws for the normalized \emph{first-minimum} clock have masses $(1-d_R)\Phi$ and $d_R\Phi$, where $d_R=d\{m>R\}$. They sum to the global Gaussian law. The threshold-entry clock itself instead has extended-real limit $(1-d_R)\mathcal N(0,1)+d_R\delta_{+\infty}$. The subprobability formulation also covers $d_R=0$ without conditioning on a null event.
+
+\section{Interpretation and further questions}\label{sec:discussion}
+\subsection{What the product law controls}
+For fixed $q$ and $p_r>0$, Theorem~\ref{thm:joint} gives a standard normal clock and uniform residues conditionally on $m=r$. For fixed $q$ and a residue $a$, the joint minimum--clock limit is the same as for unrestricted starts. On the spatial side, Theorem~\ref{thm:spatial} applies even to arbitrary raw-clock events depending on $X$. These are distinct strengths: an exact discrete spatial transfer and a continuous normalized-clock limit.
+
+At the same time, neighboring starts have almost perfectly synchronized raw marks on the stated block scale. Global Gaussian variation is therefore compatible with strong local dependence. It would be incorrect to replace the block limit by independent Gaussian coordinates.
+
+\subsection{The remaining minimum mass}
+The product law leaves the values of $p_r$ undetermined. In particular, it does not establish $p_1=1$. The minimum law has an additional property, not used in our spatial transfer,
+\begin{equation}\label{eq:concentration}
+ p_1=1\quad\Longleftrightarrow\quad
+ \text{every positive integer reaches }1.
+\end{equation}
+The implication from $p_1=1$ to convergence of every positive integer uses positivity of the density of any nonempty positive invariant component, a form of positive predecessor density (see \cite[Remark~8.2]{MinimumSource} for its status); it does not follow from the definition of density alone. The equivalence is kernel-checked in the author's Lean~4 development, which is not yet public, as \nolinkurl{Collatz.FateLaw.collatz_iff_minLaw_one}. Thus positivity makes concentration at one an exact target. None of the transfer, Gaussian factorization, or synchronization arguments in this paper proves that concentration.
+
+\subsection{Rare survivor conditioning}
+A natural further question concerns $E_R=\{n:m(n)>R\}$. Our errors are absolute. If $R=R_X$ grows and $\PX(E_{R_X})$ is smaller than the available error, restricting a product-law approximation to $E_{R_X}$ need not describe its conditional law. A relative theorem would have to control the restricted discrepancy on the scale of $\PX(E_{R_X})$, for an explicit range of thresholds and moduli and only where that denominator is positive. No such relative conclusion follows from \eqref{eq:joint} or \eqref{eq:rate} alone.
+
+This identifies a quantitative question for combining spatial statistics with the actual survivor sets. It is separate from the completed transfer theorem. A rate of convergence to the minimum law and a finite-sample Gaussian error are also not treated here.
+
+\appendix
+\section{Source contracts and mathematical provenance}\label{app:analytic}
+The proof architecture is
+\[
+ \text{uniform pair coalescence}+\text{minimum tightness}
+ \ \Longrightarrow\ \text{raw marked spatial law},
+\]
+\[
+ \text{raw marked spatial law}+\text{Gaussian arrival law}
+ \ \Longrightarrow\ \text{joint and diagonal Gaussian laws}.
+\]
+This separation records exactly what each source contributes.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.14\textwidth}>{\raggedright\arraybackslash}p{.48\textwidth}>{\raggedright\arraybackslash}p{.30\textwidth}@{}}
+\toprule
+Input & Mathematical content used & Source and assurance\\
+\midrule
+\textup{(P)} & Exact binary cylinders, same ordinary meeting clock, uniform square-root survival with logarithmic offset dependence & \cite[Theorem~1.5, Lemmas~2.1--2.2]{PairSource}; written, reviewed; kernel-checked\\[3pt]
+\textup{(M)} & Coordinate convergence of minimum masses and total mass one & \cite[Corollary~3.8]{MinimumSource}; written, reviewed; kernel-checked\\[3pt]
+\textup{(G)} & $\PX(m=r,Z\le t)\to p_r\Phi(t)$ & \cite[Corollary~1.1, Remark~7.6]{MinimumSource}; written, reviewed\\[3pt]
+\textup{($\mathrm{UM}_A$)} & Uniform empirical minimum tail & \cite[Corollary~10.2]{MinimumSource}; written, reviewed; for rates only\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here ``written, reviewed'' means a written proof in a preprint that has been independently reviewed, and ``kernel-checked'' refers to the author's Lean~4 development, which is not yet public: for \textup{(P)}, clause~(1) for positive integers is \nolinkurl{Collatz.ShortcutPair.absorption_same_clock}, the bound \eqref{eq:pair} for the fair-label survival probability is \nolinkurl{Collatz.ShortcutPair.square_root_binary_tail}, and its equality with the proportion of nonabsorbed residues modulo $2^h$ is \nolinkurl{Collatz.ShortcutPair.count_survival_eq_residue_ratio}; \textup{(M)}, with sampling on $\{0,\ldots,X-1\}$, is part of \nolinkurl{Collatz.FateLaw.minimum_law}. The conversion of \cite[Corollary~10.2]{MinimumSource} to \textup{($\mathrm{UM}_A$)} is the dyadic summation in Section~\ref{sec:inputs}.
+
+The Gaussian law \textup{(G)} and the fixed-target law of Section~\ref{sec:refinements} are proved in \cite{MinimumSource} from the timed relative passage theorem of~\cite{L}. The independent-increments model is never substituted for these inputs.
+
+The proof of the transfer has been independently reviewed; the review accepted the mathematics. The present paper gives the complete proof of the transfer, without claiming a new proof of the imported results.
+
+\section{Formal verification scope}\label{app:assurance}
+The following modules of the author's Lean~4 development, which is not yet public, accompany the marked transfer:
+\begin{itemize}
+\item \nolinkurl{Collatz.MarkedMinimum}: sixteen declarations covering the clock dictionary, preservation under shifts before attainment, marked merger (Lemma~\ref{lem:mark} is \nolinkurl{Collatz.MarkedMinimum.mark_eq_of_meet}), truncated absorption, finite counts and boundary estimates, residue discrepancy (\nolinkurl{Collatz.MarkedMinimum.label_residue_discrepancy}), and qualitative marked-boundary sparsity (\nolinkurl{Collatz.MarkedMinimum.raw_boundary_density_zero});
+\item \nolinkurl{Collatz.MarkedMinimumOffset}: four declarations covering offset absorption, finite exception counts, and the uniform truncated offset rate \eqref{eq:offset} (\nolinkurl{Collatz.MarkedMinimumOffset.truncated_offset_rate}).
+\end{itemize}
+A full build with warnings as errors and an axiom audit checked all twenty declarations; no declaration relies on \texttt{native\_decide}. The finite-group coupling, full probability compositions, weighted interpolation, normalization, and the Gaussian theorem are written mathematics. The Lean checks do not certify these entire compositions or the imported Gaussian law. For Section~\ref{sec:refinements}, the module \nolinkurl{Collatz.ArrivalLabelTransfer} checks, with the same build and axiom checks, the offset estimate in the proof of Theorem~\ref{thm:stable-labels} for every label stable above $R$ (\nolinkurl{Collatz.ArrivalLabelTransfer.stable_offset_rate}), the stability of the first-hit label of a fixed target (\nolinkurl{Collatz.ArrivalLabelTransfer.hitLabel_stable}), and the resulting target offset rate (\nolinkurl{Collatz.ArrivalLabelTransfer.target_offset_rate}). It does not formalize the random-translation step, the Gaussian law or the probability compositions.
+
+\subsection*{Acknowledgment and preparation}
+This manuscript was prepared with AI assistance in exposition, source tracing and proof checking. The bibliography distinguishes published literature from the author's companion preprints; the latter are the exact sources of the imported results.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{ApplegateLagarias2003} D. Applegate and J. C. Lagarias, \emph{Lower bounds for the total stopping time of $3x+1$ iterates}, Mathematics of Computation \textbf{72} (2003), 1035--1049.
+\bibitem{Durrett2019} R. Durrett, \emph{Probability: Theory and Examples}, fifth edition, 2019. \href{https://services.math.duke.edu/~rtd/PTE/PTE5_011119.pdf}{Author-hosted version, January 11, 2019}.
+\bibitem{Gao1993} G.-G. Gao, \emph{On consecutive numbers of the same height in the Collatz problem}, Discrete Mathematics \textbf{112} (1993), 261--267.
+\bibitem{Inselmann2024Approximation} M. Inselmann, \emph{An approximation of the Collatz map and a lower bound for the average total stopping time}, 2024, \href{https://arxiv.org/abs/2402.03276v3}{arXiv:2402.03276v3}.
+\bibitem{KontorovichLagarias2009} A. V. Kontorovich and J. C. Lagarias, \emph{Stochastic models for the $3x+1$ and $5x+1$ problems}, 2009, \href{https://arxiv.org/abs/0910.1944}{arXiv:0910.1944}.
+\bibitem{KontorovichSinai2002} A. V. Kontorovich and Y. G. Sinai, \emph{Structure theorem for $(d,g,h)$-maps}, Bulletin of the Brazilian Mathematical Society (N.S.) \textbf{33} (2002), 213--224.
+\bibitem{Korec1994} I. Korec, \emph{A density estimate for the $3x+1$ problem}, Mathematica Slovaca \textbf{44} (1994), 85--89.
+\bibitem{Tao2022} T. Tao, \emph{Almost all orbits of the Collatz map attain almost bounded values}, Forum of Mathematics, Pi \textbf{10} (2022), e12. \href{https://doi.org/10.1017/fmp.2022.8}{doi:10.1017/fmp.2022.8}.
+\bibitem{Terras1976} R. Terras, \emph{A stopping time problem on the positive integers}, Acta Arithmetica \textbf{30} (1976), 241--252.
+\bibitem{Duran2026} O. J. Said Duran, \emph{Consecutive integers coalesce with density one under the Collatz map: a formally verified proof of a conjecture of Gao}, preprint, Zenodo, version~1, 2026. \url{https://doi.org/10.5281/zenodo.23003524}.
+\bibitem{L} D. Leen, \emph{A Gaussian law for Collatz total stopping times}, preprint, version~1, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.23046896}.
+\bibitem{MinimumSource} D. Leen, \emph{Brownian motion in Collatz orbits}, preprint, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.23252395}.
+\bibitem{PairSource} D. Leen, \emph{Quantitative synchronization of Collatz trajectories}, preprint, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.23268755}.
+\bibitem{Umbrella} D. Leen, \emph{The stochastic $3x+1$ model is a theorem: Brownian structure of Collatz orbits}, preprint, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.23268765}.
+\end{thebibliography}
+\end{document}

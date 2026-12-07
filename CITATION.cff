@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use manuscripts or Lean 4 formalizations from this repository, please cite the relevant preprint or Zenodo DOI."
+title: "dleen/math: Standalone Mathematics Preprints and Lean 4 Formalizations"
+authors:
+  - family-names: Leen
+    given-names: David
+    email: daleen@gmail.com
+repository-code: "https://github.com/dleen/math"
+license: Apache-2.0
+date-released: 2026-12-07

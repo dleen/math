@@ -1,0 +1,24 @@
+# Lean 4 Formalizations (`DleenMath`)
+
+This directory contains clean, standalone **Mathlib-only** Lean 4 (`v4.33.1`) formalizations accompanying the three standalone monographs in `preprints/01-*` through `preprints/03-*`.
+
+Every module builds with `lake --wfail build`, zero `sorry`, zero `native_decide`, zero custom axioms, and depends strictly on Lean's standard axioms `{propext, Classical.choice, Quot.sound}`.
+
+## Modules
+
+| Paper | Lean module(s) | Scope |
+|---|---|---|
+| [01 — Greedy $\beta$-Expansions & Exact-Overlap Transcendence](../preprints/01-algebraic-base-complexity/paper.pdf) | `DleenMath/AlgebraicBaseComplexity.lean` | Finite carry-graph criterion, mod-$P$/mod-$Q$ overlap criteria, unconditional overlap dichotomy, rational-base non-periodicity, exponential complexity from polynomial separation |
+| [02 — Multi-Scale Preimage Rigidity on Compact Abelian Groups](../preprints/02-multiscale-preimage-rigidity/paper.pdf) | `DleenMath/MultiScale/MultiScaleRigidityBook.lean`, `DleenMath/MultiScale/MultiScaleDeepBook.lean` (+ 4 core support files) | Universal compact-group covering law, $\dim_H(B) = r$ on $\mathbb{T}^r$, $h_k$-null transfer ($\mathcal{G}_k$, quantitative normality, $\mu(x)=2$, Beurling–Carleson), sub-polynomial Shannon entropy dimension $=1$, backward preimage chains, coset-free $E^n B \subseteq D^n B$, $B_{24}$ & $[1/4,3/4]$ |
+| [03 — Exterior Commutators & Centered-Height Packing in Division Towers](../preprints/03-elliptic-division-towers/paper.pdf) | `DleenMath/DivisionTowerBook.lean` | Evaluation duality, stable-endomorphism Nakayama + 2D counterexample, $\mathbb{F}_q$ greedy direct-sum subspaces, lacunary sign-sum separation + sharpness, open-ball centered averaging, finite-group rank-$d$ character bound, packing bound $2^{r-1} \le |G|^d$ |
+
+## Building and Auditing Axioms
+
+```sh
+cd lean
+lake exe cache get
+lake --wfail build
+lake env lean Audit.lean
+```
+
+See [`formalization.yaml`](formalization.yaml) for the machine-readable catalog.

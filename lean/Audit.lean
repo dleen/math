@@ -1,0 +1,44 @@
+import DleenMath
+
+/-!
+# Axiom Audit for `DleenMath`
+
+Prints the kernel axiom footprint of the headline theorems across all three
+standalone Book formalizations. Every theorem depends strictly on Lean's
+standard axioms `{propext, Classical.choice, Quot.sound}` (or a subset thereof).
+-/
+
+-- Paper 1: Algebraic Base Complexity & Exact-Overlap Transcendence
+#print axioms DleenMath.AlgebraicBaseComplexity.exact_overlap_iff_nonzero_cycle
+#print axioms DleenMath.AlgebraicBaseComplexity.no_overlap_of_distinct_mod_P
+#print axioms DleenMath.AlgebraicBaseComplexity.no_overlap_of_distinct_mod_Q
+#print axioms DleenMath.AlgebraicBaseComplexity.eventually_periodic_of_no_overlap_and_finite_tails
+#print axioms DleenMath.AlgebraicBaseComplexity.exists_aperiodic_linear_complexity_common_val_of_overlap
+#print axioms DleenMath.AlgebraicBaseComplexity.greedy_rational_not_eventually_periodic
+#print axioms DleenMath.AlgebraicBaseComplexity.greedy_complexity_tendsto_infty_of_height_lower
+
+-- Paper 2: Multi-Scale Preimage Rigidity on Compact Abelian Groups
+#print axioms DleenMath.MultiScale.MultiScaleRigidityBook.multiScale_full_rigidity
+#print axioms DleenMath.MultiScale.MultiScaleRigidityBook.twoScale_four_pillar_rigidity
+#print axioms DleenMath.MultiScale.MultiScaleRigidityBook.pure_vs_mixed_fiveSlot_phase_transition
+#print axioms DleenMath.MultiScale.MultiScaleDeepBook.compactGroup_multiScale_covering_bound
+#print axioms DleenMath.MultiScale.MultiScaleDeepBook.torus_multiScale_dimH_eq_rank
+#print axioms DleenMath.MultiScale.MultiScaleDeepBook.multiScale_simultaneous_generic_dimH_eq_one
+#print axioms DleenMath.MultiScale.MultiScaleDeepBook.entropyDimension_tendsto_one_of_subpoly_cap
+#print axioms DleenMath.MultiScale.MultiScaleDeepBook.entropyDimension_tendsto_one_of_polyLog_frostman
+#print axioms DleenMath.MultiScale.MultiScaleDeepBook.twoScale_iterated_preimage_chain
+#print axioms DleenMath.MultiScale.MultiScaleDeepBook.cosetFree_twoScale_iterated_inclusion
+#print axioms DleenMath.MultiScale.MultiScaleDeepBook.dilates_eventually_meet_of_pushforward_pos
+#print axioms DleenMath.MultiScale.MultiScaleDeepBook.b24_twoScale_survivor
+
+-- Paper 3: Exterior Commutators and Centered-Height Packing in Division Towers
+#print axioms DleenMath.DivisionTowerBook.eval_surjective_iff_linearIndependent
+#print axioms DleenMath.DivisionTowerBook.alternating_eval_surjective_iff
+#print axioms DleenMath.DivisionTowerBook.subgroup_eq_top_of_stable_endomorphism
+#print axioms DleenMath.DivisionTowerBook.local_rotation_nakayama_endomorphism
+#print axioms DleenMath.DivisionTowerBook.unstable_endomorphism_counterexample
+#print axioms DleenMath.DivisionTowerBook.greedy_directSum_subspace_bound
+#print axioms DleenMath.DivisionTowerBook.lacunary_sign_sum_bounds
+#print axioms DleenMath.DivisionTowerBook.height_open_ball_half_subset_sums
+#print axioms DleenMath.DivisionTowerBook.card_monoidHom_zmod_pi_le
+#print axioms DleenMath.DivisionTowerBook.clustered_points_exponential_division_degree_general

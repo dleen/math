@@ -1,0 +1,729 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage{xurl}
+\usepackage{graphicx}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Gaussian but not locally Gaussian: the teeth of the Collatz stopping-time histogram},pdfauthor={David Leen}}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{inputthm}{Input}
+\renewcommand{\theinputthm}{I\arabic{inputthm}}
+\newtheorem*{numinput}{Numerical input (N)}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dens}{\operatorname{dens}}
+\newcommand{\Pass}{\operatorname{Pass}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\aaa}{\mathsf a}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\title[The teeth of the Collatz stopping-time histogram]{Gaussian but not locally Gaussian:\\ the teeth of the Collatz stopping-time histogram}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{October 2026}
+\subjclass[2020]{11B83, 11K65, 37A44, 60F05}
+\keywords{Collatz problem, total stopping time, local limit theorem, natural density, terminal residue}
+\begin{document}
+\begin{abstract}
+Let $B$ be the set of positive integers whose Collatz orbit reaches $1$, and $\tau(n)$ the total stopping time. On $B$, $\tau$ satisfies a central limit theorem, but it is not locally Gaussian: in $\ell^1$, the histogram of $\tau$ on $B\cap(1,X)$ is a Gaussian times a periodic profile $\Omega(k-\log_2X)$ of period $\log_23$, built from the law $\nu$ of the terminal residue $R(n)=\sum\log_2(1+1/(3u))$ over the odd values $u$ of the orbit. Every such profile, on $B$ or on an invariant subset of positive density, is an average of translates of the sawtooth $\frac{\log3}2\,2^{z\bmod\log_23}$. Hence the total variation along clocks is at most $\frac12$ and the $\ell^1$ distance to slowly varying sequences at most $2-\sqrt3$, with equality exactly when the terminal law modulo $\log_23$ is a point mass. Given positive predecessor density, the starts whose orbit passes through $2^j$ approach both bounds as $j\to\infty$, without numerical input. On $B$, a slowly varying approximation exists only if $\nu$ is uniform modulo $\log_23$. A computer-assisted residue bound excludes this: the distance is at least $0.00718$, and a positive proportion of central clocks is empty in every window $[X,(1+\delta)X)$ with $\delta<0.254$. That proportion is given exactly by the gaps of the support of $\nu$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+Consider the shortcut Collatz map $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$, and the ordinary map $C(n)=n/2$ or $3n+1$. Let $B$ be the set of $n\ge1$ whose orbit reaches $1$, and for $n\in B$ let $\tau(n)$ be the first shortcut time with $T^k(n)=1$ and $\tau_{\rm ord}(n)$ the first ordinary time with $C^k(n)=1$. All logarithms are natural, and we put
+\begin{equation}\label{eq:constants}
+ d=\log\frac43,\qquad\mu=\frac2d,\qquad\sigma^2=\frac{2(\log3)^2}{d^3},\qquad\sigma_J^2=\frac{2(\log2)^2}{d^3},\qquad\sigma_6^2=\frac{2(\log6)^2}{d^3}.
+\end{equation}
+For a set $A$ of positive integers, $\dens(A)=\lim_{X\to\infty}X^{-1}\#(A\cap[1,X])$ when the limit exists, and $\Phi$ is the standard normal distribution function. In \cite[Theorem 1.1]{L} we proved that $B$ has a natural density $h>0$ and that $\tau$ satisfies a central limit theorem on $B$ with centering $\mu\log n$ and scaling $\sigma\sqrt{\log n}$. Histograms of total stopping times look Gaussian from afar and comb-like from close up \cite{KAL}. This paper determines the comb exactly.
+
+For $n\in B$ let $J(n)$ be the number of odd steps before $1$, and let
+\[
+ R(n)=\sum_{u}\log_2\Bigl(1+\frac1{3u}\Bigr),
+\]
+the sum over the odd values $u$ of the orbit of $n$ before $1$; $\Res(n)=2^{R(n)}$ is Roosendaal's residue \cite{Roosendaal}. The product of the orbit's multipliers gives the exact identity
+\begin{equation}\label{eq:lattice}
+ \tau(n)=J(n)\log_23+\log_2n+R(n),\qquad\tau_{\mathrm{ord}}(n)=J(n)\log_26+\log_2n+R(n)\qquad(n\in B).
+\end{equation}
+Put $\aaa=\log_23$, $\rho^*=\sup_{n\in B}R(n)$ and $\rho^*_\nu=\sup\{R(v):v\in B,\ 3\nmid v\}$. Let $\pi_X$ be the law of $\tau(N)$ for $N$ uniform on $B\cap(1,X)$, $g_V(u)=(2\pi V)^{-1/2}e^{-u^2/2V}$, and $G_X(k)=g_{\sigma^2\log X}(k-\mu\log X)$; for a fixed $K>0$, the \emph{central clocks} are the $k\in\Z$ with $|k-\mu\log X|\le K\sqrt{\log X}$. A \emph{slowly varying family} is a family of nonnegative sequences $S_X$ on $\Z$ with $\sum_k|S_X(k+1)-S_X(k)|\to0$; no mass constraint is imposed. A family of laws $\pi'_X$ on $\Z$ admits a \emph{slowly varying $\ell^1$ approximation} if $\sum_k|\pi'_X(k)-S_X(k)|\to0$ for some slowly varying family. A Gaussian of variance tending to infinity is slowly varying, so the central limit theorem would suggest such an approximation. For a period $\mathsf L>1$ and an $\mathsf L$-periodic function $\Omega$ of bounded variation we measure the teeth by
+\[
+ \operatorname{TV}_1(\Omega)=\frac1{\mathsf L}\int_0^{\mathsf L}|\Omega(z+1)-\Omega(z)|\,dz,\qquad D(\Omega)=\min_{c\in\R}\frac1{\mathsf L}\int_0^{\mathsf L}|\Omega(z)-c|\,dz,
+\]
+and, when $\Omega$ has mean $1$, by $D_{\rm pr}(\Omega)=\mathsf L^{-1}\int_0^{\mathsf L}|\Omega(z)-1|\,dz$. The period is $\aaa=\log_23$ unless stated otherwise. We write $[z]_{\mathsf L}\in[0,\mathsf L)$ for the reduction of $z$ modulo $\mathsf L$, $[z]=[z]_\aaa$, and $q_{\mathsf L}(z)=\frac{\log2}{2^{\mathsf L}-1}\,2^{[z]_{\mathsf L}}$, a function of mean $1/\mathsf L$.
+
+\subsection{The local law}
+\begin{maintheorem}[Modulated local law]\label{thm:A}
+\leavevmode
+\begin{enumerate}
+\item For every bounded Lipschitz $f$ on $[0,\infty)$ the limit $\nu(f)=\lim_XX^{-1}\sum_{n<X,\,n\in B}f(R(n))$ exists, and $\rho^*<\infty$; so $\nu$ is a measure of mass $h$ on $[0,\rho^*]$, the \emph{terminal law}.
+\item With $\widehat\tau(n)=(\tau(n)-\mu\log n)/(\sigma\sqrt{\log n})$, the measures $X^{-1}\sum_{n\in B\cap(1,X)}\delta_{(\widehat\tau(n),R(n))}$ converge weakly to $N(0,1)\otimes\nu$, a measure of mass $h$: clock and residue are asymptotically independent.
+\item Let $q=q_\aaa$, that is $q(z)=\frac{\log2}2\,2^{[z]}$, and $\Omega=(\aaa/h)(\nu*q)$. Then $\Omega$ is $\aaa$-periodic, of bounded variation, with mean $1$ and $\frac12\log3\le\Omega\le\frac32\log3$, and
+\[
+ \sum_{j\in\Z}\bigl|\pi_X(j)-\Omega(j-\log_2X)\,G_X(j)\bigr|\longrightarrow0.
+\]
+\end{enumerate}
+\end{maintheorem}
+
+The histogram is thus a Gaussian envelope multiplied by a sawtooth of period $\log_23$ in the variable $j-\log_2X$; the sawtooth grows exactly like $2^z$ on every arc that carries no terminal mass (Proposition~\ref{prop:shape}). Since $j\mapsto j-\log_2X$ is an irrational rotation, the teeth have no exact period in $j$; their near-periods are the convergent numerators $2,3,8,19,65,\ldots$ of $\log_23$. The modulation is invisible to the central limit theorem, which sees only the mean of $\Omega$. Part (c) is proved in Appendix~\ref{app:local}, with a point law on almost all central clocks (Corollary~\ref{cor:B-point}), and extended to invariant subsets of $B$ in Appendix~\ref{app:invariant}. Appendix~\ref{app:local} also proves three companions. The ordinary clock obeys the same law with period $\log_26$: the histogram of $\tau_{\rm ord}$ is, in $\ell^1$, a Gaussian of centre $(3/d)\log X$ and variance $\sigma_6^2\log X$ times $\Omega_{\log_26}(j-\log_2X)$, where $\Omega_{\log_26}=(\log_26/h)(\nu*q_{\log_26})$ (Theorem~\ref{thm:B-local}). Every central clock is occupied: $\pi_X(j)\ge(\frac12\log3-o(1))\,G_X(j)$ uniformly on the central clocks (Theorem~\ref{thm:B-occupancy}), in contrast with the windows of Theorem~\ref{thm:empty}. And the sampling measure decides whether the terminal phase is seen: drawing $n\in B\cap[X,3X)$ with probability proportional to $1/n$ makes $\tau$ locally Gaussian, whatever $\nu$ is (Theorem~\ref{thm:B-sampling}).
+
+\begin{maintheorem}[Support and gaps]\label{thm:B}
+Let $\mathcal S=\overline{\{R(v):v\in B,\ 3\nmid v\}}$.
+\begin{enumerate}
+\item $\operatorname{supp}\nu=\mathcal S$, $\min\mathcal S=0=R(1)$ and $\max\mathcal S=\rho^*_\nu$.
+\item Every component of $[0,\rho^*_\nu]\setminus\mathcal S$ has length at most $\log_2\frac{86589}{81920}=0.07996\ldots$.
+\end{enumerate}
+\end{maintheorem}
+
+\subsection{Teeth on explicit populations}
+On explicit sets of positive density the comb is visible without any numerical input, and its shape is explicit. Let $\operatorname{Pred}_C(t)$ be the set of $n$ whose ordinary orbit visits $t$, and $\Omega_\infty(z)=\frac{\log3}2\,2^{[z]}=\aaa\,q(z)$; then $\operatorname{TV}_1(\Omega_\infty)=\frac12$, $D(\Omega_\infty)=2-\sqrt3$ and $D_{\rm pr}(\Omega_\infty)=1+\frac2{\log3}\bigl(\log\frac2{\log3}-1\bigr)=0.2701690\ldots$ (Corollary~\ref{cor:C-constants}). The median $\frac{\sqrt3}2\log3=0.9514\ldots$ of $\Omega_\infty$ attains $D(\Omega_\infty)$.
+
+\begin{maintheorem}[Gaussian but not locally Gaussian]\label{thm:C}
+For $j\ge0$ let $P_j=\operatorname{Pred}_C(2^j)$ be the set of $n$ whose orbit passes through $2^j$; for $j\ge3$ these are the convergent starts whose final run of halvings has length at least $j$. Let $\varepsilon_j=\sup_{n\in P_j}R(n)$, and let $\pi^{P_j}_X$ be the law of $\tau(n)$ for $n$ uniform in $P_j\cap(1,X)$.
+\begin{enumerate}
+\item $P_j$ has a positive natural density, $P_{j+1}\subseteq P_j\subseteq B$, and $\varepsilon_j\to0$. Explicitly, for $N\ge2$, $\varepsilon_j\le D_\vartheta N^{\vartheta-1}$ whenever $2^j>M_N$, the largest value of the full forward orbits of $B\cap[1,N]$, with $D_\vartheta$ as in Lemma~\ref{lem:tail}.
+\item For every $n\in P_j$, $\tau(n)-\log_2n\in[0,\varepsilon_j]+\aaa\Z$ and $\tau_{\rm ord}(n)-\log_2n\in[0,\varepsilon_j]+(\log_26)\Z$. If $\varepsilon_j<1$, then $\tau(n)=\lceil J(n)\log_23+\log_2n\rceil$ and $\tau_{\rm ord}(n)=\lceil J(n)\log_26+\log_2n\rceil$ for every $n\in P_j$.
+\item $\tau$ satisfies the central limit theorem on $P_j$: $\dens\{n\in P_j:\tau(n)\le\mu\log n+t\sigma\sqrt{\log n}\}=\dens(P_j)\Phi(t)$ for every $t$, and likewise for $\tau_{\rm ord}$ with $(3/d,\sigma_6^2)$.
+\item \emph{(Explicit local law.)} The limit below exists for each $j$ with $\varepsilon_j\le1$, is at most $2\varepsilon_j\log2$, and so
+\[
+ \lim_{j\to\infty}\,\lim_{X\to\infty}\sum_k\bigl|\pi^{P_j}_X(k)-\Omega_\infty(k-\log_2X)\,G_X(k)\bigr|=0.
+\]
+\item \emph{(Teeth constants.)} Let $\nu_{P_j}(f)=\lim_XX^{-1}\sum_{n<X,\,n\in P_j}f(R(n))$ be the terminal law of $P_j$ and $\Omega_{P_j}=(\aaa/\dens(P_j))(\nu_{P_j}*q)$ its profile (Theorem~\ref{thm:C-local}). Then $\sum_k|\pi^{P_j}_X(k+1)-\pi^{P_j}_X(k)|\to\operatorname{TV}_1(\Omega_{P_j})$, and every slowly varying family $S_X$ has $\liminf_X\sum_k|\pi^{P_j}_X(k)-S_X(k)|\ge D(\Omega_{P_j})$, with equality in the limit for $S_X=m_jG_X$, $m_j$ a median of $\Omega_{P_j}$. Moreover
+\[
+ \tfrac12\bigl(\sqrt3\,2^{-\varepsilon_j/2}-1\bigr)^2\le D(\Omega_{P_j})<2-\sqrt3,\qquad\tfrac14\bigl(5\cdot2^{-\varepsilon_j}-3\bigr)\le\operatorname{TV}_1(\Omega_{P_j})<\tfrac12,
+\]
+the lower bounds for $\varepsilon_j<\log_23$ and $\varepsilon_j\le\log_2\frac32$ respectively; so both constants tend to their maximal values $2-\sqrt3=0.2679\ldots$ and $\frac12$ of Theorem~\ref{thm:maxteeth}; for $\tau_{\rm ord}$ the corresponding constants tend to $\frac{7-2\sqrt6}5$ and $\frac45$. If $\varepsilon_j<\log_23$, the laws $\pi^{P_j}_X$ admit no slowly varying $\ell^1$ approximation; likewise for $\tau_{\rm ord}$ if $\varepsilon_j<\log_26$.
+\item \emph{(Comb and empty bins.)} Let $\delta\in(0,1]$ and $\lambda=\log_2(1+\delta)$. Every shortcut stopping time $k$ of a start in $P_j\cap[X,(1+\delta)X)$ has $k-\log_2X\in[0,\varepsilon_j+\lambda]+\aaa\Z$, so a proportion at least $(1-(\varepsilon_j+\lambda)/\aaa)^+$ of the integers in a long interval are not such stopping times, up to an error that tends to $0$ with the length of the interval, uniformly in $X$. Let $E^j_X$ be the proportion of central clocks taken by no start in $P_j\cap[X,(1+\delta)X)$, and $\mathcal S_j=\operatorname{supp}\nu_{P_j}$. Then $0\in\mathcal S_j\subseteq[0,\varepsilon_j]$ and
+\[
+ E^j_X\longrightarrow E_j(\delta)=1-\frac{\operatorname{Leb}\bigl((\mathcal S_j+[0,\lambda))\bmod\aaa\bigr)}\aaa\in\Bigl[1-\frac{\lambda+\varepsilon_j}\aaa,\ 1-\frac\lambda\aaa\Bigr],
+\]
+so $E_j(\delta)\to1-\lambda/\aaa$ as $j\to\infty$; for octaves this is $1-1/\log_23=0.3690\ldots$.
+\end{enumerate}
+More generally, for every $v\in B$ with $3\nmid v$ and every $\varepsilon\in(0,\aaa)$ there is $j$ such that $\operatorname{Pred}_C(2^jv)$ has positive density, satisfies (c), has $\tau(n)-\log_2n\in[R(v),R(v)+\varepsilon]+\aaa\Z$ for all its members, and admits no slowly varying $\ell^1$ approximation.
+\end{maintheorem}
+
+On $P_j$ every residue lies in $[0,\varepsilon_j]$, so by \eqref{eq:lattice} each stopping time lies within $\varepsilon_j$ above the lattice $\log_2n+\aaa\Z$, and the local law turns this comb into the sawtooth $\Omega_\infty$, whose teeth constants are the largest possible (Theorem~\ref{thm:maxteeth}). All limits are taken as $X\to\infty$ at fixed $j$ and then $j\to\infty$ (Remark~\ref{rem:C-limits}); for $j\ge76$ the bound $\varepsilon_j<0.9328$ is explicit (Remark~\ref{rem:explicitj}), so Ruggiero's formula \cite{Ruggiero} holds for every start whose orbit passes through $2^{76}$.
+
+\subsection{Maximal teeth}
+The constants $\frac12$ and $2-\sqrt3$ are not special to $P_j$: they are the largest possible.
+
+\begin{maintheorem}[The sawtooth is extremal]\label{thm:maxteeth}
+Let $A\subseteq B$ be invariant above some $R_0$, with positive density $d_A$, terminal law $\nu_A$ and profile $\Omega_A=(\aaa/d_A)(\nu_A*q)$ (Theorem~\ref{thm:C-local}); for $A=B$ these are $h$, $\nu$ and $\Omega$.
+\begin{enumerate}
+\item $\Omega_A(z)=d_A^{-1}\int\Omega_\infty(z-r)\,d\nu_A(r)$: every profile is an average of translates of the sawtooth.
+\item $\operatorname{TV}_1(\Omega_A)\le\frac12$, $D(\Omega_A)\le2-\sqrt3$ and $D_{\rm pr}(\Omega_A)\le0.2701690\ldots$, the values for $\Omega_\infty$. Each equality holds if and only if the image $\bar\nu_A$ of $\nu_A$ on $\R/\aaa\Z$ is a point mass. In particular all three inequalities are strict for $A=B$.
+\item If $\nu_A$ is carried by an interval of length $\rho<\aaa$, then $D(\Omega_A)\ge\frac12(\sqrt3\,2^{-\rho/2}-1)^2>0$; if $\rho\le\aaa-1$, then $\operatorname{TV}_1(\Omega_A)\ge\frac14(5\cdot2^{-\rho}-3)$, and if $\rho<1$, then $\operatorname{TV}_1(\Omega_A)\ge\frac14(2^{1-\rho}-1)$.
+\item For a period $\mathsf L>1$, every average $\Omega$ of translates of $\Omega^{\mathsf L}_\infty=\mathsf L\,q_{\mathsf L}$ by a probability measure on $\R/\mathsf L\Z$ satisfies
+\[
+ \operatorname{TV}_1(\Omega)\le\frac{2^{\mathsf L}-2}{2^{\mathsf L}-1},\qquad D(\Omega)\le\frac{2^{\mathsf L/2}-1}{2^{\mathsf L/2}+1}=\tanh\frac{\mathsf L\log2}4,
+\]
+with equality if and only if the measure is a point mass. For $\mathsf L=\log_26$ these are $\frac45$ and $\frac{7-2\sqrt6}5=0.4202\ldots$; they bound the teeth constants of $\tau_{\rm ord}$ on every invariant set, and are their limits on $P_j$ (Corollary~\ref{cor:C-constants}(g)).
+\end{enumerate}
+\end{maintheorem}
+
+By Theorem~\ref{thm:C}(e) the bounds in (b) are approached on $P_j$ and by (c) they are bracketed at every finite $j$. The mechanism is convexity: $\operatorname{TV}_1$, $D$ and $D_{\rm pr}$ are convex and invariant under translation, so averaging over the residue can only blur the teeth.
+
+\subsection{Empty bins and the full basin}
+\begin{maintheorem}[Empty bins]\label{thm:empty}
+Fix $\delta\in(0,1]$, put $\lambda=\log_2(1+\delta)$, and let $E_X$ be the proportion of the central clocks $j$ such that no $n\in B\cap[X,(1+\delta)X)$ has $\tau(n)=j$.
+\begin{enumerate}
+\item $E_X\to E(\delta)=1-\operatorname{Leb}\bigl((\mathcal S+[0,\lambda))\bmod\aaa\bigr)/\aaa$. Equivalently $E(\delta)=\aaa^{-1}\sum_i(g_i-\lambda)^+$, where the $g_i$ are the lengths of the components of the complement of $\mathcal S\bmod\aaa$ in $\R/\aaa\Z$. So $E(\delta)$ is convex and nonincreasing in $\lambda$, and tends to $1-\operatorname{Leb}(\mathcal S\bmod\aaa)/\aaa$ as $\delta\to0$.
+\item $E(\delta)\ge(1-(\lambda+\rho^*_\nu)/\aaa)^+$, with equality if $\delta\ge4669/81920=0.05699\ldots$; in particular $E(1)=(\aaa-1-\rho^*_\nu)^+/\aaa$.
+\item For every $\eta>0$, all but $O_\eta(1)$ of the $n\in B\cap[X,(1+\delta)X)$ satisfy $\tau(n)-\log_2X\in[0,\rho^*_\nu+\lambda+\eta)+\aaa\Z$.
+\end{enumerate}
+\end{maintheorem}
+
+Let $\bar\nu$ be the image of $\nu$ on $\R/\aaa\Z$.
+
+\begin{maintheorem}[The full basin]\label{thm:basin}
+\leavevmode
+\begin{enumerate}
+\item The teeth on $B$ are measured by the same constants: $\sum_k|\pi_X(k+1)-\pi_X(k)|\to\operatorname{TV}_1(\Omega)$, and $\liminf_X\sum_k|\pi_X(k)-S_X(k)|\ge D(\Omega)$ for every slowly varying family $S_X$, with equality in the limit for $S_X=mG_X$, $m$ a median of $\Omega$; as in Theorem~\ref{thm:C}, the comparison class carries no mass constraint. The following are equivalent: (i) the laws $\pi_X$ admit a slowly varying $\ell^1$ approximation; (ii) $\operatorname{TV}_1(\Omega)=0$; (iii) $D(\Omega)=0$; (iv) $\Omega\equiv1$; (v) $\bar\nu$ is $h/\aaa$ times Lebesgue measure. They imply (vi) $\nu\le(h/\aaa)\operatorname{Leb}$ on $\R$. Hence (i)--(v) fail in each of the following cases: $\nu$ is not absolutely continuous, in particular if $\nu$ has an atom or $\operatorname{Leb}(\mathcal S)=0$; $\rho^*_\nu<\aaa$; the mean of $R$ under $\nu/h$ is less than $\aaa/2=0.7924\ldots$; its variance is less than $\aaa^2/12=0.2093\ldots$; $\nu([0,r])>hr/\aaa$ for some $r>0$. If the laws of $\tau_{\rm ord}(n)$, $n$ uniform in $B\cap(1,X)$, admit a slowly varying $\ell^1$ approximation, then the image of $\nu$ on $\R/(\log_26)\Z$ is uniform, so $\nu\le(h/\log_26)\operatorname{Leb}$.
+\item \emph{(Conditional.)} If $\rho^*_\nu<\log_23$, then (i)--(vi) fail, so $\operatorname{TV}_1(\Omega)>0$ and $D(\Omega)>0$, and on $[0,\aaa)$
+\[
+ \Omega(z)=\frac{\log3}{2h}\,2^z\bigl[\mathcal A+2\mathcal T(z)\bigr],\qquad\mathcal A=\int2^{-r}\,d\nu(r),\quad\mathcal T(z)=\int_{r>z}2^{-r}\,d\nu(r),
+\]
+so $\Omega$ is strictly increasing on $(\rho^*_\nu,\aaa)$. If $\rho^*_\nu<\log_26$, then the laws of $\tau_{\rm ord}(n)$, $n$ uniform in $B\cap(1,X)$, admit no slowly varying $\ell^1$ approximation.
+\end{enumerate}
+\end{maintheorem}
+
+The hypotheses of Theorem~\ref{thm:basin}(b) are the numerical inputs (N) and (N$_6$) of Section~\ref{sec:basin}: the Roosendaal residues of convergent non-multiples of $3$ have supremum less than $3$, respectively $6$. They are supplied by a computer-assisted census, which gives $\rho^*\le1.258374187571$ (Corollary~\ref{cor:census}); numerically the largest residue below $2^{33}$ is at $993$, with $R(993)=0.32555\ldots$ and $\Res(993)=1.25314\ldots$. With Theorem~\ref{thm:maxteeth}(c) the census gives $D(\Omega)\ge0.00718$: every slowly varying family stays at $\ell^1$ distance at least $0.00718$ from $\pi_X$. By Theorem~\ref{thm:empty}(b), it also gives a positive proportion of empty central clocks in every window with $\delta<0.254$. Whether $\nu$ is absolutely continuous is open (Remark~\ref{rem:singular}).
+
+\subsection{What the proofs use}
+No numerical computation enters the structural proofs, that is, Theorems~\ref{thm:A}--\ref{thm:empty} and Theorem~\ref{thm:basin}(a), with the conditional Theorem~\ref{thm:basin}(b). Some imported inputs are kernel-checked Lean theorems; one of them, positive predecessor density, is available as Lean developments, Mazur's with a written account accompanying it, and has no refereed proof. One separately stated computer-assisted residue bound, (N), yields the all-basin Corollary~\ref{cor:census} and the numerical estimates. The inputs are: the timed passage theorem of \cite{L} and estimates from its proof; the positive predecessor density (Input~\ref{in:pos}), which is the density endpoint of Wirsching's program \cite{Wirsching} and the density form of what El Jaouhari \cite{ElJaouhari} calls the Applegate--Lagarias Conjecture~A, and which is used directly only in Theorems~\ref{thm:B}(a) and~\ref{thm:C} (through Lemma~\ref{lem:avoid}, and for $\dens P_j>0$), and otherwise only through the identity $\operatorname{supp}\nu=\mathcal S$ of Theorem~\ref{thm:B}(a), in Theorem~\ref{thm:maxteeth}(b) (strictness for $B$), Theorem~\ref{thm:empty} and Corollary~\ref{cor:census}; and a uniform sparsity bound for orbit sets (Input~\ref{in:OS}), proved here in Appendix~\ref{app:sparsity}. The positivity $h>0$ of \cite[Theorem 1.1]{L} itself rests on Mazur's target-one construction \cite{MazurPos}.
+
+The two halves of the story use different information. The comb (Theorem~\ref{thm:C}(b), the first part of Theorem~\ref{thm:C}(f), Theorem~\ref{thm:empty}(c) and the lower bound for $E_X$) uses only the lattice identity \eqref{eq:lattice} and Input~\ref{in:OS}. The failure of every slowly varying approximation needs, beyond these, only a density and a terminal law: by the Fourier criterion (Proposition~\ref{prop:fourier}) it does not use the local law of Appendix~\ref{app:local}. The sharp form of the teeth, the limits of $\operatorname{TV}_1$ and of the $\ell^1$ distance, and the occupied bins use the local law. The section on dependencies at the end of the paper gives the inputs in detail.
+
+\subsection{Context}
+Ruggiero \cite{Ruggiero} conjectured $\tau_{\rm ord}(n)=\lceil J(n)\log_26+\log_2n\rceil$ after testing it to $10^7$; Luo \cite{Luo} studied the residue, gave a floor formula for $J(n)$ under $\Res<2$, and remarked that no prior work bounded Roosendaal's residue, whose records are tabulated by Roosendaal \cite{Roosendaal}. Theorem~\ref{thm:C}(b) proves both kinds of formula on $P_j$ for large $j$. The comb has a classical shadow at the first descent. Terras's coefficient stopping time $\chi(n)$, the least $k$ with $3^{J_k(n)}<2^k$ for the number $J_k(n)$ of odd values among $n,T(n),\ldots,T^{k-1}(n)$, takes only the values $\lfloor1+m\log_23\rfloor$, $m\ge0$, so a proportion $1-1/\log_23$ of the integers are never its values: the octave constant of Theorem~\ref{thm:C}(f). Terras conjectured that $\chi(n)$ equals the stopping time $t(n)$, the least $k$ with $T^k(n)<n$, for every $n\ge2$ \cite[Conjecture~2.9]{Terras}, and verified it for $n\le250\,000$ \cite[p.~252]{Terras}; see \cite[\S5]{RT}. Winkler states that every value $\lfloor1+m\log_23\rfloor$ is a value of $t$, on a union of residue classes modulo $2^{\lfloor1+m\log_23\rfloor}$ \cite[\S2.1, Theorem~1]{Winkler}, and Rozier and Terracol proved $t(n)=\chi(n)$ for $2\le n\le2.8\cdot10^{19}$ \cite[Corollary~5.4]{RT}. Remark~\ref{rem:cst} recasts the conjecture through the residue. Kolpakov, Al Jumas and Luo \cite{KAL} observed a bimodality in stopping-time histograms and attributed it to residue-class arithmetic; whether the modulation accounts for it is not addressed here. Shakibaei Asli \cite{Shakibaei} gives an explicit near-conjugacy of the Collatz map with the rotation by $\log_63$, with a bounded error at every step; it is the per-step form of the lattice in \eqref{eq:lattice}, whereas here the accumulated error $R(n)$ is controlled in law and in support, which is what produces the comb. Kontorovich and Miller \cite{KM} and Lagarias and Soundararajan \cite{LS} proved Benford's law, the equidistribution of the logarithms of the initial iterates modulo $1$, inside the Terras window; the teeth are, by contrast, a failure of equidistribution of the terminal phase $\bar\nu$ at the complete stopping clock. Garcia and Tal \cite{GT} proved that orbit sets have Banach density zero; Input~\ref{in:OS} gives an explicit power saving, uniform over orbit sets, and it is what makes the terminal residue continuous in its tail. The companion paper \cite{BM} proves the Brownian descent to the minimum; Lemma~\ref{lem:landing} and the central limit theorem on invariant sets (Lemma~\ref{lem:invclt}) also appear there and are proved here for self-containment.
+
+Section~\ref{sec:inputs} states the inputs. Section~\ref{sec:terminal} constructs the terminal law and proves Theorems~\ref{thm:A} and~\ref{thm:B}; Section~\ref{sec:explicit} proves the Fourier criterion and Theorems~\ref{thm:C} and~\ref{thm:maxteeth}; Sections~\ref{sec:empty} and~\ref{sec:basin} prove Theorems~\ref{thm:empty} and~\ref{thm:basin}, with the census corollary, and state the open problems. Section~\ref{sec:numerics} gives numerical illustrations. The appendices prove the local law, the local law and the teeth constants on invariant sets, and the sparsity bound.
+
+\section{Conventions and inputs}\label{sec:inputs}
+\subsection{Syracuse notation}
+For odd positive $v$ let $S(v)=(3v+1)/2^{\nu_2(3v+1)}$, and let $a_j(v)=\nu_2(3S^{j-1}(v)+1)$ be its valuations. For real $x\ge1$ put
+\[
+ J_x(v)=\min\{j\ge0:S^j(v)\le x\},\qquad\Pass_x(v)=S^{J_x(v)}(v),
+\]
+with $J_x(v)=\infty$, and no landing point, when passage fails. For real $y\ge2$, $W_y$ is uniform on the odd integers in $[y,2y)$. A \emph{landing test} is a complex function on the odd positive integers; every expectation of a landing test assigns the value $0$ on the event of failed passage. For a source $y$, a threshold $x<y$, a frequency $\theta$ and a landing test $g$ put
+\[
+ Q_{y,x}(\theta,g)=\E\Bigl[e^{i\theta(J_x(W_y)-\log(y/x)/d)}g(\Pass_x(W_y));\,J_x(W_y)<\infty\Bigr].
+\]
+
+The following splits are elementary \cite[\S7]{L}. Let $z\le x$ and let $v>x$ be odd.
+\begin{equation}\label{eq:split}
+\begin{gathered}
+ J_z(v)<\infty\iff J_x(v)<\infty\text{ and }J_z(\Pass_x(v))<\infty,\quad\text{and then}\\
+ J_z(v)=J_x(v)+J_z(\Pass_x(v)),\qquad\Pass_z(v)=\Pass_z(\Pass_x(v)).
+\end{gathered}
+\end{equation}
+Indeed every Syracuse value before time $J_x(v)$ exceeds $x\ge z$.
+
+\subsection{The timed passage theorem}
+Fix $\alpha=1001/1000$. The following is Theorem~5.3 and Corollary~5.4 of \cite{L}. Let $L=\log x$, $\ell=\lfloor L^{4/5}\rfloor$, let $\mathcal M_x$ be the shell of odd $M$ with $J_x(M)=\ell$ and $|\log(M/x)-d\ell|\le L^{7/10}$, let $D_\ell=3^\ell\pi_\ell$ where $\pi_\ell$ is the law of the affine offset modulo $3^\ell$ \cite[\S3.2]{L}, and define
+\begin{gather*}
+ H_x(g)=\frac2d\sum_{M\in\mathcal M_x}\frac{D_\ell(M\bmod3^\ell)}{M}g(\Pass_x(M)),\\
+ \widehat H^\theta_x(g)=\frac2d\sum_{M\in\mathcal M_x}\frac{D_\ell(M\bmod3^\ell)}{M}e^{i\theta\delta(M)}g(\Pass_x(M)),
+\end{gather*}
+with $\delta(M)=\ell-\log(M/x)/d$.
+
+\begin{inputthm}[Timed relative passage {\cite[Theorem 5.3, Corollary 5.4]{L}}]\label{in:timed}
+Fix $\Theta\ge1$. There are $c>0$ and $C$ such that, for all large $x$, all real $y$ with $x^\alpha\le y\le x^{\alpha^2}$, all $|\theta|\le\Theta L^{-1/2}$ and all landing tests $|g|\le1$,
+\begin{equation}\label{eq:timed}
+ \E\bigl[e^{i\theta(J_x(W_y)-c_y)}g(\Pass_x(W_y));J_x(W_y)<\infty\bigr]
+ =e^{-\sigma_J^2\theta^2\log(2y/x)/2}\,\widehat H^\theta_x(g)+O(L^{-c}),
+\end{equation}
+where $c_y=\log(2y/x)/d$, and $H_x(1)=1+O(L^{-c})$. The functional $\widehat H^\theta_x$ does not depend on $y$.
+\end{inputthm}
+
+\emph{Status.} Proved in \cite{L}, cited throughout in its version~1; only some $c>0$ is used here. Its statement at the two endpoint sources $y\in\{x^\alpha,x^{\alpha^2}\}$ is also a kernel-checked Lean theorem (see the section on dependencies). The interval of sources enters only through Proposition~\ref{prop:density}. Note that $Q_{y,x}(\theta,g)$ is $e^{i\theta\log2/d}$ times the expectation in \eqref{eq:timed}, a factor common to all sources $y$.
+
+\subsection{Positive predecessor density and orbit sparsity}
+\begin{inputthm}[Positive predecessor density]\label{in:pos}
+For every $a\ge1$ with $3\nmid a$, the set $\operatorname{Pred}_C(a)$ of $n$ whose ordinary orbit visits $a$ has positive lower density.
+\end{inputthm}
+\emph{Status.} This is the density endpoint of Wirsching's positive-predecessor-density program \cite{Wirsching}; the classical unconditional bound is the power lower bound $\#(\operatorname{Pred}_C(a)\cap[1,x])\ge x^{0.84}$ of Krasikov and Lagarias \cite{KrLa}. Mazur \cite{MazurPred} proves Input~\ref{in:pos} for every such $a$, in a Lean development with a written account accompanying it; Shaik \cite{ShaikRate} also states the all-target form, and El Jaouhari's Lean development \cite{ElJaouhari} states it as the density form of an Applegate--Lagarias conjecture. In the author's Lean development, the kernel-checked declaration \nolinkurl{Collatz.G1SourcePredecessorCount.all_unit_targets_positive_density} is the author's adaptation of Mazur's fixed-seed construction \cite{MazurPos} to arbitrary targets; it does not import Mazur's theorem. We know of no refereed proof. The case $a=1$, $h>0$, enters through \cite[Theorem 1.1]{L}, from Mazur's target-one theorem \cite{MazurPos}. Input~\ref{in:pos} is used directly only in Theorems~\ref{thm:B}(a) and~\ref{thm:C} (through Lemma~\ref{lem:avoid}, and for $\dens P_j>0$), and otherwise only through the identity $\operatorname{supp}\nu=\mathcal S$ of Theorem~\ref{thm:B}(a), in Theorem~\ref{thm:maxteeth}(b) (strictness for $B$), Theorem~\ref{thm:empty} and Corollary~\ref{cor:census}; Remark~\ref{rem:withoutpos} shows that the qualitative content of Theorem~\ref{thm:C} survives without it.
+
+An \emph{orbit set} is the set of values $\{T^k(n):k\ge0\}$ of a $T$-orbit, each value counted once. Let $H(p)=-p\log_2p-(1-p)\log_2(1-p)$.
+
+\begin{inputthm}[Uniform sparsity of orbit sets]\label{in:OS}
+For every $\vartheta>H(\log_32)=0.94995\ldots$ there is $C_\vartheta$ such that for every orbit set $O$, every integer $a\ge0$ and every integer $m\ge1$, $\#(O\cap[a,a+m))\le C_\vartheta m^\vartheta$.
+\end{inputthm}
+\emph{Status.} Proved in Appendix~\ref{app:sparsity}, without computation. The proof gives an explicit, very large $C_\vartheta$, whose value is not used.
+
+For an orbit set $O$ and real $x\ge1$ put $\operatorname{tail}_O(x)=\sum_{u\in O,\ u\text{ odd},\ u>x}\log_2(1+1/(3u))$ and $\operatorname{tail}(x)=\sup_O\operatorname{tail}_O(x)$, over all orbit sets, finite or infinite.
+
+\begin{lemma}[The tail]\label{lem:tail}
+Let $H(\log_32)<\vartheta<1$ and $D_\vartheta=2^\vartheta C_\vartheta/(3\log2\,(1-2^{\vartheta-1}))$. Then $\operatorname{tail}(x)\le D_\vartheta x^{\vartheta-1}$ for $x\ge2$, and $\rho^*\le\operatorname{tail}(2)<\infty$.
+\end{lemma}
+
+\begin{proof}
+For $k\ge0$ the real block $[2^kx,2^{k+1}x)$ lies in the integer interval $[\lfloor2^kx\rfloor,\lfloor2^kx\rfloor+m_k)$ with $m_k=\lceil2^kx\rceil+1\le2^{k+1}x$, which holds at most $C_\vartheta(2^{k+1}x)^\vartheta$ points of $O$, and each odd $u$ in the block contributes at most $\log_2(1+1/(3u))\le1/(3\cdot2^kx\log2)$. Summing the geometric series over $k$ gives the bound. For $n\in B$, the odd values of the orbit before $1$ are distinct and at least $3$, so $R(n)\le\operatorname{tail}(2)$.
+\end{proof}
+
+We also use L\'evy's continuity theorem, Scheff\'e's identity, and Weyl's equidistribution theorem for the irrational rotation by $1/\aaa$: the proportion of integers $k$ in an interval of length $\ell$ with $k-c\in I+\aaa\Z$, for an arc $I$, tends to $|I|/\aaa$ as $\ell\to\infty$, uniformly in $c$ and in the position of the interval.
+
+\section{Invariant sets, the terminal law and the support}\label{sec:terminal}
+Throughout, $h=\dens(B)>0$ \cite[Theorem 1.1]{L}, and for $n\in B$, $J(n)$ and $R(n)$ are as in \eqref{eq:lattice}. The identity \eqref{eq:lattice} is \cite[(36)]{L} for odd $n$, together with $\tau(2n)=\tau(n)+1$, $J(2n)=J(n)$ and $R(2n)=R(n)$. A set $A$ is \emph{invariant above} $R_0$ if $n\in A\iff C(n)\in A$ for every $n>R_0$.
+
+\subsection{Invariant sets}
+\begin{lemma}[Landing rule]\label{lem:landing}
+Let $A$ be invariant above $R_0$, let $x\ge R_0$, and let $W>x$ be odd with $J_x(W)<\infty$; put $P=\Pass_x(W)$. Define $\widehat E(P)=P$ if $P>R_0$, and $\widehat E(P)=2^{i^*}P$ with $i^*=\lfloor\log_2(R_0/P)\rfloor$ if $P\le R_0$. Then $W\in A\iff\widehat E(P)\in A$.
+\end{lemma}
+
+\begin{proof}
+Let $M'=S^{J_x(W)-1}(W)>x$. Every ordinary value of the orbit before $M'$ is at least the next Syracuse value, hence exceeds $x\ge R_0$. After $M'$ the orbit visits $3M'+1=2^bP,2^{b-1}P,\ldots,P$. If $P>R_0$, every value up to $P$ exceeds $R_0$, and invariance applied along the orbit gives $W\in A\iff P\in A$. If $P\le R_0$, the first value of the orbit in $[1,R_0]$ is $2^{i^*}P$, because $2^bP=3M'+1>3R_0$ forces $b>i^*$; every earlier value exceeds $R_0$, so $W\in A\iff2^{i^*}P\in A$.
+\end{proof}
+
+\begin{proposition}[Densities of invariant sets]\label{prop:density}
+Let $A$ be invariant above $R_0$, and suppose that every member of $A$ enters $[1,R_0]$. Then $\Pp(W_y\in A)$ converges as $y\to\infty$, and $A$ has a natural density equal to its limit.
+\end{proposition}
+
+\begin{proof}
+Let $x\ge\max(R_0,x_0)$ and $x^\alpha\le y\le x^{\alpha^2}$. Members of $A$ pass below $x$, so Lemma~\ref{lem:landing} gives $\Pp(W_y\in A)=\E[\ind_A(\widehat E(\Pass_x(W_y)));J_x(W_y)<\infty]$, and Input~\ref{in:timed} at $\theta=0$ gives $H_x(\ind_A\circ\widehat E)+O((\log x)^{-c})$, uniformly in $y$. So $f(b)=\Pp(W_{e^b}\in A)$ satisfies $\sup_{b\le u\le\alpha b}|f(u)-f(b)|\ll b^{-c}$, and converges by \cite[Lemma 6.1]{L}; call the limit $p_A$. By \cite[Lemma 2.2(1)]{L} the odd members of $A$ have density $p_A/2$. For odd $v>R_0$ and $e\ge0$, $2^ev\in A\iff v\in A$, so \cite[Lemma 2.2(2)]{L} gives $\dens(A)=p_A$.
+\end{proof}
+
+The sets used below are of this kind: the first-entrance cells $A_w$ of Proposition~\ref{prop:terminal}, the predecessor sets $\operatorname{Pred}_C(t)$, and $P_j$. The central limit theorem on invariant sets follows from one chaining lemma, which also serves the joint law of clock and residue.
+
+\begin{lemma}[Chaining]\label{lem:chain}
+Let $\Psi$ be a complex function on the odd positive integers with $|\Psi|\le1$ and $\Psi=0$ off $B$, such that $\E\Psi(W_y)\to\psi_\infty$ as $y\to\infty$. Suppose that there are $R_0$, $\kappa>0$ and $C_0$, and for each $x\ge R_0$ a function $\varphi_x$ on the odd elements of $B\cap[1,x]$ with $|\varphi_x|\le1$, such that $|\Psi(W)-\varphi_x(\Pass_x(W))|\le C_0x^{-\kappa}$ for every odd $W>x$ in $B$. Then, for every $u\in\R$, with $\theta_Y=u/(\sigma_J\sqrt{\log Y})$,
+\[
+ \E\bigl[\Psi(W_Y)\,e^{i\theta_Y(J(W_Y)-\log Y/d)}\bigr]\longrightarrow\psi_\infty e^{-u^2/2},
+\]
+where the integrand is $0$ wherever $\Psi$ vanishes.
+\end{lemma}
+
+\begin{proof}
+For real $y$ let $F_y(\theta)=\E[\Psi(W_y)e^{i\theta(J(W_y)-\log y/d)}]$. Let $x\ge R_0$ and $y\in\{x^\alpha,x^{\alpha^2}\}$, and define the landing test $g_x(P)=\varphi_x(P)e^{i\theta(J(P)-\log x/d)}$ for odd $P\in B$, $P\le x$, and $g_x(P)=0$ otherwise. A source in $B$ passes below $x$, with $J(W)=J_x(W)+J(\Pass_x(W))$, and $W\in B$ if and only if $\Pass_x(W)\in B$; hence $|F_y(\theta)-Q_{y,x}(\theta,g_x)|\le C_0x^{-\kappa}$. Input~\ref{in:timed} at the two sources $x^\alpha,x^{\alpha^2}$, which share $\widehat H^\theta_x(g_x)$, gives after multiplication and subtraction
+\[
+ F_{x^{\alpha^2}}(\theta)=e^{-\sigma_J^2\theta^2(\alpha^2-\alpha)\log x/2}F_{x^\alpha}(\theta)+O\bigl((\log x)^{-c}+x^{-\kappa}\bigr)\qquad(|\theta|\le\Theta(\log x)^{-1/2}).
+\]
+Fix $R\ge\max(R_0,x_0(\Theta))$, with $\Theta=1+|u|/\sigma_J$ and $x_0(\Theta)$ the threshold of Input~\ref{in:timed}, and descend through $Y_i=Y^{\alpha^{-i}}$ to the first $b_R=Y_k$ in $[R^\alpha,R^{\alpha^2})$. Every threshold used is at least $R$ and their logarithms grow geometrically from $\log R$, so the accumulated error is $O((\log R)^{-c}+R^{-\kappa})$, uniformly in $Y$; the multipliers are at most one. Thus
+\[
+ F_Y(\theta_Y)=e^{-u^2(1-\log b_R/\log Y)/2}F_{b_R}(\theta_Y)+O_u\bigl((\log R)^{-c}+R^{-\kappa}\bigr).
+\]
+For fixed $R$ the source $W_{b_R}$ ranges over a finite set on which $J$ is finite wherever $\Psi\ne0$, so $F_{b_R}(\theta_Y)-\E\Psi(W_{b_R})\to0$ as $Y\to\infty$, while $\log b_R/\log Y\to0$. Finally $\E\Psi(W_{b_R})\to\psi_\infty$ as $R\to\infty$, uniformly over the possible $b_R$. Let $Y\to\infty$, then $R\to\infty$.
+\end{proof}
+
+\begin{lemma}[Central limit theorem on invariant sets]\label{lem:invclt}
+Let $A\subseteq B$ be invariant above $R_0$. Then $A$ has a natural density, and for every $t\in\R$, $\dens\{n\in A:\tau(n)\le\mu\log n+t\sigma\sqrt{\log n}\}=\dens(A)\Phi(t)$; likewise for $\tau_{\rm ord}$ with $(3/d,\sigma_6^2)$.
+\end{lemma}
+
+\begin{proof}
+Members of $A$ reach $1\le R_0$, so Proposition~\ref{prop:density} gives the density and $\Pp(W_y\in A)\to\dens(A)$. Lemma~\ref{lem:chain} with $\Psi=\ind_A$ and $\varphi_x=\ind_A\circ\widehat E$, exact by Lemma~\ref{lem:landing}, and L\'evy's theorem give the octave law of $(J(W_Y)-\log Y/d)/(\sigma_J\sqrt{\log Y})$ on $A$. For odd $n\in A$, \eqref{eq:lattice}, $0\le R(n)\le\rho^*$, $\aaa/d+1/\log2=\mu$ and $\aaa\sigma_J=\sigma$ give $(\tau(n)-\mu\log n)/(\sigma\sqrt{\log n})=(J(n)-\log n/d)/(\sigma_J\sqrt{\log n})+O((\log n)^{-1/2})$; with $(\log_26)/d+1/\log2=3/d$ and $(\log_26)\sigma_J=\sigma_6$ the same holds for $\tau_{\rm ord}$. Since $\tau(2^ev)=e+\tau(v)$ and $A$ is invariant under doubling above $R_0$, \cite[Lemmas 2.1 and 2.2]{L} give the density statements.
+\end{proof}
+
+\subsection{The terminal law and the joint law}
+\begin{proposition}[Terminal law]\label{prop:terminal}
+For every bounded Lipschitz $f$ on $[0,\infty)$ the limit $\nu(f)=\lim_X X^{-1}\sum_{n<X,\,n\in B}f(R(n))$ exists, and $\E[f(R(W_y))\ind_B(W_y)]\to\nu(f)$. Thus $\nu$ is a measure of mass $h$ supported in $[0,\rho^*]$.
+\end{proposition}
+
+\begin{proof}
+For $N\ge1$ and $w\le N$, let $A_w=\{n:\text{the first value of the orbit of }n\text{ in }[1,N]\text{ is }w\}$. Each $A_w$ is invariant above $N$, its members enter $[1,N]$, and so it has a density by Proposition~\ref{prop:density}, and $\Pp(W_y\in A_w)\to\dens(A_w)$. Every $n\in B$ lies in exactly one $A_w$, and $A_w\subseteq B$ or $A_w\cap B=\emptyset$ according as $w\in B$. The odd values of the orbit before the entrance value $w$ are distinct and exceed $N$, so $R(n)=R(w)+\theta_N(n)$ with $0\le\theta_N(n)\le\operatorname{tail}(N)$. Hence
+\[
+ \frac1X\sum_{n<X,\,n\in B}f(R(n))=\sum_{w\le N,\,w\in B}f(R(w))\frac{\#(A_w\cap[1,X))}X+O\bigl(\mathrm{Lip}(f)\operatorname{tail}(N)\bigr),
+\]
+so the upper and lower limits differ by $O(\mathrm{Lip}(f)\operatorname{tail}(N))$ for every $N$, and Lemma~\ref{lem:tail} gives the limit; the octave form follows in the same way.
+\end{proof}
+
+
+\begin{proposition}[Joint law of clock and residue]\label{prop:product}
+For every bounded Lipschitz $f$ and $\omega\in\R$, with $\theta_Y=\omega/(\sigma_J\sqrt{\log Y})$,
+\[
+ \E\bigl[e^{i\theta_Y(J(W_Y)-\log Y/d)}f(R(W_Y))\ind_B(W_Y)\bigr]\longrightarrow e^{-\omega^2/2}\nu(f).
+\]
+\end{proposition}
+
+\begin{proof}
+We may assume $\norm f_\infty\le1$. Apply Lemma~\ref{lem:chain} with $\Psi=\ind_Bf\circ R$ and $\varphi_x=f\circ R$: for odd $W>x$ in $B$ the odd values before $\Pass_x(W)$ are distinct and exceed $x$, so $|f(R(W))-f(R(\Pass_x(W)))|\le\mathrm{Lip}(f)\operatorname{tail}(x)\le\mathrm{Lip}(f)D_\vartheta x^{\vartheta-1}$ by Lemma~\ref{lem:tail}, and $\E\Psi(W_y)\to\nu(f)$ by Proposition~\ref{prop:terminal}.
+\end{proof}
+
+\subsection{The support}
+\begin{lemma}[Predecessors that avoid a bounded range]\label{lem:avoid}
+Let $v\in B$ with $3\nmid v$, and $N\ge1$. Let $M_N$ be the largest value of the full forward orbits $\{C^k(w):k\ge0\}$ of the finitely many $w\in B\cap[1,N]$, so that $M_N\ge4$, and choose $j$ with $t=2^jv>M_N$. Then every $n\in\operatorname{Pred}_C(t)$ has all its orbit values before the first visit to $t$ larger than $N$, and $R(n)\in[R(v),R(v)+\operatorname{tail}(N)]$. Moreover $\operatorname{Pred}_C(t)$ has a positive density.
+\end{lemma}
+
+\begin{proof}
+If some orbit value $w\le N$ of $n$ occurred before the first visit to $t$, the orbit of $w$ would reach $t$, so $w\in B$ (because $t\in B$) and the orbit of $w$ would contain $t>M_N$, contradicting the definition of $M_N$. Since $n\in B$, its orbit does not repeat before $1$, so $R(n)$ splits at the visit to $t$: it is the sum of $\log_2(1+1/(3u))$ over the odd values $u$ before $t$, which are distinct, exceed $N$ and so contribute at most $\operatorname{tail}(N)$, plus $R(t)$. Halvings add no odd values, so $R(t)=R(2^jv)=R(v)$. Finally $\operatorname{Pred}_C(t)$ is invariant above $t$ and its members enter $[1,t]$, so it has a density by Proposition~\ref{prop:density}, which is positive by Input~\ref{in:pos}, since $3\nmid t$.
+\end{proof}
+
+\begin{lemma}[Multiples of three]\label{lem:three}
+Let $n\in B$ have odd part $m$. If $3\nmid m$, then $R(n)=R(m)$ with $m\in B$ and $3\nmid m$. If $3\mid m$, then $R(n)=\log_2(1+1/(3m))+R(S(m))$, where $S(m)\in B$ and $3\nmid S(m)$. Consequently, for $\eta>0$, every $n\in B$ with $R(n)>\rho^*_\nu+\eta$ or $\operatorname{dist}(R(n),\mathcal S)\ge\eta$ has an odd part that is a multiple of $3$ at most $m_0(\eta)=1/(3(2^\eta-1))$, and $\rho^*_\nu\le\rho^*\le\rho^*_\nu+\log_2\frac{10}9$.
+\end{lemma}
+
+\begin{proof}
+Halvings contribute nothing, the first odd value of the orbit of $n$ is $m$, and $S(m)=(3m+1)/2^{\nu_2(3m+1)}\equiv2^{-\nu_2(3m+1)}\not\equiv0\pmod3$. In the second case $R(n)-R(S(m))=\log_2(1+1/(3m))$, with $R(S(m))\in\mathcal S\subseteq[0,\rho^*_\nu]$ and $m\ge3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+(a) ($\mathcal S\subseteq\operatorname{supp}\nu$.) Fix $v\in B$ with $3\nmid v$ and $\eta>0$. Choose $N$ with $\operatorname{tail}(N)<\eta/2$, and let $t$ be as in Lemma~\ref{lem:avoid}. Let $f$ be piecewise linear with $0\le f\le1$, $f=1$ on $[R(v),R(v)+\eta/2]$ and support in $(R(v)-\eta,R(v)+\eta)$. By Lemma~\ref{lem:avoid}, $f(R(n))=1$ for every $n\in\operatorname{Pred}_C(t)$, so Proposition~\ref{prop:terminal} gives $\nu(f)\ge\dens\operatorname{Pred}_C(t)>0$. Hence $R(v)\in\operatorname{supp}\nu$, and $\operatorname{supp}\nu$ is closed. ($\operatorname{supp}\nu\subseteq\mathcal S$.) Let $x\notin\mathcal S$ and $\eta=\operatorname{dist}(x,\mathcal S)>0$. By Lemma~\ref{lem:three}, every $n\in B$ with $|R(n)-x|<\eta/2$ has an odd part that is a multiple of $3$ at most $m_0(\eta/2)$, and these $n$ form a set of density $0$. So $\nu((x-\eta/2,x+\eta/2))=0$. The extremes follow from $R(1)=0$, $1\in B$, $R\ge0$, and the fact that the maximum of the closure of a bounded set is its supremum.
+
+(b) Let $v\in B$ with $3\nmid v$, and let $m=u_0,u_1,\ldots,u_J=1$ be the Syracuse orbit of its odd part. As in Lemma~\ref{lem:three}, no $u_i$ is a multiple of $3$ and every $u_i$ lies in $B$; for $i<J$, $u_i\ge5$. The points $R(v)=R(u_0)>R(u_1)>\cdots>R(u_J)=0$ lie in $\mathcal S$, and consecutive ones differ by $\log_2(1+1/(3u_i))$. Let $(a,b)$ be a component of $[0,\rho^*_\nu]\setminus\mathcal S$; then $a,b\in\mathcal S$. If every such $R(v)$ were less than $b$, then $b\in\mathcal S$ would be a limit of them, and they would eventually lie in $(a,b)$; so some chain descends from $R(v)\ge b$ to $0\le a$, and two consecutive points $R(u_i)\ge b$, $R(u_{i+1})\le a$ straddle the gap. The exact Syracuse orbits $5\to1$ and $1069\to401\to301\to113\to85\to1$, with $18$ halvings in the second, give $c=R(5)=\log_2\frac{16}{15}$ and $r=R(1069)=\log_2\frac{2^{18}}{3^5\cdot1069}=\log_2\frac{262144}{259767}$ in $\mathcal S$, since $3\nmid1069$. If $b\le c$, the gap lies in $[0,r]$ or in $[r,c]$, so $b-a\le\max(r,c-r)=c-r=\log_2\frac{86589}{81920}$. If $a\ge c$, then $u_i\ne5$, because $R(5)=c<b$; so $u_i\ge7$ and $b-a\le\log_2\frac{22}{21}<\log_2\frac{86589}{81920}$. No gap contains $c$.
+\end{proof}
+
+\subsection{The local law}
+\begin{proposition}[Shape of the modulation]\label{prop:shape}
+Let $q$ and $\Omega=(\aaa/h)(\nu*q)$ be as in Theorem~\ref{thm:A}.
+\begin{enumerate}
+\item $\Omega$ has mean $1$ on $\R/\aaa\Z$, total variation at most $2\log3$, and $\frac12\log3\le\Omega\le\frac32\log3$. It is right-continuous.
+\item In the sense of distributions on the circle, $d\Omega=(\log2)\,\Omega\,dz-(\aaa\log2/h)\,d\bar\nu$. So $\Omega$ is proportional to $2^z$ exactly on each arc carrying no $\bar\nu$-mass, and drops by $(\aaa/h)\log2\cdot\bar\nu(\{z\})$ at each atom of $\bar\nu$.
+\item $\widehat\Omega(k)=\bigl(\widehat\nu(k)/h\bigr)\,\frac{\log2}{\log2-2\pi ik/\aaa}$ for $k\in\Z$, where $\widehat\Omega(k)=\aaa^{-1}\int_0^\aaa\Omega(z)e^{-2\pi ikz/\aaa}dz$ and $\widehat\nu(k)=\int e^{-2\pi ikr/\aaa}d\nu(r)$. The second factor never vanishes, so $\Omega$ determines $\bar\nu$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $\int_0^\aaa q=\frac12(2^\aaa-1)=1$ and $\nu$ has mass $h$, so the mean of $\Omega$ is $1$. On $[0,\aaa)$, $q$ takes values in $[\frac12\log2,\frac32\log2)$ and has total variation $2\log2$ around the circle; convolving with $\nu$ of mass $h$ and multiplying by $\aaa/h$ gives the bounds, since $\aaa\log2=\log3$. As $q$ is right-continuous, so is $\nu*q$, by dominated convergence. (b) On the circle $q'=(\log2)q$ away from its single jump, of size $-\log2$ at $z\equiv0$; convolve with $\bar\nu$. (c) The normalized Fourier coefficient of $q$ is $\aaa^{-1}\frac{\log2}2\int_0^\aaa e^{z(\log2-2\pi ik/\aaa)}dz=\aaa^{-1}\log2/(\log2-2\pi ik/\aaa)$, since $2^\aaa=3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+(a) is Lemma~\ref{lem:tail} and Proposition~\ref{prop:terminal}. (b) By Proposition~\ref{prop:product} with $f(r)=e^{i\phi r}$ and L\'evy's theorem, the octave laws of $((J(W_Y)-\log Y/d)/(\sigma_J\sqrt{\log Y}),R(W_Y))$ on $B$ converge to $N(0,1)\otimes\nu$. For odd $n\in B$, \eqref{eq:lattice}, $\aaa/d+1/\log2=\mu$ and $\aaa\sigma_J=\sigma$ give $\widehat\tau(n)=(J(n)-\log n/d)/(\sigma_J\sqrt{\log n})+O(\rho^*/\sqrt{\log n})$, and $\tau(2^ev)-\mu\log(2^ev)=\tau(v)-\mu\log v+O(e)$; summing octaves and powers of two as in \cite[Lemma 2.2]{L} gives (b). (c) is Theorem~\ref{thm:B-local}, and the properties of $\Omega$ are Proposition~\ref{prop:shape}(a).
+\end{proof}
+
+\section{Teeth on explicit populations}\label{sec:explicit}
+Let $\mathsf L\in\{\log_23,\log_26\}$, and let $\tau_{\mathsf L}$ be $\tau$ or $\tau_{\rm ord}$ accordingly, so that $\tau_{\mathsf L}(n)=J(n)\mathsf L+\log_2n+R(n)$ by \eqref{eq:lattice}.
+
+\begin{proposition}[Fourier criterion]\label{prop:fourier}
+Let $A\subseteq B$ have a natural density $d_A>0$ and a terminal law: $\nu_A(f)=\lim_XX^{-1}\sum_{n<X,\,n\in A}f(R(n))$ exists for every bounded Lipschitz $f$ on $[0,\infty)$, and is given by a finite measure $\nu_A$. If the laws $\pi^A_X$ of $\tau_{\mathsf L}(n)$, $n$ uniform in $A\cap(1,X)$, admit a slowly varying $\ell^1$ approximation, then the image of $\nu_A$ on $\R/\mathsf L\Z$ is $d_A/\mathsf L$ times Lebesgue measure, and $\nu_A(E)\le(d_A/\mathsf L)\operatorname{Leb}(E)$ for every Borel $E\subseteq\R$. In particular no such approximation exists if $\nu_A$ is carried by an interval of length less than $\mathsf L$.
+\end{proposition}
+
+The hypotheses hold for $A=B$ (\cite[Theorem 1.1]{L} and Proposition~\ref{prop:terminal}) and for every $A\subseteq B$ of positive density invariant above some $R_0$ (Theorem~\ref{thm:C-local}(a)). The proof uses neither the central limit theorem nor the local law.
+
+\begin{proof}
+Suppose $S_X$ exist, and let $\mathcal N_X=\#(A\cap(1,X))=d_AX+o(X)$. Fix $\lambda_0>1$. The counts $c_X(k)=\#\{n\in A\cap[X,\lambda_0X):\tau_{\mathsf L}(n)=k\}$ satisfy $c_X=\mathcal N_{\lambda_0X}\pi^A_{\lambda_0X}-\mathcal N_X\pi^A_X+O(1)$, so $c_X/X=\lambda_0d_A\,S_{\lambda_0X}-d_A\,S_X+e_X$ with $\norm{e_X}_1\to0$, and the main term $\sigma_X$ satisfies $\sum_k|\sigma_X(k+1)-\sigma_X(k)|\to0$. For $\theta\notin2\pi\Z$, summation by parts gives $|\sum_k\sigma_X(k)e^{ik\theta}|\le|e^{i\theta}-1|^{-1}\sum_k|\sigma_X(k+1)-\sigma_X(k)|$, so $X^{-1}\sum_{n\in A\cap[X,\lambda_0X)}e^{i\theta\tau_{\mathsf L}(n)}\to0$. Take $\theta=\theta_\ell=2\pi\ell/\mathsf L$ with $\ell\ne0$, which is not in $2\pi\Z$ since $\mathsf L$ is irrational. By \eqref{eq:lattice}, $e^{i\theta\tau_{\mathsf L}(n)}=e^{i\theta\log_2X}e^{i\theta\log_2(n/X)}e^{i\theta R(n)}$. Cut $[X,\lambda_0X)$ at the points $u_iX$, $u_i=\lambda_0^{i/M}$, $0\le i\le M$. On the $i$-th piece $|e^{i\theta\log_2(n/X)}-e^{i\theta\log_2u_i}|\le|\theta|\log_2\lambda_0/M$, and the terminal law, applied at $u_{i+1}X$ and $u_iX$ to $f(r)=e^{i\theta r}$, gives $X^{-1}\sum_{n\in A\cap[u_iX,u_{i+1}X)}e^{i\theta R(n)}\to(u_{i+1}-u_i)\widehat\nu_A(\theta)$, where $\widehat\nu_A(\theta)=\int e^{i\theta r}d\nu_A(r)$. Letting $X\to\infty$ and then $M\to\infty$,
+\[
+ 0=\lim_{X\to\infty}\Bigl|X^{-1}\sum_{n\in A\cap[X,\lambda_0X)}e^{i\theta\tau_{\mathsf L}(n)}\Bigr|=|\widehat m(\theta)\,\widehat\nu_A(\theta)|,
+\]
+where $\widehat m(\theta)=\int_1^{\lambda_0}e^{i\theta\log_2u}\,du=\log2\,(\lambda_0e^{i\theta\log_2\lambda_0}-1)/(\log2+i\theta)$.
+As $|\lambda_0e^{i\theta\log_2\lambda_0}|=\lambda_0>1$, $\widehat m(\theta)\ne0$, so $\widehat\nu_A(2\pi\ell/\mathsf L)=0$ for every $\ell\ne0$. These are the Fourier coefficients of the image $\bar\nu_A$ of $\nu_A$ on $\R/\mathsf L\Z$, a measure of mass $d_A$; so $\bar\nu_A=(d_A/\mathsf L)\operatorname{Leb}$. Finally, with $\pi:\R\to\R/\mathsf L\Z$, $\nu_A(E)\le\nu_A(E+\mathsf L\Z)=\bar\nu_A(\pi E)=(d_A/\mathsf L)\operatorname{Leb}(\pi E)\le(d_A/\mathsf L)\operatorname{Leb}(E)$; an interval of length less than $\mathsf L$ cannot carry mass $d_A$ under this bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+(a) $P_j$ is invariant above $2^j$, its members enter $[1,2^j]$, and $3\nmid2^j$; so it has a positive density by Proposition~\ref{prop:density} and Input~\ref{in:pos}. An orbit through $2^{j+1}$ passes through $2^j$, and $2^j\in B$. For $j\ge3$, the orbit of a member of $B$ passes through $2^j$ exactly when its last odd step lands on $2^k$ with $k\ge j$, or when it is itself a power of two at least $2^j$. If $2^j>M_N$, Lemma~\ref{lem:avoid} with $v=1$ and $t=2^j$ gives $R(n)\le\operatorname{tail}(N)\le D_\vartheta N^{\vartheta-1}$ for all $n\in P_j$, by Lemma~\ref{lem:tail}; as $N$ is arbitrary, $\varepsilon_j\to0$.
+
+(b) By \eqref{eq:lattice}, $\tau(n)-\log_2n-J(n)\aaa=R(n)\in[0,\varepsilon_j]$, and likewise for $\tau_{\rm ord}$. If $\varepsilon_j<1$, put $x=J(n)\aaa+\log_2n$; the integer $\tau(n)=x+R(n)$ lies in $[x,x+1)$, so $\tau(n)=\lceil x\rceil$. The same holds for $\tau_{\rm ord}$, and $(\tau_{\rm ord}(n)-\log_2n)/\log_26=J(n)+R(n)/\log_26\in[J(n),J(n)+1)$ gives the floor formula for $J(n)$.
+
+(c) is Lemma~\ref{lem:invclt} for $A=P_j$.
+
+(d) is Corollary~\ref{cor:C-explicit}, since $\nu_{P_j}$ is carried by $[0,\varepsilon_j]$.
+
+(e) The limits are Corollary~\ref{cor:C-constants}(a),(b). Since $\nu_{P_j}$ is carried by $[0,\varepsilon_j]$, Theorem~\ref{thm:maxteeth}(c) with $\rho=\varepsilon_j$ gives the lower bounds, which tend to $2-\sqrt3$ and $\frac12$ as $\varepsilon_j\to0$. For the strict upper bounds, by Theorem~\ref{thm:maxteeth}(b) it suffices that $\bar\nu_{P_j}$ is not a point mass. By Corollary~\ref{cor:C-constants}(e), $\mathcal S_j$ contains $0$ and $R(u)$ for every $u\in P_j$ with $3\nmid u$. Take $u=m_k=(4^k-1)/3$ with $k\ge2$, $3\nmid k$ and $2k\ge j$: its orbit passes through $4^k$, so $m_k\in P_j$; $m_k\equiv k\not\equiv0\pmod3$; and $0<R(m_k)=\log_2\frac{4^k}{4^k-1}<\aaa$. So $\bar\nu_{P_j}$ charges every neighbourhood of the two distinct points $0$ and $R(m_k)$ of $\R/\aaa\Z$. If $\varepsilon_j<\mathsf L$, Proposition~\ref{prop:fourier} with $A=P_j$ excludes a slowly varying approximation, since $\nu_{P_j}$ is carried by $[0,\varepsilon_j]$. The constants of $\tau_{\rm ord}$ are Corollary~\ref{cor:C-constants}(g).
+
+(f) For $n\in P_j\cap[X,(1+\delta)X)$, (b) gives $\tau(n)-\log_2X\in\log_2(n/X)+[0,\varepsilon_j]+\aaa\Z\subseteq[0,\varepsilon_j+\lambda]+\aaa\Z$, and Weyl's theorem gives the proportion. The limit $E_j(\delta)$ and $0\in\mathcal S_j$ are Corollary~\ref{cor:C-constants}(e), and $\mathcal S_j\subseteq[0,\varepsilon_j]$ because $R\le\varepsilon_j$ on $P_j$. So $[0,\lambda)\subseteq\mathcal S_j+[0,\lambda)\subseteq[0,\lambda+\varepsilon_j)$, which gives the bracket, since $\lambda\le1<\aaa$.
+
+For the last statement, choose $N$ with $\operatorname{tail}(N)<\varepsilon$ and $t=2^jv>M_N$ as in Lemma~\ref{lem:avoid}: $\operatorname{Pred}_C(t)$ has positive density, its members have $R(n)\in[R(v),R(v)+\varepsilon]$, Lemma~\ref{lem:invclt} applies to it, and so does Proposition~\ref{prop:fourier}, through the terminal law of Theorem~\ref{thm:C-local}(a), carried by $[R(v),R(v)+\varepsilon]$.
+\end{proof}
+
+\begin{remark}[Without positive predecessor density]\label{rem:withoutpos}
+The qualitative content of Theorem~\ref{thm:C} survives without Input~\ref{in:pos}. Fix $\varepsilon\in(0,\aaa)$ and $N$ with $\operatorname{tail}(N)<\varepsilon$. The first-entrance cells $A_w$, $w\in B\cap[1,N]$, of Proposition~\ref{prop:terminal} are invariant above $N$, have densities by Proposition~\ref{prop:density}, and partition $B$; their densities sum to $h>0$, so some $A_w$ has positive density. On it $R\in[R(w),R(w)+\varepsilon]$, so by Lemma~\ref{lem:invclt}, Theorem~\ref{thm:C-local}(a) and Proposition~\ref{prop:fourier} it is a set of positive density on which $\tau$ satisfies the central limit theorem but admits no slowly varying $\ell^1$ approximation. The population is not explicit, but the argument uses no positivity input beyond $h>0$, which enters through \cite[Theorem 1.1]{L}.
+\end{remark}
+
+\subsection{Maximal teeth}
+\begin{lemma}[Strict averaging]\label{lem:strict}
+Let $\mathsf L>0$, let $\psi$ be a bounded measurable function on $\R/\mathsf L\Z$, and suppose that the circle is the union of two disjoint open arcs $I_+$ and $I_-$ of positive length and their two common endpoints, with $\psi>0$ on $I_+$ and $\psi<0$ on $I_-$. For a probability measure $\eta$ on $\R/\mathsf L\Z$ put $\psi_\eta(z)=\int\psi(z-r)\,d\eta(r)$. Then $\int|\psi_\eta|\le\int|\psi|$, with equality if and only if $\eta$ is a point mass.
+\end{lemma}
+
+\begin{proof}
+$|\psi_\eta(z)|\le\int|\psi(z-r)|\,d\eta(r)$; integrate over $z$ and use Fubini's theorem and translation invariance. A point mass at $s$ gives $\psi_\eta=\psi(\cdot-s)$ and equality. Otherwise take $s_1\ne s_2$ in the support of $\eta$. The complement of the open arc $s_1+I_+$ is the closed arc $s_1+\bar I_-$, which has the length of $I_-$ and so contains the open arc $s_2+I_-$ only if $s_2=s_1$. Hence $Z=(s_1+I_+)\cap(s_2+I_-)$ is a nonempty open set. For $z\in Z$ the open sets $z-I_+\ni s_1$ and $z-I_-\ni s_2$ have positive $\eta$-measure, and $r\mapsto\psi(z-r)$ is positive on the first and negative on the second; so $|\psi_\eta(z)|<\int|\psi(z-r)|\,d\eta(r)$ on $Z$, and the inequality of integrals is strict.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:maxteeth}]
+(a) $\Omega_\infty=\aaa q$. (b) Let $\eta$ be the image of $\nu_A/d_A$ on $\R/\aaa\Z$, so that $\Omega_A(z)=\int\Omega_\infty(z-r)\,d\eta(r)$ by (a). On $[0,\aaa)$, $\Omega_\infty(w)=\frac{\log3}2\,2^w$ is increasing, $\Omega_\infty(w+1)=2\Omega_\infty(w)$ for $w<\aaa-1$ and $\Omega_\infty(w+1)=\frac23\Omega_\infty(w)$ for $w\ge\aaa-1$. Apply Lemma~\ref{lem:strict} with $\mathsf L=\aaa$ to three functions: to $\psi(w)=\Omega_\infty(w+1)-\Omega_\infty(w)$, with $I_+=(0,\aaa-1)$, for which $\psi_\eta(z)=\Omega_A(z+1)-\Omega_A(z)$; to $\psi=\Omega_\infty-m_\infty$, $m_\infty=\Omega_\infty(\aaa/2)$ the median, with $I_+=(\aaa/2,\aaa)$; and to $\psi=\Omega_\infty-1$, with $I_+=(z_1,\aaa)$, $z_1=\log_2(2/\log3)\in(0,\aaa)$. This gives $\operatorname{TV}_1(\Omega_A)\le\operatorname{TV}_1(\Omega_\infty)$, $D(\Omega_A)\le\aaa^{-1}\int_0^\aaa|\Omega_A-m_\infty|\le D(\Omega_\infty)$ and $D_{\rm pr}(\Omega_A)\le D_{\rm pr}(\Omega_\infty)$, each with equality only for a point mass; a point mass at $s$ gives $\Omega_A=\Omega_\infty(\cdot-s)$, with equality throughout. The values for $\Omega_\infty$ are Corollary~\ref{cor:C-constants}(d). For $A=B$, $\mathcal S=\operatorname{supp}\nu$ contains $R(1)=0$ and $R(5)=\log_2\frac{16}{15}\in(0,\aaa)$ (Theorem~\ref{thm:B}(a)), so $\eta$ is not a point mass.
+
+(c) Translating, which changes neither $\operatorname{TV}_1$ nor $D$, we may assume that $\nu_A$ is carried by $[0,\rho]$. For $z\in[\rho,\aaa)$ and $r\in[0,\rho]$, $[z-r]=z-r$, so $\Omega_A(z)=\kappa2^z$ on $[\rho,\aaa)$ with $\kappa=\frac{\log3}{2d_A}\int2^{-r}\,d\nu_A(r)\ge\frac{\log3}2\,2^{-\rho}$. For every $c$, $\int_\rho^\aaa|\kappa2^z-c|\,dz$ is at least its value at the median $c=\kappa2^{(\rho+\aaa)/2}$, which is $(\kappa/\log2)(2^\aaa-2\cdot2^{(\rho+\aaa)/2}+2^\rho)=(\kappa/\log2)(\sqrt3-2^{\rho/2})^2$. Dividing by $\aaa$ and using $\aaa\log2=\log3$, $D(\Omega_A)\ge(\kappa/\log3)(\sqrt3-2^{\rho/2})^2\ge\frac12(\sqrt3\,2^{-\rho/2}-1)^2$, which is positive as $2^{\rho/2}<\sqrt3$. For $\operatorname{TV}_1$: if $z\in[\rho,\aaa-1)$, then $z,z+1\in[\rho,\aaa)$ and $|\Omega_A(z+1)-\Omega_A(z)|=\kappa2^z$; if $z\in[\aaa-1+\rho,\aaa)$, then $z+1-\aaa\in[\rho,1)$ and $|\Omega_A(z+1)-\Omega_A(z)|=\kappa2^z-\kappa2^{z+1-\aaa}=\frac13\kappa2^z$. These ranges are disjoint. For $\rho\le\aaa-1$ both are used, and
+\[
+ \aaa\operatorname{TV}_1(\Omega_A)\ge\frac\kappa{\log2}\Bigl[\Bigl(\frac32-2^\rho\Bigr)+\bigl(1-2^{\rho-1}\bigr)\Bigr],\quad\text{so}\quad\operatorname{TV}_1(\Omega_A)\ge\frac{2^{-\rho}}2\Bigl(\frac52-\frac32\,2^\rho\Bigr)=\frac{5\cdot2^{-\rho}-3}4;
+\]
+for $\rho<1$ the second range alone gives $\operatorname{TV}_1(\Omega_A)\ge\frac{2^{-\rho}}2(1-2^{\rho-1})=\frac{2^{1-\rho}-1}4$.
+
+(d) $\Omega^{\mathsf L}_\infty(z)=c_{\mathsf L}2^{[z]_{\mathsf L}}$ with $c_{\mathsf L}=\mathsf L\log2/(2^{\mathsf L}-1)$, so that the mean is $1$. It is increasing on $[0,\mathsf L)$ with median $c_{\mathsf L}2^{\mathsf L/2}$, and $D(\Omega^{\mathsf L}_\infty)=\frac{c_{\mathsf L}}{\mathsf L\log2}(2^{\mathsf L}-2\cdot2^{\mathsf L/2}+1)=\frac{(2^{\mathsf L/2}-1)^2}{2^{\mathsf L}-1}=\frac{2^{\mathsf L/2}-1}{2^{\mathsf L/2}+1}$. Also $\Omega^{\mathsf L}_\infty(w+1)-\Omega^{\mathsf L}_\infty(w)$ equals $\Omega^{\mathsf L}_\infty(w)$ for $[w]_{\mathsf L}<\mathsf L-1$ and $-(1-2^{1-\mathsf L})\Omega^{\mathsf L}_\infty(w)$ otherwise, so
+\[
+ \operatorname{TV}_1(\Omega^{\mathsf L}_\infty)=\frac{c_{\mathsf L}}{\mathsf L\log2}\Bigl[(2^{\mathsf L-1}-1)+(1-2^{1-\mathsf L})(2^{\mathsf L}-2^{\mathsf L-1})\Bigr]=\frac{2^{\mathsf L}-2}{2^{\mathsf L}-1}.
+\]
+Lemma~\ref{lem:strict} applies as in (b), with $I_+=(0,\mathsf L-1)$ and $I_+=(\mathsf L/2,\mathsf L)$. For $\mathsf L=\aaa$ these values are $\frac12$ and $\frac{\sqrt3-1}{\sqrt3+1}=2-\sqrt3$, and for $\mathsf L=\log_26$ they are $\frac45$ and $\frac{\sqrt6-1}{\sqrt6+1}=\frac{7-2\sqrt6}5$.
+\end{proof}
+
+\begin{remark}[The coefficient stopping time]\label{rem:cst}
+For $n\ge2$ let $J_k(n)$ be the number of odd values among $n,T(n),\ldots,T^{k-1}(n)$ and $R_k(n)$ the sum of $\log_2(1+1/(3u))$ over these odd values, so that $\log_2(T^k(n)/n)=J_k(n)\aaa-k+R_k(n)$, as in \eqref{eq:lattice}. Thus $t(n)$ is the least $k$ with $k-J_k(n)\aaa>R_k(n)$, and $\chi(n)$ the least $k$ with $k-J_k(n)\aaa>0$; in particular $\chi(n)\le t(n)$, so $\chi(n)=\infty$ implies $t(n)=\infty$. Suppose $\chi(n)<\infty$, and put $m=J_{\chi(n)}(n)$. If the step from $T^{\chi(n)-1}(n)$ were odd, then $\chi-J_\chi\aaa\le(\chi-1-J_{\chi-1}\aaa)+1-\aaa<0$; so it is even, $\chi(n)=\lfloor1+m\aaa\rfloor$ and $\chi(n)-m\aaa=1-\{m\aaa\}$. Hence
+\[
+ t(n)=\chi(n)\iff R_{\chi(n)}(n)<1-\{m\log_23\}:
+\]
+Terras's conjecture says that the residue accumulated before the coefficient stopping time never reaches the distance from $m\log_23$ to the next integer. The values $T^i(n)$, $i<\chi(n)$, are at least $n$, so $R_{\chi(n)}(n)\le m/(3n\log2)$; if moreover $t(n)<\infty$, they are distinct, and $R_{\chi(n)}(n)\le\operatorname{tail}(n-1)$. Hence $t(n)=\chi(n)$ whenever $1-\{m\log_23\}>m/(3n\log2)$, an effective condition, and, by Lemma~\ref{lem:tail}, whenever $n\ge3$, $t(n)<\infty$ and $1-\{m\log_23\}>D_\vartheta(n-1)^{\vartheta-1}$, a condition uniform in $m$ whose constant is not explicit. A counterexample with $t(n)<\infty$ therefore needs $2^{\chi(n)}/3^m$ within a factor $2^{D_\vartheta(n-1)^{\vartheta-1}}$ of $1$, as for the exponents of a cycle. Rozier and Terracol \cite{RT} control the same product through the harmonic mean of the odd terms.
+\end{remark}
+
+\section{Empty bins}\label{sec:empty}
+Fix $\delta\in(0,1]$ and put $\lambda=\log_2(1+\delta)\in(0,1]$. For the shortcut clock let
+\[
+ c^\delta_X(j)=\#\{n\in B\cap[X,(1+\delta)X):\tau(n)=j\},\qquad z_j=j-\log_2X,\qquad G_X(j)=g_{\sigma^2\log X}(j-\mu\log X),
+\]
+let $I_X=\{j\in\Z:|j-\mu\log X|\le K\sqrt{\log X}\}$ be the central clocks for a fixed $K>0$, and let $E_X$ be the proportion of $j\in I_X$ with $c^\delta_X(j)=0$. On $\R/\aaa\Z$ define the window kernel $k_\lambda(w)=\log2\cdot2^{[w]}\ind\{[w]\in[0,\lambda)\}$, where $[w]\in[0,\aaa)$ is the reduction modulo $\aaa$.
+
+\begin{lemma}[Window kernel]\label{lem:windowkernel}
+$(1+\delta)\,q(w-\lambda)-q(w)=k_\lambda(w)$ for all $w$.
+\end{lemma}
+
+\begin{proof}
+$1+\delta=2^\lambda$ and $2^\aaa=3$. If $[w]\in[\lambda,\aaa)$, then $[w-\lambda]=[w]-\lambda$ and $(1+\delta)q(w-\lambda)=\frac{\log2}2\,2^{[w]}=q(w)$. If $[w]\in[0,\lambda)$, then $[w-\lambda]=[w]-\lambda+\aaa$, so $(1+\delta)q(w-\lambda)=\frac{\log2}2\cdot3\cdot2^{[w]}$, and the difference is $\log2\cdot2^{[w]}$.
+\end{proof}
+
+\begin{proposition}[Window point law]\label{prop:windowlaw}
+There are sets $A_X\subseteq I_X$ with $\#A_X=(1-o(1))\#I_X$ such that, uniformly for $j\in A_X$,
+\[
+ X^{-1}c^\delta_X(j)=\aaa\,(\nu*k_\lambda)(z_j)\,G_X(j)+o\bigl((\log X)^{-1/2}\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $c_Y(j)=\#\{n\in B\cap(1,Y):\tau(n)=j\}=\#(B\cap(1,Y))\,\pi_Y(j)$; then $c^\delta_X=c_{(1+\delta)X}-c_X+O(1)$. Apply Corollary~\ref{cor:B-point} at $Y=X$ with the constant $K$, and at $Y=(1+\delta)X$ with $K+1$, whose central range contains $I_X$ for large $X$; let $A_X$ be the intersection of the two sets of good clocks with $I_X$, so $\#A_X=(1-o(1))\#I_X$. For $j\in A_X$ and $Y\in\{X,(1+\delta)X\}$, $c_Y(j)=hY\,\Omega(j-\log_2Y)\,g_{\sigma^2\log Y}(j-\mu\log Y)(1+o(1))$, by \cite[Theorem 1.1]{L}. For central $j$, $g_{\sigma^2\log Y}(j-\mu\log Y)=G_X(j)(1+O((\log X)^{-1/2}))$, and $j-\log_2((1+\delta)X)=z_j-\lambda$. Since $\Omega$ is bounded and $G_X\le(2\pi\sigma^2\log X)^{-1/2}$, the relative errors are absolute errors $o((\log X)^{-1/2})$, and
+\[
+ X^{-1}c^\delta_X(j)=h\,G_X(j)\bigl[(1+\delta)\Omega(z_j-\lambda)-\Omega(z_j)\bigr]+o\bigl((\log X)^{-1/2}\bigr).
+\]
+As $\Omega=(\aaa/h)(\nu*q)$, Lemma~\ref{lem:windowkernel} and linearity of convolution turn the bracket into $(\aaa/h)(\nu*k_\lambda)(z_j)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:empty}]
+\emph{The limit (a).}
+Write $U=\mathcal S+[0,\lambda)$ and $U^\circ=\mathcal S+(0,\lambda)$, modulo $\aaa$. Each connected component of $U$ is an arc of length at least $\lambda$, so $U$ has at most $\lceil\aaa/\lambda\rceil$ components. A point $s\in\mathcal S$ lies in $U\setminus U^\circ$ only if $(s-\lambda,s)\cap\mathcal S=\emptyset$; such points are at least $\lambda$ apart, so $U$ and $U^\circ$ differ by finitely many points and $\operatorname{Leb}(U^\circ)=\operatorname{Leb}(U)$.
+
+\emph{Occupied bins.} Let $F(z)=\nu((z-\lambda,z))$, the $\nu$-mass of an open arc. $F$ is lower semicontinuous, so $V_c=\{F>c\}$ is open for every $c>0$; and $\{F>0\}=U^\circ$, because the open arc $(z-\lambda,z)$ has positive $\nu$-mass exactly when it meets $\mathcal S=\operatorname{supp}\nu$ (Theorem~\ref{thm:B}(a)). Thus $\operatorname{Leb}(V_c)\uparrow\operatorname{Leb}(U)$ as $c\downarrow0$. Since $k_\lambda\ge\log2$ on $[0,\lambda)$, $\nu*k_\lambda\ge\log2\cdot F$. For $j\in A_X$ with $z_j\in V_c$, Proposition~\ref{prop:windowlaw} gives $X^{-1}c^\delta_X(j)\ge\aaa\log2\cdot c\,G_X(j)-o((\log X)^{-1/2})$, and $G_X(j)\ge(2\pi\sigma^2\log X)^{-1/2}e^{-K^2/(2\sigma^2)}$ on $I_X$; so $c^\delta_X(j)>0$ for large $X$. Choose a finite union $I$ of open arcs with $I\subseteq V_c$ and $\operatorname{Leb}(I)\ge\operatorname{Leb}(V_c)-\varepsilon$. Since $\aaa$ is irrational, the proportion of $j\in I_X$ with $z_j\in I$ tends to $\operatorname{Leb}(I)/\aaa$ (Weyl). Hence $\limsup E_X\le1-(\operatorname{Leb}(V_c)-\varepsilon)/\aaa$; let $c\downarrow0$ and $\varepsilon\downarrow0$.
+
+\emph{Empty bins.} For $\varepsilon>0$ let $Z^\varepsilon=\{z:\operatorname{dist}(z,U)\ge\varepsilon\}$. Suppose $n\in B\cap[X,(1+\delta)X)$ has $\tau(n)=j$ with $z_j\in Z^\varepsilon$. By \eqref{eq:lattice}, $z_j\equiv\log_2(n/X)+R(n)\pmod\aaa$ with $\log_2(n/X)\in[0,\lambda)$; if $R(n)$ were within $\varepsilon$ of $\mathcal S$, then $z_j$ would be within $\varepsilon$ of $U$. So $\operatorname{dist}(R(n),\mathcal S)\ge\varepsilon$, and by Lemma~\ref{lem:three} the odd part of $n$ is a multiple of $3$ at most $m_0(\varepsilon)$. Since $\delta\le1$, each odd part has at most one multiple $2^em$ in the window, so at most $m_0(\varepsilon)$ clocks with phase in $Z^\varepsilon$ are occupied, uniformly in $X$. By Weyl, the proportion of $j\in I_X$ with $z_j\in Z^\varepsilon$ tends to $\operatorname{Leb}(Z^\varepsilon)/\aaa\ge(\aaa-\operatorname{Leb}(U)-2\varepsilon\lceil\aaa/\lambda\rceil)/\aaa$, while $\#I_X\to\infty$. So $\liminf E_X\ge E(\delta)-2\varepsilon\lceil\aaa/\lambda\rceil/\aaa$ for every $\varepsilon>0$.
+
+\emph{Lower bound and wide windows.} Since $\mathcal S\subseteq[0,\rho^*_\nu]$, $\mathcal S+[0,\lambda)\subseteq[0,\rho^*_\nu+\lambda)$, whose image modulo $\aaa$ has measure at most $\min(\aaa,\rho^*_\nu+\lambda)$; this gives the inequality in (b). Now let $\lambda\ge\log_2\frac{86589}{81920}$, that is $\delta\ge4669/81920$. Every $t\in[0,\rho^*_\nu+\lambda)$ lies in $\mathcal S+[0,\lambda)$: let $s=\max(\mathcal S\cap[0,t])$; if $t\ge s+\lambda$ and $t<\rho^*_\nu$, then $t$ lies in a component of $[0,\rho^*_\nu]\setminus\mathcal S$ starting at $s$ of length greater than $\lambda$, contrary to Theorem~\ref{thm:B}(b); and if $t\ge\rho^*_\nu$, then $s=\rho^*_\nu$. So $\mathcal S+[0,\lambda)=[0,\rho^*_\nu+\lambda)$, whose image modulo $\aaa$ has measure $\min(\aaa,\rho^*_\nu+\lambda)$.
+
+\emph{Gap spectrum.} The set $\bar{\mathcal S}=\mathcal S\bmod\aaa$ is closed and contains $0$. If $\bar{\mathcal S}$ is the whole circle, both sides of the formula in (a) vanish. Otherwise its complement is a countable disjoint union of open arcs $(s_i,s_i+g_i)$ with $s_i\in\bar{\mathcal S}$. Let $z\notin\bar{\mathcal S}$ lie in the $i$-th arc. Then $z\in\bar{\mathcal S}+[0,\lambda)$ if and only if $\bar{\mathcal S}$ meets $(z-\lambda,z]$, and since $(s_i,z]$ misses $\bar{\mathcal S}$ and $\lambda<\aaa$, this happens if and only if $z-s_i<\lambda$. So the complement of $\bar{\mathcal S}+[0,\lambda)$ is $\bigcup_i[s_i+\lambda,s_i+g_i)$, of measure $\sum_i(g_i-\lambda)^+$. Each term is convex and nonincreasing in $\lambda$, and as $\lambda\downarrow0$ the sum increases to $\sum_ig_i=\aaa-\operatorname{Leb}(\bar{\mathcal S})$.
+
+\emph{The comb.} By Lemma~\ref{lem:three}, the $n\in B\cap[X,(1+\delta)X)$ with $R(n)>\rho^*_\nu+\eta$ have odd parts that are multiples of $3$ at most $m_0(\eta)$; since $\delta\le1$, each odd part has at most one multiple $2^em$ in the window, so there are $O_\eta(1)$ of them. Every other $n$ in the window has $\tau(n)-\log_2X\in\log_2(n/X)+[0,\rho^*_\nu+\eta]+\aaa\Z$ by \eqref{eq:lattice}, which proves (c).
+\end{proof}
+
+\begin{remark}[Without positive predecessor density]\label{rem:emptynopos}
+Input~\ref{in:pos} enters Theorem~\ref{thm:empty} only through the identity $\operatorname{supp}\nu=\mathcal S$ of Theorem~\ref{thm:B}(a). Without it, the proof above gives
+\[
+ 1-\frac{\operatorname{Leb}((\mathcal S+[0,\lambda))\bmod\aaa)}\aaa\le\liminf_XE_X\le\limsup_XE_X\le1-\frac{\operatorname{Leb}((\operatorname{supp}\nu+[0,\lambda))\bmod\aaa)}\aaa:
+\]
+the lower bound uses only \eqref{eq:lattice}, Lemma~\ref{lem:three} and Weyl's theorem, and the upper bound is the argument for occupied bins with $\operatorname{supp}\nu$ in place of $\mathcal S$, for which $\{F>0\}=(\operatorname{supp}\nu+(0,\lambda))\bmod\aaa$ by the definition of the support. Since $\operatorname{supp}\nu\subseteq\mathcal S$ without Input~\ref{in:pos}, the two sides can differ only through residues carried by a set of starts of density zero. Such a set can still occupy clocks, since one start suffices; this is why positivity is needed for the exact limit.
+\end{remark}
+
+\begin{remark}[The ordinary clock]\label{rem:emptyordinary}
+Theorem~\ref{thm:empty} holds for the ordinary clock, with $\aaa$ replaced by $\log_26$ throughout. The lower bound uses only $\tau_{\rm ord}=J\log_26+\log_2n+R$, Lemma~\ref{lem:three} and Weyl's theorem for the rotation by $1/\log_26$. For the upper bound, Proposition~\ref{prop:windowlaw} holds for $\tau_{\rm ord}$, with Corollary~\ref{cor:B-point} for $\mathsf L=\log_26$ and the kernel identity $(1+\delta)q_{\mathsf L}(w-\lambda)-q_{\mathsf L}(w)=\log2\cdot2^{[w]_{\mathsf L}}\ind\{[w]_{\mathsf L}<\lambda\}$, proved as Lemma~\ref{lem:windowkernel} with $2^{\mathsf L}$ in place of $3$. So the proportion of empty central ordinary bins tends to $1-\operatorname{Leb}((\mathcal S+[0,\lambda))\bmod\log_26)/\log_26$, which equals $(\log_26-\lambda-\rho^*_\nu)^+/\log_26$ for $\delta\ge4669/81920$.
+\end{remark}
+
+\section{The full basin}\label{sec:basin}
+\begin{proof}[Proof of Theorem~\ref{thm:basin}]
+Write $z_k=k-\log_2X$ and $P_X(k)=\Omega(z_k)G_X(k)$, so that $\norm{\pi_X-P_X}_1\to0$ by Theorem~\ref{thm:A}(c).
+
+(a) The total variations of $\pi_X$ and $P_X$ differ by at most $2\norm{\pi_X-P_X}_1$. Moreover $P_X(k+1)-P_X(k)=(\Omega(z_k+1)-\Omega(z_k))G_X(k)+\Omega(z_k+1)(G_X(k+1)-G_X(k))$, the second term has $\ell^1$ norm at most $\norm\Omega_\infty$ times the total variation $2(2\pi\sigma^2\log X)^{-1/2}$ of $G_X$, and Lemma~\ref{lem:B-rotation}, applied to the $\aaa$-periodic function $z\mapsto|\Omega(z+1)-\Omega(z)|$ of bounded variation, gives $\sum_k|\Omega(z_k+1)-\Omega(z_k)|G_X(k)\to\operatorname{TV}_1(\Omega)$. This proves the first limit; the statement about $D(\Omega)$ is Corollary~\ref{cor:C-constants}(a),(f). (i)$\Rightarrow$(v): Proposition~\ref{prop:fourier} with $A=B$. (v)$\Leftrightarrow$(iv): by Proposition~\ref{prop:shape}(c), whose second factor never vanishes, $\widehat\Omega(k)=0$ for every $k\ne0$ if and only if $\widehat\nu(k)=0$ for every $k\ne0$, that is, if and only if $\bar\nu$ is a multiple of Lebesgue measure, necessarily $h/\aaa$ times it; and $\Omega$, right-continuous with mean $1$ (Proposition~\ref{prop:shape}(a)), is $\equiv1$ exactly when its nonzero Fourier coefficients vanish. (iv)$\Rightarrow$(i): $P_X=G_X$ is slowly varying. (iv) implies (ii) and (iii). (ii)$\Rightarrow$(iv): then $\Omega(z+1)=\Omega(z)$ for almost every $z$; since $1/\aaa$ is irrational, the rotation by $1$ on $\R/\aaa\Z$ is ergodic, so $\Omega$ is almost everywhere constant, equal to its mean $1$, and $\Omega\equiv1$ by right-continuity. (iii)$\Rightarrow$(iv): $D(\Omega)=0$ means that $\Omega$ is almost everywhere constant. (v)$\Rightarrow$(vi): as at the end of the proof of Proposition~\ref{prop:fourier}.
+
+\emph{Failure of (vi).} By Lemma~\ref{lem:three}, as in the second half of the proof of Theorem~\ref{thm:B}(a), which does not use Input~\ref{in:pos}, $\nu$ is carried by $\mathcal S\subseteq[0,\rho^*_\nu]$. If $\rho^*_\nu<\aaa$, then $(h/\aaa)\operatorname{Leb}([0,\rho^*_\nu])<h=\nu([0,\rho^*_\nu])$. Condition (vi) forces $\nu$ to be absolutely continuous. Suppose (vi), so that $\nu=p\operatorname{Leb}$ with $0\le p\le h/\aaa$ on $[0,\infty)$, $p=0$ on $(-\infty,0)$ and $\int p=h$. Then $\int x\,p(x)\,dx-(h/\aaa)\int_0^\aaa x\,dx=\int(x-\aaa)\bigl(p(x)-(h/\aaa)\ind_{[0,\aaa]}(x)\bigr)dx\ge0$, because the integrand is nonnegative and $\int(p-(h/\aaa)\ind_{[0,\aaa]})=0$; so the mean of $\nu/h$ is at least $\aaa/2$. With $m$ this mean and $I=[m-\aaa/2,m+\aaa/2]$, likewise $\int\bigl((x-m)^2-\aaa^2/4\bigr)\bigl(p(x)-(h/\aaa)\ind_I(x)\bigr)dx\ge0$, so the variance of $\nu/h$ is at least $\aaa^{-1}\int_I(x-m)^2\,dx=\aaa^2/12$. Finally $\nu([0,r])\le hr/\aaa$ is (vi) for $[0,r]$.
+
+\emph{The ordinary clock.} This is Proposition~\ref{prop:fourier} with $A=B$ and $\mathsf L=\log_26$.
+
+(b) If $\rho^*_\nu<\aaa$, (a) shows that (i)--(vi) fail. Since $\nu$ is carried by $[0,\rho^*_\nu]\subset[0,\aaa)$, for $0\le z<\aaa$ one has $[z-r]=z-r$ when $r\le z$ and $[z-r]=z-r+\aaa$ when $r>z$; with $2^\aaa=3$ and $\aaa\log2=\log3$ this gives the formula for $\Omega$, and $\mathcal T\equiv0$ on $(\rho^*_\nu,\aaa)$. If $\rho^*_\nu<\log_26$, then $\nu$, of mass $h$ on $[0,\rho^*_\nu]$, violates $\nu\le(h/\log_26)\operatorname{Leb}$, and (a) excludes a slowly varying approximation for $\tau_{\rm ord}$.
+\end{proof}
+
+\subsection{The numerical inputs}
+The hypotheses of Theorem~\ref{thm:basin}(b) concern convergent integers only.
+
+\begin{numinput}
+$\rho^*_\nu<\log_23$; equivalently, $\sup\{\Res(v):v\in B,\ 3\nmid v\}<3$. The weaker (N$_6$) is $\rho^*_\nu<\log_26$, that is, the same supremum is less than $6$.
+\end{numinput}
+
+A supremum is needed: if every residue were below $3$ but their supremum equal to $3$, the support of $\nu$ could cover the whole circle. Numerically, below $2^{33}$ the largest value of $R$ is $R(993)=0.325550069395$, so $\Res(993)=1.25314\ldots$; but $993=3\cdot331$, whose only predecessors are $2^k\cdot993$. Among non-multiples of $3$ up to $3\cdot10^6$ the largest value is
+\[
+ r_0=R(2505337)=104-52\log_23-\log_22505337=0.3253767156921\ldots,
+\]
+from $\tau(2505337)=104$ and $J(2505337)=52$; so $r_0\in\mathcal S$ and $r_0\le\rho^*_\nu$. These are finite computations.
+
+\begin{corollary}[With the census]\label{cor:census}
+The computer-assisted census bound $\rho^*\le1.258374187571$ of \cite{Supp} implies (N) and (N$_6$). Hence the conclusions of Theorem~\ref{thm:basin}(b) hold, and moreover:
+\begin{enumerate}
+\item every $n\in B\cap[X,(1+\delta)X)$ has $\tau(n)-\log_2X\in[0,1.258374187571+\log_2(1+\delta)]+\aaa\Z$;
+\item $0\le E(1)\le(\aaa-1-r_0)/\aaa=0.16378039\ldots<0.163781$, with equality in the upper bound if and only if $\rho^*_\nu=r_0$; and $E(1)>0$ if and only if $\rho^*_\nu<\log_2\frac32=0.5849625007\ldots$;
+\item for every $\delta<3\cdot2^{-1.258374187571}-1=0.25404\ldots$, $E(\delta)\ge1-(\log_2(1+\delta)+1.258374187571)/\aaa>0$; for example $E(0.1)\ge0.1192$ and $E(0.05)\ge0.1616$;
+\item $D(\Omega)\ge\frac12\bigl(\sqrt3\,2^{-1.258374187571/2}-1\bigr)^2=0.0071809\ldots$, so $\liminf_X\sum_k|\pi_X(k)-S_X(k)|\ge0.00718$ for every slowly varying family $S_X$;
+\item for the ordinary clock and octaves, the proportion of empty central bins tends to $(\log_26-1-\rho^*_\nu)/\log_26\in[0.126341,0.487275]$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(N) follows from $\rho^*_\nu\le\rho^*$, and (N$_6$) from (N). Part (a) is \eqref{eq:lattice}. Part (b) is Theorem~\ref{thm:empty} with $r_0\le\rho^*_\nu$, and part (c) is Theorem~\ref{thm:empty}(b) with $\rho^*_\nu\le1.258374187571$. Part (d) is Theorem~\ref{thm:maxteeth}(c) with $\rho=1.258374187571$, since $\nu$ is carried by $[0,\rho^*_\nu]$, together with Theorem~\ref{thm:basin}(a). Part (e) is Remark~\ref{rem:emptyordinary} with $\lambda=1$ and $r_0\le\rho^*_\nu\le1.258374187571$; the endpoints are $0.12634160\ldots$ and $0.48727429\ldots$.
+\end{proof}
+
+The census \cite{Supp} is a guarded exhaustive census of $n<2^{39}$ with an analytic tail bound, independently reviewed but not kernel-checked.
+
+\begin{remark}[Explicit thresholds for $P_j$]\label{rem:explicitj}
+The supplement \cite{Supp}, independently reviewed but not kernel-checked, provides three inputs. Its exact occupancy table gives $\operatorname{tail}(2^{39})\le0.932767249248$; its census of all $n<2^{39}$ verifies that every such $n$ reaches $1$; and the output of that census records the largest orbit value, $M_{2^{39}}=39533276910778060381072<2^{76}$. The published path records agree: this is the orbit maximum of the record $446559217279$ \cite{RoosendaalPath}, which we recomputed exactly. Lemma~\ref{lem:avoid} with $v=1$ gives $\varepsilon_j\le0.932767249248<1$ for every $j\ge76$. Hence, for every $j\ge76$: the formulas of Theorem~\ref{thm:C}(b) hold on $P_j$, so Ruggiero's formula holds for every start whose orbit passes through $2^{76}$; the laws $\pi^{P_j}_X$ admit no slowly varying $\ell^1$ approximation, for either clock; $D(\Omega_{P_j})\ge0.0321$ and $\operatorname{TV}_1(\Omega_{P_j})\ge0.0119$, by Theorem~\ref{thm:maxteeth}(c); and for $\delta<2^{\aaa-0.932767249248}-1=0.5715\ldots$ a proportion at least $1-(\log_2(1+\delta)+0.932767249248)/\aaa>0$ of the central clocks is empty in the limit (Theorem~\ref{thm:C}(f)).
+\end{remark}
+
+\begin{remark}[Open problems]\label{rem:singular}
+(1) By Theorem~\ref{thm:basin}(a), a proof that $\nu$ is not absolutely continuous, or that $\operatorname{Leb}(\mathcal S)=0$, or of any violation of $\nu\le(h/\aaa)\operatorname{Leb}$, would remove the last computation from the failure of every slowly varying local law on $B$; we do not know whether $\nu$ is absolutely continuous, or whether it has atoms at positive residues. It has none at $0$: $\nu(\{0\})=\lim_j\dens(P_j)$, and $\dens(P_j)\to0$ is a kernel-checked theorem of the author's Lean development, \nolinkurl{Collatz.TerminalTowerTightness.density_two_pow_tendsto_zero}. For the identity, $R\le\varepsilon_j$ on $P_j$ gives $\nu([0,\varepsilon_j+\eta))\ge\dens(P_j)$ for every $\eta>0$. Conversely, if $n\in B$ is not a power of $2$ and $R(n)<\log_2\frac{4^k}{4^k-1}$, then the last odd value $(4^i-1)/3$ of its orbit before $1$ has $i>k$, so $n\in P_{2k+2}$, and hence $\nu([0,\log_2\frac{4^k}{4^k-1}))\le\dens(P_{2k+2})$.
+
+(2) Can one prove without computation that $\bar\nu$ is not uniform, for instance that $\widehat\nu(1)\ne0$?
+
+(3) Numerical evidence, which proves nothing: with $R(v)$ computed for all odd $v<2^{29}$ and $2\cdot10^8$ random starts in each of $[2^{36},2^{37})$ and $[2^{44},2^{45})$, the correlation sum $C_2(\varepsilon)$ of $\nu$ behaves like $\varepsilon(a+b\log(1/\varepsilon))$ down to $\varepsilon=10^{-7}$ in every region of width $0.01$ carrying mass (correlation dimension $1$ with a logarithmic excess), and the sampled $|\widehat\nu(1)|/h$ is $0.955957$ and $0.955962$ at the two scales, far from the value $0$ that uniformity would require.
+\end{remark}
+
+\section{Numerical illustrations}\label{sec:numerics}
+The computations in this section are finite and illustrate the theorems; they are not part of any proof.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{collatz-teeth-figure.pdf}
+\caption{Numerical illustration, not a proof, of the stopping-time teeth. (a) Shortcut stopping time of $10^9$ random $n$ in $[2^{40},2^{41})$; (b) ordinary stopping time of all $n$ in $[2^{32},2^{33})$. Bars: empirical law; dots: the octave modulation times a Gaussian envelope fitted to the same sample; line: the fitted Gaussian alone. Both panels sample a whole octave, so the prediction uses the octave modulation $\mathsf L\,(\tilde\nu*q_{o,\mathsf L})$, with the octave kernel $q_{o,\mathsf L}(z)=2\log2\cdot2^{-[-z]_{\mathsf L}}\ind\{[-z]_{\mathsf L}<1\}$, the reduction $[\cdot]_{\mathsf L}$ modulo the period $\mathsf L$, and the normalized empirical residue law $\tilde\nu$: in (a) $\mathsf L=\log_23$ and in (b) $\mathsf L=\log_26$, and this is the law of Theorem~\ref{thm:B-octave} for the two clocks. The kernel vanishes on an arc, which produces empty bins. Here central bins are those within two empirical standard deviations of the empirical mean, an empirical statistic that differs from the theoretical central range of Theorem~\ref{thm:empty}. For the theoretical central range of Theorem~\ref{thm:empty}, the limiting proportion of empty bins in (a) is at most $16.3781\%$ (Corollary~\ref{cor:census}); the empirical range plotted here gives $16.7\%$, and $16.1\%$ at $2^{32}$. For the theoretical range in (b), the limiting proportion lies between $12.6341\%$ and $48.7275\%$, by the census (Corollary~\ref{cor:census}(e)); the empirical range gives $48.5\%$. At finite $X$, bins whose predicted count is below one are often empty, so observed fractions can exceed the asymptotic values. (c) The octave modulation on one period of $\log_23$. The $\ell^1$ distance from the histogram to the modulated prediction, against the plain Gaussian, is $0.1633$ against $0.6741$ in (a) and $0.1689$ against $1.1481$ in (b).}
+\label{fig:teeth}
+\end{figure}
+
+In the samples tested, no central clock is empty under sampling from $[1,X]$, as Theorem~\ref{thm:B-occupancy} requires for large $X$. For narrow windows the gaps of $\mathcal S$ matter. The finite proxy $\mathcal S_N$, the set of residues of convergent non-multiples of $3$ below $N=10^6$, has the gap $(0.014557,0.093109)$, of length $0.078553$, below the bound of Theorem~\ref{thm:B}(b); its right end is the point $R(5)$. On $[2^{26},1.01\cdot2^{26})$ the observed proportion of empty central shortcut bins is $0.8383$, against the asymptotic upper bound $0.8262$ given by $\mathcal S_N\subseteq\mathcal S$ and Theorem~\ref{thm:empty}; as in the caption, this is a finite-$X$ effect.
+
+\section*{Dependencies}
+The paper depends on the preprint \cite{L}, in its version~1, as follows: the statement of its timed passage theorem (Input~\ref{in:timed}); the positivity and density $h=\dens(B)>0$ \cite[Theorem 1.1]{L}; the elementary \cite[Lemmas 2.1, 2.2 and 6.1]{L}; the chain of \cite[Lemma 7.1, Proposition 7.2]{L}, which Lemma~\ref{lem:chain} reruns with other tests; and the estimates (L1)--(L5) from the proof of \cite[Theorem 5.3]{L}, used in Appendix~\ref{app:local}. It also uses positive predecessor density (Input~\ref{in:pos}), proved by Mazur \cite{MazurPred} in a Lean development with a written account accompanying it, and stated for all targets also by Shaik \cite{ShaikRate}; the positivity $h>0$ of \cite{L} rests on Mazur's target-one theorem \cite{MazurPos}. Input~\ref{in:OS} is proved in Appendix~\ref{app:sparsity}. Everything else is proved here. The table records which results use which inputs; a mark means that the input is used.
+
+\begin{center}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+ & Input~\ref{in:timed} & (L1)--(L5) & $h>0$ & Input~\ref{in:pos} & Input~\ref{in:OS} & (N), census\\
+\midrule
+Theorem~\ref{thm:A} & $\times$ & $\times$ & $\times$ & & $\times$ & \\
+Theorems~\ref{thm:B-local} ($\log_26$), \ref{thm:B-occupancy}, \ref{thm:B-sampling} & $\times$ & $\times$ & $\times$ & & $\times$ & \\
+Theorem~\ref{thm:B-inv} & $\times$ & $\times$ & & & $\times$ & \\
+Theorem~\ref{thm:B}(a) & $\times$ & & & $\times$ & $\times$ & \\
+Theorem~\ref{thm:B}(b) & & & & & & \\
+Theorem~\ref{thm:C}(b), (f) first part & & & & & $\times$ & \\
+Theorem~\ref{thm:C}(a), (c) & $\times$ & & & $\times$ & $\times$ & \\
+Theorem~\ref{thm:C}, other parts & $\times$ & $\times$ & & $\times$ & $\times$ & \\
+Proposition~\ref{prop:fourier}, for $A=B$ & $\times$ & & $\times$ & & $\times$ & \\
+Theorem~\ref{thm:maxteeth} & $\times$ & & $A=B$ & (b), $A=B$ & $\times$ & \\
+Theorem~\ref{thm:empty}(a), (b) & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & \\
+Theorem~\ref{thm:empty}(c), lower bound in (a) & & & & & $\times$ & \\
+Theorem~\ref{thm:basin}(a), (i)$\Rightarrow$(v)$\Rightarrow$(vi) & $\times$ & & $\times$ & & $\times$ & \\
+Theorem~\ref{thm:basin}(a), other parts & $\times$ & $\times$ & $\times$ & & $\times$ & \\
+Theorem~\ref{thm:basin}(b) & $\times$ & $\times$ & $\times$ & & $\times$ & hypothesis\\
+Corollary~\ref{cor:census} & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & census\\
+Remark~\ref{rem:explicitj} & $\times$ & $\times$ & & $\times$ & $\times$ & census\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Formal cross-checks.} Input~\ref{in:timed} at its two endpoint sources is a kernel-checked Lean theorem (\nolinkurl{Collatz.GaussianSourceToShell.timedApproximation}). Input~\ref{in:pos} is kernel-checked as \nolinkurl{Collatz.G1SourcePredecessorCount.all_unit_targets_positive_density}, used through \nolinkurl{Collatz.DensityPhaseConsequences.ordinaryPredecessorSet_density_pos}; this is the author's adaptation of Mazur's fixed-seed construction to arbitrary targets, and it does not import Mazur's theorem. Remark~\ref{rem:singular} cites a further declaration, $\dens(P_j)\to0$. These declarations are kernel-checked in the author's Lean development, which is not yet public; no proof in this paper depends on them. The census of Corollary~\ref{cor:census}, with the tail bound used in Remark~\ref{rem:explicitj}, is supplementary material \cite{Supp}; that remark also uses the published path records \cite{RoosendaalPath}.
+
+\emph{Not claimed.} The distributional limits are qualitative; the explicit bounds are those of Lemma~\ref{lem:tail}, Theorem~\ref{thm:C}(a),(d),(e), Theorem~\ref{thm:maxteeth}(c) and Remark~\ref{rem:explicitj}, and no rate in $X$ is given. Whether $\nu$ has atoms at positive residues, whether it is absolutely continuous, and whether $\operatorname{Leb}(\mathcal S)=0$ are open. At individual clocks only a lower bound is asserted (Theorem~\ref{thm:B-occupancy}). The value of $\rho^*_\nu$ is unknown.
+
+\section*{Acknowledgment}
+AI assistance was used in the mathematical research and preparation of this manuscript.
+
+\appendix
+\input{collatz-teeth-appB}
+
+\input{collatz-teeth-appC}
+
+\section{Uniform sparsity of orbit sets}\label{app:sparsity}
+This appendix proves Input~\ref{in:OS}. Extend $T$ by $T(0)=0$. Let $F(m)=\sup\#(O\cap[a,a+m))$ over all orbit sets $O$ and integers $a\ge0$; then $F$ is nondecreasing and $F(m)\le m$.
+
+\emph{Synchronous images.} For every orbit set $O$ and $k\ge0$ there is $E_k\subseteq O$ with $\#E_k\le k$ such that $T^k$ is injective on $O\setminus E_k$. If the orbit never repeats, $T^k$ is injective on $O$. Otherwise list $O$ as a tail $x_0,\ldots,x_{t-1}$ followed by a cycle, and let $E_k$ be the last $\min(k,t)$ tail values: the remaining tail values $x_i$, $i<t-k$, have the distinct images $x_{i+k}$ in the tail, and $T^k$ permutes the cycle.
+
+\emph{Parity cylinders.} Let $k\ge1$ and $X=2^k$. For $0\le s<X$ let $r(s)$ be the number of odd values among $s,T(s),\ldots,T^{k-1}(s)$. Then $T^k(qX+s)=q\,3^{r(s)}+T^k(s)$ for every integer $q\ge0$, exactly $\binom kr$ residues $s$ have $r(s)=r$ \cite{Terras}, and $0\le T^k(s)<2\cdot3^{r(s)}$: indeed $T^k(s)=3^rs/2^k+c$, where the additive part $c$ is largest when all odd steps come last, so $c\le(3/2)^r-1$, and $3^rs/2^k<3^r$.
+
+\emph{Recurrence.} Fix $p$ with $\frac12<p<\log_32$, and put $\mathsf c=p\log_23<1$ and $\mathsf h=H(p)>0$. An interval of length $2^k$ meets at most two blocks $qX+[0,X)$. Remove the at most $k$ points of $E_k$. A remaining point $qX+s$ with $r(s)\le pk$ is mapped injectively by $T^k$ into $O\cap[q3^r,q3^r+2\cdot3^r)$ with $r=r(s)$, and there are at most $2(k+1)$ such pairs $(q,r)$; the points with $r(s)>pk$ number at most $2\sum_{r>pk}\binom kr\le2\cdot2^{k\mathsf h}$. Hence
+\[
+ F(2^k)\le k+2(k+1)F\bigl(2\cdot3^{\lfloor pk\rfloor}\bigr)+2\cdot2^{k\mathsf h}.
+\]
+
+\emph{Induction.} Let $\ell_k=\lceil\log_2(2\cdot3^{\lfloor pk\rfloor})\rceil\le\mathsf ck+2$. Choose $K$ such that for $k\ge K$: $\ell_k<k$, $2(k+1)2^{2\mathsf h}2^{-\mathsf h(1-\mathsf c)k}\le\frac12$ and $k\le2^{\mathsf hk}$. Put $C=\max(6,2^{(1-\mathsf h)K})$, so that $F(2^k)\le2^k\le C2^{\mathsf hk}$ for $k<K$. If $F(2^i)\le C2^{\mathsf hi}$ for all $i<k$, then $F(2\cdot3^{\lfloor pk\rfloor})\le F(2^{\ell_k})\le C2^{\mathsf h(\mathsf ck+2)}$, and the recurrence gives $F(2^k)\le(3+C/2)2^{\mathsf hk}\le C2^{\mathsf hk}$. So $F(2^k)\le C2^{\mathsf hk}$ for all $k$, and $F(m)\le C2^{\mathsf h}m^{\mathsf h}$ for every $m\ge1$. As $p\uparrow\log_32$, $H(p)\downarrow H(\log_32)$, which proves Input~\ref{in:OS}.
+
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{BM}
+D. Leen,
+\emph{Brownian motion in Collatz orbits},
+preprint, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.23252395}.
+
+\bibitem{ElJaouhari}
+N. El Jaouhari,
+\emph{A proof of the Applegate--Lagarias Conjecture A and the $3x+1$ growth exponent conjecture},
+preprint with Lean development, Zenodo, 2026.
+\url{https://zenodo.org/records/23025918}.
+
+\bibitem{GT}
+M. V. P. Garcia and F. A. Tal,
+\emph{A note on the generalized $3n+1$ problem},
+Acta Arith. \textbf{90} (1999), no.~3, 245--250.
+
+\bibitem{KM}
+A. V. Kontorovich and S. J. Miller,
+\emph{Benford's law, values of $L$-functions and the $3x+1$ problem},
+Acta Arith. \textbf{120} (2005), 269--297.
+
+\bibitem{KrLa}
+I. Krasikov and J. C. Lagarias,
+\emph{Bounds for the $3x+1$ problem using difference inequalities},
+Acta Arith. \textbf{109} (2003), 237--258.
+
+\bibitem{KAL}
+A. Kolpakov, H. Al Jumas and Y. D. Luo,
+\emph{Phase structure, trajectory entanglement, and the origin of bimodality in the Collatz map},
+preprint, HAL hal-05731017, 2026.
+
+\bibitem{LS}
+J. C. Lagarias and K. Soundararajan,
+\emph{Benford's law for the $3x+1$ function},
+J. London Math. Soc. (2) \textbf{74} (2006), 289--303.
+
+\bibitem{L}
+D. Leen,
+\emph{A Gaussian law for Collatz total stopping times},
+preprint, version~1, Zenodo record 23046896, 2026.
+\url{https://zenodo.org/records/23046896}.
+
+\bibitem{Luo}
+Y. Luo,
+\emph{Iteration steps of $3x+1$ problem},
+preprint, version~3, 2025.
+\href{https://arxiv.org/abs/2506.23070v3}{arXiv:2506.23070v3}.
+
+\bibitem{MazurPred}
+L.~Mazur, \emph{Positive lower density of Collatz predecessors}, ProofAtlas Lean development, version 1.0 of 6 September 2026 with source supplement v1.1, listed as an accepted formalization on 7 September 2026; announced in a comment on T.~Tao's blog, 6 September 2026. \url{https://proofatlas.ai/formalizations/positive-lower-density-collatz-predecessors/}.
+
+\bibitem{MazurPos}
+L. Mazur,
+\emph{Explicit positive-density Collatz convergence in logarithmic time},
+ProofAtlas source package, version 2, 2026.
+\url{https://proofatlas.ai/formalizations/positive-density-log-time-collatz/}.
+
+\bibitem{Roosendaal}
+E. Roosendaal,
+\emph{On the $3x+1$ problem},
+web pages, 2004--2026, accessed October 2026.
+\url{http://www.ericr.nl/wondrous/index.html}.
+
+\bibitem{RoosendaalPath}
+E. Roosendaal,
+\emph{$3x+1$ path records},
+web page, accessed October 2026.
+\url{http://www.ericr.nl/wondrous/pathrecs.html}.
+
+\bibitem{RT}
+O. Rozier and C. Terracol,
+\emph{Paradoxical behavior in Collatz sequences},
+Discrete Math., article 115167, 2026.
+\url{https://doi.org/10.1016/j.disc.2026.115167}; \href{https://arxiv.org/abs/2502.00948}{arXiv:2502.00948}.
+
+\bibitem{Ruggiero}
+R. Ruggiero,
+\emph{The relationship between stopping time and number of odd terms in Collatz sequences},
+preprint, 2019.
+\href{https://arxiv.org/abs/1911.01229}{arXiv:1911.01229}.
+
+\bibitem{ShaikRate}
+I. A. Shaik,
+\emph{Positive density of Collatz convergence at every rate above $3/\log(4/3)$},
+preprint, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.22871622}.
+
+\bibitem{Shakibaei}
+B.~H. Shakibaei Asli,
+\emph{An explicit near-conjugacy between the Collatz map and a circle rotation},
+preprint, 2026.
+\href{https://arxiv.org/abs/2601.04289}{arXiv:2601.04289}.
+
+\bibitem{Supp}
+D. Leen,
+\emph{Supplement to `Gaussian but not locally Gaussian': a computer-assisted bound for the terminal residue},
+code and data, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.23252399}.
+
+\bibitem{Terras}
+R. Terras,
+\emph{A stopping time problem on the positive integers},
+Acta Arith. \textbf{30} (1976), 241--252.
+
+\bibitem{Winkler}
+M. Winkler,
+\emph{New results on the stopping time behaviour of the Collatz $3x+1$ function},
+preprint, version~4, 2021.
+\href{https://arxiv.org/abs/1504.00212}{arXiv:1504.00212}.
+
+\bibitem{Wirsching}
+G. J. Wirsching,
+\emph{On the problem of positive predecessor density in $3N+1$ dynamics},
+Discrete Contin. Dyn. Syst. \textbf{9} (2003), 771--787.
+
+\end{thebibliography}
+\end{document}

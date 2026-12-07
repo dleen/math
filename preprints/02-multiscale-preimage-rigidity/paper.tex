@@ -1,0 +1,194 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\dimH}{\dim_{\mathrm{H}}}
+\newcommand{\Caplog}{\operatorname{Cap}_{\log}}
+
+\title[Multi-Scale Preimage Rigidity on Compact Abelian Groups]{Multi-Scale Preimage Rigidity on Compact Abelian Groups: Polynomial-Logarithmic Gauges, Diophantine Genericity, Entropy Dimension, and Mahler Boundaries}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $(G, d_G)$ be a compact metric abelian group with translation-invariant metric, $D : G \to G$ a surjective continuous endomorphism with finite kernel $|\ker D| = N \ge 2$ and separation $\delta_m := \min_{0 \ne z \in \ker(D^m)} d_G(0,z) > 0$, and $A$ a nonempty finite set of pairwise commuting endomorphisms commuting with $D$ and acting injectively on $\ker(D^m)$ ($k := |A| - 1$). We prove via a five-line ancestor-factorization injection that every nonempty closed set $B \subseteq G$ satisfying the one-sided preimage branching law $D^{-1} B \subseteq \bigcup_{a \in A} a^{-1} B$ obeys the covering inequality $\sum_{i \in S} \binom{m_i + k}{k} N^{-m_i} \ge 1$ for every finite cover of $B$ by sets of diameter $< \delta_{m_i}$. On the $r$-torus $\T^r$ ($D = d I_r$, $d \ge 2$, coprime $A$), this forces full ambient Hausdorff dimension $\dimH(B) = r$. On the circle $\T$, it proves non-nullity in the polynomial-logarithmic gauge $h_k(t) = t(1 + \log_+(1/t))^k$ and yields a universal $h_k$-null transfer principle: without constructing any invariant or Rajchman measure, $B$ intersects the set $\mathcal{G}_k$ of numbers that are simultaneously transcendental, quantitatively absolutely normal with discrepancy $O(\sqrt{(\log n)/n})$ in every base $b \ge 2$, and of exact irrationality exponent $\mu(x) = 2$ (satisfying Khintchine convergence for every $\psi$ with $\sum q h_k(2\psi(q)) < \infty$) in a non-$h_k$-null subset of Hausdorff dimension $1$, resisting countable unions of Beurling--Carleson sets at $k = 1$. By Frostman's lemma, $B$ carries a probability measure $\mu$ with $\mu(I) \ll |I|(1+\log_+(1/|I|))^k$, giving strictly positive logarithmic capacity $\Caplog(B) > 0$, boundary-singularity obstructions for coprime multi-scale Mahler functional equations on $\D$, and full lower and upper Shannon entropy dimension $\lim_{n \to \infty} \mathbf{H}(\mu,n)/\log n = 1$. Combining this entropy dimension with Burton--Juschenko's non-invariant endomorphic rigidity theorem forces weak-star Lebesgue equidistribution $(m_j)_*\mu \to \lambda$ and Hausdorff-metric filling $m_j B \to \T$ along every sublacunary multiplier set. Finally, we establish a sharp pure-versus-mixed dichotomy for five-slot survivors ($\dimH(K \cap \mathcal{G}_1) = 1$ vs.\ compact survivors $K_N^\sharp$ of exact dimension $1/N$), prove the antipodal-free law $e^n B \subseteq 2^n B$ and the general backward chain $D^{-n} B \subseteq \bigcup_{j \le n} E^{-j} B$, exhibit the rigid measure-$5/12$ survivor $B_{24}$ and the sharp semicircle $[1/4, 3/4]$, and sharpen the open Two-Scale Measure-Rigidity Conjecture ($\lambda(B) > 0$?). The compact-group covering law, $\T^r$ dimension theorem, universal $h_k$-null transfer, Shannon entropy-dimension theorem, backward preimage chain, five-slot dichotomy, and geometric controls are formally verified in Lean~4 (\texttt{DleenMath.MultiScale.MultiScaleRigidityBook} and \texttt{DleenMath.MultiScale.MultiScaleDeepBook}).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+Furstenberg~\cite{Furstenberg1967} proved that every infinite closed subset of $\T = \R/\Z$ invariant under both $\times 2$ and $\times 3$ is all of $\T$, and Schmieding~\cite{Schmieding2026} recently extended this rigidity to $\times p, \times q$-invariant random compacts of positive Hausdorff dimension. What rigidity survives when forward invariance is weakened to a deterministic \emph{one-sided preimage branching inclusion}
+\begin{equation}\label{eq:group-law}
+  D^{-1} B \subseteq \bigcup_{a \in A} a^{-1} B
+\end{equation}
+on a compact metric abelian group $(G, d_G)$? Such closed sets $B$ can be proper subsets of $G$ and carry no obvious invariant measure. Nevertheless, a five-line ancestor-factorization argument forces a universal covering law that controls Hausdorff dimension on $\T^r$, polynomial-logarithmic gauges, simultaneous Diophantine and quantitative-normality genericity, logarithmic capacity, Shannon entropy dimension, sublacunary endomorphic equidistribution, and boundary singularities of Mahler-type functional equations.
+
+\begin{theorem}[Universal compact-group multi-scale covering law]\label{thm:group}
+Let $(G, d_G)$ be a metric abelian group with translation-invariant metric $d_G(x+z, y+z) = d_G(x, y)$. Let $D : G \to G$ be a surjective additive endomorphism with finite kernel $|\ker D| = N \ge 2$ and separation $\delta_m > 0$ satisfying $d_G(0, z) \ge \delta_m$ for every nonzero $z \in \ker(D^m)$. Let $A$ be a nonempty finite set of pairwise commuting additive endomorphisms of $G$ commuting with $D$ such that every $a \in A$ acts injectively on $\ker(D^m)$ for every $m \ge 1$, and set $k := |A| - 1$. If $B \subseteq G$ is nonempty and satisfies~\eqref{eq:group-law}, then every finite cover $B \subseteq \bigcup_{i \in S} J_i$ with $\operatorname{diam}(J_i) < \delta_{m_i}$ obeys
+\[
+  \sum_{i \in S} \binom{m_i + k}{k} N^{-m_i} \ge 1.
+\]
+\end{theorem}
+
+\begin{corollary}[Full dimension on the $r$-dimensional torus]\label{cor:torus}
+Let $r \ge 1$, $d \ge 2$, and let $A \subset \N$ be finite and nonempty with $\gcd(d,a) = 1$ for every $a \in A$ (or more generally, commuting integer matrices $A \subset M_r(\Z)$ with $\gcd(\det M, d) = 1$). Every nonempty closed set $B \subseteq \T^r$ obeying $d^{-1} B \subseteq \bigcup_{a \in A} a^{-1} B$ satisfies $\dimH(B) = r$.
+\end{corollary}
+
+Specializing to the circle $\T$ ($r = 1$) reveals a much finer metric structure than $\dimH(B) = 1$.
+
+\begin{definition}[Polynomial-logarithmic gauges and simultaneous generic set $\mathcal{G}_k$]
+For $k \in \N$, define $h_k(t) := t\bigl(1 + \max(0, \log(1/t))\bigr)^k$ for $t > 0$ and $h_k(0) := 0$. A set $E \subseteq \T$ is \emph{$h_k$-null} if for every $\varepsilon > 0$ there exist sets $U_n \subseteq \T$ and radii $r_n \ge 0$ with $E \subseteq \bigcup_n U_n$, $\operatorname{diam}(U_n) \le r_n$, and $\sum_n h_k(r_n) < \varepsilon$.
+
+For $k \in \N$, let $\mathcal{G}_k \subseteq \T$ consist of all $x \in \T$ that are simultaneously:
+\begin{enumerate}
+  \item \emph{transcendental} ($x \notin \overline{\Q} \bmod 1$);
+  \item \emph{absolutely normal} in every integer base $b \ge 2$, and \emph{quantitatively normal} with discrepancy $O_k(\sqrt{(\log n)/n})$ for every digit in every base $b \ge 2$ (hence every finite word $w$ of length $L$ via base $b^L$);
+  \item of \emph{exact irrationality exponent $\mu(x) = 2$}, i.e.\ for every $\tau > 2$, $\|q x\| \ge q^{1-\tau}$ for all sufficiently large $q$ (and more generally outside the $\psi$-well-approximable set for any fixed $\psi \ge 0$ with $\sum_{q \ge 1} q h_k(2\psi(q)) < \infty$, such as $\psi(q) = q^{-2}(\log q)^{-(k+2)}$).
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Universal $h_k$-null transfer on the circle]\label{thm:transfer}
+Let $d \ge 2$, let $A \subset \N$ be finite and nonempty with $\gcd(d,a) = 1$ for every $a \in A$, and set $k := |A| - 1$. Let $B \subseteq \T$ be nonempty and closed obeying $d^{-1} B \subseteq \bigcup_{a \in A} a^{-1} B$. Then:
+\begin{enumerate}
+  \item $B$ is not $h_k$-null, whereas $\T \setminus \mathcal{G}_k$ is $h_k$-null;
+  \item $B \cap \mathcal{G}_k$ is not $h_k$-null, and $\dimH(B \cap \mathcal{G}_k) = 1$;
+  \item when $k = 1$ (e.g.\ $d^{-1} B \subseteq B \cup e^{-1} B$ with $\gcd(d,e)=1$), neither $B$ nor $B \cap \mathcal{G}_1$ can be covered by any countable union of Beurling--Carleson sets (cf.\ endpoint Beurling--Carleson support barriers in~\cite{FangHe2026}).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Why the gauge is essential]
+Both $\T \setminus \mathcal{N}_{\mathrm{abs}}$ and the set of Liouville-like well-approximable numbers can have large or full Hausdorff dimension ($\dimH(\T \setminus \mathcal{N}_{\mathrm{abs}}) = 1$), so $\dimH(B) = 1$ alone cannot guarantee even a single point in $B \cap \mathcal{G}_k$. The gauge $h_k$ separates them cleanly: $B$ is non-$h_k$-null by Theorem~\ref{thm:group}, while every failure mode in $\T \setminus \mathcal{G}_k$ has summable $h_k$-tail.
+\end{remark}
+
+\begin{theorem}[Frostman measure, positive logarithmic capacity, and Mahler boundaries]\label{thm:capacity}
+Under the hypotheses of Theorem~\ref{thm:transfer}:
+\begin{enumerate}
+  \item \textbf{Frostman measure and capacity.} $B$ supports a Borel probability measure $\mu$ obeying $\mu(I) \le C_{d,k} |I|(1 + \log_+(1/|I|))^k$ for every arc $I \subseteq \T$. Consequently, $\mu$ has uniformly bounded $\alpha$-logarithmic potential $\int_\T (\log_+(1/|x-y|))^\alpha\,d\mu(y) < \infty$ for every $\alpha > 0$, so $B$ has strictly positive logarithmic capacity $\Caplog(B) > 0$ (is non-polar) and positive $s$-Riesz capacity for every $s < 1$.
+  \item \textbf{Mahler functional equations.} Let $f \in \mathcal{O}(\D)$ solve a coprime multi-scale functional equation
+  \[
+    f(z^d) = \sum_{a \in A} c_a(z)\, f(z^a) + h(z) \qquad (\gcd(d,a) = 1 \;\forall a \in A),
+  \]
+  where $c_a, h$ extend holomorphically across $\T$ (compare mixed-$q_i$ Mahler vanishing and transcendence theory in~\cite{AdamczewskiFaverjon2026,NishiokaTanakaTanuma2026}). If $f$ does not extend holomorphically across $\T$, then its closed boundary singular set $B = \operatorname{Sing}(f) \subseteq \T$ obeys $d^{-1} B \subseteq \bigcup_{a \in A} a^{-1} B$; hence $\operatorname{Sing}(f)$ is non-polar, satisfies $\Caplog(\operatorname{Sing}(f)) > 0$ and $\dimH(\operatorname{Sing}(f) \cap \mathcal{G}_k) = 1$, and at $|A| = 2$ cannot lie in the boundary zero set of any nonzero function in $A^\infty(\D)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Full Shannon entropy dimension and sublacunary equidistribution]\label{thm:entropy}
+Let $\mu$ be the $h_k$-Frostman probability measure on $B \subseteq \T$ from Theorem~\ref{thm:capacity}(1), and let $\mathbf{H}(\mu, n) := \sum_{j=0}^{n-1} (-\mu(I_j)\log\mu(I_j))$ denote its Shannon entropy on the partition of $\T$ into $n$ equal arcs of length $1/n$.
+\begin{enumerate}
+  \item \textbf{Sub-polynomial entropy floor and full entropy dimension.} More generally, any sequence of $n$-bin probability laws $(p_n)$ obeying $p_n(j) \le g(n)/n$ with $\log g(n)/\log n \to 0$ satisfies $\log n - \log g(n) \le \mathbf{H}(p_n) \le \log n$ and $\mathbf{H}(p_n)/\log n \to 1$. Specializing to $g(n) = C_{d,k}(1 + \log n)^k$ gives, for every $n \ge 2$,
+  \[
+    \log n - k \log(1 + \log n) - \log C_{d,k} \;\le\; \mathbf{H}(\mu, n) \;\le\; \log n,
+  \]
+  and therefore both lower and upper entropy dimensions equal $1$:
+  \[
+    \mathbf{H}_*^\downarrow(\mu) = \mathbf{H}_*^\uparrow(\mu) = \lim_{n \to \infty} \frac{\mathbf{H}(\mu, n)}{\log n} = 1.
+  \]
+  \item \textbf{Sublacunary endomorphic equidistribution and Hausdorff filling.} By Burton and Juschenko's non-invariant endomorphic rigidity theorem~\cite[Theorem~0.1]{BurtonJuschenko2026}, for every sublacunary set of positive integers $\mathcal{M}$ (meaning consecutive ratios $a_{j+1}/a_j \to 1$, such as $\mathbb{S}_{2,3} = \{2^c 3^d\}$, the primes, or cube-succeeding primes), there exists a sequence $(m_j)_{j \ge 1} \subset \mathcal{M}$ such that $(m_j)_*\mu \xrightarrow{w^*} \lambda$ (Lebesgue measure on $\T$). Consequently, for every nonempty open arc $U \subseteq \T$, $m_j B \cap U \neq \emptyset$ for all sufficiently large $j$, i.e.\ $m_j B \to \T$ in the Hausdorff metric.
+  \item \textbf{Vanishing-return consequence for measure-zero candidates.} If $\lambda(B) = 0$, then along any sequence $(m_j) \subset \mathcal{M}$ with $(m_j)_*\mu \xrightarrow{w^*} \lambda$, Portmanteau's theorem forces $\mu(B \cap m_j^{-1} B) = ((m_j)_*\mu)(B) \to 0$.
+\end{enumerate}
+\end{theorem}
+
+\section{Book Proofs}
+
+\subsection{Five-line ancestor-factorization proof (Theorem~\ref{thm:group} and Corollary~\ref{cor:torus})}
+Fix $b_0 \in B$ and a finite cover $B \subseteq \bigcup_{i \in S} J_i$ with $\operatorname{diam}(J_i) < \delta_{m_i}$. Put $M := \max_{i \in S} m_i$. Choose a right-inverse section $\sigma : G \to G$ of $D$ (so $D(\sigma(y)) = y$). Index the $N^n$ points of $D^{-n}\{b_0\}$ by tuples $t \in (\ker D)^n$: set $r_0() := b_0$ and $r_{n+1}(t_0,\dots,t_n) := \sigma(r_n(t_0,\dots,t_{n-1})) + t_n$, so $D(r_{n+1}(t)) = r_n(\bar{t})$ where $\bar{t}$ drops the last coordinate. Inductively choose an endomorphism $c_n(t)$ that is a product of $n$ elements of $A$ with $p_n(t) := c_n(t)(r_n(t)) \in B$: take $c_0() = \mathrm{id}$; since $D\bigl(c_n(\bar{t})(r_{n+1}(t))\bigr) = c_n(\bar{t})(r_n(\bar{t})) \in B$,~\eqref{eq:group-law} yields $a \in A$ with $a(c_n(\bar{t})(r_{n+1}(t))) \in B$, and we set $c_{n+1}(t) := a \circ c_n(\bar{t})$.
+
+Fix $i \in S$ and set $m := m_i \le M$. Each leaf $t \in (\ker D)^M$ has a unique level-$(M-m)$ ancestor $\operatorname{anc}(t) \in (\ker D)^{M-m}$, and by construction $c_M(t) = q(t) \circ c_{M-m}(\operatorname{anc}(t))$, where $q(t)$ is a product of $m$ commuting endomorphisms from $A$ (hence takes at most $\binom{m+k}{k}$ values). On $\{t : p_M(t) \in J_i\}$, the map $t \mapsto (\operatorname{anc}(t), q(t))$ is \textbf{injective}: if $t_1 \neq t_2$ share both $\operatorname{anc}$ and $q$, then $c := c_M(t_1) = c_M(t_2)$ is injective on $\ker(D^m)$ and $D^m(r_M(t_1) - r_M(t_2)) = 0$ with $r_M(t_1) \neq r_M(t_2)$, so $z := p_M(t_1) - p_M(t_2) = c(r_M(t_1) - r_M(t_2))$ is a nonzero element of $\ker(D^m)$. By translation invariance, $d_G(p_M(t_1), p_M(t_2)) = d_G(0, z) \ge \delta_m$, contradicting $\operatorname{diam}(J_i) < \delta_m$. Thus $J_i$ absorbs at most $\binom{m_i+k}{k} N^{M-m_i}$ leaves. Summing over $i \in S$ and dividing by $N^M$ proves Theorem~\ref{thm:group}.
+
+For Corollary~\ref{cor:torus} on $\T^r$ under the $\ell_\infty$ product metric, $D(x) = d x$ has $|\ker D| = d^r$ and $\delta_m = d^{-m}$. Since $\binom{m+k}{k} d^{-rm} \ll_{d,r,k,\sigma} d^{-\sigma m}$ for every $\sigma < r$, compactness of $B$ yields $\mathcal{H}^\sigma(B) > 0$ for all $\sigma < r$, while covering $\T^r$ by $n^r$ cubes of diameter $1/n$ gives $\dimH(B) \le r$. \qed
+
+\subsection{Universal $h_k$-null transfer (Theorem~\ref{thm:transfer})}
+Non-$h_k$-nullity of closed $B \subseteq \T$ follows from Theorem~\ref{thm:group} ($N = d$, $\delta_m = d^{-m}$) by compactness and $\binom{m+k}{k} d^{-m} \ll_{d,k} h_k(d^{-m-1})$. Since $h_k(r) \le C_{\sigma,k} r^\sigma$ for small $r > 0$ and any $\sigma < 1$, every $\mathcal{H}^\sigma$-null set is $h_k$-null; contrapositively, non-$h_k$-nullity forces $\dimH = 1$. It therefore suffices to check that each component of $\T \setminus \mathcal{G}_k$ is $h_k$-null:
+\begin{itemize}
+  \item \emph{Algebraic numbers ($\overline{\Q} \bmod 1$):} countable, hence a countable union of radius-$0$ singletons, immediately $h_k$-null.
+  \item \emph{Khintchine well-approximable sets and $\mu(x) > 2$:} if $\sum_{q \ge 1} q h_k(2\psi(q)) < \infty$, then for every $Q \ge 1$ the $\psi$-well-approximable set is covered by the closed balls $\overline{B}(p/q, \psi(q))$ ($q \ge Q$, $0 \le p < q$) of diameter $\le 2\psi(q)$, with total $h_k$-cost $\sum_{q \ge Q} q h_k(2\psi(q)) \to 0$. Taking the countable union over $\psi_m(q) = q^{-(2 + 1/(m+1))}$ shows $\{x : \mu(x) > 2\}$ is $h_k$-null.
+  \item \emph{Qualitative and quantitative normality:} for any base $b \ge 2$ and digit $a < b$, the finite Chernoff bound gives at most $2 b^n e^{-c \delta_n^2 n}$ length-$n$ base-$b$ cylinders whose frequency of digit $a$ deviates from $1/b$ by more than $\delta_n$. Choosing $\delta_n = C_k \sqrt{(\log n)/n}$ with $c C_k^2 > k + 1$ yields a summable tail $\sum_{n \ge N} (1 + n \log b)^k e^{-c \delta_n^2 n} \to 0$. Taking the countable union over all $b \ge 2$ and $a < b$ (and over all finite words for qualitative normality) shows both failure sets are $h_k$-null.
+  \item \emph{Beurling--Carleson sets ($k = 1$):} if $E \subseteq \T$ is Beurling--Carleson and $N_n$ counts length-$2^{-n}$ dyadic arcs meeting $E$, then $\sum_n 2^{-n} N_n < \infty$~\cite{Carleson1952}, forcing $\liminf_n n 2^{-n} N_n = 0$; since $h_1(2^{-n}) \asymp n 2^{-n}$, $E$ is $h_1$-null.
+\end{itemize}
+Countable stability of $h_k$-nullity concludes Theorem~\ref{thm:transfer}. \qed
+
+\subsection{Frostman measure, capacity, Mahler singularities, and entropy (Theorems~\ref{thm:capacity}--\ref{thm:entropy})}
+Since $B \subseteq \T$ is compact with positive $h_k$-Hausdorff measure (Theorem~\ref{thm:transfer}(1)) and $h_k$ is continuous, increasing, and doubling near $0$, Frostman's lemma for general gauge functions~\cite{Mattila1995} supplies a Borel probability measure $\mu$ supported on $B$ with $\mu(I) \le C_{d,k} h_k(|I|)$ for every arc $I \subseteq \T$. For any $x \in \T$ and $\alpha > 0$, Fubini's theorem gives
+\begin{align*}
+  \int_\T \bigl(\log_+(1/d_\T(x,y))\bigr)^\alpha\, d\mu(y)
+  &= \alpha \int_0^{1/2} \frac{(\log(1/r))^{\alpha-1}}{r}\,\mu(B(x,r))\,dr \\
+  &\le 2\alpha C_{d,k} \int_0^{1/2} \bigl(1 + \log(1/r)\bigr)^{\alpha + k - 1}\,dr < \infty.
+\end{align*}
+Hence $\mu$ has finite logarithmic energy (and finite $s$-Riesz energy for every $s < 1$), so $\Caplog(B) > 0$. For Theorem~\ref{thm:capacity}(2), if $z \in \T$ has $z^d \in \operatorname{Sing}(f)$ while every $z^a \notin \operatorname{Sing}(f)$ ($a \in A$), then the right-hand side of $f(z^d) = \sum_{a \in A} c_a(z) f(z^a) + h(z)$ extends holomorphically across $z$, forcing $f$ to extend across $z^d$ (since $z \mapsto z^d$ is a local biholomorphism on $\T$), contradiction. Thus $d^{-1}\operatorname{Sing}(f) \subseteq \bigcup_{a \in A} a^{-1}\operatorname{Sing}(f)$, and Theorem~\ref{thm:transfer} plus Carleson's characterization of $A^\infty(\D)$ boundary zero sets~\cite{Carleson1952} apply.
+
+For Theorem~\ref{thm:entropy}(1), write $p_j := \mu(I_j)$ for the $n$ equal arcs of length $1/n$ ($n \ge 2$). Whenever $p_j > 0$, the Frostman cap $p_j \le C_{d,k}(1 + \log n)^k / n$ gives $-\log p_j \ge \log n - k \log(1 + \log n) - \log C_{d,k}$; multiplying by $p_j$ and summing over $j$ yields the lower bound, while $\log(1/(np_j)) \le 1/(np_j) - 1$ gives $\mathbf{H}(\mu,n) \le \log n$. Dividing by $\log n$ and letting $n \to \infty$ proves $\mathbf{H}(\mu,n)/\log n \to 1$. For~(2), Burton and Juschenko~\cite[Theorem~0.1]{BurtonJuschenko2026} produce $(m_j) \subset \mathcal{M}$ and a weak-star limit $\nu = \lim_j (m_j)_*\mu$ obeying $\nu \succeq \mathbf{H}_*^\uparrow(\mu)\lambda = \lambda$; since both $\nu$ and $\lambda$ are probability measures, $\nu = \lambda$. For any nonempty open arc $U \subseteq \T$, Portmanteau gives $\liminf_j \mu(m_j^{-1} U) \ge \lambda(U) > 0$, so $\mu(m_j^{-1} U) > 0$ eventually; since $\mu(B^c) = 0$, $m_j^{-1} U$ cannot lie inside $B^c$, hence $m_j B \cap U \neq \emptyset$. Part~(3) is immediate from Portmanteau for the closed set $B$: $\limsup_j \mu(B \cap m_j^{-1} B) \le \limsup_j ((m_j)_*\mu)(B) \le \lambda(B) = 0$. \qed
+
+\section{Geometric Boundaries, Five-Slot Dichotomy, and Measure Rigidity}
+
+Define the five circle slots $\sigma_0(w) = 2w$, $\sigma_1(w) = w$, $\sigma_2(w) = w + \frac12$, $\sigma_3(w) = 3w$, $\sigma_4(w) = 3w + \frac12$. A set $K \subseteq \T$ is a \emph{five-slot survivor} if $\sigma_i(w) \in K \Rightarrow \exists j \neq i,\; \sigma_j(w) \in K$. Call $K$ \emph{antipodal-free} if $x \in K \Rightarrow x + \frac12 \notin K$, and \emph{symmetric} if $K + \frac12 = K$.
+
+\begin{theorem}[Five-slot dichotomy and two-scale geometric boundaries]\label{thm:geometry}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Pure-versus-mixed five-slot dichotomy.} Every nonempty closed five-slot survivor $K \subseteq \T$ that is antipodal-free (resp.\ symmetric) satisfies $3^{-1}(2K) \subseteq 2K \cup 2^{-1}(2K)$ (resp.\ $2^{-1}(2K) \subseteq 2K \cup 3^{-1}(2K)$), hence inherits Theorems~\ref{thm:transfer}--\ref{thm:entropy} at $k = 1$. Conversely, for every $N \ge 2$, the compact reflection- and $120^\circ$-rotation-invariant mixed Cantor survivor $K_N^\sharp = 3^{-1}(K_N \cup (-K_N))$ (where $K_N = \bigcup_{0 \le t \le j < N} 3^{-t}(2^j C_N)$) has exact Hausdorff dimension $\dimH(K_N^\sharp) = 1/N$.
+  \item \textbf{Backward branching chain and antipodal-free inclusion.} For any commuting additive endomorphisms $D, E$ of an abelian group $G$ and $B \subseteq G$ with $D^{-1} B \subseteq B \cup E^{-1} B$, one has $D^{-n} B \subseteq \bigcup_{j=0}^n E^{-j} B$ (dually $\bigcap_{j=0}^n E^{-j} B^c \subseteq D^{-n} B^c$) for all $n \ge 0$. Moreover, if $D$ is surjective with $|\ker D| \ge 2$ and $B$ meets every $\ker D$-coset in at most one point, then $E^n B \subseteq D^n B$ for every $n \ge 0$ (without requiring coprimality); in particular, on $\T$, any antipodal-free $B$ with $2^{-1} B \subseteq B \cup e^{-1} B$ obeys $e^n B \subseteq 2^n B$.
+  \item \textbf{Exact two-scale survivors and non-singleton obstruction.} No singleton $\{a\} \subseteq \T$ satisfies $2^{-1} B \subseteq B \cup 3^{-1} B$. The closed semicircle $[1/4, 3/4]$ (measure $1/2$) and the four-arc union
+  \[
+    B_{24} := \bigl[\tfrac{1}{12}, \tfrac{1}{4}\bigr] \cup \bigl[\tfrac{5}{12}, \tfrac{11}{24}\bigr] \cup \bigl[\tfrac{13}{24}, \tfrac{7}{12}\bigr] \cup \bigl[\tfrac{3}{4}, \tfrac{11}{12}\bigr]
+  \]
+  (exact Lebesgue measure $5/12 < 1/2$) are both nonempty closed sets satisfying $2^{-1} B \subseteq B \cup 3^{-1} B$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) For antipodal-free $K$, if $3x \in 2K$ pick $w$ with $2w = x$; then one of $3w, 3w+\frac12$ lies in $K$ and antipodal-freeness excludes the other, so the five-slot rule forces $2w \in K$ ($2x \in 2K$) or $w$ or $w+\frac12 \in K$ ($x \in 2K$). For symmetric $K$, $2x \in 2K \Rightarrow x \in K$, and picking $2w = x$ yields $x \in 2K$ or $3x \in 2K$. For $K_N^\sharp$, $2^N C_N = C_N$ and $2^{N-1} C_N + \frac12 = 2^{N-1} C_N$ close the five-slot relation while preserving $\dimH(C_N) = 1/N$.
+(2) The backward chain follows by induction on $n$: $D^{n+1} x \in B$ yields $j \le n$ with $D(E^j x) = E^j(D x) \in B$, whence $E^j x \in B$ or $E^{j+1} x \in B$. For the coset-free law, pick $z_0 \in \ker D \setminus \{0\}$ and for any $y \in B$ choose $x$ with $Dx = y$; since $x$ and $x + z_0$ cannot both lie in $B$, some $w \in \{x, x + z_0\}$ avoids $B$ while $Dw = y \in B$, forcing $Ew \in B$ and $Ey = D(Ew) \in DB$, whence $E^n B \subseteq D^n B$ by induction.
+(3) If $B = \{a\}$, $2x = a$ gives antipodal points $x_0, x_1$; at most one equals $a$, and $3(x_1 - x_0) = 3/2 \not\equiv 0 \bmod 1$ prevents both from lying in $3^{-1}\{a\}$. Direct interval checks verify $[1/4, 3/4]$ and $B_{24}$.
+\end{proof}
+
+\begin{conjecture}[Two-scale measure rigidity]\label{conj:measure}
+Let $d, e \ge 2$ be coprime integers. Does every nonempty closed set $B \subseteq \T$ satisfying $d^{-1} B \subseteq B \cup e^{-1} B$ have strictly positive Lebesgue measure $\lambda(B) > 0$?
+\end{conjecture}
+
+\begin{remark}[Exact boundary of entropy methods for Conjecture~\ref{conj:measure}]
+Theorem~\ref{thm:entropy} shows that $h_k$-non-nullity already yields full entropy dimension $\mathbf{H}_*^\downarrow(\mu) = \mathbf{H}_*^\uparrow(\mu) = 1$ and full sublacunary weak-star Lebesgue equidistribution $(m_j)_*\mu \to \lambda$. However, a Lebesgue-null Cantor set of positive $h_k$-measure carries a probability measure with the same Frostman cap and hence the same entropy dimension~$1$. Because Burton--Juschenko's theorem acts on forward pushforwards $(m_j)_*\mu$ whereas~\eqref{eq:group-law} controls backward pullbacks $d^{-n} B \subseteq \bigcup_{j \le n} e^{-j} B$, any proof of Conjecture~\ref{conj:measure} must exploit the backward dynamical coupling itself rather than metric gauge or entropy dimension alone.
+\end{remark}
+
+\section{Lean 4 Verification Scope}
+
+The results below are formally verified in Lean~4 (zero \texttt{sorry}, zero \texttt{native\_decide}, zero warnings, axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only) in \texttt{MultiScaleRigidityBook.lean} and \texttt{MultiScaleDeepBook.lean} under \texttt{lean/DleenMath/MultiScale/}:
+\begin{itemize}\raggedright
+  \item Theorem~\ref{thm:group} and Corollary~\ref{cor:torus} (scalar coprime $A$ on $\T^r$);
+  \item Theorem~\ref{thm:transfer} (all three parts: Khintchine convergence, exact irrationality exponent~$2$, quantitative $O(\sqrt{(\log n)/n})$ normality, transcendence, and Beurling--Carleson resistance);
+  \item Theorem~\ref{thm:entropy}(1) and the support-to-filling step of~(2) (\nolinkurl{shannonEntropy_le_log}, \nolinkurl{shannonEntropy_ge_of_polyLog_frostman}, \nolinkurl{shannonEntropy_ge_of_cap}, \nolinkurl{entropyDimension_tendsto_one_of_subpoly_cap}, \nolinkurl{entropyDimension_tendsto_one_of_polyLog_frostman}, \nolinkurl{dilates_eventually_meet_of_pushforward_pos});
+  \item Theorem~\ref{thm:geometry} (all three parts, including \nolinkurl{twoScale_iterated_preimage_chain}, \nolinkurl{twoScale_compl_iterated_inclusion}, \nolinkurl{cosetFree_twoScale_iterated_inclusion}, $B_{24}$, and $[1/4, 3/4]$).
+\end{itemize}
+Theorem~\ref{thm:capacity} and Theorem~\ref{thm:entropy}(2)--(3) combine those verified bounds with Frostman's lemma~\cite{Mattila1995}, Carleson's $A^\infty$ theorem~\cite{Carleson1952}, and Burton--Juschenko's endomorphic rigidity theorem~\cite{BurtonJuschenko2026}.
+
+\begin{thebibliography}{9}
+\bibitem{AdamczewskiFaverjon2026} B.~Adamczewski and C.~Faverjon, \emph{A Liouville-type inequality for values of Mahler $M$-functions}, arXiv:2604.08208 (2026).
+\bibitem{BurtonJuschenko2026} P.~Burton and K.~Juschenko, \emph{Rudolph--Johnson without dynamics: endomorphic rigidity on the circle}, arXiv:2610.07317 (2026).
+\bibitem{Carleson1952} L.~Carleson, \emph{Sets of uniqueness for functions regular in the unit circle}, Acta Math.\ \textbf{87} (1952), 325--345.
+\bibitem{FangHe2026} P.~Fang and Y.~He, \emph{Beurling--Carleson endpoint counterexamples: singular inner functions and a semilinear equation}, arXiv:2608.08715 (2026).
+\bibitem{Furstenberg1967} H.~Furstenberg, \emph{Disjointness in ergodic theory, minimal sets, and a problem in Diophantine approximation}, Math.\ Systems Theory \textbf{1} (1967), 1--49.
+\bibitem{Mattila1995} P.~Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces}, Cambridge Univ.\ Press, 1995.
+\bibitem{NishiokaTanakaTanuma2026} K.~Nishioka, T.~Tanaka, and Y.~Tanuma, \emph{Mahler method and vanishing theorem}, arXiv:2610.23435 (2026).
+\bibitem{Schmieding2026} S.~Schmieding, \emph{Invariant random compacts for $\times p, \times q$ on the circle}, arXiv:2611.16008 (2026).
+\end{thebibliography}
+
+\end{document}

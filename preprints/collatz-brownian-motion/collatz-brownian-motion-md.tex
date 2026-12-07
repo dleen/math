@@ -1,0 +1,316 @@
+% Section "Moderate deviations" of papers/collatz-brownian-motion.tex.
+% LaTeX fragment without preamble, \input by the main file.
+% All labels carry the prefix md-.
+\section{Moderate deviations}\label{sec:md}
+The engine of this section is a relative form of Input~\ref{in:timed} for joint tests of the passage time and the landing point (Theorem~\ref{thm:md-joint}). It compares the clock tails at two sources by a Gaussian convolution with relative error (Proposition~\ref{prop:md-window}); along a chain of sources the convolutions compose by the semigroup property, which splits a deviation among the windows in proportion to their variances. We write $\overline\Phi=1-\Phi$, $\phi_\Delta$ for the density of $N(0,\Delta)$, and $p_k(\mathsf s)=\Pp(a_1+\cdots+a_k=\mathsf s)=\binom{\mathsf s-1}{k-1}2^{-\mathsf s}$ for independent positive geometric $a_i$. A factor $1+O(\epsilon)$ lies in $[1-C\epsilon,1+C\epsilon]$; $A>0$ is arbitrary, and constants may depend on it; $\gamma=10/143$ is the exponent of the discrepancy input \cite[Proposition~3.3]{L}. From \cite{L}, version~1, this section uses the relative form of \cite[Theorem~5.3]{L} and \cite[Corollary~5.4]{L}; and, through a re-run of the proof of \cite[Theorem~5.3]{L}, \cite[Propositions~3.2 and~3.3, Lemmas~4.2, 5.1, 5.2 and~A.1]{L} and the first-passage reduction \cite[(19), (21)--(25)]{L}. Each is cited where it is used. The classical inputs are Koksma's inequality, Bernstein's inequality, Doob's maximal inequality, and the Berry--Esseen and Cram\'er theorems. Appendix~\ref{app:alpha} is not used.
+
+\subsection{Relative landing laws}\label{sec:md-relative}
+Input~\ref{in:timed} quotes the additive form \cite[Corollary~5.4]{L}. The theorem itself, \cite[Theorem~5.3]{L}, bounds the error in \eqref{eq:timed} by $C(L^{-c}H_x(|g|)+L^{-A})$, for every $A>0$ and every $c<\min(1/10,\gamma/2)$. At $\theta=0$, where $\widehat H^0_x=H_x$, this is a relative landing law.
+
+\begin{corollary}[Relative landing law]\label{cor:md-landing}
+Fix $A>0$ and $c<\min(1/10,\gamma/2)$. For landing tests $0\le g\le1$:
+\begin{enumerate}
+\item $\Lambda_{y,x}(g)=H_x(g)(1+O(L^{-c}))+O(L^{-A})$, uniformly in $x^\alpha\le y\le x^{\alpha^2}$;
+\item $\Lambda_{Y,z}(g)=H_z(g)(1+O((\log z)^{-c}))+O((\log z)^{-A})$, uniformly in real $Y\ge z^\alpha$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) is \cite[Theorem~5.3]{L} at $\theta=0$, since $H_x(|g|)=H_x(g)$. For (b), take the sources $y_0=Y>\cdots>y_I=b=z^\alpha$ and thresholds $x_i=y_{i+1}^{1/\alpha}\ge z$ of the proof of Proposition~\ref{prop:transport}, and put $L_i=\log x_i$. Then $L_{I-1}=\log z$ and $L_i\ge\alpha^{I-2-i}\log z$ for $i\le I-2$, so $\sum_iL_i^{-c}\ll(\log z)^{-c}$ and $\sum_iL_i^{-A}\ll(\log z)^{-A}$. With $g_i(P)=g(\Pass_z(P))\ind\{J_z(P)<\infty\}$, \eqref{eq:split} gives $\Lambda_{y,z}(g)=\Lambda_{y,x_i}(g_i)$ for $y\in\{y_i,y_{i+1}\}$, and (a) at these two sources, which share $H_{x_i}(g_i)$, gives $\Lambda_{y_i,z}(g)=\Lambda_{y_{i+1},z}(g)(1+O(L_i^{-c}))+O(L_i^{-A})$. Multiply over $i$ and finish with (a) at $(b,z)$.
+\end{proof}
+
+\begin{corollary}[Minimum tail]\label{cor:md-tail}
+For every $A>0$ there is $C_A$ with $\Pp(m(W_Y)>z)\le C_A(\log z)^{-A}$ for all $z\ge2$ and real $Y\ge z$. Hence $\sum_{r>R}p_r\le C_A(\log R)^{-A}$.
+\end{corollary}
+
+\begin{proof}
+If $z\le Y<z^\alpha$, then $\Pp(m(W_Y)>z)\le\Pp(m(W_Y)>Y^{1/\alpha})$; so assume $Y\ge z^\alpha$. Recall that $m(v)>z$ if and only if $J_z(v)=\infty$ (proof of Lemma~\ref{lem:densities}(a)). With the chain above put $f_i=\Pp(J_z(W_{y_i})=\infty)$ and $\iota(P)=\ind\{J_z(P)=\infty\}$. For every source $y\in[x^\alpha,x^{\alpha^2}]$ passage below $x$ succeeds on the event $\mathcal G$ of \cite[\S5.2]{L}, so $\Pp(J_x(W_y)=\infty)\ll(\log x)^{-A}$ by \cite[(21)]{L}. By \eqref{eq:split} and Corollary~\ref{cor:md-landing}(a) at the two sources,
+\[
+ f_i\le\Pp(J_{x_i}(W_{y_i})=\infty)+\Lambda_{y_i,x_i}(\iota)\le\bigl(1+O(L_i^{-c})\bigr)\Lambda_{y_{i+1},x_i}(\iota)+O(L_i^{-A})\le\bigl(1+O(L_i^{-c})\bigr)f_{i+1}+O(L_i^{-A}),
+\]
+and $f_I\ll(\log z)^{-A}$ by the same passage bound at $(b,z)$. Iterate. The last statement follows as in Corollary~\ref{cor:ML}.
+\end{proof}
+
+So the exponent $c$ in Lemma~\ref{lem:densities}(a) and Corollary~\ref{cor:ML} may be replaced by any $A$.
+
+\subsection{Joint relative passage}
+Keep the notation of Input~\ref{in:timed}, with $x^\alpha\le y\le x^{\alpha^2}$. Put $\mathsf w_M=(2/d)D_\ell(M\bmod3^\ell)/M$, so that $H_x(g)=\sum_{M\in\mathcal M_x}\mathsf w_Mg(\Pass_x(M))$, and let $\mathcal T_y=[\log(y/x)/d-L^{4/5},\log(2y/x)/d+L^{4/5}]\cap\Z$ \cite[(19)]{L}. For $K\ge1$, $n\in\mathcal T_y$, $M\in\mathcal M_x$ and $k=n-\ell$ let
+\[
+ u=u_y(n,M)=\log_2\frac{2y3^k}M,\qquad
+ \varkappa_y(n,M)=2^{-\{u\}}p_k(\lfloor u\rfloor)\,\ind\bigl\{|\lfloor u\rfloor-2k|\le K\sqrt{k\log k}\bigr\},
+\]
+and $\Omega_y(n,M)=2d\,\mathsf w_M\varkappa_y(n,M)$.
+
+\begin{theorem}[Joint relative passage]\label{thm:md-joint}
+For every $A>0$ there is $K_A$, and for every $K\ge K_A$ there are $C$ and $x_0$, such that for $x\ge x_0$, $x^\alpha\le y\le x^{\alpha^2}$ and every function $\Psi$ on $\Z_{\ge0}\times\{v\le x:v\text{ odd}\}$ with $|\Psi|\le1$,
+\begin{multline*}
+ \Bigl|\E\bigl[\Psi(J_x(W_y),\Pass_x(W_y));\,J_x(W_y)<\infty\bigr]-\sum_{n\in\mathcal T_y}\sum_{M\in\mathcal M_x}\Psi(n,\Pass_x(M))\,\Omega_y(n,M)\Bigr|\\
+ \le CL^{-1/10}\log L\sum_{n,M}|\Psi(n,\Pass_x(M))|\,\Omega_y(n,M)+CL^{-A}.
+\end{multline*}
+\end{theorem}
+
+For $\Psi(n,P)=e^{i\theta(n-c_y)}g(P)$, \cite[Lemma~4.2]{L} recovers \cite[Theorem~5.3]{L}. In the proof of the latter two errors are relative only to the whole kernel mass at $M$: the exceptional values of $u$, which Lemma~\ref{lem:md-shell}(a) makes additive, and the kernel evaluation, which Lemma~\ref{lem:md-kernel} redoes relatively for tail tests.
+
+\begin{lemma}[Shell sums]\label{lem:md-shell}
+Uniformly in $x^\alpha\le y\le x^{\alpha^2}$:
+\begin{enumerate}
+\item for fixed $C_1>0$ and $n\in\mathcal T_y$, the set $\operatorname{Exc}_n$ of $M\in\mathcal M_x$ with $\operatorname{dist}(u_y(n,M),\Z)\le C_1x^{-1/2}$ satisfies $\sum_{M\in\operatorname{Exc}_n}D_\ell(M\bmod3^\ell)/M\le x^{-1/4+o(1)}$, uniformly in $n$;
+\item for $R\ge1$, $\sum_{M\in\mathcal M_x,\,|\delta(M)|\ge R}D_\ell(M\bmod3^\ell)/M\le C\exp(-c\min(R^2/\ell,R))+x^{-1/4+o(1)}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Both sums use the word decomposition in the proof of Lemma~\ref{lem:PE}. Fix a residue $r$ modulo $3^\ell$ and an $\ell$-step valuation word of total $\mathsf s$ and last entry $b_\ell$; the odd $M\equiv r$ with this word form one progression modulo $2^{\mathsf s+1}3^\ell$, and if it meets $\mathcal M_x$ at $M$, then $M\ge x$ and $M\ge2^{\mathsf s}/4^\ell$. Its rounding terms are thus at most $4\min(1/x,4^\ell2^{-\mathsf s})$, and, splitting at $\mathsf s_0=\lfloor\frac12\log_2x\rfloor$ as there, these total at most $2^{\mathsf s_0}/x+4^\ell\,\Pp(a_1+\cdots+a_\ell>\mathsf s_0)\le x^{-1/4+o(1)}$ over all words. At the end, multiply by $D_\ell(r)$ and sum over $r$, using $\sum_rD_\ell(r)3^{-\ell}=1$ and $\sum_rD_\ell(r)=3^\ell=x^{o(1)}$.
+
+(a) Let $k=n-\ell$ and $\epsilon=C_1x^{-1/2}$. On $\mathcal M_x$, $\log_2M$ ranges over an interval of length $2L^{7/10}/\log2$, so $\operatorname{Exc}_n$ lies in at most $L$ intervals $[A_j2^{-\epsilon},A_j2^\epsilon]$, of length at most $2\epsilon A_j$, with $A_j\ge x/2$. The members of the progression in the $j$-th interval number at most $2\epsilon A_j/(2^{\mathsf s+1}3^\ell)+1$, each at least $A_j/2\ge M/4$, so their reciprocal sum is at most $2\epsilon\,2^{-\mathsf s}3^{-\ell}$ plus the rounding term. Since $\sum2^{-\mathsf s}=1$ over words, summing over words, residues and the at most $L$ intervals gives the bound.
+
+(b) By the first paragraph of the proof of Lemma~\ref{lem:PE}, $|\delta(M)|\le C_0(|\mathsf s-2\ell|+b_\ell+1)$. On a progression the main term of the reciprocal sum is at most $Cb_\ell2^{-\mathsf s}3^{-\ell}$ (loc.\ cit.), so for each residue the main terms total at most $C3^{-\ell}\E[a_\ell;C_0(|a_1+\cdots+a_\ell-2\ell|+a_\ell+1)\ge R]\le C3^{-\ell}e^{-c\min(R^2/\ell,R)}$, by the Cauchy--Schwarz and Bernstein inequalities.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:md-joint}]
+We follow the proof of \cite[Theorem~5.3]{L}, with $K$ large in terms of $A$ as there; write $P_M=\Pass_x(M)$ and $q(n,M)=\Pp(S^k(W_y)=M)$. The events $\mathcal F_{n,M}$ of \cite[(22)]{L} are disjoint, $\mathcal F_{n,M}\subseteq\{J_x(W_y)=n,\ \Pass_x(W_y)=P_M\}$, and $\{J_x(W_y)<\infty\}\setminus\bigcup\mathcal F_{n,M}\subseteq\mathcal G^c$. So \cite[(23)]{L} holds with $\chi(n)g(P)$ replaced by $\Psi(n,P)$, and by item~(1) of that proof each $\Pp(\mathcal F_{n,M})$ may be replaced by $q(n,M)$ at total cost $O(L^{-A})$. Items~(2) and~(3), which sum in $\ell^1$ by \cite[(18)]{L}, show that noncentral totals $|\mathsf s-2k|>K\sqrt{k\log k}$ and the remainders $\rho$ of \cite[(16)]{L} contribute $O(L^{-A})$ in total, at all pairs; $\Omega_y$ vanishes at noncentral pairs. At a central pair with $M\notin\operatorname{Exc}_n$, where $C_1$ is the constant of \cite[\S5.2]{L}, the fiber formula \cite[(25)]{L} and \cite[(16)]{L}, in which $3^k\cdot3^{\ell-k}\pi_\ell=D_\ell$, give $q(n,M)=\Omega_y(n,M)(1+\eta'(n,M))$ up to these remainders, with $|\eta'|\ll\sqrt{\ell/k}\log k+1/y\ll L^{-1/10}\log L$ \cite[Lemma~5.1]{L}. At a central pair with $M\in\operatorname{Exc}_n$, the bound after \cite[(25)]{L} and $3^k\nu_{k,\mathsf s}(M\bmod3^k)\le2D_\ell(M\bmod3^\ell)+3^k|\rho(M\bmod3^k)|$ show, by Lemma~\ref{lem:md-shell}(a) summed over the $O(L)$ values of $n$, that these masses $q(n,M)$ total $O(Lx^{-1/4+o(1)})$ apart from remainders, and so do the weights $\Omega_y\le4D_\ell(M\bmod3^\ell)/M$. Hence $\E[\Psi;J_x<\infty]=\sum_{n,M}\Psi(n,P_M)\Omega_y(n,M)(1+\eta'(n,M))+O(L^{-A})$ with $\eta'=0$ at exceptional pairs.
+\end{proof}
+
+\subsection{Kernel tails and the Gaussian semigroup}
+For $M\in\mathcal M_x$ put $\bar n_M=\log(2y/M)/d$ and $\mathcal V_M=\sigma_J^2\log(2y/M)$. Since $\log_2(2y/M)=\beta\bar n_M$ and $\beta=2-\log_23$, we have $u-2k=\beta(\bar n_M-k)$, $\{u\}=\{\beta\bar n_M-\beta k\}$ and $\mathcal V_M=2\bar n_M/\beta^2$; and $\bar n_M\asymp L$.
+
+\begin{lemma}[Kernel tails]\label{lem:md-kernel}
+For every $A>0$ there is $K'_A$ such that, if $K\ge K'_A$, then uniformly in large $x$, in $y$, in $M\in\mathcal M_x$ and in real $h$, with $\epsilon_W=(L/\log L)^{-\gamma/2}+L^{-1/2}(\log L)^{3/2}$,
+\[
+ \sum_{n\in\mathcal T_y,\ \pm(n-h)\ge0}\varkappa_y(n,M)=\frac1{2d}\,\overline\Phi\Bigl(\pm\frac{h-\ell-\bar n_M}{\sqrt{\mathcal V_M}}\Bigr)\bigl(1+O(\epsilon_W)\bigr)+O(L^{-A}).
+\]
+\end{lemma}
+
+\begin{proof}
+We treat the sign $+$. Write $\bar n=\bar n_M$, $\mathcal V=\mathcal V_M$, $k=n-\ell$ and $\psi(k)=\beta^{-1}\phi_{\mathcal V}(k-\bar n)=(4\pi\bar n)^{-1/2}e^{-\beta^2(k-\bar n)^2/(4\bar n)}$.
+
+\emph{Range.} Let $K_2$ be large in terms of $A$ and $I=\{k:|k-\bar n|\le K_2\sqrt{\bar n\log\bar n}\}$. As $\ell+\bar n=\log(2y/x)/d+\delta(M)$ and $|\delta(M)|\le L^{7/10}/d$, $\ell+I\subseteq\mathcal T_y$. For $k\in I$, $|\lfloor u\rfloor-2k|\le\beta K_2\sqrt{\bar n\log\bar n}+1\le K\sqrt{k\log k}$ once $K\ge2\beta K_2$. Off $I$ the kernel has mass $O(L^{-A})$ by the Chernoff truncation in the proof of \cite[Lemma~4.2]{L}, and so has $\psi$. So we may restrict to $k\in I$; by \cite[Lemma~A.1]{L} with $j=\lfloor\beta(\bar n-k)\rfloor$, replacing $j$ by $\beta(\bar n-k)$ and $k$ by $\bar n$ in $(4\pi k)^{-1/2}e^{-j^2/4k}$, there $\varkappa_y(n,M)=2^{-\{u\}}\psi(k)(1+O(\bar n^{-1/2}(\log\bar n)^{3/2}))$.
+
+\emph{Kronecker averaging.} The function $\chi(k)=2^{-\{u\}}-1/(2\log2)$ of $\{\beta\bar n-\beta k\}$ has bounded variation and mean zero, so by \cite[Proposition~3.3]{L} and Koksma's inequality \cite[Ch.~2]{KuipersNiederreiter} its partial sums over $k_0\le i<k$ are $O((k-k_0)^{1-\gamma})$. Let $k_0\ge\bar n$. As $\psi$ decreases on $[\bar n,\infty)$, two summations by parts give $|\sum_{k\ge k_0}\chi\psi|\le C(\psi(k_0)+\sum_{m\ge1}m^{-\gamma}\psi(k_0+m))$. Put $D=k_0-\bar n$ and $\mathsf b=\min(\sqrt{\bar n},\bar n/D)$. For $0\le m\le\mathsf b$ the ratio $\psi(k_0+m)/\psi(k_0)=e^{-\beta^2(2Dm+m^2)/(4\bar n)}$ is bounded below, so $\mathcal R(k_0)=\sum_{k\ge k_0}\psi(k)\ge c\mathsf b\psi(k_0)$; and $\psi(k_0+m)\le\psi(k_0)\min(e^{-\beta^2Dm/(2\bar n)},e^{-\beta^2m^2/(4\bar n)})$ gives $\sum_mm^{-\gamma}\psi(k_0+m)\le C\mathsf b^{1-\gamma}\psi(k_0)$. So the error is at most $C\mathsf b^{-\gamma}\mathcal R(k_0)$, and $\mathsf b\gg(\bar n/\log\bar n)^{1/2}$ for $k_0\in I$. If $k_0<\bar n$, split at $\lceil\bar n\rceil$: on the left part $\psi$ increases, summation by parts from its right end bounds the error by $C\sum_{m\ge0}(m+1)^{-\gamma}\psi(\lceil\bar n\rceil-1-m)\ll\bar n^{-\gamma/2}$, and $\mathcal R(k_0)\gg1$.
+
+\emph{Gaussian tail.} $\mathcal R(k_0)=\int_{k_0}^\infty\psi+O(\max\psi)$, which is a relative error $O(\mathsf b^{-1}+\bar n^{-1/2})$ by the bounds above, and $\int_{k_0}^\infty\psi=\beta^{-1}\overline\Phi((k_0-\bar n)/\sqrt{\mathcal V})$. Take $k_0=\lceil h-\ell\rceil$; replacing $k_0$ by $h-\ell$ changes $\overline\Phi$ by a factor $1+O(\sqrt{\log\bar n/\bar n})$ on $I$. Finally $(2\log2)^{-1}\beta^{-1}=(2d)^{-1}$.
+\end{proof}
+
+For a source $Y$, a threshold $z<Y$, a landing test $0\le g\le1$ and real $h$ put
+\[
+ \mathcal Q^\pm_{Y,z}(h;g)=\E\Bigl[g(\Pass_z(W_Y));\ J_z(W_Y)<\infty,\ \pm\Bigl(J_z(W_Y)-\frac{\log(Y/z)}d-h\Bigr)\ge0\Bigr],
+\]
+the joint tails of the centred clock and the landing point; compare \eqref{eq:Q}. Let $(\phi_\Delta*F)(h)=\int\phi_\Delta(w)F(h-w)\,dw$; this is monotone, preserves constants, and $\phi_a*\phi_b=\phi_{a+b}$. Put $\epsilon(L)=L^{-1/10}\log L+\epsilon_W$.
+
+\begin{proposition}[One-window comparison]\label{prop:md-window}
+Fix $A>0$. For large $x$, all $x^\alpha\le y'<y\le x^{\alpha^2}$, $z\le x$, landing tests $0\le g\le1$, real $h$ and either sign, with $\Delta=\sigma_J^2\log(y/y')$,
+\[
+ (1-C\epsilon(L))\,\phi_\Delta*\mathcal Q^\pm_{y',z}(\cdot\,;g)(h)-CL^{-A}\le\mathcal Q^\pm_{y,z}(h;g)\le(1+C\epsilon(L))\,\phi_\Delta*\mathcal Q^\pm_{y',z}(\cdot\,;g)(h)+CL^{-A}.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $K\ge\max(K_A,K'_A)$, let $Y\in\{y,y'\}$, and let $P=\Pass_x(W_Y)$. Every start exceeds $x\ge z$, so by \eqref{eq:split} $\mathcal Q^+_{Y,z}(h;g)=\E[\Psi_Y(J_x(W_Y),P);J_x(W_Y)<\infty]$ with
+\[
+ \Psi_Y(n,P)=g(\Pass_z(P))\,\ind\{J_z(P)<\infty\}\,\ind\{n+J_z(P)-\log(Y/z)/d\ge h\}.
+\]
+For $M\in\mathcal M_x$ let $r_M=J_z(\Pass_x(M))$, $G_M=g(\Pass_z(\Pass_x(M)))\ind\{r_M<\infty\}$ and $\rho_M=r_M+\ell+\log(2z/M)/d$. Then $\sum_n\Psi_Y(n,\Pass_x(M))\Omega_Y(n,M)$ is $2d\,\mathsf w_MG_M$ times the kernel tail from $h+\log(Y/z)/d-r_M$, and this level minus $\ell+\bar n^Y_M$ is $h-\rho_M$; here $\bar n^Y_M$, $\mathcal V^Y_M$ are $\bar n_M$, $\mathcal V_M$ for the source $Y$. Theorem~\ref{thm:md-joint}, Lemma~\ref{lem:md-kernel} and $\sum_M\mathsf w_M=H_x(1)=O(1)$ give
+\[
+ \mathcal Q^+_{Y,z}(h;g)=\mathcal H_Y(h)\bigl(1+O(\epsilon(L))\bigr)+O(L^{-A}),\qquad
+ \mathcal H_Y(h)=\sum_{M\in\mathcal M_x}\mathsf w_MG_M\,\overline\Phi\Bigl(\frac{h-\rho_M}{\sqrt{\mathcal V^Y_M}}\Bigr).
+\]
+The numbers $\rho_M$ do not depend on $Y$, like the functional $\widehat H^\theta_x$ in \eqref{eq:timed}, and $\mathcal V^y_M=\mathcal V^{y'}_M+\Delta$. Since $\overline\Phi((h-\rho)/\sqrt{\mathcal V+\Delta})=\int\phi_\Delta(w)\overline\Phi((h-w-\rho)/\sqrt{\mathcal V})\,dw$, term by term $\mathcal H_y=\phi_\Delta*\mathcal H_{y'}$. Insert $\mathcal H_{y'}\le(1-C\epsilon)^{-1}(\mathcal Q^+_{y',z}+CL^{-A})$ and the matching lower bound, and use monotonicity. The left tail is the same.
+\end{proof}
+
+\begin{theorem}[Moderate deviations with clock--landing independence]\label{thm:md-B}
+Fix $\varepsilon_0\in(0,1)$, $K\ge1$, $A>0$ and $c_\gamma<\gamma/2$. There is $C$ such that for all large $Y$, all $z$ with $(\log Y)^{\varepsilon_0}\le\log z\le(\log Y)/\alpha$, all landing tests $0\le g\le1$ and all $|t|\le K\sqrt{\log\log Y}$, with $\mathcal V=\sigma_J^2\log(Y/z)$,
+\[
+ \bigl|\mathcal Q^\pm_{Y,z}(\pm t\sqrt{\mathcal V};g)-H_z(g)\overline\Phi(t)\bigr|\le C(\log z)^{-c_\gamma}H_z(g)\overline\Phi(t)+C(\log z)^{-A}.
+\]
+\end{theorem}
+
+The additive term is negligible against $\overline\Phi(t)\ge(\log Y)^{-K^2/2-o(1)}$ once $\varepsilon_0A>K^2/2$. So, with $H_z(1)=1+O((\log z)^{-c})$ \cite[Corollary~5.4]{L}, both tails of $J_z(W_Y)$ are Gaussian up to a factor $1+o(1)$, and conditioning on a landing event of $H_z$-mass at least a power of $1/\log Y$ leaves them unchanged up to that factor. The induction of Proposition~\ref{prop:factored}, with additive errors $o(1)$, cannot see such events.
+
+\begin{proof}
+Write $L_Y=\log Y$, $L_z=\log z$, and use the chain $y_i$, $x_i$, $L_i=\log x_i$ of the proof of Corollary~\ref{cor:md-landing}(b), ending at $b=z^\alpha$. As $\epsilon(L)\ll L^{-c_\gamma}$, $\sum_i\epsilon(L_i)\ll L_z^{-c_\gamma}$ and $\sum_iL_i^{-A}\ll L_z^{-A}$. Proposition~\ref{prop:md-window} applied to $(y_i,y_{i+1},x_i)$, with the same $z$ and $g$, and iterated, gives two-sided bounds
+\[
+ \mathcal Q^\pm_{Y,z}(h;g)=\bigl(\phi_{\sigma_J^2\log(Y/b)}*\mathcal Q^\pm_{b,z}(\cdot\,;g)\bigr)(h)\,\bigl(1+O(L_z^{-c_\gamma})\bigr)+O(L_z^{-A}).
+\]
+At the base, Theorem~\ref{thm:md-joint} and Lemma~\ref{lem:md-kernel} at the threshold $z$ and the source $b$, with $\Psi(n,P)=g(P)\ind\{n-\log(b/z)/d\ge h\}$, give as in the last proof $\mathcal Q^+_{b,z}=\mathcal H_b(1+O(\epsilon(L_z)))+O(L_z^{-A})$, now with the shell $\mathcal M_z$, $G_M=g(\Pass_z(M))$ and $\rho_M=\delta(M)+\log2/d$. Convolving,
+\[
+ \mathcal Q^+_{Y,z}(h;g)=\mathcal H(h)\bigl(1+O(L_z^{-c_\gamma})\bigr)+O(L_z^{-A}),\qquad
+ \mathcal H(h)=\sum_{M\in\mathcal M_z}\mathsf w_Mg(\Pass_z(M))\,\overline\Phi\Bigl(\frac{h-\rho_M}{\sqrt{\mathcal V(M)}}\Bigr),
+\]
+with $\mathcal V(M)=\sigma_J^2\log(2Y/M)$. It remains to remove the tilt. Let $R_1=\ell_z^{1/2}\log L_Y$, $\ell_z=\lfloor L_z^{4/5}\rfloor$. By Lemma~\ref{lem:md-shell}(b) the $M$ with $|\rho_M|>R_1$ carry $\mathsf w$-mass $O(e^{-c(\log L_Y)^2})+z^{-1/4+o(1)}=O(L_z^{-A})$. For the others, $\mathcal V(M)-\mathcal V=\sigma_J^2(\log2-\log(M/z))=O(L_z^{4/5})$ and $\log(Y/z)\ge L_Y/1001$, so $(t\sqrt{\mathcal V}-\rho_M)/\sqrt{\mathcal V(M)}=t+\epsilon_M$ with
+\[
+ (1+|t|)|\epsilon_M|\ll(1+|t|)\Bigl(\frac{|t|L_z^{4/5}}{L_Y}+\frac{R_1}{\sqrt{L_Y}}\Bigr)\ll K^2\frac{\log L_Y}{L_Y^{1/5}}+K\frac{(\log L_Y)^{3/2}}{L_Y^{1/10}}\ll L_z^{-c_\gamma}.
+\]
+The Mills-ratio bound $|\overline\Phi(t+e)/\overline\Phi(t)-1|\le C|e|(1+|t|)$ for $|e|(1+|t|)\le1$ gives $\mathcal H(t\sqrt{\mathcal V})=H_z(g)\overline\Phi(t)(1+O(L_z^{-c_\gamma}))+O(L_z^{-A})$. The left tail is the same.
+\end{proof}
+
+\subsection{The capped clock for fixed \texorpdfstring{$s<1$}{s<1}}
+\begin{corollary}[Moderate deviations of the capped clock]\label{cor:md-capped}
+Fix $s\in(0,1)$ and $K\ge1$. As $X\to\infty$, uniformly for $0\le t\le K\sqrt{\log\log X}$,
+\[
+ \Pp\bigl(\widehat Z_{N_X}(s)\ge t\sqrt s\bigr)=\overline\Phi(t)\bigl(1+o(1)\bigr),\qquad\Pp\bigl(\widehat Z_{N_X}(s)\le-t\sqrt s\bigr)=\overline\Phi(t)\bigl(1+o(1)\bigr).
+\]
+If $s\in(1/1001,1)$ and $p_r>0$, the same holds with the event $\{m(N_X)=r\}$ added on the left and the factor $p_r$ on the right.
+\end{corollary}
+
+Equivalently, $\tau_n(s)\ge\mu s\log n+t\sigma\sqrt{s\log n}$ has density $\overline\Phi(t)(1+o(1))$ in $[2,X]$, and so has the fast side. For $s\le0.15$ the proof uses the walk $(S_j)$ and its passage times $N(h)$ from Section~\ref{sec:windows}.
+
+\begin{lemma}[Walk passage times]\label{lem:md-passage}
+For real $h$, integers $m\ge0$ and $\eta\ge0$, $\Pp(S_m<h-\eta)-e^{-\eta}\le\Pp(N(h)>m)\le\Pp(S_m<h)$.
+\end{lemma}
+
+\begin{proof}
+$N(h)>m$ means $\max_{j\le m}S_j<h$. If $S_m<h-\eta$ but $N(h)\le m$, the walk falls by more than $\eta$ after the time $N(h)$. Since $\E e^{-\xi_1}=3\E2^{-a_1}=1$, $(e^{-S_j})$ is a nonnegative martingale of mean $1$, so $\Pp(\inf_jS_j\le-\eta)\le e^{-\eta}$ by Doob's maximal inequality; apply this after $N(h)$, by the strong Markov property.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:md-capped}]
+\emph{Cells.} Write $n=2^ev$ with $v$ odd, and let the cell $\mathcal C_{e,j}$ consist of the $n\le X$ with $v\in[y,2y)$, $y=X/2^{e+j+1}$; it holds $y/2+O(1)$ integers, on whose odd parts $v$ is uniform. If $e+j>E$, then $e>E/2$ or $n<X2^{-E/2}$, so the cells with $e+j>E$ hold $O(X2^{-E/2})$ integers. With $E=\lceil4B\log_2\log X\rceil$ and $B>K^2/2+1$ this is $o(X\overline\Phi(t))$, so it suffices to treat each cell with $e+j\le E$, uniformly. There $\log y$, $\log n=\log X+O(\log\log X)$; put $L=\log y$.
+
+\emph{Clock.} The shortcut orbit of $n$ halves $e$ times and then follows $v$, and $n^{1-s}<v$, so $\tau_n(s)=e+\min(\tau^T_{\le n^{1-s}}(v),\tau_*(v))$. If $m(v)\le n^{1-s}$, Lemma~\ref{lem:dictionary} with $x=n^{1-s}$, $\log_2(v/n^{1-s})=s\log_2n-e$ and $\mu=(\log_23)/d+1/\log2$ give exactly
+\begin{equation}\label{eq:md-clock}
+ \tau_n(s)-\mu s\log n=\log_23\Bigl(J_{n^{1-s}}(v)-\frac{s\log n}d\Bigr)+\theta_n,\qquad0\le\theta_n\le1+\log_2\bigl(J_{n^{1-s}}(v)+1\bigr),
+\end{equation}
+and $\Pp(m(W_y)>y^{1-s})=O(L^{-A})$ by Corollary~\ref{cor:md-tail}. With $z_-=(2^ey)^{1-s}\le n^{1-s}<z_+=(2^{e+1}y)^{1-s}$, $J_{z_+}(v)\le J_{n^{1-s}}(v)\le J_{z_-}(v)$; moreover $s\log n-\log(y/z_\pm)=O(\log\log X)$, and $\sigma\sqrt{s\log n}=\log_23\cdot\sigma_J\sqrt{\log(y/z_\pm)}(1+O(\log\log X/\log X))$, as $\sigma=\sigma_J\log_23$.
+
+\emph{Tails of $J_{z_\pm}$.} We show, uniformly in the cells and in $0\le t\le K'\sqrt{\log L}$ for each fixed $K'$, that
+\begin{equation}\label{eq:md-Jtails}
+ \Pp\Bigl(\pm\Bigl(J_z(W_y)-\frac{\log(y/z)}d\Bigr)\ge t\sigma_J\sqrt{\log(y/z)}\Bigr)=\overline\Phi(t)\bigl(1+o(1)\bigr)+O(L^{-A})\qquad(z=z_\pm).
+\end{equation}
+For $s\in(1/1001,1)$, $\log z_\pm=(1-s)(L+O(\log\log X))\le L/\alpha$ uniformly in the cells, as $1-s<1/\alpha$, and $\log z_\pm\ge L^{1/2}$; so \eqref{eq:md-Jtails} is Theorem~\ref{thm:md-B} with $g\equiv1$. For $s\le0.15$ the descents $u_\pm=\log(y/z_\pm)\le0.15L$ lie in the early window at the end of Section~\ref{sec:windows}, with $w=0.15$ and the source $W_y$. There, outside probability $2^{2-\lceil\sqrt L\rceil}+Cy^{-c}$, the walk, independent of a proxy $\widetilde\Lambda\in[0,\log2)$, satisfies $N(u+\widetilde\Lambda)\le J_{ye^{-u}}(W_y)\le N(u+\widetilde\Lambda+y^{-1/5})$ for $0\le u\le0.15L$; so the tails of $J_{z_\pm}(W_y)$ lie between those of $N(u_\pm)$ and $N(u_\pm+1)$. By Lemma~\ref{lem:md-passage} with $\eta=(\log L)^2$ and its mirror image, the tails of $N(h)$, $h\asymp L$, are within $O(L^{-A})$ of tails of $S_m$ at $h$ and $h\mp\eta$. Cram\'er's theorem \cite[Ch.~VIII]{PetrovSums} gives $\Pp(\pm(S_m-md)\ge a\sqrt{m\Var\xi_1})=\overline\Phi(a)(1+O((1+a^3)/\sqrt m))$ for $0\le a\le K'\sqrt{\log m}$. At $m=h/d\pm t\sigma_J\sqrt h$ the level $h$ lies at $a=t(1+O(t/\sqrt h))$ standard deviations, as $\Var\xi_1=\sigma_J^2d^3$, and the shifts by $\eta$, by $1$ and by rounding move $a$ by $O((\log L)^2/\sqrt L)$. This gives \eqref{eq:md-Jtails}.
+
+\emph{Shifts.} Since $\log(y/z_-)/d+\sigma_J\sqrt{2A\log(y/z_-)\log L}<2L/d$, \eqref{eq:md-Jtails} at $t=\sqrt{2A\log L}$ gives $\Pp(J_{z_-}(W_y)>2L/d)=O(L^{-A})$, and off this event $\theta_n=O(\log L)$. So, up to probability $O(L^{-A})$, the event $\tau_n(s)\ge\mu s\log n+t\sigma\sqrt{s\log n}$ contains the right tail of $J_{z_+}$ and is contained in that of $J_{z_-}$, at levels within $O(\log\log X)$ of $t\sigma_J\sqrt{\log(y/z_\pm)}$. This moves $t$ by $O(\log\log X/\sqrt{\log X})$, hence $\overline\Phi(t)$ by a factor $1+o(1)$, and $L^{-A}=o(\overline\Phi(t))$ for $A>K^2$. The fast side is the same.
+
+\emph{Fate cells.} Let $s\in(1/1001,1)$ and $g=\ind\{m(\cdot)=r\}$. For large $X$, $r<z_-$, and on $\{m(v)=r\}$ the minimum rule after \eqref{eq:split-min} gives $J_z(v)<\infty$ and $m(\Pass_z(v))=r$ for $z=z_\pm$. So the argument applies to $\mathcal Q^\pm_{y,z_\pm}(\cdot\,;g)$, with $H_{z_\pm}(g)$ in place of $1$, and $H_z(g)=\Pp(m(W_{z^\alpha})=r)+o(1)\to p_r$ by Corollary~\ref{cor:md-landing}(a) at the source $z^\alpha$ and Corollary~\ref{cor:ML}.
+\end{proof}
+
+For $s\le1/1001$, Theorem~\ref{thm:md-B} does not apply to $z_+$, and the early window does not see the fate; this is why the cell version is restricted.
+
+\begin{remark}[Moderate-deviation principle]\label{rem:md-mdp}
+For fixed $s\in(0,1)$ and $\kappa>0$, Corollary~\ref{cor:md-capped} at $t=\kappa\sqrt{\log\log X}/(\sigma\sqrt s)$ and the Mills ratio $\overline\Phi(t)=(2\pi)^{-1/2}t^{-1}e^{-t^2/2}(1+O(t^{-2}))$ give
+\begin{multline*}
+ \frac1X\#\bigl\{2\le n\le X:\ \tau_n(s)\ge\mu s\log n+\kappa\sqrt{\log n\log\log n}\bigr\}\\
+ =\frac{\sigma\sqrt s}{\kappa\sqrt{2\pi\log\log X}}\,(\log X)^{-\kappa^2/(2s\sigma^2)}\bigl(1+o(1)\bigr),
+\end{multline*}
+and likewise on the fast side and, for $s>1/1001$, on each cell with $p_r>0$, with the factor $p_r$. Indeed, for $n\ge X(\log X)^{-C}$ replacing $\log\log n$ by $\log\log X$ changes $t$ by a factor $1+O(1/\log X)$, and the smaller $n$ are negligible for large $C$.
+\end{remark}
+
+\subsection{The time to the minimum}
+At $s=1$ we work on an odd octave $v=W_Y$, $L=\log Y$, and pass to $[2,X]$ by the cells above, using $\tau_*(2^ev)=e+\tau_*(v)$, $m(2^ev)=m(v)$ and $\mu\log(2^ev)=\mu\log v+\mu e\log2$; the halvings shift the centred clock by $O(\log\log X)$. Lemma~\ref{lem:dictionary} gives
+\begin{equation}\label{eq:md-dict-min}
+ \tau_*(v)-\mu\log v=\log_23\Bigl(J_*(v)-\frac{\log v}d\Bigr)-\log_2m(v)+\epsilon,\qquad0\le\epsilon\le\log_2(J_*(v)+1).
+\end{equation}
+
+\begin{theorem}[Moderate deviations at $s=1$]\label{thm:md-min}
+Fix $K\ge1$. As $X\to\infty$, uniformly for $0\le t\le K\sqrt{\log\log X}$,
+\begin{enumerate}
+\item $X^{-1}\#\{2\le n\le X:\tau_*(n)\ge\mu\log n+t\sigma\sqrt{\log n}\}\ge\overline\Phi(t)(1-o(1))$;
+\item $X^{-1}\#\{2\le n\le X:\tau_*(n)\le\mu\log n-t\sigma\sqrt{\log n}\}\le\overline\Phi(t)(1+o(1))$;
+\item $X^{-1}\#\{2\le n\le X:\tau_*(n)\le\mu\log n-t\sigma\sqrt{\log n}\}\ge\overline\Phi(t)(1-o(1))$.
+\end{enumerate}
+If $p_r>0$, (a) and (c) hold on $\{m(n)=r\}$ with the factor $p_r$; for $r=1$ this is the basin $B$, on which $\tau_*$ is the total stopping time.
+\end{theorem}
+
+So the fast side of $\tau_*$ has a sharp two-sided moderate-deviation law. With $t=\kappa\sqrt{\log\log X}/\sigma$, (a) bounds the density of $\{\tau_*(n)\ge\mu\log n+\kappa\sqrt{\log n\log\log n}\}$ below by $\sigma(\log X)^{-\kappa^2/(2\sigma^2)}(1-o(1))/(\kappa\sqrt{2\pi\log\log X})$, with the factor $\dens(B)$ on $B$; the exponent is $1/(2\sigma^2)=0.00493\ldots$.
+
+\begin{proof}
+(a) Let $\log z=L/(\log L)^2$, $\eta_L=\sqrt L/(\log L)^{3/4}$, $\mathcal V=\sigma_J^2\log(Y/z)$, and $P=\Pass_z(v)$. If $m(v)\le z$, \eqref{eq:split-min} gives
+\begin{equation}\label{eq:md-min-split}
+ J_*(v)-\frac{\log v}d=\Bigl[J_z(v)-\frac{\log(v/z)}d\Bigr]+\Bigl[J_*(P)-\frac{\log P}d\Bigr]-\frac{\log(z/P)}d.
+\end{equation}
+Let $g(P)=\ind\{J_*(P)-\log P/d\ge-\eta_L,\ m(P)\le e^{\eta_L},\ P\ge z/L^3\}$, times $\ind\{m(P)=r\}$ on a cell. If $J_z(v)-\log(Y/z)/d\ge t'\sqrt{\mathcal V}$ and $g(P)=1$, then $m(v)=m(P)\le z$, and \eqref{eq:md-dict-min}, \eqref{eq:md-min-split}, $\log(v/Y)<\log2$, $\log(z/P)\le3\log L$ and $\log_23+1/\log2<4$ give $\tau_*(v)-\mu\log v\ge\log_23\,t'\sqrt{\mathcal V}-4\eta_L-O(\log L)$. With $t'=t\sqrt{(L+\log2)/\log(Y/z)}+(4\eta_L+C\log L)/(\log_23\sqrt{\mathcal V})$ this is at least $t\sigma\sqrt{\log v}$, also after the shift of the cells, and $t'=t(1+O((\log L)^{-2}))+O((\log L)^{-3/4})$, so $\overline\Phi(t')=\overline\Phi(t)(1+o(1))$. As $L^{1/2}\le\log z\le L/\alpha$, Theorem~\ref{thm:md-B} bounds the probability below by $H_z(g)\overline\Phi(t)(1-o(1))-O(L^{-A})$, and $L^{-A}=o(\overline\Phi(t))$ for $A>K^2$. It remains to show $H_z(g)\to1$, or $\to p_r$. Let $b=z^\alpha$. By Corollary~\ref{cor:md-landing}(a), $H_z(1-g)\le(1+o(1))\Lambda_{b,z}(1-g)+o(1)$, and $H_z(\ind\{m=r\})\to p_r$ as above; so it suffices that under $W_b$, on passage, each condition in $g$ fails with probability $o(1)$.
+\begin{itemize}
+\item As $\Pp(m(W_b)>z)\to0$, \eqref{eq:split-min} gives $J_*(P)-\log z/d=(J_*(W_b)-\log b/d)-(J_z(W_b)-\log(b/z)/d)$ with probability $1-o(1)$, and both brackets are $O_P(\sqrt{\log b})=o_P(\eta_L)$ by Proposition~\ref{prop:fidi} with $q=1$ and $s_1=1-1/\alpha$, which does not use Appendix~\ref{app:alpha}.
+\item On passage $m(P)=m(W_b)$, and $\Pp(m(W_b)>e^{\eta_L})\to0$ by Corollary~\ref{cor:md-tail}.
+\item By \eqref{eq:B0}, $\log(z/P)<a_k\log2-\log3$ for the last valuation $a_k$ of the passage, and by Lemma~\ref{lem:goodevent}, condition~(1), $a_k\le\lceil3\log_2\log z\rceil$ outside probability $C(\log z)^{-2}+z^{-c}$; then $P\ge z/L^3$.
+\end{itemize}
+By the third item $\log P=\log z-O(\log L)$ with probability $1-o(1)$, and the first then gives $J_*(P)-\log P/d\ge-\eta_L$.
+
+(b) Let $\log z=L^{\varepsilon_0}$ with $0<\varepsilon_0<\frac12$. If $m(v)\le z$, then $\tau_*(v)\ge\tau^T_{\le z}(v)$, and Lemma~\ref{lem:dictionary} gives $\tau^T_{\le z}(v)-\mu\log v\ge\log_23(J_z(v)-\log(v/z)/d)-\mu\log z$, with $\mu\log z=o(\sqrt{L/\log L})$. So the event $\tau_*(v)-\mu\log v\le-t\sigma\sqrt{\log v}$ lies in $\{m(v)>z\}\cup\{J_z(v)-\log(Y/z)/d\le-t''\sqrt{\mathcal V}\}$ with $\overline\Phi(t'')=\overline\Phi(t)(1+o(1))$, and Corollary~\ref{cor:md-tail} and Theorem~\ref{thm:md-B} bound its probability by $\overline\Phi(t)(1+o(1))+O(L^{-\varepsilon_0A})$.
+
+(c) As in (a), with $\log z=L/(\log L)^2$, use the event $J_z(v)-\log(Y/z)/d\le-t'\sqrt{\mathcal V}$, $g(P)=1$, now with $g(P)=\ind\{J_*(P)-\log P/d\le\eta_L\}$, times $\ind\{m(P)=r\}$ on a cell. Passage gives $m(v)\le P\le z$, so \eqref{eq:md-min-split} holds; on the event $J_*(v)\le CL$, and $-\log_2m(v)$, $-\log(z/P)\le0$. Hence $\tau_*(v)-\mu\log v\le-\log_23\,t'\sqrt{\mathcal V}+\log_23\,\eta_L+O(\log L)\le-t\sigma\sqrt{\log v}$. Theorem~\ref{thm:md-B} and $H_z(g)\to1$ (or $p_r$), by the first and third items, conclude.
+\end{proof}
+
+\subsection{The slow side at \texorpdfstring{$s=1$}{s=1}}
+The asymmetry in Theorem~\ref{thm:md-min} is structural. On the fast side $\tau_*\ge\tau^T_{\le z}$ discards the bottom of the descent for free; on the slow side the bottom must be shown not to add a deviation, and the chain controls it only down to $\log z\ge(\log Y)^{\varepsilon_0}$, with additive errors $(\log z)^{-A}$. Consider, for odd octaves $W_Z$, the hypothesis
+\begin{itemize}
+\item[(BS$'$)] for every $B$ there are $\kappa_B$ and $C_B$ with $\Pp(J_*(W_Z)\ge\log Z/d+\kappa_B\sqrt{\log Z\log\log Z})\le C_B(\log Z)^{-B}$ for all large $Z$.
+\end{itemize}
+
+\begin{proposition}[The gap at $s=1$]\label{prop:md-gap}
+Under (BS$'$), for every $\kappa>0$, $\Pp(J_*(W_Y)-L/d\ge\kappa\sqrt{L\log L})\le L^{-\kappa^2/(2\sigma_J^2)+o(1)}$ with $L=\log Y$, and
+\[
+ X^{-1}\#\bigl\{2\le n\le X:\tau_*(n)\ge\mu\log n+\kappa\sqrt{\log n\log\log n}\bigr\}=(\log X)^{-\kappa^2/(2\sigma^2)+o(1)}.
+\]
+Conversely, the first bound for every $\kappa$ implies (BS$'$).
+\end{proposition}
+
+So, for $J_*$ on odd octaves, the slow-side moderate-deviation principle at $s=1$, at logarithmic precision, is equivalent to (BS$'$): any a priori bound of that form improves itself to the sharp constant.
+
+\begin{proof}
+Fix $\kappa$, $0<\varepsilon<\eta$ and $B>\kappa^2/(2\sigma_J^2)$, then $s<1$ close to $1$; put $z=Y^{1-s}$ and $Z=z^\alpha$. Off $\{m(W_Y)>z\}$, of probability $O(L^{-A})$, \eqref{eq:split-min} gives $J_*(W_Y)-L/d=[J_z(W_Y)-\log(Y/z)/d]+[J_*(P)-\log z/d]$, $P=\Pass_z(W_Y)$. So the first bracket is at least $(\kappa-\eta)\sqrt{L\log L}$, which has probability $L^{-(\kappa-\eta)^2/(2s\sigma_J^2)+o(1)}$ by Theorem~\ref{thm:md-B}, or the second at least $\eta\sqrt{L\log L}$. By Corollary~\ref{cor:md-landing}, $\Lambda_{Y,z}(f)\le(1+o(1))\Lambda_{Z,z}(f)+O(L^{-A})$ for $f(P)=\ind\{J_*(P)-\log z/d\ge\eta\sqrt{L\log L}\}$. Under $W_Z$, on passage, $J_*(P)-\log z/d=(J_*(W_Z)-\log Z/d)-(J_z(W_Z)-\log(Z/z)/d)$. Theorem~\ref{thm:md-B} with the source $Z$ and the threshold $Z^{1/\alpha}$ bounds the probability that the second bracket is at most $-\varepsilon\sqrt{L\log L}$ by $L^{-\varepsilon^2/(2\sigma_J^2(\alpha-1)(1-s))+o(1)}=O(L^{-B})$ for $1-s$ small. Otherwise $J_*(W_Z)-\log Z/d\ge(\eta-\varepsilon)(1+o(1))(\alpha(1-s))^{-1/2}\sqrt{\log Z\log\log Z}$, of probability $O(L^{-B})$ by (BS$'$) once $1-s<(\eta-\varepsilon)^2/(2\alpha\kappa_B^2)$. Let $s\to1$, then $\eta\to0$. For the density, \eqref{eq:md-dict-min} with $-\log_2m(v)\le0$, $\log_2(J_*+1)=O(\log L)$ outside probability $O(L^{-B})$, and $\sigma=\sigma_J\log_23$ give the upper bound on octaves, and the cells give it on $[2,X]$; the lower bound is Theorem~\ref{thm:md-min}(a). The converse is immediate.
+\end{proof}
+
+We leave open the problem: \emph{prove {\rm(BS$'$)}.} Section~\ref{sec:md-sufficient} derives it from a bottom-tail bound, which also gives the sharp relative upper bound, and that bound from a polylogarithmic bound on the time to the minimum. The obstruction lies below $\exp((\log n)^\varepsilon)$ for every $\varepsilon>0$, where every transfer between windows has an additive error of order $(\log\text{scale})^{-A}$; it is the obstruction that limits Corollary~\ref{cor:md-tail} to powers of $\log R$.
+
+\begin{remark}[Zone and constants]\label{rem:md-zone}
+The zone $t\le K\sqrt{\log\log X}$ is that of the mixing input \cite[Proposition~3.2]{L}, whose proof conditions on the total at a cost $1/p_k(\mathsf s)$ that is polynomial in $k$ only for $|\mathsf s-2k|\le K\sqrt{k\log k}$ \cite[proof of Lemma~A.2]{L}. The factors $1+o(1)$ are asymptotic only: they involve $(\log X)^{-\gamma/2}$ times the chain constant $1/(1-\alpha^{-\gamma/2})\approx2.86\cdot10^4$, and the local-limit error of Lemma~\ref{lem:md-kernel}.
+\end{remark}
+
+\subsection{Rates and harmonic summability}\label{sec:md-rates}
+\begin{theorem}[Rates for the marginals]\label{thm:md-rates}
+For $s\in(0,1)$ let $\Delta_X(s)=\sup_{t\in\R}|\Pp(\widehat Z_{N_X}(s)\le t\sqrt s)-\Phi(t)|$. Then $\Delta_X(s)\ll_s(\log X)^{-1/2}\log\log X$ for $s\in(0,0.15]$, and $\Delta_X(s)\ll_{s,c_\gamma}(\log X)^{-c_\gamma}$ for $s\in(1/1001,1)$ and every $c_\gamma<\gamma/2=5/143$.
+\end{theorem}
+
+\begin{proof}
+Follow the proof of Corollary~\ref{cor:md-capped} with $E=\lceil2\log_2\log X\rceil$, keeping the errors absolute and uniform in $t$, and using strict inequalities by monotone limits. The cells with $e+j>E$, the cap and the event $J_{z_-}>2L/d$ cost $O((\log X)^{-1})$. The shifts in \eqref{eq:md-clock} and the sandwich, and the change from $\sqrt{s\log n}$ to $\sigma_J\log_23\sqrt{\log(y/z_\pm)}$, move the normalized clock by $O(\log\log X/\sqrt{\log X})$ and Gaussian probabilities by as much.
+
+For $s\le0.15$, outside probability $O((\log X)^{-1})$ the tails of $J_{z_\pm}(W_y)$ lie between those of $N(u_\pm)$ and $N(u_\pm+1)$, $u_\pm\asymp\log X$. Let $h\ge2$. If $|m-h/d|>h/(2d)$, then $\Pp(N(h)\le m)$ or $\Pp(N(h)>m)$ is $O(e^{-ch})$ by Lemma~\ref{lem:walk}(a). Otherwise Lemma~\ref{lem:md-passage} with $\eta=\frac12\log h$ and the Berry--Esseen theorem \cite[Ch.~V]{PetrovSums} give $|\Pp(N(h)>m)-\Phi((h-md)/\sqrt{m\Var\xi_1})|\ll h^{-1/2}\log h$, and the substitution $m=h/d+t\sigma_J\sqrt h$ changes $\Phi$ by $O(t^2e^{-ct^2}h^{-1/2})$. So $\sup_t|\Pp(N(h)\le h/d+t\sigma_J\sqrt h)-\Phi(t)|\ll h^{-1/2}\log h$.
+
+For $s\in(1/1001,1)$ let $t_0=\sqrt{2c_\gamma\log\log X}$. For $0\le t\le t_0$, Theorem~\ref{thm:md-B} with $K=1$ gives the tails of $J_{z_\pm}$ at $\pm t$ as $\overline\Phi(t)+O((\log X)^{-c_\gamma})$. For $t>t_0$ the tails at $\pm t$ and $\overline\Phi(t)$ are at most their values at $t_0$, which are $O((\log X)^{-c_\gamma})$.
+\end{proof}
+
+No rate is claimed at $s=1$, for the process in Theorem~\ref{thm:main}, or for Theorem~\ref{thm:invariant}; the second bound contains the chain constant of Remark~\ref{rem:md-zone} and has no content at accessible scales. Corollary~\ref{cor:md-capped} also decides which exceptional sets have a finite harmonic sum. This is a first-moment criterion: its proof uses only marginal tails and dyadic counting, and it gives neither an almost-sure statement about orbits nor the finiteness of an exceptional set. It resembles the Kolmogorov--Erd\H{o}s--Feller test \cite{FellerLIL}, but the classical upper-class test has the integrand $f(e^u)e^{-f(e^u)^2/2}$, larger than ours by a factor $\asymp f(e^u)^2$. The two agree for $f(x)=\sqrt{2p\log\log x}$ but not in general: for $f(x)^2=2\log\log x+3\log\log\log x$ Feller's integral diverges and ours converges.
+
+\begin{theorem}[A Gaussian-tail criterion for harmonic summability]\label{thm:md-integral}
+Let $s\in(0,1)$, and let $f:[3,\infty)\to[0,\infty)$ be nondecreasing with $f(x)\le K\sqrt{\log\log x}$. Put $E^\pm_f=\{n\ge3:\pm\widehat Z_n(s)\ge f(n)\sqrt s\}$. Then, for either sign,
+\[
+ \sum_{n\in E^\pm_f}\frac1n<\infty\iff\int_{\log3}^\infty\overline\Phi\bigl(f(e^u)\bigr)\,du<\infty.
+\]
+The same holds at $s=1$ for $E^-_f$. In particular, for $f(x)=\sqrt{2p\log\log x}$ the sum converges if and only if $p>1$.
+\end{theorem}
+
+\begin{proof}
+Corollary~\ref{cor:md-capped} at $X$ and at $2X$, with the zone constant $\max(1,K+1)$, shows that $\#\{n\in[X,2X):\widehat Z_n(s)\ge t\sqrt s\}=X\overline\Phi(t)(1+o(1))$ uniformly in $0\le t\le(K+1)\sqrt{\log\log X}$, a range that contains $f(X)$ and $f(2X)$ for large $X$; likewise on the fast side, and at $s=1$ on the fast side by Theorem~\ref{thm:md-min}(b),(c). As $f$ is nondecreasing, $E^+_f\cap[X,2X)$ lies between the sets with $t=f(2X)$ and $t=f(X)$. Hence $\frac12\overline\Phi(f(2^{k+1}))\le2^{-k}\#(E^+_f\cap[2^k,2^{k+1}))\le2\overline\Phi(f(2^k))$ for large $k$, so $\sum_{E^+_f}1/n<\infty$ if and only if $\sum_k\overline\Phi(f(2^k))<\infty$; and as $u\mapsto\overline\Phi(f(e^u))$ is nonincreasing, its integral over $[k\log2,(k+1)\log2]$ lies between $\log2\cdot\overline\Phi(f(2^{k+1}))$ and $\log2\cdot\overline\Phi(f(2^k))$. The same holds for $E^-_f$. Finally $\overline\Phi(\sqrt{2p\log u})\asymp u^{-p}(\log u)^{-1/2}$.
+\end{proof}
+
+On the slow side at $s=1$ the divergence half holds, since the proof of Theorem~\ref{thm:md-min}(a) is on odd octaves and summing it over the octaves $[2^{k-e},2^{k+1-e})$, $e\le E$, bounds the dyadic block $[2^k,2^{k+1})$ from below. Under (BS$'$), Proposition~\ref{prop:md-gap} gives the convergence half for $f(x)=\sqrt{2p\log\log x}$, $p>1$.
+
+\begin{remark}[A functional moderate-deviation principle]\label{rem:md-functional}
+Remark~\ref{rem:md-mdp} is the one-dimensional case of the following conjecture. For fixed $\eta\in(0,1)$, the laws of $(\widehat Z_{N_X}(s)/\sqrt{\log\log X})_{0\le s\le1-\eta}$ satisfy a large-deviation principle in $\ell^\infty[0,1-\eta]$ with speed $\log\log X$ and Schilder's rate function \cite{SchilderWiener}, $\frac12\int_0^{1-\eta}\varphi'(s)^2\,ds$ for absolutely continuous $\varphi$ with $\varphi(0)=0$ and $+\infty$ otherwise. A proof would need multi-threshold forms of Theorem~\ref{thm:md-B} at logarithmic precision and exponential tightness at speed $\log\log X$; we have not carried these out.
+\end{remark}
+
+\subsection{Sufficient conditions for \texorpdfstring{(BS$'$)}{(BS')}}\label{sec:md-sufficient}
+Consider, for $B>0$ and odd octaves $W_Z$:
+\begin{itemize}
+\item[(BT$_B$)] there are $a\ge1$ and $C$ with $\Pp(J_*(W_Z)\ge(\log Z)^a)\le C(\log Z)^{-(2a+1)B}$ for all large $Z$;
+\item[(G$_{\rm poly}$)] there is $C_G$ with $G(R)=\max_{v\le R\text{ odd}}J_*(v)\le(\log R)^{C_G}$ for all large $R$.
+\end{itemize}
+Neither is known. Under the Collatz conjecture, (G$_{\rm poly}$) says that the largest total stopping time below $R$ is polylogarithmic in $R$; the stochastic models predict that it is linear in $\log R$ \cite{LW}.
+
+\begin{proposition}[Sufficient conditions]\label{prop:md-sufficient}
+\begin{enumerate}
+\item Under (BT$_B$), if $K^2<2B$, then $\Pp(\tau_*(W_Y)-\mu\log W_Y\ge t\sigma\sqrt L)\le\overline\Phi(t)(1+o(1))$ uniformly for $0\le t\le K\sqrt{\log L}$, where $L=\log Y$; and the bound of (BS$'$) holds at level $B$.
+\item (G$_{\rm poly}$) implies (BT$_B$) for every $B$, and hence (BS$'$).
+\end{enumerate}
+\end{proposition}
+
+With the octave form of Theorem~\ref{thm:md-min}(a) (from its proof), part (a) makes the slow side at $s=1$ sharp on odd octaves in the zone $K^2<2B$.
+
+\begin{proof}
+(a) Let $\varepsilon_1=1/(2a+1)$, $\log z=L^{\varepsilon_1}$ and $Z=z^\alpha$. Off $\{m(W_Y)>z\}$, of probability $O(L^{-\varepsilon_1A})$, \eqref{eq:md-dict-min} and \eqref{eq:split-min} give, for $v=W_Y$,
+\[
+ \tau_*(v)-\mu\log v\le\log_23\Bigl[\Bigl(J_z(v)-\frac{\log(v/z)}d\Bigr)+\Bigl(J_*(P)-\frac{\log z}d\Bigr)\Bigr]+\log_2(J_*(v)+1).
+\]
+As in the proof of Proposition~\ref{prop:md-gap}, $\Pp(J_*(P)\ge\sqrt L/\log L)\le(1+o(1))\Pp(J_*(W_Z)\ge\sqrt L/\log L)+O(L^{-\varepsilon_1A})$, and since $\log Z=\alpha L^{\varepsilon_1}$ and $a\varepsilon_1<\frac12$, (BT$_B$) bounds this by $O(L^{-B})$. By Theorem~\ref{thm:md-B}, $\Pp(J_z(v)>2L/d)=O(L^{-B})$. Off these events, $\tau_*(v)-\mu\log v\ge t\sigma\sqrt L$ forces $J_z(v)-\log(Y/z)/d\ge(t+O(1/\log L))\sqrt{\mathcal V}$, $\mathcal V=\sigma_J^2\log(Y/z)$, and Theorem~\ref{thm:md-B} with $A\ge B/\varepsilon_1$ gives $\overline\Phi(t)(1+o(1))+O(L^{-B})$; and $L^{-B}=o(\overline\Phi(t))$ as $K^2<2B$. The same split with the deviation $\kappa\sqrt{L\log L}$, $\kappa=2+\sigma_J\sqrt{2B}$, gives $\Pp(J_*(W_Y)-L/d\ge\kappa\sqrt{L\log L})\le L^{-(\kappa-1)^2/(2\sigma_J^2)+o(1)}+O(L^{-B})=O(L^{-B})$.
+
+(b) Let $C'=\max(C_G,2)$, $a=2$ and $\log R=(\log Z)^{1/C'}$, so $G(R)\le\log Z$ and $\log R\le(\log Z)^{1/2}$. On $\{m(W_Z)\le R\}$, $J_*(W_Z)\le J_R(W_Z)+G(R)$ by \eqref{eq:split-min}, so $\Pp(J_*(W_Z)\ge(\log Z)^2)\le\Pp(m(W_Z)>R)+\Pp(J_R(W_Z)>(\log Z)^2/2)$. The first term is $O((\log Z)^{-A/C'})$ by Corollary~\ref{cor:md-tail}. The second event lies in the right tail of $J_R(W_Z)$ at $t=K\sqrt{\log\log Z}$, so Theorem~\ref{thm:md-B} with $\varepsilon_0=1/C'$ bounds it by $(\log Z)^{-K^2/2+o(1)}+O((\log Z)^{-A/C'})$. Take $A=5BC'$ and $K^2>10B$.
+\end{proof}

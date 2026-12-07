@@ -1,0 +1,240 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\HH}{\widetilde H}
+\title[Mean relative maxima of Collatz trajectories]{The mean relative maximum of Collatz trajectories}
+\author{David Leen}
+\date{October 17, 2026}
+\subjclass[2020]{11B83, 60G42}
+\keywords{Collatz problem, maximum excursion, expansion factor, martingale, entropy}
+\begin{document}
+\begin{abstract}
+Let $C(n)=n/2$ for even $n$ and $C(n)=3n+1$ for odd $n$, and put
+$H(n)=\sup_{j\ge0}C^j(n)$. We prove that
+\[
+ \liminf_{N\to\infty}\frac1{N\log N}\sum_{n=1}^N\frac{H(n)}n
+ \ge \frac{\log(27/16)}{6\log2\log(3/2)}>0.
+\]
+The same lower bound is already witnessed by maxima over an explicitly logarithmic number of iterations, so it does not rely on an infinite summand or on the Collatz conjecture. In particular, the mean relative maximum tends to infinity, giving a quantitative answer to a question of Jarvis. The proof combines exact finite parity coding with a short entropy estimate that charges logarithmic growth to increases of the running maximum.
+\end{abstract}
+\maketitle
+
+\section{The question and a finite bound}
+
+Consider the ordinary and shortcut Collatz maps
+\[
+ C(n)=\begin{cases}n/2,&n\text{ even},\\3n+1,&n\text{ odd},\end{cases}
+ \qquad
+ T(n)=\begin{cases}n/2,&n\text{ even},\\(3n+1)/2,&n\text{ odd}.\end{cases}
+\]
+For $L\ge0$ define the finite maxima
+\[
+ H_L(n)=\max_{0\le j\le L}C^j(n),\qquad
+ \HH_L(n)=\max_{0\le j\le L}T^j(n),
+\]
+and set $H(n)=\sup_{j\ge0}C^j(n)$, allowing $+\infty$. All logarithms below are natural unless a base is displayed.
+
+Jarvis \cite[Question~1, p.~25]{Jarvis1989} asks whether the mean
+\begin{equation}\label{eq:jarvis}
+ \frac1N\sum_{n=1}^N\frac{H(n)}n
+\end{equation}
+has a limit. His height is the highest member of the ordinary trajectory. When the trajectory is bounded, our supremum is that maximum; otherwise we use the explicit extended-value convention above. Relative maxima for the shortcut map are also called expansion factors; see \cite[\S2]{Lagarias1985}.
+
+The following finite inequality is the main result. Put
+\begin{equation}\label{eq:constants}
+ d=\frac34\log3-\log2=\frac14\log\frac{27}{16},\qquad
+ \gamma=\frac{d}{3\log(3/2)},\qquad
+ \kappa=\frac{2\gamma}{\log2}
+        =\frac{\log(27/16)}{6\log2\log(3/2)}.
+\end{equation}
+All three constants are positive.
+
+\begin{theorem}[Finite relative maxima]\label{thm:finite}
+For integers $N\ge1$ and $K\ge0$, let
+\[
+ b_{N,K}=\frac{2^K\lfloor N/2^K\rfloor}{N}.
+\]
+Then
+\begin{align}
+ \frac1N\sum_{n=1}^N\frac{\HH_K(n)}n
+   &\ge b_{N,K}(1+\gamma K),\label{eq:finite-shortcut}\\
+ \frac1N\sum_{n=1}^N\frac{H_{2K}(n)}n
+   &\ge b_{N,K}(1+2\gamma K).\label{eq:finite-ordinary}
+\end{align}
+\end{theorem}
+
+Every summand in these inequalities is finite. No boundedness or convergence assumption is imposed on any orbit.
+
+\begin{corollary}[Growing horizons]\label{cor:log}
+Suppose an integer-valued schedule $K(N)\ge0$ satisfies
+\[
+ \frac{K(N)}{\log N}\longrightarrow\frac1{\log2},\qquad
+ \frac{2^{K(N)}}N\longrightarrow0.
+\]
+Then
+\begin{align*}
+ \liminf_{N\to\infty}\frac1{N\log N}
+  \sum_{n=1}^N\frac{\HH_{K(N)}(n)}n&\ge\frac\kappa2,\\
+ \liminf_{N\to\infty}\frac1{N\log N}
+  \sum_{n=1}^N\frac{H_{2K(N)}(n)}n&\ge\kappa.
+\end{align*}
+For example, for sufficiently large $N$ one may take
+\[
+ K(N)=\left\lfloor\frac{\log N-2\log\log N}{\log2}\right\rfloor.
+\]
+Consequently
+\begin{equation}\label{eq:alltime}
+ \liminf_{N\to\infty}\frac1{N\log N}\sum_{n=1}^N\frac{H(n)}n\ge\kappa,
+ \qquad
+ \frac1N\sum_{n=1}^N\frac{H(n)}n\longrightarrow+\infty.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The hypotheses give $b_{N,K(N)}\to1$. Divide Theorem~\ref{thm:finite} by $\log N$. The displayed example has $2^{K(N)}/N\le(\log N)^{-2}$ and the required asymptotic length. Finally $H(n)\ge H_{2K(N)}(n)$, so the positive logarithmic lower bound forces \eqref{eq:alltime}, in the extended nonnegative sense if necessary.
+\end{proof}
+
+Thus \eqref{eq:jarvis} has no finite real limit. Even if every orbit is bounded, so that all its summands are finite, the average diverges. If infinite limits are admitted, its limit is $+\infty$.
+
+The ingredients are classical finite parity coding and converse maximal-inequality ideas. Reverse $L\log L$ theory for regular nonnegative martingales goes back to Gundy \cite[Theorem~2 and the following integrated-converse remark]{Gundy1969}. Rather than invoke that theory, we prove the precise finite estimate needed here. Its scalar function $u\log u/(u-1)$ also occurs in bounded-likelihood-ratio reverse Pinsker inequalities; see \cite[Theorem~26 and Remark~27 in the expanded author version]{SasonVerdu2016}. We make no priority claim for either general principle. The point of the note is the explicit deterministic mean-maximum bound and its finite-horizon formulation.
+
+\section{Entropy paid by running records}
+
+\begin{lemma}[A finite reverse $L\log L$ estimate]\label{lem:entropy}
+On a finite filtered probability space let $(Z_j)_{j=0}^K$ be a positive martingale with $Z_0=1$, and write
+\[
+ R_j=\max_{0\le i\le j}Z_i.
+\]
+Suppose $R_j\le rR_{j-1}$ for $1\le j\le K$, where $r>1$. Then
+\begin{equation}\label{eq:entropy}
+ \E[Z_K\log Z_K]\le c_r(\E R_K-1),\qquad
+ c_r=\frac{r\log r}{r-1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $\Delta_j=\log(R_j/R_{j-1})$. Since $\Delta_j$ is measurable at time $j$, conditional expectation gives
+\[
+ \E[Z_K\Delta_j]=\E[Z_j\Delta_j].
+\]
+Moreover $Z_j\Delta_j=R_j\Delta_j$: if no strict record is set then $\Delta_j=0$, while a strict record forces $Z_j=R_j$. Therefore
+\begin{align}
+ \E[Z_K\log Z_K]
+ &\le\E[Z_K\log R_K]\notag\\
+ &=\sum_{j=1}^K\E[Z_j\Delta_j]
+  =\sum_{j=1}^K\E\left[R_j\log\frac{R_j}{R_{j-1}}\right].\label{eq:telescope}
+\end{align}
+For $1<u\le r$, the function $u\log u/(u-1)$ is increasing, since its derivative has numerator $u-1-\log u\ge0$. Hence
+\[
+ u\log u\le c_r(u-1),\qquad 1\le u\le r.
+\]
+The inequality is trivial at $u=1$; the ratio used to prove it extends continuously there with value one. Apply it with $u=R_j/R_{j-1}$ in \eqref{eq:telescope}. The record increments telescope again:
+\[
+ \E[Z_K\log Z_K]
+ \le c_r\sum_{j=1}^K\E(R_j-R_{j-1})
+ =c_r(\E R_K-1).
+\]
+All expectations are finite under the stated hypotheses.
+\end{proof}
+
+Only relative jumps of the running maximum are bounded in this lemma. The stronger condition $Z_j\le rZ_{j-1}$ is sufficient, but unnecessary for the proof. Neither optional stopping nor an infinite-time integrability assumption is used. We do not assert optimality of the complete martingale inequality.
+
+\begin{lemma}[The finite multiplier maximum]\label{lem:product}
+Let $Y_1,\ldots,Y_K$ be independent, each taking the values $1/2$ and $3/2$ with equal probability. Put $A_0=1$, $A_j=\prod_{i=1}^jY_i$ and $R_K=\max_{0\le j\le K}A_j$. Then
+\[
+ \E R_K\ge1+\gamma K.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\E Y_i=1$, the product is a positive martingale and its records have relative jumps at most $3/2$. Its entropy is exactly additive:
+\begin{align*}
+ \E[A_K\log A_K]
+ &=\sum_{i=1}^K\E\left[Y_i\log Y_i\prod_{\ell\ne i}Y_\ell\right]\\
+ &=\sum_{i=1}^K\E[Y_i\log Y_i]=Kd.
+\end{align*}
+Apply Lemma~\ref{lem:entropy} with $r=3/2$, for which $c_r=3\log(3/2)$.
+\end{proof}
+
+\section{Exact finite words and integer trajectories}
+
+We recall the finite parity correspondence of Terras \cite[Theorem~1.2 and Corollary~1.3]{Terras1976}, including its elementary proof for completeness. For a length-$K$ binary word $w=(w_0,\ldots,w_{K-1})$, put
+\[
+ J_j(w)=\sum_{i=0}^{j-1}w_i,\qquad A_j(w)=\frac{3^{J_j(w)}}{2^j}.
+\]
+If $n$ has this initial shortcut parity word, induction gives
+\begin{equation}\label{eq:affine}
+ T^j(n)=A_j(w)n+B_j(w),\qquad B_j(w)\ge0.
+\end{equation}
+Indeed an even step multiplies both terms by $1/2$; an odd step multiplies them by $3/2$ and adds $1/2$ to the remainder.
+
+\begin{lemma}[Finite cylinders]\label{lem:cylinders}
+Every binary word of length $K$ is realized by exactly one residue class modulo $2^K$. Consequently, every complete block of $2^K$ consecutive positive integers realizes every word exactly once.
+\end{lemma}
+
+\begin{proof}
+The assertion is trivial for $K=0$. Suppose it holds at length $j$. Two lifts of the same class modulo $2^j$, differing by $2^j$, have the same first $j$ parities. Their shortcut values at time $j$ differ by $3^{J_j}$, an odd integer. Thus the two lifts have opposite next parities, giving exactly one class for each extension of the word. The affine difference formula used here follows by induction from the shortcut map, retaining the common parities up to time $j$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+Write $R_K(w)=\max_{0\le j\le K}A_j(w)$. Equation~\eqref{eq:affine} gives
+\begin{equation}\label{eq:point-shortcut}
+ \frac{\HH_K(n)}n\ge R_K(w(n)).
+\end{equation}
+We also have
+\begin{equation}\label{eq:point-ordinary}
+ \frac{H_{2K}(n)}n\ge2R_K(w(n))-1.
+\end{equation}
+If $R_K=1$, use the starting value. Otherwise let $j\ge1$ be the first index attaining the largest coefficient. The last multiplier is $3/2$, so $T^{j-1}(n)$ is odd. The ordinary trajectory visits
+\[
+ 3T^{j-1}(n)+1=2T^j(n)\ge2A_j(w(n))n=2R_K(w(n))n.
+\]
+This visit occurs by ordinary time $2j-1\le2K$. This proves \eqref{eq:point-ordinary}, with a slightly stronger bound in the second case.
+
+Split $1,\ldots,N$ into $\lfloor N/2^K\rfloor$ complete blocks of length $2^K$ and a possible remainder. By Lemma~\ref{lem:cylinders}, averaging $R_K(w(n))$ on each complete block is exactly expectation under the fair finite-word law. Discard the remaining starts, whose contributions are nonnegative. Equations~\eqref{eq:point-shortcut}--\eqref{eq:point-ordinary} therefore give
+\[
+ \frac1N\sum_{n\le N}\frac{\HH_K(n)}n\ge b_{N,K}\E R_K,
+ \qquad
+ \frac1N\sum_{n\le N}\frac{H_{2K}(n)}n\ge b_{N,K}(2\E R_K-1).
+\]
+Lemma~\ref{lem:product} completes both bounds.
+\end{proof}
+
+\begin{remark}[The law being averaged]
+The probability space in the proof consists of finitely many binary words. It is an exact device for averaging over residue blocks, not an independent-bit assumption about a prescribed integer's infinite orbit. The passage to a growing horizon is paid explicitly by $b_{N,K}\to1$. We do not interchange an all-time excursion event with a natural-density limit.
+\end{remark}
+
+\begin{remark}[Contraction and growing maxima]
+For the fair multiplier, $\E\log Y=\tfrac12\log(3/4)<0$, while $\E Y=1$ and $\E[Y\log Y]=d>0$. The conserved mean is carried by rare large prefixes. The entropy telescope quantifies the expected record growth forced by those prefixes. This explains why contraction of typical finite-word paths is compatible with divergence of the arithmetic mean of relative maxima.
+\end{remark}
+
+Nothing here gives an upper bound for individual excursions, a matching mean asymptotic, an optimal Collatz coefficient, convergence to $1$, or exclusion of nontrivial cycles. The conclusion concerns the mean of maxima, not the mean total stopping time in Jarvis's separate Question~4.
+
+\begin{thebibliography}{9}
+\bibitem{Gundy1969}
+R.~F. Gundy, \emph{On the class $L\log L$, martingales, and singular integrals}, Studia Math. \textbf{33} (1969), 109--118. \url{https://doi.org/10.4064/sm-33-1-109-118}.
+
+\bibitem{Jarvis1989}
+F.~Jarvis, \emph{13, 31 and the $3x+1$ problem}, Eureka \textbf{49} (1989), 22--25. Author's reprint with a 2005 note: \url{https://www.afjarvis.org.uk/maths/jarvis_eureka49.pdf}.
+
+\bibitem{Lagarias1985}
+J.~C. Lagarias, \emph{The $3x+1$ problem and its generalizations}, Amer. Math. Monthly \textbf{92} (1985), 3--23.
+
+\bibitem{SasonVerdu2016}
+I.~Sason and S.~Verd\'u, \emph{$f$-Divergence inequalities}, IEEE Trans. Inform. Theory \textbf{62} (2016), no.~11, 5973--6006. \url{https://doi.org/10.1109/TIT.2016.2603151}. Expanded author version: \url{https://arxiv.org/abs/1508.00335v7}.
+
+\bibitem{Terras1976}
+R.~Terras, \emph{A stopping time problem on the positive integers}, Acta Arith. \textbf{30} (1976), 241--252.
+\end{thebibliography}
+\end{document}

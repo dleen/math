@@ -1,0 +1,2580 @@
+% ---- geometry/opening ----
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Ztwo}{\mathbb Z_2}
+\newcommand{\Qtwo}{\mathbb Q_2}
+\newcommand{\haar}{h}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Var}{Var}
+\title[Late Collatz synchronization]{Late synchronization and the geometry of Collatz families}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{October 2026}
+\subjclass[2020]{11B83, 37A44, 60G50, 11K38}
+\keywords{Collatz map, synchronization, Brownian meander, excursion,
+finite family, random cut, conditional limit theorem}
+% EXTERNAL_RATE_LABELS
+\newlabel{exr:sec:intro}{{R.1}{1}{The rates and their common mechanism}{section.1}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:thm:exact}{{R.A}{2}{Exact synchronization rates}{maintheorem.1}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:thm:gao-sharp}{{R.A}{2}{Exact synchronization rates}{maintheorem.1}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:thm:deadline}{{R.A}{2}{Exact synchronization rates}{maintheorem.1}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:eq:duran-law}{{R.1}{2}{The questions answered}{equation.1.1}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:eq:sequence-asymptotic}{{R.2}{2}{The questions answered}{equation.1.2}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:sec:pair}{{R.2}{3}{The canonical shortcut pair and its return structure}{section.2}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pair:affine}{{R.3}{3}{Orientation, absorption, and binary cylinders}{equation.2.3}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pair:kernel}{{R.2.1}{3}{The canonical six-row kernel}{theorem.2.1}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pair:cylinders}{{R.2.2}{3}{Fresh fair labels and exact cylinders}{theorem.2.2}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pair:dictionary}{{R.2.3}{4}{Exact balanced shortcut dictionary}{theorem.2.3}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pair:balancedshortcut}{{R.4}{4}{Exact balanced shortcut dictionary}{equation.2.4}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pair:ordinaryclock}{{R.5}{4}{Exact balanced shortcut dictionary}{equation.2.5}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pair:valuation}{{R.6}{4}{The embedded walk and fractional moments}{equation.2.6}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pair:holding}{{R.2.4}{4}{Holding and return}{theorem.2.4}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pair:return-bound}{{R.2.5}{5}{Uniform physical return domination}{theorem.2.5}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:family:return-bound}{{R.2.5}{5}{Uniform physical return domination}{theorem.2.5}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pair:return-envelope}{{R.7}{5}{Uniform physical return domination}{equation.2.7}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pair:driftconstants}{{R.8}{5}{The embedded walk and fractional moments}{equation.2.8}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pair:departuremoment}{{R.9}{5}{The embedded walk and fractional moments}{equation.2.9}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pair:returnmoments}{{R.2.6}{5}{Raw and coasted return moments}{theorem.2.6}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pair:rawrecurrence}{{R.10}{5}{Raw and coasted return moments}{equation.2.10}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pair:rewards}{{R.2.7}{6}{Finite boundary rewards}{theorem.2.7}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pair:rewardbound}{{R.11}{6}{Finite boundary rewards}{equation.2.11}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pair:coastbound}{{R.12}{6}{Compact trials and integrable boundary rewards}{equation.2.12}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pair:killedrecurrence}{{R.13}{6}{Compact trials and integrable boundary rewards}{equation.2.13}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pair:meanbound}{{R.14}{7}{Compact trials and integrable boundary rewards}{equation.2.14}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pair:moments}{{R.2.8}{7}{Boundary moments}{theorem.2.8}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pair:coasts}{{R.2.8}{7}{Boundary moments}{theorem.2.8}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pair:decomposition}{{R.2.9}{7}{The physical excursion decomposition}{theorem.2.9}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pair:timesplit}{{R.15}{7}{The physical excursion decomposition}{equation.2.15}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pair:remaining-tail}{{R.2.10}{8}{Remaining absorption from a scalar state}{theorem.2.10}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pair:uniform-tail}{{R.2.11}{8}{Uniform pair absorption}{theorem.2.11}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:thm:pair}{{R.2.11}{8}{Uniform pair absorption}{theorem.2.11}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:st:section}{{R.3}{9}{Stationary rigidity of the raw kernel}{section.3}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:st:lte}{{R.16}{9}{Stationary rigidity of the raw kernel}{equation.3.16}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:st:level-flux}{{R.3.1}{9}{Haar odd-offset flux}{theorem.3.1}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:st:uniqueness}{{R.3.2}{9}{Raw stationary uniqueness}{theorem.3.2}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:st:affine-subsection}{{R.3.1}{10}{Escape of affine curve coefficients}{subsection.3.1}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:st:affine}{{R.3.3}{10}{Affine graphs have zero stationary mass}{theorem.3.3}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:st:slope-kernel}{{R.17}{10}{Escape of affine curve coefficients}{equation.3.17}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:st:words-subsection}{{R.3.2}{11}{Word signatures and conditional nonatomicity}{subsection.3.2}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:st:signature}{{R.18}{11}{Word signatures and conditional nonatomicity}{equation.3.18}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:st:word-formula}{{R.19}{11}{Word signatures and conditional nonatomicity}{equation.3.19}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:st:signature-injective}{{R.3.4}{11}{Injectivity of the coefficient signature}{theorem.3.4}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:st:free-tree}{{R.3.5}{11}{Free endpoint trees}{theorem.3.5}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:st:nonatomic}{{R.3.6}{11}{Graph-null disintegration}{theorem.3.6}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:st:collision-subsection}{{R.3.3}{12}{The critical collision estimate}{subsection.3.3}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:st:collision}{{R.3.7}{12}{Critical little-o collision}{theorem.3.7}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:st:critical}{{R.20}{12}{Critical little-o collision}{equation.3.20}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:st:collision-bound}{{R.21}{12}{The critical collision estimate}{equation.3.21}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:st:energy-subsection}{{R.3.4}{12}{High level bits and exact Haar energy}{subsection.3.4}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:st:energy}{{R.3.8}{12}{Exact energy halving}{theorem.3.8}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:st:energy-halving}{{R.22}{12}{Exact energy halving}{equation.3.22}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:st:highbit-valuation}{{R.23}{13}{High level bits and exact Haar energy}{equation.3.23}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:st:highbit-sign}{{R.24}{13}{High level bits and exact Haar energy}{equation.3.24}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:st:energy-collision}{{R.25}{13}{High level bits and exact Haar energy}{equation.3.25}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:st:classification}{{R.3.9}{13}{Full raw stationary classification}{theorem.3.9}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:st:precision-scope}{{R.3.10}{14}{}{theorem.3.10}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:occ:section}{{R.4}{14}{Killed expected occupation and fixed cylinders}{section.4}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:occ:killed-level}{{R.26}{14}{Killed expected occupation and fixed cylinders}{equation.4.26}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:occ:occupation}{{R.27}{14}{Killed expected occupation and fixed cylinders}{equation.4.27}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:occ:level-subsection}{{R.4.1}{14}{Green bounds and periodic correctors}{subsection.4.1}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:occ:green}{{R.4.1}{14}{Killed level occupation}{theorem.4.1}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:occ:green-kernel}{{R.28}{14}{Killed level occupation}{equation.4.28}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:occ:survival-start}{{R.29}{15}{Killed level occupation}{equation.4.29}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:occ:normalizer}{{R.30}{15}{Killed level occupation}{equation.4.30}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:occ:level-haar}{{R.4.2}{15}{Uniform Haar level limit}{theorem.4.2}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:occ:finite-levels}{{R.31}{15}{Uniform Haar level limit}{equation.4.31}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:occ:return-subsection}{{R.4.2}{16}{Return times and exceptional fibres}{subsection.4.2}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:occ:holding}{{R.4.3}{16}{Offset-uniform holding and return bounds}{theorem.4.3}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:occ:stationary-limit}{{R.4.4}{16}{Actual occupation limits are stationary}{theorem.4.4}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:occ:truncated-return}{{R.32}{16}{Return times and exceptional fibres}{equation.4.32}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:occ:return-approximation}{{R.33}{16}{Return times and exceptional fibres}{equation.4.33}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:occ:boundary-telescoping}{{R.34}{17}{Return times and exceptional fibres}{equation.4.34}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:occ:lift-subsection}{{R.4.3}{17}{The raw occupation lift}{subsection.4.3}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:occ:epoch-uniqueness}{{R.4.5}{17}{Finite-mean literal-return uniqueness}{theorem.4.5}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:occ:lift}{{R.35}{17}{The raw occupation lift}{equation.4.35}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:occ:uniform-convergence}{{R.4.6}{17}{Uniform fixed-test expected occupation}{theorem.4.6}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:occ:uniform-limit}{{R.36}{17}{Uniform fixed-test expected occupation}{equation.4.36}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:occ:fc}{{R.4.7}{18}{Fixed joint-grid factorization}{theorem.4.7}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:occ:FC}{{R.37}{18}{Fixed joint-grid factorization}{equation.4.37}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:occ:scope}{{R.4.8}{18}{}{theorem.4.8}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:section}{{R.5}{18}{From epoch occupation to the physical excursion clock}{section.5}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:counts}{{R.38}{18}{From epoch occupation to the physical excursion clock}{equation.5.38}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:killed}{{R.39}{18}{From epoch occupation to the physical excursion clock}{equation.5.39}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:occupation}{{R.40}{18}{From epoch occupation to the physical excursion clock}{equation.5.40}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:fc}{{R.41}{19}{From epoch occupation to the physical excursion clock}{equation.5.41}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:excursion-tail}{{R.5.1}{19}{The physical excursion tail}{theorem.5.1}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clock:tail}{{R.5.1}{19}{The physical excursion tail}{theorem.5.1}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:tail-limit}{{R.42}{19}{The physical excursion tail}{equation.5.42}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:relative-error}{{R.43}{19}{The physical excursion tail}{equation.5.43}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:holding}{{R.5.2}{19}{Holding law}{theorem.5.2}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:holding-law}{{R.44}{19}{Holding law}{equation.5.44}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:eta}{{R.45}{19}{Holding law}{equation.5.45}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:lte}{{R.46}{19}{Holding law}{equation.5.46}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:balance}{{R.5.3}{19}{Odd landings and even predictable means}{theorem.5.3}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:zero-bias}{{R.47}{20}{Odd landings and even predictable means}{equation.5.47}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:emax}{{R.48}{20}{Odd landings and even predictable means}{equation.5.48}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:psi}{{R.49}{20}{The exact holding law and its predictable bias}{equation.5.49}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:cap-error}{{R.50}{20}{The exact holding law and its predictable bias}{equation.5.50}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:decomposition}{{R.51}{20}{The exact holding law and its predictable bias}{equation.5.51}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:doob}{{R.52}{20}{Level correctors and the small-excursion payment}{equation.5.52}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:level-corrector}{{R.5.4}{21}{Level Poisson correctors}{theorem.5.4}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:level-bound}{{R.53}{21}{Level Poisson correctors}{equation.5.53}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:legendre-epoch}{{R.54}{21}{Level correctors and the small-excursion payment}{equation.5.54}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:ak}{{R.55}{21}{Level correctors and the small-excursion payment}{equation.5.55}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:small}{{R.5.5}{21}{Small excursions}{theorem.5.5}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:small-bound}{{R.56}{21}{Small excursions}{equation.5.56}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:walk-tail}{{R.57}{22}{Level correctors and the small-excursion payment}{equation.5.57}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:walk-trunc}{{R.58}{22}{Level correctors and the small-excursion payment}{equation.5.58}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:domination}{{R.5.6}{22}{Uniform excursion domination}{theorem.5.6}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clock:domination}{{R.5.6}{22}{Uniform excursion domination}{theorem.5.6}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:domination-bound}{{R.59}{22}{Uniform excursion domination}{equation.5.59}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:cesaro}{{R.60}{22}{Haar Ces\`aro bias: the stopping-time replica argument}{equation.5.60}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:haar-bias}{{R.5.7}{22}{Haar Ces\`aro estimate}{theorem.5.7}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:haar-bound}{{R.61}{22}{Haar Ces\`aro estimate}{equation.5.61}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:typicality}{{R.5.8}{23}{Typicality with the actual source}{theorem.5.8}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:typ}{{R.62}{23}{Typicality with the actual source}{equation.5.62}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:theta}{{R.63}{23}{Typicality with the actual source}{equation.5.63}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:raw-cap}{{R.64}{24}{Fixed cylinders supply actual occupation typicality}{equation.5.64}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:prefix-mean}{{R.65}{24}{From occupation bias to relative control on long excursions}{equation.5.65}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:dyadic-bias}{{R.66}{25}{From occupation bias to relative control on long excursions}{equation.5.66}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:cesaro-corrector}{{R.67}{25}{From occupation bias to relative control on long excursions}{equation.5.67}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:corrector-prefix}{{R.68}{25}{From occupation bias to relative control on long excursions}{equation.5.68}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:lag-boundary}{{R.69}{25}{From occupation bias to relative control on long excursions}{equation.5.69}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:clock-error}{{R.70}{25}{From occupation bias to relative control on long excursions}{equation.5.70}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:clk:small-tail}{{R.71}{26}{The two-sided tail squeeze}{equation.5.71}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:sec:assembly}{{R.6}{26}{Chronological intervals and their expected weight}{section.6}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:renew:weighted}{{R.6.1}{26}{Weighted chronological assembly}{theorem.6.1}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:renew:conditional}{{R.72}{26}{Weighted chronological assembly}{equation.6.72}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:renew:budget}{{R.73}{26}{Weighted chronological assembly}{equation.6.73}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:renew:tail}{{R.74}{26}{Weighted chronological assembly}{equation.6.74}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:renew:truncation}{{R.75}{27}{Chronological intervals and their expected weight}{equation.6.75}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:renew:events}{{R.76}{27}{Chronological intervals and their expected weight}{equation.6.76}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:eq:assembly-large}{{R.77}{27}{Chronological intervals and their expected weight}{equation.6.77}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:renew:one-charge}{{R.78}{27}{Chronological intervals and their expected weight}{equation.6.78}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:eq:assembly-small}{{R.79}{27}{Chronological intervals and their expected weight}{equation.6.79}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:renew:marks}{{R.6.2}{28}{Predictable marks on the long interval}{theorem.6.2}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:renew:selection}{{R.80}{28}{Predictable marks on the long interval}{equation.6.80}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:renew:mark-law}{{R.81}{28}{Predictable marks on the long interval}{equation.6.81}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:eq:assembly-input}{{R.82}{28}{The canonical departure count}{equation.6.82}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:eq:truncated-excursion}{{R.83}{28}{The canonical departure count}{equation.6.83}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:eq:departure-conditioning}{{R.84}{28}{The canonical departure count}{equation.6.84}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:eq:assembly-moments}{{R.85}{28}{The canonical departure count}{equation.6.85}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:eq:assembly-lower}{{R.86}{28}{The canonical departure count}{equation.6.86}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:renew:initial-return}{{R.87}{28}{Initial returns and random entrances}{equation.6.87}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:harm:section}{{R.7}{29}{Scalar capacity, conditioned histories, and the absorption domain}{section.7}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:harm:capacity}{{R.88}{29}{Scalar capacity, conditioned histories, and the absorption domain}{equation.7.88}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pair:fixed-return}{{R.7.1}{29}{Return from a fixed positive level}{theorem.7.1}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:family:fixed-return}{{R.7.1}{29}{Return from a fixed positive level}{theorem.7.1}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:harm:law}{{R.7.2}{30}{Harmonic capacity and conditioned histories}{theorem.7.2}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:triad:section}{{R.7.3}{31}{The exact arithmetic domain of absorption}{subsection.7.3}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:triad:domain}{{R.7.3}{31}{Admissible offsets}{theorem.7.3}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:triad:clearing}{{R.89}{32}{The exact arithmetic domain of absorption}{equation.7.89}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:sec:ordinary}{{R.8}{33}{The first ordinary meeting clock}{section.8}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:ordinary:exactclock}{{R.8.1}{33}{Exact first balanced ordinary clock}{theorem.8.1}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:ordinary:parities}{{R.8.2}{33}{Original-root parities under the full revealed history}{theorem.8.2}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:ordinary:concentration}{{R.8.3}{34}{Joint stopped-time concentration}{theorem.8.3}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:ordinary:tail}{{R.8.4}{34}{Exact ordinary meeting tail}{theorem.8.4}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:ordinary:fixedoffset}{{R.8.6}{34}{Every fixed integer offset}{theorem.8.6}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:sec:population}{{R.9}{35}{One transfer to finite integer populations}{section.9}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pop:periodic}{{R.9.1}{35}{Periodic-set discrepancy}{theorem.9.1}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pop:discrepancy}{{R.9.2}{35}{Exact absorption-cylinder discrepancy}{theorem.9.2}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:eq:population-error}{{R.90}{35}{Exact absorption-cylinder discrepancy}{equation.9.90}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:sec:gao}{{R.9.1}{36}{Gao's dyadic population}{subsection.9.1}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:gaoexact:cylinders}{{R.9.3}{36}{Ordinary balanced cylinders}{theorem.9.3}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:gaoexact:one}{{R.9.4}{36}{Exponentially sparse visits to one}{theorem.9.4}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:gaoexact:adapter}{{R.9.5}{36}{Exact Gao adapter}{theorem.9.5}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:gaoexact:bad}{{R.9.6}{36}{Bad original parity residues}{theorem.9.6}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:gao:unbalanced-count}{{R.9.7}{36}{Localized unbalanced meetings}{theorem.9.7}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:gaoexact:deadline}{{R.9.8}{37}{Deadline comparisons}{theorem.9.8}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:gaoexact:loglimit}{{R.9.9}{37}{Exact logarithmic deficiency}{theorem.9.9}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:sec:windows}{{R.10}{38}{Early merger and published descent witnesses}{section.10}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:pop:blockcounts}{{R.10.1}{38}{Finite block counts}{theorem.10.1}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:lem:window-count}{{R.10.1}{38}{Finite block counts}{theorem.10.1}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:lem:early}{{R.10.2}{38}{Two early-merger regimes}{theorem.10.2}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:descent:transfer}{{R.10.3}{39}{Early-merger witness transfer}{theorem.10.3}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:thm:power-window}{{R.10.4}{39}{Synchronized Korec descent}{theorem.10.4}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:cor:majority-power}{{R.10.4}{39}{Synchronized Korec descent}{theorem.10.4}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:thm:window}{{R.10.5}{39}{Synchronized Tao descent}{theorem.10.5}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:descent:majority-tao}{{R.10.5}{39}{Synchronized Tao descent}{theorem.10.5}{collatz-synchronization-rates.pdf}}
+\newlabel{exr:sec:scope}{{R.11}{40}{Scope and open questions}{section.11}{collatz-synchronization-rates.pdf}}
+\begin{document}
+\begin{abstract}
+We determine the geometry of Collatz trajectories conditioned on late
+synchronization. Their absolute odd-count separation converges, in the
+physical shortcut clock, to a Brownian meander continued to its first
+zero. One excursion carries asymptotically all the duration and height.
+For every fixed finite family of integer shifts under one two-adic Haar
+root, the entire separation matrix converges to one random two-block cut
+multiplied by that same arch. The cut is independent of the arch, and its
+weights are recovered from the family absorption coefficients.
+A weighted chronological path lemma handles dependent excursions and
+random positive-level entrances using only expected total weight.
+We transfer the joint path and lifetime law to actual integer logarithmic
+separations at sublogarithmic horizons. We also prove relative absorption
+tails uniformly over every subexponential offset envelope and show that
+every positive linear exponential envelope fails uniformity.
+The exact scalar laws and arithmetic occupation estimates are imported
+from the rates companion; the additional path and uniformity arguments
+are proved here.
+\end{abstract}
+\maketitle
+
+\section{One arch and one surviving cut}\label{sec:intro}
+
+Let $T(n)=n/2$ for even $n$ and $(3n+1)/2$ for odd $n$; the ordinary
+map $C$ instead sends odd $n$ to $3n+1$. Both maps act on $\Ztwo$.
+Write $o_t(a)=\#\{j<t:T^j(a)\text{ odd}\}$ and
+$H(a,m)=\#\{j<m:C^j(a)\text{ even}\}$. All unmarked logarithms are
+natural, and $\N=\{0,1,\ldots\}$. Fix distinct integer shifts
+$(d_i)_{i\in I}$ with $2\le|I|<\infty$, and take one Haar root $x$.
+All trajectories use this same root; they are not independent samples.
+Their balanced shortcut labels are
+\[
+L_i(h)=(T^h(x+d_i),k_i(h)),\qquad k_i(h)=o_h(x+d_i).
+\]
+Let $A_I$ be their first common-label time. Define $B_I$ similarly
+using the ordinary endpoint and halving count, and let $U_I$ be the
+first unrestricted common ordinary endpoint time.
+
+Let $\mathfrak m$ be standard variance-one Brownian meander on $[0,1]$.
+Continue it after time one by an independent standard Brownian motion
+from $\mathfrak m(1)$, stop at its first zero $\zeta$, and then freeze
+at zero. Write $X$ for this whole path. Thus the path and lifetime are
+coupled, and $\PP(\zeta>y)=y^{-1/2}$ for $y\ge1$.
+For a two-block partition $\pi$, let $\chi_\pi(i,j)$ equal one across
+its blocks and zero within a block. The central result is
+\[
+\left(\left\{\frac{|k_i(\lfloor tu\rfloor)-k_j(\lfloor tu\rfloor)|}
+{\sqrt{t/2}}\right\}_{i,j\in I,u\ge0},\frac{A_I}{t}
+\ \middle|\ A_I>t\right)
+\Longrightarrow (\{\chi_{\Pi_\infty}(i,j)X(u)\}_{i,j,u},\zeta).
+\]
+The random cut $\Pi_\infty$ is independent of $(X,\zeta)$.
+Convergence is uniform on compact time intervals after linear
+interpolation; the gaps are absolute, with no signed orientation claim.
+Theorem~\ref{fgeo:arch} gives the full marked law and ordinary clocks.
+
+The mechanism is simple to state but requires the physical clock.
+Three distinct balanced classes disappear faster than the pair-survival
+scale. At the first two-class entrance the family becomes one canonical
+pair, initially at a random level $S$. Its first return has weight $S$,
+and later departures have weight one. Consequently
+\[
+\sqrt t\,\PP(A_I>t)\to\kappa_I
+=\frac2{\sqrt\pi}\E(S+M_*).
+\]
+The same weights choose the one macroscopic interval and its predictable
+marks. One chronological lemma proves the pair and family path assembly.
+For a triple, $\kappa_I$ is half the sum of its three pair coefficients.
+For a general family, subset capacities determine the exact cut weights
+by finite inversion. Pair coefficients also form a cut metric.
+
+\subsection*{The scalar inputs and the new work}
+The rates companion \cite{ExactRates} proves the canonical six-row
+kernel, fresh labels after actual stopping times, exact parity cylinders,
+boundary rewards, stationary classification, killed expected occupation,
+and the terminal physical-clock estimate. For a fixed nonzero integer
+pair difference $d$ it gives
+\[
+\sqrt t\,\PP(A_d>t)\to\kappa_d=\frac{2\E M_d}{\sqrt\pi},\qquad
+\sqrt t\,\PP(B_d>t)\to\sqrt{3/2}\,\kappa_d,
+\]
+with $U_d=B_d$ almost surely. From a fixed positive level $s$, first
+return has coefficient $2s/\sqrt\pi$ and uniform envelope $Cs/\sqrt t$.
+Its weighted chronological lemma assumes actual conditional entry laws,
+uniform weighted tail domination, and finite expected total weight.
+References beginning with R refer to numbered statements in that paper;
+they retain that paper's theorem and equation numbers. An overview of the
+series of papers is \cite{Umbrella}.
+
+Here we prove maximal control of the physical clock at every landing
+prefix. We then apply the classical conditioned invariance principles
+of Iglehart and Bolthausen \cite{Iglehart1974,Bolthausen1976};
+Caravenna \cite{Caravenna2005} discusses the process lineage alongside
+his lattice local limit theorem. The arithmetic transfer and dependent
+chronological assembly are explicit. The meander under rare pair
+survival is a different limit from a singleton descent Brownian motion.
+
+Sections~\ref{triple:section}--\ref{fgeo:section} develop the family law.
+Section~\ref{intgeo:section} transfers it for an adjacent integer pair
+when $t\to\infty$ and $t=o(\log_2N)$ under uniform sampling in $[N,2N)$;
+linear logarithmic horizons retain only compact paths and capped
+lifetimes. Section~\ref{growth:section} includes the uniform
+one-excursion proof needed for moving offsets. Its full absorption
+asymptotic is uniform on $|d|\le\exp(o(t))$, while every envelope
+$\exp(Ct)$, $C>0$, fails universal relative uniformity.
+Neither these uniformities nor the fixed-family limits remove individual
+integer exceptions or assert termination.
+
+% ---- geometry/pair-path ----
+\section{The shape of late synchronization}\label{geo:section}
+
+We use the canonical kernel, its stopping-time fresh labels, the return
+moments and actual expected occupation law from the rates paper \cite{ExactRates}. Its scalar physical excursion tail and weighted
+chronological absorption tail are imported results. References beginning with R point to that paper. The additional clock estimate
+proved here controls every landing prefix; a terminal estimate alone
+would not identify the physical path.
+
+The square-root tail has a path interpretation. A late synchronization
+is carried by one excursion whose level, in raw shortcut time, has a
+Brownian meander limit. The meander is continued after the conditioning
+horizon until its first return to zero. To justify the physical time
+parameter, we first strengthen the terminal clock estimate to a maximal
+estimate over landing prefixes.
+
+Let $s_h$ be the canonical level at raw shortcut height $h$, frozen at zero
+after absorption. For departure $i$, use the time $\theta_i$, offset $d_i$,
+length $R_i$, and predeparture filtration $\mathcal F_i$ of
+Section~\ref*{exr:sec:assembly}, and let $K_i$ be its positive-level direction
+count. Let $I_t$ be the least index of a longest excursion. It is defined
+almost surely because $1\le M<\infty$. The assembly below uses
+only $\E M<\infty$ and the finite coast mean: each later departure
+is charged once when an earlier excursion is long or high.
+
+Let $\mathsf Z_i$ be any fixed mark measurable with respect to
+$\mathcal F_i$ on $\{M\ge i\}$, taking values in a standard Borel
+space $\mathcal S$. Define its expected departure law by
+\begin{equation}\label{geo:mark-law}
+ Q(G)=\frac{\E\sum_{i\le M}\one_{\{\mathsf Z_i\in G\}}}{\E M}.
+\end{equation}
+For example $\mathsf Z_i=i$ gives $Q(i)=\PP(M\ge i)/\E M$;
+$\mathsf Z_i=d_i$ gives the expected number of departures at $d_i$
+divided by $\E M$. The mark may include the entire finite predeparture
+history. This is an expected counting measure, rather than uniform
+selection from the departures of a realized trajectory. The eventual
+count $M$ is not a departure-predictable mark.
+
+Let $\mathfrak m$ be standard variance-one Brownian meander on $[0,1]$.
+Independently take standard Brownian motion $W$ and define
+\begin{equation}\label{geo:limit-process}
+ \begin{split}
+ \zeta&=1+\inf\{v\ge0:\mathfrak m(1)+W(v)=0\},\\
+ X(u)&=\begin{cases}
+       \mathfrak m(u),&0\le u\le1,\\
+       \mathfrak m(1)+W(u-1),&1<u<\zeta,\\
+       0,&u\ge\zeta.
+       \end{cases}
+ \end{split}
+\end{equation}
+The process and its lifetime are coupled by this same construction.
+Paths below are linearly interpolated, and their topology is uniform
+convergence on compact time intervals.
+
+\begin{theorem}[One macroscopic arch]\label{geo:arch}
+For the adjacent Haar pair, let $\mathsf Z\sim Q$ be independent of
+$(X,\zeta)$. Conditionally on $A>t$,
+\begin{equation}\label{geo:joint-limit}
+ \left(\mathsf Z_{I_t},
+  \left\{\frac{s_{\lfloor tu\rfloor}}{\sqrt{t/2}}\right\}_{u\ge0},
+  \frac At,\frac{o_A(a)}t,\frac Bt,\frac Ut\right)
+ \ \Longrightarrow\
+ \left(\mathsf Z,X,\zeta,\frac\zeta2,
+                 \frac{3\zeta}2,\frac{3\zeta}2\right).
+\end{equation}
+For a standard Borel mark space, this means convergence against every
+bounded measurable mark test times every bounded continuous test of the
+other coordinates. If $\mathcal S$ is given a compatible Polish topology,
+the usual joint weak convergence also holds. Moreover, under the same
+conditioning,
+\begin{equation}\label{geo:remainder}
+ \frac{\theta_{I_t}}t\longrightarrow0,\qquad
+ \frac{A-R_{I_t}}t\longrightarrow0,\qquad
+ \frac{\max_{j\ne I_t}\max\mathrm{level}(j)}{\sqrt t}
+                       \longrightarrow0
+\end{equation}
+in probability, with the maximum of an empty set equal to zero. The
+limiting lifetime and endpoint satisfy
+\begin{equation}\label{geo:pareto-rayleigh}
+ \PP(\zeta>y)=y^{-1/2}\quad(y\ge1),\qquad
+ \frac{s_{\lfloor t\rfloor}}{\sqrt{t/2}}\ \bigg|\ A>t
+                    \Longrightarrow\mathrm{Rayleigh}(1).
+\end{equation}
+In particular $R_{I_t}/A\to1$, $B/A\to3/2$, and $o_A(a)/A\to1/2$
+in conditional probability. All assertions also hold separately for each
+fixed nonzero initial integer difference $d$, with its own expected
+departure law and count $M_d$. No uniform limit for growing $d$ is asserted.
+\end{theorem}
+
+\subsection{A maximal physical clock for one excursion}
+
+Fix an odd integer departure offset $d$. Write $S_j$ for the direction
+walk, with $S_0=1$, $S_K=0$, and freeze it at zero thereafter. Let $H_j$
+be the holding following landing $j$, with $H_K=0$. Relative to the time
+just before the departure, its landing clocks are
+\begin{equation}\label{geo:landing-times}
+ \tau_0=1,\qquad
+ \tau_j=1+j+\sum_{r<j}H_r\quad(0\le j\le K),\qquad \tau_K=R.
+\end{equation}
+Thus landing zero is the departure landing, before its holding. Use
+$\tau_{\mathrm e}=(K+1)/2$ for the epoch count, as in the exact-law clock section;
+$J_v=(S_{2v}-1)/2$ at its odd-level epochs.
+
+\begin{proposition}[Maximal prefix clock]\label{geo:maximal-clock}
+For every fixed $L\ge1$ and $\varepsilon>0$,
+\begin{equation}\label{geo:prefix-clock}
+ \PP_d\left(\max_{j\le K\wedge\lfloor Ln\rfloor}
+       |\tau_j-2j|>\varepsilon n,\ K>n\right)=o(n^{-1/2}).
+\end{equation}
+The conclusion is pointwise in the fixed odd integer $d$.
+\end{proposition}
+\begin{proof}
+We first extend the level-corrector calculation to prefixes. For a
+function $f$ with mean $a$ and centered partial sums
+$O_f(\log^2(x+1))$, the corrector of
+Lemma~\ref*{exr:clk:level-corrector} has
+\[
+ g(0)=g(1)=g(\partial)=0,\qquad
+ g(j+1)-g(j)=4\sum_{r=1}^j(f(r)-a),\qquad
+ |g(j)|\le C_f(1+j)\log^2(j+2).
+\]
+Let $N_m$ be its martingale, stopped at killing, and let $N_0(m)$ count
+zero-level epoch visits before $m\wedge\tau_{\mathrm e}$. The same
+telescoping, now with a prefix endpoint, gives the exact identity
+\begin{equation}\label{geo:prefix-corrector}
+ \sum_{v<m\wedge\tau_{\mathrm e}}(f(J_v)-a)
+ =g(J_{m\wedge\tau_{\mathrm e}})-g(J_0)-N_m
+                         +(f(0)-a)N_0(m).
+\end{equation}
+Its increments are bounded by $C_f\log^2(v+2)$ because $J_v\le v$.
+Doob up to $\lceil Ln\rceil$ therefore pays $\max|N_m|>\varepsilon n$
+by $O_{f,L,\varepsilon}(\log^4(n+2)/n)=o(n^{-1/2})$.
+The count $N_0(m)$ is bounded by a geometrically tailed variable.
+The new endpoint term is paid by gambler's ruin. For
+$\alpha\in(1/2,1)$,
+\begin{equation}\label{geo:height-envelope}
+ \PP_d\left(\max_{j\le K}S_j\ge\lceil n^\alpha\rceil\right)
+       =\frac1{\lceil n^\alpha\rceil}=o(n^{-1/2}).
+\end{equation}
+On its complement every corrector endpoint is
+$O_f(n^\alpha\log^2(n+2))=o(n)$. Consequently
+\begin{equation}\label{geo:prefix-level}
+ \PP_d\left(\max_{m\le\tau_{\mathrm e}\wedge\lceil Ln\rceil}
+  \left|\sum_{v<m}(f(J_v)-a)\right|>\varepsilon n\right)
+                              =o(n^{-1/2}).
+\end{equation}
+The cap-tail function in \textup{(\ref*{exr:clk:cap-error})} has mean
+$a_k=(k+2)2^{3-k}\to0$, so its nonnegative prefixes are at most
+$a_k\lceil Ln\rceil+\varepsilon n$ off this exceptional mass.
+Every fixed low-level indicator has mean zero and bounded centered
+partial sums, and its prefixes obey \eqref{geo:prefix-level} as well.
+
+Next fix a cap $k$ and lag parameter $\ell\ge1$. We use the bounded
+Ces\`aro corrector of the exact-law paper,
+\textup{(\ref*{exr:clk:cesaro-corrector})}, for the killed epoch kernel $P$ and
+$y=\psi_k\one_{\{J\ge1\}}$, with $y(\partial)=0$. It satisfies
+\[
+ (I-P)U_\ell=y-Q_\ell y,\qquad
+ \|U_\ell\|_\infty\le2\ell B_k,\qquad B_k=k+1.
+\]
+For completeness the prefix telescoping, which is the needed
+strengthening of the terminal estimate, is
+\begin{equation}\label{geo:prefix-lag-identity}
+ \sum_{v<m\wedge\tau_{\mathrm e}}y(Z_v)
+ =U_\ell(Z_0)-U_\ell(Z_{m\wedge\tau_{\mathrm e}})+N_m
+       +\sum_{v<m\wedge\tau_{\mathrm e}}Q_\ell y(Z_v),
+\end{equation}
+where
+$N_m=\sum_{v<m\wedge\tau_{\mathrm e}}
+[U_\ell(Z_{v+1})-PU_\ell(Z_v)]$ is one stopped martingale.
+Its increments are bounded by $4\ell B_k$. On $J_v>2\ell$ the next
+$2\ell$ epochs cannot hit zero, so $Q_\ell y(Z_v)=F_{k,\ell}(Z_v)$;
+elsewhere $|Q_\ell y|\le B_k$. Hence simultaneously for all prefixes
+$m\le\lceil Ln\rceil$,
+\begin{align}\label{geo:prefix-bias}
+ \left|\sum_{v<m\wedge\tau_{\mathrm e}}y(Z_v)\right|
+ &\le4\ell B_k+\max_{q\le\lceil Ln\rceil}|N_q|
+                +S_\ell(\lceil Ln\rceil)\notag\\
+ &\hspace{10mm}+B_k\#\{v<\tau_{\mathrm e}\wedge\lceil Ln\rceil:
+                                                       J_v\le2\ell\}.
+\end{align}
+Here $S_\ell$ is the nonnegative inclusive predictable prefix in
+\textup{(\ref*{exr:clk:prefix-mean})}; its actual-occupation estimate gives
+\[
+ \E_d S_\ell(\lceil Ln\rceil)
+       \le2(b_{k,\ell}+o(1))\sqrt{\lceil Ln\rceil}+B_k,
+ \qquad b_{k,\ell}\longrightarrow0\quad(\ell\to\infty).
+\]
+Here $b_{k,\ell}$ is the bound of \textup{(\ref*{exr:clk:theta})}, with $k$ fixed.
+Doob pays the martingale maximum by $O_{k,\ell,L,\varepsilon}(1/n)$;
+\eqref{geo:prefix-level} pays the low-level count. Markov bounds the
+limsup of $\sqrt n$ times the probability that the predictable term
+exceeds $\varepsilon n$ by $2\sqrt L\,b_{k,\ell}/\varepsilon$.
+Taking $n\to\infty$ first and then $\ell\to\infty$ makes it zero.
+To pass from $\psi_k$ to $\bar\eta-1$, add the cap-tail bound
+and the geometrically tailed zero-epoch bias \textup{(\ref*{exr:clk:zero-bias})}.
+Choose $k$ large enough that $a_k L$ is as small as required. We have
+proved
+\begin{equation}\label{geo:prefix-predictable}
+ \PP_d\left(\max_{m\le\tau_{\mathrm e}\wedge\lceil Ln\rceil}
+ \left|\sum_{v<m}(\bar\eta(Z_v)-1)\right|>\varepsilon n\right)
+                                     =o(n^{-1/2}).
+\end{equation}
+All observer and lag parameters remain fixed while $n$ tends to infinity.
+
+For an even direction prefix $j=2m\le K$, \eqref{geo:landing-times}
+gives
+\begin{equation}\label{geo:even-prefix}
+ \tau_{2m}-(4m+1)
+ =\sum_{v<m}(H_{2v}-1)+\sum_{v<m}(H_{2v+1}-1)
+ =W^o_m+W^e_m+\sum_{v<m}(\bar\eta(Z_v)-1).
+\end{equation}
+The odd martingale includes the departure holding; its mean is conditioned
+before its landing direction bit. The even martingale is conditioned at
+the preceding odd epoch. They are precisely the holding martingales used
+in \textup{(\ref*{exr:clk:decomposition})}, evaluated at prefixes. Their increment
+variances are two and $O(\log^2(v+2))$, respectively. Doob over
+$\lceil Ln\rceil$ bounds their maxima by
+$O_{L,\varepsilon}(\log^2(n+2)/n)=o(n^{-1/2})$.
+Together with \eqref{geo:prefix-predictable}, this pays every even prefix.
+
+An odd prefix differs from the preceding even one by $1+H_{2m}$.
+For the first $\lceil Ln\rceil+1$ landings, the level is at most
+$\lceil Ln\rceil+2$, so \textup{(\ref*{exr:clk:lte})} gives
+$e_s\le C_L+\log_2(n+2)$. At each actual entry the exact holding
+law gives
+\begin{equation}\label{geo:large-holding}
+ \PP(H_j>\varepsilon n\mid\mathcal L_j)
+            \le 2^{-\varepsilon n+C_L+\log_2(n+2)}.
+\end{equation}
+Extend nonexistent landings by zero. A union bound over this deterministic
+number of possible landings is $o(n^{-1/2})$. This pays all odd prefixes
+and the interiors of holding intervals. The initial $\tau_0=1$ costs
+one, $K$ is odd so the terminal landing is an odd prefix, and $H_K=0$.
+These facts prove \eqref{geo:prefix-clock}.
+\end{proof}
+
+\subsection{The one-excursion conditioned path law}
+
+\begin{lemma}[Changing the conditioning event]\label{geo:conditioning}
+For every fixed odd $d$, with $n=\lfloor t/2\rfloor$,
+\begin{equation}\label{geo:symmetric-difference}
+ \PP_d\bigl(\{R>t\}\mathbin{\triangle}\{K>n\}\bigr)
+                                         =o(t^{-1/2}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $q>0$ and small $\eta>0$. On $K>\eta t$, outside the
+relative-error event \textup{(\ref*{exr:clk:relative-error})}, the physical length
+lies between $(2-q)(K+1)$ and $(2+q)(K+1)$. Disagreement is confined
+to a lifetime window with endpoints asymptotic to $t/(2+q)$ and
+$t/(2-q)$, besides that exceptional event. By the exact walk tail,
+the window's mass multiplied by $\sqrt t$ is $O(q)$.
+If $K\le\eta t$ with $\eta<1/2$, the only possible disagreement is
+$R>t$; its normalized mass is at most $C\sqrt\eta$ by
+\textup{(\ref*{exr:clk:small-tail})}. First let $t\to\infty$, then
+$\eta\downarrow0$, then $q\downarrow0$. Integer shifts have zero
+limiting mass. This proves the joint estimate, rather than merely
+equality of the two marginal tail constants.
+\end{proof}
+
+For a single excursion let $e_d(h)$ be its physical level relative to
+departure, with $e_d(0)=0$, and freeze it at zero after $R$.
+
+\begin{proposition}[One-excursion meander law]\label{geo:one-excursion}
+For every fixed odd integer $d$,
+\begin{equation}\label{geo:one-limit}
+ \left(\left\{\frac{e_d(\lfloor tu\rfloor)}{\sqrt{t/2}}\right\}_{u\ge0},
+           \frac Rt\ \bigg|\ R>t\right)
+                    \Longrightarrow (X,\zeta).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The conditioned invariance principle of Iglehart and Bolthausen
+\cite{Iglehart1974,Bolthausen1976} gives variance-one Brownian meander
+on $[0,1]$ for the simple symmetric direction walk conditioned on
+$K>n$. To match strict positivity, prepend the forced first $+1$
+step: the walk from zero conditioned to remain strictly positive
+through $n+1$ has, after that first step, exactly the law of $S$
+given $K>n$. The one-step shift and period two do not change the
+process limit. This process theorem is also reported by Caravenna
+\cite[\S1.1]{Caravenna2005}; his lattice statement in \S1.2 is a
+local limit theorem, and is not used as a process theorem here.
+
+The event $K>n$ is known at direction time $n$. Subsequent direction
+bits are independent of the revealed past. Extend the increments
+independently beyond killing before applying the first-zero functional.
+The conditioned prefix converges to $\mathfrak m$, and the independent
+future walk converges by Donsker to $W$. Since
+$\mathfrak m(1)>0$ almost surely, concatenate them and kill at the
+first zero. Brownian motion from a positive endpoint hits zero in finite
+time almost surely, is strictly positive on every compact interval
+before that hit, and has negative values arbitrarily soon afterwards.
+Uniform convergence on compact intervals therefore sandwiches the
+first hitting time; the discrete $\pm1$ walk cannot jump over zero.
+This proves the joint convergence
+\begin{equation}\label{geo:direction-limit}
+ \left(\{S_{\lfloor nu\rfloor}/\sqrt n\}_{u\ge0},\ K/n\ \big|\ K>n\right)
+                         \Longrightarrow (X,\zeta).
+\end{equation}
+Lifetime tightness is also explicit:
+$\PP(K>yn\mid K>n)\to y^{-1/2}$ for $y\ge1$ by
+\textup{(\ref*{exr:clk:walk-tail})}.
+
+We detail the inverse-clock step. At raw height $h\ge1$ within the
+excursion, put $N(h)=\max\{j\le K:\tau_j\le h\}$, and set
+$N(0)=0$. On the event where the maximal landing error is at most
+$\varepsilon n$ and every relevant holding is at most $\varepsilon n$,
+if $\tau_j\le h<\tau_{j+1}$ then
+$h-\tau_j\le1+H_j\le\varepsilon n+1$. Consequently
+\begin{equation}\label{geo:inverse-clock}
+ |h-2N(h)|\le2\varepsilon n+1
+ \quad\hbox{for }0\le h\le\tau_{K\wedge\lfloor Ln\rfloor}.
+\end{equation}
+At the terminal endpoint it follows from the landing error itself;
+height zero costs one. Throughout a holding the level is $S_{N(h)}$;
+the departure segment contributes at most $1/\sqrt n$ to scaled
+vertical error. The estimates \eqref{geo:prefix-clock} and
+\eqref{geo:large-holding}, divided by $\PP(K>n)\asymp n^{-1/2}$,
+make \eqref{geo:inverse-clock} a uniform inverse-time estimate in
+conditional probability. The tight direction paths in
+\eqref{geo:direction-limit} supply their modulus of continuity.
+
+For each compact physical interval, use a fixed large $L$, apply this
+inverse estimate up to the relevant landing, and then let $L$ grow
+after $n\to\infty$. Tightness of $K/n$ controls the uncovered
+lifetime. Beyond $R$ the physical path is frozen at zero, just as the
+direction path is frozen beyond $K$; near the limiting hit the
+continuous limiting path is small. The terminal estimate
+\textup{(\ref*{exr:clk:relative-error})} also gives $R/t-K/n\to0$ in conditional
+probability when $n=\lfloor t/2\rfloor$, by this same tightness.
+We obtain \eqref{geo:one-limit} first conditional on $K>n$.
+Lemma~\ref{geo:conditioning} changes this conditioning to $R>t$
+in total variation: its symmetric-difference mass is negligible
+relative to either event's probability. This completes the proof.
+\end{proof}
+
+\subsection{Chronological marked assembly}
+
+The path version of chronological assembly needs a height envelope in
+addition to the scalar inputs. Its proof uses the expected total weight
+once, and applies without independence between return states, lengths,
+and the eventual number of intervals.
+
+\begin{lemma}[Marked chronological path assembly]\label{geo:marked-renewal}
+Assume the chronological intervals, actual entry histories, predictable
+weights, tail bounds, and remainder of
+Lemma~\ref*{exr:renew:weighted}, with $0<\E W<\infty$ and
+$W=\sum_{i\le M}w_i$. Give interval $i$ a nonnegative continuous
+interpolated path $e_i$, frozen at zero after its length $R_i$, and let
+$\mathcal H_i=\sup_h e_i(h)<\infty$. Suppose earlier paths and heights
+are known at every later entry, and, for a constant $C_1$,
+\begin{equation}\label{geo:height-input}
+ \PP(\mathcal H_i>h\mid\mathcal F_i)\le C_1w_i/h\quad(h>0)
+                       \quad\hbox{on }\{M\ge i\}.
+\end{equation}
+Fix $a>0$. For every bounded continuous $g$ on
+$\mathcal Y=C([0,\infty),\R)\times[0,\infty)$, assume at each actual
+entry, almost surely,
+\begin{equation}\label{geo:path-input}
+ \sqrt t\,\E\left[\one_{\{R_i>t\}}
+ g\left(\{e_i(tu)/(a\sqrt t)\}_{u\ge0},R_i/t\right)
+           \mid\mathcal F_i\right]
+       \longrightarrow cw_i\E g(X,\zeta).
+\end{equation}
+The common limit has continuous paths, $X(0)=0$, and is frozen at zero
+after its finite lifetime $\zeta$. The path and lifetime in this
+assumption have their joint law; separate marginal limits do not suffice.
+Suppose the global level $s$ concatenates the $e_i$ at their actual
+starts, with the remaining path bounded by $D$, where
+\begin{equation}\label{geo:prefix-height-input}
+ \sqrt t\,\PP(D>\varepsilon\sqrt t)\longrightarrow0
+                                      \quad(\varepsilon>0).
+\end{equation}
+
+For any entry-predictable standard Borel marks $\mathsf Z_i$, set
+\[
+ Q(G)=\frac{\E\sum_{i\le M}w_i\one_{\{\mathsf Z_i\in G\}}}{\E W}.
+\]
+Let $I_t$ be the least index of a longest interval, assigning any value
+when there are none. Conditional on $A>t$,
+\begin{equation}\label{geo:marked-assembly-limit}
+ \left(\mathsf Z_{I_t},\{s(tu)/(a\sqrt t)\}_{u\ge0},A/t\right)
+       \Longrightarrow(\mathsf Z,X,\zeta),\qquad
+ \mathsf Z\sim Q\ \hbox{independently of }(X,\zeta).
+\end{equation}
+Convergence is against bounded measurable mark tests times bounded
+continuous path/lifetime tests; a compatible Polish mark topology also
+gives ordinary joint weak convergence. In the same conditional probability,
+\begin{equation}\label{geo:weighted-remainder}
+ \theta_{I_t}/t\to0,\qquad (A-R_{I_t})/t\to0,\qquad
+ \max_{j\ne I_t}\mathcal H_j/\sqrt t\to0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Corollary~\ref*{exr:renew:marks}, the disjoint events
+$E_i(t)=\{M\ge i,\theta_i\le t,R_i>t\}$ exhaust $\{A>t\}$ up to
+$o(t^{-1/2})$:
+\begin{equation}\label{geo:main-event}
+ \PP\left(A>t,\bigcap_i E_i(t)^c\right)=o(t^{-1/2}).
+\end{equation}
+Write $J_t$ for their unique index on the union and
+$P_{i,t}=(\{e_i(tu)/(a\sqrt t)\}_{u\ge0},R_i/t)$.
+For bounded measurable $f$ and bounded Lipschitz $g$, conditional
+expectation at entry and \eqref{geo:path-input} give
+\begin{equation}\label{geo:marked-dct}
+ \sqrt t\,\E\sum_i\one_{E_i(t)}f(\mathsf Z_i)g(P_{i,t})
+ \longrightarrow c\E\sum_{i\le M}w_if(\mathsf Z_i)\ \E g(X,\zeta).
+\end{equation}
+The dominator is
+$C_0\|f\|_\infty\|g\|_\infty\one_{\{M\ge i\}}w_i$, integrable
+on counting measure times probability by $\E W<\infty$; each realized
+start is finite. Divide by
+$\PP(A>t)\sim c\E W/\sqrt t$, imported from
+Lemma~\ref*{exr:renew:weighted}. For each $f\ge0$ the resulting
+finite measures on $\mathcal Y$ have convergent masses ($g=1$) and
+converge against bounded Lipschitz tests. The finite-measure
+bounded-Lipschitz criterion gives convergence against all bounded
+continuous $g$. Apply this to $f^+,f^-$ for signed marks. A Polish mark
+space has tight marginals; products of bounded Lipschitz tests then
+identify the joint law. This proves the stated mark convention for
+$(\mathsf Z_{J_t},P_{J_t,t})$.
+
+Similarly, the entry tail bound gives, for every $\varepsilon>0$,
+\[
+ \sqrt t\,\PP\left(\bigcup_i
+      [E_i(t)\cap\{\theta_i>\varepsilon t\}]\right)
+ \le C_0\E\sum_{i\le M}w_i\one_{\{\theta_i>\varepsilon t\}}\to0.
+\]
+Dominated convergence uses only $\E W<\infty$.
+
+One chronological bound pays all collisions. If $B_i(x)$ is an event
+about completed interval $i$, known at later entries, and
+$\PP(B_j'(y)\mid\mathcal F_j)\le b(y)w_j$ on occurrence, then
+\begin{equation}\label{geo:one-charge}
+ \PP(\exists i<j\le M:B_i(x),B_j'(y))
+ \le b(y)\E\left[W\one_{\{\exists i\le M:B_i(x)\}}\right].
+\end{equation}
+Indeed charge a later index $j$ once when some earlier $B_i(x)$ is
+known, take conditional expectation at $j$, and bound the charged
+weight sum by the displayed variable. No earlier-index multiplicity
+or product of weights is introduced. With $B_i=B_i'=\{R_i>\delta t\}$,
+\begin{equation}\label{geo:two-large}
+ \PP(\exists i<j\le M:R_i>\delta t,R_j>\delta t)
+ \le\frac{C_0}{\sqrt{\delta t}}
+       \E[W\one_{\{\max_i R_i>\delta t\}}]=o(t^{-1/2}).
+\end{equation}
+Every realized collection is finite. Its maximum is finite, so dominated
+convergence applies with dominator $W$. The imported truncated-moment
+bound \textup{(\ref*{exr:renew:truncation})} gives
+\begin{equation}\label{geo:truncated-rest}
+ \sqrt t\,\PP\left(\sum_{i\le M}R_i\one_{\{R_i\le\delta t\}}
+                                      >\varepsilon t\right)
+       \le\frac{2C_0\E W\sqrt\delta}{\varepsilon}.
+\end{equation}
+On $E_{J_t}(t)$ and outside the two-large event with $\delta<1$, all
+other intervals lie in this truncated sum. The remainder $C$ costs
+$o(t^{-1/2})$ at every threshold $\varepsilon t$. First let
+$t\to\infty$ and then $\delta\downarrow0$. Thus
+$(A-R_{J_t})/t\to0$ conditionally, and $J_t=I_t$ with probability
+tending to one.
+
+Apply \eqref{geo:one-charge} to long lengths and high paths in both
+orders. The tail and height envelopes give
+\begin{align}\label{geo:two-heights}
+ \PP(\exists i<j\le M:R_i>t,\mathcal H_j>h)
+ &\le\frac{C_1}{h}\E[W\one_{\{\max_iR_i>t\}}],\notag\\
+ \PP(\exists i<j\le M:\mathcal H_i>h,R_j>t)
+ &\le\frac{C_0}{\sqrt t}
+                  \E[W\one_{\{\max_i\mathcal H_i>h\}}].
+\end{align}
+For $h=\varepsilon\sqrt t$ both are $o(t^{-1/2})$, proving the
+height remainder because the main event contains an interval longer
+than $t$. Equation~\eqref{geo:prefix-height-input} also pays all path
+pieces outside the intervals. Hence the global path differs from the
+chosen excursion extended by zero before its start by $o(\sqrt t)$
+uniformly. Its start is $o(t)$; the tight chosen paths converge to a
+continuous limit with $X(0)=0$, so their compact-interval moduli of
+continuity pay this horizontal shift. The duration remainder replaces
+$R_{I_t}/t$ by $A/t$. These estimates prove
+\eqref{geo:marked-assembly-limit} and \eqref{geo:weighted-remainder}.
+For measurable mark tests, use the same finite-measure criterion after
+this replacement, since their absolute values are uniformly bounded.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{geo:arch}]
+At each actual departure the fresh-bit kernel of
+Lemma~\ref*{exr:pair:cylinders} gives the whole-excursion conditional law
+\begin{equation}\label{geo:whole-markov}
+ \E[\Psi((e_i(h))_{h\ge0},R_i)\mid\mathcal F_i]
+   =\E_{d_i}\Psi((e_{d_i}(h))_{h\ge0},R)
+                       \quad\hbox{on }\{M\ge i\}.
+\end{equation}
+For finite path cylinders this follows by iterating the six-row kernel;
+a monotone-class argument gives every bounded measurable $\Psi$.
+Stopping at the first return and freezing are measurable path operations.
+Proposition~\ref{geo:one-excursion} and the physical excursion tail
+therefore supply \eqref{geo:path-input} with
+$c=2/\sqrt\pi$, $a=1/\sqrt2$, and $w_i=1$. The uniform length
+bound is \textup{(\ref*{exr:clk:domination-bound})}; gambler's ruin gives
+$\PP(\mathcal H_i>h\mid\mathcal F_i)\le1/\lfloor h\rfloor$
+for $h>1$, hence \eqref{geo:height-input} with an absolute constant.
+The moment and coast inputs are \textup{(\ref*{exr:eq:assembly-moments})}.
+Coasts have level zero, so $D=0$. Lemma~\ref{geo:marked-renewal}
+proves the path/lifetime part of \eqref{geo:joint-limit}, the mark law
+\eqref{geo:mark-law}, and \eqref{geo:remainder}, using only $\E M$.
+
+The exact walk tail in \eqref{geo:direction-limit} gives
+$\PP(\zeta>y)=y^{-1/2}$ for $y\ge1$. Brownian meander has endpoint
+density $x e^{-x^2/2}$ for $x>0$. Evaluation at time one is continuous
+on the limiting path space, proving the Rayleigh assertion.
+More specifically reflection for the continuation gives
+\begin{equation}\label{geo:lifetime-endpoint}
+ \PP(\zeta>1+v\mid\mathfrak m(1)=x)
+                       =2\Phi(x/\sqrt v)-1\qquad(v>0).
+\end{equation}
+Thus the lifetime is not independent of the meander. The endpoint
+and the entire path describe the original odd-count imbalance, since
+the exact pair dictionary gives $s_h=|o_h(b)-o_h(a)|$.
+
+Finally Lemma~\ref*{exr:ordinary:concentration} pays, at each fixed relative
+deviation, $|o_A(a)-A/2|>\delta A$ on $A>t$ by $o(t^{-1/2})$.
+Dividing by the absorption tail gives $o_A(a)/A\to1/2$ in
+conditional probability. Conditional tightness of $A/t$, already proved,
+then gives $(o_A(a)-A/2)/t\to0$. The exact identities from
+Section~\ref*{exr:sec:ordinary},
+\[
+ B=A+o_A(a)-1,\qquad U=B\quad\hbox{almost surely},
+\]
+supply all remaining coordinates of \eqref{geo:joint-limit}.
+They also give the stated ratios; $A/t>1$ on the conditioning event,
+so no division near zero is involved.
+
+For a fixed nonzero initial integer difference, the inputs
+$\E M_d<\infty$, finite coast mean, pointwise excursion tails,
+uniform excursion envelope, and the original-root clock identities
+are supplied by Corollary~\ref*{exr:ordinary:fixedoffset} and its proof.
+All departures still have fixed signed odd integer offsets, and an
+initial even offset contributes only its finite zero-level coast.
+The entire argument therefore applies with its own $Q_d$.
+\end{proof}
+
+% ---- geometry/rewards ----
+\section{Exponential boundary rewards}\label{growth:rewards-section}
+
+The family estimates below use higher moments of the departure count.
+We retain that bound separately from the moving-offset argument, which
+uses only its postburn second moment. All counts include departures
+inside compact absorbing-word trials, with the canonical fresh-bit law.
+
+\begin{lemma}[Exponential moments of all departures]\label{growth:expmoment}
+For every fixed $\alpha\in(0,1)$ there are constants
+$\lambda_\alpha>0$ and $K_\alpha<\infty$ such that, from every
+integer level-zero offset $d$,
+\[
+ \E_d e^{\lambda_\alpha M_d}
+       \le K_\alpha(1+|d|^\alpha).
+\]
+The count includes all departures inside compact trial words.
+\end{lemma}
+\begin{proof}
+Use the boundary chain and compact set of Lemma~\ref*{exr:pair:rewards},
+with $V(u)=|u|^\alpha$, and write $\rho=a+b/R_0<1$ for its
+killed contraction. Its entrance
+count $\sigma$ satisfies, for a possibly random initial boundary state,
+\[
+ \PP(\sigma>j)\le R_0^{-1}\rho^j\E V(Z_0).
+\]
+For $0<s< -\log\rho$, the discrete tail identity consequently gives
+\begin{equation}\label{growth:entrancemoment}
+ \E e^{s\sigma}
+ \le1+\frac{e^s-1}{R_0(1-\rho e^s)}\E V(Z_0).
+\end{equation}
+
+At a compact entrance, a selected absorbing-word trial has length at
+most $\ell$ and success probability at least $p_0=2^{-\ell}$. On failure,
+its endpoint lies in the fixed finite set $G$ of the reward proof.
+Complete any unfinished positive excursion, take the coast, and follow
+the boundary chain to its next compact entrance or absorption. Let $X$
+count departures in this entire round. A departure whose excursion is
+unfinished at the trial endpoint is already counted in the trial;
+completing that excursion creates no further departure.
+
+The trial contributes at most $\ell$ departures. The raw-return moment
+bound of Lemma~\ref*{exr:pair:returnmoments}, finiteness of $G$, and \eqref{growth:entrancemoment} imply
+\[
+ \sup_{k\in\mathcal K}\E_k e^{s_0 X}<\infty
+\]
+for some $s_0>0$: condition at the recovery's raw return and apply
+the entrance bound to its coasted endpoint; its expected $V$ is bounded
+uniformly over the finite trial endpoint set. If $F$ is the event that another compact trial follows,
+then $\PP_k(F)\le1-p_0$. Dominated convergence and finiteness of
+$\mathcal K$ allow one to choose $\lambda\in(0,s_0]$ with
+\[
+ q:=\sup_{k\in\mathcal K}\E_k[e^{\lambda X}\one_F]<1,
+ \qquad B:=\sup_{k\in\mathcal K}\E_k e^{\lambda X}<\infty.
+\]
+Conditioning at the actual end of a round bounds the exponential moment
+$H_n$ of the departures in the first $n$ rounds by
+$H_n\le B+qH_{n-1}$, $H_0=1$. Monotone convergence gives a uniform
+finite exponential moment for the full compact phase. This conditioning
+permits dependence of the recovery, endpoint and failure event.
+
+The initial even coast creates no departures and does not increase
+expected $V$. Apply \eqref{growth:entrancemoment} to its endpoint and
+then condition at the compact entrance. This proves the claim.
+\end{proof}
+
+% ---- geometry/families ----
+% Split and consolidated from sections/multiorbit.tex.
+\section{A fixed triple and the two surviving classes}
+\label{triple:section}
+
+For three distinct fixed integer offsets $d_0,d_1,d_2$, write $A_{ij}$
+for balanced shortcut absorption of $(x+d_i,x+d_j)$ under one Haar root.
+Let $A_{012}$ be the first common balanced shortcut time and
+$\sigma=\min_{i<j}A_{ij}$ the first merger of any pair.
+
+\begin{theorem}[The exact fixed-triple coefficient]\label{triple:tail}\label{triple:allmoments}
+For every $0<p<1$, one has $\mathbb E\sigma^p<\infty$.
+The proof through $p<3/4$ needs only second departure moments;
+the full range uses the exponential departure moments in
+Lemma~\ref{growth:expmoment}.
+Moreover
+\[
+ \sqrt t\,\mathbb P(A_{012}>t)
+ \longrightarrow \frac12\sum_{i<j}\kappa_{d_j-d_i}.
+\]
+The ordinary balanced and unrestricted first common clocks have
+coefficient $\sqrt{3/2}$ times this value. In particular, the consecutive
+triple has shortcut coefficient $\kappa+\kappa_2/2$ and ordinary
+coefficient $\beta+\beta_2/2$.
+\end{theorem}
+
+All roots use the same binary driver. We import two scalar pair inputs
+from the exact-tail paper: the finite departure and coast moments
+of Lemma~\ref*{exr:pair:moments}, and the fixed-state return law
+of Lemma~\ref*{exr:pair:fixed-return}. In particular, for any positive
+level $s$ and integer offset $D$, at its actual revealed entrance,
+\begin{equation}\label{triple:return-input}
+ \PP_{(s,D)}(R>t)\le\min(1,C_0s/\sqrt t),
+\end{equation}
+with an absolute $C_0$. This estimate holds conditionally on the
+common revealed past; its proof belongs to the exact-tail paper.
+
+\begin{lemma}[A strict count-order sector]\label{triple:sector}
+Suppose the three shortcut odd counts are strictly ordered, with
+successive gaps $p,q\ge1$. Let $\tau$ be the first future count tie.
+Uniformly in the full entrance state,
+\[
+ \mathbb P(\tau>n)\le\min(1,Kpq/n),\qquad n\ge1,
+\]
+for an absolute $K$. If $\min(p,q)=1$, one also has
+$\mathbb P(\tau>n)\le\min(1,C_0n^{-1/2})$.
+\end{lemma}
+\begin{proof}
+Let $\mathcal F_h$ reveal the first $h$ binary digits of the common root.
+Conditional on this history, every endpoint has form $u_i+3^{k_i}U$,
+where $U$ is one fresh Haar suffix and $k_i$ is its odd count.
+The next odd indicators are therefore predictable permutations of one
+fair bit. Relative to the smallest count, the pair offset is the integer
+$u_j-3^{k_j-k_i}u_i$, and the base $u_i+3^{k_i}U$ is Haar.
+Thus \eqref{triple:return-input} remains valid in this common filtration,
+including at finite stopping times.
+
+Until the first tie the order is fixed. Write $P_h,Q_h$ for its gaps.
+Their conditional increment is $(0,0)$ or one of
+\[
+ \pm(1,0),\qquad\pm(0,1),\qquad\pm(1,-1),
+\]
+with fair signs. The last case occurs when the middle trajectory is the
+parity singleton. Consequently the product killed at the first tie is
+a nonnegative supermartingale and
+\[
+ \mathbb E[\mathbf1_{\{\tau>h\}}P_hQ_h]\le pq.
+\]
+Let $F(n)=\mathbb P(\tau>n)$, $h=\lfloor n/2\rfloor$, and $\ell=n-h$.
+Conditional survival for another $\ell$ steps requires each ordered
+adjacent pair to avoid level zero, so
+\[
+ F(n)\le \frac{C_0}{\sqrt\ell}
+ \mathbb E[\mathbf1_{\{\tau>h\}}\min(P_h,Q_h)]
+ \le \frac{C_0}{\sqrt\ell}\sqrt{pqF(h)}.
+\]
+Induction gives $F(n)\le Kpq/n$, taking
+$K=\max(1,9C_0^2)$; the case $n=1$ is immediate and
+$n/\sqrt{h\ell}\le3$ for $n\ge2$. When one entrance gap is one,
+comparison with that pair's first return gives the other bound directly.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{triple:tail}]
+Before $\sigma$, all three full endpoint/count labels are distinct.
+Split $[0,\sigma)$ into maximal strict-count sectors of lengths $R_i$
+and the steps whose starting counts have a tie, counted by $C_{\rm tie}$.
+If $J$ is the sector count, then
+\[
+ \sigma=C_{\rm tie}+\sum_{i\le J}R_i.
+\]
+All counts start at zero. Every sector enters from a tie by separating
+one tied pair's counts from zero gap to gap one. Its endpoints were
+distinct, so this is a level-zero odd departure in that pair's canonical
+process. Each entrance has one ordered gap equal to one, and distinct
+entrances charge distinct departures. Hence
+\[
+ J\le\sum_{i<j}M_{ij},\qquad \mathbb E J^2<\infty.
+\]
+Every tie step before $\sigma$ similarly belongs to a nonabsorbed tied
+pair's level-zero coast or departure. Thus
+\[
+ C_{\rm tie}\le\sum_{i<j}(C_{ij,\rm coast}+M_{ij}),\qquad
+ \mathbb E C_{\rm tie}<\infty.
+\]
+A full-label merger produces a count tie, so it cannot cut through the
+interior of a strict sector.
+
+For each pair, its level $s_{ij}=|k_i-k_j|$ has conditional mean increment
+one exactly at odd level-zero departures and zero elsewhere. Stop the
+compensated level martingale at pair absorption, first hit of level $H$,
+or a deterministic height $n$. Its expected stopped level is at most
+$\mathbb E M_{ij}$. Fatou gives
+\[
+ H\mathbb P(\sup_hs_{ij}(h)\ge H)\le\mathbb E M_{ij}.
+\]
+Therefore $G=1+\max_{i<j}\sup_hs_{ij}(h)$ has every moment of order
+$r<1$. At sector entrance one gap is one; denote the other by $q_i\le G$.
+The entrance is a stopping time and its state is already revealed.
+Lemma~\ref{triple:sector} gives the conditional duration tail
+\[
+ \mathbb P(R_i>t\mid\mathcal F_{\theta_i})
+ \le\min(1,C_1t^{-1/2},K_1q_i/t),
+\]
+where the absolute constants absorb noninteger-time rounding.
+For $1/2<p<1$, integration below and above $q_i^2$ yields
+$\mathbb E(R_i^p\mid\mathcal F_{\theta_i})\le C_pq_i^{2p-1}$.
+Tonelli and Cauchy--Schwarz imply
+\[
+ \mathbb E\sum_{i\le J}R_i^p
+ \le C_p\mathbb E[JG^{2p-1}]
+ \le C_p(\mathbb E J^2)^{1/2}(\mathbb E G^{4p-2})^{1/2}<\infty
+\]
+whenever $1/2<p<3/4$. Subadditivity and the integrable tie cost show
+$\mathbb E\sigma^p<\infty$. Smaller positive moments follow at once.
+To reach all $p<1$, the imported exponential-moment lemma gives
+$\E J^r<\infty$ for every finite $r$. For $1/2<p<1$ choose $r>1$
+with $(2p-1)r/(r-1)<1$. The same conditional sector estimate gives
+\[
+ \E\sum_{i\le J}R_i^p
+ \le C_p(\E J^r)^{1/r}
+       (\E G^{(2p-1)r/(r-1)})^{(r-1)/r}<\infty.
+\]
+Thus the exponent upgrade changes only this final H\"older payment.
+In particular $\mathbb P(\sigma>t)=o(t^{-1/2})$.
+
+Let $Q_t$ be the number of full labels remaining and
+$N_t=\sum_{i<j}\mathbf1_{\{A_{ij}>t\}}$. The possibilities are
+$(Q_t,N_t)=(1,0),(2,2),(3,3)$, giving the pathwise identity
+\[
+ \mathbf1_{\{A_{012}>t\}}
+ =\frac12N_t-\frac12\mathbf1_{\{\sigma>t\}}.
+\]
+The three fixed-offset pair asymptotics give the claimed coefficient.
+
+For ordinary balanced clocks, $\sigma_B=\min_{i<j}B_{ij}\le2\sigma$,
+so its tail is also negligible at the square-root scale. The same
+three-class identity applies to persistent endpoint/halving-count labels.
+The pair ordinary coefficients give the factor $\sqrt{3/2}$. Finally
+the finite set of almost-sure pair identities $U_{ij}=B_{ij}$ identifies
+the unrestricted common clock with the balanced common clock. Persistent
+meeting and transitivity identify either common clock with the maximum
+of the adjacent first clocks.
+\end{proof}
+
+\begin{corollary}[At most two classes at the leading scale]
+For every fixed finite family of distinct integer offsets and every
+$0<p<1$, the probability that at least three full balanced shortcut
+labels remain at time $t$ is $o(t^{-p})$.
+\end{corollary}
+\begin{proof}
+Three surviving classes contain representatives from three original
+indices. Take the union of the finitely many triple first-merger tails.
+\end{proof}
+
+\begin{corollary}[Strict improvement for the consecutive triple]
+\[
+ \kappa+\frac{\kappa_2}2
+ \le2\kappa-\frac1{4\sqrt\pi}.
+\]
+\end{corollary}
+\begin{proof}
+The theorem and the adjacent union identity imply
+\[
+ \sqrt t\,\mathbb P(A_{01}>t,A_{12}>t)
+ \longrightarrow\kappa-\kappa_2/2.
+\]
+On the cylinder $x\equiv8\pmod{16}$, the four-step endpoint/count labels
+are $(2,1),(17,3),(2,1)$. Restoring the fresh suffix, the outer
+endpoint is $2+3U$ and the middle is $17+27U=9(2+3U)-1$.
+Thus both adjacent edges have the same remaining level-two pair process.
+Its physical absorption duration is at least its first physical return
+to level zero. Lemma~\ref*{exr:pair:fixed-return} gives that return's
+coefficient $4/\sqrt\pi$. Multiplication by the cylinder probability
+$1/16$ gives
+\[
+ \kappa-\kappa_2/2\ge\frac1{4\sqrt\pi}.
+\]
+This proves the corollary.
+\end{proof}
+
+\begin{remark}[Fixed-family scope]
+All family limits fix the index set and its offsets; no error uniform
+in family size or offset span is supplied. For four or more roots,
+a surviving cut of sizes $a,|I|-a$ separates $a(|I|-a)$ pairs,
+so the triple's constant factor two is unavailable. The reduction to
+two classes instead leads to the weighted entrance formula below.
+\end{remark}
+
+\section{Two-class entrance and weighted capacity}
+\label{family:section}
+
+Once at most two full labels remain, the family is a single canonical
+pair with multiplicities. Its first return can start at an arbitrary
+count gap $S$; every later departure starts at level one. These are the
+same chronological intervals, with weights $S,1,1,\ldots$, that will
+carry the marked cut and the full arch below.
+
+\begin{theorem}[Exact fixed-family synchronization capacity]
+\label{family:capacity}
+Fix a finite index set $I$, $|I|\ge2$, and distinct integer offsets
+$(d_i)_{i\in I}$ under one Haar root. Let $A_I$ be first common balanced shortcut time, $Q_h$ the
+number of full labels, and $\Theta=\inf\{h:Q_h\le2\}$.
+At $Q_\Theta=2$, let $S$ be the two classes' absolute odd-count gap and
+$M_*$ their subsequent total level-zero odd departures. At
+$Q_\Theta=1$, assign $S=M_*=0$. Then
+\[
+ \sqrt t\,\mathbb P(A_I>t)\longrightarrow
+ \kappa_I=\frac2{\sqrt\pi}\mathbb E[S+M_*].
+\]
+Moreover, let $k_i(h)$ be the original odd counts. Let $E_h^+$ and
+$E_h^-$ be the events that the maximal-count and minimal-count groups,
+respectively, have mixed endpoint parities. Define
+\[
+ b_h=\frac12(\one_{E_h^+}+\one_{E_h^-}),\qquad
+ \mathcal D_I=\sum_{h<A_I}b_h.
+\]
+These are common-filtration observables, $b_h\in\{0,1/2,1\}$, and
+\[
+ \kappa_I=\frac2{\sqrt\pi}\mathbb E\mathcal D_I,
+ \qquad \mathbb E\mathcal D_I=\mathbb E[S+M_*]<\infty.
+\]
+The entrance also satisfies $\E\Theta^p<\infty$ for every $0<p<1$.
+Writing
+\[
+ G_\Theta=\max_{i,j\in I}\max_{h\le\Theta}|k_i(h)-k_j(h)|,
+\]
+one has $\E G_\Theta<\infty$, and hence, for every $\varepsilon>0$,
+\begin{equation}\label{fgeo:pre-tail}
+ \PP(G_\Theta>\varepsilon\sqrt t)=o(t^{-1/2}),\qquad
+ \PP(\Theta>\varepsilon t)=o(t^{-1/2}).
+\end{equation}
+The balanced and unrestricted common ordinary clocks have coefficient
+$\beta_I=\sqrt{3/2}\,\kappa_I$ and agree almost surely.
+\end{theorem}
+\begin{proof}
+The entrance satisfies $\Theta\le\max_{\text{index triples}}\sigma$,
+so Theorem~\ref{triple:tail} gives all its moments below one.
+For two roots $\Theta=0$.
+At two-class entrance select representatives by a
+deterministic index rule, before revealing future bits. Within a class
+the endpoint/count labels are equal, making the future pair process
+independent of representative choice within either class.
+
+Stop each original pair's compensated level at $\Theta\wedge n$ and use
+Fatou. Its level expectation is at most its total mean departure count.
+Consequently
+\[
+ \mathbb E S\le\sum_{i<j}\mathbb E M_{ij}<\infty,
+ \qquad M_*\le\sum_{i<j}M_{ij},\qquad
+ C_*\le\sum_{i<j}C_{ij,\rm coast},
+\]
+where $C_*$ is the future two-class coast cost. Thus $M_*$ and $C_*$
+have finite means without an assumption on the
+selected offset distribution.
+
+Let $R_0$ be the initial positive-level return after $\Theta$ when
+$S>0$, and zero when $S=0$. Let $R_i$, $i\ge1$, be the full subsequent
+departure excursions. The pathwise decomposition is
+\[
+ A_I=\Theta+R_0+C_*+\sum_{i\le M_*}R_i.
+\]
+Put $c=2/\sqrt\pi$. At interval zero, Lemma~\ref*{exr:pair:fixed-return} gives conditional
+tail coefficient $cS$ and envelope $CS/\sqrt t$. At each later
+actual departure, the exact-tail paper's excursion law gives coefficient
+$c$ and envelope $C_0/\sqrt t$. Occurrence, starting state, and weight
+are known before future bits. The total expected weight
+$\E(S+M_*)$ is finite by the bounds above. Apply the weighted
+chronological renewal lemma, Lemma~\ref*{exr:renew:weighted}, with
+initial weight $S$, later weights one, and remainder $\Theta+C_*$.
+The coast has finite mean and the entrance has a moment above $1/2$,
+so the remainder has tail $o(t^{-1/2})$. This proves
+$\kappa_I=c\E(S+M_*)$. The assembly requires no second departure
+moment and no product moment of $S$ with $M_*$.
+
+For its global expression, let
+$\mathcal R_h=\max_i k_i(h)-\min_i k_i(h)$. Its conditional drift is
+exactly $b_h$: homogeneous extreme groups have mean increment $1/2$,
+a mixed maximal group increments its maximum by one certainly, and a
+mixed minimal group leaves its minimum unchanged. Interior counts cannot
+outrun an extremum in one step. If all counts agree, the next range is
+one precisely when the whole group's parities are mixed, giving the
+same formula. Mixedness is predictable because the next common bit
+flips every endpoint parity.
+
+The martingale $N_h=\mathcal R_h-\sum_{v<h}b_v$ has bounded increments.
+Its stopped supremum at $\Theta$ is integrable: choose
+$p\in(1/2,3/4)$ and $q$ with $p(1-1/q)>1/2$. The deterministic maximal
+$q$-moment bound $C_qn^{q/2}$ and H\"older on dyadic events
+$\{2^m\le\Theta<2^{m+1}\}$ give a summable bound
+$C2^{m[1/2-p(1-1/q)]}$. Optional stopping therefore yields
+\[
+ \mathbb E S=\mathbb E\sum_{h<\Theta}b_h.
+\]
+Since $b_h\ge0$, this same stopped martingale $N_h$ also gives
+\[
+ G_\Theta=\sup_{h\le\Theta}\mathcal R_h
+ \le\sup_{h\le\Theta}|N_h|+\sum_{h<\Theta}b_h.
+\]
+Both terms are integrable, proving the height assertion and
+\eqref{fgeo:pre-tail}; an integrable nonnegative variable satisfies
+$z\PP(G_\Theta>z)\to0$. The time assertion uses any moment of
+$\Theta$ above $1/2$.
+
+After $\Theta$, each class is homogeneous. At positive count gap the
+drift is zero; at gap zero it is one exactly at an odd departure.
+After absorption it remains zero. This identifies the total expectation
+with $\mathbb E[S+M_*]$.
+
+Finally take any spanning tree of the fixed index set. Persistence and
+transitivity give $A_I=\max_eA_e$ and $B_I=\max_eB_e$. At $A_I$ all
+roots have common odd count $q$. An edge attaining $A_I$ has
+$B_e=A_I+q-1$, and every earlier edge has $B_e\le A_I+q-1$.
+Hence $B_I=A_I+o_{A_I}(x+d_{i_0})-1$ for any fixed anchor $i_0\in I$.
+The original-anchor parity concentration of
+Lemma~\ref*{exr:ordinary:concentration} and the ordinary tail squeeze
+give factor $\sqrt{3/2}$. The finitely
+many almost-sure pair identities $U_e=B_e$ identify the unrestricted
+common clock with $B_I$ almost surely.
+\end{proof}
+
+\begin{remark}[A three-root check]
+For three roots, the range identity
+\[
+ \max_i k_i-\min_i k_i=\frac12\sum_{i<j}|k_i-k_j|
+\]
+holds pathwise. Taking one-step conditional drifts gives
+$b_h=\frac12\sum_{i<j}\one_{\{ij\text{ departs at }h\}}$.
+Thus $\mathcal D_I=\frac12\sum_{i<j}M_{ij}$ pathwise, independently
+confirming the half-sum coefficient in Theorem~\ref{triple:tail}.
+\end{remark}
+
+% ---- geometry/partitions ----
+\section{The surviving partition and the metric of pair coefficients}
+\label{part:section}
+
+The scalar family coefficients determine which groups survive a late
+merger. Fix a finite index set $I$, $|I|\ge2$, and distinct shifts
+$(d_i)_{i\in I}$ under one Haar root. Put
+$L_i(t)=(T^t(x+d_i),o_t(x+d_i))$, let $\Pi_t$ be their equality
+partition, and choose an anchor $a\in I$.
+Put $\kappa_{\{i\}}=0$. For every proper $S\subset I$ containing $a$,
+write $\pi_S=\{S,I\setminus S\}$ and define
+\begin{equation}\label{part:weights}
+ \mu_I(S)=-\sum_{S\subseteq J\subseteq I}
+                   (-1)^{|J|-|S|}\kappa_J.
+\end{equation}
+
+\begin{theorem}[Exact surviving-partition law]\label{part:law}
+Every $\mu_I(S)$ is nonnegative and $\sum_S\mu_I(S)=\kappa_I$.
+Moreover,
+\[
+ \sqrt t\,\PP(\Pi_t=\pi_S)\longrightarrow\mu_I(S).
+\]
+Conditional on $A_I>t$, the finite partition law converges in total
+variation to $\lambda_I(\pi_S)=\mu_I(S)/\kappa_I$. Jointly,
+\[
+ (\Pi_t,A_I/t\mid A_I>t)\Longrightarrow(\Pi_\infty,\zeta),
+ \qquad \PP(\zeta>y)=y^{-1/2}\quad(y\ge1),
+\]
+where $\Pi_\infty$ and $\zeta$ are independent. The ordinary balanced
+partition has the same normalized limiting law.
+\end{theorem}
+\begin{proof}
+For $J$ containing $a$, persistence gives the exact identity
+\[
+ u_t(J):=\PP(A_I>t,\ J\text{ has one label at }t)
+                 =\PP(A_I>t)-\PP(A_J>t).
+\]
+On exactly two classes this event says that the anchor's block contains
+$J$. With $f_t(S)=\PP(\Pi_t=\pi_S)$ and $f_t(I)=0$,
+\[
+ u_t(J)=\sum_{S\supseteq J}f_t(S)+e_t(J),\qquad
+ 0\le e_t(J)\le\PP(Q_t\ge3).
+\]
+The latter probability is $o(t^{-1/2})$ by the triple theorem. Boolean
+inversion is elementary: in the double sum over $S\subseteq J\subseteq R$,
+the alternating inner sum is $(1-1)^{|R\setminus S|}$, hence keeps only
+$R=S$. Thus
+\[
+ \sqrt t f_t(S)\longrightarrow
+ \sum_{J\supseteq S}(-1)^{|J|-|S|}(\kappa_I-\kappa_J)
+ =\mu_I(S).
+\]
+Nonnegativity follows from $f_t\ge0$. Summing the finitely many atoms
+and the negligible three-class error gives total mass $\kappa_I$.
+The coefficient is positive because any fixed nonzero pair remains
+unmerged only if the whole family remains unmerged.
+
+For $y\ge1$, persistence also gives
+\[
+ \left|\PP(\Pi_t=\pi_S,A_I>yt)
+              -\PP(\Pi_{\lfloor yt\rfloor}=\pi_S)\right|
+             \le\PP(Q_t\ge3).
+\]
+A different earlier two-class partition cannot turn into $\pi_S$ without
+collapsing to one class; only an earlier finer partition creates an error.
+Applying the atom limit at $\lfloor yt\rfloor$ gives the joint survival
+limit $\lambda_I(\pi_S)y^{-1/2}$ after division by $\PP(A_I>t)$.
+The scalar tail ratio supplies tightness of $A_I/t$. These atom-wise
+survival functions identify the independent product limit. This does
+not make the meander path independent of its lifetime.
+
+For ordinary labels, the first triple merger is at most twice its
+shortcut first merger, so the three-class error is again negligible.
+Replace every $\kappa_J$ by $\beta_J=\sqrt{3/2}\kappa_J$ in the same
+proof; all unnormalized cut weights acquire the same factor.
+\end{proof}
+
+The same cut law represents every subset capacity:
+\begin{equation}\label{part:diversity}
+ \kappa_J=\sum_S\mu_I(S)
+       \one_{\{J\cap S\ne\varnothing,\ J\cap(I\setminus S)\ne\varnothing\}},
+ \qquad \varnothing\ne J\subseteq I.
+\end{equation}
+Indeed, on two classes $A_J>t$ says precisely that the cut splits $J$;
+the three-class contribution is negligible.
+
+The metric facts below have a lighter proof: they need only scalar pair
+tails and the exact simultaneous labels, not the family-capacity theorem.
+Set $\kappa_0=0$.
+\begin{proposition}[The metric of pair coefficients]\label{part:metric}
+The function $d(i,j)=\kappa_{i-j}$ is a translation-invariant metric
+on $\Z$. Every finite restriction is a nonnegative combination of
+Boolean cut distances and therefore embeds explicitly in a finite
+dimensional $\ell^1$ space. In particular,
+\[
+ \kappa_{d+e}\le\kappa_d+\kappa_e.
+\]
+For real $c_i$ with $\sum_i c_i=0$, and integers $b_i$ with
+$\sum_i b_i=1$, respectively,
+\begin{align*}
+ \sum_{i,j}c_ic_j\kappa_{d_i-d_j}&\le0,\\
+ \sum_{i<j}b_ib_j\kappa_{d_i-d_j}&\le0.
+\end{align*}
+\end{proposition}
+\begin{proof}
+For any finite equality partition $\Pi$, its separation matrix is
+$\frac12\sum_{D\in\Pi}\delta_D$, where $\delta_D(i,j)$ is one exactly
+when the cut $D$ separates $i,j$. Thus
+$\sqrt t\,\PP(L_i(t)\ne L_j(t))$ is a combination of the finitely
+many cut distances with nonnegative weights. The total weight is bounded:
+the sum over all pairs is the weighted sum of $|D|(|I|-|D|)$, each
+nontrivial cut factor being at least one. Pair-tail limits bound that
+sum. Extract a convergent subsequence of weights and take the finite
+limit. Coordinates $w_D\one_{\{i\in D\}}$ give the explicit $\ell^1$
+embedding. Symmetry and positivity for distinct shifts follow from
+Haar translation and $\E M_d\ge1$; triangle inequalities hold for
+every cut and their sums.
+
+There are direct proofs of the two displayed inequalities. At finite $t$,
+\[
+ \sum_{i,j}c_ic_j\one_{\{L_i\ne L_j\}}
+                  =-\sum_{D\in\Pi_t}\Bigl(\sum_{i\in D}c_i\Bigr)^2.
+\]
+For $B_D=\sum_{i\in D}b_i$, the unordered-pair identity is
+\[
+ \sum_{i<j}b_ib_j\one_{\{L_i\ne L_j\}}
+       =\frac{1-\sum_D B_D^2}{2}
+       =\frac12\sum_D B_D(1-B_D)\le0.
+\]
+The last sign uses integrality of $B_D$. Take expectations, multiply
+by $\sqrt t$, and use the finite collection of pair-tail limits.
+These are classical cut-metric and hypermetric identities, reconstructed
+here for the synchronization coefficients.
+\end{proof}
+
+\begin{corollary}[Explicit bounds on a family capacity]\label{part:bounds}
+Let $n=|I|$ and $\Sigma_I=\sum_{i<j}\kappa_{d_i-d_j}$. Then
+\[
+ \frac{\Sigma_I}{\lfloor n^2/4\rfloor}
+       \le\kappa_I\le\frac{\Sigma_I}{n-1}.
+\]
+For four roots, with $T_i=\kappa_{I\setminus\{i\}}$ and
+$M_{ij|kl}=\kappa_{d_i-d_j}+\kappa_{d_k-d_l}$,
+\[
+ \max_i T_i\le\kappa_I
+       \le\frac{\Sigma_I-\max_{ij|kl}M_{ij|kl}}2.
+\]
+\end{corollary}
+\begin{proof}
+Identity~\eqref{part:diversity} gives
+$\Sigma_I=\sum_S\mu_I(S)|S|(n-|S|)$ and
+$\kappa_I=\sum_S\mu_I(S)$. Every proper cut factor lies between
+$n-1$ and $\lfloor n^2/4\rfloor$. For $n=4$, inversion gives
+singleton-cut masses $\kappa_I-T_i$ and two-two masses
+$(\Sigma_I-2\kappa_I-M_{ij|kl})/2$; nonnegativity gives the window.
+For three roots both general bounds coincide and recover the half-sum.
+The upper bound needs no three-class input: at finite time any partition
+with at least two blocks separates at least $n-1$ pairs. Scalar pair tails
+already bound $\limsup\sqrt t\PP(A_I>t)$ by $\Sigma_I/(n-1)$.
+\end{proof}
+
+% ---- geometry/family-path ----
+\section{The arch of a fixed finite family}\label{fgeo:section}
+
+Fix a finite index set $I$, $|I|\ge2$, and distinct integer offsets
+$(d_i)_{i\in I}$ under one Haar root $x$. Write
+$k_i(h)=o_h(x+d_i)$ for the original shortcut odd counts, and use
+$A_I$, $Q_h$, $\Theta$, $S$, and $M_*$ from
+Theorem~\ref{family:capacity}. Thus
+$\Theta=\inf\{h:Q_h\le2\}$, and $S$ is the two classes' count gap at
+entrance; at $Q_\Theta=1$ put $S=M_*=0$. The capacity theorem supplies
+\begin{gather}\label{fgeo:inputs}
+ \E S<\infty,\qquad \E M_*<\infty,\qquad \E C_*<\infty,
+ \qquad \E\Theta^p<\infty\quad\hbox{for some }p>1/2,\notag\\
+ \sqrt t\,\PP(A_I>t)\longrightarrow
+       \kappa_I=c\E(S+M_*)>0,\qquad c=\frac2{\sqrt\pi}.
+\end{gather}
+We show that the surviving two-class partition carries a single arch
+with the same physical path and coupled lifetime $(X,\zeta)$ defined
+in \eqref{geo:limit-process}. The entrance time and height payments
+are already part of
+Theorem~\ref{family:capacity}. Only the fixed-positive-level path
+supplier remains to be established before applying the marked renewal
+lemma to those same weighted intervals.
+
+\subsection{A physical path from each fixed positive level}
+
+\begin{proposition}[Fixed-level physical meander]\label{fgeo:fixed-path}
+Start the canonical pair from any fixed state $(s,D)$ with integer
+$s\ge1$ and integer $D$, with fresh Haar base. Let $R_{s,D}$ be its
+first physical return to level zero, including any initial holding,
+and let $e_{s,D}(h)$ be its physical level frozen at zero after that
+return. Then
+\begin{equation}\label{fgeo:fixed-path-limit}
+ \sqrt t\,\PP_{s,D}(R_{s,D}>t)\longrightarrow cs,\qquad
+ \left(\left\{\frac{e_{s,D}(\lfloor tu\rfloor)}{\sqrt{t/2}}\right\}_{u\ge0},
+          \frac{R_{s,D}}t\ \bigg|\ R_{s,D}>t\right)
+                    \Longrightarrow(X,\zeta).
+\end{equation}
+Paths are linearly interpolated and converge uniformly on compact
+time intervals. No onset uniform in unbounded $s$ or $D$ is asserted.
+\end{proposition}
+\begin{proof}
+The scalar coefficient and the universal envelope
+$\PP_{s,D}(R_{s,D}>t)\le\min(1,Cs/\sqrt t)$ are supplied by
+Lemma~\ref*{exr:pair:fixed-return}. We give the additional path argument.
+
+First consider just the simple symmetric direction walk from $s$ to zero.
+At its first hits of $s-1,s-2,\ldots,0$ it splits into exactly $s$
+independent translated level-one first-passage paths. Denote their
+durations by $T_1,\ldots,T_s$ and their translated paths by
+$V_1,\ldots,V_s$. Reflection and gambler's ruin give
+\[
+ \PP(T_r>n)\sim a n^{-1/2},\qquad a=\sqrt{2/\pi},
+ \qquad \PP(\max V_r>h)\le1/\lfloor h\rfloor.
+\]
+Each segment has the direction-path limit \eqref{geo:direction-limit}.
+Apply the chronological marked renewal lemma, Lemma~\ref{geo:marked-renewal},
+with $s$ deterministic intervals, all weights one, no coast, tail
+constant $a$, and path scale $\sqrt n$. Its height envelope is the
+one displayed above. The lemma selects one macroscopic segment,
+removes all other durations and heights, and places its start at $o(n)$.
+The vertical translations of the segments are bounded by the fixed $s$,
+so vanish on scale $\sqrt n$.
+The selected segment therefore supplies the whole direction limit:
+\begin{equation}\label{fgeo:direction-limit}
+ \left(\{S_{\lfloor nu\rfloor}/\sqrt n\}_{u\ge0},
+               K_s/n\ \big|\ K_s>n\right)\Longrightarrow(X,\zeta),
+ \qquad \PP(K_s>n)\sim sa/\sqrt n.
+\end{equation}
+Here $S_0=s$, $K_s$ is first hit of zero, and the path is frozen after
+that hit. The selected path and its lifetime remain coupled.
+
+For odd $s=2j+1$ and odd $D$, entry is already an odd-level,
+odd-offset epoch: there is no departure step or initial odd holding.
+The nonzero-start occupation argument in the proof of
+Lemma~\ref*{exr:pair:fixed-return} gives
+\[
+a_m(j)=\E_j(\tau_{\mathrm e}\wedge m)\le2s\sqrt m
+\]
+and the same fixed-cylinder product limit. Indeed the reflection sum in
+\textup{(\ref*{exr:occ:survival-start})} contains $s=2j+1$ binomial terms, each at most
+the central term. Hence $a_m(j)\le s a_m(0)\le2s\sqrt m$ by
+\textup{(\ref*{exr:occ:normalizer})}; this states the fixed-start upper bound explicitly.
+The prefix corrector
+\eqref{geo:prefix-corrector} becomes
+\[
+ \sum_{v<m\wedge\tau_{\mathrm e}}(f(J_v)-a)
+ =g(J_{m\wedge\tau_{\mathrm e}})-g(j)-N_m
+                         +(f(0)-a)N_0(m).
+\]
+The starting term $g(j)$ is fixed and finite. Since $J_v\le j+v$,
+the martingale increments have the same
+$C_{f,j}\log^2(v+2)$ bound; zero-epoch visits still have a geometric tail.
+From starting level $s$, gambler's ruin gives
+$\PP(\max S\ge H)=s/H$ for $H>s$. Taking
+$H=\lceil n^\alpha\rceil$, $1/2<\alpha<1$, pays all corrector endpoints
+outside $o(n^{-1/2})$ ambient mass, while their size is
+$O(n^\alpha\log^2n)=o(n)$.
+
+The prefix lag identity \eqref{geo:prefix-lag-identity} is unchanged.
+For its nonnegative predictable prefix, the nonzero-start occupation
+normalizer gives
+\[
+ \E_j S_\ell(\lceil Ln\rceil)
+ \le(b_{k,\ell}+o(1))\,2s\sqrt{\lceil Ln\rceil}+B_k.
+\]
+Markov's inequality bounds the scaled exceptional limsup by
+$2s\sqrt L\,b_{k,\ell}/\varepsilon$, which vanishes when $n$ tends
+to infinity at fixed cap and lag, and then $\ell$ tends to infinity.
+The cap-tail and fixed-low-level payments are the same as in
+Proposition~\ref{geo:maximal-clock}.
+
+Write the physical direction-landing clocks as
+\[
+ \sigma_0=0,\qquad \sigma_q=q+\sum_{r<q}H_r,\qquad
+ H_0=H_{K_s}=0.
+\]
+For a prefix $q=2m$, the holdings $H_1,\ldots,H_{2m-1}$ consist of
+$m$ even holdings and $m-1$ later odd holdings, with nominal sum
+$2m-1$. The missing initial departure and its mean-one holding
+therefore change the level-one prefix calculation only by fixed
+boundary constants. All holding martingales and predictable-bias
+bounds remain unchanged. Odd prefixes add their next holding,
+whose entry law has the same geometric tail bound. Hence
+\begin{equation}\label{fgeo:fixed-clock}
+ \PP_{s,D}\left(
+  \max_{q\le K_s\wedge\lfloor Ln\rfloor}|\sigma_q-2q|>\varepsilon n,\
+        K_s>n\right)=o(n^{-1/2})
+\end{equation}
+for fixed $s,D,L,\varepsilon$. The nonzero-start terminal relative
+error and small-$K_s$ estimate from
+Lemma~\ref*{exr:pair:fixed-return}, with the lifetime-window argument
+of Lemma~\ref{geo:conditioning}, give
+\[
+ \PP_{s,D}\bigl(\{R_{s,D}>t\}\mathbin{\triangle}
+           \{K_s>\lfloor t/2\rfloor\}\bigr)=o(t^{-1/2}).
+\]
+The inverse-clock argument \eqref{geo:inverse-clock} now applies to
+\eqref{fgeo:fixed-clock} and \eqref{fgeo:direction-limit}, proving
+the path claim for odd $s$ and odd $D$.
+
+At fixed $s$, an initial holding until odd offset has mean at most
+$e_s+1$, uniformly in the incoming offset. Its $O_s(t^{-1})$ tail
+is negligible relative to the return tail, and its fixed height
+$s$ vanishes under scaling. At its endpoint future bits are fresh
+and the offset is a finite odd integer almost surely. Pointwise
+fixed-offset path convergence and the envelope $Cs/\sqrt t$
+permit dominated convergence over this random offset law.
+To change from the future return to the return including the initial
+holding, fix small $\eta>0$: disagreement is contained in the union
+of the event that the initial holding exceeds $\eta t$ and the
+future lifetime window $((1-\eta)t,t]$. The first mass is
+$O_s(t^{-1})$; the second has $\sqrt t$-normalized limsup
+$O_s(\eta)$ by the scalar dominated-convergence limit.
+First $t\to\infty$ and then $\eta\downarrow0$ give the required
+$o(t^{-1/2})$ change of conditioning.
+
+For even $s\ge2$ with odd offset, the first fair direction step reaches
+the fixed odd levels $s+1$ or $s-1$. The following odd holding has
+conditional mean at most two in either branch before future survival
+conditioning, so this finite prefix is negligible. The same lifetime-window payment applies to its finite prefix.
+The two branch coefficients are $c(s+1)$ and
+$c(s-1)$; their conditional weights tend to $(s+1)/(2s)$ and
+$(s-1)/(2s)$. Both branches have the same path/lifetime law
+$(X,\zeta)$, so their mixture proves
+\eqref{fgeo:fixed-path-limit} with coefficient $cs$.
+\end{proof}
+
+\subsection{The expected weighted interval law}
+
+At $Q_\Theta=2$, let $\Pi$ be the unordered partition of $I$ into
+its two full-label classes. Within a class the endpoints and counts
+agree, and this agreement persists. On $Q_\Theta=1$, assign any
+fixed two-block partition to $\Pi$; its value will carry zero weight.
+
+Let interval zero be the initial positive-level return $R_0$
+starting at $\theta_0=\Theta$ when $S>0$, and put $R_0=0$ when
+$S=0$. Subsequent intervals $i\ge1$ are the full odd-departure
+excursions of the two-class process, with count $M_*$ and start
+times $\theta_i$. Let $\mathcal F_0$ be the information at
+$\Theta$, and let $\mathcal F_i$ be the predeparture information
+for $i\ge1$. The capacity decomposition is
+\[
+ A_I=\Theta+R_0+C_*+\sum_{i\le M_*}R_i.
+\]
+Let $\mathsf Z_0$ be $\mathcal F_0$-measurable on $\{S>0\}$, and
+let $\mathsf Z_i$ be $\mathcal F_i$-measurable on $\{M_*\ge i\}$,
+taking values in a fixed standard Borel space $\mathcal S$.
+Values on their complements may be assigned arbitrarily. Define
+the probability law on partitions and marks by
+\begin{equation}\label{fgeo:weighted-law}
+ \mathcal Q(F)=
+ \frac{\E\left[S F(\Pi,\mathsf Z_0)+
+                  \sum_{i\le M_*}F(\Pi,\mathsf Z_i)\right]}
+      {\E(S+M_*)}.
+\end{equation}
+This is an expected weighted interval measure: the initial return
+has weight $S$, and each departure has weight one. The eventual
+count $M_*$ is not a predictable mark. Corollary~\ref*{exr:renew:marks}
+applied to the constant partition mark identifies its weighted law.
+On $\{\Theta\le t<A_I\}$ the time-$t$ partition equals $\Pi$;
+the negligible tail of $\Theta$ and Theorem~\ref{part:law} therefore give:
+\[
+ \mathcal Q(\Pi=\pi_S)=\frac{\mu_I(S)}{\kappa_I}.
+\]
+Thus Boolean inversion and the excursion-weighted law describe the
+same surviving cut.
+
+Let $J_t^\star$ be the least index of a longest interval among
+$0,1,\ldots,M_*$. All these intervals are finite almost surely.
+For $i,j\in I$ and a two-block partition $\pi$, write
+$\chi_\pi(i,j)=1$ when $i$ and $j$ lie in different blocks and
+zero otherwise.
+
+\begin{theorem}[The fixed-family cut arch]\label{fgeo:arch}
+Let $(\Pi_\infty,\mathsf Z_\infty)\sim\mathcal Q$ be independent
+of $(X,\zeta)$. Conditionally on $A_I>t$,
+\begin{align}\label{fgeo:joint-limit}
+ &\left(\Pi,\mathsf Z_{J_t^\star},
+   \left\{\frac{|k_i(\lfloor tu\rfloor)-k_j(\lfloor tu\rfloor)|}
+                     {\sqrt{t/2}}\right\}_{i,j\in I,\ u\ge0},
+   \frac{A_I}t,\frac{o_{A_I}(x+d_{i_0})}t,
+   \frac{B_I}t,\frac{U_I}t\right)\notag\\
+ &\hspace{8mm}\Longrightarrow
+ \left(\Pi_\infty,\mathsf Z_\infty,
+       \{\chi_{\Pi_\infty}(i,j)X(u)\}_{i,j\in I,\ u\ge0},
+       \zeta,\frac\zeta2,\frac{3\zeta}2,\frac{3\zeta}2\right),
+\end{align}
+where $i_0$ is any fixed anchor in $I$, and $B_I,U_I$ are the
+balanced and unrestricted common ordinary clocks.
+The path topology is uniform convergence on compact time intervals,
+with linear interpolation. For standard Borel marks, testing means
+every bounded measurable partition/mark test times every bounded
+continuous test of the remaining coordinates. A compatible Polish
+mark topology also gives usual joint weak convergence.
+
+Furthermore, conditionally on $A_I>t$,
+\begin{equation}\label{fgeo:remainder}
+ \frac{\theta_{J_t^\star}}t\longrightarrow0,\qquad
+ \frac{A_I-R_{J_t^\star}}t\longrightarrow0,\qquad
+ \frac{\max_{j\ne J_t^\star}\mathcal H_j}{\sqrt t}
+                         \longrightarrow0,
+\end{equation}
+where $\mathcal H_j$ is the maximum level in interval $j$.
+In particular $R_{J_t^\star}/A_I\to1$ in conditional probability.
+The gap matrix in \eqref{fgeo:joint-limit} consists of absolute
+count differences; no signed orientation law is asserted.
+\end{theorem}
+
+\begin{proof}
+We apply Lemma~\ref{geo:marked-renewal} to the intervals just defined,
+with weights $w_0=S$ and $w_i=1$ for $i\ge1$. The mark is
+$(\Pi,\mathsf Z_i)$, known at each actual entry. Proposition
+\ref{fgeo:fixed-path} gives the interval-zero path/lifetime law
+pointwise at each realized state, with coefficient $cS$ and envelope
+$CS/\sqrt t$ from Lemma~\ref*{exr:pair:fixed-return}. Proposition
+\ref{geo:one-excursion} gives the later departure law with coefficient
+$c$ and its universal envelope. Fresh suffixes give the whole-interval
+conditional law \eqref{geo:whole-markov}, also for interval zero.
+Every realized entrance level and offset is fixed before $t$ tends
+to infinity; no onset uniform in those random states is used.
+
+The first-moment hypotheses are exactly \eqref{fgeo:inputs}.
+The residual duration is $\Theta+C_*$: the prefix has negligible
+square-root tail and the coast has finite mean. The residual path
+height is at most $G_\Theta$, paid by \eqref{fgeo:pre-tail}.
+The scale in the lemma is $a\sqrt t$ with $a=1/\sqrt2$. For heights, gambler's ruin gives the initial envelope
+$S/\lfloor h\rfloor$ above its starting level and the later departure
+envelope $1/\lfloor h\rfloor$. All heights and lengths are finite
+almost surely. Thus the lemma supplies the expected weighted law
+\eqref{fgeo:weighted-law}, its independence from the selected
+path/lifetime $(X,\zeta)$, and all three remainders
+\eqref{fgeo:remainder}. The initial integrable weight is $S$; the
+later charge count is $M_*$. No moment of $SM_*$, $S^2$, or $M_*^2$
+is required. This is the same application as the scalar capacity,
+now retaining the entry marks and the path instead of testing by one.
+
+After $\Theta$, count differences within either block are zero;
+between blocks every absolute count gap equals the same
+canonical nonnegative level. Before $\Theta$,
+\eqref{fgeo:pre-tail} removes all count spread after scaling.
+Outside the selected interval, the height remainder removes
+the remaining levels; coasts have level zero.
+The selected start divided by $t$ vanishes, and its tight path has
+a continuous limit, so its compact-interval modulus of continuity
+pays the horizontal shift. Replacing $R_{J_t^\star}/t$ by $A_I/t$
+is justified by the duration remainder. These observations transfer
+the selected interval limit to the global absolute gap matrix.
+
+Finally the exact family clock identity in the proof of
+Theorem~\ref{family:capacity} is
+\[
+ B_I=A_I+o_{A_I}(x+d_{i_0})-1,\qquad U_I=B_I
+                      \quad\hbox{almost surely}.
+\]
+The original-anchor next parity is conditionally fair in the common
+filtration. The stopped Hoeffding estimate of
+Lemma~\ref*{exr:ordinary:concentration} therefore applies to $A_I$,
+without independence from $A_I$. It gives
+$o_{A_I}(x+d_{i_0})/A_I\to1/2$ under $A_I>t$.
+Conditional tightness of $A_I/t$ then gives
+$(o_{A_I}(x+d_{i_0})-A_I/2)/t\to0$.
+These identities supply all remaining coordinates jointly.
+The lifetime is the same $\zeta$ as in the arch; it is not
+independent of that path.
+\end{proof}
+
+% ---- geometry/integer-path ----
+\section{Logarithmic separation of adjacent integer trajectories}
+\label{intgeo:section}
+
+The path law of Section~\ref{geo:section} has an interpretation in the
+actual magnitudes of positive integer trajectories. The transfer uses
+the exact binary cylinders, with their counts restricted to the surviving
+classes, and a deterministic affine formula for each original root.
+
+Let $N$ tend to infinity through positive integers and choose integers
+$t=t(N)$ with
+\begin{equation}\label{intgeo:regime}
+ t\longrightarrow\infty,\qquad t=o(\log_2 N).
+\end{equation}
+Write $\PP_N$ for uniform sampling of $n\in[N,2N)\cap\Z$. For its
+actual adjacent pair define
+\begin{equation}\label{intgeo:absorption}
+ A(n)=\inf\{h\ge0:T^h(n)=T^h(n+1),\ o_h(n)=o_h(n+1)\},
+\end{equation}
+allowing $A(n)=\infty$. Here $T$ is the shortcut map and $o_h(x)$ counts
+the odd branches of the original root $x$ through shortcut height $h$.
+Define $Y_{N,t}$ by linear interpolation of the vertices
+\begin{equation}\label{intgeo:log-path}
+ Y_{N,t}(h/t)=
+ \frac{\left|\log\bigl(T^h(n+1)/T^h(n)\bigr)\right|}
+      {\log3\,\sqrt{t/2}},\qquad h\ge0,
+\end{equation}
+using natural logarithms. Every iterate in this formula is a positive
+integer. The absolute values are taken at the vertices before interpolation.
+
+Let $(X,\zeta)$ be the process and lifetime of
+\eqref{geo:limit-process}: $X$ is standard Brownian meander on $[0,1]$,
+continued by an independent standard Brownian motion from $X(1)$ until
+its first zero at time $\zeta$, and then frozen at zero. Paths are given
+the topology of uniform convergence on compact time intervals; lifetimes
+take values in $[0,\infty]$.
+
+\begin{theorem}[Conditional integer separation]\label{intgeo:theorem}
+Under \eqref{intgeo:regime},
+\begin{equation}\label{intgeo:joint-limit}
+ \left(Y_{N,t},\frac{A(n)}t\right)\ \bigg|\ A(n)>t
+                   \Longrightarrow (X,\zeta).
+\end{equation}
+The limiting lifetime is finite. The integer lifetimes are asymptotically
+tight away from infinity, and
+\begin{equation}\label{intgeo:lifetime-tail}
+ \PP_N(A(n)>yt\mid A(n)>t)\longrightarrow y^{-1/2}
+                      \quad(y\ge1),\qquad
+ \PP_N(A(n)=\infty\mid A(n)>t)\longrightarrow0.
+\end{equation}
+In particular,
+\begin{equation}\label{intgeo:rayleigh}
+ \frac{\left|\log\bigl(T^t(n+1)/T^t(n)\bigr)\right|}
+      {\log3\,\sqrt{t/2}}\ \bigg|\ A(n)>t
+                   \Longrightarrow\mathrm{Rayleigh}(1).
+\end{equation}
+
+Let $B(n)$ and $U(n)$ denote the first balanced and first unrestricted
+ordinary meeting times, respectively. On finite absorption put
+$O(n)=o_{A(n)}(n)=o_{A(n)}(n+1)$, and assign $O(n)=0$ when
+$A(n)=\infty$. Jointly with \eqref{intgeo:joint-limit},
+\begin{equation}\label{intgeo:ordinary-limit}
+ \left(\frac{O(n)}t,\frac{B(n)}t,\frac{U(n)}t\right)
+        \ \bigg|\ A(n)>t
+ \Longrightarrow\left(\frac\zeta2,\frac{3\zeta}2,
+                                      \frac{3\zeta}2\right).
+\end{equation}
+Moreover,
+\begin{equation}\label{intgeo:before-one}
+ \PP_N\left(
+   B(n)<\infty,\ C^j(n)>1,\ C^j(n+1)>1\ (0\le j\le B(n))
+                  \ \bigm|\ A(n)>t\right)\longrightarrow1,
+\end{equation}
+where $C$ is the ordinary Collatz map.
+\end{theorem}
+
+The process and lifetime in \eqref{intgeo:joint-limit} have the joint law
+of their common Brownian construction. In particular the lifetime is
+not independent of the meander. The statement concerns simultaneous
+shortcut iterates in \eqref{intgeo:log-path}; it makes no signed-path
+assertion or claim for a growing initial difference.
+
+\subsection{Selected cylinders preserve conditional laws}
+
+The following estimate pays the conditioning on the rare event $A>t$.
+Let $\PP$ denote the canonical adjacent Haar law and write
+$p_t=\PP(A>t)>0$.
+
+\begin{lemma}[Conditional cylinder comparison]\label{intgeo:cylinders}
+Fix integers $H\ge t$ and suppose $\delta=2^H/N<1$.
+The conditional laws of the length-$H$ canonical labelled word under
+$\PP_N(\,\cdot\mid A(n)>t)$ and
+$\PP(\,\cdot\mid A>t)$ have total variation distance at most
+\begin{equation}\label{intgeo:conditional-tv}
+ \frac{2\delta}{1-\delta},
+\end{equation}
+where total variation is $\sup_D|\mu(D)-\nu(D)|$. Their selected
+probabilities satisfy
+\begin{equation}\label{intgeo:relative-count}
+ |\PP_N(A(n)>t)-p_t|\le\delta p_t.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $q=2^H$. The exact word--residue bijection of
+Lemma~\ref*{exr:pair:cylinders}, including common-base labels after
+absorption, identifies the selected event with a set $S$ of $qp_t$
+classes modulo $q$. The dictionary is Lemma~\ref*{exr:pair:dictionary}.
+Each class has $c_r=N/q+e_r$ representatives in $[N,2N)$, $|e_r|\le1$.
+Thus its relative density is $qc_r/N=1+\varepsilon_r$ with
+$|\varepsilon_r|\le\delta$. With
+$\bar\varepsilon_S=|S|^{-1}\sum_{r\in S}\varepsilon_r$,
+\begin{equation}\label{intgeo:selected-denominator}
+ \PP_N(A(n)>t)=p_t(1+\bar\varepsilon_S),\qquad
+ |\bar\varepsilon_S|\le\delta,
+\end{equation}
+proving \eqref{intgeo:relative-count}. Relative to uniform Haar sampling
+on $S$, the conditional integer density is
+\begin{equation}\label{intgeo:ratio-payment}
+ \frac{1+\varepsilon_r}{1+\bar\varepsilon_S},\qquad
+ \left|\frac{1+\varepsilon_r}{1+\bar\varepsilon_S}-1\right|
+          \le\frac{2\delta}{1-\delta}.
+\end{equation}
+Integrating on any selected word event gives
+\eqref{intgeo:conditional-tv}. Every deterministic joint observable of
+this word inherits the same bound. A bounded signed test has expectation
+error at most twice this total variation bound times its supremum norm.
+The selection proportion $p_t$ cancels before the comparison; this
+retains the rare-event normalizer without a $\sqrt t$ loss.
+\end{proof}
+
+Both numerator and normalizer errors in this proof are proportional to
+$p_t$, because there are $2^H p_t$ selected fine classes. There is no
+additional factor $\sqrt t$ in \eqref{intgeo:conditional-tv}. For each
+fixed $L$, choosing $H=\max(t,\lceil Lt\rceil)$ gives
+$2^H/N\to0$ under \eqref{intgeo:regime}.
+
+\subsection{The affine formula controls actual logarithmic values}
+
+For each positive root $x$, let
+$\epsilon_h(x)=T^h(x)\bmod2$. The shortcut definition gives the exact
+root-specific affine formula
+\begin{equation}\label{intgeo:affine}
+ T^h(x)=\frac{3^{o_h(x)}x+\mathcal B_h(x)}{2^h},\qquad
+ \mathcal B_0(x)=0,\qquad
+ \mathcal B_{h+1}(x)=3^{\epsilon_h(x)}\mathcal B_h(x)
+                                  +\epsilon_h(x)2^h.
+\end{equation}
+Indeed an even branch divides the numerator by the new denominator;
+an odd branch multiplies the previous numerator by three and adds $2^h$.
+Normalize its additive term by
+$b_h(x)=\mathcal B_h(x)/3^{o_h(x)}$. Its recurrence is
+\begin{equation}\label{intgeo:affine-normalized}
+ b_{h+1}(x)=b_h(x)+\frac{\epsilon_h(x)2^h}{3^{o_{h+1}(x)}},
+ \qquad
+ b_h(x)=\sum_{r<h}\frac{\epsilon_r(x)2^r}{3^{o_{r+1}(x)}}.
+\end{equation}
+Whenever $\epsilon_r(x)=1$ the denominator is at least three, so
+\begin{equation}\label{intgeo:affine-bound}
+ 0\le b_h(x)\le\frac{2^h-1}{3}.
+\end{equation}
+The additive terms for the two roots are retained separately.
+
+The common denominator $2^h$ in \eqref{intgeo:affine} cancels in the
+ratio, giving
+\begin{equation}\label{intgeo:log-dictionary}
+ \log\frac{T^h(n+1)}{T^h(n)}
+  =[o_h(n+1)-o_h(n)]\log3
+     +\log\frac{n+1+b_h(n+1)}{n+b_h(n)}.
+\end{equation}
+The last term equals
+\[
+ \log(1+1/n)+\log\left(1+\frac{b_h(n+1)}{n+1}\right)
+                    -\log\left(1+\frac{b_h(n)}n\right).
+\]
+By \eqref{intgeo:affine-bound}, its last two logarithms both lie in
+$[0,\log(1+(2^h-1)/(3n))]$. Thus, uniformly for $n\ge N$ and
+$0\le h\le H$,
+\begin{equation}\label{intgeo:log-error}
+ \left|\log\frac{T^h(n+1)}{T^h(n)}
+           -[o_h(n+1)-o_h(n)]\log3\right|
+       \le\frac1N+\frac{2^H-1}{3N}=\frac{2^H+2}{3N}.
+\end{equation}
+The exact signed-level dictionary gives
+$s_h(n)=|o_h(n+1)-o_h(n)|$. Using $||a|-|b||\le|a-b|$ in
+\eqref{intgeo:log-error}, we obtain the deterministic bound
+\begin{equation}\label{intgeo:path-error}
+ \max_{h\le H}\left|Y_{N,t}(h/t)-\frac{s_h(n)}{\sqrt{t/2}}\right|
+      \le\frac{2^H+2}{3N\log3\,\sqrt{t/2}}.
+\end{equation}
+Linear interpolation preserves this maximum bound between the vertices.
+At $h=0$ it pays the initial ratio $1+1/n$, while the initial level is
+zero. At absorption both paths become exactly zero and remain so.
+This uniform error is deterministic, hence incurs no loss under the
+survival conditioning.
+
+\subsection{Joint transfer and removal of the lifetime cap}
+
+\begin{proof}[Proof of Theorem~\ref{intgeo:theorem}]
+Fix a path horizon $L>0$ and lifetime cap $J\ge1$, and put
+\[
+ H=\max(t,\lceil Lt\rceil,\lceil Jt\rceil),\qquad
+ A_J(n)=\min(A(n),\lceil Jt\rceil).
+\]
+The one length-$H$ canonical word determines the level path through $Lt$
+and $A_J(n)$. It also determines $O(n)$ whenever absorption occurs by
+the cap. The exact first ordinary-clock dictionary in
+Lemma~\ref*{exr:ordinary:exactclock} and
+Theorem~\ref*{exr:ordinary:tail} gives, on finite absorption,
+\begin{equation}\label{intgeo:ordinary-dictionary}
+ B(n)=A(n)+O(n)-1,\qquad U(n)=B(n),\qquad B(n)\le2A(n)-1.
+\end{equation}
+Consequently the same word determines all three ordinary coordinates on
+$\{A(n)\le\lceil Jt\rceil\}$. Assign them zero outside this event and
+write $\widehat O_J,\widehat B_J,\widehat U_J$ for these capped
+observables. No conclusion about eventual absorption or $U(n)$ is
+used beyond the cap.
+
+Apply Lemma~\ref{intgeo:cylinders} once to this complete joint word
+observable. Under \eqref{intgeo:regime}, $2^H/N\to0$, so its conditional
+integer law differs from its conditional Haar law by a vanishing total
+variation error. Theorem~\ref{geo:arch} gives
+\begin{align}\label{intgeo:capped-limit}
+ &\left(\left\{\frac{s_{\lfloor tu\rfloor}(n)}{\sqrt{t/2}}
+                                \right\}_{0\le u\le L},
+   \frac{A_J(n)}t,\frac{\widehat O_J}t,
+            \frac{\widehat B_J}t,\frac{\widehat U_J}t\right)
+                      \ \bigg|\ A(n)>t\notag\\
+ &\hspace{8mm}\Longrightarrow
+ \left(X|_{[0,L]},\min(\zeta,J),
+    \frac\zeta2\one_{\{\zeta\le J\}},
+    \frac{3\zeta}2\one_{\{\zeta\le J\}},
+    \frac{3\zeta}2\one_{\{\zeta\le J\}}\right).
+\end{align}
+The cap changes by at most $1/t$ under rounding. The indicator cutoff
+also obeys the continuous mapping theorem because $\zeta$ has no atom
+at $J$, by \eqref{geo:pareto-rayleigh}. Equation~\eqref{intgeo:path-error}
+replaces the level path by the actual logarithmic path with a
+deterministic uniform error tending to zero under the same conditioning.
+
+The very same comparison controls the discarded event: for each fixed
+$J\ge1$, select the prefix of length $\lceil Jt\rceil$ to obtain
+\begin{equation}\label{intgeo:cap-tail}
+ \PP_N(A(n)>\lceil Jt\rceil\mid A(n)>t)
+      =\frac{\PP(A>\lceil Jt\rceil)}{p_t}+o(1)
+      \longrightarrow J^{-1/2}.
+\end{equation}
+The Haar ratio comes from the scalar absorption tail
+\textup{(\ref*{exr:eq:assembly-lower})}; floor and ceiling give the same limit.
+In particular
+\begin{equation}\label{intgeo:tightness}
+ \lim_{J\to\infty}\limsup_{N\to\infty}
+    \PP_N(A(n)/t>J\mid A(n)>t)=0.
+\end{equation}
+For any bounded continuous test of the entire joint vector on $[0,L]$,
+capping changes its conditional expectation by at most $2\|F\|_\infty$
+times the probability in \eqref{intgeo:cap-tail}; the corresponding
+limiting error is at most $2\|F\|_\infty J^{-1/2}$. Apply
+\eqref{intgeo:capped-limit} and then let $J\to\infty$ after
+$N\to\infty$. This proves the joint path, full lifetime, and ordinary
+limits on every fixed path horizon. Since
+$\{A(n)=\infty\}\subseteq\{A(n)>Jt\}$ for every fixed $J$, it also
+proves the vanishing conditional mass at infinity. The arbitrary
+assigned ordinary values on that event are therefore immaterial.
+
+To obtain locally uniform path convergence, use
+\[
+ d(f,g)=\sum_{r\ge1}2^{-r}
+           \min\left(1,\sup_{0\le u\le r}|f(u)-g(u)|\right).
+\]
+Tightness of each integer-horizon restriction supplies compact
+restrictions with summably small exceptional probabilities; diagonal
+Arzel\`a--Ascoli gives tightness in this metric. Their consistent joint
+limits identify $(X,\zeta,\zeta/2,3\zeta/2,3\zeta/2)$. This proves
+\eqref{intgeo:joint-limit} and \eqref{intgeo:ordinary-limit}.
+Equation~\eqref{intgeo:cap-tail} gives \eqref{intgeo:lifetime-tail};
+evaluation at $u=1$ and \eqref{geo:pareto-rayleigh} give the Rayleigh law.
+
+Finally the same finite cap pays the before-one assertion. Every
+positive shortcut branch satisfies $T(x)\ge x/2$. On
+$\{A(n)\le\lceil Jt\rceil\}$, both shortcut prefixes have values
+at least $N/2^{\lceil Jt\rceil}\to\infty$. For the ordinary prefixes,
+$C^j(x)\ge x/2^{H(x,j)}$, where $H(x,j)$ counts halving steps.
+The exact first-clock identity gives
+$H(n,B(n))=H(n+1,B(n))=A(n)-1$. Since halving counts are
+nondecreasing, every ordinary value through $B(n)$ is at least
+$N/2^{\lceil Jt\rceil-1}\to\infty$. Thus both prefixes stay above
+one for all sufficiently large $N$ on this capped event. Its conditional
+complement has limiting probability $J^{-1/2}$ by
+\eqref{intgeo:cap-tail}. Let $J\to\infty$ after $N\to\infty$ to
+prove \eqref{intgeo:before-one}.
+\end{proof}
+
+\begin{remark}[The horizon restriction]\label{intgeo:scope}
+The selected-cylinder adapter on a fixed horizon $Lt$ requires
+$2^{Lt}/N\to0$. Condition \eqref{intgeo:regime} supplies every fixed
+$L$, including the longer fixed caps used to control the eventual
+merger. If $t\sim c\log_2 N$ with $c>0$, this adapter only supplies
+horizons with $Lc<1$; it does not give the full locally uniform path
+and lifetime law there. The theorem retains possible exceptional
+integers, and its conditional before-one conclusion is asymptotic.
+\end{remark}
+
+\begin{corollary}[Compact horizons at logarithmic scale]
+\label{intgeo:compact-log}
+Let $t=t(N)\to\infty$ and fix $L>0$, $J\ge1$. If
+\begin{equation}\label{intgeo:compact-regime}
+ H_N=\max(t,\lceil Lt\rceil,\lceil Jt\rceil),\qquad
+ 2^{H_N}/N\longrightarrow0,
+\end{equation}
+then for uniform $n\in[N,2N)\cap\Z$,
+\[
+ \left(Y_{N,t}|_{[0,L]},\min\left(\frac{A(n)}t,J\right)\right)
+       \ \bigg|\ A(n)>t
+ \Longrightarrow (X|_{[0,L]},\min(\zeta,J)).
+\]
+For every fixed $y\ge1$ with $2^{\lceil yt\rceil}/N\to0$,
+\[
+ \PP_N(A(n)>yt\mid A(n)>t)\longrightarrow y^{-1/2}.
+\]
+In particular, if $t\sim c\log_2N$ with $0<c<1$, the path conclusion
+holds whenever $c\max(1,L,J)<1$; at $L=1$ the endpoint separation
+has the Rayleigh law of \eqref{intgeo:rayleigh}.
+\end{corollary}
+\begin{proof}
+The level path and capped lifetime are functions of the one length-$H_N$
+word. Lemma~\ref{intgeo:cylinders} compares its conditional integer and
+Haar laws with error tending to zero. The deterministic bound
+\eqref{intgeo:path-error} replaces the level by the actual logarithmic
+path, and Theorem~\ref{geo:arch} gives the joint capped limit. Rounding
+the cap costs at most $1/t$. For the tail assertion use the same selected
+word comparison at height $\lceil yt\rceil$ and the exact Haar tail
+ratio; floor and ceiling give the same limit. These steps use only the
+accessible fixed horizons, with no removal of the lifetime cap.
+\end{proof}
+
+This compact-horizon statement gives no full lifetime tightness or vanishing
+conditional mass at infinity when $t$ is a positive multiple of $\log_2N$.
+The full lifetime and locally uniform path assertions of
+Theorem~\ref{intgeo:theorem} retain their sublogarithmic regime.
+
+% ---- geometry/offsets ----
+\section{Sharp uniformity for moving offsets}\label{growth:section}
+
+We retain the exact-laws paper's canonical pair, physical shortcut clock
+$A$, and count $M$ of all level-zero departures, including departures
+inside compact trial words. Write $\phi_t(d)=\PP_d(R>t)$ and
+$c=2/\sqrt\pi$. We use the exact paper's uniform domination
+$\phi_x(d)\le\min(1,C_0/\sqrt x)$ and
+$\E_d(R\wedge x)\le2C_0\sqrt x$, with $C_0=30$
+(Corollary~\ref*{exr:clk:domination}). An excursion length $R$ includes its departure
+and terminal return step, and excludes the following coast.
+
+\subsection{The uniform one-excursion input}
+
+The fixed-offset excursion theorem in the exact-laws paper does not by
+itself give a uniform onset. Its uniform expected-occupation theorem does
+supply the missing input. We give the transfer explicitly, using that
+paper's capped bias $\psi_k$, Ces\`aro observer $F_{k,L}$, and Haar mean
+$H_{k,L}$ from \textup{(\ref*{exr:clk:psi})} and \textup{(\ref*{exr:clk:cesaro})}.
+Set $T=(K+1)/2$, $V=T-1$, and $B=k+1$, where $K$ is the excursion's
+simple-walk direction count; write $Z_v=(2J_v+1,D_v)$ for its actual
+odd-level odd-offset epochs. If $\beta$ is any first-epoch law on odd
+offsets in $\Ztwo$ at $J_0=0$, then
+\[
+ a_m=\E_\beta(T\wedge m)=2m\binom{2m}{m}4^{-m},\qquad
+ \mu_{m,\beta}=a_m^{-1}\E_\beta\sum_{v<T\wedge m}\delta_{(J_v,D_v)}.
+\]
+The normalizer is independent of $\beta$, tends to infinity, and is at most
+$2\sqrt m$. The law arising after a departure's initial holding is an
+allowed $\beta$; future bits are fresh at that stopping time.
+
+\begin{lemma}[Uniform occupation bias]\label{growth:uniformbias}
+For each fixed $k\ge3$ and $L\ge1$, with
+\[
+ h_{k,L}(J,D)=\one_{\{J>2L\}}
+       (|F_{k,L}(2J+1,D)|-H_{k,L}(2J+1)),
+\]
+we have $e_m(k,L):=\sup_\beta|\mu_{m,\beta}h_{k,L}|\to0$.
+Consequently, with
+\[
+ b_{k,L}=B\sqrt{\frac{2(\lceil(k+3)/2\rceil+1)}{L+1}},
+\]
+\begin{equation}\label{growth:uniformprefix}
+ \sup_\beta\E_\beta S_L(m)
+ \le a_m[b_{k,L}+e_m(k,L)]+B,
+ \quad S_L(x)=\sum_{0\le u\le\min(V,x)}
+                     \one_{\{J_u>2L\}}|F_{k,L}(Z_u)|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The observer need not be continuous, so the fixed-test occupation theorem
+cannot be applied to it directly. Fix $r$ with $2^r>4L+3$, and truncate
+its raw observing time at $H$, as in the exact paper's typicality proof.
+The centered truncation is a fixed joint cylinder at precision $H+k+3$.
+Corollary~\ref*{exr:occ:fc} makes its expectation tend to zero uniformly
+in $\beta$. The finite ordinary-level exceptions have cost
+$O_{k,L,H}(1/a_m)$, uniformly, by Lemma~\ref*{exr:occ:green}.
+
+The deleted corridor
+$\mathcal B_{r,L}=\{J:\operatorname{dist}(J,2^r\Z)\le2L+1\}$
+has $4L+3$ residues modulo $2^r$; its mass is
+$(4L+3)/2^r+o_m(1)$ uniformly by Lemma~\ref*{exr:occ:level-haar}.
+Off this corridor the next $2L$ epoch intervals have expected raw length
+at most $2L(r+7)$, uniformly in the offset, by
+\textup{(\ref*{exr:clk:raw-cap})}. Truncating both observer and Haar mean therefore
+costs at most $4BL(r+7)/H$. The corridor costs at most twice $B$ times
+its mass. Thus
+\[
+ \limsup_m\sup_\beta|\mu_{m,\beta}h_{k,L}|
+ \le \frac{4BL(r+7)}H+\frac{2B(4L+3)}{2^r}.
+\]
+Take $m\to\infty$ first at fixed $k,L,r,H$, then $H\to\infty$, and
+then $r\to\infty$. This proves the asserted uniform error.
+Lemma~\ref*{exr:clk:haar-bias} gives
+$\mu_{m,\beta}[\one_{\{J>2L\}}|F_{k,L}|]\le b_{k,L}+e_m(k,L)$.
+The inclusive prefix has at most one extra summand of size $B$; this proves
+\eqref{growth:uniformprefix} without changing the denominator.
+\end{proof}
+
+\begin{theorem}[Uniform physical excursion tail]\label{growth:uniformtail}
+For odd integer departure offsets,
+\begin{equation}\label{growth:uniforminput}
+ e(t):=\sup_{d\in\Z\ \mathrm{odd}}
+           |\sqrt t\,\phi_t(d)-c|\longrightarrow0.
+\end{equation}
+The onset is qualitative and independent of the departure law. In
+particular, the same error bound holds after mixing over any odd-integer
+law selected before the future canonical bits.
+\end{theorem}
+\begin{proof}
+Put $e_n^*(k,L)=\sup_{m\ge n}e_m(k,L)$, which tends to zero. On
+$2^in\le V<2^{i+1}n$, use monotonicity of $S_L$, Markov's inequality,
+and \eqref{growth:uniformprefix}. Summing the dyadic blocks yields
+\begin{equation}\label{growth:uniformdyadic}
+ \sup_\beta\PP_\beta(V\ge n,S_L(V)>\delta T)
+ \le\frac{G[b_{k,L}+e_n^*(k,L)]}{\delta\sqrt n}
+       +\frac{2B}{\delta n},
+ \qquad G=4(1+\sqrt2).
+\end{equation}
+This is the only offset-dependent onset in the exact paper's clock
+argument, now made uniform.
+
+For clarity, its remaining clock payments retain uniform constants.
+The decomposition \textup{(\ref*{exr:clk:decomposition})} includes the initial odd
+holding and the last zero even holding. Odd-holding increments have
+variance two; even-holding second moments are bounded by
+$C(1+\log(v+2))^2$, since $J_v\le v$. The cap-tail and finite-level
+correctors in Lemma~\ref*{exr:clk:level-corrector} depend only on this
+killed level walk, with cap mean $a_k=(k+2)2^{3-k}$. The visit count at
+zero has a geometric tail. Finally, the bounded Ces\`aro corrector
+\textup{(\ref*{exr:clk:corrector-prefix})} has increments bounded by $4LB$ and
+terminal value zero. These bounds and \textup{(\ref*{exr:clk:doob})} give one
+constant $C_{k,L,\varepsilon}$, independent of the starting offset, such
+that all those exceptions on $V\ge n$ have probability at most
+$C_{k,L,\varepsilon}(1+\log n)^4/n$. Off them, and off
+$S_L(V)>\varepsilon T$, the exact clock bookkeeping is
+\[
+ |R-2(K+1)|\le(7\varepsilon+a_k)T+2LB.
+\]
+Choose $\varepsilon<q/10$, then $k$ with $a_k\le\varepsilon$. For each
+fixed $L$, the deterministic endpoint payment $2LB\le\varepsilon T$
+holds on $V\ge n$ for all sufficiently large $n$, independently of $d$.
+Equation~\eqref{growth:uniformdyadic} gives limiting
+$\sqrt n$-error at most $Gb_{k,L}/\varepsilon$. Let $n\to\infty$ first,
+then $L\to\infty$. Since $V=(K-1)/2$, we obtain
+\begin{equation}\label{growth:uniformclock}
+ \sqrt n\sup_{d\ \mathrm{odd}}
+ \PP_d(|R-2(K+1)|>qK,K>n)\longrightarrow0.
+\end{equation}
+
+The small-excursion bound of Lemma~\ref*{exr:clk:small} is uniform, so
+$\sup_d\PP_d(R>t,K\le\eta t)\le C\sqrt\eta/\sqrt t$.
+For $0<q<1$ and $0<\eta<1/(2+q)$, off the error in
+\eqref{growth:uniformclock}, the large-$K$ clock lies between
+$(2-q)(K+1)$ and $(2+q)(K+1)$. The walk law
+\textup{(\ref*{exr:clk:walk-tail})} is independent of $d$, and hence
+\[
+ \liminf_t\inf_d\sqrt t\,\phi_t(d)\ge\sqrt{2(2-q)/\pi},\qquad
+ \limsup_t\sup_d\sqrt t\,\phi_t(d)
+       \le\sqrt{2(2+q)/\pi}+C\sqrt\eta.
+\]
+Take $t\to\infty$ at fixed $q,\eta$, then $\eta\downarrow0$ and
+$q\downarrow0$. This proves \eqref{growth:uniforminput}; integration
+gives the stated mixture bound. Neither the test precision nor any clock
+truncation grows with the occupation cutoff.
+\end{proof}
+
+\subsection{A physical burn and the moving-law tail}
+
+The two-large-excursion payment below charges each later departure only
+once. Thus a uniformly bounded second moment after the burn suffices;
+exponential departure moments are unnecessary.
+
+\begin{lemma}[A short physical burn]\label{growth:burn}
+Fix $\alpha\in(0,1)$ and an initial integer level-zero law with
+$W=\E(1+|D|^\alpha)<\infty$. There is a deterministic
+$n=O_\alpha(1+\log W)$ such that, if $Q$ counts all departures starting
+at times at least $n$ and $C^+$ counts all coast steps at times at least
+$n$, then
+\[
+ \E Q^2\le B_\alpha,\qquad \E C^+\le B'_\alpha,
+ \qquad C_{\mathrm{coast}}\le n+C^+.
+\]
+The constants are independent of the initial law.
+\end{lemma}
+\begin{proof}
+First, the reward bound of Lemma~\ref*{exr:pair:rewards} gives, from every
+integer level-zero offset $u$, a second-moment bound
+\begin{equation}\label{growth:secondmoment}
+ \E_u M^2\le B_2(1+|u|^\alpha).
+\end{equation}
+Indeed, at the raw return $\Delta_i$ of departure $i$, that reward bound
+gives conditional expected future count at most $B_*(1+|\Delta_i|^\alpha)$.
+Tonelli and $M^2=\sum_{i\le M}(1+2(M-i))$ bound $\E M^2$ by
+$(1+2B_*)\E M+2B_*\E\sum_{i\le M}|\Delta_i|^\alpha$, which is at most
+a constant times $1+|u|^\alpha$. This applies to all departures, including
+trial-word departures, and also to a random $u$ by integration.
+
+For $z=D/3^s$, the six normalized-offset rows give
+\[
+ \E[|z_{j+1}|^\alpha\mid\mathcal F_j]
+ \le\chi_\alpha|z_j|^\alpha+B,
+ \qquad \chi_\alpha=\tfrac12(2^{-\alpha}+(3/2)^\alpha)<1.
+\]
+At positive levels the coefficient magnitudes are $1/2,3/2$ and source
+terms have magnitude at most $1/2$; odd level-zero departures have both
+coefficient magnitudes $1/2$, and even coasts have no source. Set
+$n=\lceil\log W/|\log\chi_\alpha|\rceil+1$; iteration bounds
+$\E|z_n|^\alpha$ uniformly.
+
+If the level at $n$ is zero, apply \eqref{growth:secondmoment} and the
+reward bound directly. Otherwise finish the straddling excursion: it
+creates no further departure or coast before its raw return $U$.
+With the fixed $r\in(0,1)$ of \textup{(\ref*{exr:pair:driftconstants})},
+Lemma~\ref*{exr:pair:returnmoments} gives
+\[
+ \E[|U|^\alpha\mid\mathcal F_n]
+ \le r^s|z_n|^\alpha+b_\infty\le|z_n|^\alpha+b_\infty.
+\]
+Apply the same boundary bounds at this actual return, including its
+following coast. Integration proves the bounds on $Q$ and $C^+$.
+A straddling excursion's departure precedes $n$ and is not recounted.
+There are at most $n$ earlier coast steps, proving the pathwise inequality.
+\end{proof}
+
+\begin{theorem}[Moving-law total absorption]\label{growth:movinglaw}
+Fix $\alpha\in(0,1)$. At each horizon $t$, choose an initial law $\nu_t$
+on nonzero signed integers before the future canonical bits. Let
+\[
+ W_t=\int(1+|d|^\alpha)\,d\nu_t(d)<\infty,
+ \qquad \log W_t=o(t).
+\]
+For its physical shortcut absorption time $A_t$ and all-departure count
+$M_t$,
+\[
+ \frac{\sqrt t\,\PP(A_t>t)}{\E M_t}\longrightarrow\frac2{\sqrt\pi}.
+\]
+The limit is uniform over all such laws with
+$\log W_t\le L(t)$ for any fixed envelope $L(t)=o(t)$.
+\end{theorem}
+For a law with positive mass off zero, its normalized ratio equals that
+of its conditional law on the nonzero offsets. The theorem applies only
+if that conditional law satisfies the stated log-moment hypothesis; the
+unconditional moment alone is insufficient.
+\begin{proof}
+Write $m=\E M_t\ge1$, $c=2/\sqrt\pi$ and use
+Lemma~\ref{growth:burn}. Its burn length satisfies $n=o(t)$, and its
+postburn departure count $Q$ has uniformly bounded second moment.
+The postburn coast count $C^+$ has uniformly bounded mean.
+For large $t$, the full-coast event satisfies
+$\PP(C_{\mathrm{coast}}>t/2)\le4\E C^+/t$.
+The uniform excursion tail and truncated mean, conditioned at each
+actual departure, give
+\[
+ \PP\left(\sum_{i\le M_t}R_i>t/2\right)\le B_0m/\sqrt t.
+\]
+Indeed, separate a length above $t/2$, then apply Markov to the
+truncated sum. Thus, enlarging a uniform constant,
+\begin{equation}\label{growth:preliminarytail}
+ \PP(A_t>t)\le B_1m/\sqrt t.
+\end{equation}
+
+Retain the actual departure starts $\theta_i$ and predeparture histories
+of the exact paper's renewal proof. Their conditional excursion identity
+\textup{(\ref*{exr:eq:departure-conditioning})} remains valid. The disjoint
+chronological events used there give
+\[
+ \sqrt t\,\PP(A_t>t)
+ \ge(c-e(t))\E\sum_{i\le M_t}\one_{\{\theta_i\le t\}}.
+\]
+Since $n<t$, every late departure is postburn. The number of late
+departures is at most $Q\one_{\{A_t>t\}}$. Cauchy--Schwarz and
+\eqref{growth:preliminarytail} therefore give
+\[
+ \frac1m\E\sum_{i\le M_t}\one_{\{\theta_i>t\}}
+ \le\frac{\sqrt{\E Q^2\,\PP(A_t>t)}}m
+ \le\frac{B_2}{\sqrt m\,t^{1/4}}=o(1).
+\]
+This proves the lower limit $c$ while explicitly paying the initial coast.
+
+For the upper bound, fix $\varepsilon,\varepsilon'\in(0,1)$, put
+$z=(1-\varepsilon')t$ and $\delta=\varepsilon^4$. Since $n=o(t)$,
+the coast event has probability at most $2\E C^+/(\varepsilon't)$
+for all sufficiently large $t$.
+The deterministic split of the exact paper's renewal proof then applies.
+The single-large-excursion event has probability at most
+\[
+ \frac{m[c+e((1-\varepsilon)z)]}{\sqrt{(1-\varepsilon)z}}.
+\]
+For two lengths greater than $x=\delta z$, eventually $n<x$.
+At most one such length can start before $n$: its excursion lasts beyond
+$n$ and prevents any later preburn departure. Therefore every pair's
+later departure is postburn. Put $p=C_0/\sqrt x$ and
+$H=\{\max_{i\le M_t}R_i>x\}$. At departure $j$, the event that
+an earlier completed length exceeds $x$, and $\theta_j\ge n$, are known.
+Charge this later departure once, regardless of how many earlier lengths
+exceed $x$.
+Conditioning at that actual departure gives
+\begin{align*}
+ \PP(\text{two lengths}>x)
+ &\le p\E\sum_{j\le M_t}\one_{\{\theta_j\ge n,\ \exists i<j:R_i>x\}}\\
+ &\le p\E[Q\one_H]\\
+ &\le p\sqrt{\E Q^2}\sqrt{\PP(H)}
+ \le B_3p^{3/2}\sqrt m.
+\end{align*}
+The middle bound counts only postburn departures; the last step uses
+the predictable union bound $\PP(H)\le pm$.
+Its $\sqrt t/m$ multiple is
+$O_{\varepsilon,\varepsilon'}(1/(\sqrt m\,t^{1/4}))$, hence vanishes.
+Finally, the small truncated sum has probability at most
+$2C_0m\sqrt\delta/(\varepsilon\sqrt z)$.
+Thus
+\[
+ \limsup_{t\to\infty}\frac{\sqrt t\,\PP(A_t>t)}m
+ \le\frac c{\sqrt{(1-\varepsilon)(1-\varepsilon')}}
+       +\frac{2C_0\varepsilon}{\sqrt{1-\varepsilon'}}.
+\]
+Let $\varepsilon,\varepsilon'$ decrease to zero. All payments are
+uniform under the stated moment envelope. The excursion error is
+evaluated at fixed multiples of $t$ and, after division by $m$, is not
+multiplied by a starting-offset moment or burn length.
+\end{proof}
+
+\begin{corollary}[Uniform growing integer offsets]\label{growth:offsets}
+For every nonnegative $L(t)=o(t)$,
+\[
+ \sup_{0<|d|\le e^{L(t)}}
+ \left|\frac{\sqrt t\,\PP(A_d>t)}{\E M_d}
+             -\frac2{\sqrt\pi}\right|\longrightarrow0.
+\]
+In particular, every subexponential offset envelope is covered.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{growth:movinglaw} to point masses and use
+$1+|d|^\alpha\le1+e^{\alpha L(t)}$ in its uniform estimates.
+\end{proof}
+
+\begin{remark}[The unrestricted boundary]
+At $d=2^k$ the initial coast has exactly $k$ steps, so $A_d>k$.
+Hence $\sup_d\PP(A_d>t)=1$ at every horizon. Even an unrestricted
+relative asymptotic is impossible: the same offset
+$d_n=2^{4n+1}$ has survival probability one at both $n$ and $4n$.
+Uniformity would require both $\sqrt n/\E M_{d_n}$ and
+$2\sqrt n/\E M_{d_n}$ to tend to the positive constant $2/\sqrt\pi$.
+The next proposition excludes every positive linear envelope for
+uniform relative tails; it does not exclude individual successful
+sequences inside such envelopes.
+\end{remark}
+
+\begin{proposition}[Sharpness of the moving-law moment scale]
+\label{growth:linearsharpness}
+Fix $0<\alpha<1$. For every $a>0$, there is a sequence of laws $\nu_t$
+on nonzero positive integers with $\log W_t\le at$ for all sufficiently
+large integer $t$, for which the conclusion of
+Theorem~\ref{growth:movinglaw} fails. Thus a linear log-moment envelope
+cannot replace its little-o envelope for general moving laws.
+\end{proposition}
+\begin{proof}
+At level zero an even offset changes to $D/2$ or $3D/2$ with fair labels.
+From $2^k$ there are exactly $k$ coast steps, no departures, and the
+resulting offset has law $\rho_k=\operatorname{Law}(3^{J_k})$,
+$J_k\sim\operatorname{Bin}(k,1/2)$. The future labels are fresh, so
+\[
+ \PP(A_{2^k}>t)=\PP(A_{\rho_k}>t-k),\qquad
+ \E M_{2^k}=\E M_{\rho_k}.
+\]
+Set $b_\alpha=\log((1+3^\alpha)/2)$. Choose an odd integer $r\ge3$
+large enough that
+\[
+ \alpha\log2/r<a,\qquad b_\alpha/(r-1)<a.
+\]
+For $k_j=4^j$, prescribe $\nu_{rk_j}=\delta_{2^{k_j}}$ and
+$\nu_{(r-1)k_j}=\rho_{k_j}$; at other integer horizons put
+$\nu_t=\delta_1$. The two prescribed horizon sets are disjoint:
+an equality would make the odd number $r$ divide a power of four.
+The exact moments satisfy
+\[
+ \log W(\delta_{2^{k_j}})\le\alpha k_j\log2+\log2,
+ \quad \log W(\rho_{k_j})
+ \le b_\alpha k_j+\log2,
+\]
+so the strict choices of $r$ give $\log W_t\le at$ eventually.
+At the two prescribed horizons the survival numerator and expected
+departure denominator are identical. Their normalized ratios therefore
+differ by the fixed factor $\sqrt{r/(r-1)}>1$. They cannot both tend to
+the same positive value $2/\sqrt\pi$. All laws have nonzero support and
+are selected before fresh future bits. The construction uses a mixed law
+at one of the two horizons.
+\end{proof}
+
+
+\begin{corollary}[Every linear support envelope fails uniformity]
+\label{growth:linear-support}
+For every $C>0$, with $c=2/\sqrt\pi$,
+\[
+ \limsup_{t\to\infty}
+ \sup_{0<d\le e^{Ct}}
+ \left|\frac{\sqrt t\,\PP(A_d>t)}{\E M_d}-c\right|>0.
+\]
+\end{corollary}
+\begin{proof}
+In the preceding construction choose the odd integer $r$ large enough
+also that $\log2/r<C$ and $\log3/(r-1)<C$. At the paired horizons,
+both the point mass and every atom of $\rho_{k_j}$ lie in their respective
+support envelope. Put $m(d)=\E M_d>0$ and
+$q_t(d)=\sqrt t\,\PP(A_d>t)/m(d)$. For each finite mixture $\nu$,
+\[
+ \frac{\sqrt t\,\PP(A_\nu>t)}{\E M_\nu}
+ =\frac{\sum_d m(d)\nu(d)q_t(d)}{\sum_d m(d)\nu(d)}.
+\]
+Thus a uniform deterministic error bounds the mixture error without
+any factor depending on the moments. The two paired ratios differ by
+$f=\sqrt{r/(r-1)}>1$, so at least one has deviation from $c$ at least
+$c(f-1)/(f+1)$. If that ratio is the mixture, some atom has at least
+that deviation. This yields infinitely many failing horizons within
+the claimed deterministic envelope. No conclusion that every sequence
+in a linear envelope fails is implied.
+\end{proof}
+
+% ---- geometry/closing ----
+\section{Scope and further questions}\label{sec:scope}
+The common-root family laws fix both the family and its integer shifts.
+They provide no growing-family path error or signed orientation law.
+The cut and predictable marks are independent of the limiting arch;
+the arch and lifetime remain dependent. Microscopic survival conditioning
+is governed by the harmonic capacity in the rates paper, rather than by
+unbiased fair labels after conditioning.
+
+The integer path law retains its actual rare-survival denominator and
+sublogarithmic scale. At a linear logarithmic scale only the stated
+accessible compact path and capped lifetime transfer is established.
+Uniform offset convergence has a qualitative onset, with no effective
+remainder. The exponential envelope counterexample concerns universal
+relative uniformity, not every individual offset sequence.
+
+No pointwise Collatz termination conclusion is asserted. Quantitative
+clock remainders, signed family orientation, and the full uncapped
+lifetime at linear logarithmic integer horizons remain open questions.
+
+\subsection*{Assurance of the results and their inputs}
+The arguments of this paper are written proofs and have been
+independently reviewed. The statements imported from the rates paper
+\cite{ExactRates}, cited with the prefix R, are written and independently
+reviewed proofs there. Among them, the adjacent-pair tail
+$\sqrt t\,\PP(A_1>t)\to2\E M_1/\sqrt\pi$, with $1\le\E M_1<\infty$, is
+in addition kernel-checked in the author's Lean~4 development, which is
+not yet public, as
+\nolinkurl{Collatz.N04CanonicalHaarTail.canonical_haar_absorption_tail}.
+That declaration is a Haar-measure statement for the canonical process
+from $(0,1)$; its identification with $A_1$ is Lemma~\ref*{exr:pair:dictionary},
+a written proof.
+The coefficients $\kappa_d$ for $|d|\ge2$, the ordinary-clock
+coefficients and all path, family and uniformity statements are not
+formally verified. The conditioned invariance principles
+\cite{Iglehart1974,Bolthausen1976}, the walk estimates of \cite{Feller}
+and the parity correspondence \cite{Terras1976,Lagarias1985} are
+published results, used as stated there.
+
+\begin{thebibliography}{99}
+\bibitem{ExactRates}
+D.~Leen, \emph{Exact rates in Collatz synchronization}, preprint,
+Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.23268751}.
+
+\bibitem{Umbrella}
+D.~Leen, \emph{The stochastic $3x+1$ model is a theorem: Brownian
+structure of Collatz orbits}, preprint, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.23268765}.
+
+\bibitem{Feller}
+W.~Feller,
+\emph{An Introduction to Probability Theory and Its Applications},
+vol.~I, third edition, John Wiley \& Sons, New York, 1968.
+
+\bibitem{Iglehart1974}
+D.~L.~Iglehart,
+\emph{Functional central limit theorems for random walks conditioned
+to stay positive}, Ann. Probab. \textbf{2} (1974), 608--619.
+
+\bibitem{Bolthausen1976}
+E.~Bolthausen,
+\emph{On a functional central limit theorem for random walks conditioned
+to stay positive}, Ann. Probab. \textbf{4} (1976), 480--485.
+
+\bibitem{Caravenna2005}
+F.~Caravenna,
+\emph{A local limit theorem for random walks conditioned to stay positive},
+Probab. Theory Related Fields \textbf{133} (2005), 508--530;
+\url{https://arxiv.org/abs/math/0406182}.
+
+\bibitem{Terras1976}
+R.~Terras,
+\emph{A stopping time problem on the positive integers},
+Acta Arith. \textbf{30} (1976), 241--252.
+\href{https://doi.org/10.4064/aa-30-3-241-252}{doi:10.4064/aa-30-3-241-252}.
+
+\bibitem{Lagarias1985}
+J.~C.~Lagarias,
+\emph{The $3x+1$ problem and its generalizations},
+Amer. Math. Monthly \textbf{92} (1985), no.~1, 3--23.
+\href{https://doi.org/10.2307/2322189}{doi:10.2307/2322189}.
+
+\end{thebibliography}
+\end{document}

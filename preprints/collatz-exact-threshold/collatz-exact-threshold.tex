@@ -1,0 +1,952 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage{xurl}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A Gaussian law for Collatz total stopping times},pdfauthor={David Leen}}
+\setlength{\emergencystretch}{3em}
+\setcounter{tocdepth}{1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dens}{\operatorname{dens}}
+\newcommand{\Pass}{\operatorname{Pass}}
+\newcommand{\lift}{\operatorname{lift}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\scal}{c_{\mathrm{sc}}}
+\newcommand{\vsc}{v_{\mathrm{sc}}}
+\title[A Gaussian law for Collatz stopping times]{A Gaussian law for Collatz total stopping times}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{September 29, 2026}
+\subjclass[2020]{11B83, 11K38, 37A44, 60F05}
+\keywords{Collatz problem, total stopping time, natural density, first passage, central limit theorem}
+\begin{document}
+\begin{abstract}
+Let $B$ be the set of positive integers whose shortcut Collatz orbit reaches $1$, and let $\tau(n)$ be the first hitting time. We prove that $B$ has a natural density $h>0$ and that, for every real $t$,
+\[
+ \dens\left\{n\in B,\ n>1:
+ \frac{\tau(n)-\scal\log n}{\sqrt{\vsc\log n}}\le t\right\}
+ =h\Phi(t),
+\]
+where $\scal=2/d$, $\vsc=2(\log3)^2/d^3$, $d=\log(4/3)$, and $\Phi$ is the standard normal distribution function. The proof combines a sum-conditioned arithmetic mixing theorem with a positive lower bound for the density of $B$. A single first-passage comparison, carrying a phase that records the elapsed time, gives both conclusions: at frequency zero it makes the basin proportions converge, and at frequencies of order $(\log n)^{-1/2}$ it produces the Gaussian factor. An elementary packing estimate transfers the Syracuse clock to the total stopping time. Consequently the convergent starts with $\tau(n)\ge\scal\log n$ have density $h/2$. This answers the exact-threshold infinitude question highlighted by Kontorovich and Lagarias and confirms, on the convergent basin, their prediction that half of all starts lie at or above this threshold. The same density holds after every $o(\sqrt{\log n})$ change of threshold. We also obtain a joint law expressing asymptotic independence of the normalized clock, the starting location, and the initial power of two, as well as a joint Gaussian law for fixed residues of the start and of the stopping time.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{The Gaussian law}\label{sec:intro}
+Consider the shortcut Collatz map
+\[
+ T(n)=\begin{cases}n/2,&n\text{ even},\\(3n+1)/2,&n\text{ odd}.
+ \end{cases}
+\]
+Write
+\[
+ \tau(n)=\min\{j\ge0:T^j(n)=1\},\qquad
+ B=\{n\ge1:\tau(n)<\infty\},
+\]
+with $\tau(n)=\infty$ if the orbit does not reach $1$. For a set of positive integers, its natural density is
+\[
+ \dens(A)=\lim_{X\to\infty}\frac{\#(A\cap[1,X))}{X},
+\]
+when this limit exists. All unmarked logarithms are natural. Throughout, put
+\begin{equation}\label{eq:constants}
+ d=\log\frac43,\quad \beta=\frac d{\log2}=2-\log_2 3,
+ \quad \scal=\frac2d,\quad \sigma_J^2=\frac{2(\log2)^2}{d^3},
+ \quad \vsc=(\log_23)^2\sigma_J^2=\frac{2(\log3)^2}{d^3}.
+\end{equation}
+Let $\Phi$ denote the standard normal distribution function. For $n\in B$ with $n>1$, the normalized clock is
+\begin{equation}\label{eq:Z}
+ Z(n)=\frac{\tau(n)-\scal\log n}{\sqrt{\vsc\log n}}.
+\end{equation}
+
+\begin{theorem}[Gaussian law on the convergent basin]\label{thm:gaussian}
+The set $B$ has natural density $h>0$. For every $t\in\R$,
+\begin{equation}\label{eq:gaussian}
+ \dens\{n\in B:\ n>1,\ Z(n)\le t\}=h\Phi(t).
+\end{equation}
+\end{theorem}
+
+Thus a uniformly chosen convergent start below $X$ has an asymptotically normal stopping time after centering at $\scal\log n$ and scaling by $\sqrt{\vsc\log n}$. The theorem concerns the actual deterministic orbits. It assumes neither the Collatz conjecture nor independence of successive valuations along an infinite orbit. Apart from the three inputs stated in Section~\ref{sec:inputs}, the proof is complete here.
+
+The density $h$ and the Gaussian shape come from the same passage calculation. At frequency zero, comparisons between nearby logarithmic scales make the basin proportions Cauchy; the same comparison gives the rate $\#(B\cap[1,X))=hX+O(X(\log X)^{-c})$ for some $c>0$ (Remark~\ref{rem:rate}). At frequencies of order $(\log n)^{-1/2}$, the comparison accumulates Gaussian variance. The separate lower-density result is needed only to show $h>0$; the density and scalar Gaussian law also have exports with $h\ge0$ (Section~\ref{sec:extensions}).
+
+\subsection{The exact threshold}
+The stochastic model predicts the central value $\scal\log n$. Kontorovich and Lagarias \cite[\S2.3]{KL}, who write $\sigma_\infty(n)$ for $\tau(n)$, define $\mu=(\frac12\log\frac43)^{-1}$, which is $\scal$, and note that half of all integers ought to have $\sigma_\infty(n)\ge\mu\log n$. They call it scandalous that there is no unconditional proof that infinitely many $n$ do. Theorem~\ref{thm:gaussian} proves the half-density prediction on the convergent basin.
+
+\begin{corollary}[Exact and moving thresholds]\label{cor:threshold}
+If $r:\N_{\ge2}\to\R$ satisfies $r(n)/\sqrt{\log n}\to\lambda\in\R$, then
+\begin{equation}\label{eq:threshold}
+ \dens\{n\in B:\ n\ge2,\ \tau(n)\ge\scal\log n+r(n)\}
+ =h\left(1-\Phi\left(\frac\lambda{\sqrt{\vsc}}\right)\right)>0.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:half}
+ \dens\{n\in B:\tau(n)\ge\scal\log n\}=\frac h2>0,
+\end{equation}
+so infinitely many $n$ have a finite stopping time at least $\scal\log n$. Every $r(n)=o(\sqrt{\log n})$ leaves the density $h/2$ unchanged.
+\end{corollary}
+
+The proof, in Section~\ref{sec:transfer}, uses only the continuity of the limit law, not its Gaussian formula; it also gives the same density for the strict inequality. For example, $r(n)=\log\log n$ and $r(n)=(\log n)^{1/3}$ both retain density $h/2$. Restricting to $B$ is essential: an orbit assigned infinite stopping time would not answer the question.
+
+Applegate and Lagarias \cite[Theorem 1.1]{AL} proved infinitude with coefficient $6.14316$ in this shortcut convention. Inselmann \cite[Theorem 3.4]{Inselmann} proves a density-one lower envelope at every fixed coefficient strictly below $\scal$. The endpoint requires additional information. For example, the integer-valued function
+\[
+ f(n)=\lfloor\scal\log n-\sqrt{\log n}\rfloor
+\]
+eventually exceeds $(\scal-\varepsilon)\log n$ for every fixed $\varepsilon>0$, but stays below $\scal\log n$ for every $n>1$. The Gaussian law supplies the missing mass above the center. The answer is specific to the exact constant: for every fixed coefficient $c'>\scal$, including the rounded value $6.95212$, which slightly exceeds $\scal=6.952118\ldots$, the set $\{n\in B:\tau(n)\ge c'\log n\}$ has density zero (Section~\ref{sec:extensions}).
+
+\subsection{The mechanism and its context}
+The normalizer has a simple probabilistic interpretation. A positive geometric valuation with mass $2^{-j}$ at $j\ge1$ has mean $2$ and variance $2$. Its mean logarithmic decrement in an odd Collatz step is $d$. The associated passage model predicts that the number of odd steps from $n$ down to $1$ has mean $\log n/d$ and variance $\sigma_J^2\log n$. The exact clock identity in Section~\ref{sec:clock} converts these into $\scal$ and $\vsc$. This explains the constants; establishing the approximation for actual orbits is the work of the proof.
+
+The probabilistic passage model is discussed in \cite[Theorem 3.2]{KL}, which attributes its limit theorem to Borovkov and Pfeifer. Fixed-depth valuation laws, such as \cite[Theorems 5.4 and 5.5]{KL}, take the density limit before the number of steps tends to infinity. They do not by themselves control a stopping time of order $\log n$. Here that transition uses a first-passage argument in the lineage of Tao \cite{Tao}, with a bounded test of the landing point and a complex phase recording the elapsed time.
+
+Let $W_y$ be uniform on the odd integers in $[y,2y)$, let $x^{\alpha}\le y\le x^{\alpha^2}$ with $\alpha=1.001$, and let $J_x(W_y)$ be the number of Syracuse steps it takes the orbit of $W_y$ to fall to $x$ or below, at the landing point $\Pass_x(W_y)$. Theorem~\ref{thm:timed} shows that, for a bounded test $g$ and for $\theta$ of order $(\log x)^{-1/2}$,
+\[
+ \E\bigl[e^{i\theta(J_x(W_y)-c_y)}g(\Pass_x(W_y))\bigr]
+ \approx e^{-\sigma_J^2\theta^2\log(2y/x)/2}\,\widehat H_x^\theta(g),
+ \qquad c_y=\frac{\log(2y/x)}d,
+\]
+where the landing functional $\widehat H_x^\theta$ does not depend on $y$. Two starting scales $y_1<y_2$ share this functional, so subtraction eliminates it without asserting independence of the passage time and the landing point. What remains is the Gaussian factor $e^{-\sigma_J^2\theta^2\log(y_2/y_1)/2}$, and these factors telescope across scales (Section~\ref{sec:chain}). At $\theta=0$ the same comparison says that the basin proportions at the two scales are close, which makes them Cauchy (Section~\ref{sec:density}).
+
+Natural rather than logarithmic density enters through the passage kernel of Lemma~\ref{lem:kernel}. A start drawn from an octave contributes, at passage time $k$, a factor $2^{-\{u-k\beta\}}$ for a real $u$ depending on the terminal state. Averaged over the window of width about $\sqrt{\log x}$ in which passage occurs, this factor tends to its mean $1/(2\log2)$ because the fractional parts $\{k\beta\}$ equidistribute; Rhin's irrationality measure for $\log_2 3$ makes this quantitative (Proposition~\ref{prop:discrepancy}). Natural-density versions of Tao's theorem have been announced by Allikvere \cite{Allikvere}, whose abstract describes fine-scale mixing conditioned on the total valuation and a local limit theorem along the Kronecker orbit of $\log_2 3$, and by Mazur and ProofAtlas \cite{MazurND}.
+
+Section~\ref{sec:transfer} proves two transfer lemmas and Corollary~\ref{cor:threshold}. Section~\ref{sec:inputs} states the three inputs. Sections~\ref{sec:gaussian-sums}--\ref{sec:passage} prove the passage estimate. Sections~\ref{sec:density}--\ref{sec:chain} extract its mass and Gaussian limits, and Section~\ref{sec:clock} transfers the clock and counts. The joint location and valuation law in Section~\ref{sec:joint} is a further consequence of the scalar theorem. Section~\ref{sec:extensions} records further consequences: uniformity and extreme thresholds, other step counts including the ordinary map, adjacent equality, and fixed residues of the start and of the stopping time. It also states the scope of the nonnegative-density exports.
+
+\section{Transfer lemmas and the threshold corollary}\label{sec:transfer}
+Two elementary lemmas are used repeatedly. The first replaces a statistic by an asymptotically equal one; the second passes from octaves to natural density.
+
+\begin{lemma}[Transfer to a nearby statistic]\label{lem:transfer}
+Let $\mu_X$, for $X\to\infty$, be finite measures on a countable set, with total masses tending to $\varrho$. Let $\zeta_X$ and $\zeta'_X$ be real functions on that set such that
+\[
+ \mu_X\{\zeta_X\le u\}\to\Gamma(u)\quad(u\in\R),\qquad
+ \mu_X\{|\zeta'_X-\zeta_X|>\eta\}\to0\quad(\eta>0).
+\]
+If $\Gamma$ is continuous at $t$, then
+\[
+ \mu_X\{\zeta'_X<t\}\to\Gamma(t),\qquad
+ \mu_X\{\zeta'_X\le t\}\to\Gamma(t),\qquad
+ \mu_X\{\zeta'_X\ge t\}\to\varrho-\Gamma(t).
+\]
+The first two conclusions do not use the hypothesis on the total masses.
+\end{lemma}
+\begin{proof}
+For every $\eta>0$,
+\begin{align*}
+ \mu_X\{\zeta_X\le t-2\eta\}-\mu_X\{|\zeta'_X-\zeta_X|>\eta\}
+ &\le\mu_X\{\zeta'_X<t\}\le\mu_X\{\zeta'_X\le t\}\\
+ &\le\mu_X\{\zeta_X\le t+\eta\}+\mu_X\{|\zeta'_X-\zeta_X|>\eta\}.
+\end{align*}
+The lower and upper limits of both middle terms therefore lie between $\Gamma(t-2\eta)$ and $\Gamma(t+\eta)$. Let $\eta\to0$ and use continuity at $t$. The last limit follows by taking complements.
+\end{proof}
+
+\begin{lemma}[Octaves and powers of two]\label{lem:octaves}
+Let $W_y$ be uniform on the odd integers in $[y,2y)$.
+\begin{enumerate}
+\item If $\mathcal A$ is a set of odd positive integers and $\Pp(W_y\in\mathcal A)\to p$ as $y\to\infty$ through real values, then $\dens(\mathcal A)=p/2$.
+\item Let $E$ be a set of positive integers and $E_\nu=\{v\text{ odd}:2^\nu v\in E\}$. If $\dens(E_\nu)=p/2$ for every $\nu\ge0$, then $\dens(E)=p$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Given $\eta>0$, choose $y_0$ with $|\Pp(W_y\in\mathcal A)-p|\le\eta$ for $y\ge y_0$. Partition $[1,X)$ into the intervals $[X/2^{j+1},X/2^j)$, $j\ge0$. An interval $[y,2y)$ of this partition with $y\ge y_0$ contains $y/2+O(1)$ odd integers, and a proportion within $\eta$ of $p$ of them lie in $\mathcal A$. The remaining intervals lie in $[1,2y_0)$, and there are $O(\log X)$ intervals in all. Hence
+\[
+ \#(\mathcal A\cap[1,X))=(p+O(\eta))\frac X2+O(y_0+\log X).
+\]
+Divide by $X$, let $X\to\infty$, and then let $\eta\to0$.
+
+(ii) The set $E\cap[1,X)$ is the disjoint union over $\nu\ge0$ of the sets $2^\nu(E_\nu\cap[1,X/2^\nu))$. For fixed $m$, the classes $\nu<m$ contribute $\sum_{\nu<m}pX/2^{\nu+1}+o(X)=p(1-2^{-m})X+o(X)$ elements, and the classes $\nu\ge m$ lie among the at most $X/2^m$ multiples of $2^m$ below $X$. Let $X\to\infty$ and then $m\to\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:threshold}]
+Let $\mu_X$ be $X^{-1}$ times counting measure on $B\cap[2,X)$. By Theorem~\ref{thm:gaussian}, its total mass tends to $h$ and $\mu_X\{Z\le u\}\to h\Phi(u)$ for every $u$. Take $\zeta_X=Z$, $\Gamma(u)=h\Phi(u)$, and
+\[
+ \zeta'_X(n)=Z(n)-\frac{r(n)}{\sqrt{\vsc\log n}}+\frac{\lambda}{\sqrt{\vsc}}.
+\]
+Since $r(n)/\sqrt{\vsc\log n}\to\lambda/\sqrt{\vsc}$, the set $\{|\zeta'_X-\zeta_X|>\eta\}$ is finite for each $\eta>0$, so its $\mu_X$-measure tends to zero. The event $\tau(n)\ge\scal\log n+r(n)$ is the event $\zeta'_X(n)\ge\lambda/\sqrt{\vsc}$. Lemma~\ref{lem:transfer} therefore gives \eqref{eq:threshold}, and by complement also the same density for the strict inequality $\tau(n)>\scal\log n+r(n)$. Every finite real $\lambda$ has $1-\Phi(\lambda/\sqrt{\vsc})>0$, and $\lambda=0$ gives $1-\Phi(0)=1/2$. A set of positive natural density is infinite, and each of its members lies in $B$, so its stopping time is finite.
+\end{proof}
+
+\section{Conventions and imported theorems}\label{sec:inputs}
+For odd positive $v$ let
+\[
+ S(v)=\frac{3v+1}{2^{\nu_2(3v+1)}}
+\]
+be the Syracuse map. Let $W_y$ be uniform on the odd integers in $[y,2y)$, for real $y\ge2$. For $x\ge1$ define
+\[
+ J_x(v)=\min\{j\ge0:S^j(v)\le x\},\qquad
+ \Pass_x(v)=S^{J_x(v)}(v),
+\]
+with $J_x(v)=\infty$, and no landing point, when passage fails. Since $S^j(v)\ge1$, the first hitting time of $1$ for odd $v\in B$ is
+\[
+ J(v)=J_1(v)=\min\{j\ge0:S^j(v)=1\}.
+\]
+Apart from Propositions~\ref{prop:positive}, \ref{prop:mixing} and~\ref{prop:discrepancy}, the proof below is self-contained. All three have Lean proofs in the public source package \cite{MazurPos}; see also the final section.
+
+\subsection{Positive lower density}
+\begin{proposition}[Positive basin proportion]\label{prop:positive}
+There are $\kappa>0$ and $X_0$ such that
+\[
+ \#(B\cap[1,X))\ge\kappa X\qquad(X\ge X_0).
+\]
+\end{proposition}
+
+This follows from Mazur's theorem \cite{MazurPos}: there are an explicit $c>0$ and an explicit cutoff $X_0$ such that, for every integer $X\ge X_0$, at least $cX$ integers $0<n<X$ reach $1$ under the ordinary Collatz map within $(523/50)\log n$ steps. For real $X$ one may take $\kappa=c/2$. The proof there is a Lean development. Ordinary and shortcut iteration have the same basin of $1$, so the bound applies in either convention. The proposition asserts only positive lower density. The existence of $\dens(B)$ is proved in Section~\ref{sec:density} from the passage estimates, and Proposition~\ref{prop:positive} is used only to show $h>0$.
+
+\subsection{The conditioned offset law}
+Let $a_1,\ldots,a_k$ be independent positive geometric variables with
+$\Pp(a_i=j)=2^{-j}$ for $j\ge1$. Put
+\[
+ \Sigma_k=\sum_{i=1}^k a_i,\qquad
+ p_k(s)=\Pp(\Sigma_k=s)=\binom{s-1}{k-1}2^{-s}\quad(s\ge k).
+\]
+For a positive tuple $a$ define the affine offset
+\begin{equation}\label{eq:offset}
+ F_k(a)=\sum_{i=1}^k3^{k-i}2^{-(a_i+\cdots+a_k)},
+\end{equation}
+so that $S^k(v)=3^k2^{-\Sigma_k}v+F_k(a)$ when $a$ is the valuation word of $v$. The offset is used both as a positive rational and as a residue modulo $3^k$, where powers of $2$ are invertible. Let $\nu_{k,s}$ be its residue law conditional on $\Sigma_k=s$. Let $\pi_\ell$ be its unconditioned law modulo $3^\ell$ for a tuple of length $\ell$, and write $D_\ell=3^\ell\pi_\ell$. Reduction of \eqref{eq:offset} modulo $3^\ell$ depends only on the last $\ell$ coordinates. The norm $\norm{\cdot}_1$ is the full sum of absolute masses.
+
+\begin{proposition}[Conditioned mixing input]\label{prop:mixing}
+For every $A>0$ and $K\ge1$ there is $C_{A,K}<\infty$ such that, whenever
+\[
+ k^{3/4}\le\ell\le k,\qquad s\ge k,\qquad
+ |s-2k|\le K\sqrt{k\log k},
+\]
+one has
+\begin{equation}\label{eq:mixing}
+ \norm{\nu_{k,s}-\lift_{\ell,k}(\nu_{k,s}\bmod3^\ell)}_1
+ \le C_{A,K}\ell^{-A}.
+\end{equation}
+The lift distributes each residue mass equally over its $3^{k-\ell}$ lifts.
+\end{proposition}
+
+This is a fixed-total form of Tao's fine-scale mixing \cite[Proposition 1.14]{Tao}, stated only for $k^{3/4}\le\ell\le k$, which contains the range $\ell\asymp k^{4/5}$ used here. Appendix~\ref{app:mixing} proves it by running Tao's arguments with the total valuation fixed; the abstract of Allikvere's preprint \cite{Allikvere} describes the same conditioning. A Lean proof of the statement for all $1\le\ell\le k$ is part of the source package \cite{MazurPos}, where the offset is written in the prefix convention; reversal of the tuple identifies it with \eqref{eq:offset}. Conditioning independent geometric variables on their total gives the uniform law on positive compositions of that total. These identities allow us to use either word orientation. The first-passage condition on terminal states is never used to condition the residue law; it is handled by the fiber bounds of Section~\ref{sec:passage}.
+
+\begin{proposition}[Phase discrepancy input]\label{prop:discrepancy}
+There are $\gamma\in(0,1)$ and $C_\beta<\infty$ such that every integer $k$, integer $q\ge1$, real $\varphi$, and half-open circle interval $I$ satisfy
+\begin{equation}\label{eq:discrepancy}
+ \left|\sum_{j=k}^{k+q-1}\ind_I(\{\varphi-j\beta\})-q|I|\right|
+ \le C_\beta q^{1-\gamma}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Rhin's Proposition \cite[p.~160]{Rhin}, as used by Simons and de Weger \cite{SdW}, gives
+\[
+ |u_1\log2+u_2\log3|>H^{-13.3},\qquad H=\max(|u_1|,|u_2|),
+\]
+for all integers $u_1,u_2$ with $H$ sufficiently large. Let $\|\cdot\|$ be the distance to the nearest integer. Taking $u_1=p$, the nearest integer to $q\log_23$, which is at most $2q$, and $u_2=-q$ gives $\|q\log_23\|\ge(2q)^{-13.3}/\log2$ for large $q$; since $\log_23$ is irrational, there is $c>0$ with $\|q\log_23\|\ge c\,q^{-13.3}$ for every integer $q\ge1$. Since $\beta=2-\log_23$, also $\|h\beta\|\ge c\,h^{-13.3}$ for $h\ge1$. For every integer $H\ge1$, the Erd\H{o}s--Tur\'an inequality gives, with an absolute constant $C_0$,
+\[
+ \left|\sum_{j=k}^{k+q-1}\ind_I(\{\varphi-j\beta\})-q|I|\right|
+ \le C_0\left(\frac qH+\sum_{h=1}^H\frac1h\left|\sum_{j=k}^{k+q-1}e^{2\pi ih(\varphi-j\beta)}\right|\right).
+\]
+The inner geometric sum is at most $1/(2\|h\beta\|)\le h^{13.3}/(2c)$, so the right side is at most $C_0(q/H+H^{13.3}/(2c))$. Taking $H=\lceil q^{10/143}\rceil$, and using $13.3\cdot10/143=1-10/143$, proves \eqref{eq:discrepancy} with $\gamma=10/143$.
+\end{proof}
+
+The proof below uses only $\gamma>0$. Lean proofs of both ingredients, the gap $\|q\log_23\|\ge c\,q^{-13.3}$ and the resulting discrepancy bound with exponent $10/143$, are part of \cite{MazurPos}.
+
+\section{Gaussian passage sums with a time phase}\label{sec:gaussian-sums}
+The next two lemmas evaluate Gaussian-weighted sums along the phase orbit $\{\varphi-j\beta\}$, with a time phase displayed throughout.
+
+\begin{lemma}[Twisted Gaussian discrepancy]\label{lem:twisted}
+Assume \eqref{eq:discrepancy}. Put
+\[
+ w_{N,b}(j)=\frac1{\sqrt{4\pi N}}\exp\left(-\frac{(b-\beta j)^2}{4N}\right).
+\]
+For every periodic function $f$ of bounded variation $V(f)$, uniformly in $b,\varphi\in\R$ and $|\theta|\le\Theta N^{-1/2}$,
+\begin{equation}\label{eq:twisted}
+ \left|\sum_{j\in\Z}w_{N,b}(j)e^{i\theta j}
+ \left(f(\{\varphi-j\beta\})-\int_0^1f\right)\right|
+ \ll_{\beta,\gamma,C_\beta} V(f)(1+\Theta)N^{-\gamma/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $j_0=\lfloor b/\beta\rfloor$. By \eqref{eq:discrepancy} and the bounded-variation form of Koksma's inequality, the partial sums $\Delta(j)$ of the expression in parentheses, taken from $j_0$ in either direction, obey
+\[
+ |\Delta(j)|\ll C_\beta V(f)(1+|j-j_0|)^{1-\gamma}.
+\]
+Summation by parts has no boundary term because the Gaussian decays faster than this polynomial. For $\psi(j)=w_{N,b}(j)e^{i\theta j}$,
+\[
+ |\psi(j-1)-\psi(j)|
+ \le |w_{N,b}(j-1)-w_{N,b}(j)|+|\theta|w_{N,b}(j-1).
+\]
+The Gaussian has bounded total mass, center $b/\beta$, and width of order $\sqrt N$. Thus the second term, summed against $(1+|j-j_0|)^{1-\gamma}$, is
+$O(\Theta N^{-\gamma/2})$. For the first, integrate $|w'|$ over each unit interval. Since
+\[
+ |w'_{N,b}(u)|=w_{N,b}(u)\frac{\beta|b-\beta u|}{2N},
+\]
+the substitution $u-b/\beta=\sqrt N z$ gives $O(N^{-\gamma/2})$. This proves \eqref{eq:twisted}.
+\end{proof}
+
+\begin{lemma}[Twisted passage kernel]\label{lem:kernel}
+Let $B_0$ and $\Theta$ be fixed. Suppose $|u-\beta N|\le B_0$ and the set of integers $\mathcal K$ satisfies
+\[
+ [N-\sqrt N\log N,N+\sqrt N\log N]\cap\Z
+ \subseteq \mathcal K\subseteq[N/2,2N]\cap\Z.
+\]
+Uniformly for $|\theta|\le\Theta N^{-1/2}$,
+\begin{align}
+ &\sum_{k\in\mathcal K}e^{i\theta k}2^{-\{u+k\log_2 3\}}
+       p_k(\lfloor u+k\log_2 3\rfloor)\notag\\
+ &\hspace{18mm}=\frac1{2d}e^{i\theta u/\beta}e^{-\theta^2N/\beta^2}
+       +O_{B_0,\Theta}(N^{-\gamma/2}).\label{eq:kernel}
+\end{align}
+For every circle arc $I$ and $j\in\{-1,0,1\}$ one also has
+\begin{equation}\label{eq:arc}
+ \sum_{k\in\mathcal K}\ind_{I}(\{u+k\log_2 3\})
+ p_k(\lfloor u+k\log_2 3\rfloor+j)
+ \ll |I|+N^{-\gamma/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\lfloor u+k\log_2 3\rfloor=2k+\lfloor u-\beta k\rfloor$. Stirling's formula for $p_k$, uniformly on $|k-N|\le A\sqrt{N\log N}$ for fixed $A$, gives
+\begin{equation}\label{eq:local-limit}
+ p_k(2k+\lfloor u-\beta k\rfloor)
+ =w_{N,u}(k)\bigl(1+O(N^{-1/2}(\log N)^{3/2})\bigr).
+\end{equation}
+Freezing $k$ at $N$ in the exponent contributes the displayed error; rounding the argument contributes a smaller one. Outside this central interval, geometric Chernoff bounds and Gaussian tails give an arbitrarily small inverse power of $N$ after increasing $A$. Hence the masses on $\mathcal K$ and $w_{N,u}$ on $\Z$ differ in $\ell^1$ by $O(N^{-1/2}(\log N)^{3/2})$. The comparison survives multiplication by $e^{i\theta k}$.
+
+The fractional parts satisfy $\{u+k\log_2 3\}=\{u-k\beta\}$. The periodic function $2^{-z}$ on $[0,1)$ has mean $1/(2\log2)$ and bounded variation. Lemma~\ref{lem:twisted} reduces the sum to its mean times
+\[
+ \sum_{k\in\Z}w_{N,u}(k)e^{i\theta k}
+ =\frac1\beta e^{i\theta u/\beta}e^{-\theta^2N/\beta^2}+O(e^{-cN}),
+\]
+by Poisson summation, for sufficiently large $N$ depending on $\Theta$. As $\beta\log2=d$, this proves \eqref{eq:kernel}. Apply the untwisted lemma to an arc indicator to obtain \eqref{eq:arc}; its variation is uniformly bounded, even for shrinking arcs. Shifting the argument of $p_k$ by one preserves the $\ell^1$ comparison. Finally $\gamma<1$ absorbs the local-limit error into $O(N^{-\gamma/2})$.
+\end{proof}
+
+\section{Relative passage with bounded complex tests}\label{sec:passage}
+Fix
+\[
+ \alpha=\frac{1001}{1000},\qquad L=\log x,\qquad
+ \ell=\lfloor L^{4/5}\rfloor.
+\]
+Throughout this section $x$ is sufficiently large and the source scale $y$ ranges over $x^\alpha\le y\le x^{\alpha^2}$; all constants, and all thresholds for ``sufficiently large'', are uniform over this interval. The residue coupling behind \eqref{eq:good} uses $y\ge x^\alpha$, and the passage horizon and affine-error bounds use $y\le x^{\alpha^2}$. Define the terminal set
+\begin{equation}\label{eq:shell}
+ \mathcal M_x=\left\{M\text{ odd}:J_x(M)=\ell,\; xe^{d\ell-L^{7/10}}\le M\le xe^{d\ell+L^{7/10}}\right\}.
+\end{equation}
+Its first-passage condition is retained in every sum. A \emph{landing test} is a complex function on the odd integers at most $x$, which contain every landing point. For a landing test $g$ and real $\theta$ define
+\begin{align}
+ H_x(g)&=\frac2d\sum_{M\in\mathcal M_x}
+ \frac{D_\ell(M\bmod3^\ell)}{M}g(\Pass_x(M)),\label{eq:Hx}\\
+ \widehat H_x^\theta(g)&=\frac2d\sum_{M\in\mathcal M_x}
+ \frac{D_\ell(M\bmod3^\ell)}M
+ e^{i\theta\delta(M)}g(\Pass_x(M)),\qquad
+ \delta(M)=\ell-\frac{\log(M/x)}d.\label{eq:hatH}
+\end{align}
+Thus $\widehat H_x^0=H_x$. Since $\log(M/x)/d$ is the mean number of Syracuse steps from $M$ down to $x$, $\delta(M)$ is the amount by which the actual terminal time $\ell$ exceeds that mean. On the shell, $|\delta(M)|\le L^{7/10}/d$.
+
+The estimate is proved by writing each passage event as a sum, over terminal states $M\in\mathcal M_x$, of exact fiber probabilities (Section~\ref{sec:reduction}). The mixing input is applied residue by residue, and its errors are summed in $\ell^1$ by the harmonic fiber bound \eqref{eq:residual}, which keeps the first-passage condition on $M$.
+
+\subsection{Coarse comparison and harmonic fibers}
+\begin{lemma}\label{lem:coarse}
+When $\ell\asymp k^{4/5}$ and $|s-2k|\le K\sqrt{k\log k}$, for every fixed $A>0$,
+\begin{equation}\label{eq:coarse}
+ \nu_{k,s}(z)=3^{\ell-k}\pi_\ell(z\bmod3^\ell)\bigl(1+\eta(z\bmod3^\ell)\bigr)+\rho(z),
+\end{equation}
+where $\norm\eta_\infty\ll_{A,K}\sqrt{\ell/k}\log k$ and $\norm\rho_1\ll_{A,K}k^{-A}$.
+\end{lemma}
+\begin{proof}
+Relative to independent last $\ell$ coordinates of total $s'$, conditioning the entire tuple on total $s$ gives the density ratio
+\[
+ \frac{p_{k-\ell}(s-s')}{p_k(s)}.
+\]
+Write $s=2k+j$ and $s'=2\ell+j'$. On $|j'|\le K_1\sqrt{\ell\log k}$, the local limit theorem for $p_{k-\ell}$ and $p_k$ gives the logarithm of this ratio as
+\[
+ \frac12\log\frac{k}{k-\ell}+\frac{j^2}{4k}
+ -\frac{(j-j')^2}{4(k-\ell)}
+ +O_{K,K_1}\bigl(k^{-1/2}(\log k)^{3/2}\bigr).
+\]
+The main terms combine to $\frac12\log\frac k{k-\ell}-\frac{j^2\ell}{4k(k-\ell)}+\frac{2jj'-j'^2}{4(k-\ell)}$, which is $O_{K,K_1}(\sqrt{\ell/k}\log k)$, the cross term being the largest. Chernoff bounds make both excluded tail measures, where $|j'|>K_1\sqrt{\ell\log k}$, of size $O(k^{-A})$: the conditioned one costs at most a division by $p_k(s)\ge k^{-1/2-K^2/4-o(1)}$, so choose $K_1$ after $A$ and $K$.
+
+Push the good signed difference to residues modulo $3^\ell$ and divide by $\pi_\ell$ wherever it is positive. This gives a bounded relative perturbation $\eta$. The excluded measures give an $\ell^1$ remainder, and residues of zero $\pi_\ell$-mass carry no good mass. Apply \eqref{eq:mixing}, increasing its exponent to absorb $\ell\asymp k^{4/5}$, and lift. This proves \eqref{eq:coarse}.
+\end{proof}
+
+\begin{lemma}[Harmonic fiber estimate]\label{lem:fibers}
+Uniformly for integers $0\le k\le0.02\log x$ and residues $z\bmod3^k$,
+\begin{equation}\label{eq:harmonic}
+ \sum_{\substack{M\in\mathcal M_x\\M\equiv z\ (3^k)}}\frac1M
+ \ll3^{-k}.
+\end{equation}
+Consequently, for any signed residue measure $\rho$ modulo $3^k$ and any subset $E\subseteq\mathcal M_x$,
+\begin{equation}\label{eq:residual}
+ \sum_{M\in E}\frac{3^k}{M}|\rho(M\bmod3^k)|\ll\norm\rho_1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Partition $\mathcal M_x$ by the actual $\ell$-step valuation word $b$ of $M$, of total $s$ and last entry $b_\ell$. A word specifies one odd residue modulo $2^{s+1}$. On this residue every iterate is an increasing affine function of the start. The first-passage inequalities and the shell therefore cut out an interval. From $S^{\ell-1}(M)>x$ and $S^\ell(M)\le x$, its endpoint ratio is at most $2^{b_\ell}$ for large $x$: the affine offsets are at most $3^\ell=o(x)$.
+
+Adding the ternary residue specifies one progression modulo $2^{s+1}3^k$. The integral test bounds its reciprocal sum by
+\[
+ Cb_\ell 2^{-s}3^{-k}+\frac1{M_{\min,b}}.
+\]
+The main terms sum to $O(3^{-k})$ because $\sum_b b_\ell2^{-s}=\E a_\ell=2$. For rounding terms use both $M\ge xe^{d\ell-L^{7/10}}\ge x$ and $M\ge2^s/4^\ell$. The latter follows by iterating $S(v)\le4v/2^{\nu_2(3v+1)}$ and using $S^\ell(M)\ge1$.
+
+Split at $s_0=\lfloor\tfrac12\log_2x\rfloor$. There are at most $2^{s_0}$ words with total at most $s_0$, giving $x^{-1/2+o(1)}$. The remaining error is at most
+\[
+ 4^\ell\Pp(\Sigma_\ell>s_0)
+ \le4^\ell2^{-s_0/2}(1+\sqrt2)^\ell=x^{-1/4+o(1)},
+\]
+since $\E 2^{a_1/2}=1+\sqrt2$. Both are $o(3^{-k})$ on the stated range. This proves \eqref{eq:harmonic}; summing by residues gives \eqref{eq:residual}.
+\end{proof}
+
+\subsection{First-passage reduction}\label{sec:reduction}
+The following finite-valuation reduction originates in Tao's first-passage argument \cite[Section 5]{Tao}; here is its precise form. Put
+\begin{equation}\label{eq:window}
+ \mathcal T_y=\left[\frac{\log(y/x)}d-L^{4/5},
+                \frac{\log(2y/x)}d+L^{4/5}\right]\cap\Z,
+ \qquad n_0=\left\lfloor\frac{L}{10\log2}\right\rfloor.
+\end{equation}
+A finite sequence of positive integers $a_1,\ldots,a_k$, with partial sums $\Sigma_j=a_1+\cdots+a_j$, satisfies the \emph{good-prefix condition} if
+\begin{equation}\label{eq:good-prefix}
+ \max_{j\le k}|\Sigma_j-2j|\le L^{3/5}.
+\end{equation}
+Let $a_j=\nu_2(3S^{j-1}(W_y)+1)$ be the valuations along the orbit of $W_y$, and let $\mathcal G$ be the event that $a_1,\ldots,a_{n_0}$ satisfy \eqref{eq:good-prefix}. For some $c_0>0$,
+\begin{equation}\label{eq:good}
+ \Pp(\mathcal G^c)\ll\exp(-c_0L^{1/5})+x^{-c_0}.
+\end{equation}
+One obtains this by coupling odd residues modulo $2^{3n_0+1}$ to independent geometric valuations, discarding the exponentially small total-valuation tail, and applying Chernoff bounds and a union bound. The modulus is $x^{3/10+o(1)}$, smaller than either end of the source interval.
+
+First passage exists on $\mathcal G$. Indeed, the affine iterate formula gives
+\[
+ S^{n_0}(W_y)\le 2x^{\alpha^2}
+ \exp\bigl(-dn_0+(\log2)L^{3/5}\bigr)+3^{n_0}<x
+\]
+eventually, uniformly in the source interval, because
+$\alpha^2-d/(10\log2)<1$ and $\log3/(10\log2)<1$.
+While the preceding states exceed $x$, the exact product identity gives
+\[
+ \log S^j(W_y)=\log W_y-jd-(\Sigma_j-2j)\log2+Q_j,
+ \qquad 0\le Q_j\le j/(3x).
+\]
+This holds through the first crossing, since its correction factors use only earlier states. Applying the lower bound at the crossing and the upper bound immediately before it places $J_x(W_y)$ in $\mathcal T_y$ on $\mathcal G$, regardless of the final overshoot. Note also that $\max\mathcal T_y<n_0$ eventually.
+
+For $n\in\mathcal T_y$ and $M\in\mathcal M_x$ let $\mathcal F_{n,M}$ be the event that $S^{n-\ell}(W_y)=M$ and $a_1,\ldots,a_{n-\ell}$ satisfy \eqref{eq:good-prefix}. Then
+\begin{equation}\label{eq:reduction}
+ \mathcal F_{n,M}\subseteq\{J_x(W_y)=n,\ \Pass_x(W_y)=\Pass_x(M)\},
+ \qquad
+ \mathcal G\subseteq\bigcup_{n\in\mathcal T_y}\ \bigcup_{M\in\mathcal M_x}\mathcal F_{n,M}.
+\end{equation}
+For the first inclusion, suppose $\mathcal F_{n,M}$ occurs. Then $S^{n-\ell+j}(W_y)=S^j(M)$ exceeds $x$ for $0\le j<\ell$ and is at most $x$ for $j=\ell$, because $J_x(M)=\ell$. A crossing at some earlier time $j<n-\ell$ is impossible: if $S^j(W_y)\le x$, the affine iterate formula and the good-prefix condition at times $j$ and $n-\ell$ would give
+\[
+ M=S^{n-\ell}(W_y)\le x\exp\bigl(2(\log2)L^{3/5}\bigr)+3^{n_0},
+\]
+which is below the lower endpoint $xe^{d\ell-L^{7/10}}$ of the shell, because $L^{3/5}\ll L^{7/10}\ll\ell$. For the second inclusion, suppose $\mathcal G$ occurs and let $n=J_x(W_y)$, so $n\in\mathcal T_y$. The product identity gives $\log W_y-nd=\log x+O(L^{3/5})$ and hence $\log S^{n-\ell}(W_y)=\log x+d\ell+O(L^{3/5})$, which lies in the shell. The state $M=S^{n-\ell}(W_y)$ has $J_x(M)=\ell$ because $n$ is the first crossing, and the good-prefix condition holds because $n-\ell\le n_0$.
+
+By the first inclusion, the events $\mathcal F_{n,M}$ are pairwise disjoint. Hence, for every landing test $g$ and every function $\chi$ on the nonnegative integers with $|g|,|\chi|\le1$,
+\begin{equation}\label{eq:reduction-sum}
+ \E\bigl[\chi(J_x(W_y))g(\Pass_x(W_y));\,J_x(W_y)<\infty\bigr]
+ =\sum_{n\in\mathcal T_y}\sum_{M\in\mathcal M_x}\chi(n)g(\Pass_x(M))\Pp(\mathcal F_{n,M})
+ +O(\Pp(\mathcal G^c)).
+\end{equation}
+
+Now fix $n\in\mathcal T_y$ and $M\in\mathcal M_x$, and put $k=n-\ell$; then $k\asymp L$, $\ell\asymp k^{4/5}$, and eventually $k\le0.02L$. A word $a=(a_1,\ldots,a_k)$ of total $s$ is the valuation word of a start $v$ with $S^k(v)=M$ exactly when
+\begin{equation}\label{eq:inverse}
+ v=\frac{2^s(M-F_k(a))}{3^k}
+\end{equation}
+is an integer. Indeed, run the orbit backwards: $v_k=M$ and $v_{j-1}=(2^{a_j}v_j-1)/3$. When $v_{j-1}$ is an integer it is odd and satisfies $\nu_2(3v_{j-1}+1)=a_j$. Induction on the number of backward steps shows that $v_{k-1},\ldots,v_0$ are all integers exactly when $M\equiv F_k(a)\pmod{3^k}$, and then $v_0$ is \eqref{eq:inverse}. It is positive because $0<F_k(a)<3^k<M$. Distinct words give distinct starts, and an individual odd start in $[y,2y)$ has probability $(2/y)(1+O(1/y))$.
+
+Set $u=\log_2(2y3^k/M)$. Since $0<F_k<3^k\le x^{0.03}$ and $M\ge x$, the start \eqref{eq:inverse} lies in $[y,2y)$ exactly when $s=\lfloor u\rfloor$, unless $u$ lies within $O(x^{-1/2})$ of an integer. Away from those exceptional values, the probability that $S^k(W_y)=M$, with no prefix condition, is
+\begin{equation}\label{eq:fiber-formula}
+ \frac{4\cdot3^k}{M}(1+O(1/y))2^{-\{u\}}
+ p_k(\lfloor u\rfloor)\nu_{k,\lfloor u\rfloor}(M\bmod3^k).
+\end{equation}
+Indeed, the words of total $s$ with $F_k(a)\equiv M$ number $2^sp_k(s)\nu_{k,s}(M\bmod3^k)$, and $2^s/y=(2\cdot3^k/M)2^{-\{u\}}$ at $s=\lfloor u\rfloor$. At exceptional values the probability is at most a constant times
+\[
+ \frac{3^k}M\sum_{j=-1}^1p_k(\lfloor u\rfloor+j)\,\nu_{k,\lfloor u\rfloor+j}(M\bmod3^k).
+\]
+
+\subsection{The timed relative estimate}
+\begin{theorem}[Timed relative passage]\label{thm:timed}
+Fix $\Theta\ge1$, $A>0$, and $0<c<\min(1/10,\gamma/2)$. There is $C$ such that, for all sufficiently large $x$, all $x^\alpha\le y\le x^{\alpha^2}$, all $|\theta|\le\Theta L^{-1/2}$, and all landing tests $g$ with $|g|\le1$,
+\begin{equation}\label{eq:timed}
+ \Bigl|\E\bigl[e^{i\theta(J_x(W_y)-c_y)}g(\Pass_x(W_y));\,J_x(W_y)<\infty\bigr]
+ -e^{-\sigma_J^2\theta^2\log(2y/x)/2}\,\widehat H_x^\theta(g)\Bigr|
+ \le C\bigl(L^{-c}H_x(|g|)+L^{-A}\bigr),
+\end{equation}
+where $c_y=\log(2y/x)/d$.
+\end{theorem}
+
+The functional $\widehat H_x^\theta$ does not depend on $y$; Section~\ref{sec:chain} uses exactly this.
+
+\begin{proof}
+Apply \eqref{eq:reduction-sum} with $\chi(n)=e^{i\theta(n-c_y)}$; by \eqref{eq:good}, its error is $O(L^{-A})$. In each probability $\Pp(\mathcal F_{n,M})$, first drop the prefix condition, then insert \eqref{eq:fiber-formula} and \eqref{eq:coarse}. Every error below is a sum of absolute values or of nonnegative masses, so the unimodular multipliers do not affect it, and no step uses independence of survival and residue. Let $K$ be large in terms of $A$.
+\begin{enumerate}
+\item \emph{Prefix condition.} For fixed $n$ the events $\{S^{n-\ell}(W_y)=M\}$ are disjoint in $M$, and a failure of \eqref{eq:good-prefix} up to time $n-\ell\le n_0$ implies $\mathcal G^c$. Dropping the condition therefore costs at most $\Pp(\mathcal G^c)$ for each $n$, and $O(L\,\Pp(\mathcal G^c))=O(L^{-A})$ in total.
+\item \emph{Noncentral totals.} Pairs with $|s-2k|>K\sqrt{k\log k}$ have $p_k(s)\ll L^{-A-4}$. Applying \eqref{eq:residual} to $p_k(s)\nu_{k,s}$ bounds their total contribution by $O(L^{-A})$.
+\item \emph{Mixing remainder.} For central pairs, the remainder $\rho$ in \eqref{eq:coarse} contributes $O(L^{-A})$ by \eqref{eq:residual}, after increasing the exponent in Lemma~\ref{lem:coarse} to absorb the number of pairs. No factor $3^k$ is lost, because \eqref{eq:residual} sums the remainder in $\ell^1$.
+\item \emph{Main term.} Put $u_M=\log_2(2y/M)$, so that $u=u_M+k\log_23$. Up to a relative error $O(1/y)$, what remains at $M$ is $4D_\ell(M\bmod3^\ell)g(\Pass_x(M))/M$ times
+\[
+ \sum_{n\in\mathcal T_y}e^{i\theta(n-c_y)}
+ 2^{-\{u_M+k\log_2 3\}}
+ p_k(\lfloor u_M+k\log_2 3\rfloor)(1+\eta),
+ \qquad k=n-\ell,
+\]
+where $\eta$ depends on $(k,s,M\bmod3^\ell)$ and is uniformly $O(L^{-1/10}\log L)$. Replacing $1+\eta$ by $1$ costs a relative $O(L^{-1/10}\log L)$ of the nonnegative kernel, which Lemma~\ref{lem:kernel} at $\theta=0$ bounds. Exceptional values of $u$ lie in an arc of length $O(x^{-1/2})$, and by \eqref{eq:arc}, applied to the three branches, they cost a relative $O(x^{-1/2}+L^{-\gamma/2})$. Reinserting the noncentral values of $k$ into the kernel costs a relative $O(L^{-A})$.
+\end{enumerate}
+It remains to evaluate the kernel. Put $N=\lfloor u_M/\beta\rfloor$. Since $u_M/\beta=\log(2y/M)/d$, the shell gives
+\[
+ N=c_y-\ell+\delta(M)+O(1)\asymp L.
+\]
+The set $\mathcal T_y-\ell$ contains $[N-\sqrt N\log N,N+\sqrt N\log N]$ and lies in $[N/2,2N]$ eventually. Lemma~\ref{lem:kernel}, with $u=u_M$ and $B_0=\beta$, evaluates the kernel as
+\[
+ e^{-i\theta(c_y-\ell)}\,\frac1{2d}e^{i\theta u_M/\beta}e^{-\theta^2N/\beta^2}
+ +O_\Theta(L^{-\gamma/2}).
+\]
+Now $u_M/\beta+\ell-c_y=\delta(M)$. Moreover $\theta^2\ell\le\Theta^2L^{-1/5}$ and $\theta^2|\delta(M)|\le\Theta^2L^{-3/10}/d$, so
+\[
+ e^{-\theta^2N/\beta^2}=e^{-\theta^2c_y/\beta^2}\bigl(1+O_\Theta(L^{-1/5})\bigr),
+ \qquad
+ \frac{\theta^2c_y}{\beta^2}=\frac{\sigma_J^2\theta^2\log(2y/x)}2.
+\]
+Hence the kernel equals $(2d)^{-1}e^{i\theta\delta(M)}e^{-\sigma_J^2\theta^2\log(2y/x)/2}+O_\Theta(L^{-\gamma/2}+L^{-1/5})$. Multiplying by $4D_\ell(M\bmod3^\ell)g(\Pass_x(M))/M$ and summing over $M$ gives the main term of \eqref{eq:timed}. All relative errors are $O(L^{-c})$ against $H_x(|g|)$, because $c<\min(1/10,\gamma/2)$.
+\end{proof}
+
+\begin{corollary}[Mass and additive form]\label{cor:mass}
+As $x\to\infty$,
+\begin{equation}\label{eq:mass}
+ H_x(1)=1+O(L^{-c}).
+\end{equation}
+Consequently, under the hypotheses of Theorem~\ref{thm:timed},
+\begin{equation}\label{eq:timed-additive}
+ \E\bigl[e^{i\theta(J_x(W_y)-c_y)}g(\Pass_x(W_y));\,J_x(W_y)<\infty\bigr]
+ =e^{-\sigma_J^2\theta^2\log(2y/x)/2}\,\widehat H_x^\theta(g)+O(L^{-c}),
+\end{equation}
+uniformly in $y$, $\theta$ and $g$.
+\end{corollary}
+\begin{proof}
+Take $\theta=0$ and $g\equiv1$ in Theorem~\ref{thm:timed}, for any admissible $y$. The expectation is then $\Pp(J_x(W_y)<\infty)$, which lies between $\Pp(\mathcal G)=1-O(L^{-A})$ and $1$. Thus $|1-H_x(1)|\le C(L^{-c}H_x(1)+L^{-A})+O(L^{-A})$, which gives \eqref{eq:mass}. Since $H_x(|g|)\le H_x(1)$, the error in \eqref{eq:timed} is $O(L^{-c})$.
+\end{proof}
+
+\begin{remark}\label{rem:phase}
+The phase $\theta\delta(M)$ need not tend to zero uniformly: it can be as large as $\Theta L^{1/5}/d$, so it cannot be dropped. Section~\ref{sec:chain} eliminates the entire functional instead. Theorem~\ref{thm:timed} does not assert independence of the passage time and the landing point.
+\end{remark}
+
+\section{Density from the passage estimate}\label{sec:density}
+Write $m(y)=\Pp(W_y\in B)$. Membership in $B$ is preserved along a finite orbit segment. Every start in $B$ passes below $x\ge1$, and a start whose landing point lies in $B$ also lies in $B$. Hence, for the landing test $g=\ind_B$, the expectation in \eqref{eq:timed-additive} at $\theta=0$ is exactly $m(y)$, and
+\begin{equation}\label{eq:mass-comparison}
+ |m(y)-H_x(\ind_B)|\le C(\log x)^{-c},
+ \qquad x\ge x_0,\quad x^\alpha\le y\le x^{\alpha^2}.
+\end{equation}
+The constant $C$ and the threshold $x_0$ do not depend on $y$; the full source interval is used below.
+
+\begin{lemma}[Summable oscillation on adjacent scales]\label{lem:cauchy}
+Let $\alpha>1$ and $c>0$. If $f:[b_0,\infty)\to\R$ satisfies
+\[
+ \sup_{b\le u\le\alpha b}|f(u)-f(b)|\le Cb^{-c}
+ \qquad(b\ge b_0>0),
+\]
+then $f(b)$ has a finite limit as $b\to\infty$.
+\end{lemma}
+\begin{proof}
+For $v\ge b$, choose $m\ge0$ with $\alpha^m b\le v<\alpha^{m+1}b$. Compare successively at $b,\alpha b,\ldots,\alpha^m b,v$. The total oscillation is at most
+\[
+ C\sum_{j=0}^{m}(\alpha^jb)^{-c}
+ \le\frac{Cb^{-c}}{1-\alpha^{-c}}.
+\]
+This bound tends to zero with $b$, so $f$ is Cauchy at infinity.
+\end{proof}
+
+\begin{proposition}[The basin mass]\label{prop:basin}
+For some $h>0$,
+\begin{equation}\label{eq:odd-basin}
+ m(y)\longrightarrow h\qquad(y\to\infty),
+ \qquad\dens(B)=h.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Set $f(b)=m(e^b)$ and $x=e^{b/\alpha}$. For $b\le u\le\alpha b$, both $e^b$ and $e^u$ are allowed source scales in \eqref{eq:mass-comparison}. Subtracting their comparisons with the same $H_x(\ind_B)$ gives
+\[
+ |f(u)-f(b)|\ll b^{-c}.
+\]
+Lemma~\ref{lem:cauchy} proves $m(y)\to h$ for some $h\in[0,1]$. Lemma~\ref{lem:octaves}(i), applied to the odd members of $B$, gives them density $h/2$. Since $2^\nu v\in B$ if and only if $v\in B$, every class $E_\nu$ in Lemma~\ref{lem:octaves}(ii) for $E=B$ is the set of odd members of $B$, so $\dens(B)=h$. Finally Proposition~\ref{prop:positive} gives $h\ge\kappa>0$.
+\end{proof}
+
+\begin{remark}[A rate for the density]\label{rem:rate}
+The proof gives a rate. For every fixed $c<\min(1/10,\gamma/2)$ with $c>0$, the geometric bound in the proof of Lemma~\ref{lem:cauchy} yields $|m(y)-h|\ll(\log y)^{-c}$ for large $y$. In the proof of Lemma~\ref{lem:octaves}(i), the intervals with lower endpoint at least $\sqrt X$ then contribute an error $O(X(\log X)^{-c})$, and the intervals below $\sqrt X$ contain $O(\sqrt X)$ integers. Thus the odd members of $B$ below $X$ number $hX/2+O(X(\log X)^{-c})$. Summing over the classes $\nu$ with $X/2^\nu\ge\sqrt X$ in the same way gives
+\[
+ \#(B\cap[1,X))=hX+O\bigl(X(\log X)^{-c}\bigr).
+\]
+The implied constants depend on those in Propositions~\ref{prop:mixing} and~\ref{prop:discrepancy} and are not made explicit. The registered natural-counting export is \path{Collatz.GaussianPowTwoDensityRate.exists_basin_density_log_power_rate}; its quantitative companion \path{basin_density_rate} retains exponent $5/143$. No rate for the Gaussian CDF is asserted.
+\end{remark}
+
+Thus the passage argument determines the limiting amount of basin mass without a separate density-existence theorem. We next apply its time-dependent version to determine the shape of that mass.
+
+\section{Cancellation across scales and the Gaussian limit}\label{sec:chain}
+Fix a cutoff $R\ge2$. For real $y\ge2$ and real $\theta$, define
+\[
+ \Psi_y(\theta;R)=\E\left[
+ e^{i\theta(J_R(W_y)-c(y))}\ind_B(W_y)\right],
+ \qquad c(y)=\frac{\log(2y/R)}d.
+\]
+The integrand is defined to be zero off $B$. On $B$, $J_R$ is finite.
+
+\begin{lemma}[One-scale comparison]\label{lem:step}
+Fix $\Theta\ge1$. There is $x_0(\Theta)$ such that, for $x\ge\max(R,x_0(\Theta))$, $y_1=x^\alpha$, $y_2=x^{\alpha^2}$, and $|\theta|\le\Theta(\log x)^{-1/2}$,
+\begin{equation}\label{eq:step}
+ \Psi_{y_2}(\theta;R)=
+ e^{-\sigma_J^2\theta^2\log(y_2/y_1)/2}\,
+ \Psi_{y_1}(\theta;R)+O_\Theta((\log x)^{-c}),
+\end{equation}
+where the implied constant does not depend on $R$.
+\end{lemma}
+\begin{proof}
+On a successful passage below $x\ge R$,
+\[
+ J_R(W_y)=J_x(W_y)+J_R(\Pass_x(W_y)),
+\]
+and membership in $B$ is preserved at the landing point. Use the same landing test for both starting scales,
+\[
+ g(v)=\begin{cases}
+ \exp\left(i\theta\left(J_R(v)-\frac{\log(x/R)}d\right)\right),&v\in B,\\
+ 0,&v\notin B.
+ \end{cases}
+\]
+Since $c(y)=c_y+\log(x/R)/d$, \eqref{eq:timed-additive} gives $\Psi_y=e^{-\sigma_J^2\theta^2\log(2y/x)/2}\widehat H_x^\theta(g)+O_\Theta((\log x)^{-c})$ for $y\in\{y_1,y_2\}$. Multiply the $y_1$ identity by $e^{-\sigma_J^2\theta^2\log(y_2/y_1)/2}\le1$ and subtract. The common functional cancels.
+\end{proof}
+
+\begin{proposition}[Syracuse Gaussian law on odd octaves]\label{prop:oddCLT}
+Put
+\[
+ \zeta_Y(v)=\frac{J(v)-\log Y/d}{\sigma_J\sqrt{\log Y}}.
+\]
+For every real $\omega$, with $\theta_Y=\omega/(\sigma_J\sqrt{\log Y})$,
+\begin{equation}\label{eq:relative}
+ \lim_{Y\to\infty}\Bigl(\E\bigl[e^{i\theta_Y(J(W_Y)-\log Y/d)}\ind_B(W_Y)\bigr]-m(Y)e^{-\omega^2/2}\Bigr)=0.
+\end{equation}
+Consequently, for every real $t$,
+\begin{equation}\label{eq:oddCLT}
+ \lim_{Y\to\infty}\Pp\bigl(W_Y\in B,\ \zeta_Y(W_Y)\le t\bigr)=h\Phi(t).
+\end{equation}
+\end{proposition}
+The relative law \eqref{eq:relative} uses neither the existence of $\dens(B)$ nor Proposition~\ref{prop:positive}; Section~\ref{sec:density} supplies the mass, and Proposition~\ref{prop:positive} its positivity.
+\begin{proof}
+Fix $\omega\in\R$, let $\theta_Y=\omega/(\sigma_J\sqrt{\log Y})$, put $\Theta=1+|\omega|/\sigma_J$, and fix $R\ge x_0(\Theta)$. Descend through $y_i=Y^{\alpha^{-i}}$, stopping at the first $z=y_m$ in $[R^\alpha,R^{\alpha^2})$. At each step $x_i=y_i^{1/\alpha^2}\ge R$, and the frequency condition of Lemma~\ref{lem:step} holds because $\log x_i\le\log Y$.
+
+The Gaussian factors telescope, while all propagated error multipliers are at most one:
+\begin{equation}\label{eq:telescope}
+ \Psi_Y(\theta_Y;R)
+ =e^{-\omega^2(1-\log z/\log Y)/2}\Psi_z(\theta_Y;R)
+       +O_\omega((\log R)^{-c}).
+\end{equation}
+Indeed, $\sigma_J^2\theta_Y^2\log(Y/z)=\omega^2(1-\log z/\log Y)$, and
+$\sum_i(\log x_i)^{-c}\ll(\log R)^{-c}$ is a geometric sum when read upwards from the bottom scale. The same chain at $\theta=0$, where $\Psi_y(0;R)=m(y)$, gives
+\begin{equation}\label{eq:mass-chain}
+ |m(Y)-m(z)|\ll(\log R)^{-c}.
+\end{equation}
+
+For this fixed $R$, all possible starts in the bottom octave belong to the finite interval $[R^\alpha,2R^{\alpha^2})$. Their times $J_R(v)$ are finite on $B$. Consequently
+\[
+ \Psi_z(\theta_Y;R)-m(z)\longrightarrow0
+\]
+uniformly in the allowed $z$ as $Y\to\infty$.
+
+The cutoff clock must be replaced before sending $R$ to infinity. Define
+\[
+ G(R)=\max\{J(v):v\le R, v\text{ odd},\ v\in B\}<\infty.
+\]
+For $W\in B$ above $R$,
+\[
+ J_R(W)\le J(W)\le J_R(W)+G(R).
+\]
+Thus replacing $J_R$ by $J$ changes the characteristic function by at most $|\theta_Y|G(R)\to0$ for fixed $R$. Replacing $c(Y)$ by $\log Y/d$ also changes it by $o(1)$. Equations~\eqref{eq:telescope} and~\eqref{eq:mass-chain} now imply
+\begin{align*}
+ \limsup_{Y\to\infty}\left|
+ \E\left[e^{i\theta_Y(J(W_Y)-\log Y/d)}\ind_B(W_Y)\right]
+       -m(Y)e^{-\omega^2/2}\right|
+ \le C_\omega(\log R)^{-c}.
+\end{align*}
+Only now let $R\to\infty$; the left side vanishes, which is \eqref{eq:relative}. By Proposition~\ref{prop:basin}, $m(Y)\to h>0$. Hence the subprobability laws of $\zeta_Y(W_Y)$ on $\{W_Y\in B\}$ have masses tending to $h$ and characteristic functions tending to $he^{-\omega^2/2}$. Normalize their masses and apply L\'evy's continuity theorem to obtain \eqref{eq:oddCLT}.
+\end{proof}
+
+The cutoff is held fixed while the source tends to infinity. No bound on the growth of $G(R)$ is required.
+
+\section{The shortcut clock and natural density}\label{sec:clock}
+Let $v\in B$ be odd and $J=J(v)$. If $a_j=\nu_2(3S^{j-1}(v)+1)$, the exact product identity gives
+\[
+ 1=v3^J2^{-\Sigma_J}\prod_{j<J}\left(1+\frac1{3S^j(v)}\right).
+\]
+A Syracuse step with valuation $a_j$ takes exactly $a_j$ shortcut steps, and the intermediate values are even, so the first shortcut visit to $1$ is the final Syracuse value and $\tau(v)=\Sigma_J$. Taking base-$2$ logarithms gives
+\begin{equation}\label{eq:clock}
+ \tau(v)=(\log_2 3)J(v)+\log_2 v+\epsilon(v),
+ \qquad\epsilon(v)=\log_2\prod_{j<J}\left(1+\frac1{3S^j(v)}\right).
+\end{equation}
+The error needs only a logarithmic bound in the number of odd steps.
+\begin{lemma}[Packing the pre-hit states]\label{lem:packing}
+For every odd $v\in B$,
+\[
+ 1\le\prod_{j<J(v)}\left(1+\frac1{3S^j(v)}\right)\le J(v)+1.
+\]
+Consequently $0\le\epsilon(v)\le\log_2(J(v)+1)$.
+\end{lemma}
+\begin{proof}
+The pre-hit states are distinct: a repetition before the first $1$ would trap the orbit in a cycle avoiding $1$. Order these $J$ distinct positive integers as $r_1<\cdots<r_J$. Since $r_i\ge i$,
+\[
+ \prod_{i=1}^J\left(1+\frac1{3r_i}\right)
+ \le\prod_{i=1}^J\left(1+\frac1i\right)=J+1.
+\]
+The empty product covers $v=1$.
+\end{proof}
+
+Since $\log3+d=2\log2$ and $\sqrt{\vsc}=(\log_23)\sigma_J$, the identity \eqref{eq:clock} gives, for odd $v\in B$ with $v>1$,
+\begin{equation}\label{eq:clock-centered}
+ Z(v)=\frac{J(v)-\log v/d+\epsilon(v)/\log_23}{\sigma_J\sqrt{\log v}}.
+\end{equation}
+
+\begin{proposition}[Shortcut Gaussian law on odd octaves]\label{prop:shortcut-octave}
+For every real $t$,
+\begin{equation}\label{eq:shortcut-octave}
+ \Pp\bigl(W_Y\in B,\ Z(W_Y)\le t\bigr)\longrightarrow h\Phi(t)\qquad(Y\to\infty).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{lem:transfer} to the measures $\mu_Y(\cdot)=\Pp(W_Y\in\cdot\cap B)$, whose masses tend to $h$ by Proposition~\ref{prop:basin}, with
+\[
+ \zeta_Y(v)=\frac{J(v)-\log Y/d}{\sigma_J\sqrt{\log Y}},\qquad \zeta'_Y(v)=Z(v).
+\]
+Equation~\eqref{eq:oddCLT} gives $\mu_Y\{\zeta_Y\le u\}\to h\Phi(u)$. For $v\in[Y,2Y)$, \eqref{eq:clock-centered} gives
+\[
+ Z(v)-\zeta_Y(v)=\zeta_Y(v)\left(\sqrt{\frac{\log Y}{\log v}}-1\right)
+ +O\left(\frac1{\sqrt{\log Y}}\right)
+ +\frac{\epsilon(v)}{(\log_23)\sigma_J\sqrt{\log v}}.
+\]
+The first term is $O(|\zeta_Y(v)|/\log Y)$. On $\{|\zeta_Y|\le K\}$ one has $J(v)\le2\log Y/d$ for large $Y$, so Lemma~\ref{lem:packing} bounds the last term by $O(\log\log Y/\sqrt{\log Y})$. Since $\mu_Y\{|\zeta_Y|>K\}\to h(1-\Phi(K)+\Phi(-K))$, which is small for large $K$, we get $\mu_Y\{|\zeta'_Y-\zeta_Y|>\eta\}\to0$ for every $\eta>0$. Lemma~\ref{lem:transfer} gives \eqref{eq:shortcut-octave}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gaussian}]
+Proposition~\ref{prop:basin} gives $\dens(B)=h>0$. Fix $t$. By Proposition~\ref{prop:shortcut-octave} and Lemma~\ref{lem:octaves}(i), the set $\{v\text{ odd}:v\in B,\ v>1,\ Z(v)\le t\}$ has density $h\Phi(t)/2$. Now fix $\nu\ge1$. For odd $v\in B$ with $v>1$, one has $2^\nu v\in B$, $\tau(2^\nu v)=\nu+\tau(v)$ and $\log(2^\nu v)=\log v+\nu\log2$, so
+\[
+ Z(2^\nu v)=\frac{\sqrt{\vsc\log v}\,Z(v)+\nu(1-\scal\log2)}{\sqrt{\vsc(\log v+\nu\log2)}}.
+\]
+Thus $Z(2^\nu v)-Z(v)\to0$ uniformly on $\{|Z(v)|\le K\}$ as $v\to\infty$. Apply Lemma~\ref{lem:transfer} to $X^{-1}$ times counting measure on the odd members of $B$ in $(1,X)$, with $\zeta_X=Z$ and $\zeta'_X(v)=Z(2^\nu v)$; the odd law just proved gives the limits $h\Phi(u)/2$ and makes $Z$ tight, so $\mu_X\{|\zeta'_X-\zeta_X|>\eta\}\to0$. The set $\{v\text{ odd}:v\in B,\ Z(2^\nu v)\le t\}$ therefore has density $h\Phi(t)/2$. These sets, for $\nu\ge0$, are the classes $E_\nu$ of Lemma~\ref{lem:octaves}(ii) for $E=\{n\in B:n>1,\ Z(n)\le t\}$, up to the single point $v=1$. That lemma gives $\dens(E)=h\Phi(t)$.
+\end{proof}
+
+\section{Location, clock, and initial valuation}\label{sec:joint}
+The Gaussian law also describes uniformly sampled starts without conditioning on a fixed octave. For all sufficiently large $X$, let $N_X$ be uniform on $B\cap(1,X)$, and put
+\[
+ \bar Z_X(n)=\frac{\tau(n)-\scal\log X}{\sqrt{\vsc\log X}}.
+\]
+
+\begin{corollary}[Joint law]\label{cor:joint}
+As $X\to\infty$,
+\[
+ \left(\frac{N_X}{X},\bar Z_X(N_X),\nu_2(N_X)\right)
+ \Longrightarrow (U,\mathcal Z,\xi),
+\]
+where the three variables on the right are independent, $U$ is uniform on $[0,1]$, $\mathcal Z$ is standard normal, and $\Pp(\xi=r)=2^{-r-1}$ for $r\ge0$. Equivalently, the expectations of every bounded continuous function of the triple converge to its expectation under this product law. In particular, for fixed $0\le u_1<u_2\le1$, $t_1<t_2$ and $r\ge0$,
+\begin{align}\label{eq:joint}
+ \frac1X\#\{1<n<X:\ n\in B,\ u_1\le n/X<u_2,&\ t_1<\bar Z_X(n)\le t_2,\ \nu_2(n)=r\}\notag\\
+ &\longrightarrow h(u_2-u_1)2^{-r-1}\bigl(\Phi(t_2)-\Phi(t_1)\bigr).
+\end{align}
+\end{corollary}
+\begin{proof}
+For fixed $0<b\le1$, Theorem~\ref{thm:gaussian} applied below $bX$ gives
+\[
+ X^{-1}\#\{1<n<bX:\ n\in B,\ Z(n)\le t\}\longrightarrow hb\Phi(t).
+\]
+Let $\mu_X$ be $X^{-1}$ times counting measure on $\{n\in B:1<n<X,\ u_1\le n/X<u_2\}$. Subtracting prefixes gives $\mu_X\{Z\le t\}\to h(u_2-u_1)\Phi(t)$. The identity
+\[
+ \bar Z_X(n)=\sqrt{\frac{\log n}{\log X}}Z(n)
+       +\frac{\scal\log(n/X)}{\sqrt{\vsc\log X}}
+\]
+shows that $\bar Z_X-Z\to0$ uniformly on $\{n\ge\delta_0X,\ |Z(n)|\le\Lambda\}$, for fixed $\delta_0>0$ and $\Lambda<\infty$. The rest has $\mu_X$-measure at most $\delta_0+h(1-\Phi(\Lambda)+\Phi(-\Lambda))+o(1)$. Hence $\mu_X\{|\bar Z_X-Z|>\eta\}\to0$ for every $\eta>0$, and Lemma~\ref{lem:transfer}, with $\zeta_X=Z$ and $\zeta'_X=\bar Z_X$, gives $\mu_X\{\bar Z_X\le t\}\to h(u_2-u_1)\Phi(t)$. Subtracting clock thresholds proves \eqref{eq:joint} with the valuation condition removed.
+
+For divisibility by $2^r$, substitute $n=2^rm$ and $X_r=X/2^r$. The exact identity $\tau(2^rm)=r+\tau(m)$ gives
+\[
+ \bar Z_X(2^rm)=\sqrt{\frac{\log X_r}{\log X}}\bar Z_{X_r}(m)
+       +\frac{r(1-\scal\log2)}{\sqrt{\vsc\log X}}.
+\]
+For fixed $r$ this is a vanishing change of normalization. By the first part at scale $X_r$ and Lemma~\ref{lem:transfer}, the rectangle count restricted to $2^r\mid n$ has limit $h2^{-r}(u_2-u_1)(\Phi(t_2)-\Phi(t_1))$; the possible omitted point $m=1$ changes each count by at most one. Subtract the count for $2^{r+1}\mid n$ to obtain \eqref{eq:joint}.
+
+Finally, $\#(B\cap(1,X))/X\to h>0$, and
+\[
+ \limsup_{X\to\infty}\Pp\{\nu_2(N_X)\ge m_0\}
+ \le 2^{-m_0}/h.
+\]
+This geometric tail bound, clock tightness, and the compact location interval allow finite rectangles to approximate bounded continuous tests. Dividing \eqref{eq:joint} by the basin proportion proves the joint weak limit.
+\end{proof}
+
+The initial valuation is singled out by the exact doubling identity. This conclusion requires no new arithmetic mixing estimate. The windows and valuation classes are fixed; the assertion supplies neither shrinking-window limits nor uniformity for a valuation index growing with $X$.
+
+\section{Further consequences and the role of the inputs}\label{sec:extensions}
+
+\subsection{Uniformity and extreme thresholds}
+The counting functions $t\mapsto X^{-1}\#\{n<X:n\in B,\ n>1,\ Z(n)\le t\}$ are nondecreasing, vanish at $-\infty$, and are bounded by $\#(B\cap(1,X))/X\to h$. Since the limit $h\Phi$ is continuous, the convergence in \eqref{eq:gaussian} is uniform in $t\in\R$, by the argument of P\'olya's theorem: a finite grid of thresholds controls all of them by monotonicity. By comparison with fixed thresholds, Corollary~\ref{cor:threshold} extends to $\lambda=+\infty$, with density $0$, and to $\lambda=-\infty$, with density $h$. In particular, every fixed $c'>\scal$ gives $\dens\{n\in B:\tau(n)\ge c'\log n\}=0$. Since every set $\{n\in B:n>1,\ Z(n)\ge K\}$ has positive density, $\limsup_{n\in B,\ n\to\infty}Z(n)=+\infty$.
+
+These conclusions and the strict moving threshold are registered in \path{Collatz.GaussianThresholdExtensions}: \path{gaussianClockLaw_uniform}, \path{extremeThresholdDensity_atTop}, \path{extremeThresholdDensity_atBot}, \path{supercriticalThresholdDensity}, \path{standardizedClock_upperTail_infinite}, and \path{strictMovingThresholdDensity}.
+
+\subsection{Step counts and the ordinary map}
+For $n\in B$ let $N_{\mathrm{odd}}(n)$ be the number of odd steps in the shortcut orbit of $n$ before it reaches $1$. Each odd shortcut step is two steps of the ordinary map $C(n)=n/2$ or $3n+1$, so the ordinary total stopping time is $\sigma(n)=\tau(n)+N_{\mathrm{odd}}(n)$. For odd $v\in B$, $N_{\mathrm{odd}}(v)=J(v)$, and $N_{\mathrm{odd}}(2^\nu v)=N_{\mathrm{odd}}(v)$.
+
+\begin{corollary}[Linear step counts]\label{cor:steps}
+Let $a,b\in\R$ with $\lambda_{a,b}=a\log_23+b\neq0$, and put $L_{a,b}=a\tau+bN_{\mathrm{odd}}$,
+\[
+ \mu_{a,b}=\frac{\lambda_{a,b}}d+\frac a{\log2},\qquad s_{a,b}=|\lambda_{a,b}|\sigma_J.
+\]
+Then, for every $t\in\R$,
+\[
+ \dens\left\{n\in B:\ n>1,\ \frac{L_{a,b}(n)-\mu_{a,b}\log n}{s_{a,b}\sqrt{\log n}}\le t\right\}=h\Phi(t).
+\]
+\end{corollary}
+
+The case $(a,b)=(1,0)$ is Theorem~\ref{thm:gaussian}. The odd steps, $(a,b)=(0,1)$, have mean $\log n/d$ and variance $\sigma_J^2\log n$. The halving steps, $(1,-1)$, also have mean $\log n/d$, with variance $(\log_2\frac32)^2\sigma_J^2\log n$. The ordinary total stopping time, $(1,1)$, has mean $(3/d)\log n$ and variance $2(\log6)^2d^{-3}\log n$; in particular $\dens\{n\in B:\sigma(n)\ge(3/d)\log n\}=h/2$. The excluded combination $\lambda_{a,b}=0$ is degenerate: by \eqref{eq:clock}, $\tau(v)-(\log_23)N_{\mathrm{odd}}(v)=\log_2v+\epsilon(v)$ for odd $v\in B$.
+
+\begin{proof}
+For odd $v\in B$, \eqref{eq:clock} gives $L_{a,b}(v)=\lambda_{a,b}J(v)+a\log_2v+a\epsilon(v)$. Since $\mu_{a,b}\log v=\lambda_{a,b}\log v/d+a\log_2v$,
+\[
+ \frac{L_{a,b}(v)-\mu_{a,b}\log v}{s_{a,b}\sqrt{\log v}}
+ =\operatorname{sgn}(\lambda_{a,b})\,\frac{J(v)-\log v/d}{\sigma_J\sqrt{\log v}}+\frac{a\,\epsilon(v)}{s_{a,b}\sqrt{\log v}}.
+\]
+The proof of Proposition~\ref{prop:shortcut-octave} applies to this expression; when $\lambda_{a,b}<0$ one also uses $\Phi(t)=1-\Phi(-t)$. For halvings, $L_{a,b}(2^\nu v)=L_{a,b}(v)+a\nu$, which is a vanishing shift after normalization, and the proof of Theorem~\ref{thm:gaussian} at the end of Section~\ref{sec:clock} applies unchanged.
+\end{proof}
+
+The registered statements are \path{Collatz.GaussianLinearStepCounts.linearClockLaw} and, in \path{Collatz.GaussianOrdinaryClock}, \path{firstHitting_eq_shortcut_add_oddCount}, \path{ordinaryClockLaw}, and \path{ordinaryExactThreshold}. The ordinary exports concern the actual least ordinary-map hitting time, not merely a surrogate sum. The accepted linear-clock formal proof uses a retained uniform clock-error bound of $401$; the packing argument above is the written exposition, not a claim that this formal dependency has been removed.
+
+\subsection{Adjacent equality and fixed residues}
+By the natural-density form of Gao's coalescence conjecture \cite{Gao,GaoNote}, applied with any deadline tending to infinity, for a set of $n$ of density one there is $m$ with $C^m(n)=C^m(n+1)$ such that the two orbit segments of length $m$ contain the same number of halvings and stay above $1$. Each shortcut step contains exactly one halving. Extending both segments by one step if necessary, so that they end with a halving, the two shortcut orbits meet after the same number of steps, above $1$. Hence, for $n$ in a set of density one,
+\begin{equation}\label{eq:adjacent}
+ n\in B\iff n+1\in B,\qquad\text{and then}\qquad\tau(n+1)=\tau(n).
+\end{equation}
+This is registered as \path{Collatz.GaussianAdjacentClock.adjacent_equality_density}.
+
+\begin{corollary}[Residues]\label{cor:residues}
+For all fixed moduli $q,q'\ge1$, residues $r,r'$, and $t\in\R$,
+\[
+ \dens\{n\in B:\ n>1,\ n\equiv r\ (q),\ \tau(n)\equiv r'\ (q'),\ Z(n)\le t\}=\frac{h\Phi(t)}{qq'}.
+\]
+\end{corollary}
+
+The exact statement is \path{Collatz.GaussianResidueClock.residueClock_hasNatDensity}; the stopping-time marginal is \path{timeClockClass_hasNatDensity} in the same namespace. The formal proof controls clock-filtered adjacent disagreements using continuous moving-cutoff strips, then compares the doubling and odd branches and iterates fixed residue cycles. The moduli are positive and fixed before the counting limit; no uniformity over growing moduli is asserted. Since $\nu_2(n)=r$ is the class of $2^r$ modulo $2^{r+1}$, this law contains the valuation part of Corollary~\ref{cor:joint}. Unlike the doubling-only argument in Section~\ref{sec:joint}, the residue exports also use coalescence.
+
+\subsection{Which inputs are needed}
+The density and scalar Gaussian law have a shared nonnegative-density witness without using the positive predecessor count: \path{Collatz.GaussianDensityWithoutPositivity.exists_density_gaussianClockLaw}, \path{exists_density_gaussianClockLaw_excluding_one}, and \path{exists_density_exactThreshold}. If $h=0$, the scalar CDF and exact-threshold conclusions are trivial subset bounds. The separate positivity input makes $h>0$ and supplies infinitude from positive density. The retained compiled dependency audit for these three exports avoids the G1 positivity theorem in both expression and constructor-support traversals, with the positive-density export as a positive control. This is dependency independence, not import independence, and is not asserted for the other extensions.
+
+\section*{Scope and verification}
+The Gaussian law describes finite first hitting times on $B$. It neither excludes cycles or divergent trajectories outside $B$ nor determines the value of $h$; in particular it does not assert $h=1$. Apart from the basin-density rate in Remark~\ref{rem:rate}, the convergence is qualitative: no Gaussian CDF rate, moment convergence, or uniform approximation in growing tails is asserted. Two features of the argument stand in the way of a rate for the Gaussian approximation. Theorem~\ref{thm:timed} is proved for $|\theta|\le\Theta L^{-1/2}$ with fixed $\Theta$, while a smoothing inequality needs $\Theta$ to grow. Replacing $J_R$ by $J$ in Proposition~\ref{prop:oddCLT} costs $|\theta|G(R)$, and no bound on $G(R)$ is known.
+
+For a fixed coefficient $c'>\scal$, the set $\{n\in B:\tau(n)\ge c'\log n\}$ has density zero, but the Gaussian law does not decide whether it is infinite. The random models discussed in \cite[Theorems 4.1 and 4.2]{KL}, due to Lagarias and Weiss, predict that it is infinite for every $c'$ below $\gamma_{\mathrm{RW}}\approx41.677647$.
+
+Theorem~\ref{thm:gaussian}, Corollary~\ref{cor:threshold} (including its strict form), the weak and rectangle forms of Corollary~\ref{cor:joint}, and the registered conclusions identified in Section~\ref{sec:extensions} have kernel-checked Lean~4 statements. The formalization is available from the author. The original scalar and rectangle interfaces are described in \path{docs/formalization/gaussian-book.md} and \path{docs/formalization/gaussian-law.md}; the additional statements are registered in \path{docs/formalization/gaussian-extensions.md}. The joint weak-convergence and bounded-continuous-test exports are \path{Collatz.GaussianJointWeakConvergence.joint_weak_limit} and \path{joint_bounded_continuous_limit}. They sample the actual basin strictly between $1$ and a real endpoint; their arbitrary point-mass fallback when the finite sample is empty is irrelevant by eventual nonemptiness. Some primitive density exports include the input $1$; removing this single point (and $0$, already outside the positive basin) preserves their asymptotic conclusions. The relative law \eqref{eq:relative} is the composition of two kernel-checked declarations. These proofs use no hypotheses beyond those in the statements, and their only axioms are the standard \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Propositions~\ref{prop:positive}--\ref{prop:discrepancy} are proved inside the same development, by kernel-checked ports and adaptations of the Lean proofs in the public source package \cite{MazurPos}. The passage-based scalar formal proof follows the architecture of Sections~\ref{sec:passage}--\ref{sec:clock}: relative passage, mass, relative shape, and the clock transfer. The written arguments above are an exposition of it, and some intermediate estimates are stated in a form that differs from the formal one. In particular, registration of the exported conclusions is not an assertion that every displayed intermediate estimate is a literal Lean declaration. The extensions reuse the retained module, full warning-fatal build, statement-lock and axiom-audit gates recorded in \path{artifacts/gaussian-extensions-0929/verification.json}; the compact verification snapshot's correspondence to its producer sources is retained in \path{compact-source-audit.md} there. These are the original acceptance receipts, not checks of this revised TeX. The target map and independent statement review are retained in the same artifact directory. Arbitrary odd targets and the Gaussian law for time to the orbit minimum over all integers (queue items 11--12) remain deferred and are not results admitted here. Nor are the written-only local-law and smooth-source companion claims restored.
+
+\section*{Acknowledgment}
+AI assistance was used in the mathematical research and preparation of this manuscript.
+
+\appendix
+\section{Mixing with the total valuation fixed}\label{app:mixing}
+We prove Proposition~\ref{prop:mixing} by running Tao's proofs of his Propositions~1.17 and~1.14 \cite[Sections 6--7]{Tao} under the law of $(a_1,\ldots,a_k)$ conditioned on $\Sigma_k=s$. Write $\Pp_s$ and $\E_s$ for this law. It is the uniform law on the $\binom{s-1}{k-1}$ compositions of $s$ into $k$ positive parts, and $\nu_{k,s}$ is its image under $F_k$ modulo $3^k$. For a function $f$ on $\Z/3^k\Z$ and $1\le\ell\le k$ put
+\[
+ \operatorname{Osc}_{\ell,k}(f)=\sum_{z\in\Z/3^k\Z}\Bigl|f(z)-3^{\ell-k}\sum_{z'\equiv z\ (3^\ell)}f(z')\Bigr|,
+\]
+so that the left side of \eqref{eq:mixing} is $\operatorname{Osc}_{\ell,k}(\nu_{k,s})$. This is the oscillation controlled by Tao's Proposition~1.14. Fix $K>0$ and call $(k,s)$ \emph{central} if $|s-2k|\le K\sqrt{k\log k}$.
+
+\begin{lemma}[Fiber size]\label{lem:fiber-size}
+For central $(k,s)$, $p_k(s)\gg_Kk^{-1/2-K^2/4-o(1)}$. Uniformly for $|j|\le K\sqrt{k\log k}$,
+\[
+ p_k(2k+j)=(4\pi k)^{-1/2}e^{-j^2/4k}\bigl(1+O(k^{-1/2}(\log k)^{3/2})\bigr),
+\]
+and $p_k(2k+j)\ll k^{-K^2/4}$ for $|j|>K\sqrt{k\log k}$.
+\end{lemma}
+\begin{proof}
+This is the moderate-deviation local limit theorem for a lattice law with exponential moments. Tilt the geometric law to mean $s/k$, apply the local limit theorem at the center of the tilted sum, and use that its Cram\'er rate function is $t^2/4+O(|t|^3)$ at $2+t$. The tail bound is the Chernoff bound.
+\end{proof}
+
+\begin{lemma}[Fourier decay with the total fixed]\label{lem:cond-fourier}
+For every $A>0$, every central $(k,s)$, and every $\xi\in\Z/3^k\Z$ not divisible by $3$,
+\[
+ \bigl|\E_s\,e^{-2\pi i\xi F_k(a)/3^k}\bigr|\ll_{A,K}k^{-A}.
+\]
+The same bound holds, with the same proof, for the unconditioned expectation twisted by $e^{2\pi i\vartheta\Sigma_k}$, uniformly in real $\vartheta$, and for $\E\bigl|\E[e^{-2\pi i\xi F_k/3^k}\mid b_1,\ldots,b_N,a_k]\bigr|$, where $b_j=a_{2j-1}+a_{2j}$ are the pair sums and $N=\lfloor k/2\rfloor$.
+\end{lemma}
+\begin{proof}
+Tao's proof of his Proposition~1.17 writes the character sum as an expectation, over the pair sums $b_j$, of a product $\prod_jf_j$ in which $f_j$ averages the character over the fiber $\{a_{2j-1}+a_{2j}=b_j\}$. The product formula is exact because, given all $b_j$, the variables $a_{2j}$ are independent. Discarding phases gives $|\E\,e^{-2\pi i\xi F_k/3^k}|\le\E\prod_j|f_j|$. The event $\{\Sigma_k=s\}$ depends only on the pair sums and $a_k$, so conditioning on it leaves every fiber law unchanged, and the same computation gives $|\E_s\,e^{-2\pi i\xi F_k/3^k}|\le\E_s\prod_j|f_j|$. Tao bounds $\prod_j|f_j|$ pointwise in the pair sums by $\exp(-\varepsilon^3M)$, where $M$ counts the indices $j$ with $b_j=3$ at white points, and his renewal argument shows that the unconditioned expectation of this quantity is $O_A(k^{-A})$. For a nonnegative functional $Y$ of the pair sums, $\E_s[Y]\le\E[Y]/p_k(s)$, and Lemma~\ref{lem:fiber-size} makes the loss polynomial; since $A$ is arbitrary, it is absorbed. The two variants follow in the same way.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:mixing}]
+First let $0.9k\le\ell\le k$. Tao's proof of his Proposition~1.14 goes through under $\Pp_s$ with three local changes.
+\begin{enumerate}
+\item The exceptional event on which some partial sum $a_i+\cdots+a_j$ deviates from $2(j-i+1)$ by more than $C_A(\sqrt{(j-i+1)\log k}+\log k)$ has conditional probability at most its unconditioned probability divided by $p_k(s)$. By Lemma~\ref{lem:fiber-size} this is again $O(k^{-A-1})$ after enlarging $C_A$. Tao's stopping time, the events built from it, and the union bounds are functions of the tuple and are unchanged, as are the Cauchy--Schwarz and Plancherel steps, which do not depend on the measure.
+\item On each event where Tao factorizes $F_k$ into a first block of length $k_1+1$ and a second block of length $k'=k-k_1-1\gg k$ with prescribed first-block total, the two blocks are independent under $\Pp_s$ with uniform-composition laws: a uniform composition with a prescribed partial sum is a product of two uniform compositions. The second block then has the conditioned law at length $k'$ with a total that is central, with a larger constant. Its character at a frequency $3^j2^l\xi'$ depends only on the offset of its last $k''=k'-j$ coordinates, whose law is a mixture over their total of conditioned laws at length $k''$. Lemma~\ref{lem:cond-fourier}, at length $k''\gg k$, bounds the central components, and the other components have weight $\ll k^{-A'}$ by the Chernoff bound and Lemma~\ref{lem:fiber-size}, once the centrality constant for length $k''$ is large.
+\item In Tao's atom bound, at most one first block contributes for a given residue, and its conditional probability is its unconditioned probability times the probability that the second block has total $s$ minus the first-block total, divided by $p_k(s)$. This is at most $k^{1/2+K^2/4+o(1)}$ times Tao's bound, a polynomial loss absorbed by taking $A'$ large.
+\end{enumerate}
+This gives $\operatorname{Osc}_{\ell,k}(\nu_{k,s})\ll_{A,K}k^{-A}$ for $0.9k\le\ell\le k$.
+
+Now let $k^{3/4}\le\ell\le0.9k$. Tao's proof of his Proposition~1.14 for smaller moduli writes $\operatorname{Osc}_{\ell,k}$ through oscillations of the laws of the last $m$ coordinates along a chain of scales $m\ge\ell$, using that $F_k$ modulo $3^m$ depends only on those coordinates. Under $\Pp_s$ the law of the last $m$ coordinates is a mixture, over their total, of conditioned laws at length $m$, and oscillation is convex under mixtures. The central components are covered by the case just proved at length $m$. The other components have weight $\ll m^{-cK'^2}k^{1/2+K^2/4+o(1)}\ll m^{-A}$ for a centrality constant $K'$ depending on $A$ and $K$, because $m\ge k^{3/4}$. Summing over the at most $k\le\ell^{4/3}$ scales of the chain and increasing $A$, and using $k^{-A}\le\ell^{-A}$ in the first case, proves \eqref{eq:mixing} for all $k^{3/4}\le\ell\le k$.
+\end{proof}
+
+The argument above does not give constants uniform down to bounded $\ell$, because its off-central weight bound needs $m\ge k^{3/4}$; this is why Proposition~\ref{prop:mixing} is stated for $\ell\ge k^{3/4}$. The Lean proof in \cite{MazurPos} covers all $1\le\ell\le k$. Outside the central range the conclusion of Lemma~\ref{lem:cond-fourier} can fail; for $s=k$ the offset is deterministic.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Allikvere}
+J. Allikvere,
+\emph{Almost all Collatz orbits attain almost bounded values in natural density},
+preprint, Zenodo, version 2, 22 July 2026.
+\url{https://zenodo.org/records/21499244}. Not refereed.
+
+\bibitem{AL}
+D. Applegate and J. C. Lagarias,
+\emph{Lower bounds for the total stopping time of $3x+1$ iterates},
+Math. Comp. \textbf{72} (2003), 1035--1049.
+\href{https://arxiv.org/abs/math/0103054}{arXiv:math/0103054}.
+
+\bibitem{Gao}
+G.-G. Gao,
+\emph{On consecutive numbers of the same height in the Collatz problem},
+Discrete Math. \textbf{112} (1993), 261--267.
+
+\bibitem{GaoNote}
+D. Leen,
+\emph{Gao's dyadic density-one coalescence conjecture},
+unpublished companion note, 2026, \path{papers/gao-density-one.tex};
+the natural-density form used here is registered as \path{Collatz.GaoCoalescence.strict_density} in \path{docs/formalization/gao-coalescence.md}.
+
+\bibitem{KL}
+A. V. Kontorovich and J. C. Lagarias,
+\emph{Stochastic models for the $3x+1$ and $5x+1$ problems},
+2009. \href{https://arxiv.org/abs/0910.1944v1}{arXiv:0910.1944v1}.
+A revised version is a chapter of \emph{The Ultimate Challenge: The $3x+1$ Problem}, American Mathematical Society, 2010; section and theorem numbers here refer to arXiv v1.
+
+\bibitem{Inselmann}
+M. Inselmann,
+\emph{An approximation of the Collatz map and a lower bound for its average total stopping time},
+preprint, 2024.
+\href{https://arxiv.org/abs/2402.03276v3}{arXiv:2402.03276v3}.
+
+\bibitem{MazurPos}
+L. Mazur,
+\emph{Explicit positive-density Collatz convergence in logarithmic time},
+ProofAtlas source package, version 2, 2026; checked source at commit \texttt{0aef8b0cfaaf}.
+\url{https://proofatlas.ai/formalizations/positive-density-log-time-collatz/}. Not refereed.
+
+\bibitem{MazurND}
+L. Mazur and ProofAtlas,
+\emph{Natural-density Collatz descent (logarithmic time)},
+Lean development, version 2, 21 July 2026.
+\url{https://proofatlas.ai/formalizations/natural-density-log-time-collatz/}. Not refereed.
+
+\bibitem{Rhin}
+G. Rhin,
+\emph{Approximants de Pad\'e et mesures effectives d'irrationalit\'e},
+in S\'eminaire de Th\'eorie des Nombres, Paris 1985--86, vol.~71, Birkh\"auser, 1987, 155--164.
+
+\bibitem{SdW}
+J. L. Simons and B. M. M. de Weger,
+\emph{Theoretical and computational bounds for $m$-cycles of the $3n+1$ problem},
+Acta Arith. \textbf{117} (2005), 51--70.
+
+\bibitem{Tao}
+T. Tao,
+\emph{Almost all orbits of the Collatz map attain almost bounded values},
+Forum Math. Pi \textbf{10} (2022), e12.
+\href{https://doi.org/10.1017/fmp.2022.8}{doi:10.1017/fmp.2022.8}.
+
+\end{thebibliography}
+\end{document}

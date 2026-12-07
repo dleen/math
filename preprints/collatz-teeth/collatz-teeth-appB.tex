@@ -1,0 +1,448 @@
+\section{Proof of the modulated local law}\label{app:local}
+
+This appendix proves Theorem~\ref{thm:A}(c) together with its analogue for the ordinary clock, a lower bound at every central clock, a local law for weighted sampling, and the extension of these results to invariant sets. Throughout, $\aaa=\log_23$, $\beta=d/\log2=2-\aaa$, $h=\dens(B)>0$, $\nu$ is the terminal law of Proposition~\ref{prop:terminal}, and $\mathsf L\in\{\log_23,\log_26\}$ is fixed. Both values exceed $1$ and are irrational, since no positive power of $2$ is a power of $3$ or of $6$. Put
+\[
+ \tau_{\mathsf L}=\tau+(\mathsf L-\aaa)J,\qquad\mu_{\mathsf L}=\frac{\mathsf L}d+\frac1{\log2}=\frac{2+\mathsf L-\aaa}d,\qquad\sigma_{\mathsf L}=\mathsf L\sigma_J,\qquad q_{\mathsf L}(z)=\frac{\log2}{2^{\mathsf L}-1}\,2^{[z]_{\mathsf L}},
+\]
+where $[z]_{\mathsf L}\in[0,\mathsf L)$ is the reduction of $z$ modulo $\mathsf L$. By \eqref{eq:lattice}, $\tau_{\mathsf L}(n)=J(n)\mathsf L+\log_2n+R(n)$ for $n\in B$; in particular $\tau_{\log_26}=\tau+J=\tau_{\rm ord}$. For $\mathsf L=\aaa$ these objects are $\tau$, $\mu$, $\sigma$ and $q$; for $\mathsf L=\log_26$ they are $\tau_{\rm ord}$, $3/d$, $\sigma_6$ and $q_{\log_26}(z)=\frac{\log2}5\,2^{[z]_{\log_26}}$. Let $\pi^{\mathsf L}_X$ be the law of $\tau_{\mathsf L}(N)$ for $N$ uniform on $B\cap(1,X)$, let $G^{\mathsf L}_X(j)=g_{\sigma_{\mathsf L}^2\log X}(j-\mu_{\mathsf L}\log X)$, let $(\nu*f)(z)=\int f(z-r)\,d\nu(r)$ for an $\mathsf L$-periodic $f$, and
+\[
+ \Omega_{\mathsf L}=\frac{\mathsf L}h\,(\nu*q_{\mathsf L}),
+\]
+so that $\pi^\aaa_X=\pi_X$, $G^\aaa_X=G_X$ and $\Omega_\aaa=\Omega$. Besides $q_{\mathsf L}$ we use the \emph{octave kernel}
+\[
+ q_o(z)=2\log2\cdot2^{-[-z]_{\mathsf L}}\,\ind\{[-z]_{\mathsf L}<1\},
+\]
+an $\mathsf L$-periodic function with $\int_0^{\mathsf L}q_o=2\log2\int_0^12^{-t}\,dt=1$ that vanishes on an arc of length $\mathsf L-1$. The auxiliary objects below depend on $\mathsf L$ through $\tau_{\mathsf L}$, $\mu_{\mathsf L}$, $\sigma_{\mathsf L}$ and the reduction modulo $\mathsf L$, which their notation does not repeat; for $\mathsf L=\aaa$ they are the objects to which Appendix~\ref{app:invariant} refers. For real $y\ge2$ and $j\in\Z$ put
+\[
+ \varpi_y(j)=\Pp\bigl(W_y\in B,\ \tau_{\mathsf L}(W_y)=j\bigr),\qquad
+ P^{\rm o}_y(j)=\mathsf L\,(\nu*q_o)\bigl(j-\log_2(2y)\bigr)\,g_{\sigma_{\mathsf L}^2\log y}\bigl(j-\mu_{\mathsf L}\log(2y)\bigr).
+\]
+
+\begin{lemma}[Profiles]\label{lem:B-profile}
+The function $q_{\mathsf L}$ is right-continuous and lower semicontinuous, $\int_0^{\mathsf L}q_{\mathsf L}=1$, and $\frac{\log2}{2^{\mathsf L}-1}\le q_{\mathsf L}<\frac{2^{\mathsf L}\log2}{2^{\mathsf L}-1}$. Let $\nu'$ be a finite measure on $[0,\infty)$ of mass $m'>0$, and $\Omega'=(\mathsf L/m')(\nu'*q_{\mathsf L})$. Then $\Omega'$ is $\mathsf L$-periodic, right-continuous and lower semicontinuous, so it attains its minimum; it has mean $1$ on $\R/\mathsf L\Z$ and total variation at most $2\mathsf L\log2$ there, and
+\[
+ \frac{\mathsf L\log2}{2^{\mathsf L}-1}\le\Omega'\le\frac{2^{\mathsf L}\mathsf L\log2}{2^{\mathsf L}-1},\qquad
+ \widehat{\Omega'}(l)=\frac{\widehat{\nu'}(l)}{m'}\cdot\frac{\log2}{\log2-2\pi il/\mathsf L}\quad(l\in\Z),
+\]
+where $\widehat{\Omega'}(l)=\mathsf L^{-1}\int_0^{\mathsf L}\Omega'(z)e^{-2\pi ilz/\mathsf L}\,dz$ and $\widehat{\nu'}(l)=\int e^{-2\pi ilr/\mathsf L}\,d\nu'(r)$.
+\end{lemma}
+
+\begin{proof}
+On $[0,\mathsf L)$, $q_{\mathsf L}$ increases continuously from $\log2/(2^{\mathsf L}-1)$ towards $2^{\mathsf L}\log2/(2^{\mathsf L}-1)$, and at the multiples of $\mathsf L$ it takes the smaller of its one-sided limits. This gives the first statement, a total variation $2\log2$ around the circle, and $\int_0^{\mathsf L}q_{\mathsf L}=1$. Right-continuity of $\nu'*q_{\mathsf L}$ follows by dominated convergence and lower semicontinuity by Fatou's lemma; a lower semicontinuous function on the compact circle attains its minimum. Integrating against $\nu'$ gives the mean, the variation and the bounds. The Fourier coefficient of $q_{\mathsf L}$ is $\frac{\log2}{\mathsf L(2^{\mathsf L}-1)}\int_0^{\mathsf L}e^{z(\log2-2\pi il/\mathsf L)}\,dz=\frac1{\mathsf L}\cdot\frac{\log2}{\log2-2\pi il/\mathsf L}$, and convolution with $\nu'$ multiplies it by $\widehat{\nu'}(l)$.
+\end{proof}
+
+\begin{theorem}[Octave local law]\label{thm:B-octave}
+$\sum_{j\in\Z}|\varpi_y(j)-P^{\rm o}_y(j)|\to0$ as $y\to\infty$.
+\end{theorem}
+
+\begin{theorem}[Modulated local law]\label{thm:B-local}
+As $X\to\infty$,
+\[
+ \sum_{j\in\Z}\bigl|\pi^{\mathsf L}_X(j)-\Omega_{\mathsf L}(j-\log_2X)\,G^{\mathsf L}_X(j)\bigr|\longrightarrow0.
+\]
+\end{theorem}
+
+For $\mathsf L=\aaa$, Theorem~\ref{thm:B-local} is Theorem~\ref{thm:A}(c), and Lemma~\ref{lem:B-profile} with $\nu'=\nu$ contains Proposition~\ref{prop:shape}(a),(c). For $\mathsf L=\log_26$ it is the local law of the ordinary stopping time: the histogram of $\tau_{\rm ord}$ on $B\cap(1,X)$ is, in $\ell^1$, a Gaussian of centre $(3/d)\log X$ and variance $\sigma_6^2\log X$ times the profile $\Omega_{\log_26}(j-\log_2X)$, which has period $\log_26$, mean $1$ and values in $[\frac15\log6,\frac65\log6]$.
+
+\begin{corollary}[Point law on almost all central clocks]\label{cor:B-point}
+Let $K>0$ and $I_X=\{j\in\Z:|j-\mu_{\mathsf L}\log X|\le K\sqrt{\log X}\}$. There are sets $A_X\subseteq I_X$ with $\#A_X=(1-o(1))\#I_X$ such that
+\[
+ \sup_{j\in A_X}\left|\frac{\pi^{\mathsf L}_X(j)}{\Omega_{\mathsf L}(j-\log_2X)\,G^{\mathsf L}_X(j)}-1\right|\longrightarrow0.
+\]
+\end{corollary}
+
+\begin{theorem}[Every central clock is occupied]\label{thm:B-occupancy}
+Let $K>0$ and $I_X$ be as in Corollary~\ref{cor:B-point}, and let $g$ be a continuous $\mathsf L$-periodic function with $g<\Omega_{\mathsf L}$ everywhere. Then, for all large $X$,
+\[
+ \pi^{\mathsf L}_X(j)\ge g(j-\log_2X)\,G^{\mathsf L}_X(j)\qquad\text{for every }j\in I_X.
+\]
+In particular $\liminf_{X\to\infty}\min_{j\in I_X}\pi^{\mathsf L}_X(j)/G^{\mathsf L}_X(j)\ge\min\Omega_{\mathsf L}\ge\mathsf L\log2/(2^{\mathsf L}-1)$, and every central clock is the value of $\tau_{\mathsf L}$ at $\gg_KX/\sqrt{\log X}$ integers of $B\cap(1,X)$.
+\end{theorem}
+
+The constant $\mathsf L\log2/(2^{\mathsf L}-1)$ is $\frac12\log3$ for the shortcut clock and $\frac15\log6$ for the ordinary clock. Theorem~\ref{thm:B-occupancy} is a lower bound; by Corollary~\ref{cor:B-point}, $\pi^{\mathsf L}_X(j)/G^{\mathsf L}_X(j)$ is close to $\Omega_{\mathsf L}(j-\log_2X)$ on almost all central clocks, so the bound is sharp there. The method gives no upper bound at individual clocks: the fibres bound the histogram from below at each clock, and the upper bound holds only in $\ell^1$, through Scheff\'e's identity. Theorems~\ref{thm:B-octave}, \ref{thm:B-local} and~\ref{thm:B-occupancy} and Corollary~\ref{cor:B-point} are proved below; the last subsection treats weighted sampling and invariant sets (Theorems~\ref{thm:B-sampling} and~\ref{thm:B-inv}).
+
+\emph{Strategy.} Theorem~\ref{thm:B-octave} carries the arithmetic. Both $\varpi_y$ and $P^{\rm o}_y$ have total mass tending to $h$, so by Scheff\'e's identity it suffices to bound $\sum_j(P^{\rm o}_y(j)-\varpi_y(j))^+$, and for that a \emph{lower} bound for $\varpi_y(j)$ is enough. We obtain one at each fixed clock $j$ from the exact fibre probabilities of \cite[\S5]{L}: a source whose orbit reaches a shell state $M$ after $k$ odd steps of total valuation $s$ has clock $\tau_{\mathsf L}=s+(\mathsf L-\aaa)k+\tau_{\mathsf L}(M)$, the fibre formula makes $s$ locally negative-binomial, and the joint law of $(\tau_{\mathsf L}(M),R(M))$ on the shell (Lemma~\ref{lem:B-shell}) is the product of a Gaussian and $\nu$. Because only a lower bound is needed, fibres near the two discontinuities of $q_o$ are simply discarded, through a continuous minorant of $q_o$. Theorem~\ref{thm:B-local} then follows by summing octaves and powers of two, which turns $q_o$ into $q_{\mathsf L}$ (Lemma~\ref{lem:B-dyadic}); there $2^{\mathsf L}$ plays the role of the factor $3$ of the shortcut clock. Kept pointwise, the same estimates give Theorem~\ref{thm:B-occupancy}.
+
+\subsection{Inputs}
+\emph{From this paper.} (M1) Input~\ref{in:timed} at its two endpoint sources, through Proposition~\ref{prop:product}, and at $y=x^\alpha$ in Lemma~\ref{lem:B-shell}; through Proposition~\ref{prop:terminal}, whose octave form rests on Proposition~\ref{prop:density}, it also enters on its full source interval. (M2) Propositions~\ref{prop:terminal} and~\ref{prop:product}; in particular $\Pp(W_y\in B)\to h$. (M3) $h>0$ and $\#(B\cap(1,X))=hX+o(X)$, by \cite[Theorem 1.1]{L}. (M4) $\operatorname{tail}(x)\to0$, by Lemma~\ref{lem:tail}. (M5) $\rho^*<\infty$, by Lemma~\ref{lem:tail}, so that $0\le R\le\rho^*$ on $B$. (M6) The identity \eqref{eq:lattice}, in the form $\tau_{\mathsf L}(n)=J(n)\mathsf L+\log_2n+R(n)$.
+
+\emph{From the proof of \cite[Theorem 5.3]{L}.} Let $\alpha=1001/1000$, let $x$ be large, $L=\log x$, $\ell=\lfloor L^{4/5}\rfloor$ and $y=x^\alpha$. Let $a_i$ be the valuations along the orbit of $W_y$ and $\Sigma_k=a_1+\cdots+a_k$. Let $p_k(s)=\binom{s-1}{k-1}2^{-s}$ be the law of a sum of $k$ independent positive geometric variables of parameter $\frac12$, let $\nu_{k,s}$ be the residue law modulo $3^k$ of the affine offset of a uniformly chosen valuation word of length $k$ and total $s$, and let $\pi_\ell$, $D_\ell=3^\ell\pi_\ell$ and $\mathcal M_x$ be as in Input~\ref{in:timed}. Put
+\[
+ \varphi_x(M)=\frac2d\,\frac{D_\ell(M\bmod3^\ell)}M\qquad(M\in\mathcal M_x),
+\]
+so that $H_x(g)=\sum_{M\in\mathcal M_x}\varphi_x(M)g(\Pass_x(M))$. Let $\mathcal T_y=[\log(y/x)/d-L^{4/5},\,\log(2y/x)/d+L^{4/5}]\cap\Z$, so that $|\mathcal T_y|\ll L^{4/5}$, and $n_0=\lfloor L/(10\log2)\rfloor$; eventually $0\le n-\ell\le\min(n_0,0.02L)$ for every $n\in\mathcal T_y$ \cite[\S5.2]{L}. We use:
+\begin{enumerate}
+\item[(L1)] \cite[(20)--(21)]{L}: the event $\mathcal G$ that $|\Sigma_i-2i|\le L^{3/5}$ for all $i\le n_0$ satisfies $\Pp(\mathcal G^c)\ll\exp(-c_0L^{1/5})+x^{-c_0}$ for some $c_0>0$.
+\item[(L2)] \cite[(22)]{L}: for $n\in\mathcal T_y$ and $M\in\mathcal M_x$ let $\mathcal F_{n,M}$ be the event that $S^{n-\ell}(W_y)=M$ and $|\Sigma_i-2i|\le L^{3/5}$ for all $i\le n-\ell$. These events are pairwise disjoint.
+\item[(L3)] \cite[(24)--(25)]{L}: let $n\in\mathcal T_y$, $k=n-\ell$, $M\in\mathcal M_x$, $u=\log_2(2y3^k/M)$. The odd $v$ with $S^k(v)=M$ correspond bijectively to the valuation words of length $k$ whose offset is congruent to $M$ modulo $3^k$, through $v=2^s(M-F_k)/3^k$ with $s$ the total of the word. There is $C_1$ such that, if $u$ has distance at least $C_1x^{-1/2}$ from $\Z$, this start lies in $[y,2y)$ exactly when $s=\lfloor u\rfloor$. Consequently every odd $v\in[y,2y)$ with $S^k(v)=M$ has $\Sigma_k(v)=\lfloor u\rfloor$, and $\Pp(S^k(W_y)=M)$ equals, up to a factor $1+O(1/y)$,
+\[
+ \frac{4\cdot3^k}M\,2^{-\{u\}}\,p_k(\lfloor u\rfloor)\,\nu_{k,\lfloor u\rfloor}(M\bmod3^k).
+\]
+\item[(L4)] \cite[Lemma 5.1]{L}, with $K=1$ and $A=2$: uniformly for $k=n-\ell$, $n\in\mathcal T_y$, and $|s-2k|\le\sqrt{k\log k}$,
+\begin{gather*}
+ \nu_{k,s}(z)=3^{\ell-k}\pi_\ell(z\bmod3^\ell)\bigl(1+\eta_{k,s}(z\bmod3^\ell)\bigr)+\rho_{k,s}(z),\\
+ \norm{\eta_{k,s}}_\infty\ll L^{-1/10}\log L,\qquad\norm{\rho_{k,s}}_1\ll L^{-2}.
+\end{gather*}
+This rests on the fixed-total mixing input \cite[Proposition 3.2]{L}.
+\item[(L5)] \cite[(18)]{L}: uniformly for $0\le k\le0.02L$ and signed measures $\rho$ on $\Z/3^k\Z$,
+\[
+ \sum_{M\in\mathcal M_x}\frac{3^k}M\,|\rho(M\bmod3^k)|\ll\norm\rho_1.
+\]
+\end{enumerate}
+
+\emph{Classical.} The local limit theorem for lattice sums (Gnedenko), applied to $p_k$, whose summands have mean $2$, variance $2$ and maximal span $1$:
+\begin{equation}\label{eq:B-LLT}
+ \sup_s\Bigl|p_k(s)-(4\pi k)^{-1/2}e^{-(s-2k)^2/(4k)}\Bigr|=o(k^{-1/2})\qquad(k\to\infty);
+\end{equation}
+it also follows from Stirling's formula, as in \cite[(12)]{L}. Further: L\'evy's continuity theorem; Weyl's equidistribution theorem and the Weierstrass approximation theorem on the circle; tightness of weakly convergent sequences of finite measures on $\R^2$; Fatou's lemma and the monotone and dominated convergence theorems; uniqueness of Fourier coefficients on the circle; and Lebesgue's criterion: a bounded function that is continuous almost everywhere is Riemann integrable.
+
+\subsection{Gaussian sums, rotation sums, and the dyadic identity}
+\begin{lemma}[Gaussian sums]\label{lem:B-gauss}
+For $V,V'\ge1$ and $c,c'\in\R$:
+\begin{enumerate}
+\item $|\sum_jg_V(j-c)-1|\le2(2\pi V)^{-1/2}$;
+\item $\sum_j|g_V(j-c)-g_{V'}(j-c')|\le|c-c'|(2/(\pi V))^{1/2}+|\log(V'/V)|+2(2\pi V)^{-1/2}+2(2\pi V')^{-1/2}$;
+\item $\sum_{|j-c|>T\sqrt V}g_V(j-c)\le2\bigl(1-\Phi(T-V^{-1/2})\bigr)$ for $T\ge1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $f$ be integrable and of bounded variation $\mathrm{V}(f)$ on $\R$. For each $j$, $|f(j)-\int_j^{j+1}f|\le\mathrm{V}(f;[j,j+1])$, so $|\sum_jf(j)-\int f|\le\mathrm{V}(f)$ and $\sum_j|f(j)|\le\int|f|+\mathrm{V}(f)$. The function $g_V(\cdot-c)$ is unimodal with variation $2g_V(0)=2(2\pi V)^{-1/2}$; this gives (a). For (b), $\int|g_V(u-c)-g_V(u-c')|\,du\le|c-c'|\int|g_V'|=|c-c'|(2/(\pi V))^{1/2}$. With $\phi=g_1$, $s=(V'/V)^{1/2}$ and $w=z/r$, $\partial_r\bigl(r^{-1}\phi(z/r)\bigr)=-r^{-2}(\phi(w)+w\phi'(w))$ and $\int|\phi(w)+w\phi'(w)|\,dw=\int|1-w^2|\phi(w)\,dw\le2$, so $\int|g_V-g_{V'}|\le|\int_1^s2\,dr/r|=|\log(V'/V)|$. Apply the second inequality above to $f=g_V(\cdot-c)-g_{V'}(\cdot-c')$. For (c), $g_V(\cdot-c)$ decreases on $[c,\infty)$, so $\sum_{j>c+T\sqrt V}g_V(j-c)\le\int_{c+T\sqrt V-1}^\infty g_V(u-c)\,du=1-\Phi(T-V^{-1/2})$, and symmetrically.
+\end{proof}
+
+We also use the pointwise bounds $|\partial_ug_V(u)|\le V^{-1}$ and $|\partial_Vg_V(u)|\le(2\pi V)^{-1/2}(2V)^{-1}$; the second holds because $\partial_Vg_V(u)=V^{-1}g_V(u)(w-\frac12)$ with $w=u^2/(2V)$, and $|w-\frac12|e^{-w}\le\frac12$ for $w\ge0$.
+
+\begin{lemma}[Rotation sums]\label{lem:B-rotation}
+Let $F$ be a bounded Riemann-integrable $\mathsf L$-periodic function, for instance one of bounded variation on $\R/\mathsf L\Z$, with mean $\bar F=\mathsf L^{-1}\int_0^{\mathsf L}F$. Then
+\[
+ \sup_{c,c'\in\R}\Bigl|\sum_{j\in\Z}F(j-c)\,g_V(j-c')-\bar F\Bigr|\longrightarrow0\qquad(V\to\infty).
+\]
+Moreover, if $F$ is also Borel measurable, then for every finite measure $\nu'$ on $\R$ the function $\nu'*F$ is bounded and Riemann integrable.
+\end{lemma}
+
+\begin{proof}
+Put $\epsilon_m(F)=\sup_{c\in\R}|m^{-1}\sum_{i=0}^{m-1}F(i-c)-\bar F|$; a shift of the summation index is absorbed in $c$. For $F(z)=e^{2\pi ilz/\mathsf L}$ with $l\ne0$ the sum is a geometric series bounded by $2/|1-e^{2\pi il/\mathsf L}|$, which is finite because $\mathsf L$ is irrational; so $\epsilon_m(F)\to0$ for trigonometric polynomials, hence for continuous $F$ by uniform approximation, hence for Riemann-integrable $F$, which lies between continuous functions $F_-\le F\le F_+$ with $\int_0^{\mathsf L}(F_+-F_-)$ arbitrarily small. Now cut $\Z$ into the blocks $\{bm,\ldots,bm+m-1\}$, $b\in\Z$. Replacing $g_V(j-c')$ by $g_V(bm-c')$ on each block changes the sum by at most $\norm F_\infty\,m\,\mathrm{V}(g_V)=2\norm F_\infty m(2\pi V)^{-1/2}$. The block sums of $F(j-c)$ are $m(\bar F+\theta_b\epsilon_m(F))$ with $|\theta_b|\le1$, and $m\sum_bg_V(bm-c')=1+O(m V^{-1/2})$ by Lemma~\ref{lem:B-gauss}(a) and the same block comparison. Hence the difference in the statement is $O(\norm F_\infty mV^{-1/2})+\epsilon_m(F)(1+O(mV^{-1/2}))$. Let $V\to\infty$, then $m\to\infty$. For the last statement, $\nu'*F$ is defined because $F$ is Borel. Let $D\subseteq\R$ be the $\mathsf L$-periodic set where $F$ is discontinuous, a Borel null set. By dominated convergence $\nu'*F$ is continuous at every $z$ with $\nu'(z-D)=0$, and $\int_0^{\mathsf L}\nu'(z-D)\,dz=\nu'(\R)\operatorname{Leb}(D\cap[0,\mathsf L))=0$ by Tonelli's theorem.
+\end{proof}
+
+\begin{lemma}[Dyadic identity]\label{lem:B-dyadic}
+For every real $z$, $\sum_{b\ge0}2^{-b-1}q_o(z+b)=q_{\mathsf L}(z)+\log2\cdot\ind_{\mathsf L\Z}(z)$. Consequently
+\[
+ \sum_{b\ge0}2^{-b-1}(\nu*q_o)(z+b)=(\nu*q_{\mathsf L})(z)+\log2\cdot\lambda_z,\qquad\lambda_z=\nu(\{r:r-z\in\mathsf L\Z\}).
+\]
+\end{lemma}
+
+\begin{proof}
+Both sides are $\mathsf L$-periodic, so let $0\le z<\mathsf L$. For $b\ge0$, $[-z-b]_{\mathsf L}=m\mathsf L-z-b$ for the integer $m$ that puts this number in $[0,\mathsf L)$, and $q_o(z+b)\ne0$ exactly when $m\mathsf L-z-b\in[0,1)$, that is, $b=\lfloor m\mathsf L-z\rfloor$. Since consecutive values of $m\mathsf L-z$ differ by $\mathsf L>1$, the admissible $b\ge0$ correspond bijectively to the integers $m$ with $m\mathsf L\ge z$: these are $m\ge1$ if $z>0$, and $m\ge0$ if $z=0$. The term for $m$ is $2^{-b-1}\cdot2\log2\cdot2^{-(m\mathsf L-z-b)}=\log2\cdot2^z2^{-m\mathsf L}$. Summing over $m\ge1$ gives $\log2\cdot2^z/(2^{\mathsf L}-1)=q_{\mathsf L}(z)$, and $z=0$ adds the term $m=0$, equal to $\log2$. The consequence follows by Tonelli's theorem, since $q_o\ge0$.
+\end{proof}
+
+\subsection{The shell law}
+For $M\in\mathcal M_x\cap B$ put $\zeta_M=(\tau_{\mathsf L}(M)-\mu_{\mathsf L}\log M)/\sqrt L$, and let
+\[
+ \Xi_x=\sum_{M\in\mathcal M_x\cap B}\varphi_x(M)\,\delta_{(\zeta_M,R(M))},
+\]
+a finite measure on $\R^2$ of mass $H_x(\ind_B)\le H_x(1)$.
+
+\begin{lemma}[Shell law]\label{lem:B-shell}
+As $x\to\infty$, $\Xi_x\Rightarrow\Xi_\infty:=N(0,\sigma_{\mathsf L}^2)\otimes\nu$.
+\end{lemma}
+
+\begin{proof}
+Fix $t,\phi\in\R$, put $\theta=t/(\sigma_J\sqrt L)$, $f_\phi(r)=e^{i\phi r}$, which is bounded and Lipschitz on $[0,\infty)$, and use the landing test $g(P)=\ind_B(P)\,e^{i\theta(J(P)-L/d)}f_\phi(R(P))$, of modulus at most $1$.
+
+\emph{Orbit facts.} Let $W>x$ be odd. If $W\in B$, then $J_x(W)<\infty$, $P=\Pass_x(W)\in B$, $J(W)=J_x(W)+J(P)$ by \eqref{eq:split}, and $0\le R(W)-R(P)\le\operatorname{tail}(x)$, because the odd values $S^i(W)$, $i<J_x(W)$, are distinct points of the orbit of $W$ above $x$. Conversely $J_x(W)<\infty$ and $\Pass_x(W)\in B$ imply $W\in B$. The same holds for $M\in\mathcal M_x$, with $J_x(M)=\ell$.
+
+\emph{Source side.} Since $W_y>x$ and $\log(2y)/d=c_y+L/d$, the orbit facts give
+\begin{multline*}
+ \E\Bigl[\ind_B(W_y)e^{i\theta(J(W_y)-\log(2y)/d)}f_\phi(R(W_y))\Bigr]\\
+ =\E\bigl[e^{i\theta(J_x(W_y)-c_y)}g(\Pass_x(W_y));\,J_x(W_y)<\infty\bigr]+O(|\phi|\operatorname{tail}(x)).
+\end{multline*}
+\emph{Shell side.} For $M\in\mathcal M_x\cap B$, $\delta(M)+J(\Pass_x(M))-L/d=\ell-\log(M/x)/d+J(M)-\ell-L/d=J(M)-\log M/d$; so the phase of $\widehat H^\theta_x$ is absorbed exactly, and
+\[
+ \widehat H^\theta_x(g)=\sum_{M\in\mathcal M_x\cap B}\varphi_x(M)\,e^{i\theta(J(M)-\log M/d)}f_\phi(R(M))+O\bigl(|\phi|\operatorname{tail}(x)H_x(1)\bigr).
+\]
+\emph{Comparison.} Input~\ref{in:timed} at $y=x^\alpha$, with $\Theta=1+|t|/\sigma_J$, equates the right side of the source identity with $e^{-\sigma_J^2\theta^2\log(2y/x)/2}\widehat H^\theta_x(g)+O(L^{-c})$, and $\sigma_J^2\theta^2\log(2y/x)/2\to(\alpha-1)t^2/2$. On the other hand $\theta=\omega/(\sigma_J\sqrt{\log y})$ with $\omega=t\sqrt\alpha$, and the centres $\log(2y)/d$ and $\log y/d$ differ by a constant, so Proposition~\ref{prop:product}, applied to the real and imaginary parts of $f_\phi$, shows that the left side of the source identity tends to $e^{-\alpha t^2/2}\int f_\phi\,d\nu$. Dividing by the nonzero Gaussian factor, the finite measures
+\[
+ \Xi'_x=\sum_{M\in\mathcal M_x\cap B}\varphi_x(M)\,\delta_{(\xi_M,R(M))},\qquad\xi_M=\frac{J(M)-\log M/d}{\sigma_J\sqrt L},
+\]
+satisfy $\int e^{it\xi+i\phi r}\,d\Xi'_x\to e^{-t^2/2}\int e^{i\phi r}\,d\nu$ for all $(t,\phi)\in\R^2$. At $t=\phi=0$ their masses tend to $h>0$, so L\'evy's theorem, applied to $\Xi'_x/\Xi'_x(\R^2)$, gives $\Xi'_x\Rightarrow N(0,1)\otimes\nu$. Finally, by \eqref{eq:lattice} and $\mathsf L/d+1/\log2=\mu_{\mathsf L}$, $\tau_{\mathsf L}(M)-\mu_{\mathsf L}\log M=\mathsf L(J(M)-\log M/d)+R(M)$, so $\zeta_M=\mathsf L\sigma_J\xi_M+R(M)/\sqrt L$ with $0\le R(M)\le\rho^*$. As $\mathsf L^2\sigma_J^2=\sigma_{\mathsf L}^2$, this gives $\Xi_x\Rightarrow N(0,\sigma_{\mathsf L}^2)\otimes\nu$.
+\end{proof}
+
+\subsection{Fibres at a fixed clock}
+Fix $\epsilon\in(0,\frac14)$ and $\Delta\ge1$. Let $\chi_\epsilon$ be the continuous piecewise linear function on $[0,\mathsf L)$ that vanishes on $[0,\epsilon/2]\cup[1-\epsilon/2,\mathsf L)$, equals $1$ on $[\epsilon,1-\epsilon]$, and is linear in between. Put $\psi_\epsilon(t)=2^{-t}\chi_\epsilon(t)$ and $q_o^\epsilon(z)=2\log2\cdot\psi_\epsilon([-z]_{\mathsf L})$. Since $\chi_\epsilon$ vanishes near both ends of $[0,\mathsf L)$, $q_o^\epsilon$ is continuous, $\mathsf L$-periodic and Lipschitz; moreover $0\le q_o^\epsilon\le q_o$ and $\int_0^{\mathsf L}(q_o-q_o^\epsilon)\le2\log2\cdot2\epsilon$.
+
+For $M\in\mathcal M_x$ and $k\in\Z$ put
+\begin{gather*}
+ u_M=\log_2\frac{2y}M,\qquad N_M=\frac{u_M}\beta=\frac{\log(2y/M)}d,\\
+ u_{k,M}=u_M+k\aaa,\qquad s_{k,M}=\lfloor u_{k,M}\rfloor,\qquad t_{k,M}=u_{k,M}-s_{k,M},
+\end{gather*}
+and $\mathcal K_M=\{k\in\Z:|k-N_M|\le\Delta\sqrt{N_M}\}$. Since $|\log(M/x)-d\ell|\le L^{7/10}$ on the shell, $N_M+\ell=c_y+\delta(M)$ with $|\delta(M)|\le L^{7/10}/d$, and $N_M=(\alpha-1)L/d+O(L^{4/5})$ uniformly in $M$. Consequently, for all large $x$, all $M\in\mathcal M_x$ and all $k\in\mathcal K_M$: $k+\ell\in\mathcal T_y$, $N_M/2\le k\le0.02L$, and $|s_{k,M}-2k|=|\beta(N_M-k)-t_{k,M}|\le\beta\Delta\sqrt{N_M}+1\le\sqrt{k\log k}$.
+
+\begin{lemma}[Clock dictionary]\label{lem:B-dict}
+Let $v$ be odd and $k\ge1$, and suppose $S^k(v)=M>1$, with valuations of total $s$. Then $T^s(v)=M$, no $T^i(v)$ with $i<s$ equals $1$, and the odd values among $T^i(v)$, $i<s$, are $v,S(v),\ldots,S^{k-1}(v)$. Hence $v\in B$ if and only if $M\in B$, and then $J(v)=k+J(M)$ and $\tau_{\mathsf L}(v)=s+(\mathsf L-\aaa)k+\tau_{\mathsf L}(M)$.
+\end{lemma}
+
+\begin{proof}
+From an odd $u$ with valuation $a$, the shortcut orbit visits $2^{a-1}S(u),\ldots,2S(u),S(u)$, so it reaches $S(u)$ after exactly $a$ steps, and the intermediate values are even. If some $S^i(v)$ with $i<k$ were $1$, then $S^k(v)=1$, since $S(1)=1$. So the first $s$ shortcut values are not $1$, and exactly $k$ of them are odd. Hence $\tau(v)=s+\tau(M)$ and $J(v)=k+J(M)$, and $\tau_{\mathsf L}=\tau+(\mathsf L-\aaa)J$ gives the last identity.
+\end{proof}
+
+\begin{proposition}[Lower bound at a fixed clock]\label{prop:B-lower}
+There are $\eta_x\to0$ and functions $e_x\ge0$ on $\Z$ with $\sum_je_x(j)\ll L^{-6/5}$ such that, for every $j\in\Z$,
+\begin{gather*}
+ \varpi_y(j)\ge(1-\eta_x)\sum_{M\in\mathcal M_x\cap B}2d\,\varphi_x(M)\,\kappa_M(j)-e_x(j),\\
+ \kappa_M(j)=\sum_{k\in\mathcal K_M}\ind\{s_{k,M}+(\mathsf L-\aaa)k+\tau_{\mathsf L}(M)=j\}\,\psi_\epsilon(t_{k,M})\,p_k(s_{k,M}).
+\end{gather*}
+\end{proposition}
+
+\begin{proof}
+\emph{Reassembly.} Fix $j$. For $n\in\mathcal T_y$ and $M\in\mathcal M_x\cap B$, Lemma~\ref{lem:B-dict} with $k=n-\ell$ shows that on $\mathcal F_{n,M}$ the source lies in $B$ and $\tau_{\mathsf L}(W_y)=\Sigma_k+(\mathsf L-\aaa)k+\tau_{\mathsf L}(M)$. By the disjointness (L2),
+\[
+ \varpi_y(j)\ge\sum_{M\in\mathcal M_x\cap B}\ \sum_{k\in\mathcal K_M}\Pp\bigl(\mathcal F_{k+\ell,M},\ \Sigma_k=j-(\mathsf L-\aaa)k-\tau_{\mathsf L}(M)\bigr),
+\]
+where we have also discarded the nonnegative terms with $n-\ell\notin\mathcal K_M$. Discard further the terms with $j-(\mathsf L-\aaa)k-\tau_{\mathsf L}(M)\ne s_{k,M}$ or $\chi_\epsilon(t_{k,M})=0$.
+
+\emph{Prefix condition.} For $k\le n_0$ a violation of $|\Sigma_i-2i|\le L^{3/5}$ at some $i\le k$ implies $\mathcal G^c$, so $\Pp(\mathcal F_{k+\ell,M},\Sigma_k=s)\ge\Pp(S^k(W_y)=M,\Sigma_k=s)-\Pp(S^k(W_y)=M,\Sigma_k=s,\mathcal G^c)$. For fixed $k$ the events $\{S^k(W_y)=M,\Sigma_k=s\}$ are disjoint in $(M,s)$, and every term retained above has $s=j-(\mathsf L-\aaa)k-\tau_{\mathsf L}(M)$; so the subtracted probabilities, summed over $j$, $M$ and $k$, total at most $|\mathcal T_y|\,\Pp(\mathcal G^c)\ll L^{4/5}(e^{-c_0L^{1/5}}+x^{-c_0})$ by (L1). This is the first part $e^{(1)}_x$ of $e_x$.
+
+\emph{Fibres.} In a retained term, $t_{k,M}\in(\epsilon/2,1-\epsilon/2)$, so $u_{k,M}=\log_2(2y3^k/M)$ has distance at least $\epsilon/2>C_1x^{-1/2}$ from $\Z$. By (L3), every start in $[y,2y)$ with $S^k(v)=M$ has $\Sigma_k=s_{k,M}$, and the starts of all words of total $s_{k,M}$ with the right residue lie in $[y,2y)$; so with $s=s_{k,M}$ and $t=t_{k,M}$, (L3) gives
+\[
+ \Pp\bigl(S^k(W_y)=M,\ \Sigma_k=s\bigr)=\frac{4\cdot3^k}M\bigl(1+O(1/y)\bigr)2^{-t}p_k(s)\,\nu_{k,s}(M\bmod3^k).
+\]
+\emph{Coarse comparison.} By the remarks before Lemma~\ref{lem:B-dict}, (L4) applies to the pair $(k,s)$, and the definition of $\varphi_x$ gives $(4\cdot3^k/M)\,3^{\ell-k}\pi_\ell(M\bmod3^\ell)=2d\,\varphi_x(M)$. Hence
+\[
+ \frac{4\cdot3^k}M\,\nu_{k,s}(M\bmod3^k)\ge2d\,\varphi_x(M)\bigl(1-\norm{\eta_{k,s}}_\infty\bigr)-\frac{4\cdot3^k}M\,|\rho_{k,s}(M\bmod3^k)|.
+\]
+As $2^{-t}\ind\{\chi_\epsilon(t)>0\}\ge\psi_\epsilon(t)$, the main terms give the claim with $\eta_x=C/y+\sup_{k,s}\norm{\eta_{k,s}}_\infty\ll L^{-1/10}\log L$. The remainders contribute
+\[
+ e^{(2)}_x(j)=2\sum_{M\in\mathcal M_x\cap B}\sum_{k\in\mathcal K_M}\ind\{s_{k,M}+(\mathsf L-\aaa)k+\tau_{\mathsf L}(M)=j\}\,\frac{4\cdot3^k}M\,p_k(s_{k,M})\,|\rho_{k,s_{k,M}}(M\bmod3^k)|.
+\]
+Summing over $j$ removes the indicator; enlarging the sum to all pairs $(k,s)$ with $k+\ell\in\mathcal T_y$ and $|s-2k|\le\sqrt{k\log k}$, and applying (L5),
+\[
+ \sum_je^{(2)}_x(j)\le8\sum_k\sum_sp_k(s)\sum_{M\in\mathcal M_x}\frac{3^k}M|\rho_{k,s}(M\bmod3^k)|\ll\sum_k\sum_sp_k(s)\norm{\rho_{k,s}}_1\ll|\mathcal T_y|\,L^{-2}.
+\]
+Put $e_x=e^{(1)}_x+e^{(2)}_x$. As $|\mathcal T_y|\ll L^{4/5}$, $\sum_je_x(j)\ll L^{-6/5}$.
+\end{proof}
+
+For $M\in\mathcal M_x\cap B$ and $j\in\Z$ write $z_j=j-\log_2(2y)$, $c_j=j-\mu_{\mathsf L}\log(2y)$, $V_M=\sigma_{\mathsf L}^2\log(2y/M)$, and
+\[
+ G_M(j)=\psi_\epsilon\bigl([R(M)-z_j]_{\mathsf L}\bigr)\,\frac{\mathsf L}\beta\,g_{V_M}\bigl(c_j-\sqrt L\,\zeta_M\bigr).
+\]
+
+\begin{lemma}[Selected fibres]\label{lem:B-kernel}
+Let $M\in\mathcal M_x\cap B$ and $j\in\Z$.
+\begin{enumerate}
+\item There is at most one $k\in\Z$ with $s_{k,M}+(\mathsf L-\aaa)k+\tau_{\mathsf L}(M)=j$. It exists if and only if $[R(M)-z_j]_{\mathsf L}<1$, and then $t_{k,M}=[R(M)-z_j]_{\mathsf L}$.
+\item As $x\to\infty$, uniformly in $M\in\mathcal M_x\cap B$,
+\[
+ \sum_{j\in\Z}\bigl(G_M(j)-\kappa_M(j)\bigr)^+\le\frac2\beta\Bigl(1-\Phi\Bigl(\frac{\beta\Delta}2\Bigr)\Bigr)+o_\Delta(1).
+\]
+\item As $x\to\infty$, uniformly in $M\in\mathcal M_x\cap B$,
+\[
+ \sup_{j\in\Z}\bigl(G_M(j)-\kappa_M(j)\bigr)^+\le N_M^{-1/2}\Bigl((4\pi)^{-1/2}e^{-\beta^2(\Delta-1)^2/4}+o_\Delta(1)\Bigr).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By \eqref{eq:lattice}, $u_{k,M}-(j-(\mathsf L-\aaa)k-\tau_{\mathsf L}(M))=\log_2(2y)-\log_2M+k\aaa-j+(\mathsf L-\aaa)k+\mathsf LJ(M)+\log_2M+R(M)=R(M)-z_j+\mathsf L(k+J(M))$. The condition $s_{k,M}=j-(\mathsf L-\aaa)k-\tau_{\mathsf L}(M)$ says that this number lies in $[0,1)$. As $k$ runs over $\Z$ these numbers run over the coset $R(M)-z_j+\mathsf L\Z$, which meets $[0,1)$ at most once, since $\mathsf L>1$, namely at $[R(M)-z_j]_{\mathsf L}$ when that is less than $1$; and then $t_{k,M}$ is this number.
+
+(b) Write $N=N_M$. Let $\mathcal J_M$ be the set of $j$ with $\psi_\epsilon([R(M)-z_j]_{\mathsf L})>0$. By (a), $j\mapsto k$ is a bijection from $\mathcal J_M$ onto $\{k\in\Z:\chi_\epsilon(t_{k,M})>0\}$, with inverse $k\mapsto s_{k,M}+(\mathsf L-\aaa)k+\tau_{\mathsf L}(M)$; and $G_M=0$ off $\mathcal J_M$. For $j\in\mathcal J_M$ with its $k$, put $s=s_{k,M}$ and $t=t_{k,M}$. Then $\kappa_M(j)=\psi_\epsilon(t)p_k(s)\ind\{k\in\mathcal K_M\}$, and, since $\mu_{\mathsf L}\log(2y/M)=(2+\mathsf L-\aaa)N$, $c_j-\sqrt L\zeta_M=j-\tau_{\mathsf L}(M)-(2+\mathsf L-\aaa)N=s+(\mathsf L-\aaa)k-(2+\mathsf L-\aaa)N$. From $s=u_M+k\aaa-t$, $u_M=\beta N$ and $\aaa=2-\beta$,
+\[
+ c_j-\sqrt L\zeta_M=\mathsf L(k-N)-t,\qquad s-2k=\beta(N-k)-t.
+\]
+As $V_M=\sigma_{\mathsf L}^2dN=2\mathsf L^2N/\beta^2$, this gives $\frac{\mathsf L}\beta g_{V_M}(c_j-\sqrt L\zeta_M)=\gamma(k):=(4\pi N)^{-1/2}\exp\bigl(-\beta^2(k-N-t/\mathsf L)^2/(4N)\bigr)$. Since $\psi_\epsilon\le1$,
+\[
+ \sum_j(G_M-\kappa_M)^+(j)\le\sum_{k\in\mathcal K_M}\bigl|\gamma(k)-p_k(s_{k,M})\bigr|+\sum_{k\notin\mathcal K_M}\gamma(k).
+\]
+For $|k-N|>\Delta\sqrt N$, $\gamma(k)\le(4\pi N)^{-1/2}\exp(-\beta^2(|k-N|-1)^2/(4N))$; comparing with an integral, the second sum is at most $(2/\beta)(1-\Phi(\beta(\Delta\sqrt N-2)/\sqrt{2N}))$, which is at most $(2/\beta)(1-\Phi(\beta\Delta/2))$ once $N$ is large in terms of $\Delta$. For $k\in\mathcal K_M$ write $D=k-N$, so $|D|\le\Delta\sqrt N$ and $k\ge N/2$. By \eqref{eq:B-LLT}, $p_k(s)=(4\pi k)^{-1/2}e^{-(\beta D+t)^2/(4k)}+o(N^{-1/2})$. Both $(\beta D+t)^2/(4k)$ and $\beta^2(D-t/\mathsf L)^2/(4N)$ equal $\beta^2D^2/(4N)+O_\Delta(N^{-1/2})$, and $|(4\pi k)^{-1/2}-(4\pi N)^{-1/2}|=O_\Delta(N^{-1})$. So each term of the first sum is $o(N^{-1/2})+O_\Delta(N^{-1})$, and there are at most $2\Delta\sqrt N+1$ terms. Finally $N=N_M\ge(\alpha-1)L/(2d)$ for every $M$ in the shell, once $x$ is large.
+
+(c) With the notation of (b), $(G_M-\kappa_M)^+(j)\le|\gamma(k)-p_k(s)|=o(N^{-1/2})+O_\Delta(N^{-1})$ if $k\in\mathcal K_M$, while if $k\notin\mathcal K_M$ then $|k-N-t/\mathsf L|\ge\Delta\sqrt N-1\ge(\Delta-1)\sqrt N$ and $(G_M-\kappa_M)^+(j)\le\gamma(k)\le(4\pi N)^{-1/2}e^{-\beta^2(\Delta-1)^2/4}$.
+\end{proof}
+
+\subsection{Proof of the octave law}
+We need one more uniformity statement.
+
+\begin{lemma}[Uniform shell limit]\label{lem:B-uniform}
+Let $f$ be a bounded Lipschitz $\mathsf L$-periodic function, $V=V(x)$ with $V/L\to v_1\in(0,\infty)$, and $\Xi'_x\Rightarrow\Xi'_\infty$ finite measures on $\R^2$, as $x\to\infty$. For a finite measure $\Xi$ on $\R^2$ and real $z,c$ put $T_\Xi(z,c)=\int f(z-r)\,g_V(c-\sqrt L\zeta)\,d\Xi(\zeta,r)$. Then:
+\begin{enumerate}
+\item for every $W\ge1$, $\sup_{z\in\R,\ |c|\le W\sqrt L}\sqrt L\,\bigl|T_{\Xi'_x}(z,c)-T_{\Xi'_\infty}(z,c)\bigr|\to0$;
+\item $\sup_{c^0,c^1\in\R}\ \sum_{j\in\Z}\bigl|T_{\Xi'_x}(j-c^1,j-c^0)-T_{\Xi'_\infty}(j-c^1,j-c^0)\bigr|\to0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $g_V(c-\sqrt L\zeta)=L^{-1/2}g_{V/L}(c/\sqrt L-\zeta)$, we have $T_\Xi(z,c)=L^{-1/2}\int F_{z,c/\sqrt L}\,d\Xi$ with $F_{z,w}(\zeta,r)=f(z-r)g_{V/L}(w-\zeta)$. Fix $W\ge1$. As $g_{V/L}\to g_{v_1}$ uniformly, and the functions $f(z-r)g_{v_1}(w-\zeta)$, $z\in[0,\mathsf L]$, $|w|\le W$, are uniformly bounded and uniformly Lipschitz in $(z,w,\zeta,r)$, a finite net in $(z,w)$ and $\Xi'_x\Rightarrow\Xi'_\infty$ give $\sup_{z,|w|\le W}|\int F_{z,w}\,d(\Xi'_x-\Xi'_\infty)|\to0$. This is (a). For (b), the at most $2W\sqrt L+1$ indices with $|j-c^0|\le W\sqrt L$ therefore contribute $o(1)$. For the other indices, split $\Xi$ at $|\zeta|=W/2$: where $|\zeta|\le W/2$, $|j-c^0-\sqrt L\zeta|>W\sqrt L/2$, and Lemma~\ref{lem:B-gauss}(a),(c) give
+\[
+ \sum_{|j-c^0|>W\sqrt L}|T_\Xi(j-c^1,j-c^0)|\le\norm f_\infty\Bigl(2\,\Xi(|\zeta|>W/2)+2\,\Xi(\R^2)\bigl(1-\Phi(W\sqrt L/(2\sqrt V)-V^{-1/2})\bigr)\Bigr).
+\]
+The family $(\Xi'_x)$ is tight with bounded masses, and $L/V\to1/v_1$, so this is small uniformly in large $x$ when $W$ is large, for $\Xi'_x$ and for $\Xi'_\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B-octave}]
+Let $y\to\infty$, $x=y^{1/\alpha}$, and fix $\epsilon$ and $\Delta$. Put
+\[
+ S_x(j)=\sum_{M\in\mathcal M_x\cap B}2d\,\varphi_x(M)\,G_M(j)=\mathsf L\sum_{M\in\mathcal M_x\cap B}\varphi_x(M)\,q_o^\epsilon\bigl(z_j-R(M)\bigr)\,g_{V_M}\bigl(c_j-\sqrt L\zeta_M\bigr),
+\]
+using $2d\mathsf L/\beta=2\mathsf L\log2$ and $q_o^\epsilon(z_j-R(M))=2\log2\cdot\psi_\epsilon([R(M)-z_j]_{\mathsf L})$.
+
+\emph{Lower bound.} By Proposition~\ref{prop:B-lower}, $(1-\eta_x)S_x-\varpi_y\le\sum_M2d\varphi_x(M)(G_M-\kappa_M)^++e_x$, so by Lemma~\ref{lem:B-kernel}(b) and $H_x(1)\to1$,
+\[
+ \limsup_{x\to\infty}\sum_j\bigl((1-\eta_x)S_x(j)-\varpi_y(j)\bigr)^+\le2d\cdot\frac2\beta\Bigl(1-\Phi\Bigl(\frac{\beta\Delta}2\Bigr)\Bigr)=4\log2\Bigl(1-\Phi\Bigl(\frac{\beta\Delta}2\Bigr)\Bigr).
+\]
+\emph{Common variance.} Let $V=\sigma_{\mathsf L}^2\log(2y/x)$, so $V/L\to\sigma_{\mathsf L}^2(\alpha-1)$. On the shell $|\log(V_M/V)|\le2|\log(M/x)|/\log(2y/x)=O(L^{-1/5})$, so by Lemma~\ref{lem:B-gauss}(b), $q_o^\epsilon\le2\log2$ and $H_x(1)=O(1)$, replacing $V_M$ by $V$ in $S_x$ costs $O(L^{-1/5})$ in $\ell^1$. The result is $\mathcal U_x(j)=\mathsf L\,T_{\Xi_x}(z_j,c_j)$, in the notation of Lemma~\ref{lem:B-uniform} with $f=q_o^\epsilon$.
+
+\emph{Shell limit.} By Lemma~\ref{lem:B-shell} and Lemma~\ref{lem:B-uniform}(b), applied to $\Xi_x\Rightarrow\Xi_\infty$, $\sum_j|\mathcal U_x(j)-\mathsf L T_{\Xi_\infty}(z_j,c_j)|\to0$, and since $\sqrt L\zeta\sim N(0,\sigma_{\mathsf L}^2L)$ under $N(0,\sigma_{\mathsf L}^2)$,
+\[
+ \mathsf L\,T_{\Xi_\infty}(z_j,c_j)=\mathsf L\,(\nu*q_o^\epsilon)(z_j)\,g_{V+\sigma_{\mathsf L}^2L}(c_j)=\mathsf L\,(\nu*q_o^\epsilon)(z_j)\,g_{\sigma_{\mathsf L}^2\log(2y)}(c_j).
+\]
+\emph{Minorant.} Since $\nu*q_o^\epsilon\le\nu*q_o\le2h\log2$,
+\[
+ \bigl(P^{\rm o}_y(j)-\mathsf L T_{\Xi_\infty}(z_j,c_j)\bigr)^+\le\mathsf L\,\bigl(\nu*(q_o-q_o^\epsilon)\bigr)(z_j)\,g_{\sigma_{\mathsf L}^2\log y}(c_j)+2\mathsf Lh\log2\,\bigl|g_{\sigma_{\mathsf L}^2\log y}(c_j)-g_{\sigma_{\mathsf L}^2\log(2y)}(c_j)\bigr|.
+\]
+The function $\nu*(q_o-q_o^\epsilon)$ has bounded variation on $\R/\mathsf L\Z$ and mean $(h/\mathsf L)\int_0^{\mathsf L}(q_o-q_o^\epsilon)\le4h\epsilon\log2/\mathsf L$. By Lemma~\ref{lem:B-rotation} the first term sums to at most $4h\epsilon\log2+o(1)$, and by Lemma~\ref{lem:B-gauss}(b) the second sums to $o(1)$.
+
+\emph{Assembly.} Apply $(a-b)^+\le(a-c)^+ +|c-c'|+(c'-b)^+$ with $a=P^{\rm o}_y(j)$, $b=\varpi_y(j)$, $c=\mathsf L T_{\Xi_\infty}(z_j,c_j)$ and $c'=(1-\eta_x)S_x(j)$, and bound $|c-c'|\le|c-\mathcal U_x(j)|+|\mathcal U_x(j)-S_x(j)|+\eta_xS_x(j)$, where $\sum_jS_x(j)=O(1)$ by Lemma~\ref{lem:B-gauss}(a). The four preceding steps give
+\[
+ \limsup_{y\to\infty}\sum_j\bigl(P^{\rm o}_y(j)-\varpi_y(j)\bigr)^+\le4h\epsilon\log2+4\log2\Bigl(1-\Phi\Bigl(\frac{\beta\Delta}2\Bigr)\Bigr).
+\]
+The left side does not depend on $\epsilon$ or $\Delta$; let $\epsilon\to0$ and $\Delta\to\infty$.
+
+\emph{Scheff\'e.} $\sum_j\varpi_y(j)=\Pp(W_y\in B)\to h$ by Proposition~\ref{prop:terminal}. The function $\nu*q_o$ has bounded variation and mean $(h/\mathsf L)\int_0^{\mathsf L}q_o=h/\mathsf L$, so $\sum_jP^{\rm o}_y(j)\to h$ by Lemma~\ref{lem:B-rotation}. Therefore
+\[
+ \sum_j|\varpi_y(j)-P^{\rm o}_y(j)|=\sum_j\varpi_y(j)-\sum_jP^{\rm o}_y(j)+2\sum_j\bigl(P^{\rm o}_y(j)-\varpi_y(j)\bigr)^+\longrightarrow0.\qedhere
+\]
+\end{proof}
+
+\subsection{A pointwise octave bound}
+The steps of the preceding proof hold at each clock, up to errors $o((\log y)^{-1/2})$, the size of an individual Gaussian weight.
+
+\begin{proposition}[Pointwise octave bound]\label{prop:B-pointwise}
+Fix $\epsilon\in(0,\frac14)$ and $W\ge1$. As $y\to\infty$, uniformly in $j\in\Z$ with $|c_j|\le W\sqrt{\log y}$,
+\[
+ \varpi_y(j)\ge\mathsf L\,(\nu*q_o^\epsilon)(z_j)\,g_{\sigma_{\mathsf L}^2\log(2y)}(c_j)-o\bigl((\log y)^{-1/2}\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $x=y^{1/\alpha}$, so $\log y=\alpha L$, fix $\Delta\ge1$, and keep the notation of the proof of Theorem~\ref{thm:B-octave}. Since $\kappa_M\ge G_M-(G_M-\kappa_M)^+$ and eventually $\eta_x\le1$, Proposition~\ref{prop:B-lower} gives, for every $j$,
+\[
+ \varpi_y(j)\ge S_x(j)-\eta_xS_x(j)-\sum_{M\in\mathcal M_x\cap B}2d\,\varphi_x(M)\bigl(G_M-\kappa_M\bigr)^+(j)-e_x(j).
+\]
+We bound the last three terms uniformly in $j$. First, $e_x(j)\le\sum_ie_x(i)\ll L^{-6/5}$. Second, $g_{V_M}\le(2\pi V_M)^{-1/2}\ll L^{-1/2}$ on the shell and $q_o^\epsilon\le2\log2$, so $\eta_xS_x(j)\ll\eta_xL^{-1/2}$. Third, by Lemma~\ref{lem:B-kernel}(c), $N_M\ge(\alpha-1)L/(2d)$ and $H_x(1)\to1$, the sum is at most $C_0L^{-1/2}e^{-\beta^2(\Delta-1)^2/4}+o_\Delta(L^{-1/2})$, with $C_0$ depending only on $\alpha$. Next, $|S_x(j)-\mathcal U_x(j)|\ll L^{-1/5}V^{-1/2}$ uniformly in $j$, by the bound on $\partial_Vg_V$ after Lemma~\ref{lem:B-gauss} and $|V_M-V|\ll VL^{-1/5}$ on the shell. By Lemma~\ref{lem:B-uniform}(a) with $W\sqrt\alpha$ in place of $W$, $|\mathcal U_x(j)-\mathsf L T_{\Xi_\infty}(z_j,c_j)|=o(L^{-1/2})$ uniformly in $j$ with $|c_j|\le W\sqrt{\log y}$, and $\mathsf L T_{\Xi_\infty}(z_j,c_j)=\mathsf L(\nu*q_o^\epsilon)(z_j)g_{\sigma_{\mathsf L}^2\log(2y)}(c_j)$. Altogether
+\[
+ \liminf_{y\to\infty}\ \sqrt{\log y}\inf_{|c_j|\le W\sqrt{\log y}}\Bigl(\varpi_y(j)-\mathsf L\,(\nu*q_o^\epsilon)(z_j)\,g_{\sigma_{\mathsf L}^2\log(2y)}(c_j)\Bigr)\ge-\sqrt\alpha\,C_0e^{-\beta^2(\Delta-1)^2/4}.
+\]
+The left side does not depend on $\Delta$; let $\Delta\to\infty$.
+\end{proof}
+
+\subsection{From octaves to all integers}
+\begin{proof}[Proof of Theorem~\ref{thm:B-local}]
+Let $c_X(j)=\#\{n\in B\cap(1,X):\tau_{\mathsf L}(n)=j\}$, $z_j=j-\log_2X$ and $G_X=G^{\mathsf L}_X$. For real $y>0$ let $C_y(i)$ be the number of odd $m\in[y,2y)\cap B$ with $\tau_{\mathsf L}(m)=i$, and $N_y$ the number of odd integers in $[y,2y)$; so $C_y=N_y\varpi_y$ for $y\ge2$, $N_y=y/2+O(1)$, and $N_y=0$ for $y\le\frac12$.
+
+\emph{Dyadic cells.} Every $n\in(1,X)$ is uniquely $n=2^em$ with $e\ge0$ and $m$ odd, and then $m\in[y_{e,b},2y_{e,b})$ for a unique $b\ge0$, where $y_{e,b}=X/2^{e+b+1}$. Since $T(2m')=m'$ is a shortcut step that is not an odd step, $n\in B$ if and only if $m\in B$, and then $\tau_{\mathsf L}(n)=e+\tau_{\mathsf L}(m)$. Removing $n=1$ (that is, $e=0$, $m=1$),
+\[
+ c_X(j)=\sum_{e,b\ge0}C_{y_{e,b}}(j-e)-\ind\{j=0\}.
+\]
+Fix $B_0\ge1$. The cells with $\max(e,b)>B_0$ and $N_{y_{e,b}}>0$ have $e+b\le\log_2X$, and $\sum_iC_y(i)\le N_y\le X2^{-e-b-2}+1$; so their total $\ell^1$ mass, divided by $X$, is at most $\sum_{\max(e,b)>B_0}2^{-e-b-2}+O((\log X)^2/X)\le2^{-B_0}+o(1)$. For $e,b\le B_0$, $N_{y_{e,b}}/X=2^{-e-b-2}+O(1/X)$ and $\sum_i\varpi_y(i)\le1$. Hence
+\[
+ \limsup_{X\to\infty}\sum_j\Bigl|\frac{c_X(j)}X-\sum_{e,b\le B_0}2^{-e-b-2}\varpi_{y_{e,b}}(j-e)\Bigr|\le2^{-B_0}.
+\]
+\emph{Octaves.} For each fixed $(e,b)$, $y_{e,b}\to\infty$, and Theorem~\ref{thm:B-octave} replaces $\varpi_{y_{e,b}}(j-e)$ by $P^{\rm o}_{y_{e,b}}(j-e)$ at an $\ell^1$ cost $o(1)$. Since $\log_2(2y_{e,b})=\log_2X-e-b$, the phase is $j-e-\log_2(2y_{e,b})=z_j+b$. The Gaussian of $P^{\rm o}_{y_{e,b}}(j-e)$ has centre $\mu_{\mathsf L}\log X+e-\mu_{\mathsf L}(e+b)\log2$ and variance $\sigma_{\mathsf L}^2(\log X-(e+b+1)\log2)$, so by Lemma~\ref{lem:B-gauss}(b) it may be replaced by $G_X(j)$ at an $\ell^1$ cost $o(1)$; here $\nu*q_o\le2h\log2$. Thus
+\[
+ \limsup_{X\to\infty}\sum_j\Bigl|\frac{c_X(j)}X-\mathsf L\,G_X(j)\sum_{e,b\le B_0}2^{-e-b-2}(\nu*q_o)(z_j+b)\Bigr|\le2^{-B_0}.
+\]
+\emph{Dyadic sum.} Since $\sum_{e\le B_0}2^{-e-1}=1-2^{-B_0-1}$ and $\sum_{b>B_0}2^{-b-1}=2^{-B_0-1}$, the inner sum is within $2^{1-B_0}h\log2$ of $\sum_{b\ge0}2^{-b-1}(\nu*q_o)(z_j+b)$, uniformly in $j$, and $\sum_jG_X(j)\le2$. By Lemma~\ref{lem:B-dyadic} the full sum is $(\nu*q_{\mathsf L})(z_j)+\log2\cdot\lambda_{z_j}$. Since $\mathsf L$ is irrational, distinct $j$ give distinct classes $z_j+\mathsf L\Z$, so the sets $\{r:r-z_j\in\mathsf L\Z\}$ are pairwise disjoint and $\sum_j\lambda_{z_j}\le h$. Hence
+\[
+ \sum_j\mathsf L\log2\cdot\lambda_{z_j}G_X(j)\le\mathsf Lh\log2\,(2\pi\sigma_{\mathsf L}^2\log X)^{-1/2}\longrightarrow0.
+\]
+Letting $X\to\infty$ and then $B_0\to\infty$, $\sum_j|c_X(j)/X-\mathsf L(\nu*q_{\mathsf L})(z_j)G_X(j)|\to0$.
+
+\emph{Normalization.} $\pi^{\mathsf L}_X=c_X/\#(B\cap(1,X))$ and $\#(B\cap(1,X))/X\to h>0$ by \cite[Theorem 1.1]{L}; since $\sum_j\mathsf L(\nu*q_{\mathsf L})(z_j)G_X(j)=O(1)$, dividing by $\#(B\cap(1,X))/X$ instead of $h$ costs $o(1)$. With $\Omega_{\mathsf L}=(\mathsf L/h)(\nu*q_{\mathsf L})$ this is the theorem.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:B-point}]
+Let $P_X(j)=\Omega_{\mathsf L}(z_j)G_X(j)$ and $\varepsilon_X=\sum_j|\pi^{\mathsf L}_X(j)-P_X(j)|$, which tends to $0$ by Theorem~\ref{thm:B-local}. On $I_X$, $\Omega_{\mathsf L}\ge\omega:=\mathsf L\log2/(2^{\mathsf L}-1)$ (Lemma~\ref{lem:B-profile}) gives $P_X(j)\ge m_X:=\omega\,(2\pi\sigma_{\mathsf L}^2\log X)^{-1/2}e^{-K^2/(2\sigma_{\mathsf L}^2)}$. Put $\eta_X=\max(\varepsilon_X^{1/2},1/\log X)$ and $A_X=\{j\in I_X:|\pi^{\mathsf L}_X(j)-P_X(j)|\le\eta_XP_X(j)\}$. Then $\#(I_X\setminus A_X)\le\varepsilon_X/(\eta_Xm_X)\le\varepsilon_X^{1/2}/m_X=o(\sqrt{\log X})$, while $\#I_X\ge2K\sqrt{\log X}-1$, and $|\pi^{\mathsf L}_X/P_X-1|\le\eta_X\to0$ on $A_X$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B-occupancy}]
+Keep the notation of the proof of Theorem~\ref{thm:B-local}.
+
+\emph{Continuous minorants.} The cells of the proof of Theorem~\ref{thm:B-local} are shifted by a factor $\theta$, which moves possible atoms of $\nu$ off the discontinuities of the octave kernel. For $\theta\in(\frac12,1]$, $\epsilon\in(0,\frac14)$ and an integer $B'\ge0$ put
+\[
+ F_{\theta,\epsilon,B'}(z)=\theta\,\frac{\mathsf L}h\sum_{b=0}^{B'}2^{-b-1}(\nu*q_o^\epsilon)(z-\log_2\theta+b),
+\]
+a continuous $\mathsf L$-periodic function with $0\le F_{\theta,\epsilon,B'}\le2\mathsf L\log2$. We claim that $\sup_{\theta,\epsilon,B'}F_{\theta,\epsilon,B'}(z)\ge\Omega_{\mathsf L}(z)$ for every $z$. As $\epsilon\downarrow0$, $\chi_\epsilon$ increases to the indicator of $(0,1)$ on $[0,\mathsf L)$, so $q_o^\epsilon$ increases to $q_o^0(z)=q_o(z)\ind\{[-z]_{\mathsf L}\ne0\}$; by monotone convergence, as $\epsilon\downarrow0$ and $B'\uparrow\infty$, $F_{\theta,\epsilon,B'}(z)$ increases to $\theta(\mathsf L/h)\int S^0(z-\log_2\theta-r)\,d\nu(r)$, where $S^0(w)=\sum_{b\ge0}2^{-b-1}q_o^0(w+b)$. Since $q_o^0(w+b)=q_o(w+b)-2\log2\cdot\ind_{\mathsf L\Z}(w+b)$, Lemma~\ref{lem:B-dyadic} gives
+\[
+ S^0(w)=q_{\mathsf L}(w)-\log2\sum_{b\ge1}2^{-b}\ind_{\mathsf L\Z}(w+b),
+\]
+so $S^0=q_{\mathsf L}$ off the countable set $E=\bigcup_{b\ge1}(\mathsf L\Z-b)$. Write $\theta=2^{-\varphi}$ with $\varphi\in[0,1)$. Since $\nu$ has at most countably many atoms, the $\varphi$ with $\nu(z+\varphi-E)>0$ form a countable set; choose $\varphi_n\downarrow0$ outside it. For $\theta_n=2^{-\varphi_n}$ the limit above equals $(\mathsf L/h)\int2^{-\varphi_n}q_{\mathsf L}(z+\varphi_n-r)\,d\nu(r)$, which tends to $\Omega_{\mathsf L}(z)$ by dominated convergence, because $q_{\mathsf L}$ is right-continuous. This proves the claim.
+
+\emph{Compactness.} By the claim, every $z$ has a triple $(\theta,\epsilon,B')$ with $F_{\theta,\epsilon,B'}(z)>g(z)$, and by continuity the inequality persists on a neighbourhood of $z$. Finitely many of these neighbourhoods cover the circle, so there are triples $(\theta_i,\epsilon_i,B'_i)$, $i\le p$, and $\delta>0$ with $\max_iF_i\ge g+\delta$ everywhere, where $F_i=F_{\theta_i,\epsilon_i,B'_i}$. Fix $E'\ge0$ with $2^{-E'}\mathsf L\log2\le\delta/4$.
+
+\emph{Shifted cells.} Fix $i$, write $(\theta,\epsilon,B')=(\theta_i,\epsilon_i,B'_i)$, and put $y'_{e,b}=\theta X2^{-e-b-1}$. For $e\le E'$, $b\le B'$ and large $X$, the integers $2^em$ with $m$ odd in $[y'_{e,b},2y'_{e,b})$ are distinct, lie in $(1,X)$, lie in $B$ if and only if $m\in B$, and have $\tau_{\mathsf L}(2^em)=e+\tau_{\mathsf L}(m)$. Since all other terms are nonnegative,
+\[
+ c_X(j)\ge\sum_{e\le E',\,b\le B'}N_{y'_{e,b}}\,\varpi_{y'_{e,b}}(j-e).
+\]
+For $j\in I_X$, $j-e-\mu_{\mathsf L}\log(2y'_{e,b})=j-\mu_{\mathsf L}\log X+O(1)$, so Proposition~\ref{prop:B-pointwise} applies at $y=y'_{e,b}$, with $W=2K$ and $\epsilon$, uniformly in $j\in I_X$; the phase is $j-e-\log_2(2y'_{e,b})=z_j-\log_2\theta+b$. Moreover $g_{\sigma_{\mathsf L}^2\log(2y'_{e,b})}(j-e-\mu_{\mathsf L}\log(2y'_{e,b}))=G_X(j)+O(1/\log X)$ uniformly in $j$, since the variances and the arguments differ from those of $G_X(j)$ by $O(1)$, and $|\partial_ug_V|\le V^{-1}$, $|\partial_Vg_V|\le V^{-3/2}$. As $N_{y'_{e,b}}/X=\theta2^{-e-b-2}+O(1/X)$ and $\sum_{e\le E'}2^{-e-1}=1-2^{-E'-1}$, summing the finitely many cells gives, uniformly in $j\in I_X$,
+\[
+ \frac{c_X(j)}X\ge h\bigl(1-2^{-E'-1}\bigr)F_i(z_j)\,G_X(j)-o\bigl((\log X)^{-1/2}\bigr).
+\]
+\emph{Conclusion.} Take the maximum over $i\le p$. As $(1-2^{-E'-1})\max_iF_i\ge\max_iF_i-\delta/4\ge g+3\delta/4$ and $\#(B\cap(1,X))=hX(1+o(1))$,
+\[
+ \pi^{\mathsf L}_X(j)\ge(1+o(1))\Bigl(g(z_j)+\frac{3\delta}4\Bigr)G_X(j)-o\bigl((\log X)^{-1/2}\bigr)\qquad(j\in I_X).
+\]
+Since $g$ is bounded and $G_X(j)\ge(2\pi\sigma_{\mathsf L}^2\log X)^{-1/2}e^{-K^2/(2\sigma_{\mathsf L}^2)}$ on $I_X$, the right side is at least $g(z_j)G_X(j)$ for all large $X$. For the last statement apply this to the constant $g=(1-\eta)\min\Omega_{\mathsf L}$, $0<\eta<1$, which is less than $\Omega_{\mathsf L}$ because $\min\Omega_{\mathsf L}\ge\mathsf L\log2/(2^{\mathsf L}-1)>0$ (Lemma~\ref{lem:B-profile}), and use the lower bound for $G_X$ on $I_X$.
+\end{proof}
+
+\subsection{Weighted sampling and invariant sets}
+Sampling the starts with a weight $w(n/X)$ instead of uniformly on $(1,X)$ replaces $q_{\mathsf L}$ by a periodized kernel, and the Fourier coefficient of the profile at the frequency $l$ becomes that of the terminal phase times the Mellin transform of $w$ at $2\pi l/(\mathsf L\log2)$.
+
+\begin{theorem}[Sampling kernels]\label{thm:B-sampling}
+Let $w:(0,\infty)\to[0,\infty)$ be Borel measurable and Riemann integrable on every compact subinterval, with $\int_0^\infty w>0$ and
+\[
+ \sum_{i\in\Z}\ \sup_{2^i\le t<2^{i+1}}t\,w(t)<\infty.
+\]
+Put $k_w(z)=\log2\sum_{m\in\Z}2^{z+m\mathsf L}w(2^{z+m\mathsf L})$ and $\Omega^w=\mathsf L(\nu*k_w)/(h\int_0^\infty w)$, and let $\pi^w_X$ be the law on $\Z$ that gives $j$ a mass proportional to $\sum_{n\in B,\ \tau_{\mathsf L}(n)=j}w(n/X)$.
+\begin{enumerate}
+\item $\sum_j|\pi^w_X(j)-\Omega^w(j-\log_2X)\,G^{\mathsf L}_X(j)|\to0$ as $X\to\infty$.
+\item $\Omega^w$ is $\mathsf L$-periodic, bounded and Riemann integrable, with mean $1$ and Fourier coefficients
+\[
+ \widehat{\Omega^w}(l)=\frac{\widehat\nu(l)}h\cdot\frac{\widehat w(l)}{\int_0^\infty w},\qquad\widehat w(l)=\int_0^\infty w(t)\,t^{-2\pi il/(\mathsf L\log2)}\,dt,\quad\widehat\nu(l)=\int e^{-2\pi ilr/\mathsf L}\,d\nu(r).
+\]
+\item $\sum_j|\pi^w_X(j)-G^{\mathsf L}_X(j)|\to0$ if and only if $\widehat\nu(l)\widehat w(l)=0$ for every $l\ne0$.
+\end{enumerate}
+\end{theorem}
+
+\emph{Examples.} (i) For $w=\ind_{(0,1)}$, $k_w=q_{\mathsf L}$ (see the proof) and Theorem~\ref{thm:B-sampling}(a) is Theorem~\ref{thm:B-local}; here $\widehat w(l)=(1-2\pi il/(\mathsf L\log2))^{-1}$, as in Lemma~\ref{lem:B-profile}. (ii) For uniform sampling on $[sX,tX)$, $0<s<t$, $\widehat w(l)=(t^{1-i\theta_l}-s^{1-i\theta_l})/(1-i\theta_l)$ with $\theta_l=2\pi l/(\mathsf L\log2)$, which never vanishes because the two powers have moduli $t\ne s$. So $\Omega^w$ determines the image of $\nu$ modulo $\mathsf L$, and these windows are locally Gaussian exactly when that image is $h/\mathsf L$ times Lebesgue measure. For $[X,(1+\delta)X)$, $0<\delta\le1$, $k_w(z)=\log2\cdot2^{[z]_{\mathsf L}}\ind\{[z]_{\mathsf L}<\log_2(1+\delta)\}$, which for $\mathsf L=\aaa$ is the window kernel of Lemma~\ref{lem:windowkernel}; so (a), or its unnormalized form $\norm{A_X(w)-P_X(w)}_1\to0$ in the proof below, is an $\ell^1$ form of Proposition~\ref{prop:windowlaw}, for both clocks. (iii) For $w(t)=t^{-1}\ind_{[1,2^{m\mathsf L})}(t)$, $m\ge1$, $k_w(z)=\log2\cdot\#\{i\in\Z:z+i\mathsf L\in[0,m\mathsf L)\}=m\log2$, so $\Omega^w\equiv1$ whatever $\nu$ is. Thus if each $n\in B\cap[X,3X)$ is drawn with probability proportional to $1/n$, the shortcut stopping time is locally Gaussian in $\ell^1$, and the same holds for the ordinary stopping time on $[X,6X)$. Uniform sampling reveals the whole terminal phase; logarithmic sampling over a whole number of periods hides it.
+
+\begin{proof}[Proof of Theorem~\ref{thm:B-sampling}]
+Write $\psi(u)=2^uw(2^u)$ and $\norm\psi=\sum_i\sup_{[i,i+1)}\psi$, which is finite by hypothesis. Since $\mathsf L>1$, the points $z+m\mathsf L$, $m\in\Z$, lie in distinct intervals $[i,i+1)$, so $0\le k_w\le\norm\psi\log2$; each $z\mapsto\psi(z+m\mathsf L)$ is Riemann integrable on $[0,\mathsf L]$, and the series defining $k_w$ converges uniformly, so $k_w$ is Borel measurable and Riemann integrable on $\R/\mathsf L\Z$. Unfolding the sum and substituting $t=2^u$, by Tonelli's theorem,
+\[
+ \int_0^{\mathsf L}k_w(z)\,e^{-2\pi ilz/\mathsf L}\,dz=\log2\int_\R\psi(u)\,e^{-2\pi ilu/\mathsf L}\,du=\widehat w(l);
+\]
+in particular $\int_0^{\mathsf L}k_w=\int_0^\infty w$. By Lemma~\ref{lem:B-rotation}, $\nu*k_w$ is bounded and Riemann integrable, and (b) follows, since convolution with $\nu$ multiplies the normalized Fourier coefficients by $\widehat\nu(l)$. The map $w\mapsto k_w$ is linear. Let $z_j=j-\log_2X$, $G_X=G^{\mathsf L}_X$,
+\[
+ A_X(w)(j)=\frac1X\sum_{n\in B,\ \tau_{\mathsf L}(n)=j}w(n/X),\qquad P_X(w)(j)=\mathsf L\,(\nu*k_w)(z_j)\,G_X(j).
+\]
+We show $\norm{A_X(w)-P_X(w)}_1\to0$.
+
+\emph{Windows.} Let $w=\ind_{(0,t)}$ with $t>0$, and $v=z-\log_2t$. The $m$ with $v+m\mathsf L<0$ are those with $v+m\mathsf L=[v]_{\mathsf L}-m'\mathsf L$, $m'\ge1$, so $k_w(z)=t\log2\cdot2^{[v]_{\mathsf L}}\sum_{m'\ge1}2^{-m'\mathsf L}=t\,q_{\mathsf L}(z-\log_2t)$. Theorem~\ref{thm:B-local} at $tX$, together with $\#(B\cap(1,tX))=htX+o(X)$ and the fact that $n=1$ contributes $O(1/X)$, gives $\norm{A_X(w)-ht\,\Omega_{\mathsf L}(z_j-\log_2t)\,g_{\sigma_{\mathsf L}^2\log(tX)}(j-\mu_{\mathsf L}\log(tX))}_1\to0$. By Lemma~\ref{lem:B-gauss}(b) and the boundedness of $\Omega_{\mathsf L}$, the Gaussian may be replaced by $G_X(j)$ at an $\ell^1$ cost $o(1)$; and $ht\,\Omega_{\mathsf L}(z-\log_2t)=\mathsf L(\nu*k_w)(z)$. By linearity the claim holds for every step function $\sum_ia_i\ind_{[s_i,t_i)}$ with $0<s_i<t_i$.
+
+\emph{General $w$.} Let $\eta>0$. Choose integers $i_0<i_1$ with $\sum_{i\notin[i_0,i_1)}\sup_{[i,i+1)}\psi\le\eta$, and step functions $w_\pm$ vanishing off $[2^{i_0},2^{i_1})$ with $0\le w_-\le w\le w_+$ on $[2^{i_0},2^{i_1})$ and $\int(w_+-w_-)\le\eta$. As $w-w_-\ge0$,
+\[
+ \norm{A_X(w)-A_X(w_-)}_1\le\frac1X\sum_{n\ge1}(w_+-w_-)(n/X)+\frac1X\sum_{n/X\notin[2^{i_0},2^{i_1})}w(n/X).
+\]
+The first sum is a Riemann sum of a step function and tends to $\int(w_+-w_-)\le\eta$. In the second, the at most $2^iX+1$ integers $n$ with $n/X\in[2^i,2^{i+1})$, which exist only if $2^{i+1}X>1$, contribute at most $X^{-1}(2^iX+1)2^{-i}\sup_{[i,i+1)}\psi\le3\sup_{[i,i+1)}\psi$; so the second sum is at most $3\eta$. On the other side, $P_X(w)-P_X(w_-)=P_X(w-w_-)\ge0$, and $w-w_-$ satisfies the hypotheses, so by Lemma~\ref{lem:B-rotation} its total mass tends to $h\int(w-w_-)\le h(\eta+\log2\cdot\eta)$. With the case of step functions, $\limsup_X\norm{A_X(w)-P_X(w)}_1\le4\eta+2h\eta$; let $\eta\to0$.
+
+\emph{Conclusion.} By Lemma~\ref{lem:B-rotation}, $X^{-1}\sum_{n\in B}w(n/X)=\sum_jA_X(w)(j)=\sum_jP_X(w)(j)+o(1)\to h\int w>0$; dividing gives (a). For (c), if $\widehat\nu(l)\widehat w(l)=0$ for all $l\ne0$, then $\Omega^w=1$ almost everywhere by (b), and Lemma~\ref{lem:B-rotation}, applied to the Riemann-integrable function $|\Omega^w-1|$, gives $\sum_j|\Omega^w(z_j)-1|G_X(j)\to0$; with (a) this is the convergence in (c). Conversely, if the convergence in (c) holds, then by (a) $\sum_j|\Omega^w(z_j)-1|G_X(j)\to0$, whose limit is the mean of $|\Omega^w-1|$ by Lemma~\ref{lem:B-rotation}; so $\Omega^w=1$ almost everywhere, and $\widehat{\Omega^w}(l)=0$ for $l\ne0$.
+\end{proof}
+
+\begin{theorem}[Invariant sets]\label{thm:B-inv}
+Let $A\subseteq B$ be invariant above some $R_0\ge1$, with $d_A=\dens(A)>0$ and terminal law $\nu_A$ (Theorem~\ref{thm:C-local}(a)). Let $\pi^{A,\mathsf L}_X$ be the law of $\tau_{\mathsf L}(N)$ for $N$ uniform on $A\cap(1,X)$, and $\Omega_{A,\mathsf L}=(\mathsf L/d_A)(\nu_A*q_{\mathsf L})$. Then Theorems~\ref{thm:B-local} and~\ref{thm:B-occupancy}, Corollary~\ref{cor:B-point} and Theorem~\ref{thm:B-sampling} hold with $A$, $d_A$, $\nu_A$, $\pi^{A,\mathsf L}_X$ and $\Omega_{A,\mathsf L}$ in place of $B$, $h$, $\nu$, $\pi^{\mathsf L}_X$ and $\Omega_{\mathsf L}$. For $\mathsf L=\aaa$, the statements corresponding to Theorem~\ref{thm:B-local} and Corollary~\ref{cor:B-point} are Theorem~\ref{thm:C-local}(b),(c).
+\end{theorem}
+
+\begin{proof}
+Appendix~\ref{app:invariant} proves the local law and the point law on $A$ for $\mathsf L=\aaa$ by rerunning this appendix with $\ind_A$ carried in every landing test. Lemmas~\ref{lem:C-landing} and~\ref{lem:C-joint} do not involve the clock, and the rest of that argument involves it only through results of this appendix, proved here for both values of $\mathsf L$, and through three identities: the change of variables $\tau_{\mathsf L}(M)-\mu_{\mathsf L}\log M=\mathsf L(J(M)-\log M/d)+R(M)$ at the end of Lemma~\ref{lem:B-shell}, so that Lemma~\ref{lem:C-shell} holds with limit $N(0,\sigma_{\mathsf L}^2)\otimes\nu_A$; the dictionary $\tau_{\mathsf L}(W_y)=\Sigma_{n-\ell}+(\mathsf L-\aaa)(n-\ell)+\tau_{\mathsf L}(M)$ on $\mathcal F_{n,M}$ (Lemma~\ref{lem:B-dict}); and $\tau_{\mathsf L}(2^em)=e+\tau_{\mathsf L}(m)$. With these, $\int_0^{\mathsf L}q_o=1$, Lemma~\ref{lem:B-dyadic} for the finite measure $\nu_A$ and Lemma~\ref{lem:B-profile} with $\nu'=\nu_A$, the proofs of Proposition~\ref{prop:C-octave} and Theorem~\ref{thm:C-local}(b),(c) give the local law and the point law for $\tau_{\mathsf L}$ on $A$. Proposition~\ref{prop:B-pointwise} holds on $A$, with $\Pp(W_y\in A,\tau_{\mathsf L}(W_y)=j)$ and $\nu_A$ in place of $\varpi_y(j)$ and $\nu$: its proof uses Proposition~\ref{prop:B-lower} and Lemma~\ref{lem:B-kernel} for $M\in\mathcal M_x\cap A$, which hold as in the proof of Proposition~\ref{prop:C-octave}, and Lemma~\ref{lem:B-uniform}(a) for the shell measures of Lemma~\ref{lem:C-shell}. The proof of Theorem~\ref{thm:B-occupancy} then applies once $X2^{-E'-B'-2}>R_0$, since for odd $m>R_0$, $2^em\in A$ if and only if $m\in A$ (proof of Theorem~\ref{thm:C-local}). The proof of Theorem~\ref{thm:B-sampling} uses only the local law and $\#(A\cap(1,Y))=d_AY+o(Y)$.
+\end{proof}
+
+\begin{remark}[What the proofs use]\label{rem:B-uses}
+The analytic input is Input~\ref{in:timed} at its two endpoint sources, through Proposition~\ref{prop:product}, and at $y=x^\alpha$ in Lemma~\ref{lem:B-shell}, and, through Proposition~\ref{prop:terminal} (Proposition~\ref{prop:density}) and \cite[Theorem 1.1]{L}, on its full source interval, together with the fibre calculus (L1)--(L5) of \cite[\S5]{L}; the terminal residue enters only through Lemma~\ref{lem:tail}, and no computation is used. The ordinary clock needs nothing more: its fibres are the Syracuse fibres of the shortcut clock, read with a different clock. No property of the atoms of $\nu$ is used: in $\ell^1$ only a lower bound at each clock is required, and the discontinuities of $q_o$ are handled by the continuous minorant $q_o^\epsilon$; at individual clocks, possible atoms are avoided by shifting the octave decomposition (proof of Theorem~\ref{thm:B-occupancy}). Theorems~\ref{thm:B-occupancy}--\ref{thm:B-inv} use no input beyond those of Theorem~\ref{thm:B-local} and Appendix~\ref{app:invariant}.
+\end{remark}

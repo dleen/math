@@ -1,0 +1,199 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\C}{\mathcal C}
+\title[Dyadic density-one coalescence]{Gao's dyadic density-one coalescence conjecture}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{October 2026}
+\begin{document}
+\begin{abstract}
+We give a short proof of the density-one assertion posed by Gao for consecutive
+Collatz starts, independent of the first public proof, due to Said Duran
+(September 2026).  Let
+\(C\) be the ordinary map and let \(H(n,m)\) count halving branches among the first
+\(m\) ordinary steps.  Write \(G_k(n)\) when \(n\) and \(n+1\) have, by time
+\(k\), a common endpoint, equal halving counts, and have stayed above one up to
+that endpoint.  If
+\[
+ \bar d_k=2^{-k}\#\{1\le n<2^k-1:G_k(n)\},
+\]
+then \(\bar d_k\to1\).  A uniform absorption estimate for the two-adic pair process gives the quantitative
+estimate \(1-\bar d_k=O(k^{-1/2})\), and the exact leading constant is known from a
+companion paper.  The argument concerns synchronization of two paths; it proves
+neither termination of every path nor the Collatz conjecture.
+\end{abstract}
+\maketitle
+
+\section{The statement}
+For positive integers set
+\[
+ C(n)=\begin{cases}n/2,&2\mid n,\\3n+1,&2\nmid n.\end{cases}
+\]
+Let
+\[
+ H(n,m)=\#\{0\le j<m:C^j(n)\text{ is even}\}.
+\]
+
+\begin{definition}[Gao's predicate]
+For \(k\ge1\), write \(G_k(n)\) if there is an \(m\le k\) such that
+\[
+ C^m(n)=C^m(n+1),\qquad H(n,m)=H(n+1,m),
+\]
+and \(C^j(n)>1\) and \(C^j(n+1)>1\) for every \(0\le j\le m\).
+Put
+\[
+ \bar d_k=2^{-k}\#\{n\in\Z:1\le n<2^k-1,\ G_k(n)\}.
+\]
+\end{definition}
+
+Gao introduced this finite-horizon proportion and conjectured that it tends to one
+\cite[pp.~264--265]{Gao1993}.  The strict endpoint and the condition before the
+first visit to one are part of the statement.
+
+Said Duran gave the first public proof of the conjecture, formalized in Lean~4
+\cite[Theorems~A and~B]{Duran2026} (Zenodo, version~1, published 27 September 2026).
+The argument below is independent of his.  It combines exact residue cylinders with
+the uniform pair absorption estimate of \cite{GaoTao}, and it gives the rate
+\(1-\bar d_k=O(k^{-1/2})\).
+
+\section{The pair estimate}
+The proof uses the actual two-adic coupling of two shortcut trajectories.  Its state
+records the signed offset between the paths and the difference in their odd-step
+counts.  Starting from offset \(D\), let \(\tau_D\) be the first simultaneous
+shortcut time at which the state is absorbed.  Haar measure on the base gives exact
+residue cylinders, so the probability below is also a residue proportion.  The
+following estimate and the two consequences stated after it are proved in
+\cite[Theorem~1.5 and Lemmas~2.1--2.2]{GaoTao}; we use them as stated there.
+
+\begin{theorem}[Uniform pair absorption {\cite[Theorem~1.5]{GaoTao}}]
+There is an absolute constant \(A\) such that, for every integer \(D\) and every
+real \(h\ge1\),
+\[
+ \PP(\tau_D>h)\le
+ \min\!\left\{1,A\sqrt{\frac{1+\log(1+|D|)}{h}}\right\}.
+\]
+Every initial state is absorbed almost surely.
+\end{theorem}
+
+The state induction has two consequences.  If absorption occurs after \(h\) shortcut
+steps, the two ordinary paths have the same endpoint and the same number of
+halvings.  If \(r\) of those shortcut steps are odd, their common ordinary time is
+\(h+r\le2h\).  The cylinder lemma says that the nonabsorbed residues modulo
+\(2^h\) have proportion exactly \(\PP(\tau_D>h)\).
+
+\begin{lemma}[Residue counting]
+For every \(Y,h\ge1\) and every integer \(D\), the number of \(1\le n\le Y\) whose
+pair \((n,n+D)\) is not absorbed by shortcut time \(h\) is at most
+\[
+ Y\PP(\tau_D>h)+2^h.
+\]
+\end{lemma}
+\begin{proof}
+The nonabsorbed histories form residue classes modulo \(2^h\), each of measure
+\(2^{-h}\).  Counting each class in an interval of length \(Y\) gives its expected
+count plus at most one boundary point per class.
+\end{proof}
+
+\section{Proof of Gao's conjecture}
+For positive \(n\), every ordinary step satisfies \(C(x)\ge x/2\).  Therefore if
+\(n>2^{2h}\), both paths from \(n\) and \(n+1\) stay above one through ordinary
+time \(2h\).  Apply the residue-counting lemma with \(D=1\).  For \(k\ge2h\), all
+absorbed starts in the interval \(1\le n<2^k-1\), apart from the initial prefix,
+satisfy \(G_k(n)\).  Consequently
+\[
+ 1-\bar d_k\le
+ \PP(\tau_1>h)+2^{2h-k}+2^{h-k}+2^{1-k}.                 \tag{1}
+\]
+The four terms are, respectively, survival of the pair process, the discarded
+prefix, the residue boundary error, and the two endpoint corrections.
+
+\begin{theorem}[Gao's conjecture, with a rate]
+For all \(k\ge1\),
+\[
+ 0\le1-\bar d_k\ll k^{-1/2}.
+\]
+In particular \(\bar d_k\to1\).
+\end{theorem}
+\begin{proof}
+Take \(h=\lfloor k/4\rfloor\) in (1).  For \(k\ge8\), \(h\ge k/8\), and the
+pair estimate bounds the first term by a constant times \(k^{-1/2}\).  The other
+three terms decay exponentially in \(k\).  Enlarging the constant covers the
+remaining finitely many values of \(k\).
+\end{proof}
+
+The bound \(1-\bar d_k\ll k^{-1/2}\) has the correct order: a matching lower bound
+\(1-\bar d_k\gg k^{-1/2}\) is proved in \cite[Theorem~8.2]{GaoTao}, and the exact
+asymptotic
+\[
+ 1-\bar d_k\sim\frac{\beta}{\sqrt k},\qquad \beta=\frac{\sqrt6\,\mathbb E M}{\sqrt\pi},
+ \qquad 1\le\mathbb E M<\infty,
+\]
+where \(M\) is the number of level-zero departures of the canonical pair process
+from \((0,1)\) before absorption, is proved in \cite[Theorem~A]{Rates}.
+
+\section{Assurance, scope and status}
+The exact predicate and the limit \(\bar d_k\to1\) are kernel-checked in the author's
+Lean~4 development, which is not yet public, as
+\nolinkurl{Collatz.GaoCoalescence.dyadicProportion_tendsto_one}; the same module
+checks the strict endpoint, equal ordinary clocks, equal halving counts, and the
+concrete control \(G_3(28)\).  The imported pair estimate is a written and
+independently reviewed proof in \cite{GaoTao}, and its square-root tail is also
+kernel-checked there, as \nolinkurl{Collatz.ShortcutPair.square_root_tail}.  The
+deduction of the rate \(O(k^{-1/2})\) above is a written, reviewed proof; it is
+not formally verified.
+
+This is a synchronization theorem.  It allows a density-zero set of exceptional
+consecutive pairs and makes no assertion that either member of an exceptional pair
+terminates.  It therefore does not exclude a divergent orbit, a nontrivial cycle, or
+any other obstruction to the Collatz conjecture.  The result is independent of the
+separate almost-all descent theorems of Terras, Korec, and Tao.
+
+The companion paper \cite{GaoTao} extends Tao's published singleton theorem in
+selected quantifiers: it gives common values for growing blocks and, through
+Korec's theorem, a natural-density power-descent statement with an ordinary-time
+deadline.  Those results are not claims of the present short proof.  An overview
+of the series of papers is \cite{Umbrella}.
+
+Gao's original article is the literature source for the finite-horizon predicate and
+the density-one conjecture, and Duran's preprint \cite{Duran2026} is its first public
+proof; no claim of priority is made here.
+
+\begin{thebibliography}{9}
+\bibitem{Gao1993}
+G.-G.~Gao, \emph{On consecutive numbers of the same height in the Collatz problem},
+Discrete Math. \textbf{112} (1993), 261--267.
+\bibitem{Duran2026}
+O.~J.~Said Duran,
+\emph{Consecutive integers coalesce with density one under the Collatz map:
+a formally verified proof of a conjecture of Gao},
+preprint, Zenodo, version~1, 27 September 2026.
+\url{https://doi.org/10.5281/zenodo.23003524}.
+\bibitem{Lagarias2003}
+J.~C.~Lagarias, \emph{The $3x+1$ problem: an annotated bibliography},
+arXiv:math/0309224 (2003), entry on Gao's consecutive-number result.
+\bibitem{Rates}
+D.~Leen, \emph{Exact rates in Collatz synchronization}, preprint, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.23268751}.
+\bibitem{GaoTao}
+D.~Leen, \emph{Quantitative synchronization of Collatz trajectories}, preprint,
+Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.23268755}.
+\bibitem{Umbrella}
+D.~Leen, \emph{The stochastic $3x+1$ model is a theorem: Brownian structure of
+Collatz orbits}, preprint, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.23268765}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,7 @@
+.DS_Store
+lean/.lake/
+preprints/*/*.aux
+preprints/*/*.log
+preprints/*/*.out
+preprints/*/*.toc
+preprints/*/*.xdv

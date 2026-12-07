@@ -1,0 +1,1044 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage{xurl}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Tilted 3-adic Syracuse laws: absolute continuity, dimension and the limits of L2},pdfauthor={David Leen}}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{maincorollary}[maintheorem]{Corollary}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Ent}{\operatorname{H}}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\Osc}{\operatorname{Osc}}
+\newcommand{\Coll}{\operatorname{Coll}}
+\newcommand{\Env}{\overline{\mathcal E}}
+\newcommand{\Lin}{\mathcal L}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\title[Tilted 3-adic Syracuse laws]{Tilted $3$-adic Syracuse laws: absolute continuity, dimension and the limits of $L^2$}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{October 2026}
+\subjclass[2020]{11B83, 28A80, 37A44, 60G42, 94A17}
+\keywords{Collatz problem, Syracuse random variable, $3$-adic self-similar measure, absolute continuity, entropy dimension, chi-square information}
+\begin{document}
+\begin{abstract}
+Let $g_1,g_2,\dots$ be independent with $\Pp(g=k)=\theta(1-\theta)^{k-1}$ for $k\ge1$, and let $\rho=\sum_{j\ge1}3^{j-1}2^{-(g_1+\dots+g_j)}$ in the $3$-adic integers. The law $\mu_\theta$ of $\rho$ is a $3$-adic self-similar measure for the infinitely many maps $x\mapsto2^{-g}(1+3x)$, each contracting by exactly $1/3$; at $\theta=1/2$ it is Tao's Syracuse random variable. We prove that $\mu_\theta$ has a density with finite relative entropy with respect to Haar measure at $\theta=1/4$ and for every $\theta\in[1/2,0.550024]$. At $\theta=1/4$ the information gained by refining the $r$-th ternary digit is $O(r^{-27/25})$, and the density lies in $L^{41/20}$, with $L^2$ norm below $15/2$; this last statement rests on a reviewed written proof with an exact finite computation and is not formalized. At $\theta=1/2$ the information is $O(r^{-A})$ for every $A$. The mechanism is a carry-aware chi-square inequality for ternary digits together with a logarithmic averaging argument, and it applies to every law of independent positive gaps that satisfies an explicit scalar criterion. We also prove that the entropy dimension of $\mu_\theta$ equals $\min(1,H/\log3)$ for every $\theta$, where $H$ is the entropy of one gap, so that $\mu_\theta$ is singular for $\theta>0.6090898$; that $\mu_\theta$ has no square-integrable density for any $\theta\ge1/2$, and that laws with a fixed total are not $L^2$-flat for $\theta>1/2$; and that Tao's polylogarithmic Fourier decay, which holds for every $\theta<\log2/\log3$, fails at resonant frequencies for fixed totals of mean gap in $(1,1.0642)$. As an application, for every $c<7.503325$ every large octave $[X,2X)$ contains at least $X^e$ integers $n$ whose Collatz orbit reaches $1$ after at least $c\log n$ steps of the shortcut map, with no numerical census. Several scalar inequalities are verified by exact rational arithmetic, and one finite table by an exact integer computation.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+\subsection{The tilted laws}
+For $0<\theta<1$ let $p_\theta(k)=\theta(1-\theta)^{k-1}$, $k\ge1$, be the geometric law of mean $1/\theta$ on the positive integers. More generally let $p$ be any law on the positive integers. Let $g_1,g_2,\dots$ be independent with law $p$, put $\ell_j=g_1+\dots+g_j$, and define
+\begin{equation}\label{eq:rho}
+ \rho=\sum_{j\ge1}3^{j-1}2^{-\ell_j}\in\Z_3,
+\end{equation}
+which converges in the $3$-adic integers $\Z_3$ because $2$ is a $3$-adic unit. Write $\mu_p$ for the law of $\rho$, and $\mu_\theta=\mu_{p_\theta}$. Splitting off the first gap gives $\rho=A_{g_1}(\rho')$ with $\rho'$ an independent copy of $\rho$ and
+\begin{equation}\label{eq:maps}
+ A_g(x)=2^{-g}(1+3x),\qquad \mu_p=\sum_{g\ge1}p(g)\,(A_g)_*\mu_p .
+\end{equation}
+Each $A_g$ is an affine bijection of $\Z_3$ onto the coset $2^{-g}(1+3\Z_3)$ that contracts $3$-adic distances by exactly $1/3$. So $\mu_p$ is the self-similar measure of an infinite iterated function system with uniform contraction $1/3$ and heavy overlaps: the images of the $A_g$ fall into the two unit classes modulo $3$ according to the parity of $g$. Its similarity dimension, entropy over Lyapunov exponent, is $\Ent(p)/\log3$, where $\Ent(p)=-\sum_kp(k)\log p(k)$. For the geometric law $\Ent(p_\theta)=h(\theta)/\theta$ with $h(\theta)=-\theta\log\theta-(1-\theta)\log(1-\theta)$; it decreases in $\theta$ and equals $\log3$ at
+\[
+ \theta_*=0.6090897679\ldots .
+\]
+At $\theta=1/2$ the law $\mu_{1/2}$ is the Syracuse random variable $\mathrm{Syrac}(\Z_3)$ of Tao \cite[Remark 1.13]{Tao}, the $3$-adic limit of the offsets of Syracuse iterates of a random odd integer. Tao proves that its reductions modulo $3^n$ mix at fine scales \cite[Proposition 1.14]{Tao}, through polylogarithmic decay of its characteristic function \cite[Proposition 1.17]{Tao}. The tilted laws $\mu_\theta$ arise in the same way for parity sequences with a prescribed density of odd steps, and their regularity controls how many integers have extremal stopping times (Section~\ref{sec:app}).
+
+This paper studies three regularity properties of $\mu_\theta$: absolute continuity with respect to Haar measure, entropy dimension, and square-integrability of the density. All logarithms are natural, $m$ is Haar probability on $\Z_3$, $e(t)=e^{2\pi it}$, and $\log_23=1.5849625\ldots$.
+
+\subsection{Absolute continuity}
+For a Borel probability $\nu$ on $\Z_3$ write $\nu_n$ for its image on $\Z/3^n\Z$ and $W_n(x)=3^n\nu_n(x\bmod3^n)$ for its cylinder density. The \emph{refinement information} at level $n$ is the mean chi-square distance of the next ternary digit from uniform,
+\begin{equation}\label{eq:In}
+ I_n(\nu)=\sum_{z\in\Z/3^n\Z}\nu_n(z)\,\chi^2\bigl(P^\nu_{z}\,\big\|\,U\bigr),\qquad P^\nu_z(t)=\frac{\nu_{n+1}(z+3^nt)}{\nu_n(z)}\quad(t=0,1,2),
+\end{equation}
+where $U$ is uniform on $\{0,1,2\}$ and $\chi^2(P\|U)=3\sum_tP(t)^2-1$. Summability of $I_n$ forces a density with finite entropy (Lemma~\ref{lem:consumer}).
+
+\begin{maintheorem}[The quarter law]\label{thm:A}
+Let $\theta=1/4$.
+\begin{enumerate}
+\item $\mu_{1/4}=f\,m$ with $f\ge0$, $\int f\,dm=1$ and $\int f\log f\,dm<\infty$.
+\item $I_n(\mu_{1/4})=O(n^{-27/25})$. Consequently $\KL(f\,m\,\|\,W_nm)=O(n^{-2/25})$ and $\norm{f-W_n}_{L^1(m)}=O(n^{-1/25})$.
+\item $f\in L^{41/20}(m)$, with $\norm f_{41/20}<12$ and $\norm f_2<15/2$.
+\end{enumerate}
+\end{maintheorem}
+
+Parts (a) and (b) are kernel-checked in the author's Lean development (Section~\ref{sec:consequences}); their constants are not effective. Part (c) is a written proof checked by one independent review; it uses exact scalar certificates and an exact integer table computed by one implementation, and it is not formalized (Section~\ref{sec:power}). Parts (a) and (b) are special cases of a criterion valid for every gap law. Put
+\begin{equation}\label{eq:Phi}
+ \Phi_c(\kappa)=\int_1^c\Env\Bigl(\Bigl(\frac{t-1}t\Bigr)^\kappa\Bigr)\,dt,
+\end{equation}
+where $\Env:[0,1]\to[0,\log3]$ is the concave entropy envelope of Lemma~\ref{lem:envelope}: $\Env(k)=\log3-\frac43k\log2$ for $k\le\frac14$, and $\Env(k)$ is the largest entropy of a probability vector on three points with $\chi^2$-distance $2k$ from uniform for $k\ge\frac14$.
+
+\begin{maintheorem}[A criterion for every gap law]\label{thm:B}
+Let $p$ have finite mean $m_p$, and suppose that $c>\max(1,m_p\log2/\log3)$ and $\kappa>0$ satisfy
+\begin{equation}\label{eq:criterion}
+ \Phi_c(\kappa)<\Ent(p)-\log3 .
+\end{equation}
+Then $I_n(\mu_p)=O(n^{-\kappa})$. If \eqref{eq:criterion} holds with $\kappa=1$, then it holds for some $\kappa>1$, and $\mu_p=f\,m$ with $\int f\log f\,dm<\infty$ and $\norm{f-W_n}_1=O(n^{-(\kappa-1)/2})$. In particular:
+\begin{enumerate}
+\item $\mu_\theta$ is absolutely continuous with finite relative entropy for every $\theta\in[\frac12,\frac{68753}{125000}]=[0.5,0.550024]$;
+\item at $\theta=1/2$, $I_n(\mu_{1/2})=O(n^{-A})$ and $\norm{f-W_n}_1=O(n^{-A})$ for every $A>0$.
+\end{enumerate}
+\end{maintheorem}
+
+The mechanism (Section~\ref{sec:criterion}) has three parts. Conditioning on the total $\ell_r$ of the first $r$ gaps splits $\rho$ into an independent prefix and a rescaled copy of $\rho$; a carry-aware chi-square inequality for ternary digits turns this into the multiplicative bound $I\le k\cdot I$ at a shifted level, with no additive conditioning cost. Given the total $\ell_r$, the prefix is decodable from its residue modulo $3^{\lfloor cr\rfloor}$ on an event $G_r$ of probability tending to $1$, so it carries at least $(\Ent(p)-\log3)r-R(r)$ nats of entropy above the first $r$ digits, where $R(r)=o(r)$ pays for the entropy of the total and for the discarded event (Lemma~\ref{lem:row}); the envelope $\Env$ converts this entropy surplus into a lower bound for the logarithmic decay of the information. A discrete logarithmic averaging argument then shows that a sequence decaying more slowly than $n^{-\kappa}$ cannot pay the surplus, and $\Phi_c(\kappa)$ is exactly the price.
+
+The criterion is a one-dimensional inequality. On $[\frac12,0.550024]$ we certify it with exact rational interval arithmetic. For geometric gaps its margin at the optimal conductor has a numerically estimated root at $\theta\approx0.550024419421$, so the $\kappa=1$ form of the criterion, the form that gives absolute continuity, stops there; rate statements with $\kappa<1$ continue beyond it, and we assert nothing about absolute continuity on $(0.550024,\theta_*]$. Among gap laws of a given mean the geometric law maximizes entropy, so failure of the criterion for it implies failure for every law with the same mean; success does not transfer (Remark~\ref{rem:transfer}). The $L^1$ statement in part (b) is equivalent to Tao's fine-scale mixing estimate \cite[Proposition 1.14]{Tao}; what is new at $\theta=\frac12$ is the decay of the chi-square information and of the relative entropy, the finiteness of $\int f\log f\,dm$, and a proof that uses no Fourier decay (Remark~\ref{rem:taomixing}).
+
+\subsection{Dimension}
+The entropy dimension of $\mu_p$ is $\lim_n\Ent(\rho\bmod3^n)/(n\log3)$ when the limit exists.
+
+\begin{maintheorem}[Entropy dimension]\label{thm:C}
+For every $\theta\in(0,1)$,
+\[
+ \lim_{n\to\infty}\frac{\Ent(\rho\bmod3^n)}{n\log3}=\min\Bigl(1,\frac{h(\theta)}{\theta\log3}\Bigr).
+\]
+In particular $\mu_\theta$ has entropy dimension $1$ for every $\theta\le\theta_*$, including $\theta_*$, and $\mu_\theta$ is singular with respect to Haar measure for every $\theta>\theta_*$.
+\end{maintheorem}
+
+So the $3$-adic family has no dimension drop: its entropy dimension is the minimum of $1$ and the similarity dimension for every parameter, with no separation hypothesis. For self-similar measures on the line the corresponding statement is Hochman's theorem under exponential separation \cite{Hochman}.
+
+\subsection{The limits of \texorpdfstring{$L^2$}{L2}}
+For $\theta=1/4$ Theorem~\ref{thm:A}(c) gives an $L^2$ density. This does not persist.
+
+\begin{maintheorem}[No $L^2$ density for $\theta\ge1/2$]\label{thm:D}
+\begin{enumerate}
+\item For every $\theta>1/2$, $\norm{W_n}_2^2\ge(3\theta/(2-\theta))^n$, so $\mu_\theta$ has no density in $L^2(m)$.
+\item At $\theta=1/2$, $\norm{W_n}_2^2=1+\frac23\sum_{j=1}^n3^j\Coll^*_j$, where $\Coll^*_j$ is the probability that two independent copies of $\rho$ agree modulo $3^j$, conditional on their first gaps being different; moreover $\liminf_j3^j\Coll^*_j>0$. Hence $\norm{W_n}_2^2$ grows at least linearly and $\mu_{1/2}$ has no density in $L^2(m)$.
+\item Fixing the total does not help: for every $\theta\in(\frac12,1)$ there is $\varepsilon(\theta)>0$ such that the law $\nu_{n,s}$ of $\rho\bmod3^n$ under the uniform composition of $s=\mathrm{round}(n/\theta)$ into $n$ positive parts satisfies $3^n\sum_z\nu_{n,s}(z)^2\ge e^{\varepsilon(\theta)n}$ for all large $n$.
+\end{enumerate}
+\end{maintheorem}
+
+At $\theta=1/2$ the transfer operator $P$ that maps $\mu_k$ to $\mu_{k+1}$ commutes with the uniform lift, so the fine-scale oscillations $\Osc(k)=\norm{W_{k+1}-W_k}_1$ are nonincreasing; but no fixed power of $P$ contracts fibre-mean-zero functions uniformly in $L^1$, and by (b) no power contracts them in $L^2$ (Section~\ref{sec:L2}). Any exponential decay of $\Osc(k)$ must therefore use the structure of the actual increments.
+
+\subsection{Fourier decay}
+For $\nu$ on $\Z_3$, $n\ge1$ and $\xi\in\Z$ prime to $3$ put $\widehat\nu(\xi/3^n)=\int e(-\xi x/3^n)\,d\nu(x)$, which depends only on $x\bmod3^n$.
+
+\begin{maintheorem}[Range of Tao's Fourier decay]\label{thm:E}
+\begin{enumerate}
+\item \textup{(Prior art.)} If $K\subset(0,\log2/\log3)$ is compact and $A>0$, then
+\[
+ \sup_{\theta\in K}\ \sup_{3\nmid\xi}\ \bigl|\widehat{\mu_\theta}(\xi/3^n)\bigr|\ll_{A,K}n^{-A}.
+\]
+The same bound holds for $\nu_{n,s}$, uniformly when $s/n$ lies in a compact subset of $(\log_23,\infty)$.
+\item At the resonant unit $\xi=2^s$: if $s_n/n\to\lambda\in(1,\log_23)$, then $\widehat{\nu_{n,s_n}}(2^{s_n}/3^n)\to\E e(-Y_\lambda)$, where $Y_\lambda=\sum_{i\ge0}3^{-1-i}2^{\ell_i}$ for geometric gaps of mean $\lambda$. This limit is nonzero for $\lambda<(4\pi+4)/(4\pi+3)=1.06424\ldots$, so for such $\lambda$ the condition $s/n>\log_23$ in (a) cannot be dropped.
+\end{enumerate}
+\end{maintheorem}
+
+Part (a) is Tao's argument \cite[\S7]{Tao}, whose only dependence on the law is the slope condition $2/\theta>\log_29$; this was observed in the author's earlier work and is a case of the renewal theorem of Gon\c{c}alves, Greenfeld and Madrid \cite[Theorem 1.9]{GGM}. The convergence in (b) and the bound at $\lambda<1.0642$ come from an earlier unpublished note of the author; we give complete proofs. Numerically the limit in (b) is also nonzero at $\lambda=1.111$, $1.25$ and $1.429$ (Section~\ref{sec:fourier}).
+
+\subsection{An application}
+Let $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$, let $B$ be the set of $n\ge1$ whose orbit reaches $1$, and $\tau(n)$ the first $k$ with $T^k(n)=1$. Combined with two theorems of the companion paper \cite{Ext}, Theorem~\ref{thm:B}(a) gives the following, which is \cite[Theorem~2]{Ext}; we reproduce the deduction for completeness.
+
+\begin{maincorollary}\label{cor:F}
+For every $c<\frac2{\log(4/3)}\bigl(1+\frac{50024}{1000000}\log_23\bigr)=7.5033258411\ldots$, in particular for every $c<7.503325$, there is $e>0$ such that every sufficiently large octave $[X,2X)$ contains at least $X^e$ integers $n\in B$ with $\tau(n)\ge c\log n$.
+\end{maincorollary}
+
+No Collatz census and no window or Markov-decision certificate enters; the only computation is the exact scalar certificate of Theorem~\ref{thm:B}(a). The constant is below the computer-assisted coefficients known by other routes (Section~\ref{sec:app}).
+
+\subsection{Status of the results}
+Most results come from the author's research development, in which written proofs were checked by fresh-context reviews and some were formalized in Lean~4 with Mathlib; a few arguments are new in this paper and have been checked in two independent reviews of this manuscript. The Lean development is not yet public, and no proof in this paper depends on it. Table~\ref{tab:status} lists the status of each result.
+
+\begin{table}[ht]
+\centering\small
+\caption{Status of the results. ``Reviewed'' means a written proof checked by fresh-context reviews (number in brackets); ``kernel-checked'' means a Lean~4 statement compiled with only the standard axioms; ``exact'' means a finite inequality verified by exact integer or rational arithmetic.}\label{tab:status}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{9.6cm}}
+\toprule
+Result & Status\\
+\midrule
+Theorem~\ref{thm:A}(a) & reviewed [2]; kernel-checked\\
+Theorem~\ref{thm:A}(b) & kernel-checked, including its scalar inequality (rate $41/40$ also reviewed [1])\\
+Theorem~\ref{thm:A}(c) & reviewed [1]; exact scalar certificate; exact integer table at level $17$ (modulus $3^{17}$; one implementation); not formalized\\
+Theorem~\ref{thm:B}, general criterion & reviewed [2] on the parameters used here; kernel-checked\\
+Theorem~\ref{thm:B}(a) & kernel-checked criterion; exact rational interval certificate at $\kappa=1$; one-line continuity step\\
+Theorem~\ref{thm:B}(b), Remark~\ref{rem:taomixing} & new here (a short deduction from the kernel-checked criterion); checked in the two reviews of this manuscript\\
+Theorem~\ref{thm:C} & reviewed [1]; the singularity above $\theta_*$ (Lemma~\ref{lem:puretype}, Corollary~\ref{cor:singular}) reviewed [1] with its source\\
+Theorem~\ref{thm:D} & (a) elementary; (b) reviewed [1]; (c) statement reviewed [1]; the Stirling proof given here is new and checked in the two reviews of this manuscript\\
+Propositions~\ref{prop:commute}--\ref{prop:nocontract} & reviewed [1] each\\
+Theorem~\ref{thm:E}(a) & prior art \cite{Tao,GGM}; line-level check recorded here\\
+Theorem~\ref{thm:E}(b) & earlier arguments in the author's notes; the complete proof on all of $(1,\log_23)$ given here is new and checked in the two reviews of this manuscript; numerical values at three further means\\
+Corollary~\ref{cor:F} & reviewed [2]; it is \cite[Theorem~2]{Ext} and inherits the inputs of \cite{Ext}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Relation to the literature}
+Absolute continuity of self-similar measures with overlaps is a central problem for Bernoulli convolutions on the line. Garsia proved absolute continuity for a special class of algebraic parameters \cite{Garsia}; Hochman's inverse theorem gives the dimension under exponential separation \cite{Hochman}; Shmerkin proved absolute continuity outside a set of parameters of dimension zero \cite{ShmerkinGAFA} and $L^q$ densities in parametrized families \cite{ShmerkinAnnals}; Varj\'u proved absolute continuity, with density in $L\log L$, for algebraic parameters near $1$ \cite{Varju}. In the $p$-adic setting, Hare and V\'avra studied self-similar sets and measures of finite systems with pure $p$-power contractions \cite{HareVavra}. The family $\mu_\theta$ differs in two ways: the system is infinite, and the contraction $3\cdot2^{-g}$ carries a unit factor that rotates the images. Our absolute continuity proof uses neither Fourier decay nor separation, only the arithmetic of carries and a binary decoding of offsets. For the Collatz application the relevant prior results are Tao's Fourier and mixing estimates \cite{Tao} and their extension to other maps \cite{GGM}. We searched for earlier results on the regularity of $\mu_\theta$ and found none beyond those quoted; no further priority claim is made.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects the cylinder martingale, the information monotonicity, and the ternary entropy envelope. Section~\ref{sec:criterion} proves the criterion of Theorem~\ref{thm:B}, and Section~\ref{sec:consequences} derives Theorem~\ref{thm:A}(a)(b) and Theorem~\ref{thm:B}(a)(b) from scalar certificates. Section~\ref{sec:power} proves Theorem~\ref{thm:A}(c). Sections~\ref{sec:dim}, \ref{sec:L2} and~\ref{sec:fourier} prove Theorems~\ref{thm:C}, \ref{thm:D} and~\ref{thm:E}, and Section~\ref{sec:app} proves Corollary~\ref{cor:F}. The final section lists the sources and assurance of each result.
+
+\section{Preliminaries}\label{sec:prelim}
+\subsection{Cylinders and the density martingale}
+For $x\in\Z_3$ write $x=\sum_{i\ge0}x_i3^i$ with $x_i\in\{0,1,2\}$, and call $D_h(x)=x_{h-1}$ the $h$-th digit, so that $x\bmod3^h$ is determined by $D_1(x),\dots,D_h(x)$. Let $\mathcal F_n$ be the $\sigma$-algebra generated by the cylinders $z+3^n\Z_3$. For a Borel probability $\nu$ on $\Z_3$, $\nu_n$ is its image on $\Z/3^n\Z$, $W_n=W_n^\nu$ its cylinder density, and
+\[
+ K_n(\nu)=\int W_n\log W_n\,dm=\sum_z\nu_n(z)\log\bigl(3^n\nu_n(z)\bigr)
+\]
+its relative entropy at level $n$. The $W_n$ form a nonnegative mean-one martingale under $m$ with respect to $(\mathcal F_n)$, because the three children of a cylinder carry its mass. For $z$ with $\nu_n(z)>0$ let $P^\nu_z$ be the conditional law \eqref{eq:In} of the next digit; when $\nu_n(z)=0$ its children have zero mass and $P^\nu_z$ plays no role. For $h\ge1$ we also write
+\[
+ J_h(\nu)=I_{h-1}(\nu),
+\]
+the mean chi-square information of the $h$-th digit given the first $h-1$. For a probability vector $P$ on $\{0,1,2\}$ we write $\KL(P\|U)=\sum_tP(t)\log(3P(t))$ and $\Ent(P)=\log3-\KL(P\|U)$.
+
+\begin{lemma}[Information to density]\label{lem:consumer}
+Let $\nu$ be a Borel probability on $\Z_3$.
+\begin{enumerate}
+\item $0\le K_{n+1}(\nu)-K_n(\nu)=\sum_z\nu_n(z)\KL(P^\nu_z\|U)\le I_n(\nu)$.
+\item If $\sum_nI_n(\nu)<\infty$, then $\nu=f\,m$ with $f\in L^1(m)$, $W_n\to f$ in $L^1(m)$ and $m$-almost everywhere, $\int f\log f\,dm=\lim_nK_n(\nu)<\infty$, and for every $n$
+\[
+ \KL(f\,m\,\|\,W_nm)=\lim_jK_j(\nu)-K_n(\nu)\le\sum_{s\ge n}I_s(\nu),\qquad \norm{f-W_n}_{L^1(m)}\le\Bigl(2\sum_{s\ge n}I_s(\nu)\Bigr)^{1/2}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Write $\nu_{n+1}(z+3^nt)=\nu_n(z)P^\nu_z(t)$ in the definition of $K_{n+1}$; the terms $\log(3^n\nu_n(z))$ reproduce $K_n$, and the remaining terms are $\sum_z\nu_n(z)\sum_tP^\nu_z(t)\log(3P^\nu_z(t))$. For a probability vector $P$ on three points, Jensen's inequality gives $0\le\KL(P\|U)=\sum_tP(t)\log(3P(t))\le\log\bigl(3\sum_tP(t)^2\bigr)=\log(1+\chi^2(P\|U))\le\chi^2(P\|U)$.
+
+(b) By (a), $K_n$ increases to $C=\lim_nK_n<\infty$. Since $x\log x\ge-1/e$, for $A>1$ we have $\log A\int_{W_n>A}W_n\,dm\le\int_{W_n>A}W_n\log W_n\,dm\le C+1/e$, so $(W_n)$ is uniformly integrable. The martingale convergence theorem gives $f\in L^1$ with $W_n\to f$ in $L^1$ and almost everywhere and $W_n=\E_m[f\mid\mathcal F_n]$. For a cylinder $Z$ of level at most $n$, $\nu(Z)=\int_ZW_n\,dm=\int_Zf\,dm$; cylinders form a $\pi$-system generating the Borel sets, so $\nu=f\,m$. Conditional Jensen gives $K_n=\int W_n\log W_n\le\int f\log f$, and Fatou applied to $W_n\log W_n+1/e\ge0$ gives $\int f\log f\le C$; hence $\int f\log f=C$. The function $\log W_n$ is $\mathcal F_n$-measurable and takes finitely many finite values on $\{W_n>0\}$, while $f=0$ almost everywhere on $\{W_n=0\}$; so $\int f\log W_n\,dm=\int W_n\log W_n\,dm=K_n$, and $\KL(f\,m\|W_nm)=\int f\log(f/W_n)\,dm=C-K_n=\sum_{s\ge n}(K_{s+1}-K_s)\le\sum_{s\ge n}I_s$. Pinsker's inequality $\norm{f-W_n}_1\le(2\KL(f\,m\|W_nm))^{1/2}$ completes the proof.
+\end{proof}
+
+\subsection{The transfer operator and monotone information}
+Fix a gap law $p$. For $n\ge0$ the map $A_g$ of \eqref{eq:maps} induces a well-defined map $\Z/3^n\Z\to\Z/3^{n+1}\Z$, $x\mapsto2^{-g}(1+3x)$, because $3x\bmod3^{n+1}$ depends only on $x\bmod3^n$. For a finite signed measure $\nu$ on $\Z/3^n\Z$ define
+\[
+ P\nu=\sum_{g\ge1}p(g)\,(A_g)_*\nu\quad\text{on }\Z/3^{n+1}\Z,\qquad (\ell\nu)(z+3^nt)=\tfrac13\nu(z)\quad(t=0,1,2),
+\]
+the transfer operator and the uniform lift. We write $\norm\cdot$ for the total variation norm; for measures on $\Z/3^n\Z$ it equals the $L^1(m)$ norm of the corresponding cylinder density.
+
+\begin{lemma}\label{lem:transfer}
+Let $\mu=\mu_p$.
+\begin{enumerate}
+\item $\mu_{n+1}=P\mu_n$ for every $n\ge0$, and $\mu_1(0)=0$, $\mu_1(1)=\Pp(g\text{ even})$, $\mu_1(2)=\Pp(g\text{ odd})$.
+\item $P\ell=\ell P$.
+\item $\norm{P\nu}\le\norm\nu$, with equality when $\nu\ge0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Reduce $\rho=A_{g_1}(\rho')$ modulo $3^{n+1}$; the right side depends on $\rho'\bmod3^n$ only, and $\rho'$ is independent of $g_1$. Modulo $3$, $\rho\equiv2^{-g_1}\equiv(-1)^{g_1}$.
+
+(b) If $Z$ has law $\nu$ and $V$ is uniform on $\{0,1,2\}$ and independent, $\ell\nu$ is the law of $Z+3^nV$, and $A_g(Z+3^nV)=A_g(Z)+3^{n+1}2^{-g}V$ modulo $3^{n+2}$. Since $2^{-g}$ is a unit, $2^{-g}V\bmod3$ is uniform and independent of $(g,Z)$, so $P\ell\nu$ is the law of $A_g(Z)+3^{n+1}V'$ with $V'$ uniform and independent, which is $\ell P\nu$.
+
+(c) $P$ is a positive mass-preserving linear map.
+\end{proof}
+
+\begin{lemma}[Monotone information]\label{lem:monotone}
+Let $\mu=\mu_p$. Then $I_n(\mu)=\chi^2(\mu_{n+1}\|\ell\mu_n)$, $0\le I_n(\mu)\le2$, and $I_{n+1}(\mu)\le I_n(\mu)$ for every $n\ge0$. In particular, if $I_N(\mu)=0$ then $I_n(\mu)=0$ for all $n\ge N$.
+\end{lemma}
+
+\begin{proof}
+By definition $I_n=\sum_y(\mu_{n+1}(y)-\ell\mu_n(y))^2/\ell\mu_n(y)$, the sum over $y$ with $\ell\mu_n(y)>0$; a child of a zero-mass parent has zero mass. Each term $\chi^2(P\|U)=3\sum_tP(t)^2-1$ lies in $[0,2]$. The operator $P$ is given by a Markov kernel $\mathcal K(x,y)$ from $\Z/3^{n+1}\Z$ to $\Z/3^{n+2}\Z$, and by Cauchy--Schwarz, for nonnegative $\alpha,\beta$ with $\alpha\ll\beta$,
+\[
+ \frac{\bigl(\sum_x\mathcal K(x,y)\alpha(x)\bigr)^2}{\sum_x\mathcal K(x,y)\beta(x)}\le\sum_x\mathcal K(x,y)\frac{\alpha(x)^2}{\beta(x)} .
+\]
+Summing over $y$ gives $\chi^2(P\alpha\|P\beta)\le\chi^2(\alpha\|\beta)$. Apply it to $\alpha=\mu_{n+1}$, $\beta=\ell\mu_n$: by Lemma~\ref{lem:transfer}, $P\alpha=\mu_{n+2}$ and $P\beta=\ell\mu_{n+1}$.
+\end{proof}
+
+\subsection{Ternary chi-square and the entropy envelope}
+For a probability vector $P$ on $\Z/3\Z$ let $\widehat P(1)=\sum_tP(t)e(-t/3)$, so $\widehat P(2)=\overline{\widehat P(1)}$. Parseval's identity gives
+\begin{equation}\label{eq:chi2fourier}
+ \chi^2(P\|U)=3\sum_t\bigl(P(t)-\tfrac13\bigr)^2=2|\widehat P(1)|^2,\qquad \chi^2(P*Q\|U)=\tfrac12\chi^2(P\|U)\,\chi^2(Q\|U).
+\end{equation}
+Both $\chi^2(\cdot\|U)$ and $\Ent$ are invariant under the affine bijections of $\Z/3\Z$. Put
+\[
+ k(P)=\tfrac12\chi^2(P\|U)\in[0,1],
+\]
+and define, for $0\le u\le1$ and $0\le k\le1$,
+\[
+ P_+(u)=\Bigl(\frac{1+2u}3,\frac{1-u}3,\frac{1-u}3\Bigr),\qquad \mathcal E(k)=\Ent\bigl(P_+(\sqrt k)\bigr),\qquad \Lin(k)=\log3-\tfrac43k\log2,
+\]
+and $\Env(k)=\Lin(k)$ for $k\le\frac14$, $\Env(k)=\mathcal E(k)$ for $k\ge\frac14$. Note $k(P_+(u))=u^2$.
+
+\begin{lemma}[Entropy envelope]\label{lem:envelope}
+\begin{enumerate}
+\item $\Ent(P)\le\mathcal E(k(P))$ for every probability vector $P$ on three points.
+\item $\mathcal E\le\Lin$ on $[0,1]$. The function $\Env$ is concave and decreasing on $[0,1]$, with $\Env(0)=\log3$, $\Env(1)=0$, and $\mathcal E\le\Env\le\Lin$.
+\item $G(T)=\Env(e^{-T})$ is nondecreasing and concave on $[0,\infty)$, with $0=G(0)\le G\le\log3$, and $G(\kappa T)\le\kappa G(T)$ for $\kappa\ge1$. The same holds for $G_\Lin(T)=\Lin(e^{-T})$, except that $G_\Lin(0)=\log3-\frac43\log2>0$; and $G\le G_\Lin$.
+\item If $\widetilde P$ is a random probability vector on three points, then $\E\Ent(\widetilde P)\le\Env\bigl(\E k(\widetilde P)\bigr)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Fix $k\in(0,1)$ and maximize $\Ent$ on the compact set of probability vectors with $k(P)=k$. A maximizer has no zero coordinate. Two zero coordinates mean a point mass, $k=1$. If exactly one coordinate is zero and the other two, $a\ne b$, differ, the map $(a,b)\mapsto(a+b,a^2+b^2)$ has nonzero Jacobian $2(b-a)$, so we may put mass $\varepsilon$ on the zero coordinate and move $a,b$ by $O(\varepsilon)$ keeping both constraints; the entropy changes by $-\varepsilon\log\varepsilon+O(\varepsilon)>0$. If $a=b=\frac12$ (so $k=\frac14$), the vector $\bigl(\varepsilon,\frac{1-\varepsilon}2+s,\frac{1-\varepsilon}2-s\bigr)$ with $s^2=(\varepsilon-\frac32\varepsilon^2)/2$ has the same sum of squares, and its entropy exceeds $\log2$ by $-\varepsilon\log\varepsilon+O(\varepsilon)$. So a maximizer is interior, and Lagrange multipliers give $\log P_i=\alpha+\beta P_i$ for all $i$. As $u\mapsto\log u-\beta u$ is strictly concave, the coordinates take at most two values. With the two constraints this leaves, up to permutation, $P_+(\sqrt k)$ and, when $\sqrt k\le\frac12$, $P_-(u)=(\frac{1-2u}3,\frac{1+u}3,\frac{1+u}3)$ with $u=\sqrt k$. Direct differentiation gives
+\[
+ \frac d{du}\bigl[\Ent(P_+(u))-\Ent(P_-(u))\bigr]=\frac23\log\frac{1-u^2}{1-4u^2}\ge0,
+\]
+and the difference vanishes at $u=0$, so $P_+$ is the maximizer. Continuity covers $k=0$ and $k=1$.
+
+(b) Let $D(u)=\log3-\Ent(P_+(u))$, so that $D'(u)=\frac23\log\frac{1+2u}{1-u}$, and $Q(u)=D(u)-\frac43u^2\log2$. Then $Q'(u)=\frac23v(u)$ with $v(u)=\log\frac{1+2u}{1-u}-4u\log2$, and $v''(u)=-4/(1+2u)^2+1/(1-u)^2$, which is negative on $(0,\frac14)$ and positive on $(\frac14,1)$. Since $v(0)=v(\frac14)=v(\frac12)=0$, we get $v\ge0$ on $[0,\frac14]$ and $v\le0$ on $[\frac14,\frac12]$; and $v'(\frac12)=3-4\log2>0$ with $v$ convex gives $v\ge0$ on $[\frac12,1)$. As $Q(0)=0$ and $Q(\frac12)=D(\frac12)-\frac13\log2=0$, it follows that $Q\ge0$ on $[0,1)$, that is $\mathcal E(u^2)\le\Lin(u^2)$. For concavity of $\mathcal E$ on $[\frac14,1]$, with $u=\sqrt k$ and $R=(1+2u)/(1-u)$,
+\[
+ \mathcal E''(k)=\frac{N(u)}{6u^3},\qquad N(u)=\log R-u\Bigl(\frac2{1+2u}+\frac1{1-u}\Bigr),\qquad N'(u)=u\Bigl(\frac4{(1+2u)^2}-\frac1{(1-u)^2}\Bigr).
+\]
+Here $N'\le0$ for $u\ge\frac14$ and $N(\frac12)=\log4-\frac32<0$, so $\mathcal E''<0$ on $[\frac14,1)$. Also $\mathcal E(\frac14)=\Lin(\frac14)$ and $\mathcal E'(\frac14)=-\frac1{3u}\log R\big|_{u=1/2}=-\frac43\log2=\Lin'$. So $\Env$ is $C^1$ with nonincreasing derivative, hence concave; its derivative is at most $-\frac43\log2<0$, so it decreases. On $[0,\frac14]$, $\mathcal E\le\Lin=\Env$; on $[\frac14,1]$, $\Env=\mathcal E\le\Lin$. Finally $\Env(1)=\Ent(1,0,0)=0$.
+
+(c) $G$ is the composition of the concave nonincreasing $\Env$ with the convex nonincreasing $T\mapsto e^{-T}$, hence concave, and it is nondecreasing. For a concave function with $G(0)\ge0$ and $\kappa\ge1$, $G(T)\ge\kappa^{-1}G(\kappa T)+(1-\kappa^{-1})G(0)\ge\kappa^{-1}G(\kappa T)$. The same argument applies to $G_\Lin$, and $G\le G_\Lin$ by (b).
+
+(d) By (a) and (b), $\Ent(\widetilde P)\le\Env(k(\widetilde P))$; apply Jensen's inequality to the concave $\Env$.
+\end{proof}
+
+For $t>1$ write $T(t)=\log\frac t{t-1}$, so that $((t-1)/t)^\kappa=e^{-\kappa T(t)}$ and $\Phi_c(\kappa)=\int_1^cG(\kappa T(t))\,dt$. The integrand is bounded by $\log3$ and continuous in $\kappa$, so $\Phi_c(\kappa)$ is continuous in $(c,\kappa)$; it is nondecreasing in $c$ and in $\kappa$. Since $\Env\le\Lin$,
+\begin{equation}\label{eq:AL}
+ \Phi_c(1)\le A_\Lin(c):=\int_1^c\Lin\Bigl(1-\frac1t\Bigr)dt=(c-1)\log3-\tfrac43\log2\,\bigl((c-1)-\log c\bigr),
+\end{equation}
+with equality when $c\le\frac43$, because then $1-1/t\le\frac14$ on $[1,c]$.
+
+\section{The chi-square mechanism and the general criterion}\label{sec:criterion}
+Throughout this section $p$ is a law on the positive integers with finite mean $m_p$, $\mu=\mu_p$, and $J_h=J_h(\mu)$, $I_n=I_n(\mu)$. By Gibbs' inequality against the law $2^{-k}$, $\Ent(p)\le m_p\log2<\infty$. Put
+\[
+ \Delta_p=\Ent(p)-\log3 .
+\]
+
+\subsection{A carry-aware product inequality}
+\begin{lemma}\label{lem:product}
+Let $h\ge1$.
+\begin{enumerate}
+\item If $A$ and $B$ are independent $\Z_3$-valued random variables, then $J_h(\mathrm{Law}(A+B))\le\frac12J_h(\mathrm{Law}(A))\,J_h(\mathrm{Law}(B))$.
+\item If $\nu=\sum_ja_j\nu_j$ is a countable convex combination of probabilities, then $J_h(\nu)\le\sum_ja_jJ_h(\nu_j)$.
+\item For a unit $u\in\Z_3^\times$ and $v\in\Z_3$, $J_h(\mathrm{Law}(uA+v))=J_h(\mathrm{Law}(A))$; for $h>r\ge0$, $J_h(\mathrm{Law}(3^rA))=J_{h-r}(\mathrm{Law}(A))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $a,b\in[0,3^{h-1})$ be the integer residues of $A,B$ modulo $3^{h-1}$, and $\alpha=D_h(A)$, $\beta=D_h(B)$. Then $A+B\equiv a+b+3^{h-1}(\alpha+\beta)\pmod{3^h}$, so $(A+B)\bmod3^{h-1}=s:=(a+b)\bmod3^{h-1}$ and $D_h(A+B)=\alpha+\beta+\lfloor(a+b)/3^{h-1}\rfloor\bmod3$. Given $(a,b)$, the digits $\alpha,\beta$ are independent with laws $P^A_a,P^B_b$, so the conditional law of $D_h(A+B)$ is a translate of $P^A_a*P^B_b$, whose $\chi^2$-distance from $U$ is $\frac12\chi^2(P^A_a\|U)\chi^2(P^B_b\|U)$ by \eqref{eq:chi2fourier}. The conditional law of $D_h(A+B)$ given $s$ alone is the posterior mixture of these vectors over the pairs $(a,b)$ with $a+b\equiv s$. As $\chi^2(\cdot\|U)$ is convex, averaging over $s$ gives
+\[
+ J_h(\mathrm{Law}(A+B))\le\tfrac12\sum_{a,b}\Pp(a)\Pp(b)\,\chi^2(P^A_a\|U)\,\chi^2(P^B_b\|U)=\tfrac12J_h(\mathrm{Law}(A))J_h(\mathrm{Law}(B)).
+\]
+(b) $J_h(\nu)=3\sum\nu_h(y)^2/\nu_{h-1}(\bar y)-1$, the sum over $y\in\Z/3^h\Z$ whose parent $\bar y$ has positive mass, and $(\sum_ja_jx_j)^2/\sum_ja_jy_j\le\sum_ja_jx_j^2/y_j$ by Cauchy--Schwarz.
+
+(c) The map $A\bmod3^{h-1}\mapsto(uA+v)\bmod3^{h-1}$ is a bijection, and for fixed $A\bmod3^{h-1}$ the $h$-th digit of $uA+v$ is an affine bijective function of the $h$-th digit of $A$; so the conditional digit laws are permuted and translated. Multiplication by $3^r$ shifts digits by $r$.
+\end{proof}
+
+Write $Y_r=\sum_{j\le r}3^{j-1}2^{-\ell_j}$ and $L_r=\ell_r$. Then
+\begin{equation}\label{eq:split}
+ \rho=Y_r+3^r2^{-L_r}\rho^{(r)},\qquad \rho^{(r)}=\sum_{j\ge1}3^{j-1}2^{-(\ell_{r+j}-\ell_r)},
+\end{equation}
+where $\rho^{(r)}$ has law $\mu$ and is independent of $(g_1,\dots,g_r)$. For $h>r$ let
+\[
+ e_{r,h}=\Ent\bigl(D_h(Y_r)\,\big|\,Y_r\bmod3^{h-1},\,L_r\bigr),\qquad k_{r,h}=\tfrac12\sum_l\Pp(L_r=l)\,J_h\bigl(\mathrm{Law}(Y_r\mid L_r=l)\bigr)\in[0,1].
+\]
+
+\begin{lemma}[Prefix--tail contraction]\label{lem:prefix}
+For every $r\ge1$ and $h>r$, $J_h\le k_{r,h}J_{h-r}$. If $J_h>0$, then $e_{r,h}\le G\bigl(\log(J_{h-r}/J_h)\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Conditionally on $L_r=l$, the variables $Y_r$ and $\rho^{(r)}$ in \eqref{eq:split} are independent, so $\mu$ is the mixture over $l$ of $\mathrm{Law}(Y_r\mid L_r=l)*\mathrm{Law}(3^r2^{-l}\rho^{(r)})$. Lemma~\ref{lem:product} gives $J_h(\mu)\le\sum_l\Pp(L_r=l)\cdot\frac12J_h(\mathrm{Law}(Y_r\mid l))\,J_{h-r}(\mu)=k_{r,h}J_{h-r}$. For the second claim, let $\widetilde P$ be the conditional law of $D_h(Y_r)$ given $(L_r,Y_r\bmod3^{h-1})$, a random probability vector. Then $e_{r,h}=\E\Ent(\widetilde P)$ and $\E k(\widetilde P)=k_{r,h}$, so Lemma~\ref{lem:envelope}(d) gives $e_{r,h}\le\Env(k_{r,h})$. By Lemma~\ref{lem:monotone}, $J_{h-r}\ge J_h>0$, so $k_{r,h}\ge J_h/J_{h-r}\in(0,1]$, and $\Env$ decreases.
+\end{proof}
+
+No posterior is reset in this argument: the conditioning on $L_r$ keeps every gap probability, and the carries are absorbed by the convexity step in Lemma~\ref{lem:product}(a). The bound is multiplicative, so conditioning on $L_r$ costs no additive $\Ent(L_r)$ term at the level of information.
+
+\subsection{The entropy surplus of the prefix}
+\begin{lemma}[Decoding]\label{lem:decode}
+Let $e_1,\dots,e_r$ be positive integers with total $L$. Then
+\[
+ B=2^L\sum_{j\le r}3^{j-1}2^{-(e_1+\dots+e_j)}
+\]
+is an odd positive integer, and $(r,L,B)$ determines $(e_1,\dots,e_r)$.
+\end{lemma}
+
+\begin{proof}
+The last term of the sum contributes $3^{r-1}$, and the others $3^{j-1}2^{L-(e_1+\dots+e_j)}$ with $j<r$ are even integers, so $B$ is an odd integer. For $r\ge2$, $B=3^{r-1}+2^{e_r}B'$, where $B'$ is the number attached to $(e_1,\dots,e_{r-1})$ with total $L-e_r$, which is odd. Hence $e_r$ is the $2$-adic valuation of $B-3^{r-1}$, $B'=(B-3^{r-1})2^{-e_r}$, and induction recovers $e_r,e_{r-1},\dots,e_2$; finally $e_1=L-(e_2+\dots+e_r)$.
+\end{proof}
+
+\begin{lemma}[Entropy row]\label{lem:row}
+Let $c>1$, $a>m_p$ and $\delta>0$ satisfy $\gamma:=c\log3-a\log2-\delta>0$, and let $N_r=\lfloor cr\rfloor$. Regard $Y_r$ also as a positive real number, and let $G_r=\{L_r\le ar,\ Y_r\le e^{\delta r}\}$. If $\gamma r>\log3$, then
+\begin{equation}\label{eq:row}
+ \sum_{h=r+1}^{N_r}e_{r,h}\ge\Delta_pr-R(r),\qquad R(r)=\Ent(L_r)+\log2+\log2\cdot\E\bigl[L_r\ind_{G_r^c}\bigr],
+\end{equation}
+and $\Ent(L_r)\le\log(m_pr+1)+1$. If moreover $m_p\log2>\log3$, then $R(r)=o(r)$.
+\end{lemma}
+
+\begin{proof}
+Let $W=(g_1,\dots,g_r)$ and $Z=Y_r\bmod3^{N_r}$, both functions of $W$, and let $Q=\ind_{G_r^c}$. On $G_r$ the integer $B=2^{L_r}Y_r$ of Lemma~\ref{lem:decode} satisfies $0<B\le e^{(a\log2+\delta)r}<3^{cr-1}\le3^{N_r}$, so it is determined by $B\bmod3^{N_r}=2^{L_r}Z\bmod3^{N_r}$, and $W$ is a function of $(L_r,Z)$. On $G_r^c$, given $L_r$, at most $\binom{L_r-1}{r-1}\le2^{L_r}$ words are possible. Therefore
+\[
+ \Ent(W\mid L_r,Z)\le\Ent(Q)+\Ent(W\mid L_r,Z,Q)\le\log2+\log2\cdot\E[L_rQ].
+\]
+Since $L_r$ is a function of $W$, $\Ent(W\mid L_r)=r\Ent(p)-\Ent(L_r)$, and since $Z$ is a function of $W$,
+\[
+ \Ent(Z\mid L_r)=\Ent(W\mid L_r)-\Ent(W\mid L_r,Z)\ge r\Ent(p)-R(r).
+\]
+By the chain rule, $\Ent(Z\mid L_r)=\sum_{h=1}^{N_r}\Ent(D_h(Y_r)\mid Y_r\bmod3^{h-1},L_r)$, and the first $r$ terms are at most $\log3$ each; this proves \eqref{eq:row}. The variable $L_r-r+1$ is a positive integer of mean at most $m_pr+1$, and a positive integer variable of mean $M$ has entropy at most $Mh(1/M)\le\log M+1$, the value for the geometric law.
+
+Assume $m_p\log2>\log3$. By the strong law, $\ell_j/j\to m_p$ almost surely, so the real series $Y_\infty=\sum_j3^{j-1}2^{-\ell_j}$ converges almost surely and $Y_r\le Y_\infty$. By the $L^1$ law of large numbers $L_r/r\to m_p$ in $L^1$, so $(L_r/r)$ is uniformly integrable, and since $\Pp(L_r>ar)\to0$ we get $\E[L_r\ind_{L_r>ar}]=o(r)$. Also $\E[L_r\ind_{L_r\le ar,\,Y_r>e^{\delta r}}]\le ar\,\Pp(Y_\infty>e^{\delta r})=o(r)$. No independence between $G_r$ and the word is used.
+\end{proof}
+
+\begin{remark}\label{rem:E64}
+In the first proof for $\theta=1/4$ the event $\{Y_r>e^{\delta r}\}$ was controlled by Markov's inequality and $\E Y_r=\sum_{j\le r}3^{j-1}(\E2^{-g})^j$, which is bounded when $3\,\E2^{-g}<1$; for geometric gaps $3\,\E2^{-g}=3\theta/(1+\theta)$, so this needs $\theta<\frac12$. Almost sure finiteness of $Y_\infty$ needs only $m_p\log2>\log3$, that is $\theta<\log2/\log3$ for geometric gaps, and this replacement is what allows $\theta\ge\frac12$.
+\end{remark}
+
+\subsection{Logarithmic averaging}
+The following discrete lemma converts the rows into a rate. It is a finite-window form of the logarithmic averaging step of the first proof, with explicit constants.
+
+\begin{lemma}[Discrete logarithmic averaging]\label{lem:averaging}
+Let $J_1\ge J_2\ge\dots\ge J_m>0$. Let $g:[0,\infty)\to[0,M]$ be nondecreasing and concave with $g(0)\ge0$. Let $c>1$, $\Delta>0$, $\delta\ge0$, $\kappa>0$, and let $k\le R_0$ be positive integers with $R_0\ge2$. Put $T_c=\log\frac c{c-1}$ and $\Phi^g_c(\kappa)=\int_1^cg(\kappa T(t))\,dt$. Suppose that
+\begin{equation}\label{eq:rowJ}
+ (\Delta-\delta)\,r\le\sum_{h=r+1}^{\lfloor cr\rfloor}g\Bigl(\log\frac{J_{h-r}}{J_h}\Bigr)\qquad\text{for every integer }r\ge R_0\text{ with }\lceil cr\rceil\le m,
+\end{equation}
+and that
+\begin{equation}\label{eq:budget}
+ \delta+\frac{Mk}{R_0-1}+\frac{(c-1)M}{R_0T_c}<\Delta-\Phi^g_c(\kappa).
+\end{equation}
+If $m\ge\lceil ceR_0\rceil$, then $J_m<J_k\,(cR_0/m)^\kappa$.
+\end{lemma}
+
+\begin{proof}
+For $1\le l\le m$ let $F(l)=\log(J_k/J_{\max(k,l)})$, which is nonnegative, nondecreasing and zero for $l\le k$, and let $d_l=F(l)-F(l-1)\ge0$ for $2\le l\le m$. Let $N=\lfloor m/c\rfloor$; then $\lceil cN\rceil\le m$, and $N\ge R_0$ because $m/c\ge eR_0$. Fix $r\in[R_0,N]$. For $t\in((h-1)/r,h/r]$ we have $\lceil tr\rceil=h$, so the right side of \eqref{eq:rowJ}, divided by $r$, is $\int_1^{\lfloor cr\rfloor/r}g(\log(J_{\lceil tr\rceil-r}/J_{\lceil tr\rceil}))\,dt$. If $\lceil tr\rceil-r\ge k$, the argument of $g$ equals $F(\lceil tr\rceil)-F(\lceil(t-1)r\rceil)$, since $\lceil tr\rceil-r=\lceil(t-1)r\rceil$; this fails only for $h-r<k$, at most $k$ values of $h$, where $g\le M$. Extending the range to $1<t\le c$ adds a nonnegative integrand. Hence
+\[
+ \Delta-\delta\le\int_1^cg\bigl(\mathcal D_r(t)\bigr)\,dt+\frac{Mk}r,\qquad \mathcal D_r(t)=F(\lceil tr\rceil)-F(\lceil(t-1)r\rceil).
+\]
+Average over $r\in[R_0,N]$ with weights $w_r=1/(r\mathcal H)$, $\mathcal H=\sum_{r=R_0}^N1/r$. By Jensen's inequality and $\sum_{r\ge R_0}r^{-2}\le1/(R_0-1)$,
+\[
+ \Delta-\delta\le\int_1^cg\Bigl(\sum_rw_r\mathcal D_r(t)\Bigr)dt+\frac{Mk}{(R_0-1)\mathcal H}.
+\]
+Now $\mathcal D_r(t)=\sum d_l$ over $\lceil(t-1)r\rceil<l\le\lceil tr\rceil$, and this range contains $l$ exactly when $(l-1)/t<r\le(l-1)/(t-1)$. If $p_l\le q_l$ are the least and largest integers in $[R_0,N]$ in this range, then $p_l>(l-1)/t$ and $q_l\le(l-1)/(t-1)$, so $\sum_{r=p_l}^{q_l}1/r\le1/p_l+\log(q_l/p_l)\le1/R_0+T(t)$. All indices involved satisfy $l\le\lceil cN\rceil\le m$, so
+\[
+ \sum_rw_r\mathcal D_r(t)\le\frac{T(t)+1/R_0}{\mathcal H}\sum_{l\le m}d_l=\frac{(T(t)+1/R_0)F(m)}{\mathcal H}.
+\]
+Suppose $F(m)\le\kappa\mathcal H$. Then the integrand is at most $g(\kappa T(t)+\kappa/R_0)$. For $x>0$ and $y\ge0$, concavity and $g(0)\ge0$ give $g(x+y)-g(x)\le yg(x)/x\le My/x$; with $x=\kappa T(t)\ge\kappa T_c$ and $y=\kappa/R_0$ this is at most $M/(R_0T_c)$. Since $\mathcal H\ge1$ (shown below), we would get $\Delta-\delta\le\Phi^g_c(\kappa)+(c-1)M/(R_0T_c)+Mk/(R_0-1)$, contradicting \eqref{eq:budget}. Therefore $F(m)>\kappa\mathcal H$. Finally $\mathcal H\ge\log((N+1)/R_0)>\log(m/(cR_0))\ge1$, and $m\ge k$, so $\log(J_k/J_m)=F(m)>\kappa\log(m/(cR_0))$.
+\end{proof}
+
+\subsection{The criterion}
+\begin{theorem}\label{thm:criterion}
+Let $p$ have finite mean $m_p$, and let $c>\max(1,m_p\log2/\log3)$ and $\kappa>0$ satisfy $\Phi_c(\kappa)<\Delta_p$. Then $J_n(\mu_p)=O(n^{-\kappa})$, hence $I_n(\mu_p)=O(n^{-\kappa})$. If $\kappa>1$, the conclusions of Lemma~\ref{lem:consumer}(b) hold, with $\KL(f\,m\|W_nm)=O(n^{1-\kappa})$ and $\norm{f-W_n}_1=O(n^{-(\kappa-1)/2})$. If $\Phi_c(1)<\Delta_p$, then $\Phi_c(\kappa)<\Delta_p$ for some $\kappa>1$.
+\end{theorem}
+
+\begin{proof}
+Since $\Phi_c(\kappa)\ge0$, $\Delta_p>0$, and $m_p\log2\ge\Ent(p)>\log3$. Choose $a\in(m_p,c\log3/\log2)$ and $\delta>0$ with $\gamma=c\log3-a\log2-\delta>0$. If some $J_h=0$, Lemma~\ref{lem:monotone} makes $J_n=0$ for $n\ge h$. Otherwise all $J_n>0$. Let $M=\log3$ and choose $\delta_{\mathrm{row}}>0$ and $R_0\ge2$ with $\delta_{\mathrm{row}}+M/(R_0-1)+(c-1)M/(R_0T_c)<\Delta_p-\Phi_c(\kappa)$, $\gamma R_0>\log3$ and $R(r)\le\delta_{\mathrm{row}}r$ for $r\ge R_0$ (Lemma~\ref{lem:row}). For $r\ge R_0$, Lemmas~\ref{lem:row} and~\ref{lem:prefix} give \eqref{eq:rowJ} with $g=G$, $\Delta=\Delta_p$ and $\delta=\delta_{\mathrm{row}}$, and $\Phi^G_c=\Phi_c$. Lemma~\ref{lem:averaging} with $k=1$ and $J_1\le2$ gives $J_m<2(cR_0)^\kappa m^{-\kappa}$ for $m\ge\lceil ceR_0\rceil$. For $\kappa>1$, $\sum_{s\ge n}I_s=O(n^{1-\kappa})$, and Lemma~\ref{lem:consumer} applies. The last statement follows from the continuity of $\Phi_c$ in $\kappa$.
+\end{proof}
+
+The proof uses neither geometric weights nor uniformity of compositions: only finite mean, the stationary recursion \eqref{eq:maps}, independence of the gaps, and the decoding of Lemma~\ref{lem:decode}.
+
+\section{Consequences of the criterion}\label{sec:consequences}
+For geometric gaps $m_p=1/\theta$ and $\Ent(p_\theta)=h(\theta)/\theta$, so
+\[
+ \Delta(\theta)=\frac{h(\theta)}\theta-\log3,\qquad c_*(\theta)=\frac{\log2}{\theta\log3},
+\]
+and Theorem~\ref{thm:criterion} applies whenever $\Phi_c(\kappa)<\Delta(\theta)$ for some $c>\max(1,c_*(\theta))$.
+
+\emph{Exact scalar certificates.} The finite inequalities below were verified by short programs that use only integer and rational arithmetic. Logarithms of rationals $x\ge1$ are enclosed by
+\[
+ 2\sum_{j<M}\frac{z^{2j+1}}{2j+1}\le\log x\le2\sum_{j<M}\frac{z^{2j+1}}{2j+1}+\frac{2z^{2M+1}}{(2M+1)(1-z^2)},\qquad z=\frac{x-1}{x+1},
+\]
+with $M=64$ or $M=80$; the remainder bound follows by replacing every later denominator by $2M+1$. An inequality $c>c_*$ is checked as $c\log3>a\log2+\delta$ for suitable rationals $a>m_p$ and $\delta>0$, with lower and upper enclosures on the correct sides. Integrals $\int_1^c\Env(((t-1)/t)^\kappa)dt$ are bounded above by left Riemann sums, since the integrand decreases in $t$; at each node, a lower rational bound for $((t-1)/t)^\kappa$ (by integer root extraction) and, on the branch $k>\frac14$, a lower rational bound for $\sqrt k$ (by integer square roots) give an upper bound for $\Env$, because $\Env$ decreases and $\mathcal E(u^2)=\Ent(P_+(u))$ decreases in $u$. Decimal values below are for display. The programs, their retained outputs, commands and interpreter versions are in the supplement \cite{Supp}; the section ``Computations'' at the end lists which file supports which statement.
+
+\subsection{The quarter law}
+\begin{corollary}\label{cor:quarter}
+For $\theta=1/4$, the criterion holds with $(c,\kappa)=(2019/800,27/25)$. Consequently Theorem~\ref{thm:A}(a)(b) holds.
+\end{corollary}
+
+\begin{proof}
+Here $m_p=4$, $\Ent(p_{1/4})=4\log4-3\log3$, $\Delta(\frac14)=4\log\frac43=1.15072\ldots$ and $c_*(\frac14)=4\log2/\log3=2.52371\ldots$. For $c=\frac{2019}{800}$ the exact certificate \nolinkurl{quarter/scalar_certificate.py} of \cite{Supp} verifies $c\log3-\frac{4000001}{1000000}\log2-10^{-6}>0$, so $c>c_*$, and, with $4096$ left rectangles,
+\[
+ \Phi_{2019/800}(27/25)\le\frac{1060762007906910288383}{922337203685477580800}=1.150080\ldots<\Delta(\tfrac14).
+\]
+Theorem~\ref{thm:criterion} gives $I_n=O(n^{-27/25})$, $\KL(f\,m\|W_nm)=O(n^{-2/25})$ and $\norm{f-W_n}_1=O(n^{-1/25})$.
+\end{proof}
+
+Two weaker exponents have shorter certificates. With $c=\frac{51}{20}$, $a=\frac{201}{50}$, $\delta=\frac1{100}$, the certificate \nolinkurl{quarter/integral_certificate.py} \cite{Supp}, with $128$ left rectangles, shows $c\log3-a\log2-\delta>\frac1{200}$ and $\Phi_c(1)<\frac{114}{100}$, while $\Delta(\frac14)>\frac{115}{100}$; by Lemma~\ref{lem:envelope}(c), $\Phi_c(\kappa)\le\kappa\Phi_c(1)$ for $\kappa\ge1$, which gives the exponent $\frac{115}{114}$. With $c=\frac{101}{40}$, $a=\frac{4001}{1000}$, $\delta=\frac1{2000}$, the closed form \eqref{eq:AL} and $G\le G_\Lin$, $G_\Lin(\kappa T)\le\kappa G_\Lin(T)$ give $\Phi_c(\kappa)\le\kappa A_\Lin(c)$, and the exact certificate \nolinkurl{quarter/tangent_optimized_certificate.py} \cite{Supp} shows $\frac{41}{40}A_\Lin(\frac{101}{40})<\Delta(\frac14)$ ($A_\Lin(\frac{101}{40})<1.12202$), which gives $\frac{41}{40}$. These were the first two proofs of absolute continuity and of a summable rate for $\mu_{1/4}$ in the author's development.
+
+\begin{remark}[Formal verification]
+The statements of Theorem~\ref{thm:A}(a)(b) are kernel-checked in the author's Lean~4 development, not yet public, as the declarations \nolinkurl{Collatz.N03Theorem.absolutelyContinuous}, \nolinkurl{Collatz.N03Theorem.finiteEntropyDensity} and \nolinkurl{Collatz.N03Theorem.informationRate} (rate $41/40$), \nolinkurl{Collatz.N03StrongTheorem.information_isBigO_rpow} (rate $27/25$, with the scalar inequality checked by $4096$ kernel-decided rational rows and no \nolinkurl{native_decide}), and \nolinkurl{Collatz.N03DensityConsequences.original_KL} and \nolinkurl{original_L1}. The audit admits only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Theorem~\ref{thm:criterion} is kernel-checked as \nolinkurl{Collatz.N03GeneralTheorem.informationRate}, \nolinkurl{information_summable}, \nolinkurl{finiteEntropyDensity} and \nolinkurl{absolutelyContinuous}, for an arbitrary gap law of finite mean, under the hypotheses $c>\max(1,m_p\log2/\log3)$ and $\Phi_c(\kappa)<\Ent(p)-\log3$, with $\kappa>1$ for the density statements.
+\end{remark}
+
+\subsection{An interval of tilts}
+For $c\le\frac43$ and $\kappa=1$ the criterion is explicit by \eqref{eq:AL}:
+\begin{equation}\label{eq:closed}
+ \Phi_c(1)=A_\Lin(c)=(c-1)\log3-\tfrac43\log2\,\bigl((c-1)-\log c\bigr),
+\end{equation}
+and $c_*(\theta)\le c_*(\frac12)=2\log2/\log3=1.26185\ldots<\frac43$ for $\theta\ge\frac12$.
+
+\begin{theorem}\label{thm:interval}
+For every $\theta\in[\frac12,\theta'']$, $\theta''=\frac{68753}{125000}=0.550024$, there is $c\in(c_*(\theta),\frac43]$ with $A_\Lin(c)<\Delta(\theta)$. Consequently $\mu_\theta=f_\theta m$ with $\int f_\theta\log f_\theta\,dm<\infty$ and $I_n(\mu_\theta)=O(n^{-\kappa_\theta})$ for some $\kappa_\theta>1$.
+\end{theorem}
+
+\begin{proof}
+Three monotonicities reduce the claim to finitely many exact inequalities: $\Delta$ decreases in $\theta$, since $\frac d{d\theta}\frac{h(\theta)}\theta=\frac{\log(1-\theta)}{\theta^2}<0$; $c_*$ decreases in $\theta$; and $A_\Lin$ increases in $c$, since $A_\Lin'(c)=\Lin(1-1/c)\ge\log3-\frac43\log2>0$. Hence for $\theta\in[t_a,t_b]$ it suffices to exhibit one rational $c\le\frac43$ with $c>c_*(t_a)$ and an upper bound for $A_\Lin(c)$ below a lower bound for $\Delta(t_b)$. The exact certificate \nolinkurl{interval/n03_interval_certificate.py} \cite{Supp} (logarithm series with $M=80$) covers $[\frac12,\theta'']$ by $591$ consecutive rational intervals in this way; the smallest certified margin is $2.297\times10^{-7}$. Table~\ref{tab:points} shows four single-point checks, made by \nolinkurl{interval/n03_criterion_certificate.py}. By Theorem~\ref{thm:criterion}, the strict inequality at $\kappa=1$ persists for some $\kappa_\theta>1$, and the conclusions follow.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\caption{Point certificates for the criterion at $\kappa=1$: an upper bound for $A_\Lin(c)$ and a lower bound for $\Delta(\theta)$, both from exact rational enclosures.}\label{tab:points}
+\begin{tabular}{llllc}
+\toprule
+$\theta$ & $c$ & $A_\Lin(c)\le$ & $\Delta(\theta)\ge$ & certified margin\\
+\midrule
+$1/2$ & $12619/10000$ & $0.260664726212$ & $0.287682072452$ & $2.702\times10^{-2}$\\
+$27/50$ & $2337/2000$ & $0.173305751353$ & $0.179061338107$ & $5.756\times10^{-3}$\\
+$11/20$ & $22943/20000$ & $0.152539541014$ & $0.152549190811$ & $9.650\times10^{-6}$\\
+$68753/125000$ & $114709499/10^8$ & $0.152485626765$ & $0.152485838783$ & $2.120\times10^{-7}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Writing $c\downarrow c_*(\theta)$ in \eqref{eq:closed} and using $(c_*-1)\log3=\frac{\log 2}\theta-\log3$, the criterion at $\kappa=1$ for geometric gaps is equivalent to
+\begin{equation}\label{eq:relent}
+ \KL\bigl(p_\theta\,\big\|\,p_{1/2}\bigr)=\frac{\log2-h(\theta)}\theta<\tfrac43\log2\,\bigl(c_*(\theta)-1-\log c_*(\theta)\bigr),
+\end{equation}
+a comparison of the relative entropy of the gap law to the fair law with a positive budget. Since $A_\Lin$ increases strictly in $c$ and $\Phi_c$ increases in $\kappa$, \eqref{eq:relent} is exactly the range of the method for geometric gaps with $c\le\frac43$. In floating point its two sides cross at $\theta\approx0.550024419421$. This is an estimate of where the $\kappa=1$ criterion stops, not of where absolute continuity stops: an exact check at $\theta=55002441/10^8$ with $c=114709409637199/10^{14}$ still certifies, with margin at least $5.611\times10^{-9}$, and we assert no failure point.
+
+\begin{remark}[Transfer between gap laws]\label{rem:transfer}
+The hypotheses of Theorem~\ref{thm:criterion} depend on $p$ only through $m_p$ and $\Ent(p)$, and the criterion becomes easier as $\Ent(p)$ grows. Among laws on the positive integers with mean $m$, the geometric law of mean $m$ has the largest entropy. So if the criterion fails for every admissible $(c,\kappa)$ for the geometric law of mean $m$, it fails for every gap law of mean $m$. The converse is false: deterministic gaps equal to $2$ have mean $2$ and entropy $0$ and fail, while $p_{1/2}$ passes.
+\end{remark}
+
+\subsection{The fair law}
+\begin{corollary}\label{cor:fair}
+For $\theta=\frac12$ and every $\kappa>0$ there is $c>c_*(\frac12)$ with $\Phi_c(\kappa)<\Delta(\frac12)$. Hence $I_n(\mu_{1/2})=O(n^{-A})$, $\KL(f\,m\|W_nm)=O(n^{-A})$ and $\norm{f-W_n}_1=O(n^{-A})$ for every $A>0$.
+\end{corollary}
+
+\begin{proof}
+At $\theta=\frac12$ the left side of \eqref{eq:relent} vanishes: $\Delta(\frac12)=\log\frac43=(c_*(\frac12)-1)\log3$. By Lemma~\ref{lem:envelope}(b), $\Env\le\Lin$, so
+\[
+ \Phi_{c_*}(\kappa)\le(c_*-1)\log3-\tfrac43\log2\int_1^{c_*}\Bigl(\frac{t-1}t\Bigr)^\kappa dt<(c_*-1)\log3=\Delta(\tfrac12),
+\]
+and by continuity the strict inequality holds for some $c>c_*$. Apply Theorem~\ref{thm:criterion} for every $\kappa$.
+\end{proof}
+
+For every other geometric law with $\theta<\log2/\log3$ we have $\Delta(\theta)<(c_*(\theta)-1)\log3$, while $\Phi_c(\kappa)\ge\Phi_{c_*}(\kappa)\to(c_*-1)\log3$ as $\kappa\to\infty$; so the criterion holds only for bounded $\kappa$.
+
+\begin{remark}[Fine-scale mixing]\label{rem:taomixing}
+The oscillation $\Osc_{m,n}$ of $\mathrm{Syrac}(\Z/3^n\Z)$ at scale $3^{-m}$ in \cite[Proposition 1.14]{Tao} equals $\norm{W_n-W_m}_{L^1(m)}$ for $\mu_{1/2}$. Since $W_n-W_m=\E_m[f-W_m\mid\mathcal F_n]$ for $n\ge m$, and $W_n\to f$ in $L^1$,
+\[
+ \Osc_{m,n}\le\norm{f-W_m}_1=\lim_{n\to\infty}\Osc_{m,n}\qquad(1\le m\le n).
+\]
+So the $L^1$ part of Corollary~\ref{cor:fair} is equivalent to Tao's fine-scale mixing estimate \cite[Proposition 1.14]{Tao}, at the same strength (every power, ineffective constants), and by \cite[Remark 1.18]{Tao} it implies his Fourier decay estimate \cite[Proposition 1.17]{Tao}. What Corollary~\ref{cor:fair} adds at $\theta=\frac12$ is the decay of the chi-square information $I_n$ and of the relative entropy $\KL(f\,m\|W_nm)$ faster than every power, the finiteness of $\int f\log f\,dm$, and a proof that uses no Fourier analysis beyond \eqref{eq:chi2fourier} and nothing from \cite[\S\S6--7]{Tao}. This remark and Corollary~\ref{cor:fair} as stated are new here; they have been checked in the two reviews of this manuscript.
+\end{remark}
+
+\section{A power density for the quarter law}\label{sec:power}
+This section proves Theorem~\ref{thm:A}(c). The argument combines three ingredients: a uniform bound on the relative entropy of $\mu$ inside every cylinder, which comes from the self-similarity \eqref{eq:split}; a stopping-time argument that turns small local entropy into a reverse H\"older inequality; and an explicit upper bound for $\sum_{r\ge1}I_r$, obtained from Lemma~\ref{lem:averaging} with explicit constants and an exact integer computation of $J_2,\dots,J_{17}$. The proof is written mathematics checked by one independent review, together with the exact computations described below; it is not formalized.
+
+\subsection{Local laws}
+For a cylinder $C=y+3^r\Z_3$ with $\mu(C)>0$ let $\nu_C$ be the law of $(\rho-y)/3^r$ given $\rho\in C$, and for $c\in\{0,1,2\}$ with $\mu_1(c)>0$ let $\mu^{(c)}=\nu_{c+3\Z_3}$ be the root-conditional law.
+
+\begin{lemma}[Local laws]\label{lem:local}
+Let $\mu=\mu_p$ and $C=y+3^r\Z_3$ with $\mu(C)>0$.
+\begin{enumerate}
+\item $\nu_C$ is a countable convex combination of images of $\mu$ under maps $x\mapsto ux+v$ with $u\in\Z_3^\times$, $v\in\Z_3$.
+\item If $r\ge1$, $\nu_C$ is a countable convex combination of images of the root-conditional laws $\mu^{(c)}$ under such maps.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) In \eqref{eq:split}, $\rho\in C$ if and only if $Y_r\equiv y\pmod{3^r}$, an event determined by $W=(g_1,\dots,g_r)$. Given $W=w$ with $Y_r(w)\equiv y$, $(\rho-y)/3^r=(Y_r(w)-y)/3^r+2^{-\ell_r(w)}\rho^{(r)}$, with $\rho^{(r)}$ of law $\mu$; the weights are $\Pp(W=w)/\mu(C)$.
+
+(b) Split at $r-1$: $\rho=Y_{r-1}+3^{r-1}u_{w'}\rho^{(r-1)}$ with $w'=(g_1,\dots,g_{r-1})$ and $u_{w'}=2^{-\ell_{r-1}}$. Then $\rho\in C$ if and only if $Y_{r-1}(w')\equiv y\pmod{3^{r-1}}$ and $\rho^{(r-1)}\equiv c_{w'}\pmod3$, where $c_{w'}\in\{0,1,2\}$ is the residue of $u_{w'}^{-1}(y-Y_{r-1}(w'))/3^{r-1}$. Writing $\rho^{(r-1)}=c_{w'}+3Z$, the variable $Z$ has law $\mu^{(c_{w'})}$ given these events, and $(\rho-y)/3^r=v_{w'}+u_{w'}Z$ with $v_{w'}=\bigl((Y_{r-1}(w')-y)/3^{r-1}+u_{w'}c_{w'}\bigr)/3\in\Z_3$. The weights are $\Pp(W'=w')\mu_1(c_{w'})/\mu(C)$.
+\end{proof}
+
+If $\mu=f\,m$, then $\nu_C$ has the density $f_C(x)=f(y+3^rx)/\mathrm{avg}_Cf$, where $\mathrm{avg}_Cf=\mu(C)/m(C)$, and we write $\Ent(f_C)=\int f_C\log f_C\,dm=\KL(\nu_C\|m)$. The maps $x\mapsto ux+v$ preserve $m$, and $t\mapsto t\log t$ is convex, so Jensen's inequality applied pointwise to a countable convex combination of densities gives:
+
+\begin{corollary}\label{cor:localentropy}
+If $\mu_p=f\,m$ with $K=\int f\log f\,dm<\infty$, then $\Ent(f_C)\le K$ for every cylinder $C$ of positive mass, and $\Ent(f_C)\le\max_c\Ent(f_{c+3\Z_3})$ for every such $C$ of level $r\ge1$.
+\end{corollary}
+
+From now on $\theta=\frac14$ and $\mu=\mu_{1/4}=f\,m$ (Theorem~\ref{thm:A}(a)). Write $g=J+2H$ with $J\in\{1,2\}$ and $H\ge0$. Then $\Pp(J=1)=\frac47$, $\Pp(J=2)=\frac37$, and given $J$ the variable $H$ has law $\Pp(H=h)=\frac7{16}(\frac9{16})^h$ for either value of $J$. Since $\rho\equiv2^{-g}\equiv(-1)^J\pmod 3$, the root law is $\mu_1=(0,\frac37,\frac47)$.
+
+\begin{lemma}[Root symmetry]\label{lem:root}
+$\Ent(f_{1+3\Z_3})=\Ent(f_{2+3\Z_3})=Q$, where $Q=K-K_1$, $K=\int f\log f\,dm$ and $K_1=\frac37\log\frac97+\frac47\log\frac{12}7$. Consequently $\Ent(f_C)\le Q$ for every cylinder $C$ of level at least $1$ and positive mass.
+\end{lemma}
+
+\begin{proof}
+We have $\rho=2^{-J}4^{-H}(1+3\rho')$ with $(H,\rho')$ independent of $J$. The class $\rho\equiv1$ is $\{J=2\}$ and the class $\rho\equiv2$ is $\{J=1\}$, so the law of $\rho$ given $\rho\equiv1$ is the image under $x\mapsto x/2$ of its law given $\rho\equiv2$. Since $(x/2-1)/3=\frac12\cdot\frac{x-2}3$, the two root-conditional laws differ by the Haar isometry $z\mapsto z/2$, and their entropies agree. The chain rule $K=\sum_c\int_{c+3\Z_3}f\log f\,dm=\sum_c\mu_1(c)\bigl(\log(3\mu_1(c))+\Ent(f_{c+3\Z_3})\bigr)=K_1+Q$ identifies $Q$. The last statement is Corollary~\ref{cor:localentropy}.
+\end{proof}
+
+\begin{lemma}[Child cap]\label{lem:cap}
+For every $r\ge1$ and $z\in\Z/3^r\Z$ with $\mu_r(z)>0$, the conditional next-digit law satisfies $\frac{2268}{3367}\le3P^\mu_z(t)\le\frac{4032}{3367}$ for $t=0,1,2$.
+\end{lemma}
+
+\begin{proof}
+By the proof of Lemma~\ref{lem:local}(b), $P^\mu_z$ is a posterior mixture over $w'$ of the law of the digit $D_{r+1}$ of $Y_{r-1}(w')+3^{r-1}u_{w'}\rho^{(r-1)}$ given $\rho^{(r-1)}\equiv c_{w'}\pmod3$; for fixed $w'$ this digit is an affine bijective function of $D_2(\rho^{(r-1)})$. So $3P^\mu_z$ is a convex combination of permutations of $3q_c$, where $q_c$ is the law of $D_2(\rho)$ given $\rho\equiv c\pmod3$. Write $C'=\rho'\bmod3$, which has law $\mu_1$ and is independent of $(J,H)$. Since $1+3C'\equiv4^{C'}$ and $4^V\equiv1+3V\pmod9$, we get $\rho\equiv2^{-J}(1+3V)\pmod9$ with $V\equiv C'-H\pmod3$, so $q_c$ is a permutation of the law of $V$. The law of $H\bmod3$ is $(256,144,81)/481$, and $3\mu_1-1=(-7,2,5)/7$. Convolving gives, up to permutation, $3\,\mathrm{Law}(V)-1=(-1099,665,434)/3367$.
+\end{proof}
+
+The case $r=1$ gives $J_2=I_1=\chi^2(q_c\|U)=\frac13\cdot\frac{1099^2+665^2+434^2}{3367^2}=\frac{26}{481}$.
+
+\begin{lemma}[Entropy and information]\label{lem:smallness}
+$Q\le\frac{41}{72}\sum_{r\ge1}I_r$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:consumer}, $Q=K-K_1=\sum_{r\ge1}(K_{r+1}-K_r)$ and $K_{r+1}-K_r=\sum_z\mu_r(z)\KL(P^\mu_z\|U)$. Write $3P^\mu_z=1+u$; then $\sum_tu_t=0$ and $\KL(P^\mu_z\|U)=\frac13\sum_t\psi(u_t)$ with $\psi(u)=(1+u)\log(1+u)-u=\sum_{k\ge2}(-1)^ku^k/(k(k-1))$. For $|u|\le\frac13$,
+\[
+ \psi(u)\le u^2\Bigl(\frac12+\frac{|u|}6+\frac{u^2}{12(1-|u|)}\Bigr)\le\Bigl(\frac12+\frac1{18}+\frac1{72}\Bigr)u^2=\frac{41}{72}u^2,
+\]
+and $\frac13\sum_tu_t^2=\chi^2(P^\mu_z\|U)$. By Lemma~\ref{lem:cap}, $|u_t|\le\frac{1099}{3367}<\frac13$ for $r\ge1$. Summing over $z$ gives $K_{r+1}-K_r\le\frac{41}{72}I_r$ for $r\ge1$.
+\end{proof}
+
+\subsection{A stopping-time argument}
+For $\Lambda>1$ put $\varphi(\Lambda)=\log\Lambda-1+1/\Lambda>0$.
+
+\begin{lemma}[Reverse H\"older from local entropy]\label{lem:stopping}
+Let $\nu=f\,m$ be a probability on $\Z_3$ and $C$ a cylinder with $\nu(C)>0$. Let $Q'\ge0$, $b\ge1$ and $\Lambda>1$ satisfy: (i) $\Ent(f_D)\le Q'$ for every cylinder $D\subseteq C$ with $\nu(D)>0$; (ii) $3\nu(D')\le b\,\nu(D)$ for every such $D$ and every child $D'$ of $D$. Let $\eta=Q'/\varphi(\Lambda)$ and $\varepsilon>0$ with $\eta(b\Lambda)^\varepsilon<1$. Then
+\[
+ \frac1{m(C)}\int_C\Bigl(\frac f{\mathrm{avg}_Cf}\Bigr)^{1+\varepsilon}dm\le\frac{(b\Lambda)^\varepsilon}{1-\eta(b\Lambda)^\varepsilon}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $a_D=\mathrm{avg}_Df=\nu(D)/m(D)$. For a cylinder $D\subseteq C$ with $\nu(D)>0$, let $\mathcal S(D)$ be the family of maximal cylinders $D'\subsetneq D$ with $a_{D'}>\Lambda a_D$, and $S(D)$ their union.
+
+\emph{One stop.} Let $\tau=\nu(S(D))/\nu(D)$ and $\sigma=m(S(D))/m(D)$. Summing $\nu(D')>\Lambda a_Dm(D')$ over $\mathcal S(D)$ gives $\sigma\le\tau/\Lambda$. The partition of $D$ into $S(D)$ and its complement and the data-processing inequality give $Q'\ge\Ent(f_D)\ge d(\tau\|\sigma)$, where $d(\tau\|\sigma)=\tau\log\frac\tau\sigma+(1-\tau)\log\frac{1-\tau}{1-\sigma}$ is the binary relative entropy. As $d(\tau\|\cdot)$ decreases on $[0,\tau]$, $d(\tau\|\sigma)\ge d(\tau\|\tau/\Lambda)$. With $1-x=(1-\tau)/(1-\tau/\Lambda)$ and $\log(1-x)\ge-x/(1-x)$, the second term of $d(\tau\|\tau/\Lambda)$ is at least $-\tau(1-1/\Lambda)$, so $d(\tau\|\sigma)\ge\tau\varphi(\Lambda)$ and $\nu(S(D))\le\eta\,\nu(D)$.
+
+\emph{Overshoot.} If $D'\in\mathcal S(D)$ has parent $D''$, then $D''\subseteq D$ and $a_{D''}\le\Lambda a_D$ by maximality (for $D''=D$ because $\Lambda>1$), so (ii) gives $a_{D'}=3\nu(D')/m(D'')\le ba_{D''}\le b\Lambda a_D$.
+
+\emph{Iteration.} Let $\mathcal S_0=\{C\}$ and $\mathcal S_{j+1}=\bigcup_{D\in\mathcal S_j}\mathcal S(D)$. The cylinders of $\mathcal S_j$ are disjoint, have positive mass, and satisfy $a_D\le(b\Lambda)^ja_C$; their union has $\nu$-mass at most $\eta^j\nu(C)$. As $\eta<1$, $\nu$-almost every $x\in C$ lies in only finitely many generations. By the martingale convergence theorem, $a_{D}\to f(x)$ along the cylinders $D\ni x$ for $m$-almost every, hence $\nu$-almost every, $x$. If the deepest stopped cylinder containing such an $x$ has generation $i$, then every smaller cylinder $D\ni x$ inside it has $a_D\le\Lambda(b\Lambda)^ia_C$, so $f(x)\le(b\Lambda)^{i+1}a_C$. Hence $f(x)>(b\Lambda)^ja_C$ forces $i\ge j$, and
+\[
+ \nu_C\{f>(b\Lambda)^ja_C\}\le\eta^j\qquad(j\ge1),
+\]
+where $\nu_C$ is $\nu$ restricted to $C$ and normalized.
+
+\emph{Moments.} With $R=f/a_C$, splitting at $b\Lambda$ and at $(b\Lambda)^j$, $(b\Lambda)^{j+1}$,
+\[
+ \int R^\varepsilon\,d\nu_C\le(b\Lambda)^\varepsilon+\sum_{j\ge1}(b\Lambda)^{(j+1)\varepsilon}\eta^j=\frac{(b\Lambda)^\varepsilon}{1-\eta(b\Lambda)^\varepsilon},
+\]
+and $\int R^\varepsilon\,d\nu_C=\frac1{\nu(C)}\int_CR^\varepsilon f\,dm=\frac1{m(C)}\int_CR^{1+\varepsilon}dm$.
+\end{proof}
+
+\subsection{An explicit bound for the information}
+\begin{lemma}[Explicit row]\label{lem:explicitrow}
+Let $\theta=\frac14$, $\Delta=4\log\frac43$, $c=\frac{64}{25}$, $a=\frac{81}{20}$, $\delta=\frac1{1000}$. If $J_1,\dots,J_m>0$, then for every integer $r\ge70000$ with $\lceil cr\rceil\le m$,
+\[
+ \bigl(\Delta-\tfrac3{1000}\bigr)r\le\sum_{h=r+1}^{\lfloor cr\rfloor}G\Bigl(\log\frac{J_{h-r}}{J_h}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+The exact certificate \nolinkurl{power/effective-tail-scalar.py} \cite{Supp} gives $\gamma=c\log3-a\log2-\delta>\frac1{250}$, so $\gamma r>\log3$ for $r\ge70000$. By Lemmas~\ref{lem:row} and~\ref{lem:prefix} it suffices to show $R(r)\le\frac3{1000}r$. First, $\Ent(L_r)\le\log(4r+1)+1$. Second, for $s>1$ the gap has generating function $M(s)=\E s^g=s/(4-3s)$ and $sM'(s)/M(s)=4/(4-3s)$, so
+\[
+ \E\bigl[L_r\ind_{L_r>ar}\bigr]\le\E\bigl[L_rs^{L_r-ar}\bigr]=r\,\frac{sM'(s)}{M(s)}\bigl(s^{-a}M(s)\bigr)^r;
+\]
+at $s=\frac{241}{240}$, $M(s)=\frac{241}{237}$ and $sM'(s)/M(s)=\frac{320}{79}$, and an exact certificate gives $a\log s-\log M(s)>\frac1{10000}$. Third, $\E2^{-g}=\frac15$, so $\E Y_r=\sum_{j\le r}3^{j-1}5^{-j}\le\frac12$ and $\E[L_r\ind_{L_r\le ar,\,Y_r>e^{\delta r}}]\le ar\,\Pp(Y_r>e^{\delta r})\le\frac{ar}2e^{-\delta r}$. Hence
+\[
+ \frac{R(r)}r\le\frac{\log(4r+1)+1+\log2}r+\frac{320\log2}{79}e^{-r/10000}+\frac{a\log2}2e^{-r/1000}.
+\]
+Each term decreases in $r$. At $r=70000$, using $\log2<\frac7{10}$, $\log280001<13$ and $e^7>1040$, the right side is less than $\frac{147}{700000}+\frac{224}{79\cdot1040}+\frac{567}{400}1040^{-10}<\frac3{1000}$, as the certificate checks.
+\end{proof}
+
+\begin{lemma}[Tail]\label{lem:tail}
+Let $C_{17}\ge J_{17}$. Then $\sum_{h\ge17}J_h\le C_{17}\bigl(179200\,(\frac{11}4+\frac{100}3)+1\bigr)$.
+\end{lemma}
+
+\begin{proof}
+If some $J_h$ vanishes, so do all later ones; otherwise all are positive. Apply Lemma~\ref{lem:averaging} with $g=G$, $M=\log3<\frac98$, $c=\frac{64}{25}$, $\Delta=4\log\frac43$, $\delta=\frac3{1000}$, $\kappa=\frac{103}{100}$, $k=17$ and $R_0=70000$; the rows are Lemma~\ref{lem:explicitrow}. Here $T_c=\log\frac{64}{39}>1-\frac{39}{64}>\frac13$, so the left side of \eqref{eq:budget} is less than $\frac3{1000}+\frac{153}{8\cdot69999}+\frac{27}{4\cdot70000}<\frac7{2000}$. The same certificate, with $1024$ left rectangles, $64$ logarithm terms, $32$-bit lower bounds for rational powers, $24$-bit lower square roots and upward rounding of each rectangle gives
+\[
+ \Phi_{64/25}\bigl(\tfrac{103}{100}\bigr)\le\frac{8264575495562334117}{7205759403792793600}=1.146940\ldots,\qquad \Delta-\Phi_{64/25}\bigl(\tfrac{103}{100}\bigr)>\frac7{2000}.
+\]
+So $J_m<C_{17}(cR_0/m)^\kappa$ for every $m\ge m_0=\lceil ceR_0\rceil$, with $cR_0=179200$. By monotonicity $\sum_{17\le h<m_0}J_h\le(m_0-17)C_{17}$, and comparison with an integral gives $\sum_{h\ge m_0}J_h\le C_{17}(cR_0)^\kappa(m_0^{-\kappa}+m_0^{1-\kappa}/(\kappa-1))\le C_{17}(1+cR_0/(\kappa-1))$, because $m_0\ge ecR_0$. Finally $m_0-16\le ecR_0+1-16$ and $e<\frac{11}4$.
+\end{proof}
+
+\begin{lemma}[Finite table]\label{lem:finite}
+$J_{17}\le\frac{170692185140}{2^{63}}<\frac1{5\cdot10^7}$ and $\sum_{h=2}^{16}J_h\le\frac{628836403107984305}{2^{63}}<\frac{69}{1000}$.
+\end{lemma}
+
+\begin{proof}[Computation]
+Memorylessness of the geometric law gives $\mu=\frac14(A_1)_*\mu+\frac34(x\mapsto x/2)_*\mu$: either $g=1$, or $g=1+g'$ with $g'$ of the same law. Reducing modulo $N=3^n$, the cylinder masses $\mu_n$ satisfy
+\[
+ \mu_n(z)=\tfrac14G_n(z)+\tfrac34\mu_n(2z),\qquad G_n(z)=\begin{cases}\mu_{n-1}\bigl((2z-1)/3\bmod3^{n-1}\bigr),&z\equiv2\pmod3,\\0,&\text{otherwise.}\end{cases}
+\]
+Nonunits have mass zero, and the units form one cycle of length $2\cdot3^{n-1}$ under $z\mapsto2z$ (the program verifies the cycle instead of assuming that $2$ is a primitive root). Along the cycle, $\mu_n(z)=\frac14\sum_{i\ge0}(\frac34)^iG_n(2^iz)$. The program stores integers $a_n(z)$ with $a_n(z)\le2^{63}\mu_n(z)\le a_n(z)+5n-4$: it evaluates $512$ terms of the series by floor arithmetic from the stored level $n-1$, which costs at most $2^{63}(\frac34)^{512}<1$ for the truncation, the inherited error, and at most $4$ for the floors, and it then propagates along the cycle with an error that does not grow. With $\bar y$ the parent of $y$, $a=a_{n-1}(\bar y)>0$ and $b=a_n(y)$, one has $|3\cdot2^{63}\mu_n(y)-2^{63}\mu_{n-1}(\bar y)|\le A:=|3b-a|+3(5n-4)$, so the contribution $(3\mu_n(y)-\mu_{n-1}(\bar y))^2/(3\mu_{n-1}(\bar y))$ of $y$ to $J_n$ is at most $\lceil A^2/(3a)\rceil/2^{63}$. Summing these integer ceilings over all $3^n$ cells, for $2\le n\le17$, gives the stated numerators; the program checks positivity of every parent bound, the zero classes, normalization and projectivity within the error brackets, and the absence of overflow. At $n=2$ the bound reproduces $J_2=\frac{26}{481}$ to within the bracket. The program \nolinkurl{level17/fixedpoint.cpp} of \cite{Supp} (one C++ implementation, exact unsigned $128$-bit integers) ran on one host; the job took $17$ seconds, and the program's own cumulative time through level $17$, where there are $3^{17}=129140163$ cells, was $3.97$ seconds. An independent control in exact rational arithmetic, in the driver \nolinkurl{level17/n03_fixedpoint_check.py}, solves the cyclic recurrence at levels $2$ to $5$ and checks every bracket and information bound there.
+\end{proof}
+
+\begin{theorem}\label{thm:power}
+For $\theta=\frac14$: $\sum_{r\ge1}I_r<\frac{29748403}{150000000}<\frac9{41}$; $Q<\frac{113}{1000}$; $\int f^2dm<\frac{1125000}{20237}<\frac{225}4$; and $\int f^{41/20}dm<\frac{29250}{187}<160$. Hence $\norm f_2<\frac{15}2$, $\norm f_{41/20}<12$, and $W_n\to f$ in $L^2(m)$.
+\end{theorem}
+
+\begin{proof}
+By Lemmas~\ref{lem:finite} and~\ref{lem:tail} with $C_{17}=1/(5\cdot10^7)$,
+\[
+ \sum_{r\ge1}I_r=\sum_{h\ge2}J_h\le\frac{69}{1000}+\frac{179200(\frac{11}4+\frac{100}3)+1}{5\cdot10^7}=\frac{29748403}{150000000}<\frac9{41}.
+\]
+Lemma~\ref{lem:smallness} gives $Q\le\frac{41}{72}\cdot\frac{29748403}{150000000}=\frac{1219684523}{10800000000}<\frac{113}{1000}$. Apply Lemma~\ref{lem:stopping} on each root cylinder $C=c+3\Z_3$, $c\in\{1,2\}$, with $Q'=\frac{113}{1000}$ (Lemma~\ref{lem:root}), $b=\frac{4032}{3367}$ (Lemma~\ref{lem:cap}; every parent inside $C$ has level at least $1$) and $\Lambda=4$. From $\log2>2(\frac13+\frac1{81})=\frac{56}{81}>\frac{11}{16}$ we get $\varphi(4)=\log4-\frac34>\frac58$, so $\eta<\frac{113}{625}$; and $4b<\frac{24}5$. For $\varepsilon=1$, $\eta\cdot4b<\frac{113}{625}\cdot\frac{24}5=\frac{2712}{3125}$, and the normalized second moment on $C$ is less than $\frac{24}5/(1-\frac{2712}{3125})=\frac{15000}{413}$. For $\varepsilon=\frac{21}{20}$, the integer inequality $24^{21}<5\cdot26^{20}$ gives $(4b)^{21/20}<\frac{26}5$, so $\eta(4b)^{21/20}<\frac{2938}{3125}$ and the normalized moment of order $\frac{41}{20}$ is less than $\frac{26}5/(1-\frac{2938}{3125})=\frac{16250}{187}$. The class $0$ has mass zero, $m(C)=\frac13$, and $\mathrm{avg}_Cf=\frac97,\frac{12}7$ on the two root classes. For $p=2$, $\sum_Cm(C)(\mathrm{avg}_Cf)^2=\frac{75}{49}$, so $\int f^2<\frac{75}{49}\cdot\frac{15000}{413}=\frac{1125000}{20237}<\frac{225}4$. For $p=\frac{41}{20}$, $\sum_Cm(C)(\mathrm{avg}_Cf)^p\le(\frac{12}7)^{p-1}\sum_Cm(C)\mathrm{avg}_Cf=(\frac{12}7)^{21/20}<\frac95$ by $12^{21}5^{20}<7^{21}9^{20}$, so $\int f^{41/20}<\frac95\cdot\frac{16250}{187}=\frac{29250}{187}<160$, and $160^{20}<12^{41}$ gives $\norm f_{41/20}<12$. Finally $W_n=\E_m[f\mid\mathcal F_n]\to f$ in $L^2$ by martingale convergence.
+\end{proof}
+
+\begin{remark}
+Polynomial decay of $I_n$ alone does not give an $L^{1+\varepsilon}$ density. For example, let $\kappa>1$, $T_n=(n+1)^{-\kappa}$, and let $f$ put mass $T_n-T_{n+1}$ uniformly on the cylinder of points whose first $n+1$ digits are $0^n1$, for $n\ge0$. At level $n$ only the cylinder $0^n$ has a non-uniform next digit, so $I_n\le2T_n$; and $f$ has finite entropy, while $\int f^{1+\varepsilon}dm=\sum_n(T_n-T_{n+1})^{1+\varepsilon}3^{\varepsilon(n+1)}=\infty$ for every $\varepsilon>0$. The proof above uses, in addition, the local entropy bound of Lemma~\ref{lem:root}, which comes from self-similarity.
+\end{remark}
+
+\section{Entropy dimension}\label{sec:dim}
+In this section $p=p_\theta$ with $0<\theta<1$, $\rho_n=\rho\bmod3^n$, $H_n=\Ent(\rho_n)$ with $H_0=0$, and
+\[
+ d_j=\log3-(H_j-H_{j-1})\qquad(j\ge1).
+\]
+
+\begin{theorem}\label{thm:dim}
+$\lim_{n\to\infty}H_n/(n\log3)=\min(1,\Ent(p)/\log3)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 0.} Since $\rho_j=A_{g_1}(\rho'_{j-1})$ with $\rho'$ independent of $g_1$, and $A_{g_1}$ is a bijection from $\Z/3^{j-1}\Z$ onto its image for fixed $g_1$, we have $\Ent(\rho_j\mid g_1)=H_{j-1}$ and $H_j=\Ent(g_1)+H_{j-1}-\Ent(g_1\mid\rho_j)$. Hence
+\[
+ d_j=\log3-\Ent(p)+\Ent(g_1\mid\rho_j),
+\]
+which is nonincreasing in $j$ because $\rho_j$ is a function of $\rho_{j+1}$; and $d_j\ge0$ because $H_j-H_{j-1}$ is the conditional entropy of one ternary digit. Let $d_\infty=\lim_jd_j$. Since $H_n\le\min(n\log3,\Ent(g_1,\dots,g_n))=n\min(\log3,\Ent(p))$ and $\frac1n\sum_{j\le n}d_j\to d_\infty$, we get $d_\infty\ge\max(0,\log3-\Ent(p))$. Also, for $n,r\ge1$,
+\begin{equation}\label{eq:subadd}
+ H_{n+r}-H_n-H_r=\sum_{j=1}^r(d_j-d_{n+j})\le\sum_{j=1}^r(d_j-d_\infty)=o(r)\qquad(r\to\infty),
+\end{equation}
+uniformly in $n$. It remains to show $d_\infty\le\max(0,\log3-\Ent(p))$. Suppose not: then $d_\infty>0$ and $\eta:=\Ent(p)-\log3+d_\infty>0$.
+
+\emph{Step 1 (conditional convolution).} Fix $n$ and condition on $\ell_n=l$. By \eqref{eq:split}, $\rho=Y+Z$ with $Y=Y_n$ and $Z=3^n2^{-l}\rho^{(n)}$ independent, and $Z\equiv0\pmod{3^n}$.
+
+\emph{Step 2 (digit-wise chain rule).} For $k>n$ let $a_k$ be the conditional law of $D_k(Y)$ given $Y\bmod3^{k-1}$ (and $\ell_n=l$), and $b_k$ that of $D_k(Z)$ given $Z\bmod3^{k-1}$. Given both residues the carry into digit $k$ is fixed and the two digits are independent, so, since $(Y+Z)\bmod3^{k-1}$ is a function of the two residues,
+\[
+ \Ent(\rho_{n+r}\mid\ell_n=l)\ge\Ent(Y\bmod3^n\mid\ell_n=l)+\sum_{k=n+1}^{n+r}\E\,\Ent(a_k*b_k).
+\]
+Multiplication by the unit $2^{-l}$ permutes residues, so $\E\,\Ent(b_k)=H_{k-n}-H_{k-n-1}=\log3-d_{k-n}$.
+
+\emph{Step 3 (gain on $\Z/3$).} For probability vectors $a,b$ on $\Z/3\Z$,
+\begin{equation}\label{eq:gain}
+ \Ent(a*b)\ge\Ent(b)+\tfrac14\bigl(1-\norm a_2^2\bigr)\bigl(\log3-\Ent(b)\bigr).
+\end{equation}
+Indeed $a*b=\sum_xa(x)\tau_xb$ with $\tau_x$ the translations. As $(t\log t)''=1/t\ge1$ on $(0,1]$, the function $-\Ent(v)-\frac12\norm v_2^2$ is convex on the simplex, so $\Ent(a*b)-\sum_xa(x)\Ent(\tau_xb)\ge\frac12\sum_xa(x)\norm{\tau_xb-a*b}_2^2$. By Parseval on $\Z/3\Z$, $\sum_xa(x)\norm{\tau_xb-a*b}_2^2=\frac23|\widehat b(1)|^2(1-|\widehat a(1)|^2)=|\widehat b(1)|^2(1-\norm a_2^2)$, using $\sum_xa(x)|e(-x/3)-\widehat a(1)|^2=1-|\widehat a(1)|^2$ and $\norm a_2^2=\frac13(1+2|\widehat a(1)|^2)$. Finally $\log3-\Ent(b)=\KL(b\|U)\le\chi^2(b\|U)=2|\widehat b(1)|^2$, by Lemma~\ref{lem:consumer}(a) and \eqref{eq:chi2fourier}.
+
+\emph{Step 4 (Fano).} Let $\psi(t)=h(t)+t\log2$, which is concave and increasing on $[0,\frac23]$ with $\psi(\frac23)=\log3$. For a probability vector $a$ on three points, $1-\max_ia_i\le1-\norm a_2^2\le\frac23$, so Fano's inequality gives $\Ent(a)\le\psi(1-\max_ia_i)\le\psi(1-\norm a_2^2)$.
+
+\emph{Step 5 (window and conclusion).} Put $\ell_{\max}=n/\theta+n^{2/3}$ and $r=\lceil(\ell_{\max}-n)\log_32\rceil+1$, so that $r\to\infty$ and $r\le C_\theta n$. For a word $w$ of $n$ positive parts with total $l$, the integer $B_w=2^lY_n(w)=\sum_j3^{j-1}2^{l-\ell_j}$ satisfies $B_w\le2^{l-1}\sum_{j\le n}(3/2)^{j-1}<2^{l-n}3^n$, because $\ell_j\ge j$. By Lemma~\ref{lem:decode}, distinct words with total $l$ have distinct $B_w$; hence for $l\le\ell_{\max}$, where $3^r\ge2^{l-n}$, the residue $Y_n\bmod3^{n+r}$ determines the word. Let
+\[
+ e_l=\Ent(Y\bmod3^{n+r}\mid\ell_n=l)-\Ent(Y\bmod3^n\mid\ell_n=l)=\sum_{k=n+1}^{n+r}\E\,\Ent(a_k),
+\]
+and $t_k=\E(1-\norm{a_k}_2^2)\in[0,\frac23]$. By Step 4 and concavity of $\psi$, $e_l\le\sum_k\psi(t_k)\le r\psi(\frac1r\sum_kt_k)$, so $\sum_kt_k\ge r\psi^{-1}(e_l/r)$. By Steps 2 and 3, and the independence of the two residues,
+\[
+\begin{aligned}
+ \Ent(\rho_{n+r}\mid\ell_n=l)&\ge\Ent(Y\bmod3^n\mid\ell_n=l)+H_r+\tfrac14\textstyle\sum_kt_kd_{k-n}\\
+ &\ge\Ent(Y\bmod3^n\mid\ell_n=l)+H_r+\tfrac14d_\infty r\,\psi^{-1}(e_l/r).
+\end{aligned}
+\]
+Average over $l$, use $H_{n+r}\ge\Ent(\rho_{n+r}\mid\ell_n)$, $\E_l\Ent(Y\bmod3^n\mid\ell_n=l)=\Ent(\rho_n\mid\ell_n)\ge H_n-\Ent(\ell_n)$ and the convexity of $\psi^{-1}$:
+\begin{equation}\label{eq:dimkey}
+ H_{n+r}-H_n-H_r\ge\tfrac14d_\infty r\,\psi^{-1}\bigl(\E_le_l/r\bigr)-\Ent(\ell_n).
+\end{equation}
+For $l\le\ell_{\max}$, $\Ent(Y\bmod3^{n+r}\mid\ell_n=l)=\Ent(W\mid\ell_n=l)$ with $W=(g_1,\dots,g_n)$, and for every $l$ this entropy is at most $\log\binom{l-1}{n-1}\le l\log2$. Hence
+\[
+\begin{aligned}
+ \E_le_l&\ge\Ent(W\mid\ell_n)-\log2\cdot\E[\ell_n\ind_{\ell_n>\ell_{\max}}]-\Ent(\rho_n\mid\ell_n)\\
+ &\ge n\Ent(p)-\Ent(\ell_n)-o(1)-n(\log3-d_\infty)=n\eta-O(\log n),
+\end{aligned}
+\]
+using $\Ent(W\mid\ell_n)=n\Ent(p)-\Ent(\ell_n)$, $\Ent(\rho_n\mid\ell_n)\le H_n=n\log3-\sum_{j\le n}d_j\le n(\log3-d_\infty)$, $\Ent(\ell_n)=O(\log n)$, and the moderate deviation bound $\Pp(\ell_n>\ell_{\max})\le e^{-c_\theta n^{1/3}}$, which with Cauchy--Schwarz makes $\E[\ell_n\ind_{\ell_n>\ell_{\max}}]=o(1)$. So $\E_le_l/r\ge\eta/(2C_\theta)$ for large $n$, and the right side of \eqref{eq:dimkey} is at least $\frac14d_\infty r\,\psi^{-1}(\eta/(2C_\theta))-O(\log n)$, which is at least a positive constant times $r$ for large $n$ because $r\ge(\theta^{-1}-1)n\log_32$. This contradicts \eqref{eq:subadd}.
+\end{proof}
+
+The proof uses no rate and one window for all $\theta$. At $\theta=\theta_*$ the assumption $d_\infty>0$ gives $\eta=d_\infty>0$, so the same contradiction shows that $\mu_{\theta_*}$ has entropy dimension $1$. For $\theta\in[\frac14,\theta_*)$ the statement $H_n=n\log3-o(n)$ was obtained earlier in the author's development by transferring an entropy argument for $\theta=\frac14$; the case $\theta=\theta_*$, the value for $\theta>\theta_*$ and $\theta<\frac14$, and the short proof are from the source of Theorem~\ref{thm:C}.
+
+\begin{lemma}[Pure type]\label{lem:puretype}
+For every gap law $p$, $\mu_p$ is either absolutely continuous or singular with respect to $m$.
+\end{lemma}
+
+\begin{proof}
+Each $A_g$ maps $m$-null sets to $m$-null sets, since $m(A_g(E))=m(E)/3$, and pulls $m$-null sets back to $m$-null sets. So $(A_g)_*$ preserves both absolute continuity and singularity, and the uniqueness of the Lebesgue decomposition $\mu_p=\mu_a+\mu_s$ together with \eqref{eq:maps} gives $\mu_a=\sum_gp(g)(A_g)_*\mu_a$ and $\mu_s=\sum_gp(g)(A_g)_*\mu_s$. A probability $\nu$ with $\nu=\sum_gp(g)(A_g)_*\nu$ equals $\mu_p$: iterating $n$ times, $\nu$ is the law of $A_{g_1}\circ\dots\circ A_{g_n}(Z)$ with $Z$ independent of law $\nu$, and this is congruent to $Y_n$ modulo $3^n$ whatever $Z$ is, so $\nu_n=(\mu_p)_n$ for all $n$. Hence if $\mu_a$ and $\mu_s$ were both nonzero, their normalizations would both equal $\mu_p$, which is absurd.
+\end{proof}
+
+\begin{corollary}\label{cor:singular}
+For $\theta>\theta_*$, $\mu_\theta$ is singular with respect to $m$.
+\end{corollary}
+
+\begin{proof}
+Suppose $\mu=f\,m$. Then $W_n\to f$ almost everywhere and $f>0$ $\mu$-almost everywhere, so $-\frac1n\log\mu(C_n(x))=\log3-\frac1n\log W_n(x)\to\log3$ for $\mu$-almost every $x$, where $C_n(x)$ is the level-$n$ cylinder of $x$. These functions are nonnegative and $H_n=\int-\log\mu(C_n(x))\,d\mu(x)$, so Fatou's lemma gives $\liminf H_n/n\ge\log3$. For $\theta>\theta_*$ this contradicts $H_n\le n\Ent(p_\theta)<n\log3$. By Lemma~\ref{lem:puretype}, $\mu_\theta$ is singular.
+\end{proof}
+
+Theorem~\ref{thm:dim} gives only a necessary condition for absolute continuity on $(0,\theta_*]$, and a dimension statement cannot give it: entropy dimension $1$ is compatible with singularity.
+
+\section{The limits of \texorpdfstring{$L^2$}{L2}}\label{sec:L2}
+\subsection{Collisions}
+For a gap law $p$ let $\Coll_n=\sum_z\mu_n(z)^2=\Pp(\rho\equiv\rho'\pmod{3^n})$ for independent copies $\rho,\rho'$ with gaps $g_j,g'_j$; then $\norm{W_n}_2^2=3^n\Coll_n$. Let $\Coll^*_j=\Pp(\rho\equiv\rho'\pmod{3^j}\mid g_1\ne g'_1)$ and $s_2=\sum_kp(k)^2$.
+
+\begin{proposition}\label{prop:collision}
+For every $n\ge1$,
+\[
+ \Coll_n=s_2^n+(1-s_2)\sum_{r=0}^{n-1}s_2^r\,\Coll^*_{n-r}.
+\]
+In particular $\norm{W_n}_2^2\ge(3s_2)^n$, and $3s_2=3\theta/(2-\theta)$ for $p=p_\theta$.
+\end{proposition}
+
+\begin{proof}
+Split according to the length $r$ of the longest common initial segment of the two gap sequences. With probability $s_2^n$ the first $n$ gaps agree and then $\rho\equiv\rho'\pmod{3^n}$. The first $r<n$ gaps agree and the next differ with probability $s_2^r(1-s_2)$. Given this, $\rho=Y+3^ru\sigma$ and $\rho'=Y+3^ru\sigma'$ with the same prefix $Y$ and unit $u$, where $(\sigma,\sigma')$ are independent copies of $\rho$ conditioned to have different first gaps, independent of the prefix; so $\rho\equiv\rho'\pmod{3^n}$ if and only if $\sigma\equiv\sigma'\pmod{3^{n-r}}$. Finally $\sum_kp_\theta(k)^2=\theta^2/(1-(1-\theta)^2)=\theta/(2-\theta)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}(a)]
+If $\mu_\theta=f\,m$ with $f\in L^2$, then $\norm{W_n}_2=\norm{\E_m[f\mid\mathcal F_n]}_2\le\norm f_2$. For $\theta>\frac12$, $3\theta/(2-\theta)>1$ and $\norm{W_n}_2\to\infty$.
+\end{proof}
+
+\begin{proposition}\label{prop:fair}
+Let $\theta=\frac12$. Then $\norm{W_n}_2^2=1+\frac23\sum_{j=1}^n3^j\Coll^*_j$ and $\liminf_j3^j\Coll^*_j>0$. Consequently $\norm{W_j-W_{j-1}}_2^2=\frac23\,3^j\Coll^*_j$ is bounded below, $\norm{W_n}_2^2$ grows at least linearly, and $\mu_{1/2}$ has no density in $L^2(m)$.
+\end{proposition}
+
+\begin{proof}
+At $\theta=\frac12$, $s_2=\frac13$, and Proposition~\ref{prop:collision} multiplied by $3^n$ gives the identity. (At $n=1$: $\mu_1=(0,\frac13,\frac23)$, $\norm{W_1}_2^2=\frac53$ and $\Coll^*_1=\frac13$.) Martingale increments are orthogonal, so $\norm{W_j}_2^2=\norm{W_{j-1}}_2^2+\norm{W_j-W_{j-1}}_2^2$. For the lower bound we use that $\mu=\mu_{1/2}$ is absolutely continuous, by Theorem~\ref{thm:interval} (or by Tao's fine-scale mixing \cite[Proposition 1.14]{Tao}). For each $g$ the measure $(A_g)_*\mu$ then has a density $\phi_g$, and $(1-s_2)\Coll^*_j=\sum_{g\ne g'}p(g)p(g')\Pp(A_g\rho\equiv A_{g'}\rho'\pmod{3^j})$, where
+\[
+ 3^j\,\Pp(A_g\rho\equiv A_{g'}\rho'\pmod{3^j})=\int\E_m[\phi_g\mid\mathcal F_j]\,\E_m[\phi_{g'}\mid\mathcal F_j]\,dm .
+\]
+By martingale convergence and Fatou's lemma, $\liminf_j3^j\Coll^*_j\ge\frac32p(g)p(g')\int\phi_g\phi_{g'}\,dm$ for every pair $g\ne g'$. Take $g'=g+2\cdot3^k$. Then $A_{g'}=u_kA_g$ with $u_k=4^{-3^k}$, so $\phi_{g'}(x)=\phi_g(u_k^{-1}x)$, and $u_k\to1$ in $\Z_3$ because $v_3(4^{3^k}-1)=k+1$. Choose $\varepsilon>0$ with $S=\{\phi_g>\varepsilon\}$ of positive measure. Since $m(S\triangle u_kS)\to0$ (true for finite unions of cylinders, and by approximation for $S$), $\int\phi_g\phi_{g'}\,dm\ge\varepsilon^2m(S\cap u_kS)>0$ for large $k$.
+\end{proof}
+
+Proposition~\ref{prop:fair} is Theorem~\ref{thm:D}(b). Proposition~\ref{prop:collision} also gives $\norm{W_n}_2^2=(3s_2)^n+(1-s_2)\sum_{r<n}(3s_2)^r3^{n-r}\Coll^*_{n-r}$ for general $\theta$, which places $\theta=\frac12$ exactly at the critical value $3s_2=1$. By contrast, Theorem~\ref{thm:A}(c) gives an $L^2$ density at $\theta=\frac14$, where $3s_2=\frac37$.
+
+\subsection{Fixed totals}
+For $n\ge1$ and $s\ge n$ let $\nu_{n,s}$ be the law of $\rho\bmod3^n$ when $(g_1,\dots,g_n)$ is uniform among the $\binom{s-1}{n-1}$ compositions of $s$ into $n$ positive parts. Write $\Coll(\nu)=\sum_z\nu(z)^2$.
+
+\begin{proposition}\label{prop:fixedtotal}
+For every $\theta\in(\frac12,1)$ there is $\varepsilon(\theta)>0$ with $3^n\Coll(\nu_{n,s_n})\ge e^{\varepsilon(\theta)n}$ for all large $n$, where $s_n=\mathrm{round}(n/\theta)$.
+\end{proposition}
+
+\begin{proof}
+Let $1\le r<n$, $s=s_n$. Two independent compositions that share their first $r$ parts $\pi$ (of total $l$) have $\rho\equiv\rho'\pmod{3^n}$ if and only if their suffix offsets agree modulo $3^{n-r}$, as in the proof of Proposition~\ref{prop:collision}. Given $\pi$, the two suffixes are independent uniform compositions of $s-l$ into $n-r$ parts, so by Cauchy--Schwarz the conditional collision probability is at least $3^{-(n-r)}$. The probability of a given prefix of total $l$ is $\binom{s-l-1}{n-r-1}/\binom{s-1}{n-1}$, and there are $\binom{l-1}{r-1}$ such prefixes. Keeping one value of $l$,
+\[
+ 3^n\Coll(\nu_{n,s})\ge3^r\binom{l-1}{r-1}\binom{s-l-1}{n-r-1}^2\binom{s-1}{n-1}^{-2}.
+\]
+Let $r=\lfloor\kappa n\rfloor$ and $l=\lfloor\lambda r\rfloor$ with $\kappa\in(0,1)$ and $\lambda>1$ such that $\theta^{-1}-\kappa\lambda>1-\kappa$. Stirling's formula, $\log\binom{\lfloor\alpha n\rfloor}{\lfloor\beta n\rfloor}=\alpha n\,h(\beta/\alpha)+O(\log n)$ for fixed $0<\beta<\alpha$, gives that the logarithm of the right side is $nE(\kappa,\lambda)+O(\log n)$, where
+\[
+ E(\kappa,\lambda)=\kappa\log3+\kappa\lambda\,h(1/\lambda)+2\Bigl(\frac1\theta-\kappa\lambda\Bigr)h\Bigl(\frac{1-\kappa}{\theta^{-1}-\kappa\lambda}\Bigr)-\frac2\theta h(\theta).
+\]
+For fixed $\lambda$, $E$ is smooth in $\kappa$ near $0$ with $E(0,\lambda)=0$, and with $q=1-\theta$ a direct computation gives
+\[
+ \partial_\kappa E(0,\lambda)=\log3+\lambda\log\lambda-(\lambda-1)\log(\lambda-1)+2\lambda\log q-2\log\frac q\theta .
+\]
+At $\lambda=1/(1-q^2)=1/(\theta(2-\theta))$ this equals $\log\frac{3\theta}{2-\theta}>0$. So $E(\kappa,\lambda)>0$ for some small $\kappa>0$, and $\varepsilon(\theta)=E(\kappa,\lambda)/2$ works.
+\end{proof}
+
+The value $\lambda=1/(\theta(2-\theta))$ is the mean prefix total per part when two independent geometric words share their prefix, and $\log\frac{3\theta}{2-\theta}$ is the identical-word exponent of Theorem~\ref{thm:D}(a): shared prefixes of linear length reproduce the i.i.d.\ obstruction, at a large-deviation cost that is of second order in $\kappa$. Floating-point evaluations of the exact combinatorial lower bound (uncertified; \nolinkurl{numerics/ft_prefix_collision.py} in \cite{Supp}), summing over all prefixes at $n=1600$, give $\max_r\frac1n\log(3^r\sum_\pi\Pp(\pi)^2)\approx0.00676$, $0.01819$ and $0.04420$ at $\theta=0.53$, $0.55$ and $0.58$, and $-0.0000$ at $\theta=\frac12$, where the bound shows no growth. Proposition~\ref{prop:fixedtotal} is Theorem~\ref{thm:D}(c).
+
+\begin{corollary}\label{cor:floor}
+Let $\theta\in(\frac12,1)$, $s=s_n$, and suppose that there are $C,\omega$ with $|\widehat{\nu_{j,t}}(u/3^j)|\le C\omega^j$ for all $j\le n$, all units $u$ modulo $3^j$, and all $t$ with $\Pp_s(\ell_j=t)\ge3^{-j}$, for all large $n$. Then $3\omega^2\ge1$.
+\end{corollary}
+
+\begin{proof}
+By Plancherel, $3^n\Coll(\nu_{n,s})=1+\sum_{j=1}^n\sum_u|\widehat{\nu_{n,s}}(u/3^j)|^2$, the inner sum over the $2\cdot3^{j-1}$ units modulo $3^j$. Given $\ell_j=t$, the first $j$ parts are a uniform composition of $t$, so $\widehat{\nu_{n,s}}(u/3^j)=\sum_t\Pp_s(\ell_j=t)\widehat{\nu_{j,t}}(u/3^j)$, and at most $s$ values of $t$ occur. Hence $|\widehat{\nu_{n,s}}(u/3^j)|\le C\omega^j+s3^{-j}$ and $3^n\Coll(\nu_{n,s})\le1+\sum_j4\cdot3^{j-1}(C^2\omega^{2j}+s^23^{-2j})$. If $3\omega^2<1$ this is $O(n^2)$, contradicting Proposition~\ref{prop:fixedtotal}.
+\end{proof}
+
+\subsection{The transfer operator at \texorpdfstring{$\theta=\frac12$}{theta=1/2}}
+Let $P$ and $\ell$ be as in Lemma~\ref{lem:transfer}, and $\Delta_k=\mu_k-\ell\mu_{k-1}$, a signed measure on $\Z/3^k\Z$ with zero mass on every fibre $\{y:y\equiv z\pmod{3^{k-1}}\}$; such measures are called \emph{fibre-mean-zero}. Put $\Osc(k)=\norm{\Delta_{k+1}}=\norm{W_{k+1}-W_k}_{L^1(m)}$.
+
+\begin{proposition}\label{prop:commute}
+For every gap law, $\Delta_{k+1}=P\Delta_k$ and $\Osc(k)$ is nonincreasing in $k$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:transfer}, $\Delta_{k+1}=P\mu_k-\ell P\mu_{k-1}=P\mu_k-P\ell\mu_{k-1}=P\Delta_k$, and $\norm{P\Delta_k}\le\norm{\Delta_k}$.
+\end{proof}
+
+\begin{proposition}\label{prop:dipole}
+Let $\theta=\frac12$, $n\ge1$, and let $\Delta=\delta_x-\delta_{x'}$ with $x\equiv x'\pmod{3^{n-1}}$, $x\ne x'$ in $\Z/3^n\Z$. With $T=2\cdot3^n$,
+\[
+ \frac{\norm{P\Delta}}{\norm\Delta}=1-\frac{2^{-T/3}+2^{-2T/3}-2^{1-T}}{1-2^{-T}} .
+\]
+\end{proposition}
+
+\begin{proof}
+For a unit $y$ modulo $3^{n+1}$, the mass that $P\delta_x$ puts at $y$ is $w_x(y)=\sum2^{-g}$ over $g$ with $2^{-g}(1+3x)\equiv y$. Since $2$ is a primitive root modulo $3^{n+1}$, of order $T$, there is a unique $\alpha\in[1,T]$ with $2^{-\alpha}\equiv y/(1+3x)$, and $w_x(y)=2^{-\alpha}/(1-2^{-T})$. The ratio $(1+3x')/(1+3x)=1+3^nt$ with $3\nmid t$ has order $3$, so the exponent for $x'$ is $\alpha\pm T/3$ modulo $T$, with a fixed sign. Hence $\norm{P\Delta}=2-2\sum_y\min(w_x(y),w_{x'}(y))$, and summing $\min(2^{-\alpha},2^{-\alpha'})$ over $\alpha\in[1,T]$ with $\alpha'\equiv\alpha+T/3$ gives $2^{-T/3}+2^{-2T/3}-2^{1-T}$.
+\end{proof}
+
+Fibre-mean-zero measures of norm $2$ on $\Z/3^n\Z$ are convex combinations of such dipoles, so the operator norm of $P$ on fibre-mean-zero measures at level $n$ is this ratio; it tends to $1$ doubly exponentially in $n$. Propositions~\ref{prop:commute} and~\ref{prop:dipole} are from the author's earlier analysis of Tao's transfer operator. The next statement extends the second to every fixed number of steps.
+
+\begin{proposition}\label{prop:nocontract}
+Let $\theta=\frac12$, $j\ge1$ and $\varepsilon>0$. For all large $k$, all but a fraction tending to $0$ of the dipoles $\Delta=\delta_z-\delta_{z'}$ at level $k$ satisfy $\norm{P^j\Delta}\ge(1-\varepsilon)\norm\Delta$. In particular no $c<1$ satisfies $\norm{P^j\nu}\le c\norm\nu$ for all fibre-mean-zero $\nu$ at all levels.
+\end{proposition}
+
+\begin{proof}
+For a word $w=(g_1,\dots,g_j)$ let $A_w=A_{g_1}\circ\dots\circ A_{g_j}$, $p_w=2^{-\ell_j}$, so that $A_w(x)=3^j2^{-\ell_w}x+c_w$ with $c_w=\sum_{i\le j}3^{i-1}2^{-\ell_i}$ and $\ell_w=\ell_j$. Then $P^j\Delta=\sum_wp_w(\delta_{A_wz}-\delta_{A_wz'})$ on $\Z/3^{k+j}\Z$, and $\norm{P^j\Delta}=2-2\sum_y\min(\alpha(y),\beta(y))$ with $\alpha,\beta$ the images of $\delta_z,\delta_{z'}$. Choose $\Lambda_0$ with $\Pp(\ell_j>\Lambda_0)\le\varepsilon/4$; then $\sum_y\min(\alpha,\beta)\le\varepsilon/2+\sum p_w$, the sum over pairs $(w,w')$ with $\ell_w,\ell_{w'}\le\Lambda_0$ and $A_wz\equiv A_{w'}z'\pmod{3^{k+j}}$. We show that for large $k$ such coincidences occur only for a vanishing fraction of dipoles. If $w=w'$, the difference $3^j2^{-\ell_w}(z-z')$ has valuation $j+k-1$, so there is no coincidence. If $w\ne w'$ and $\ell_w=\ell_{w'}$, a coincidence needs $v_3(c_w-c_{w'})=j+k-1$; but $2^{\Lambda_0}(c_w-c_{w'})$ is a nonzero integer (Lemma~\ref{lem:decode}) of absolute value at most $3^j2^{\Lambda_0+1}$, so this fails once $k>(\Lambda_0+1)\log_32+1$. If $\ell_w\ne\ell_{w'}$, write $z'=z+3^{k-1}t$; the coincidence is a congruence $3^j2^{-\ell_w}(1-2^{\ell_w-\ell_{w'}})z\equiv b\pmod{3^{k+j}}$ with $b$ depending on $(w,w',t)$, and $v_3(1-2^d)\le1+\log_3\Lambda_0$ for $0<|d|\le\Lambda_0$. So it holds for at most $3\Lambda_0$ residues $z$ modulo $3^k$, a fraction at most $3\Lambda_0\cdot3^{-k}$. There are finitely many truncated pairs, independently of $k$.
+\end{proof}
+
+By Proposition~\ref{prop:fair}, $\norm{\Delta_k}_{L^2}$ in density form stays bounded below, so no power of $P$ contracts fibre-mean-zero functions uniformly in $L^2$ either. Any exponential decay of $\Osc(k)$ must use the structure of the actual increments $\Delta_k=P^{k-1}\Delta_1$. In the other direction, for every unit $\xi$ the character $x\mapsto e(-\xi x/3^{k+1})$ has zero mean on every fibre, so $|\widehat{\mu_{1/2}}(\xi/3^{k+1})|\le\Osc(k)$; this is \cite[Remark 1.18]{Tao}. Exponential decay of $\Osc(k)$ at $\theta=\frac12$ remains open.
+
+\section{The range of Tao's Fourier decay}\label{sec:fourier}
+\subsection{Decay below the slope \texorpdfstring{$\log2/\log3$}{log2/log3}}
+\begin{theorem}[Prior art]\label{thm:fourierrange}
+For every compact $K\subset(0,\log2/\log3)$ and every $A>0$,
+\[
+ \sup_{\theta\in K}\ \sup_{3\nmid\xi}\ \bigl|\widehat{\mu_\theta}(\xi/3^n)\bigr|\ll_{A,K}n^{-A}.
+\]
+\end{theorem}
+
+At $\theta=\frac12$ this is \cite[Proposition 1.17]{Tao}, proved in \cite[\S7]{Tao} through \cite[Proposition 7.1]{Tao}, whose quantity $S_\chi(n)$ is $\widehat{\mu_{1/2}}(\xi/3^n)$ by \cite[Remark 1.13]{Tao}. Theorem~\ref{thm:fourierrange} was observed in the author's earlier work for gaps whose mean ranges over a compact subset of $(\log_23,2)$, with the remark that $(\log_23,\infty)$ is allowed; and the renewal estimate at its core is a case of \cite[Theorem 1.9]{GGM}. We record where the law of the gaps enters Tao's argument. With gaps of law $p_\theta$:
+\begin{enumerate}
+\item The pair sums $b_j=g_{2j-1}+g_{2j}$ are independent, and given all of them the splits are independent; this uses only independence.
+\item The cancellation at white points uses that, given $b_j=3$, the split is $(1,2)$ or $(2,1)$ with probability $\frac12$ each, which holds for every independent identically distributed law since $p(1)p(2)=p(2)p(1)$.
+\item The structure of the black set \cite[Lemma 7.4]{Tao} is deterministic.
+\item The renewal process of first successes $\{b_j=3\}$ has increments $(J,L)$ (index and cumulative pair sum) with $\Pp(b=3)=2\theta^2(1-\theta)>0$, exponential tails uniformly for $\theta\in K$, and mean slope $\E L/\E J=2/\theta$. Its support contains $(1,3)$, $(2,5)$, $(2,7)$ and $(2,8)$, whose differences generate $\Z^2$, so the lattice and covariance hypotheses hold uniformly on $K$.
+\item The only inequalities that depend on $\theta$ compare the mean slope with the slope $\log_29$ of the black triangles: Tao's $\frac14\log9<\log2$ and its uses become $\frac\theta2\log9<\log2$, that is $\theta<\log2/\log3$; this is hypothesis (iii), $\omega>\eta$, of \cite[Theorem 1.9]{GGM} with $\omega=2/\theta$ and $\eta=\log_29$. Tao's numerical thresholds $0.8$, $0.1$, $0.9$ are replaced by $\theta$-dependent constants $c_1>\theta\log_23$, $c_2>0$ with $c_1+c_2<1$.
+\end{enumerate}
+With these changes Tao's proof applies verbatim, with constants uniform on $K$. The same majorant bounds $\E\prod_j|f_j|$, the expectation of the product of the conditional pair factors, and this gives the fixed-total version.
+
+\begin{corollary}[Prior art]\label{cor:pin}
+For every compact $K'\subset(\log_23,\infty)$ and $A>0$, $|\widehat{\nu_{n,s}}(\xi/3^n)|\ll_{A,K'}n^{-A}$ uniformly for units $\xi$ and $s/n\in K'$.
+\end{corollary}
+
+\begin{proof}
+Take $\theta=n/s\in1/K'\subset(0,\log2/\log3)$. The uniform composition of $s$ is the law $p_\theta^{\otimes n}$ conditioned on $\ell_n=s$, an event measurable with respect to the pair sums (and $g_n$ if $n$ is odd). Tao's argument bounds $|\widehat{\nu_{n,s}}(\xi/3^n)|$ by the conditional expectation of a nonnegative majorant $\prod_j|f_j|$ that is a function of the pair sums, so $|\widehat{\nu_{n,s}}(\xi/3^n)|\le\E_\theta[\prod_j|f_j|]/\Pp_\theta(\ell_n=s)$. At the matched parameter $s$ is the mean of $\ell_n$, and the local limit theorem gives $\Pp_\theta(\ell_n=s)\gg n^{-1/2}$ uniformly; apply Theorem~\ref{thm:fourierrange} with $A+1$.
+\end{proof}
+
+\subsection{Sharpness at resonant frequencies}
+For $s\ge n$ and the uniform composition of $s$ into $n$ parts, let $S_i$ be the sum of the last $i$ parts ($S_0=0$) and
+\[
+ R_n=\sum_{i=0}^{n-1}3^{-1-i}2^{S_i}\in\R .
+\]
+For $\lambda>1$ let $Y_\lambda=\sum_{i\ge0}3^{-1-i}2^{\ell_i}$ with independent gaps of law $p_{1/\lambda}$, a series that converges almost surely when $\lambda<\log_23$.
+
+\begin{proposition}\label{prop:resonant}
+\begin{enumerate}
+\item $\widehat{\nu_{n,s}}(2^s/3^n)=\E e(-R_n)$ exactly.
+\item If $s_n/n\to\lambda\in(1,\log_23)$, then $R_n\to Y_\lambda$ in law, and $\widehat{\nu_{n,s_n}}(2^{s_n}/3^n)\to\E e(-Y_\lambda)$.
+\item For $1<\lambda<\frac43$, $|\E e(-Y_\lambda)|\ge1-4\pi(\lambda-1)/(4-3\lambda)$, which is positive for $\lambda<(4\pi+4)/(4\pi+3)=1.06424\ldots$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Since $s\ge\ell_j$ for all $j\le n$, $2^s\rho\equiv\sum_{j\le n}3^{j-1}2^{s-\ell_j}\pmod{3^n}$ with the right side an integer, so $2^s\rho/3^n\equiv\sum_j3^{j-1-n}2^{s-\ell_j}\pmod1$, which is $R_n$ with $i=n-j$ and $S_i=s-\ell_{n-i}$.
+
+(b) Let $\theta_n=n/s_n\to\theta=1/\lambda$. The last $k$ parts take the values $(e_1,\dots,e_k)$, of total $t$, with probability $\binom{s-t-1}{n-k-1}/\binom{s-1}{n-1}$, which for fixed $(e_i)$ tends to $\prod_ip_\theta(e_i)$. So for fixed $K$ the partial sums $\sum_{i<K}3^{-1-i}2^{S_i}$ converge in law to those of $Y_\lambda$. For the tails, note that for any event depending on the last $i$ parts,
+\[
+ \Pp_s(\cdot)=\Pp_{\theta_n}(\cdot\ \text{and}\ \ell'_{n-i}=s-S_i)/\Pp_{\theta_n}(\ell_n=s),
+\]
+where under $\Pp_{\theta_n}$ the parts are independent with law $p_{\theta_n}$ and $\ell'_{n-i}$ is the sum of the first $n-i$ of them. By the local limit theorem, $\Pp_{\theta_n}(\ell_n=s)\gg n^{-1/2}$ and $\sup_t\Pp_{\theta_n}(\ell'_{n-i}=t)\ll(n-i)^{-1/2}$. Hence $\E_s2^{\beta S_i}\le C(\E_{\theta_n}2^{\beta g})^i$ for $i\le n/2$ and $\E_s2^{\beta S_i}\le C\sqrt n(\E_{\theta_n}2^{\beta g})^i$ for all $i$. The function $\beta\mapsto\log(\E_{\theta'}2^{\beta g}/3^\beta)$ vanishes at $0$ with derivative $\log2/\theta'-\log3<0$ for $\theta'$ near $\theta$, so there are $\beta\in(0,1)$ and $\varrho<1$ with $\E_{\theta_n}2^{\beta g}/3^\beta\le\varrho$ for large $n$. Since $(\sum x_i)^\beta\le\sum x_i^\beta$,
+\[
+ \E_s\Bigl(\sum_{i\ge K}3^{-1-i}2^{S_i}\Bigr)^\beta\le C\sum_{K\le i\le n/2}\varrho^i+C\sqrt n\sum_{i>\max(K,n/2)}\varrho^i,
+\]
+which tends to $0$ as $K\to\infty$ uniformly in $n$. Hence $R_n\to Y_\lambda$ in law, and $\E e(-R_n)\to\E e(-Y_\lambda)$.
+
+(c) Since $\ell_i\ge i$, $Y_\lambda\ge\sum_{i\ge0}2^i3^{-1-i}=1$. With $\theta=1/\lambda>\frac34$, $\E2^g=2\theta/(2\theta-1)$ and $\E Y_\lambda=\frac13\sum_i(\E2^g/3)^i=(2\theta-1)/(4\theta-3)$, so $\E|Y_\lambda-1|=2(1-\theta)/(4\theta-3)=2(\lambda-1)/(4-3\lambda)$. As $|e(-y)-e(-1)|\le2\pi|y-1|$, $|\E e(-Y_\lambda)-1|\le4\pi(\lambda-1)/(4-3\lambda)$.
+\end{proof}
+
+Parts (b) and (c) are from an earlier note of the author, where (c) is proved at finite $n$; the proof of (b) on all of $(1,\log_23)$ given above is new here and has been checked in the two reviews of this manuscript. Corollary~\ref{cor:pin} and Proposition~\ref{prop:resonant} together say that for fixed totals the character sums at units decay in every compact part of the contracting regime $s/n>\log_23$, and fail to decay at the resonant unit $2^s$ for $s/n\in(1,1.06424)$. Whether $\E e(-Y_\lambda)\neq0$ on the rest of $(1,\log_23)$ is open. Table~\ref{tab:resonant} gives the numerical values of $|\widehat{\nu_{n,s}}(2^s/3^n)|$ with $s=\mathrm{round}(n/\theta)$, computed by an exact recursion over the partial totals in double-precision complex arithmetic (\nolinkurl{numerics/ft_check.py} in \cite{Supp}). They are consistent with nonzero limits at mean gaps $1.111$, $1.25$ and $1.429$; at $1.538$ the values are small and not yet stable; and above $\log_23$ they are below $10^{-4}$ from $n=40$ on. This is numerical evidence, not proof.
+
+\begin{table}[ht]
+\centering\small
+\caption{$|\widehat{\nu_{n,s}}(2^s/3^n)|$ at $s=\mathrm{round}(n/\theta)$ (floating point; mean gap $1/\theta$).}\label{tab:resonant}
+\begin{tabular}{lcccc}
+\toprule
+$\theta$ & $1/\theta$ & $n=40$ & $n=80$ & $n=120$\\
+\midrule
+$0.55$ & $1.818$ & $0.0000$ & $0.0000$ & $0.0000$\\
+$0.60$ & $1.667$ & $0.0000$ & $0.0000$ & $0.0000$\\
+$0.62$ & $1.613$ & $0.0000$ & $0.0000$ & $0.0000$\\
+$0.65$ & $1.538$ & $0.0008$ & $0.0018$ & $0.0021$\\
+$0.70$ & $1.429$ & $0.0236$ & $0.0310$ & $0.0344$\\
+$0.80$ & $1.250$ & $0.1731$ & $0.1840$ & $0.1881$\\
+$0.90$ & $1.111$ & $0.5273$ & $0.4923$ & $0.5087$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the i.i.d.\ laws there is a rigorous floor for $\theta>\frac12$. By Plancherel,
+\[
+ \norm{W_n}_2^2=1+\sum_{j=1}^n\sum_u\bigl|\widehat{\mu_\theta}(u/3^j)\bigr|^2,
+\]
+the inner sum over the $2\cdot3^{j-1}$ units modulo $3^j$. If $|\widehat{\mu_\theta}(u/3^j)|\le C\omega^j$ for all $j$ and all units $u$, then $\norm{W_n}_2^2\le1+C^2\sum_{j\le n}2\cdot3^{j-1}\omega^{2j}$, which is $O(n)$ if $3\omega^2\le1$ and $O((3\omega^2)^n)$ otherwise; comparing with $\norm{W_n}_2^2\ge(3\theta/(2-\theta))^n$ (Proposition~\ref{prop:collision}) gives $\omega^2\ge\theta/(2-\theta)$. So for $\theta>\frac12$ the uniform decay of $\widehat{\mu_\theta}$ at units is no faster than $(\theta/(2-\theta))^{j/2}$. This floor is in the source of Lemma~\ref{lem:puretype}. We do not use it.
+
+\section{Application to extremal stopping times}\label{sec:app}
+Let $T$, $B$ and $\tau$ be as in Corollary~\ref{cor:F}, and put
+\[
+ \mathcal C(\theta)=\frac2{\log(4/3)}\Bigl(1+\bigl(\theta-\tfrac12\bigr)\log_23\Bigr),
+\]
+so that $\mathcal C(\frac12)=2/\log\frac43=6.95211\ldots$ is the mean coefficient of the total stopping time. This is the coefficient $c(\theta)$ of \cite{Ext}. The companion paper \cite{Ext} studies an almost-sure constant $\Theta_\infty$, the speed of the inverse tree of the shortcut map, and proves two results that we use as stated there:
+\begin{enumerate}
+\item (\cite[Theorem~7.1]{Ext}.) If $\nu$ is a probability on sequences of positive integers with $\nu\{\ell_r\le(r+K)/\theta\ \text{for all }r\}>0$ for some $K$, and the image of $\nu$ under the map \eqref{eq:rho} is absolutely continuous with respect to $m$, then $\Theta_\infty\ge\theta$.
+\item (\cite[Theorem~4(b)]{Ext}.) For every $c<\mathcal C(\Theta_\infty)$ there is $e>0$ such that every sufficiently large octave $[X,2X)$ contains at least $X^e$ integers $n\in B$ with $\tau(n)\ge c\log n$.
+\end{enumerate}
+Corollary~\ref{cor:F} is \cite[Theorem~2]{Ext}; the deduction below is the one given there.
+
+\begin{proof}[Proof of Corollary~\ref{cor:F}]
+Let $\theta''=\frac{68753}{125000}$ and $\nu=p_{\theta''}^{\otimes\N}$, whose image is $\mu_{\theta''}$, absolutely continuous by Theorem~\ref{thm:interval}. For $\theta<\theta''$ the walk $\theta\ell_r-r$ has negative drift $\theta/\theta''-1$, so $\sup_r(\theta\ell_r-r)<\infty$ almost surely and $\nu\{\ell_r\le(r+K)/\theta\ \forall r\}\to1$ as $K\to\infty$. Item (a) gives $\Theta_\infty\ge\theta$ for every $\theta<\theta''$, hence $\Theta_\infty\ge\theta''$. At $\theta=\theta''$ the walk is centred and the corridor event is null, so the supremum is needed. Since $\mathcal C$ increases, item (b) applies to every $c<\mathcal C(\theta'')=7.50332584118\ldots\le\mathcal C(\Theta_\infty)$.
+\end{proof}
+
+The inputs of these two theorems of \cite{Ext} include no numerical census of Collatz orbits and no window or Markov-decision certificate; the only computation in Corollary~\ref{cor:F} is the exact scalar certificate of Theorem~\ref{thm:interval}. This is the sense in which the corollary is computation-free. It improves the author's previous computation-free coefficient $7.2000541$ (unpublished), obtained from a split-block Fourier argument, but it is not the best known coefficient: larger ones are obtained with computer assistance \cite[Theorems~1 and~4(a)]{Ext}. A larger interval of absolute continuity in Theorem~\ref{thm:interval}, or any law $\nu$ on corridor sequences with an absolutely continuous image, would raise the constant; by Remark~\ref{rem:transfer} no other law of independent gaps passes the criterion where the geometric law of the same mean fails.
+
+\section*{Sources, assurance and formal cross-checks}
+\emph{Sources and review.} Most results come from the author's research development, in which written proofs were checked by fresh-context reviews before they were recorded. Table~\ref{tab:sources} gives, for each result, the number of independent reviews of its written proof there. Items marked ``new here'' were first written for this paper; they have been checked in two independent reviews of this manuscript, which also re-checked most of the other proofs. The scalar certificates are short programs using only exact integer and rational arithmetic; both reviewers of Theorem~\ref{thm:interval} in the author's development re-ran its certificates and matched their digests, and the reviewers of this manuscript re-ran them again. The finite table of Lemma~\ref{lem:finite} is one C++ implementation run on one host, with an independent exact control at small levels; it has not been re-run by a second implementation at level $17$.
+
+\begin{table}[ht]
+\centering\small
+\caption{Reviews of the written proofs in the author's development, before this manuscript.}\label{tab:sources}
+\begin{tabular}{>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{8.0cm}}
+\toprule
+Result & Review and verification\\
+\midrule
+Theorem~\ref{thm:A}(a), exponent $\frac{115}{114}$ & two reviews; kernel-checked\\
+Exponent $\frac{41}{40}$ and the $L^1$ tail & one review; kernel-checked\\
+Exponent $\frac{27}{25}$; Theorem~\ref{thm:criterion} & kernel-checked; the general-gap argument reviewed twice on the parameters of Theorem~\ref{thm:interval}\\
+Theorem~\ref{thm:power}; Lemma~\ref{lem:averaging} & one review\\
+Theorem~\ref{thm:interval}, Corollary~\ref{cor:F} & two reviews\\
+Theorems~\ref{thm:dim}, \ref{thm:fourierrange}; Propositions~\ref{prop:collision}, \ref{prop:fair}, \ref{prop:nocontract}, \ref{prop:resonant}; the statement of Proposition~\ref{prop:fixedtotal}; Table~\ref{tab:resonant} & one review\\
+Propositions~\ref{prop:commute}, \ref{prop:dipole} & one review\\
+Lemma~\ref{lem:puretype}, Corollary~\ref{cor:singular}, the floor at the end of Section~\ref{sec:fourier} & one review\\
+New here: Corollary~\ref{cor:fair} as stated, Remark~\ref{rem:taomixing}, the Stirling proof of Proposition~\ref{prop:fixedtotal}, Proposition~\ref{prop:resonant}(b) on all of $(1,\log_23)$ & the two reviews of this manuscript\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Lean proof of Theorem~\ref{thm:criterion} uses the continuous form of the logarithmic averaging step from the first proof at $\theta=\frac14$; the written proof here uses its discrete form, Lemma~\ref{lem:averaging}.
+
+\emph{Computations.} The supplement \cite{Supp}, deposited with this paper, contains every program and retained output used here, with the commands, the interpreter and compiler versions as retained, and a list of SHA-256 digests. Its directory \nolinkurl{interval/} supports Theorem~\ref{thm:interval} and Table~\ref{tab:points}; \nolinkurl{quarter/} supports Corollary~\ref{cor:quarter} and the two weaker exponents after it; \nolinkurl{power/} supports Lemmas~\ref{lem:explicitrow} and~\ref{lem:tail}; \nolinkurl{level17/} contains the checker, its exact control and its outputs for Lemma~\ref{lem:finite}; and \nolinkurl{numerics/} contains the floating-point programs behind Table~\ref{tab:resonant} and the uncertified values after Proposition~\ref{prop:fixedtotal}.
+
+\emph{Formal cross-checks.} The Lean declarations listed in Section~\ref{sec:consequences} are kernel-checked in the author's Lean~4 development, which is not yet public; the audit admits only the standard axioms and uses no \nolinkurl{native_decide}. They cover Theorem~\ref{thm:A}(a)(b) and Theorem~\ref{thm:criterion}. The application of Theorem~\ref{thm:criterion} on $[\frac12,0.550024]$ uses, in addition, the exact interval certificate and the continuity of $\Phi_c$ in $\kappa$, which are not formalized. Theorem~\ref{thm:A}(c) is not formalized; a conditional formal version of the stopping argument exists. The proofs in this paper do not depend on these formalizations.
+
+\emph{Not claimed.} We do not claim absolute continuity of $\mu_\theta$ for $\theta\in(0.550024,\theta_*]$ or for $\theta\in(0,\frac12)\setminus\{\frac14\}$; we do not claim that the criterion fails above $0.550024$; and we give no bounded density, no optimal exponent, no effective constant in Theorem~\ref{thm:A}(b) or Theorem~\ref{thm:B}, and no exponential decay of $\Osc(k)$. Nothing here bears on the existence of cycles or divergent orbits of the Collatz map.
+
+\section*{Acknowledgment}
+AI assistance was used in the mathematical research and preparation of this manuscript.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Garsia}
+A.~M. Garsia,
+\emph{Arithmetic properties of Bernoulli convolutions},
+Trans. Amer. Math. Soc. \textbf{102} (1962), 409--432.
+
+\bibitem{GGM}
+F. Gon\c{c}alves, R. Greenfeld and J. Madrid,
+\emph{Generalized Collatz maps with almost bounded orbits},
+preprint, 2021, \href{https://arxiv.org/abs/2111.06170v2}{arXiv:2111.06170v2}; theorem numbers refer to this version.
+
+\bibitem{HareVavra}
+K.~G. Hare and T. V\'avra,
+\emph{Self-similar sets and self-similar measures in the $p$-adics},
+J. Fractal Geom. \textbf{11} (2024), 247--287.
+\url{https://doi.org/10.4171/JFG/154}.
+
+\bibitem{Hochman}
+M. Hochman,
+\emph{On self-similar sets with overlaps and inverse theorems for entropy},
+Ann. of Math. (2) \textbf{180} (2014), 773--822.
+
+\bibitem{Ext}
+D. Leen,
+\emph{Extremal stopping-time coefficients for the Collatz map},
+preprint, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.23268829}.
+
+\bibitem{Supp}
+D. Leen,
+\emph{Supplement to ``Tilted $3$-adic Syracuse laws'': certificate programs and outputs},
+Zenodo, 2026, deposited with this paper.
+\url{https://doi.org/10.5281/zenodo.23268832}.
+
+\bibitem{ShmerkinGAFA}
+P. Shmerkin,
+\emph{On the exceptional set for absolute continuity of Bernoulli convolutions},
+Geom. Funct. Anal. \textbf{24} (2014), 946--958.
+
+\bibitem{ShmerkinAnnals}
+P. Shmerkin,
+\emph{On Furstenberg's intersection conjecture, self-similar measures, and the $L^q$ norms of convolutions},
+Ann. of Math. (2) \textbf{189} (2019), no.~2, 319--391. \url{https://doi.org/10.4007/annals.2019.189.2.1}.
+
+\bibitem{Tao}
+T. Tao,
+\emph{Almost all orbits of the Collatz map attain almost bounded values},
+Forum Math. Pi \textbf{10} (2022), e12. Numbering as in \href{https://arxiv.org/abs/1909.03562v5}{arXiv:1909.03562v5}, which agrees with v7 for the statements cited.
+
+\bibitem{Varju}
+P.~P. Varj\'u,
+\emph{Absolute continuity of Bernoulli convolutions for algebraic parameters},
+J. Amer. Math. Soc. \textbf{32} (2019), no.~2, 351--397. \url{https://doi.org/10.1090/jams/916}.
+
+\end{thebibliography}
+\end{document}

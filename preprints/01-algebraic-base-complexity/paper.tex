@@ -1,0 +1,220 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cA}{\mathcal{A}}
+
+\title[Greedy $\beta$-Expansions and Exact-Overlap Transcendence]{Factor Complexity of Greedy $\beta$-Expansions in Every Algebraic Base and Exact-Overlap Transcendence}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $\beta > 1$ and $x \in \R$ be real algebraic numbers, and define the floor $\beta$-expansion of $x$ by $x_0 = x$, $d_{n+1} = \lfloor \beta x_n \rfloor$, and $x_{n+1} = \beta x_n - d_{n+1}$ (the greedy $\beta$-expansion on $[0,1]$). We prove that either the digit word $d = (d_n)_{n \ge 1}$ is eventually periodic, or its factor complexity satisfies $p_d(n)/n \to \infty$. This removes the Pisot and Salem restriction $M(\beta) = \beta$ from Adamczewski and Bugeaud's qualitative complexity dichotomy. The proof rests on a three-way tail-height equivalence for words over a finite subset of a number field $K$: if $\liminf p_a(n)/n < \infty$ and $\sum_{j \ge 0} a_j t^j$ is algebraic over $K$ at a single contracting place $v_0$ ($|t|_{v_0} < 1$), then the tails $X_n = t^{-n}(\alpha - \sum_{j<n} a_j t^j)$ satisfy $\liminf h(X_n)/n = 0$, equivalently $\alpha \in K$ agrees with $\sum_{j \ge 0} a_j t^j$ at every contracting place of $K$, equivalently $h(X_n) = O(\log(n+2))$. As a two-line local consequence, every rational seed $x$ with $v_\ell(x) < v_\ell(Q)$ at some prime $\ell \mid Q$ (in particular $x = 1$) has $p_d(n)/n \to \infty$ in every reduced rational base $P/Q > 1$. For arbitrary integer alphabets $\cA \subset \Z$ at $t = Q/P$ ($1 \le Q < P$, $\gcd(P,Q)=1$), we prove an exact-overlap dichotomy decided by a finite directed graph on $\{-H,\dots,H\}$ with $H = \lfloor (\max \cA - \min \cA)/(P-Q) \rfloor$. Lean~4 (\texttt{DleenMath.AlgebraicBaseComplexity}) verifies the finite carry-graph equivalence, both residue criteria, the infinite-word overlap converse, periodicity from finite tails without overlap, rational-base non-periodicity, and the complexity limit (indeed an exponential lower bound) under polynomial state separation; the powered-block decomposition, Subspace Theorem argument, and arithmetic derivation of separation are proved in the text.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+For an infinite word $a = (a_j)_{j \ge 0}$ on a finite alphabet, let $p_a(n)$ count its distinct contiguous factors of length $n$. For integer bases $b \ge 2$, Adamczewski and Bugeaud~\cite{AB2007Ann} proved via Schmidt's Subspace Theorem that every irrational algebraic number satisfies $p_a(n)/n \to \infty$. For real algebraic bases $\beta > 1$, their dynamical theorem~\cite[Theorem~3, Corollary~1]{AB2007ETDS} established the greedy dichotomy when $\beta$ is a Pisot or Salem number, while for general algebraic $\beta$ their lower slope depended on the Mahler measure $M(\beta)$ and became finite whenever $M(\beta) > \beta$.
+
+Our central result is a multi-place tail-height principle for low-complexity power series over a number field.
+
+\begin{theorem}[Tail-height equivalence and multi-place coherence]\label{thm:coherence}
+Let $K$ be a number field, $t \in K^\times$, and $a = (a_j)_{j \ge 0}$ an infinite word on a finite subset of $K$. For each place $v$ of $K$ with $|t|_v < 1$, put $F_v := \sum_{j \ge 0} a_j t^j \in K_v$. Suppose $F_{v_0}$ is algebraic over $K$ at some contracting place $v_0$, set $\alpha := F_{v_0}$, and define the tails
+\[
+  X_n := t^{-n}\!\left(\alpha - \sum_{j=0}^{n-1} a_j t^j\right) \in K(\alpha).
+\]
+Then the following three assertions are equivalent:
+\begin{enumerate}
+  \item $\liminf_{n \to \infty} h(X_n)/n = 0$, where $h$ is the absolute logarithmic Weil height;
+  \item $\alpha \in K$ and $F_v = \alpha$ in $K_v$ for every contracting place $v$ of $K$;
+  \item $\alpha \in K$ and $h(X_n) = O(\log(n+2))$ as $n \to \infty$.
+\end{enumerate}
+Moreover, if $\liminf_{n \to \infty} p_a(n)/n < \infty$, then \textup{(1)}--\textup{(3)} hold.
+\end{theorem}
+
+Combining Theorem~\ref{thm:coherence} with Liouville separation yields the full greedy dichotomy without any Mahler-measure hypothesis.
+
+\begin{theorem}[Tail-determined expansions and greedy $\beta$-expansions]\label{thm:greedy}
+Let $\beta > 1$ and $x \in \R$ be real algebraic numbers, and let $a = (a_j)_{j \ge 0}$ be any finite-alphabet expansion $\sum_{j \ge 0} a_j \beta^{-j} = \beta x$ with $a_j \in \Q(\beta)$ whose tail sequence $x_n := \beta^{-1} X_n$ is bounded in $\R$ and uniquely determines all subsequent digits (for example, the greedy recurrence $x_0 = x$, $d_{n+1} = \lfloor \beta x_n \rfloor$, $x_{n+1} = \beta x_n - d_{n+1}$ with $a_j = d_{j+1}$, or the lazy/quasi-greedy expansion). Then either $a$ is eventually periodic, or
+\[
+  \lim_{n \to \infty} \frac{p_a(n)}{n} = \infty.
+\]
+\end{theorem}
+
+\begin{corollary}[Rational bases and local valuation obstruction]\label{cor:rational}
+Let $P > Q \ge 2$ be coprime integers and $\beta = P/Q$. For every rational number $x \in \Q$ satisfying $v_\ell(x) < v_\ell(Q)$ at some prime $\ell \mid Q$ (in particular, $x = 1$), the greedy $\beta$-expansion of $x$ is not eventually periodic and satisfies $p_d(n)/n \to \infty$.
+\end{corollary}
+
+The valuation hypothesis in Corollary~\ref{cor:rational} is necessary: at $\beta = 5/2$ and $x = 2/3$ ($v_2(2/3) = 1 = v_2(2)$), one has $\frac{5}{2}\cdot\frac{2}{3} - 1 = \frac{2}{3}$, so the greedy expansion is the constant word $1, 1, 1, \dots$. Likewise, dropping tail determinism in Theorem~\ref{thm:greedy} permits linear-complexity aperiodic expansions even over $\{0,1\}$: at the golden ratio $\beta = \varphi$ ($t = \varphi^{-1}$ satisfies $1 = t + t^2$), the blocks $100$ and $011$ have equal value, so substituting them into an aperiodic linear-complexity binary word gives an aperiodic linear-complexity expansion of $\varphi/2 \in [0,1]$.
+
+For rational $t = Q/P$ and arbitrary integer alphabets $\cA \subset \Z$, exact block collisions characterize completely when aperiodic linear-complexity words can produce algebraic values.
+
+\begin{definition}[Exact overlap]
+Fix coprime integers $P > Q \ge 1$, $t = Q/P$, and a nonempty finite alphabet $\cA \subset \Z$. An \emph{exact overlap} is a pair of distinct words $U, V \in \cA^m$ ($m \ge 1$) such that $[U]_t = [V]_t$, where $[U]_t := \sum_{j=0}^{m-1} U_j t^j$.
+\end{definition}
+
+\begin{theorem}[Exact-overlap dichotomy and finite carry graph]\label{thm:overlap}
+Fix coprime integers $P > Q \ge 1$, $t = Q/P$, and a nonempty finite alphabet $\cA \subset \Z$.
+\begin{enumerate}
+  \item \textbf{Finite carry-graph criterion.} Put $\Delta := \max \cA - \min \cA$ and $H := \lfloor \Delta/(P-Q) \rfloor$ (when $\Delta > 0$, even $|b| < \Delta/(P-Q)$ holds strictly). On $\{-H,\dots,H\}$, draw a directed edge $b \to b'$ whenever $Pb - Qb' \in \cA - \cA$. Then $\cA$ admits an exact overlap at $t$ if and only if this graph has a closed directed walk from $0$ to $0$ visiting at least one nonzero vertex.
+  \item \textbf{Symmetric residue criteria.} If the elements of $\cA$ are pairwise distinct modulo $P$, or pairwise distinct modulo $Q$, then $\cA$ has no exact overlap at $t$.
+  \item \textbf{Unconditional finite-tail and coding dichotomy.}
+  \begin{enumerate}
+    \item If $\cA$ has no exact overlap at $t$ and $a \in \cA^\N$ has a common rational sum $\alpha \in \Q$ at every contracting place of $\Q$ (for $Q \ge 2$, the real place and all $\ell \mid Q$; for $Q = 1$, the real place), then $a$ is eventually periodic.
+    \item Conversely, if $\cA$ has an exact overlap at $t$, then there exists a non-eventually-periodic word $a \in \cA^\N$ of globally linear factor complexity ($p_a(n) \le C n + D$) whose sum equals one common rational number at every contracting place.
+  \end{enumerate}
+  \item \textbf{Transcendence corollary.} Combining~\textup{(3)} with Theorem~\ref{thm:coherence}, $\cA$ has no exact overlap at $t$ if and only if every non-eventually-periodic word $a \in \cA^\N$ with $\liminf p_a(n)/n < \infty$ has transcendental sum $\sum_{j \ge 0} a_j t^j$ at every contracting place of $\Q$.
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[Controls at $t = 2/3$]\label{ex:controls}
+At $P = 3, Q = 2$: the alphabet $\cA = \{0,1,2\}$ is pairwise distinct modulo $3$ (though not modulo $2$), so it has no exact overlap, and by Theorem~\ref{thm:overlap}(4) every aperiodic word of finite lower linear complexity over $\{0,1,2\}$ has transcendental real and $2$-adic sums. By contrast, $\cA = \{0,1,3\}$ has the exact overlap $U = (1,3)$, $V = (3,0)$ of value $3$, producing an aperiodic linear-complexity word with common real and $2$-adic sum $3/(1 - 4/9) = 27/5$. Redundancy is a property of the alphabet rather than rational bases: in integer base $2$ ($P=2, Q=1$), $\cA = \{0,1,2\}$ already has the overlap $(1,0)$ and $(0,2)$.
+\end{example}
+
+\section{Proof of Theorem~\ref{thm:coherence}}
+
+We first verify the elementary equivalences $(1) \Leftrightarrow (2) \Leftrightarrow (3)$, and then prove $(1)$ from $\liminf p_a(n)/n < \infty$ via three load-bearing lemmas.
+
+\subsection{The three-way equivalence}
+$(1) \Rightarrow (2)$: Work in a normal closure of $K(\alpha)/K$, extend $v_0$ to a place $w_0$, and let $\sigma$ fix $K$. Then $\sigma(X_n) = t^{-n}(\sigma\alpha - \alpha) + X_n'$, where $X_n'$ is the bounded digit tail at $w_0$ of the physical embedding. If $\sigma\alpha \neq \alpha$, then $|t^{-n}(\sigma\alpha - \alpha)|_{w_0}$ grows exponentially, so $h(X_n) = h(\sigma X_n) \ge c' n - O(1)$ with $c' > 0$, contradicting~(1). Separability forces $\alpha \in K$. For any other contracting place $v$ of $K$, writing $X_n = t^{-n}(\alpha - F_v) + t^{-n}\sum_{j \ge n} a_j t^j$ in $K_v$ yields the same contradiction unless $F_v = \alpha$.
+
+$(2) \Rightarrow (3)$: For each place $v$ of $K$, the tails $X_n$ are uniformly bounded when $|t|_v < 1$ (by $F_v = \alpha$), uniformly bounded when $|t|_v > 1$ or when $v$ is finite with $|t|_v = 1$ (by the forward recurrence $X_{n+1} = t^{-1}(X_n - a_n)$), and satisfy $|X_n|_v = O(n+1)$ at archimedean places with $|t|_v = 1$. Outside a fixed finite set of finite places, $\alpha, t^{\pm 1}$ and all digits are integral, so all other places contribute zero to height. Summing over places yields $h(X_n) = O(\log(n+2))$.
+
+$(3) \Rightarrow (1)$ is immediate since $\log(n+2)/n \to 0$.
+
+\subsection{Lemma 1: One-sided powered-block decomposition}
+Assume $a$ is not eventually periodic and choose $n_i \to \infty$ with $p_a(n_i) \le C_0 n_i$. Averaging $p_a(q+1) - p_a(q)$ over $\lceil n_i/2 \rceil \le q < n_i$ gives scales $q_i \asymp n_i$ with $p_a(q_i) \le C_0 n_i$ and $s_i^{\mathrm{br}} := p_a(q_i+1) - p_a(q_i) \le 2 C_0$; passing to a subsequence fixes $s := s_i^{\mathrm{br}}$ independent of $i$.
+
+\begin{lemma}[Powered decomposition]\label{lem:decomp}
+At each scale $q_i$, after an initial head of length $h_i = O(q_i)$, the infinite suffix of $a$ decomposes into consecutive powers $W_0^{e_0} W_1^{e_1} \cdots$ drawn from a catalogue of $O_s(1)$ root words of length $O(q_i)$, with start times $0 = u_{0,i} < u_{1,i} < \cdots$ satisfying
+\begin{equation}\label{eq:clock}
+  \bigl(c(l-j) - A_0\bigr) q_i \le u_{l,i} - u_{j,i} \le A_0(l-j) q_i \qquad (0 \le j < l)
+\end{equation}
+for constants $c > 0$ and $A_0 \ge 1$ independent of $i$.
+\end{lemma}
+
+\begin{proof}
+In the Rauzy graph of observed length-$q_i$ factors, every vertex has out-degree $\ge 1$ and $\sum_V (\deg^+ V - 1) = s$, so there are at most $s$ branching vertices and at most $2s$ collapsed arcs between consecutive branches. Any deterministic path without branching must reach a branch within $p_a(q_i) + 1$ steps, else it repeats a vertex and traps the tail periodically; hence the initial head $h_i$ to the first branch and every collapsed arc have length $O(q_i)$.
+
+Partition the post-head walk into chunks ending at the first arc boundary after advancing at least $q_i/4$. Each chunk has length in $[q_i/4, O(q_i)]$. Before a chunk's final arc, suppose a vertex $V$ has two first returns of lengths $e_1, e_2 < q_i/4$. Both $e_1, e_2$ are periods of the length-$q_i$ word $V$, so by Fine--Wilf $g = \gcd(e_1, e_2)$ is a period of $V$. Moreover, the length-$(q_i + e_1)$ word realizing the first return is $e_1$-periodic and its prefix of length $e_1$ is a power of a $g$-word, so the entire extended word is $g$-periodic; if $g < e_1$, the walk would return to $V$ at distance $g$, contradicting minimality of the first return. Hence $e_1 = g = e_2$, and equal lengths from the same vertex determine the same arc path.
+
+Scan the pre-final walk of a chunk to its first repeated vertex $V$: emit the simple path up to $V$, all consecutive copies of $V$'s unique short first return through the last visit to $V$ in that pre-final walk (preventing nested loops of unbounded parameter), and, if the walk continues, the single outgoing arc leaving $V$. The remaining walk omits $V$. Induction on the at most $s$ branching vertices, followed by appending the final arc, splits each chunk into at most $J = O_s(1)$ powers of roots formed by simple arc paths (a catalogue of size $O_s(1)$, each of length $O(q_i)$). Since any $l-j$ consecutive pieces cover at least $(l-j)/J - 2$ full chunks of length $\ge q_i/4$ and at most $l-j$ pieces of length $O(q_i)$, \eqref{eq:clock} follows.
+\end{proof}
+
+Passing to a subsequence stabilizes the root label $\rho_j$ at every fixed $j$. For each root word $W$ of length $b_W = O(q_i)$, $1 - t^{b_W} \neq 0$ because $|t|_{v_0} < 1$, and its inverse-action fixed point $\xi_W := (\sum_{r < b_W} a_r(W) t^r)/(1 - t^{b_W})$ satisfies $h(\xi_W) = O(q_i)$ and is uniformly bounded at $w_0$. Likewise, $h(Y_{0,i}) = O(q_i)$ for $Y_{j,i} := X_{h_i + u_{j,i}}$ by $h_i = O(q_i)$ affine steps. Setting $U_{j,i} := t^{u_{j,i}}$, each block identity $Y_{j,i} = \xi_{\rho_j,i} + t^{u_{j+1,i}-u_{j,i}}(Y_{j+1,i} - \xi_{\rho_j,i})$ telescopes to
+\begin{equation}\label{eq:telescope}
+  Y_{0,i} - \xi_{\rho_0,i} - \sum_{j=1}^{m-1} (\xi_{\rho_j,i} - \xi_{\rho_{j-1},i}) U_{j,i}
+  = U_{m,i}\bigl(Y_{m,i} - \xi_{\rho_{m-1},i}\bigr).
+\end{equation}
+
+\subsection{Lemma 2: Formal vanishing via the translated Subspace Theorem}
+Set $L := K(\alpha)$ and extract a diagonal subsequence on which each $u_{j,i}/q_i \to \lambda_j$, every $\Z$-linear combination of the $u_{j,i}$ is eventually constant or tends to $\pm\infty$, and every polynomial over the countable field $L$ in finitely many of $Y_0, \xi_r, U_j^{\pm 1}$ is eventually zero or eventually nonzero. The ring of such polynomial sequences modulo eventual equality is an integral domain. Let $\Gamma$ be the group of exponent sequences generated by $\{u_j\}$ modulo eventually constant sequences, with chosen representatives $e(\gamma)$ and $T^\gamma := t^{e(\gamma)}$ ($T^0 = 1$). Products satisfy $T^\gamma T^\delta = c_{\gamma,\delta} T^{\gamma+\delta}$ eventually for fixed $c_{\gamma,\delta} \in t^\Z$. Distinct characters $T^\gamma$ are $L$-linearly independent (divide any finite relation by the term of smallest eventual exponent; all other ratios tend to $0$ at $w_0$). The additive weight $\lambda(\gamma) = \lim_i e(\gamma)_i/q_i$, refined by eventual exponent order, is a translation-invariant total order on $\Gamma$ (making $\Gamma$ torsion-free).
+
+Choose an $L(T^\Gamma)$-basis $z_1,\dots,z_r$ of the span of $\{Y_0, \xi_a\}$ from among those $O(q_i)$-height inputs themselves (if the span is zero, \eqref{eq:telescope} gives $h(Y_{m,i}) = O(q_i)$ directly) and clear all denominators by one nonzero character polynomial $D$. Multiplying~\eqref{eq:telescope} by $D$ writes its left-hand side as $\sum_{\nu=1}^r z_\nu \Phi_{\nu,m}$, where
+\[
+  \Phi_{\nu,m} = \Psi_{\nu,0} - \sum_{j=1}^{m-1} \Psi_{\nu,\rho_j\rho_{j-1}} U_j
+\]
+and the $\Psi$'s are fixed finite character polynomials over $L$. By~\eqref{eq:clock}, for each fixed weight bound only finitely many terms of the formal series $\Phi_{\nu,\infty}$ have weight below that bound.
+
+\begin{lemma}[Formal vanishing]\label{lem:vanishing}
+Every collected coefficient of $\Phi_{\nu,\infty}$ vanishes ($1 \le \nu \le r$).
+\end{lemma}
+
+\begin{proof}
+Suppose not, and let $\gamma_0$ be the least surviving class in the support of some row $\nu_0$. Fix the basis $\{z_\nu\}$, $D$, $\nu_0$, and $\gamma_0$; their heights and lower local bounds at $w_0$ (including $\log|z_{\nu_0,i}|_{w_0} \ge -O(q_i)$ by Liouville) supply $m$-independent constants $C_1, C_2, C_3 > 0$ specified below. Choose $m$ large enough that every omitted term $j \ge m$ in $\Phi_{\nu_0,\infty}$ has weight strictly exceeding $\lambda(\gamma_0)$ (so $\gamma_0$ remains the least class of $\Phi_{\nu_0,m}$ with unchanged nonzero coefficient) and
+\[
+  \kappa c m > 2r(C_1 + C_3) + C_2 + 1, \qquad \kappa := -\log|t|_{w_0} > 0.
+\]
+Let $Q_m \subset \Gamma$ contain $\{0, \gamma_0\}$, a nonzero clock direction, and the supports of all $\Phi_{\nu,m}$. Choose a finite box $E \subset \Gamma$ in the finitely generated free abelian subgroup $\langle Q_m \rangle$ with $|E + Q_m| \le 2|E|$. Let $S$ consist of all archimedean places of $L$, $w_0$, and all finite places where $t$ is not a unit.
+
+Define $Z_i := (z_{\nu,i} T_i^\gamma)_{1 \le \nu \le r,\, \gamma \in E + Q_m} \in L^N$, where $N = r|E + Q_m| \le 2r|E|$ and $N \ge 2$. Take coordinate linear forms at every $w \in S$, except at $w_0$, where for each $\tau \in E$ we replace the pivot $(\nu_0, \tau + \gamma_0)$ by the fixed $L$-linear form (using the conversion constants $c_{\tau,\gamma}$) evaluating to $T_i^\tau \sum_{\nu=1}^r z_{\nu,i} \Phi_{\nu,m}(i)$. By the total order on the support of row $\nu_0$, the pivot submatrix is triangular with nonzero diagonal.
+
+Before replacement, character factors cancel across $S$ by the product formula, so the unreplaced product over $S$ has $\log \Pi_i^{\mathrm{orig}} \le C_1 N q_i$ (using $h(z_{\nu,i}) = O(q_i)$). Outside $S$, every character is a unit, so $\|Z_i\|_w = \max_\nu |z_{\nu,i}|_w$ and $\log \prod_{w \notin S} \|Z_i\|_w \le C_3 q_i$ independently of $m, E$. At $w_0$, by~\eqref{eq:telescope} the ratio of each replacement to its pivot is, up to a fixed $L^\times$-scalar,
+\[
+  \frac{D_i \, t^{u_{m,i}} (Y_{m,i} - \xi_{\rho_{m-1},i})}{z_{\nu_0,i} \, T_i^{\gamma_0}}.
+\]
+Since $Y_{m,i} - \xi_{\rho_{m-1},i}$ is uniformly bounded at $w_0$ and $u_{m,i} \ge (cm - A_0)q_i$, each of the $|E|$ replacements lowers the log-product by at least $(\kappa c m - C_2)q_i - O_{m,E}(1)$, where $C_2$ absorbs $\kappa A_0$ and the $O(q_i)$ height costs of $D_i$, $z_{\nu_0,i}^{-1}$, and $(T_i^{\gamma_0})^{-1}$. Consequently, the projective Subspace product~\cite[\S 1.1]{Evertse2002} obeys
+\[
+  \prod_{w \in S} \prod_{k=1}^N \frac{|L_{k,w}(Z_i)|_w}{\|Z_i\|_w}
+  = H(Z_i)^{-N} \Pi_i \left(\prod_{w \notin S} \|Z_i\|_w\right)^N
+  \le H(Z_i)^{-N} \exp\!\bigl(-|E| q_i + O_{m,E}(1)\bigr).
+\]
+Since $\log H(Z_i) \le C(m,E) q_i$, applying the number-field Subspace Theorem with $0 < \varepsilon < |E|/C(m,E)$ confines infinitely many $Z_i$ (or forces bounded height, handled by Northcott) to a proper $L$-linear subspace. By diagonal extraction that linear relation holds eventually, contradicting independence of $\{z_\nu\}$ over $L(T^\Gamma)$ and of $\{T^\gamma\}$ over $L$.
+\end{proof}
+
+\subsection{Lemma 3: Uniform height bound at the cut}
+Let $[w_{\min}, w_{\max}]$ contain the weights of the finitely many fixed shifts in the $\Psi$'s. By Lemma~\ref{lem:vanishing}, every surviving class in $\Phi_{\nu,m}$ cancels against some term of index $k \ge m$ in $\Phi_{\nu,\infty}$. For large $m$, the initial polynomial $\Psi_{\nu,0}$ drops out of these weights, and every contributing index $j < m$ obeys
+\[
+  c(m - j) - A_0 \le \lambda_m - \lambda_j \le w_{\max} - w_{\min}.
+\]
+Thus $m - j$ is bounded by a constant $J_0$ independent of $m$. Deleting zero classes while retaining the \emph{original uncollected terms} for $j \in [m - J_0, m)$, dividing the $D$-multiplied telescope~\eqref{eq:telescope} by $D_i U_{m,i}$ yields
+\[
+  Y_{m,i} = \xi_{\rho_{m-1},i} + \frac{\sum_{\nu=1}^r z_{\nu,i} \Phi_{\nu,m}(i)}{D_i U_{m,i}},
+\]
+expressing $Y_{m,i}$ from $O(1)$ inputs of height $O(q_i)$ and powers $t^{u_{j,i} - u_{m,i}}$ of height at most $A_0 J_0 q_i h(t)$. Therefore $\limsup_i h(Y_{m,i})/q_i \le B$ with $B$ independent of $m$. Fixing $m > A_0/c$, taking $i \to \infty$, and then letting $m \to \infty$ gives $\liminf_n h(X_n)/n = 0$, completing Theorem~\ref{thm:coherence}. \qed
+
+\section{Greedy $\beta$-Expansions, Local Obstructions, and Exact Overlaps}
+
+\begin{proof}[Proof of Theorem~\ref{thm:greedy} and Corollary~\ref{cor:rational}]
+Suppose $\liminf p_a(n)/n < \infty$ and $a$ is not eventually periodic. By Theorem~\ref{thm:coherence}, $x \in K := \Q(\beta)$ and $h(X_n) = O(\log(n+2))$, hence $h(x_n) = O(\log(n+2))$. Since $a$ is not eventually periodic and each state determines the continuation, all states $x_n$ are pairwise distinct. By the product formula in $K$, distinct $x_i, x_j$ ($1 \le i < j \le M+1$) satisfy $|x_i - x_j| \ge c_1 (M+2)^{-E}$ for fixed $c_1, E > 0$. Taking $M = p_a(n)$, pigeonhole gives $1 \le i < j \le p_a(n)+1$ sharing the same length-$n$ factor, whence $c_1(p_a(n)+2)^{-E} \le |x_i - x_j| = \beta^{-n}|x_{i+n} - x_{j+n}| \le C_R \beta^{-n}$. Thus $p_a(n)$ grows exponentially in $n$ — contradicting $\liminf p_a(n)/n < \infty$. (For arbitrary real algebraic $x$, $x_1 = \{\beta x\} \in [0,1)$ is algebraic and dropping one prefix digit changes $p_d(n)$ by at most $1$.)
+
+\textbf{Two-line proof of Corollary~\ref{cor:rational}.} Apply Theorem~\ref{thm:coherence} over $K = \Q$ with $t = Q/P$ and $a_j = d_{j+1} \in \Z$. If $\liminf p_d(n)/n < \infty$, then at any prime $\ell \mid Q$, $F_\ell = F_\infty = (P/Q)x$; yet $Q/P \in \ell \Z_\ell$ forces $F_\ell \in \Z_\ell$, whereas $v_\ell((P/Q)x) = v_\ell(x) - v_\ell(Q) < 0$, contradiction! (An elementary denominator proof also proves non-periodicity directly without Theorem~\ref{thm:coherence}: writing $x_n = A_n / Q^n$ for $x = 1$, $A_{n+1} = P A_n - d_{n+1} Q^{n+1}$ gives $\ell \nmid A_n$ for all $n$, so reduced denominators grow as $Q^n$.)
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:overlap}]
+(1) Distinct $U, V \in \cA^m$ satisfy $[U]_t = [V]_t$ iff $\sum_{j=0}^{m-1} (U_j - V_j) z^j$ is divisible in $\Z[z]$ by the primitive polynomial $Pz - Q$. Writing the cofactor as $\sum_{j=0}^{m-2} b_j z^j$ with $b_{-1} = b_{m-1} = 0$ gives $U_j - V_j = P b_{j-1} - Q b_j \in \cA - \cA$. Finite backward summation from $b_{m-1} = 0$ gives $|b_j| \le \frac{\Delta}{P}\sum_{r=0}^{m-2-j} (Q/P)^r < \frac{\Delta}{P-Q}$ whenever $\Delta > 0$ (and $b_j = 0$ when $\Delta = 0$). Reversing the algebra recovers an overlap from any closed walk $0 \to \cdots \to 0$ visiting a nonzero vertex.
+
+(2) Immediate from~(1): the last edge into $0$ has $Pb \in \cA - \cA$ with $b \neq 0$, and the first edge out of $0$ has $-Qb' \in \cA - \cA$ with $b' \neq 0$.
+
+(3a) Under a common rational value $\alpha \in \Q$, the tails $X_n = t^{-n}(\alpha - \sum_{j<n} a_j t^j)$ are bounded in $\R$, integral at every prime dividing $Q$, and have denominators bounded by that of $X_0$ at all other primes; hence all $X_n$ lie in a finite set $\mathcal{T} \subset D_0^{-1}\Z$. Since $[a_n \cdots a_{n+m-1}]_t = X_n - t^m X_{n+m}$ uniquely determines the factor by absence of overlaps, $p_a(m) \le |\mathcal{T}|^2$ for all $m$. Thus $p_a(m+1) = p_a(m)$ for some $m \le |\mathcal{T}|^2$, forcing eventual periodicity.
+
+(3b) Given an overlap $U \neq V \in \cA^m$ of value $c = [U]_t$, let $w \in \{0,1\}^\N$ be the indicator of the powers of $2$ ($w_k = 1 \iff \exists j,\, k = 2^j$). Its gaps between $1$'s are unbounded, so $w$ is not eventually periodic, and $p_w(n) \le 3n + 1$ for all $n \ge 1$ (starts before the least $2^r \ge n$ contribute $< 2n$ factors; later length-$n$ factors contain at most one $1$). Define $a \in \cA^\N$ by replacing $1 \mapsto U$ and $0 \mapsto V$. Any eventual period $r > 0$ of $a$ gives period $mr$, which by $U \neq V$ induces period $r$ on $w$, impossible. A length-$n$ factor of $a$ is determined by its offset mod $m$ and at most $\lceil n/m \rceil + 1$ letters of $w$, giving globally linear complexity. Grouping the series in blocks of length $m$ yields $\sum_{k \ge 0} c t^{mk} = c/(1 - t^m) \in \Q$ at every contracting place.
+
+(4) Combines (3a)--(3b) with Theorem~\ref{thm:coherence}.
+\end{proof}
+
+\begin{remark}[Relation to quantitative rational-base and integer-base bounds]
+For integer bases $b \ge 2$ and for the $(3/2)^n$ steering word, Stephan~\cite{Stephan2026} recently uniformized the Evertse--Ferretti interval theorem over arbitrary sets of weights to prove the quantitative lower bound $p(n) > C n(\log n)^\eta$ infinitely often for every $\eta < 1/2$ (machine-verified in Lean~4), while Bugeaud~\cite{Bugeaud2026} showed that only finitely many powers of $3$ have Sturmian or linear-complexity binary expansions. By contrast, Theorems~\ref{thm:coherence}--\ref{thm:greedy} operate qualitatively across \emph{every} real algebraic base $\beta > 1$ (removing the Pisot/Salem hypothesis $M(\beta) = \beta$), and Theorem~\ref{thm:overlap} characterizes exact overlap redundancy for arbitrary integer alphabets at $t = Q/P$.
+\end{remark}
+
+\section{Lean 4 Verification Scope}
+
+The module \texttt{lean/DleenMath/AlgebraicBaseComplexity.lean} (importing only \texttt{Mathlib}, zero warnings, zero \texttt{sorry}, axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only) verifies:
+\begin{itemize}\raggedright
+  \item bounded factor complexity $\Rightarrow$ eventual periodicity (\texttt{eventuallyPeriodic\_\allowbreak of\_\allowbreak bounded\_\allowbreak factors});
+  \item the finite carry-graph characterization for all coprime $1 \le Q < P$, strict carry bound, both mod-$P$ and mod-$Q$ criteria, and the $t=2/3$ controls (\texttt{exact\_\allowbreak overlap\_\allowbreak iff\_\allowbreak nonzero\_\allowbreak cycle}, \texttt{no\_\allowbreak overlap\_\allowbreak of\_\allowbreak distinct\_\allowbreak mod\_\allowbreak P}, \texttt{no\_\allowbreak overlap\_\allowbreak of\_\allowbreak distinct\_\allowbreak mod\_\allowbreak Q}, \texttt{overlap\_\allowbreak carry\_\allowbreak strict\_\allowbreak bound});
+  \item both directions of the unconditional overlap dichotomy (\texttt{eventually\_\allowbreak periodic\_\allowbreak of\_\allowbreak no\_\allowbreak overlap\_\allowbreak and\_\allowbreak finite\_\allowbreak tails} and \texttt{exists\_\allowbreak aperiodic\_\allowbreak linear\_\allowbreak complexity\_\allowbreak common\_\allowbreak val\_\allowbreak of\_\allowbreak overlap} via the powers-of-two witness);
+  \item non-periodicity of rational-base greedy expansions with the $5/2$ fixed-point control (\texttt{greedy\_\allowbreak rational\_\allowbreak not\_\allowbreak eventually\_\allowbreak periodic}, \texttt{greedy\_\allowbreak five\_\allowbreak halves\_\allowbreak two\_\allowbreak thirds\_\allowbreak control});
+  \item pointwise exponential complexity lower bound and $p_d(n)/n \to \infty$ for arbitrary real $x_0$ from polynomial state separation (\texttt{greedy\_\allowbreak factorComplexity\_\allowbreak exp\_\allowbreak lower\_\allowbreak of\_\allowbreak height\_\allowbreak lower}, \texttt{greedy\_\allowbreak complexity\_\allowbreak tendsto\_\allowbreak infty\_\allowbreak of\_\allowbreak height\_\allowbreak lower}).
+\end{itemize}
+The powered-block decomposition (Lemma~\ref{lem:decomp}), Subspace Theorem vanishing (Lemma~\ref{lem:vanishing}), and the arithmetic derivation of polynomial separation and finite tails from Theorem~\ref{thm:coherence} are proved in Sections~2--3 above.
+
+\begin{thebibliography}{9}
+\bibitem{AB2007Ann} B.~Adamczewski and Y.~Bugeaud, \emph{On the complexity of algebraic numbers I. Expansions in integer bases}, Ann.\ of Math.\ \textbf{165} (2007), 547--565.
+\bibitem{AB2007ETDS} B.~Adamczewski and Y.~Bugeaud, \emph{Dynamics for $\beta$-shifts and Diophantine approximation}, Ergodic Theory Dynam.\ Systems \textbf{27} (2007), 1695--1711.
+\bibitem{Evertse2002} J.-H.~Evertse and H.~P.~Schlickewei, \emph{A quantitative version of the absolute Subspace Theorem}, J.\ Reine Angew.\ Math.\ \textbf{548} (2002), 21--127.
+\bibitem{Bugeaud2026} Y.~Bugeaud, \emph{On the binary representation of powers of $3$}, arXiv:2608.23017 (2026).
+\bibitem{Stephan2026} R.~Stephan, \emph{The Evertse--Ferretti interval result for a set of weights, and the exponent $1/2$ in three complexity bounds}, arXiv:2611.16536 (2026).
+\end{thebibliography}
+
+\end{document}

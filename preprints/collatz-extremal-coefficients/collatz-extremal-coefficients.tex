@@ -1,0 +1,706 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage{xurl}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Extremal stopping-time coefficients for the Collatz map},pdfauthor={David Leen}}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\newtheorem{maintheorem}{Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{inputthm}{Input}
+\renewcommand{\theinputthm}{I\arabic{inputthm}}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pp}{\mathbf P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dens}{\operatorname{dens}}
+\newcommand{\Haar}{\mathrm m}
+\newcommand{\sE}{\mathsf E}
+\newcommand{\sO}{\mathsf O}
+\newcommand{\Syr}{\mathrm{Syr}}
+\newcommand{\cH}{\mathcal H}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\title{Extremal stopping-time coefficients for the Collatz map}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{October 2026}
+\subjclass[2020]{11B83, 11K41, 11S82, 37A44, 60G42}
+\keywords{Collatz problem, $3x+1$ problem, total stopping time, inverse tree, $3$-adic integers, zero-one law, drift certificate, absolute continuity}
+\begin{document}
+\begin{abstract}
+Let $T$ be the shortcut Collatz map, $B$ the set of positive integers whose orbit reaches $1$, $\tau(n)$ the number of steps needed, and $\mu=2/\log\frac43=6.95211\ldots$, the typical value of $\tau(n)/\log n$ on $B$. We prove that for every $c<7.626913$ there is $e>0$ such that every sufficiently large interval $[X,2X)$ contains at least $X^e$ integers $n\in B$ with $\tau(n)\ge c\log n$; near $7.626913$ one may take $e$ close to $0.8895$. Previously Applegate and Lagarias proved the coefficient $6.14316$, and Amano (in a technical report) the coefficient $\mu$, each for infinitely many $n$ and each by a large computer search of inverse trees. Our proof has three parts. A transfer theorem shows that if, for Haar-almost every $3$-adic unit, some inverse path eventually has at least a fraction $\theta$ of odd steps, then every coefficient below $c(\theta)=(1+\mu\theta\log3)/\log2$ occurs in every large octave. A zero-one law shows that the best such $\theta$ is an almost-sure constant $\Theta_\infty$, with $\Theta_\infty\le\theta^*=0.6090897\ldots$, the root of $H(\theta)=\theta\log3$. Finally, a drift certificate for an adaptive window policy on the $28{,}697{,}814$ unit residues modulo $3^{16}$, verified in exact integer arithmetic, gives $\Theta_\infty\ge0.56124$. Without any window certificate, absolute continuity of a tilted $3$-adic Syracuse law, imported from a companion paper where it rests on one exact scalar inequality, gives $\Theta_\infty\ge0.550024$ and every $c<7.503325$. The arithmetic inputs are the Gaussian law for $\tau$ on $B$ and the density-one coalescence of consecutive integers. A kernel-checked formalization in the author's Lean development, not yet public, proves that some coefficient strictly above $\mu$ occurs infinitely often. The method cannot exceed $c(\theta^*)=8.1541626\ldots$; stochastic models predict $1/(\log2-\theta^*\log3)=41.677647\ldots$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+Let $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$ be the shortcut Collatz map. Let $B$ be the set of positive integers $n$ with $T^k(n)=1$ for some $k\ge0$, and for $n\in B$ let $\tau(n)$ be the least such $k$, the total stopping time; Applegate and Lagarias write $\sigma_\infty(n)$ for it \cite{AL}. All logarithms are natural, and we put
+\begin{equation}\label{eq:constants}
+ \mu=\frac2{\log\frac43}=6.95211899\ldots,\qquad L=\log_23,\qquad a_\theta=\log2-\theta\log3,\qquad c(\theta)=\frac{1+\mu\theta\log3}{\log2}.
+\end{equation}
+Since $1+\frac\mu2\log3=\mu\log2$, also $c(\theta)=\mu+\mu L(\theta-\frac12)$, so $c$ is increasing and $c(\frac12)=\mu$. For $\frac12<\theta<\log_32$ one has $0<a_\theta<1/\mu$.
+
+Every $n\in B$ has $\tau(n)\ge\log_2n$, and the stochastic models of Lagarias--Weiss \cite{LW} and Kontorovich--Lagarias \cite{KL} predict that $\tau(n)/\log n$ concentrates at $\mu$ and that
+\[
+ \limsup_{n\in B}\frac{\tau(n)}{\log n}=\gamma_{\mathrm{RW}}\approx41.677647
+\]
+\cite[Theorem~2.1]{LW}, \cite[Theorem~4.1]{KL}. The question is how much of this range can be proved for actual orbits. In \cite{L} we proved that $B$ has a natural density $h>0$ and that $\tau$ is Gaussian on $B$ with mean $\mu\log n$; in particular $\dens\{n\in B:\tau(n)\ge\mu\log n\}=h/2$. Since $\{n\in B:\tau(n)\ge c\log n\}$ has density zero for every fixed $c>\mu$, coefficients above $\mu$ are a large-deviation question. This paper proves the following.
+
+\begin{maintheorem}[Computer-certified coefficient]\label{thm:A}
+Put $\theta_{16}=561240/10^6$ and $c_{16}=c(\theta_{16})=7.62691323\ldots$.
+\begin{enumerate}
+\item For every $c<c_{16}$ there are $e>0$ and $X_0$ such that, for every real $X\ge X_0$,
+\[
+ \#\{n\in[X,2X):\ n\in B,\ \tau(n)\ge c\log n\}\ge X^e.
+\]
+For $c$ close to $c_{16}$, $e$ can be taken close to $\theta_{16}L=0.889544\ldots$.
+\item For $\mu<c<c_{16}$ and $\varepsilon>0$ the count in (a) is at least $X^{\delta_{16}(c)-\varepsilon}$ for all large $X$, where
+\[
+ \delta_{16}(c)=\frac{1-c\,a_{16}}{1-\mu a_{16}},\qquad a_{16}=a_{\theta_{16}}=0.07656201\ldots
+\]
+The exponent $\delta_{16}$ decreases linearly from $1$ at $c=\mu$ to $\theta_{16}L=0.889544\ldots$ at $c=c_{16}$; for example $\delta_{16}(7.2)=0.959424\ldots$ and $\delta_{16}(7.6)=0.893949\ldots$.
+\end{enumerate}
+\end{maintheorem}
+
+In particular every $c<7.626913$ occurs in every sufficiently large octave. The proof uses one finite object, a drift certificate for a window policy on the unit residues modulo $3^{16}$ (Proposition~\ref{prop:W16}); its verification is an exact integer computation, described in Appendix~\ref{app:cert}.
+
+\begin{maintheorem}[One scalar inequality]\label{thm:B}
+Put $\theta''=68753/125000=0.550024$ and $c''=c(\theta'')=7.50332584\ldots$. The conclusions of Theorem~\ref{thm:A} hold with $\theta_{16},c_{16},a_{16}$ replaced by $\theta'',c'',a''=a_{\theta''}=0.08888405\ldots$. In particular every $c<7.503325$ occurs in every sufficiently large octave, with at least $X^{e}$ representatives, where $e$ can be taken close to $\theta''L=0.871767\ldots$ as $c\to c''$.
+\end{maintheorem}
+
+Theorem~\ref{thm:B} uses no window certificate and no census of Collatz orbits. Its input is the absolute continuity of a tilted $3$-adic Syracuse law, proved in the companion paper \cite[Theorem~B(a)]{TSL} (Input~\ref{in:ac}), whose proof closes by one explicit inequality between elementary functions; at the point $\theta''$ that inequality is checked in exact rational arithmetic with a margin of $2.1\times10^{-7}$.
+
+\begin{maintheorem}[Kernel-checked]\label{thm:C}
+There are a real number $c>\mu$ and infinitely many $n\in B$ with $\tau(n)\ge c\log n$.
+\end{maintheorem}
+
+Theorem~\ref{thm:C} follows from Theorem~\ref{thm:A} or Theorem~\ref{thm:B}, and already from the $54$-state certificate of Remark~\ref{rem:W4}. It is also a kernel-checked theorem of the author's Lean development, whose proof does not use the written argument of this paper (Section~\ref{sec:lean}).
+
+The three theorems are instances of one statement about the $3$-adic inverse tree. For a $3$-adic unit $y$ let $\Theta(y)$ be the supremum, over infinite inverse paths from $y$, of the lower asymptotic frequency of odd steps (Definition~\ref{def:speed}).
+
+\begin{maintheorem}[The speed of the inverse tree]\label{thm:D}
+\leavevmode
+\begin{enumerate}
+\item $\Theta$ is Haar-almost surely equal to a constant $\Theta_\infty$, and $0.56124\le\Theta_\infty\le\theta^*$, where $\theta^*=0.60908976\ldots$ is the root in $(\frac12,1)$ of $H(\theta)=\theta\log3$, $H$ the natural binary entropy.
+\item For every $c<c(\Theta_\infty)$ there is $e>0$ such that every sufficiently large octave contains at least $X^e$ integers $n\in B$ with $\tau(n)\ge c\log n$.
+\item The hypothesis of the transfer theorem (Theorem~\ref{thm:transfer}) holds at every slope $\theta<\Theta_\infty$ and fails at every slope $\theta>\Theta_\infty$. Hence the method of this paper gives no coefficient above $c(\theta^*)=8.15416255\ldots$.
+\end{enumerate}
+\end{maintheorem}
+
+\subsection{Context}
+Table~\ref{tab:context} collects the lower bounds for $\tau(n)/\log n$ that we know of. Applegate and Lagarias \cite[Theorem~1.1]{AL} proved that infinitely many $n$ have a finite total stopping time with $\tau(n)\ge\frac{29}{29\log2-14\log3}\log n\approx6.14316\log n$, by a search of all $3x+1$ trees to depth $60$, with a certificate of size $350{,}688{,}758$ \cite[Table~3]{AL}. Their abstract records a heuristic that searches to sufficient depth could reach any constant below $41.677647$, and that a very large computation would be needed to reach $\mu$. Kontorovich and Lagarias \cite[\S2.3]{KL} called it scandalous that there was no unconditional proof that infinitely many $n$ have $\tau(n)\ge\mu\log n$. Amano \cite{Amano} extended the search of \cite{AL} to trees of depth $74$, with a certificate of $19{,}065{,}883{,}794$ critical paths, and obtained $\tau(n)\ge\mu\log n$ for infinitely many $n$; this is a technical report, not refereed, and we have not reproduced its computation. In \cite{L} we proved, without computation beyond the inputs of that paper, that the set $\{n\in B:\tau(n)\ge\mu\log n\}$ has density $h/2$.
+
+\begin{table}[ht]
+\centering\small
+\caption{Lower bounds for $\tau(n)/\log n$, with $c=c(\theta)$ as in \eqref{eq:constants}. ``Octave'' means every sufficiently large $[X,2X)$, with at least $X^{e}$ representatives for some $e>0$.}\label{tab:context}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{5.0cm}}
+\toprule
+Coefficient & Statement & Source & Kind of proof\\
+\midrule
+$(\log6)/(\log2)^2=3.729$ & $n=2^k-1$, whenever $2^k-1\in B$ & \cite[eq.~(4)]{AL} & elementary\\
+$6.14316$ & infinitely many $n$ & \cite[Thm.~1.1]{AL} & computer search, depth $60$\\
+$\mu=6.95212$ & infinitely many $n$ & \cite{Amano} & computer search, depth $74$ (technical report)\\
+$\mu$ & natural density $h/2$ (relative density $\frac12$ in $B$) & \cite[Cor.~1.2]{L} & written; also kernel-checked\\
+some $c>\mu$ & infinitely many $n$ & Theorem~\ref{thm:C} & kernel-checked\\
+$c<7.503325$ & octave & Theorem~\ref{thm:B} & written; one exact scalar inequality\\
+$c<7.626913$ & octave & Theorem~\ref{thm:A} & written; exact finite certificate\\
+$c(\theta^*)=8.1541626$ & ceiling of this method & Theorem~\ref{thm:D}(c) & proved\\
+$1/a_{\theta^*}=41.677647$ & predicted $\limsup$ & \cite{LW,KL} & stochastic model\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The parameter $\theta$ is a ones-ratio. A convergent orbit of $n$ whose parity sequence has a fraction $\rho$ of odd terms satisfies $\tau(n)\ge\log n/(\log2-\rho\log3)$ \cite[eq.~(3)]{AL}. Here $\theta$ is the odd-step fraction of a prefix of the orbit that is followed by a typical descent, and $c(\theta)$ is the coefficient that results; the full-orbit ones-ratio $\rho$ with $1/(\log2-\rho\log3)=c_{16}$ is $0.51158\ldots$, against $14/29=0.48275\ldots$ in \cite{AL}.
+
+The model constant is exactly $\gamma_{\mathrm{RW}}=1/a_{\theta^*}=41.6776476\ldots$. Indeed \cite[Theorem~4.1]{KL} defines $\gamma_{\mathrm{RW}}$ as the root $\gamma>\mu$ of $\gamma\,g(1/\gamma)=1$, where $g$ is the Cram\'er rate function of the step law $\frac12(\delta_{\log2}+\delta_{\log(2/3)})$; at the mean $a_\rho=\log2-\rho\log3$ one has $g(a_\rho)=\log2-H(\rho)$, so the equation reads $H(\rho)=\rho\log3$, whose root above $\frac12$ is $\theta^*$. The value $41.677647$ of \cite{AL,KL} is a truncation, and their ones-ratio of about $0.609091$ approximates $\theta^*=0.6090897\ldots$, the slope at which $\binom km3^{-m}$, the expected number of admissible inverse words of length $k$ with $m$ odd letters, turns from exponential growth to exponential decay. The ceiling $c(\theta^*)$ in Theorem~\ref{thm:D}(c) is the same first-moment threshold, seen through a construction that spends the $3$-adic information of the root on a prefix of length $O(\log Y)$ for roots near $Y$ (Remark~\ref{rem:41}).
+
+\subsection{Method}
+The construction is backward. Take a convergent root $x$ near $Y$ with a typical clock $\tau(x)\ge\mu\log x$, and walk up its inverse tree: $y\mapsto2y$ always, and $y\mapsto(2y-1)/3$ when $y\equiv2\pmod3$. A walk with a fraction $\theta$ of odd inverse steps that reaches the octave $[X,2X)$ takes about $\log(X/Y)/a_\theta$ steps, and the endpoint $n$ has $\tau(n)$ equal to that number of steps plus $\tau(x)$. Optimizing the ratio of $X$ to $Y$ gives $c(\theta)$.
+
+The difficulty is that the admissible walks from a root depend on its $3$-adic digits, and the roots must be taken from a set of positive density about which nothing is known modulo large powers of $3$. Two facts resolve this. First, whether a word with $m$ odd letters is admissible depends only on the root modulo $3^m$, so trivial counting in residue classes modulo $3^m\le Y^{1-\varepsilon}$ transfers any statement that holds for Haar-almost every $3$-adic root to all but a vanishing proportion of actual roots; no equidistribution of $B$ modulo $3^m$ is needed. Second, the $3$-adic statement needed is an almost-sure lower bound on the speed $\Theta$, and $\Theta$ obeys a zero-one law because $y\mapsto2y$ is ergodic on the $3$-adic units. A stopping rule based on the size of the walk places its endpoint in the octave $[X,2X)$ without changing the coefficient.
+
+Lower bounds on $\Theta_\infty$ come from two sources. A window policy chooses the step from the last $W$ ternary digits; under Haar measure these digits form an exact Markov chain, and a supersolution of the average-reward equation on its $2\cdot3^{W-1}$ states gives an Azuma bound for the odd-step count (Section~\ref{sec:window}). Alternatively, if a law on infinite gap sequences has an absolutely continuous image in $\Z_3$ and charges a corridor of slope $\theta$, the corridor set has positive Haar measure and the zero-one law gives $\Theta_\infty\ge\theta$ (Section~\ref{sec:ac}).
+
+\subsection{Organization}
+Section~\ref{sec:inputs} states the two arithmetic inputs and derives the supply of roots. Section~\ref{sec:tree} sets up the inverse tree, Section~\ref{sec:transfer} proves the transfer theorem, and Section~\ref{sec:speed} proves the zero-one law and the upper bound $\theta^*$. Sections~\ref{sec:window} and~\ref{sec:ac} prove Theorems~\ref{thm:A} and~\ref{thm:B}, Section~\ref{sec:lean} describes Theorem~\ref{thm:C}, and Section~\ref{sec:limits} records the limits of this and neighbouring methods. Appendix~\ref{app:cert} describes the certificate and its verification. A summary of dependencies and assurance precedes the references.
+
+\section{Arithmetic inputs and the supply of roots}\label{sec:inputs}
+For a set $A$ of positive integers, $\dens(A)=\lim_{X\to\infty}X^{-1}\#(A\cap[1,X])$ when the limit exists. If $\dens(A)=\alpha$, then $\#(A\cap[Y,2Y))=\alpha Y+o(Y)$ as $Y\to\infty$ through the reals.
+
+\begin{inputthm}[Gaussian law on the basin {\cite[Theorem~1.1, Corollary~1.2]{L}}]\label{in:gauss}
+$B$ has a natural density $h>0$, and $\dens\{n\in B:\tau(n)\ge\mu\log n\}=h/2$.
+\end{inputthm}
+\emph{Status.} Proved in \cite{L} from three inputs, which have Lean proofs in Mazur's public source package \cite{MazurPos}; positivity of $h$ is Mazur's theorem. The Gaussian law and the exact-threshold density are also kernel-checked in the author's Lean development (\nolinkurl{Collatz.GaussianSourceToShell.gaussianClockLaw_excluding_one}, \nolinkurl{Collatz.GaussianSourceToShell.exactThresholdDensity}).
+
+Let $C(n)=n/2$ for even $n$ and $C(n)=3n+1$ for odd $n$ be the ordinary Collatz map. The shortcut orbit of $n$ is its ordinary orbit with the values $3u+1$, $u$ odd, removed; these are at least $4$, so $n$ reaches $1$ under $T$ iff it does under $C$, and $B$ is also the ordinary basin of $1$.
+
+\begin{inputthm}[Coalescence of consecutive integers {\cite{Gao,Duran,GaoDensity}}]\label{in:gao}
+For $t\ge1$ let $\bar d_t$ be $2^{-t}$ times the number of $1\le n<2^t-1$ for which, at some ordinary time $m\le t$, $C^m(n)=C^m(n+1)$, the two orbits have made equal numbers of halvings, and neither has visited $1$. Then $\bar d_t\to1$ as $t\to\infty$.
+\end{inputthm}
+\emph{Status.} This is Gao's conjecture \cite{Gao}. Said Duran \cite{Duran} first made a proof public (Zenodo, version~1, 27 September 2026), in a development formalized in Lean~4 whose build we have not repeated. We use the author's proof \cite[Theorem~3.1]{GaoDensity}, which gives $1-\bar d_t=O(t^{-1/2})$ from the uniform pair absorption theorem, its exact residue law and its clock realization, proved in writing in \cite[Theorem~1.5 and Lemmas~2.1--2.2]{Sync}; the limit $\bar d_t\to1$ is kernel-checked in the author's Lean development (\nolinkurl{Collatz.GaoCoalescence.dyadicProportion_tendsto_one}). We know of no refereed proof. This is Gao's original ordinary-clock form; the companion paper \cite[\S2]{BM} states the input in the shortcut form $c_t$, the proportion of residues $0\le r<2^t$ with $T^t(r)=T^t(r+1)$ and equal numbers of odd terms among the first $t$, and shows $c_t\ge\bar d_t$. Only the consequence that $C^m(n)=C^m(n+1)$ for some $m$, for a set of $n$ of density one, is used.
+
+\begin{lemma}[Residue flatness of the basin]\label{lem:flat}
+For every $q\ge1$ and every integer $r$, $\dens\bigl(B\cap(r+q\Z)\bigr)=h/q$.
+\end{lemma}
+
+\begin{proof}
+Let $D$ be the set of $n\ge1$ with $C^m(n)=C^m(n+1)$ for some $m\ge0$. For $2^{t-1}\le y<2^t$, Input~\ref{in:gao} gives $\#([1,y]\setminus D)\le\#([1,2^t)\setminus D)\le(1-\bar d_t)2^t+2\le2(1-\bar d_t)y+2$, so $\dens(D)=1$.
+
+If $C^m(n)=C^m(n+1)$, then $n\in B$ iff $C^m(n)\in B$ iff $n+1\in B$, because $B$ is the ordinary basin of $1$ and $C$ maps $\{1,2,4\}$ into itself. So the set $E$ of $n$ with exactly one of $n,n+1$ in $B$ is disjoint from $D$ and has density zero. For $y\ge1$, the integers in $[1,y]$ split into at most $1+\#(E\cap[1,y))$ maximal runs of consecutive integers on which membership in $B$ is constant. A run of length $\ell$ contains $\ell/q+\vartheta$ integers $\equiv r\pmod q$, with $|\vartheta|\le1$. Summing over the runs contained in $B$,
+\[
+ \Bigl|\#\bigl(B\cap(r+q\Z)\cap[1,y]\bigr)-\tfrac1q\#\bigl(B\cap[1,y]\bigr)\Bigr|\le1+\#(E\cap[1,y))=o(y).
+\]
+Divide by $y$ and use Input~\ref{in:gauss}.
+\end{proof}
+
+Residue flatness also holds for every set $A$ with $n\in A\iff T(n)\in A$ for all large $n$; that general form, which needs an additional argument for orbits that pass below the invariance threshold before merging, is kernel-checked in the author's development as \nolinkurl{Collatz.FlatProfile.eventually_residue_flat}. Only the case $A=B$ proved above is used.
+
+\begin{lemma}[Roots]\label{lem:roots}
+Put $\kappa=h/12$. For all sufficiently large real $Y$,
+\[
+ \#\{x\in[Y,2Y):\ 3\nmid x,\ x\in B,\ \tau(x)\ge\mu\log x\}\ge\kappa Y.
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:flat} with $q=3$ and $r=1,2$, the set $B\cap\{3\nmid x\}$ has density $2h/3$. By Input~\ref{in:gauss}, $\{x\in B:\tau(x)<\mu\log x\}$ has density $h-h/2=h/2$. The set in question contains the first set minus the second, so its count in $[Y,2Y)$ is at least $(2h/3-h/2)Y-o(Y)=(h/6)Y-o(Y)\ge(h/12)Y$ for large $Y$.
+\end{proof}
+
+\section{The inverse tree}\label{sec:tree}
+For an integer or $3$-adic integer $y$ put $\sE(y)=2y$, and $\sO(y)=(2y-1)/3$ when $y\equiv2\pmod3$.
+
+\begin{lemma}[Inverse steps]\label{lem:inverse}
+\leavevmode
+\begin{enumerate}
+\item If $y\ge1$ is an integer, then $\sE(y)$ is a positive integer with $T(\sE(y))=y$. If moreover $y\equiv2\pmod3$, then $\sO(y)$ is a positive odd integer with $T(\sO(y))=y$, and $\sO(y)<y$.
+\item If $3\nmid y$, then $3\nmid\sE(y)$. If $y\equiv2$ or $8\pmod9$, then $3\nmid\sO(y)$.
+\item Let $y_0=x$ and $y_{t+1}\in\{\sE(y_t),\sO(y_t)\}$ for $t<j$, each $\sO$ applied only where defined. Then $T^j(y_j)=x$, and if $o$ of the $j$ steps are $\sO$-steps, then $y_j=(2^jx-C)/3^o$ for an integer $C\ge0$ depending only on the sequence of steps. In particular $y_j\le2^jx/3^o$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $2y-1$ is odd, so $\sO(y)$ is odd and $T(\sO(y))=(3\sO(y)+1)/2=y$; it is positive since $y\ge2$, and $(2y-1)/3<y$. (b) $y=2+9u$ gives $\sO(y)=1+6u$, and $y=8+9u$ gives $5+6u$. (c) $T^j(y_j)=x$ follows from (a). For the formula, an $\sE$-step replaces $C$ by $2C$, and an $\sO$-step replaces $C$ by $2C+3^o$ and $o$ by $o+1$.
+\end{proof}
+
+\subsection{Words and classes}
+A finite or infinite word $w$ over $\{\sE,\sO\}$ is \emph{admissible} for $y\in\Z_3$ if, iterating from $z_0=y$, every letter $\sO$ is applied to a node $z\equiv2\pmod3$; an infinite word is admissible if all its finite prefixes are. Write $N_j(w)$ for the number of letters $\sO$ among the first $j$ letters of $w$. A word with $m$ letters $\sO$ that ends in $\sO$ is encoded by its \emph{gap sequence} $d=(d_1,\ldots,d_m)\in\N_{\ge1}^m$, meaning the word $\sE^{d_1-1}\sO\,\sE^{d_2-1}\sO\cdots\sE^{d_m-1}\sO$; put $l_r(d)=d_1+\cdots+d_r$, the position of the $r$-th letter $\sO$. Infinite gap sequences $d\in\N_{\ge1}^{\N}$ encode the infinite words with infinitely many letters $\sO$.
+
+\begin{lemma}[Classes]\label{lem:classes}
+Put $\rho_0=0\in\Z/1\Z$ and, for $d=(d_1,\ldots,d_k)$, $\rho_k(d)=2^{-d_1}\bigl(1+3\rho_{k-1}(d_2,\ldots,d_k)\bigr)\in\Z/3^k\Z$, so that $\rho_k(d)\equiv\sum_{j=1}^k3^{j-1}2^{-l_j(d)}\pmod{3^k}$. Then $y\in\Z_3$ admits the gap sequence $d$ if and only if $y\equiv\rho_k(d)\pmod{3^k}$. Consequently:
+\begin{enumerate}
+\item admissibility of a finite word with $o$ letters $\sO$ depends only on $y\bmod 3^o$, and holds on exactly one class modulo $3^o$;
+\item a word of length $n$ is admissible for $y$ or not according to $y\bmod3^n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+After $d_1-1$ letters $\sE$ the node is $2^{d_1-1}y$, so $y$ admits $(d_1,d_2,\ldots)$ iff $2^{d_1}y\equiv1\pmod3$ and $z=(2^{d_1}y-1)/3$ admits $(d_2,\ldots)$. By induction the second condition is $z\equiv\rho_{k-1}\pmod{3^{k-1}}$, that is $y\equiv2^{-d_1}(1+3\rho_{k-1})\pmod{3^k}$, and it implies the first. For (a), a word is admissible iff its prefix ending at its last letter $\sO$ is admissible, since $\sE$ always applies. (b) follows from (a) since $o\le n$.
+\end{proof}
+
+For an infinite gap sequence $d$ the series $\rho(d)=\sum_{j\ge1}3^{j-1}2^{-l_j(d)}$ converges in $\Z_3$, $\rho(d)\equiv\rho_k(d_1,\ldots,d_k)\pmod{3^k}$ for every $k$, and $\rho$ is continuous for the product topology. By Lemma~\ref{lem:classes}, $\rho(d)$ admits every finite prefix of $d$, hence the infinite word encoded by $d$; and $\rho(d)\equiv2^{-d_1}\pmod3$ is a unit.
+
+Let $\Haar$ be Haar measure on $\Z_3$ of total mass $1$, and $\Pp$ normalized Haar measure on the unit group $\Z_3^\times$, so that $\Pp=\frac32\Haar$ on Borel subsets of $\Z_3^\times$. Every finite word admissible on a class modulo $3^o$ (Lemma~\ref{lem:classes}(a)) is admissible on a set of $\Pp$-measure at most $\frac32\,3^{-o}$.
+
+\begin{definition}[Corridor sets and the speed]\label{def:speed}
+For $0<\theta<1$, $K\ge0$ and an integer $k_0\ge1$ let
+\begin{align*}
+ \Gamma(\theta,K)&=\{y\in\Z_3^\times:\ \text{some infinite admissible $w$ has $N_j(w)\ge\theta j-K$ for all $j\ge1$}\},\\
+ \cH(\theta,k_0)&=\{y\in\Z_3^\times:\ \text{some infinite admissible $w$ has $N_j(w)\ge\theta j$ for all $j\ge k_0$}\},
+\end{align*}
+and let $\Theta(y)=\sup\{\liminf_jN_j(w)/j:\ w\text{ infinite and admissible for }y\}$. The word $\sE\sE\sE\cdots$ is always admissible, so $0\le\Theta\le1$. We say that \emph{$(\mathrm H_\theta)$ holds} if $\Pp(\cH(\theta,k_0))\to1$ as $k_0\to\infty$.
+\end{definition}
+
+\begin{lemma}[K\"onig]\label{lem:konig}
+Let $\mathcal C$ be a set of finite words closed under taking prefixes, and let $A_n$ be the set of $y\in\Z_3^\times$ admitting a word of $\mathcal C$ of length $n$. Each $A_n$ is a finite union of classes modulo $3^n$, $A_{n+1}\subset A_n$, and the set of $y$ admitting an infinite word all of whose prefixes lie in $\mathcal C$ equals $\bigcap_nA_n$. In particular $\Gamma(\theta,K)$ and $\cH(\theta,k_0)$ are closed, and $\Pp(\Gamma(\theta,K))=\lim_n\Pp(A_n)$ for the corresponding $A_n$.
+\end{lemma}
+
+\begin{proof}
+The first two assertions follow from Lemma~\ref{lem:classes}(b) and truncation. If $y\in\bigcap_nA_n$, the words of $\mathcal C$ admissible for $y$ form a prefix-closed subtree of the binary tree with words of every length; by K\"onig's lemma it has an infinite branch, which is admissible for $y$ with all prefixes in $\mathcal C$. The constraints $N_j\ge\theta j-K$ for $j\le|w|$, and $N_j\ge\theta j$ for $k_0\le j\le|w|$, are prefix-closed.
+\end{proof}
+
+\section{The transfer theorem}\label{sec:transfer}
+For $\frac12<\theta<\log_32$ and $\lambda>0$ put
+\[
+ R(\theta,\lambda)=\frac{\lambda+\mu}{1+\lambda a_\theta},\qquad e(\theta,\lambda)=\frac1{1+\lambda a_\theta}.
+\]
+
+\begin{theorem}[Transfer]\label{thm:transfer}
+Let $\frac12<\theta<\log_32$ and assume $(\mathrm H_\theta)$. Let $0<\lambda<1/(\theta\log3)$ and $\varepsilon>0$. Then for all sufficiently large real $X$,
+\[
+ \#\bigl\{n\in[X,2X):\ n\in B,\ \tau(n)\ge(R(\theta,\lambda)-\varepsilon)\log n\bigr\}\ge X^{e(\theta,\lambda)-\varepsilon}.
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Parameters.} Let $X$ be large, and define a real $Y$ and integers $m,k_1,k_0$ by
+\begin{gather*}
+ \log Y=\frac{\log X}{1+\lambda a_\theta},\qquad \Lambda=\log X-\log Y=\lambda a_\theta\log Y,\\
+ m=\lceil\theta\lambda\log Y\rceil,\qquad k_1=\lceil m/\theta\rceil,\qquad k_0=\lceil\sqrt{\log Y}\,\rceil.
+\end{gather*}
+Since $\theta\lambda\log3<1$, there is $\varepsilon'>0$ with $3^m\le Y^{1-\varepsilon'}$ for large $Y$. By construction $m\,a_\theta/\theta\ge\Lambda$ and $\theta k_1\ge m$. For large $Y$ also $k_1\ge k_0$, $(\Lambda-\log2)/\log2\ge k_0$, and $2Y<X$.
+
+\emph{Good classes.} Let $G$ be the set of unit classes $a\bmod3^m$ for which some gap sequence $d$ of length $m$ satisfies: $d$ is admissible for $a$; $l_m(d)\le k_1$; and the word encoded by $d$ has $N_j\ge\theta j$ for every $j$ with $k_0\le j<l_m(d)$. By Lemma~\ref{lem:classes}, this depends only on $a\bmod3^m$. For each class in $G$ fix one such $d$.
+
+\emph{Bad measure.} Let $y\in\cH(\theta,k_0)$, witnessed by an infinite admissible word $p$. Since $k_1\ge k_0$, $N_{k_1}(p)\ge\theta k_1\ge m$, so the $m$-th letter $\sO$ of $p$ occurs at a position $\le k_1$. Truncating $p$ after it gives a gap sequence $d$ of length $m$ that is admissible for $y$, has $l_m(d)\le k_1$, and has $N_j\ge\theta j$ for $k_0\le j<l_m(d)$. So $y\bmod3^m\in G$, and the proportion $\beta$ of unit classes modulo $3^m$ outside $G$ satisfies $\beta\le1-\Pp(\cH(\theta,k_0))$, which tends to $0$ as $X\to\infty$ by $(\mathrm H_\theta)$.
+
+\emph{Roots.} Let $S$ be the set of integers $x\in[Y,2Y)$ with $3\nmid x$, $x\in B$, $\tau(x)\ge\mu\log x$ and $x\bmod 3^m\in G$. The $\beta\cdot\frac23 3^m$ bad unit classes contain at most $Y/3^m+1$ integers of $[Y,2Y)$ each, so by Lemma~\ref{lem:roots}
+\[
+ \#S\ge\kappa Y-\beta Y-3^m\ge\tfrac\kappa2Y
+\]
+for large $X$. No equidistribution of $B$ modulo $3^m$ is used.
+
+\emph{The stopped start.} For $x\in S$ let $d$ be the gap sequence fixed for $x\bmod3^m$, let $y_0=x$, and let $y_1,y_2,\ldots,y_{\tau_m}$ be the nodes along the word encoded by $d$, where $\tau_m=l_m(d)\le k_1$. By Lemma~\ref{lem:classes} the word is admissible for $x$, and by Lemma~\ref{lem:inverse}(a) every $y_t$ is a positive integer. Define a step count $J$ and an integer $n$:
+\begin{itemize}
+\item[(A)] if $y_t\ge X$ for some $t<\tau_m$, let $J$ be the least such $t$ and $n=y_J$;
+\item[(B)] otherwise let $u\ge0$ be least with $2^uy_{\tau_m}\ge X$, and put $J=\tau_m+u$ and $n=2^uy_{\tau_m}$.
+\end{itemize}
+In case (A), $y_0=x<2Y<X$ gives $J\ge1$ and $y_{J-1}<X\le y_J$; an $\sO$-step decreases the value, so the step into $y_J$ is an $\sE$-step and $n=2y_{J-1}<2X$. In case (B), $y_{\tau_m}<y_{\tau_m-1}<X$ because the last letter is $\sO$, so $u\ge1$ and $n=2\cdot2^{u-1}y_{\tau_m}<2X$. In both cases $n\in[X,2X)$, and $n$ arises from $x$ by $J$ inverse steps, the last $u$ of them $\sE$-steps in case (B).
+
+\emph{Membership and clock.} By Lemma~\ref{lem:inverse}(c), $T^J(n)=x$. If $T^i(n)=1$ for some $i<J$, then $T^J(n)\in\{1,2\}$, contradicting $x\ge Y>2$. So $n\in B$ and
+\[
+ \tau(n)=J+\tau(x)\ge J+\mu\log Y.
+\]
+
+\emph{The step count.} Let $o$ be the number of $\sO$-steps among the $J$ steps: $o=N_J$ of the word in case (A), and $o=m$ in case (B). Put $\Lambda_x=\log X-\log x\in(\Lambda-\log2,\Lambda]$. Lemma~\ref{lem:inverse}(c) gives $X\le n\le2^Jx/3^o$, that is
+\begin{equation}\label{eq:steps}
+ J\log2\ge\Lambda_x+o\log3.
+\end{equation}
+In case (A), \eqref{eq:steps} with $o\ge0$ gives $J>(\Lambda-\log2)/\log2\ge k_0$, and $J<\tau_m$; since $x\bmod 3^m\in G$, $o=N_J\ge\theta J$, and \eqref{eq:steps} gives $Ja_\theta\ge\Lambda_x$. In case (B), $o=m\ge\theta\Lambda/a_\theta\ge\theta\Lambda_x/a_\theta$, and \eqref{eq:steps} gives
+\[
+ J\ge\frac{\Lambda_x+m\log3}{\log2}\ge\frac{\Lambda_x}{\log2}\Bigl(1+\frac{\theta\log3}{a_\theta}\Bigr)=\frac{\Lambda_x}{a_\theta}.
+\]
+In both cases $J\ge\Lambda_x/a_\theta>(\Lambda-\log2)/a_\theta=\lambda\log Y-(\log2)/a_\theta$.
+
+\emph{The ratio.} Hence $\tau(n)\ge(\lambda+\mu)\log Y-(\log2)/a_\theta$, while $\log n<\log(2X)=(1+\lambda a_\theta)\log Y+\log2$. So $\tau(n)/\log n\ge R(\theta,\lambda)-o(1)\ge R(\theta,\lambda)-\varepsilon$ for large $X$.
+
+\emph{Counting.} In case (A), $J<\tau_m\le k_1$; in case (B), $2^u\le2^uy_{\tau_m}<2X$, so $J<k_1+\log_2(2X)$. Thus $J\le J_{\max}=k_1+\log_2(2X)=O(\log X)$. A given $n$ determines $x=T^J(n)$ for each value of $J$, so it arises from at most $J_{\max}+1$ roots. The number of distinct $n$ obtained is at least
+\[
+ \frac{(\kappa/2)Y}{J_{\max}+1}=\frac{X^{1/(1+\lambda a_\theta)}}{O(\log X)}\ge X^{e(\theta,\lambda)-\varepsilon}
+\]
+for large $X$.
+\end{proof}
+
+Only the upper bound in Lemma~\ref{lem:inverse}(c) is used, and no upper bound on the frequency of $\sO$-steps. The stopping rule costs nothing: by \eqref{eq:steps} the step count increases with the number of $\sO$-steps used, and a path that has used all $m$ of them before reaching the octave already has the step count that the constraint $\Lambda\le m a_\theta/\theta$ requires.
+
+\begin{corollary}[Coefficients and counts]\label{cor:coeff}
+Let $\frac12<\theta_1<\log_32$, and assume that $(\mathrm H_\theta)$ holds for every $\theta\in(\frac12,\theta_1)$.
+\begin{enumerate}
+\item For every $c<c(\theta_1)$ there are $e>0$ and $X_0$ such that every octave $[X,2X)$ with $X\ge X_0$ contains at least $X^e$ integers $n\in B$ with $\tau(n)\ge c\log n$; for $c$ close to $c(\theta_1)$, $e$ can be taken close to $\theta_1L$.
+\item For $\mu<c<c(\theta_1)$ and $\varepsilon>0$, every sufficiently large octave contains at least $X^{\delta(c)-\varepsilon}$ such integers, where $\delta(c)=(1-c\,a)/(1-\mu a)$ and $a=a_{\theta_1}$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For $\theta>\frac12$ we have $\mu a_\theta<1$, so $\partial_\lambda R(\theta,\lambda)=(1-\mu a_\theta)/(1+\lambda a_\theta)^2>0$; and as $\lambda\uparrow1/(\theta\log3)$, using $\theta\log3+a_\theta=\log2$,
+\[
+ R(\theta,\lambda)\to\frac{1/(\theta\log3)+\mu}{1+a_\theta/(\theta\log3)}=c(\theta),\qquad e(\theta,\lambda)\to\frac{\theta\log3}{\log2}=\theta L.
+\]
+(a) It suffices to treat $\mu<c<c(\theta_1)$, since a larger coefficient gives a smaller set. Choose $\theta<\theta_1$ with $c(\theta)>c$, then $\lambda<1/(\theta\log3)$ with $R(\theta,\lambda)>c$, then $\varepsilon<\min(R(\theta,\lambda)-c,\,e(\theta,\lambda))$, and apply Theorem~\ref{thm:transfer}; $e=e(\theta,\lambda)-\varepsilon$. As $c\uparrow c(\theta_1)$ these choices force $\theta\uparrow\theta_1$ and $\lambda\uparrow1/(\theta\log3)$, and $e$ can be taken close to $\theta_1L$.
+
+(b) Fix $\theta<\theta_1$ with $c<c(\theta)$, and let $\lambda$ decrease to $\lambda_c=(c-\mu)/(1-c\,a_\theta)$, the solution of $R(\theta,\lambda_c)=c$, which lies in $(0,1/(\theta\log3))$ by monotonicity. Then $e(\theta,\lambda)\to(1-c\,a_\theta)/(1-\mu a_\theta)$. This exponent increases with $\theta$ because $\partial_a(1-ca)/(1-\mu a)=(\mu-c)/(1-\mu a)^2<0$, and it tends to $\delta(c)$ as $\theta\to\theta_1$. Given $\varepsilon$, choose $\theta$ and then $\lambda>\lambda_c$ so that $e(\theta,\lambda)>\delta(c)-\varepsilon/2$ and $R(\theta,\lambda)>c$, and apply Theorem~\ref{thm:transfer} with tolerance $\min(\varepsilon/2,R(\theta,\lambda)-c)$.
+\end{proof}
+
+The constants are not effective: $X_0$ depends on the rate in the natural densities of Inputs~\ref{in:gauss} and~\ref{in:gao}, which have none, and on the rate in $(\mathrm H_\theta)$. No statement is made at the endpoint $c(\theta_1)$, and no uniformity of $X_0$ as $c\to c(\theta_1)$.
+
+\section{The speed of the inverse tree}\label{sec:speed}
+\begin{lemma}\label{lem:measurable}
+For $0<\theta\le1$, $\{\Theta\ge\theta\}=\bigcap_{\theta'\in\mathbb Q\cap(0,\theta)}\bigcup_{K\in\N}\Gamma(\theta',K)$. In particular $\Theta$ is Borel.
+\end{lemma}
+
+\begin{proof}
+If $\Theta(y)\ge\theta>\theta'$, some infinite admissible $w$ has $\liminf N_j(w)/j>\theta'$, so $N_j(w)\ge\theta'j$ for $j\ge j_0$ and $N_j(w)\ge\theta'j-K$ for all $j$ once $K\ge\theta'j_0$. Conversely, a witness for $y\in\Gamma(\theta',K)$ gives $\Theta(y)\ge\theta'$. The sets $\Gamma(\theta',K)$ are closed by Lemma~\ref{lem:konig}.
+\end{proof}
+
+\begin{theorem}[Zero-one law]\label{thm:zeroone}
+There is a constant $\Theta_\infty\in[0,1]$ with $\Theta(y)=\Theta_\infty$ for $\Pp$-almost every $y$.
+\end{theorem}
+
+\begin{proof}
+If $w$ is infinite and admissible for $2y$, then $\sE w$ is admissible for $y$ and $N_j(\sE w)=N_{j-1}(w)$, so $\Theta(y)\ge\Theta(2y)$. The map $S(y)=2y$ is a measure-preserving homeomorphism of $\Z_3^\times$, since $2$ is a unit. As $\Theta$ is bounded and Borel, $\int(\Theta-\Theta\circ S)\,d\Pp=0$ with a nonnegative integrand, so $\Theta=\Theta\circ S$ almost everywhere.
+
+$S$ is ergodic. Every continuous character $\chi$ of the compact group $\Z_3^\times$ has open kernel, so it factors through $(\Z/3^k\Z)^\times$ for some $k$. The element $2$ has order $6=\varphi(9)$ modulo $9$, so it is a primitive root modulo $9$ and hence modulo every $3^k$; thus $\chi(2)\ne1$ for every nontrivial $\chi$. If $f\in L^2(\Pp)$ satisfies $f\circ S=f$, its Fourier coefficients satisfy $\widehat f(\chi)=\widehat{f\circ S}(\chi)=\chi(2)\widehat f(\chi)$, so $\widehat f(\chi)=0$ for $\chi\ne1$, and $f$ is constant almost everywhere. Apply this to $f=\Theta$.
+\end{proof}
+
+\begin{proposition}[Amplification]\label{prop:amplify}
+Let $0<\theta<1$.
+\begin{enumerate}
+\item If $\Pp(\Gamma(\theta,K))>0$ for some $K\ge0$, then $\Theta_\infty\ge\theta$.
+\item If $\theta<\Theta_\infty$, then $(\mathrm H_\theta)$ holds.
+\item If $(\mathrm H_\theta)$ holds, then $\Theta_\infty\ge\theta$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Every $y\in\Gamma(\theta,K)$ has $\Theta(y)\ge\theta$; this set has positive measure, and $\Theta=\Theta_\infty$ almost everywhere. (b) For almost every $y$, $\Theta(y)=\Theta_\infty>\theta$, so some infinite admissible word has $\liminf N_j/j>\theta$ and $y\in\cH(\theta,j_0)$ for some $j_0=j_0(y)$. The closed sets $\cH(\theta,k_0)$ increase with $k_0$ and their union has full measure. (c) $\cH(\theta,k_0)\subset\Gamma(\theta,\theta k_0)$, so $(\mathrm H_\theta)$ gives $\Pp(\Gamma(\theta,\theta k_0))>0$ for some $k_0$; apply (a).
+\end{proof}
+
+No independence between sibling subtrees is needed: a positive-probability corridor already gives the almost-sure speed, through ergodicity of $y\mapsto2y$.
+
+\begin{proposition}[First-moment ceiling]\label{prop:ceiling}
+$\Theta_\infty\le\theta^*$, where $\theta^*=0.6090897679\ldots$ is the unique root in $(\frac14,1)$ of $H(\theta)=\theta\log3$, with $H(x)=-x\log x-(1-x)\log(1-x)$.
+\end{proposition}
+
+\begin{proof}
+The function $x\mapsto H(x)-x\log3$ has derivative $\log\frac{1-x}x-\log3<0$ for $x>\frac14$; it is positive at $\frac12$ and negative at $1$, so $\theta^*$ is well defined, lies in $(\frac12,1)$, and $H(p)-p\log3<0$ for $p\in(\theta^*,1)$. Fix such $p$. A word of length $k$ with $m$ letters $\sO$ is admissible on a set of $\Pp$-measure at most $\frac323^{-m}$ (Lemma~\ref{lem:classes}(a)), and there are $\binom km\le e^{kH(m/k)}$ such words. So the expected number of admissible words of length $k$ with at least $pk$ letters $\sO$ is at most
+\[
+ \tfrac32\sum_{m\ge pk}\binom km3^{-m}\le\tfrac32(k+1)\,e^{k(H(p)-p\log3)},
+\]
+which is summable in $k$. By the Borel--Cantelli lemma, almost surely no admissible word of length $k$ has $pk$ or more letters $\sO$, for all large $k$; then every infinite admissible word has $N_k<pk$ eventually, and $\Theta\le p$.
+\end{proof}
+
+\begin{corollary}\label{cor:Hexact}
+$(\mathrm H_\theta)$ holds for every $\theta<\Theta_\infty$ and fails for every $\theta>\Theta_\infty$. In particular $(\mathrm H_\theta)$ fails for $\theta>\theta^*$.
+\end{corollary}
+
+\begin{proof}
+Proposition~\ref{prop:amplify}(b),(c) and Proposition~\ref{prop:ceiling}.
+\end{proof}
+
+\section{Window certificates and Theorem~\ref{thm:A}}\label{sec:window}
+Fix $W\ge2$ and let $U_W$ be the set of $2\cdot3^{W-1}$ unit residues modulo $3^W$. A \emph{window policy} is a map $\pi:U_W\to\{\sE,\sO\}$ with $\pi(s)=\sO$ only if $s\equiv2$ or $8\pmod9$. For $a\in\Z_3^\times$ its \emph{$\pi$-path} is $y_0=a$, $y_{t+1}=\pi(y_t\bmod3^W)(y_t)$. By Lemma~\ref{lem:inverse}(b) every $y_t$ is a unit, so the $\pi$-path is an infinite word admissible for $a$. Write $s_t=y_t\bmod3^W$ and $N_t(a)$ for the number of $\sO$-steps among the first $t$ steps.
+
+\begin{lemma}[Exact Markov property]\label{lem:markov}
+Under $\Pp$, $(s_t)_{t\ge0}$ is a time-homogeneous Markov chain on $U_W$ with uniform initial law and kernel $P_\pi$: if $\pi(s)=\sE$, then $s\mapsto2s\bmod3^W$ with probability one; if $\pi(s)=\sO$, then $s\mapsto b+j3^{W-1}$ with probability $\frac13$ for each $j\in\{0,1,2\}$, where $b=\frac{2s-1}3\bmod3^{W-1}$. All successors are units.
+\end{lemma}
+
+\begin{proof}
+We show by induction on $t$ that for every history $\mathbf h=(s_0,\ldots,s_t)$ of positive probability, with $o$ steps $\sO$, the set $A(\mathbf h)$ of $a$ with that history is a finite union of classes modulo $3^{W+o}$, on each of which $a\mapsto y_t$ is an affine bijection onto $s_t+3^W\Z_3$ that multiplies $\Haar$ by $3^o$. For $t=0$ this is clear. An $\sE$-step maps $s_t+3^W\Z_3$ bijectively onto $2s_t+3^W\Z_3$. An $\sO$-step maps $s_t+3^W\Z_3$ bijectively onto $\frac{2s_t-1}3+3^{W-1}\Z_3$, multiplying $\Haar$ by $3$; this image is the disjoint union of the three classes $b+j3^{W-1}+3^W\Z_3$, whose preimages are three classes modulo $3^{W+o+1}$ in each class of $A(\mathbf h)$, each of one third of its mass. Hence, conditionally on the history, $y_t$ is Haar-distributed on $s_t+3^W\Z_3$, and $s_{t+1}$ has law $P_\pi(s_t,\cdot)$. For $s\equiv2,8\pmod9$ the residue $b$ is $\equiv1$ or $2\pmod3$, so all three lifts are units.
+\end{proof}
+
+\begin{lemma}[Drift certificate]\label{lem:drift}
+Let $r(s)=1$ if $\pi(s)=\sO$ and $r(s)=0$ otherwise. Suppose that $V:U_W\to\R$ and a real $\theta$ satisfy
+\begin{equation}\label{eq:drift}
+ r(s)-\theta+(P_\pi V)(s)-V(s)\ge0\qquad\text{for every }s\in U_W,
+\end{equation}
+and let $\Delta=\max V-\min V$. If $\Delta=0$, then $N_k(a)\ge\theta k$ for every $a$ and every $k$. If $\Delta>0$, then for all $k\ge1$ and $\eta>0$ with $\eta k>\Delta$,
+\[
+ \Pp\{a\in\Z_3^\times:\ N_k(a)<(\theta-\eta)k\}\le\exp\Bigl(-\frac{2(\eta k-\Delta)^2}{k\Delta^2}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Summing \eqref{eq:drift} along the chain gives $N_k-\theta k\ge V(s_0)-V(s_k)+\sum_{t<k}D_t\ge-\Delta+\sum_{t<k}D_t$, where $D_t=V(s_{t+1})-(P_\pi V)(s_t)$. If $\Delta=0$, then $V$ is constant, every $D_t$ vanishes, and $N_k\ge\theta k$. Let $\Delta>0$. By Lemma~\ref{lem:markov}, $(D_t)$ is a martingale difference sequence for the natural filtration of the chain, and $D_t$ lies in the interval $[\min V-(P_\pi V)(s_t),\max V-(P_\pi V)(s_t)]$ of length $\Delta$, determined by the past. The Azuma--Hoeffding inequality \cite{Azuma,Hoeffding} gives $\Pp(\sum_{t<k}D_t\le-\lambda)\le\exp(-2\lambda^2/(k\Delta^2))$; take $\lambda=\eta k-\Delta$.
+\end{proof}
+
+\begin{proposition}[From a certificate to $(\mathrm H_\theta)$]\label{prop:certH}
+If \eqref{eq:drift} holds at $\theta_c$ for some window policy, then $(\mathrm H_\theta)$ holds for every $\theta<\theta_c$, and $\Theta_\infty\ge\theta_c$.
+\end{proposition}
+
+\begin{proof}
+Let $\eta=\theta_c-\theta>0$. If the $\pi$-path of $y$ has $N_j\ge\theta j$ for all $j\ge k_0$, then $y\in\cH(\theta,k_0)$. If $\Delta=0$, Lemma~\ref{lem:drift} gives this for every $y$ and $k_0$. Let $\Delta>0$. For $j\ge2\Delta/\eta$ we have $\eta j-\Delta\ge\eta j/2$, so Lemma~\ref{lem:drift} gives $\Pp(N_j<\theta j)\le\exp(-\eta^2j/(2\Delta^2))$, and for $k_0\ge2\Delta/\eta$
+\[
+ 1-\Pp(\cH(\theta,k_0))\le\sum_{j\ge k_0}e^{-\eta^2j/(2\Delta^2)}\longrightarrow0\qquad(k_0\to\infty).
+\]
+So $(\mathrm H_\theta)$ holds, and $\Theta_\infty\ge\theta$ by Proposition~\ref{prop:amplify}(c). Let $\theta\uparrow\theta_c$.
+\end{proof}
+
+This route to Theorem~\ref{thm:A} does not use the zero-one law. Given a certificate, one can also run the proof of Theorem~\ref{thm:transfer} with the $\pi$-path itself, using the union bound above in place of $(\mathrm H_\theta)$.
+
+\begin{proposition}[The $W=16$ certificate]\label{prop:W16}
+For $W=16$ there are a window policy $\pi_{16}$ and an integer-valued function $V_{16}$ on $U_{16}$ such that \eqref{eq:drift} holds with $V=V_{16}/10^6$ and
+\[
+ \theta=\theta_{16}=\frac{561240}{10^6},\qquad \Delta=\frac{2112431}{200000}=10.562155.
+\]
+\end{proposition}
+
+\emph{Assurance.} The certificate is a finite object: one bit per residue modulo $3^{16}$ for the policy and one $32$-bit integer per residue for $V_{16}$. Inequality \eqref{eq:drift}, multiplied by $3\cdot10^{12}$, is an integer inequality at each of the $28{,}697{,}814$ unit states, and it has been checked in exact integer arithmetic by three implementations, two in $64$-bit NumPy arithmetic and one in Python integers, on two hosts and operating systems; the minimum scaled slack is $59{,}000{,}000\ge0$ in each check. Appendix~\ref{app:cert} gives the construction, the checks and the file digests.
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+By Propositions~\ref{prop:W16} and~\ref{prop:certH}, $(\mathrm H_\theta)$ holds for every $\theta<\theta_{16}$. Apply Corollary~\ref{cor:coeff} with $\theta_1=\theta_{16}$. The numerical values of $c_{16}$, $a_{16}$, $\theta_{16}L$ and $\delta_{16}$ are evaluations of the closed forms.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+(a) is Theorem~\ref{thm:zeroone}, Propositions~\ref{prop:certH} and~\ref{prop:W16}, and Proposition~\ref{prop:ceiling}. (b) If $\Theta_\infty\le\frac12$, then every $c<c(\Theta_\infty)$ is below $\mu$, and Input~\ref{in:gauss} gives at least $(h/2-o(1))X$ integers $n\in[X,2X)\cap B$ with $\tau(n)\ge\mu\log n$. If $\Theta_\infty>\frac12$, apply Corollary~\ref{cor:Hexact} and Corollary~\ref{cor:coeff} with $\theta_1=\Theta_\infty$; note $\Theta_\infty\le\theta^*<\log_32$. (By (a), the second case holds.) (c) is Corollary~\ref{cor:Hexact}, and $c$ is increasing.
+\end{proof}
+
+\subsection{Smaller windows}
+The same construction certifies smaller windows. Table~\ref{tab:windows} lists the certified slopes; each was produced and checked in exact arithmetic by the pipeline of Appendix~\ref{app:cert}, and each certificate file was checked again by the chunked verifier of the supplementary material. The optimal average gains, computed numerically by relative value iteration and not certified, rise slowly with $W$, and the next even window, $W=18$, has nine times as many states as $W=16$.
+
+\begin{table}[ht]
+\centering\small
+\caption{Certified window slopes $\theta_W$ and the coefficients $c(\theta_W)$, truncated.}\label{tab:windows}
+\begin{tabular}{rrrr}
+\toprule
+$W$ & unit states $2\cdot3^{W-1}$ & certified $\theta_W$ & $c(\theta_W)$\\
+\midrule
+$4$ & $54$ & $502125/10^6$ & $6.97553$\\
+$6$ & $486$ & $527193/10^6$ & $7.25175$\\
+$12$ & $354{,}294$ & $552689/10^6$ & $7.53269$\\
+$14$ & $3{,}188{,}646$ & $557338/10^6$ & $7.58391$\\
+$16$ & $28{,}697{,}814$ & $561240/10^6$ & $7.62691$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[An explicit $54$-state policy]\label{rem:W4}
+At $W=4$ the policy found by relative value iteration (numerically optimal; its optimality is not used) takes the $\sO$-step whenever $y\equiv2$ or $8\pmod9$, except when $y\equiv11$, $38$ or $47\pmod{81}$. Its chain on the $54$ unit residues modulo $81$ has a single recurrent class, of $45$ states, whose stationary probability of an $\sO$-step is $117/233=0.50214\ldots$, by exact rational linear algebra. For a chain with a single recurrent class the Poisson equation $r-g+P_\pi V-V=0$, with $g=117/233$, has a solution on all states, and then \eqref{eq:drift} holds for every $\theta<g$, with slack $g-\theta$. So, given Inputs~\ref{in:gauss} and~\ref{in:gao}, Theorem~\ref{thm:C} and every $c<c(117/233)=6.97576\ldots$ in every large octave reduce through Theorem~\ref{thm:transfer} to the inequality $117/233>1/2$ for an explicit $54$-state chain. The greedy policy, which takes every admissible $\sO$-step, has stationary $\sO$-frequency $3/7<1/2$: the three declined classes have $\sO$-children $7$, $25$ and $31$, which are $\equiv7$, $7$, $4\pmod9$, where no $\sO$-step is admissible.
+\end{remark}
+
+\section{Absolute continuity and Theorem~\ref{thm:B}}\label{sec:ac}
+For $0<\theta<1$ let $\nu_\theta$ be the law on $\N_{\ge1}^{\N}$ of a sequence of independent gaps with $\Pp(d_j=k)=\theta(1-\theta)^{k-1}$, $k\ge1$, and let $\Syr_\theta=\rho_*\nu_\theta$ be the law of $\rho(d)=\sum_{j\ge1}3^{j-1}2^{-l_j(d)}\in\Z_3$. At $\theta=\frac12$ this is the $3$-adic Syracuse law $\mathrm{Syrac}(\Z_3)$ of Tao \cite{Tao}. Write $H(\theta)$ for the natural binary entropy as before, so that a gap has entropy $H(\theta)/\theta$ and mean $1/\theta$.
+
+\begin{inputthm}[Absolute continuity of tilted laws {\cite[Theorem~B(a), Theorem~4.3]{TSL}}]\label{in:ac}
+For every $\theta\in[\frac12,\frac{68753}{125000}]$, the law $\Syr_\theta$ is absolutely continuous with respect to $\Haar$, with a density $f$ satisfying $\int f\log f\,d\Haar<\infty$.
+\end{inputthm}
+\emph{Status.} Proved in the companion paper \cite[Theorem~B(a) and Theorem~4.3]{TSL}. The proof controls the conditional chi-square increments of the ternary digits of $\rho$ by an entropy inequality and closes under the criterion: some $u$ with $\max(1,u^*(\theta))<u\le\frac43$ satisfies $\Phi(u)<\mathcal E(\theta)$, where
+\[
+ u^*(\theta)=\frac{\log2}{\theta\log3},\qquad \Phi(u)=(u-1)\log3-\tfrac43\log2\,\bigl((u-1)-\log u\bigr),\qquad \mathcal E(\theta)=\frac{H(\theta)}\theta-\log3.
+\]
+The criterion is verified on the whole interval by exact rational arithmetic, with logarithms bounded by truncated series with explicit remainders: $591$ subintervals, smallest certified margin $2.297\times10^{-7}$, run time $2.9$ seconds. Only $\theta''=68753/125000$ is used below. There $u=114709499/10^8$ satisfies $u>u^*(\theta'')$, $u\le\frac43$ and
+\[
+ \Phi(u)\le0.152485626765<0.152485838783\le\mathcal E(\theta''),
+\]
+a certified margin of at least $2.120\times10^{-7}$ (in the notation of \cite{TSL}, $\Phi=A_{\mathcal L}$ and $\mathcal E=\Delta$). According to \cite{TSL}, the general criterion \cite[Theorem~3.7]{TSL}, for an arbitrary gap law of finite mean, is also kernel-checked in the author's Lean development; the interval verification is the exact rational computation just described. The programs and their outputs are part of the supplementary material of this paper.
+
+\begin{theorem}[Absolute continuity bounds the speed]\label{thm:R}
+Let $\nu$ be a Borel probability measure on $\N_{\ge1}^{\N}$ and $0<\theta<1$. Suppose that
+\begin{enumerate}
+\item $\nu(E_K)>0$ for some $K\ge0$, where $E_K=\{d:\ l_r(d)\le(r+K)/\theta\text{ for every }r\ge1\}$, and
+\item $\rho_*\nu$ is absolutely continuous with respect to $\Haar$.
+\end{enumerate}
+Then $\Theta_\infty\ge\theta$.
+\end{theorem}
+
+\begin{proof}
+$E_K$ is closed, being an intersection of conditions on finitely many coordinates. Let $d\in E_K$ and $y=\rho(d)$; then $y$ is a unit and admits the infinite word $w$ encoded by $d$ (Section~\ref{sec:tree}). For $l_r\le j<l_{r+1}$ we have $N_j(w)=r$ and $\theta j<\theta l_{r+1}\le r+1+K$, and for $j<l_1$, $N_j(w)=0$ and $\theta j<1+K$; so $N_j(w)>\theta j-K-1$ for every $j$, and $y\in\Gamma(\theta,K+1)$. Thus $E_K\subset\rho^{-1}(\Gamma(\theta,K+1))$, the set $\Gamma(\theta,K+1)$ is closed (Lemma~\ref{lem:konig}), and $(\rho_*\nu)(\Gamma(\theta,K+1))\ge\nu(E_K)>0$. By (b), $\Haar(\Gamma(\theta,K+1))>0$, hence $\Pp(\Gamma(\theta,K+1))>0$, and Proposition~\ref{prop:amplify}(a) gives $\Theta_\infty\ge\theta$.
+\end{proof}
+
+\begin{corollary}\label{cor:R1}
+If $\Syr_{\theta''}$ is absolutely continuous, then $\Theta_\infty\ge\theta''$.
+\end{corollary}
+
+\begin{proof}
+Let $\theta<\theta''$. For $0<s<-\log(1-\theta'')$ put $\phi(s)=e^{-s/\theta}\,\E e^{sd_1}$ under $\nu_{\theta''}$; then $\phi(0)=1$ and $\phi'(0)=1/\theta''-1/\theta<0$, so $\phi(s)<1$ for some $s>0$. By the Chernoff bound, $\nu_{\theta''}(l_r>(r+K)/\theta)\le e^{-sK/\theta}\phi(s)^r$, and summing over $r$,
+\[
+ \nu_{\theta''}(E_K^c)\le e^{-sK/\theta}\frac{\phi(s)}{1-\phi(s)}\longrightarrow0\qquad(K\to\infty).
+\]
+So $\nu_{\theta''}(E_K)>0$ for large $K$, and Theorem~\ref{thm:R} gives $\Theta_\infty\ge\theta$. Let $\theta\uparrow\theta''$.
+\end{proof}
+
+At the slope $\theta=\theta''$ itself every corridor is $\nu_{\theta''}$-null, since the centred random walk $l_r-r/\theta''$ is almost surely unbounded above; this is why the corollary passes through slopes $\theta<\theta''$ and a supremum.
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+By Input~\ref{in:ac} at $\theta''=68753/125000$ and Corollary~\ref{cor:R1}, $\Theta_\infty\ge\theta''$. By Corollary~\ref{cor:Hexact}, $(\mathrm H_\theta)$ holds for every $\theta<\theta''$. Apply Corollary~\ref{cor:coeff} with $\theta_1=\theta''$.
+\end{proof}
+
+\begin{remark}[Which laws can be used]\label{rem:converse}
+Theorem~\ref{thm:R} has a converse. If $\Theta_\infty>\theta$, then $\Pp(\Gamma(\theta,K))>0$ for some $K$; for $y\in\Gamma(\theta,K)$ the admissible gap sequences with $l_r\le(r+K)/\theta$ for all $r$ form a closed, finitely branching tree, and the lexicographically least infinite branch is a Borel selection $d(y)$ with $\rho(d(y))=y$. Its law $\nu$ under normalized Haar measure on $\Gamma(\theta,K)$ has $\nu(E_K)=1$ and $\rho_*\nu\ll\Haar$. Hence $\Theta_\infty$ is the supremum of the slopes $\theta$ for which some law $\nu$ satisfies the hypotheses of Theorem~\ref{thm:R}. A window policy whose $\pi$-path has infinitely many $\sO$-steps for $\Pp$-almost every root gives such a law: the gap sequence $d(a)$ of the $\pi$-path of a $\Pp$-random unit $a$ satisfies $\rho(d(a))=a$ by Lemma~\ref{lem:classes}, so $\rho_*\nu=\Pp$, normalized Haar measure on the units (for the certificates of Section~\ref{sec:window} this holds by the proof of Proposition~\ref{prop:certH}); product laws $\nu_\theta$ weight a root by its number of paths. The criterion of Input~\ref{in:ac} depends on the gap law only through its mean and entropy, and among gap laws with a given mean the geometric law has the largest entropy; so for independent gaps no other law passes the criterion where the geometric law fails. Raising Theorem~\ref{thm:B} by this route therefore needs a stronger inequality in the proof of Input~\ref{in:ac} or a law $\nu$ that is not a product.
+\end{remark}
+
+\section{The kernel-checked statement}\label{sec:lean}
+Theorem~\ref{thm:C} is the declaration \nolinkurl{Collatz.D06Covering.exists_coefficient_gt_threshold} of the author's Lean~4 development, which is not yet public:
+\begin{multline*}
+ \exists\,c:\R,\quad\texttt{thresholdCoefficient}<c\ \wedge{}\\
+ \texttt{Set.Infinite}\,\bigl\{n:\N\ \big|\ n\in\texttt{basin}\ \wedge\ c\cdot\texttt{Real.log}\,n\le(\texttt{firstHit}\,n:\R)\bigr\}.
+\end{multline*}
+Here \texttt{basin} is the set of positive integers whose shortcut orbit reaches $1$, \texttt{firstHit} is the first hitting time of $1$, and \texttt{thresholdCoefficient} is $2/\log(4/3)$. The theorem has no hypotheses. It was built with \texttt{lake -{}-wfail build} on a pinned toolchain (\texttt{leanprover/lean4:v4.33.1}), and the development's audit, which checks that every declaration in its statement lock ($4203$ at the time) is proved from the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} alone, passed with no declaration exempted as relying on \texttt{native\_decide}.
+
+The formal proof follows the covering mechanism of Sections~\ref{sec:tree}--\ref{sec:window} at $W=4$, with two simplifications. The Markov property is replaced by a counting identity on residue classes, and the Azuma bound by a Chernoff count from a tilted supersolution: for the policy of Remark~\ref{rem:W4}, $81$ integer weights satisfy the one-step inequalities of a tilted kernel with tilt $z=49/50$ and rate $\rho=989918711/10^9$, and the inequality $\rho^{1000}<z^{501}$ makes the event that fewer than $501/1000$ of the first $k$ steps are $\sO$-steps exponentially rare. These finitely many inequalities are checked by kernel evaluation (\texttt{decide +kernel}). The density inputs are the development's kernel-checked versions of Input~\ref{in:gauss} and of residue flatness of $B$ modulo~$3$ obtained from adjacent agreement, as in Lemma~\ref{lem:roots}. The coefficient produced is $c=\mu+(1-\mu a)/(2\log2+2\theta\log3)$ with $\theta=501/1000$ and $a=\log2-\theta\log3$, that is $c=6.95518\ldots$; the theorem states only its existence. The every-octave form, the count exponents and the coefficients of Theorems~\ref{thm:A} and~\ref{thm:B} are not formalized.
+
+\section{Limits of the method}\label{sec:limits}
+\subsection{The covering ceiling}
+By Theorem~\ref{thm:D}(c) the transfer theorem cannot give a coefficient above $c(\Theta_\infty)\le c(\theta^*)=8.15416255\ldots$. Whether $\Theta_\infty=\theta^*$ is open. By Corollary~\ref{cor:R1} and Proposition~\ref{prop:ceiling}, it would follow from absolute continuity of $\Syr_\theta$ for $\theta$ arbitrarily close to $\theta^*$ from below. The similarity dimension $H(\theta)/(\theta\log3)$ of $\Syr_\theta$ equals $1$ exactly at $\theta^*$, and $\Syr_\theta$ is singular for $\theta>\theta^*$: by the asymptotic equipartition property for the first $n$ gaps, all but $o(1)$ of the mass of $\rho\bmod3^n$ lies on $e^{n(H(\theta)/\theta+o(1))}=o(3^n)$ residues, whose union has Haar measure tending to $0$.
+
+\begin{remark}[The model constant; heuristic]\label{rem:41}
+The ceiling comes from trivial counting, which needs the modulus $3^m$ to stay below the size $Y$ of the roots, so that a path can spend at most about $\log_3Y$ letters $\sO$. A path of slope $\theta$ and length $J$ from a root $x\approx Y$ gives the ratio $(J+\mu\log Y)/\log n$ with $\log n\approx\log Y+Ja_\theta$; if paths of slope $\theta^*$ could be continued for $J\gg\log Y$ steps, the ratio would approach $1/a_{\theta^*}=41.6776476\ldots$, which is the constant $\gamma_{\mathrm{RW}}$ of \cite{LW,KL} (Section~\ref{sec:intro}). Such a continuation requires information about the roots modulo powers of $3$ beyond their size, which this method does not have.
+\end{remark}
+
+\subsection{Fixed-total offset laws}
+A forward version of the construction prescribes a parity word of length $k$ with $m=\theta k$ odd steps and needs the corresponding offsets to mix modulo $3^m$. For $s\ge m\ge1$ let $\nu_{m,s}$ be the law modulo $3^m$ of $\sum_{i=1}^m3^{i-1}2^{-(a_1+\cdots+a_i)}$ when $(a_1,\ldots,a_m)$ is uniform among compositions of $s$ into $m$ positive parts, and for $l\le m$ let $\mathrm{lift}_l(\nu)$ spread the mass of each residue class of $\nu\bmod3^l$ uniformly over its $3^{m-l}$ lifts. At $\theta=\frac12$, fine-scale mixing of $\nu_{m,s}$ is Tao's input \cite{Tao}.
+
+\begin{proposition}[Dimension barrier]\label{prop:barrier}
+If $\theta>\theta^*$, then for every fixed $l$ and $D$, $\|\nu_{m,s}-\mathrm{lift}_l(\nu_{m,s})\|_1\to2$ as $m\to\infty$, uniformly in integers $s$ with $|s-m/\theta|\le D$.
+\end{proposition}
+
+\begin{proof}
+The support of $\nu=\nu_{m,s}$ has at most $\binom{s-1}{m-1}=\exp\bigl(mH(\theta)/\theta+o(m)\bigr)$ points, and every atom of $\lambda=\mathrm{lift}_l(\nu)$ is at most $3^{l-m}$. So $\lambda(\operatorname{supp}\nu)\le\exp\bigl(m(H(\theta)/\theta-\log3)+o(m)\bigr)\to0$, and $\|\nu-\lambda\|_1\ge2-2\lambda(\operatorname{supp}\nu)\to2$.
+\end{proof}
+
+So mixing of fixed-total offsets, the fixed-total counterpart of absolute continuity of $\Syr_\theta$, also stops at $\theta^*$.
+
+\subsection{Neutral heads}
+Tao's fine-scale mixing argument \cite[\S\S6--7]{Tao} splits the recent odd steps of a window into a head, whose offsets are distinct modulo $3^m$ because they are small, and a tail with Fourier decay. The following count shows that this structure alone stays below Theorem~\ref{thm:A}.
+
+\begin{proposition}[Neutral-head counting]\label{prop:neutral}
+Let $A\ge1$. Suppose that a window of $k$ shortcut steps contains $m$ odd steps, of which $k_h$ lie in a head of $l$ consecutive steps, and that (I) $l\le mL+A\log_2m$ and (II) the head ranges over at least $3^mm^{-A}$ parity words of length $l$ with $k_h$ odd steps. Then $k_h/l=\frac12+o(1)$, $l\ge mL-A\log_2m$, and $m/k\le\theta_T+o(1)$ as $m\to\infty$, where $\theta_T=\frac1{1+L/2}=\frac{\log4}{\log12}=0.5578859\ldots$. Hence the window's coefficient is at most $c(\theta_T)+o(1)=7.5899548\ldots+o(1)$.
+\end{proposition}
+
+\begin{proof}
+There are at most $\binom l{k_h}\le2^{lH_2(k_h/l)}\le2^l$ such words, with $H_2=H/\log2$. By (II), $l\ge mL-A\log_2m$, and with (I), $H_2(k_h/l)\ge(mL-A\log_2m)/(mL+A\log_2m)=1-O(\log m/m)$, so $k_h/l=\frac12+o(1)$. The other $m-k_h$ odd steps lie outside the head, so $k\ge l+m-k_h=m(1+L/2)-o(m)$.
+\end{proof}
+
+Hypothesis (I) is what injectivity of the head offsets modulo $3^m$ by size forces, and (II) is what an atom bound $3^{-m}m^{O(1)}$ for the head law forces. The proposition is a statement about arguments with these two features; it is not a bound on stopping times, and Theorem~\ref{thm:A} exceeds $c(\theta_T)$. Exceeding $c(\theta_T)$ by a mixing argument requires a head with an odd-step fraction above $\frac12$, that is collision control beyond injectivity.
+
+\begin{remark}[Beyond $\theta^*$]
+The formula $c(\theta)$ at $\theta=1$ gives $c(1)=\log12/(\log2\log\frac43)=12.4615429\ldots$. This is the all-odd window: $T^k(2^k-1)=3^k-1$ \cite[\S1]{AL}, and if $3^k-1$ had a typical stopping time $\mu\log(3^k)$, then $2^k-1$ would have ratio tending to $c(1)$; Applegate and Lagarias note that this is expected for most $k$ but not known. For $\theta^*<\theta\le1$ there are too few words for any averaging over words (Proposition~\ref{prop:barrier}), and a construction would need equidistribution of $B$ in individual $3$-adic progressions of modulus comparable to the roots. We record $c(1)$ only as a heuristic marker.
+\end{remark}
+
+\begin{remark}[A second computation-free route]
+An unpublished argument of the author, by a different method (Tao's Fourier decay \cite[\S\S6--7]{Tao} applied to a split parity law with a neutral head and a biased tail, with no numerical computation), gives every $c$ below $C_*=\mu+\mu(2-L)^2/(2(4-L))=7.2000541\ldots$ in every large octave. It has not been refereed, we do not reproduce it, and no result of this paper uses it; Theorem~\ref{thm:B} gives a larger coefficient, at the cost of Input~\ref{in:ac} and its scalar inequality. In the notation of this paper $C_*=c(0.5225010\ldots)$, so any certified $\Theta_\infty>0.5225010$, for instance the $W=6$ entry of Table~\ref{tab:windows}, already exceeds it.
+\end{remark}
+
+\section*{Dependencies, assurance and formal cross-checks}
+\emph{Dependencies.} Besides classical results (K\"onig's lemma, the Azuma--Hoeffding inequality, characters of compact abelian groups, the Chernoff bound and the Borel--Cantelli lemma), the paper uses the Gaussian law of \cite{L} through its density consequences (Input~\ref{in:gauss}), the density-one coalescence of consecutive integers (Input~\ref{in:gao}), first made public by Said Duran \cite{Duran}, which we take from the author's proof of Gao's conjecture \cite{GaoDensity} resting on \cite{Sync}, and, for Theorem~\ref{thm:B} only, the absolute-continuity theorem of the companion paper \cite[Theorem~B(a)]{TSL} (Input~\ref{in:ac}). Theorem~\ref{thm:A} and the lower bound in Theorem~\ref{thm:D}(a) also use the finite certificate of Proposition~\ref{prop:W16}; Theorem~\ref{thm:D}(b) does not, by the case split in its proof. Table~\ref{tab:deps} records which result uses which input.
+
+\begin{table}[ht]
+\centering\small
+\caption{Inputs used by each result; a mark means that the input is used.}\label{tab:deps}
+\begin{tabular}{>{\raggedright\arraybackslash}p{5.2cm}ccccc}
+\toprule
+ & Input~\ref{in:gauss} & Input~\ref{in:gao} & Input~\ref{in:ac} & Prop.~\ref{prop:W16} & scalar inequality\\
+\midrule
+Theorem~\ref{thm:transfer}, Corollary~\ref{cor:coeff} & $\times$ & $\times$ & & & \\
+Theorem~\ref{thm:A} & $\times$ & $\times$ & & $\times$ & \\
+Theorem~\ref{thm:B} & $\times$ & $\times$ & $\times$ & & $\times$\\
+Theorem~\ref{thm:D}(a) & & & & $\times$ & \\
+Theorem~\ref{thm:D}(b) & $\times$ & $\times$ & & & \\
+Theorem~\ref{thm:D}(c), Sections~\ref{sec:speed} and~\ref{sec:limits} & & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Assurance.} The arguments of Sections~\ref{sec:inputs}--\ref{sec:ac} are written proofs and are not kernel-checked; their component arguments have been reviewed independently. The certificate of Proposition~\ref{prop:W16} is an exact finite computation, checked by three implementations on two hosts (Appendix~\ref{app:cert}); it enters only through the proved reduction of Lemmas~\ref{lem:markov} and~\ref{lem:drift}. Input~\ref{in:ac} is proved in \cite{TSL}, with its scalar inequality verified by exact rational arithmetic. Theorem~\ref{thm:C} is kernel-checked.
+
+\emph{Formal cross-checks.} The density inputs are kernel-checked in the author's Lean development, which is not yet public: the Gaussian law and exact threshold (\nolinkurl{Collatz.GaussianSourceToShell.gaussianClockLaw_excluding_one}, \nolinkurl{Collatz.GaussianSourceToShell.exactThresholdDensity}), the coalescence of consecutive integers (\nolinkurl{Collatz.GaoCoalescence.dyadicProportion_tendsto_one}, and its density-one form \nolinkurl{Collatz.GaoCoalescence.strict_coalescence_density}), and residue flatness of invariant sets (\nolinkurl{Collatz.FlatProfile.eventually_residue_flat}); so is Theorem~\ref{thm:C} (\nolinkurl{Collatz.D06Covering.exists_coefficient_gt_threshold}). The proofs in this paper do not depend on these formalizations.
+
+\emph{Not claimed.} No cycle or divergent orbit is excluded. No effective threshold $X_0$ is given, and the endpoints $c_{16}$ and $c''$ are not claimed. The value of $\Theta_\infty$ is not determined, and nothing is claimed about coefficients above $c_{16}$. Comparisons with earlier coefficients are with the publications cited in Table~\ref{tab:context}; we have not made a comprehensive search for other unpublished computations.
+
+\section*{Acknowledgment}
+AI assistance was used in the mathematical research and preparation of this manuscript.
+
+\appendix
+\section{The certificate}\label{app:cert}
+\subsection{Format}
+The certificate of Proposition~\ref{prop:W16} is a compressed NumPy archive with three arrays: \texttt{policy\_packed}, the policy bits for all residues $0\le s<3^{16}$ packed eight to a byte ($1$ meaning $\sO$); \texttt{V}, the values $V_{16}(s)$ as $32$-bit integers for all residues, zero on non-units; and \texttt{meta}$=(W,p,q,D)=(16,561240,10^6,10^6)$, so $\theta=p/q$ and $V=V_{16}/D$. Inequality \eqref{eq:drift} at a unit state $s$, multiplied by $3Dq=3\cdot10^{12}$, is the integer inequality
+\[
+ 3Dq\,r(s)-3Dp+q\,(3P_\pi V_{16})(s)-3q\,V_{16}(s)\ge0,
+\]
+where $(3P_\pi V_{16})(s)=3V_{16}(2s\bmod3^{16})$ if $\pi(s)=\sE$, and $V_{16}(b)+V_{16}(b+3^{15})+V_{16}(b+2\cdot3^{15})$ with $b=\frac{2s-1}3\bmod3^{15}$ if $\pi(s)=\sO$. A verifier must also check that $\pi(s)=\sO$ only at $s\equiv2,8\pmod9$, that non-units carry no action, and that every successor of a unit is a unit.
+
+\subsection{Construction}
+The policy was computed as a numerically optimal stationary policy of the average-reward Markov decision problem on $U_{16}$ with reward $1$ for an $\sO$-step and transitions as in Lemma~\ref{lem:markov} \cite{Puterman}. Relative value iteration in double precision stopped after $531$ iterations, with floating-point bounds $0.5612606014438208$ and $0.561260601444813$ on the gain. Neither the optimality of the policy nor this interval is certified; the exact check below certifies only the lower bound $\theta_{16}$ for this policy, which is all the proof uses. The relative values were rounded to multiples of $10^{-6}$, and $\theta$ was set $20$ millionths below the lower bracket: $p=561260-20=561240$. Rounding and floating point affect only whether the exact check succeeds, not its meaning. The run took $2016$ seconds on a $24$-core Linux host with Python~3.12.3 and NumPy~2.5.2. A pre-registered prediction placed the result in $[0.5600,0.5625]$.
+
+\subsection{Checks}
+\begin{enumerate}
+\item The construction program checks the integer inequality at every unit state in $64$-bit integer arithmetic with an explicit overflow guard, which bounds each of the four terms below $2^{60}$ and hence every intermediate value below $2^{62}$: minimum scaled slack $59{,}000{,}000$; span of $V_{16}$ over units $2112431/200000=10.562155$.
+\item In the same run, a second program using Python integers only rebuilds the kernel from its definition and checks every residue modulo $3^{16}$: the same minimum slack and span.
+\item A third implementation, chunked and in vectorized $64$-bit NumPy arithmetic like the first, included in the supplementary material, checks every residue of the same file, identified by its SHA-256 digest, on a different host and operating system (macOS, arm64): $28{,}697{,}814$ units, $7{,}437{,}542$ states with $\pi=\sO$, minimum scaled slack $59{,}000{,}000$, in about one second. Before evaluating anything in $64$-bit arithmetic it validates the input types and parameters ($q,D\ge1$, $0\le p\le q$) and checks the arithmetic headroom exactly: with $M=\max|V_{16}|$, every term and partial sum of the scaled slack has absolute value at most $3Dq+6qM$, and the verifier refuses the file unless this bound, computed in exact integer arithmetic, is below $2^{63}$; here it is $66{,}372{,}930{,}000{,}000$. It re-types the verifier that an independent reviewer wrote and ran on such a host; the reviewer's own program was not retained, and the review notes record the same minimum slack from it, together with a check of $50{,}000$ random residues in which the $\sO$-successors were rebuilt from $3$-adic lifts, independently of the formula for $b$.
+\item Negative controls: at $\theta=562261/10^6$, above the numerically computed gain, the same policy and $V_{16}$ fail, with minimum scaled slack $-3{,}004{,}000{,}000$. A false certificate for $W=2$ (the all-$\sE$ policy, $(p,q,D)=(55\cdot10^7,10^9,10^9)$, and potentials $(-1375,-825,-275,275,825,1375)\cdot10^6$ along the doubling cycle $1,2,4,8,7,5$), whose exact minimum slack $-9.9\times10^{18}$ lies below $-2^{63}$, is refused by the third verifier and rejected, with that exact slack, by the second.
+\end{enumerate}
+The minimum slack $59\times10^6$ is the same at $W=14$ and $W=16$ because it is forced by the pipeline: with $\theta$ twenty millionths below the gain it is about $3\times10^6\times20$ minus a rounding term.
+
+\subsection{Digests and supplementary material}
+The certificate file \texttt{certificate-W16.npz} has $107{,}563{,}167$ bytes and SHA-256
+\begin{center}\small\texttt{ce5a10134879e4522e019f0b76aca56708e072b555a12f53f9a2e40439fc946b};\end{center}
+the raw arrays have SHA-256 digests
+\begin{center}\small
+\begin{tabular}{ll}
+\texttt{policy\_packed} & \texttt{cd86df204f0501e3f9fdf37860760455ef3e40b351a878f48013f1023e9047bf}\\
+\texttt{V} & \texttt{fa0b316cbac9a35589ee2c4833bdfac64ecb8fcb4dbf825ae505ac4e3f6c46a1}
+\end{tabular}
+\end{center}
+The supplementary material is deposited together with this preprint, under the same DOI \href{https://doi.org/10.5281/zenodo.23268829}{10.5281/zenodo.23268829}. It contains the certificate file, the construction program, the two exact verifiers with their outputs and the negative control, the run metadata, the certificate files, logs and verifier outputs for $W=4,6,12,14$, and the programs and outputs of the scalar inequality of Input~\ref{in:ac}, with a list of SHA-256 digests. Regenerating the certificate takes about half an hour; verifying it takes about a second and half a gigabyte of memory with the chunked verifier.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Amano}
+K.~Amano,
+\emph{Lower bounds for the total stopping time of $3x+1$ iterates revisited},
+IEICE Technical Report COMP2021-29, vol.~121, Institute of Electronics, Information and Communication Engineers, 2021 (meeting of 3 December 2021); author's version of October 2021:
+\url{https://ama.inf.gunma-u.ac.jp/~amano/paper/3x+1_Oct21.pdf}.
+
+\bibitem{AL}
+D.~Applegate and J.~C. Lagarias,
+\emph{Lower bounds for the total stopping time of $3x+1$ iterates},
+Math. Comp. \textbf{72} (2003), 1035--1049.
+\href{https://arxiv.org/abs/math/0103054}{arXiv:math/0103054}.
+
+\bibitem{Azuma}
+K.~Azuma,
+\emph{Weighted sums of certain dependent random variables},
+T\^ohoku Math. J. \textbf{19} (1967), 357--367.
+
+\bibitem{BM}
+D.~Leen,
+\emph{Brownian motion in Collatz orbits},
+preprint, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.23252395}.
+
+\bibitem{Duran}
+O.~J. Said Duran,
+\emph{Consecutive integers coalesce with density one under the Collatz map: a formally verified proof of a conjecture of Gao},
+preprint, Zenodo, version~1, 2026.
+\url{https://doi.org/10.5281/zenodo.23003524}.
+
+\bibitem{Gao}
+G.-G. Gao,
+\emph{On consecutive numbers of the same height in the Collatz problem},
+Discrete Math. \textbf{112} (1993), 261--267.
+
+\bibitem{GaoDensity}
+D.~Leen,
+\emph{Gao's dyadic density-one coalescence conjecture},
+preprint, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.23268762}.
+
+\bibitem{Hoeffding}
+W.~Hoeffding,
+\emph{Probability inequalities for sums of bounded random variables},
+J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+
+\bibitem{KL}
+A.~V. Kontorovich and J.~C. Lagarias,
+\emph{Stochastic models for the $3x+1$ and $5x+1$ problems},
+2009. \href{https://arxiv.org/abs/0910.1944v1}{arXiv:0910.1944v1}.
+A revised version is a chapter of \emph{The Ultimate Challenge: The $3x+1$ Problem}, American Mathematical Society, 2010.
+
+\bibitem{LW}
+J.~C. Lagarias and A.~Weiss,
+\emph{The $3x+1$ problem: two stochastic models},
+Ann. Appl. Probab. \textbf{2} (1992), 229--261.
+
+\bibitem{L}
+D.~Leen,
+\emph{A Gaussian law for Collatz total stopping times},
+preprint, version~1, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.23046896}.
+
+\bibitem{TSL}
+D.~Leen,
+\emph{Tilted $3$-adic Syracuse laws},
+preprint, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.23268832}.
+
+\bibitem{MazurPos}
+L.~Mazur,
+\emph{Explicit positive-density Collatz convergence in logarithmic time},
+ProofAtlas source package, version 2, 2026.
+\url{https://proofatlas.ai/formalizations/positive-density-log-time-collatz/}.
+
+\bibitem{Puterman}
+M.~L. Puterman,
+\emph{Markov Decision Processes: Discrete Stochastic Dynamic Programming},
+Wiley, New York, 1994.
+
+\bibitem{Sync}
+D.~Leen,
+\emph{Quantitative synchronization of Collatz trajectories},
+preprint, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.23268755}.
+
+\bibitem{Tao}
+T.~Tao,
+\emph{Almost all orbits of the Collatz map attain almost bounded values},
+Forum Math. Pi \textbf{10} (2022), e12.
+\end{thebibliography}
+\end{document}
