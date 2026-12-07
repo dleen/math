@@ -1,0 +1,49 @@
+import CollatzSuites
+
+/-! # Transitive Axiom Audit for Papers 09–12 -/
+
+-- Paper 09: Dirichlet–Cartier operators, basin distance, periodic & finite-level obstructions
+#print axioms Langlands.CartierFluxCost.collatz_reachesOne_of_cartier_flux_lt_two
+#print axioms Langlands.DirichletCartierRange.poly_mem_range_iff
+#print axioms Langlands.DirichletCartierRange.collatz_reachesOne_iff_mem_range_dirichlet
+#print axioms Langlands.DirichletCartierRange.range_sub_cartierOp_dense
+#print axioms Langlands.DirichletCartierSharp.iterLog_poly_mem_range_iff
+#print axioms Langlands.CartierBasinDistance.cartier_dist_sq_eq_inv_tsum
+#print axioms Langlands.CartierBasinDistance.cartier_iInf_norm_sq_eq_inv_tsum
+#print axioms Langlands.CartierBasinDistance.collatz_of_cartier_trial_vectors
+#print axioms Langlands.CartierObstructions.finite_depth_fixed_point_eq_zero
+#print axioms Langlands.ComponentDensity85.level_certificate_iff_uniform_expansion
+#print axioms Langlands.ComponentDensity85.subeigenfunction_eigenvalue_le_mean
+
+-- Paper 10: Polynomial & prime-polynomial first-passage descent + synchronization
+#print axioms Langlands.PassageDescentBook.collatz_twoCondition_polylog_descent
+#print axioms Langlands.PassageDescentBook.collatz_twoCondition_power_descent
+#print axioms Langlands.PassageDescentBook.collatz_polynomial_polylog_descent
+#print axioms Langlands.PassageDescentBook.collatz_polynomial_power_descent
+#print axioms Langlands.PassageDescentBook.collatz_prime_polynomial_polylog_descent
+#print axioms Langlands.TwoSquareSynchronization.collatz_quadratic_shift_synchronization
+
+-- Paper 11: 3-adic Syracuse measure exceptional cylinders, multifractal spectrum & moments
+#print axioms Langlands.SyracuseMeasureBook.cylMass_max_asymp
+#print axioms Langlands.SyracuseMeasureBook.thick_limsup_pos_iff_orbit
+#print axioms Langlands.SyracuseMeasureBook.thick_endpoint_dimH_zero
+#print axioms Langlands.SyracuseMeasureBook.fair_multifractal_spectrum
+#print axioms Langlands.SyracuseMeasureBook.cylDensity_child_ge_two_sevenths
+#print axioms Langlands.SyracuseMeasureBook.slowPeriodic_not_record
+
+-- Paper 12: Open-path FIRST descent & infinite two-sided cycle sieve
+#print axioms Langlands.TwoTorusCircuit.steiner_one_circuit_syracuse
+#print axioms Langlands.SimonsTwoCircuit.simons_two_circuit_syracuse
+#print axioms Langlands.OpenCircuitDescent.open_circuit_strict_descent
+#print axioms Langlands.FareyOpenDescent.open_circuit_strict_descent_le_five
+#print axioms Langlands.ConditionalRunEnvelope.first_descent_le_81_above_floor
+#print axioms Langlands.ConditionalRunEnvelope.first_descent_le_91_above_floor
+#print axioms Langlands.ConditionalRunEnvelope.conditional_no_le_91_circuit_cycle_collatz
+#print axioms Langlands.ConditionalRunEnvelope.envelope_sharpness_82_control
+#print axioms Langlands.ConditionalRunEnvelope.envelope_sharpness_92_control
+#print axioms Langlands.TwoSidedCycleSieve.excluded_schedule_no_pos_cycle
+#print axioms Langlands.TwoSidedCycleSieve.excluded_schedule_exists_pos_rat_cycle
+#print axioms Langlands.UniversalCycleBounds.cycle_first_two_prefixes_expand
+#print axioms Langlands.UniversalCycleBounds.prefix_drop_rhin_height_bound
+#print axioms Langlands.UniversalCycleBounds.cycle_min_jensen_bound
+#print axioms Langlands.UniversalCycleBounds.jensen_strictly_improves_linear

@@ -1,6 +1,6 @@
 name = "dleen_math"
 version = "0.1.0"
-defaultTargets = ["DleenMath"]
+defaultTargets = ["DleenMath", "CollatzSuites"]
 
 [[require]]
 name = "mathlib"
@@ -10,3 +10,15 @@ rev = "v4.33.1"
 [[lean_lib]]
 name = "DleenMath"
 globs = ["DleenMath", "DleenMath.+"]
+
+[[lean_lib]]
+name = "Collatz"
+globs = ["Collatz.+"]
+
+[[lean_lib]]
+name = "Langlands"
+globs = ["Langlands.+"]
+
+[[lean_lib]]
+name = "CollatzSuites"
+roots = ["CollatzSuites"]

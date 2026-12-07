@@ -10,7 +10,7 @@ The collection currently contains **25 manuscripts across 6 families**: 3 standa
 
 - Use the [manuscript map](CONTENTS.md) to browse all papers, abstracts, Zenodo DOIs, and Lean links.
 - The [`preprints/`](preprints/) directory holds compiled PDFs, LaTeX sources, build commands, and citation entries (plus structured metadata files).
-- The [Lean 4 library](lean/README.md) and [formalization catalogue](lean/formalization.yaml) contain the standalone Mathlib-only formalizations for Papers 01–03 (`leanprover/lean4:v4.33.1`, zero `sorry`, zero `native_decide`, standard axioms only).
+- The [Lean 4 library](lean/README.md) and [formalization catalogue](lean/formalization.yaml) contain standalone Mathlib-only formalizations for Papers 01–03 (`DleenMath`) and the self-contained 120-module formalizations for Papers 09–12 (`CollatzSuites`, audited in [`lean/AuditCollatzSuites.lean`](lean/AuditCollatzSuites.lean), `leanprover/lean4:v4.33.1`, zero `sorry`, zero `native_decide`, standard axioms only).
 
 ## Standalone monographs (Lean 4 verified)
 
@@ -46,6 +46,7 @@ cd lean
 lake exe cache get
 lake --wfail build
 lake env lean Audit.lean
+lake env lean AuditCollatzSuites.lean
 ```
 
 ## License
