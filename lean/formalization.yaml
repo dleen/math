@@ -26,3 +26,9 @@ sources:
     id: ../preprints/03-elliptic-division-towers/paper.pdf
     type: article
     module: DleenMath.DivisionTowerBook
+
+  - title: "Unconditional Automorphic Descent from GL₇ to G₂ via Residual Spherical Unitarity"
+    authors: ["David Leen"]
+    id: ../preprints/13-gl7-g2-residual-unitarity/paper.pdf
+    type: article
+    module: DleenMath.E7UnitarityCertificate

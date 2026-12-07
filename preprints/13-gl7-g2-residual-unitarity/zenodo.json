@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "title": "Unconditional Automorphic Descent from GL₇ to G₂ via Residual Spherical Unitarity",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-07",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "For a self-contragredient cuspidal automorphic representation of GL(7) over a number field, a pole of the partial exterior-cube L-function at one forces its Satake class at every unramified finite place into the seven-dimensional image of G2. The square-integrable Eisenstein residue of Hundley and Liu yields a unitary spherical constituent of adjoint E7. A calculation in the reflection representations of its elliptic centralizers excludes all 2,035 off-image Hermitian orbit–face pairs. The accompanying Lean module checks real cube coverage and exact negative quadratic witnesses. Constant-rank deformation and the automorphic deductions are proved in the manuscript. The result gives weak descent to split G2 and identifies the generic symplectic descent via the exceptional theta lift.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "automorphic descent",
+      "exceptional groups",
+      "exterior-cube L-functions",
+      "spherical unitary dual",
+      "graded Hecke algebras",
+      "Lean 4"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/tree/main/preprints/13-gl7-g2-residual-unitarity",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      }
+    ]
+  }
+}

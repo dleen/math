@@ -2,3 +2,4 @@ import DleenMath.AlgebraicBaseComplexity
 import DleenMath.MultiScale.MultiScaleRigidityBook
 import DleenMath.MultiScale.MultiScaleDeepBook
 import DleenMath.DivisionTowerBook
+import DleenMath.E7UnitarityCertificate

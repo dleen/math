@@ -6,11 +6,11 @@ Each manuscript lives in its own directory under [`preprints/`](preprints/) with
 
 ## Navigating the collection
 
-The collection currently contains **25 manuscripts across 6 families**: 3 standalone monographs accompanied by Lean 4 formalizations in `lean/`, 4 Lean-4-backed Collatz preprints on Dirichlet transfer operators, polynomial descent, $3$-adic Syracuse measures, and open-path run bounds, 5 preprints on generalized Collatz complexity, elliptic division towers, and Heisenberg ramification capacity, and 13 Zenodo preprints (plus 1 linked computational supplement).
+The collection currently contains **27 manuscripts across 7 families**: 3 standalone monographs accompanied by Lean 4 formalizations in `lean/`, 4 Lean-4-backed Collatz preprints on Dirichlet transfer operators, polynomial descent, $3$-adic Syracuse measures, and open-path run bounds, 5 preprints on generalized Collatz complexity, elliptic division towers, and Heisenberg ramification capacity, 2 preprints on exceptional Langlands functoriality and residual spherical unitarity (including a Lean 4 certificate in `DleenMath`), and 13 Zenodo preprints (plus 1 linked computational supplement).
 
 - Use the [manuscript map](CONTENTS.md) to browse all papers, abstracts, Zenodo DOIs, and Lean links.
 - The [`preprints/`](preprints/) directory holds compiled PDFs, LaTeX sources, build commands, and citation entries (plus structured metadata files).
-- The [Lean 4 library](lean/README.md) and [formalization catalogue](lean/formalization.yaml) contain standalone Mathlib-only formalizations for Papers 01–03 (`DleenMath`) and the self-contained 120-module formalizations for Papers 09–12 (`CollatzSuites`, audited in [`lean/AuditCollatzSuites.lean`](lean/AuditCollatzSuites.lean), `leanprover/lean4:v4.33.1`, zero `sorry`, zero `native_decide`, standard axioms only).
+- The [Lean 4 library](lean/README.md) and [formalization catalogue](lean/formalization.yaml) contain standalone Mathlib-only formalizations for Papers 01–03 and 13 (`DleenMath`, audited in [`lean/Audit.lean`](lean/Audit.lean)) and the self-contained 120-module formalizations for Papers 09–12 (`CollatzSuites`, audited in [`lean/AuditCollatzSuites.lean`](lean/AuditCollatzSuites.lean), `leanprover/lean4:v4.33.1`, zero `sorry`, zero `native_decide`, standard axioms only).
 
 ## Standalone monographs (Lean 4 verified)
 
@@ -38,6 +38,13 @@ The collection currently contains **25 manuscripts across 6 families**: 3 standa
 | 10 | [First-Passage Descent for Polynomial Collatz Starts at Integer and Prime Parameters](preprints/10-polynomial-collatz-passage-descent/paper.pdf) | Unconditional $O(\log M)$-step polylog & power-saving descent for every $P(m)$ and prime $P(p)$, short intervals, ballot bound |
 | 11 | [Exceptional Cylinders, Multifractal Spectrum, and Clock-Resolved Moments of the $3$-Adic Syracuse Law](preprints/11-syracuse-measure-exceptional-moments/paper.pdf) | Peak scaling on $0 < r \le 8/15$, multifractal spectrum & $\alpha_c$ corner, two-sided $L^2$ brackets, sharp $b(r)$ floor, mod-$81$ exclusion |
 | 12 | [Open-Path First-Crossing Descent and Infinite Schedule Sieving for the Collatz Map](preprints/12-effective-collatz-run-bounds/paper.pdf) | Unconditional $r \le 5$ (Lean) & $r \le 12$ (Farey) open-path FIRST descent, $r \le 81, 91$ above-floor + $82, 92$ controls, $R \ge 4815$ sieve |
+
+## Exceptional Langlands functoriality and residual spherical unitarity
+
+| # | Manuscript | Scope |
+|---|---|---|
+| 13 | [Unconditional Automorphic Descent from $\mathrm{GL}_7$ to $G_2$ via Residual Spherical Unitarity](preprints/13-gl7-g2-residual-unitarity/paper.pdf) | Unconditional Hundley–Liu Conjectures 1.0.3 & 1.0.1 over all number fields (every unramified finite place, no Ramanujan/Arthur); Lean 4 certificate [`DleenMath/E7UnitarityCertificate.lean`](lean/DleenMath/E7UnitarityCertificate.lean) (2,035 off-image exclusions, real cube coverage) |
+| 14 | [Residual Spherical Unitarity and Satake Containment for Exceptional Langlands–Shahidi $L$-Functions](preprints/14-exceptional-residual-unitarity/paper.pdf) | Exact $E_8/A_7$ ($\mathrm{GL}_8$) residual spherical spectra, all-field regular $C$-algebraic $\wedge^3$ holomorphy at $s=1$, unequal-gap $\mathrm{PGL}_3$ obstructions & $\mathrm{SO}_8$ Galois attachment, $E_7/E_6$ ($F_4$) & $E_8/E_7$ ($E_6$) containment, 23-parabolic survey |
 
 ## Verifying the Lean 4 formalizations
 

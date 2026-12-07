@@ -3,8 +3,8 @@ import DleenMath
 /-!
 # Axiom Audit for `DleenMath`
 
-Prints the kernel axiom footprint of the headline theorems across all three
-standalone Book formalizations. Every theorem depends strictly on Lean's
+Prints the kernel axiom footprint of the headline theorems in the
+standalone formalizations. Every theorem depends strictly on Lean's
 standard axioms `{propext, Classical.choice, Quot.sound}` (or a subset thereof).
 -/
 
@@ -42,3 +42,45 @@ standard axioms `{propext, Classical.choice, Quot.sound}` (or a subset thereof).
 #print axioms DleenMath.DivisionTowerBook.height_open_ball_half_subset_sums
 #print axioms DleenMath.DivisionTowerBook.card_monoidHom_zmod_pi_le
 #print axioms DleenMath.DivisionTowerBook.clustered_points_exponential_division_degree_general
+
+-- Paper 13: residual spherical unitarity
+#print axioms DleenMath.E7Unitarity.rankOne_symmetric
+#print axioms DleenMath.E7Unitarity.isolated_all_real_shifts
+#print axioms DleenMath.E7Unitarity.positive_roots_certificate
+#print axioms DleenMath.E7Unitarity.replay_sound
+#print axioms DleenMath.E7Unitarity.raw_parameter
+#print axioms DleenMath.E7Unitarity.accepted_excludes
+#print axioms DleenMath.E7Unitarity.face_census
+#print axioms DleenMath.E7Unitarity.orbit4_exclusion
+#print axioms DleenMath.E7Unitarity.orbit5_exclusion
+#print axioms DleenMath.E7Unitarity.orbit7_exclusion
+#print axioms DleenMath.E7Unitarity.orbit8_exclusion
+#print axioms DleenMath.E7Unitarity.orbit9_exclusion
+#print axioms DleenMath.E7Unitarity.orbit12_exclusion
+#print axioms DleenMath.E7Unitarity.orbit13_exclusion
+#print axioms DleenMath.E7Unitarity.orbit14_exclusion
+#print axioms DleenMath.E7Unitarity.orbit15_exclusion
+#print axioms DleenMath.E7Unitarity.orbit16_exclusion
+#print axioms DleenMath.E7Unitarity.orbit18_exclusion
+#print axioms DleenMath.E7Unitarity.orbit19_exclusion
+#print axioms DleenMath.E7Unitarity.weyl_append
+#print axioms DleenMath.E7Unitarity.coverage_sound
+#print axioms DleenMath.E7Unitarity.isolated_orbits
+#print axioms DleenMath.E7Unitarity.ambient_opposition_counterexample
+#print axioms DleenMath.E7Unitarity.all_reduced_longest
+#print axioms DleenMath.E7Unitarity.all_packet_exclusions
+#print axioms DleenMath.E7Unitarity.coverage_counts
+#print axioms DleenMath.E7Unitarity.component_opposition
+#print axioms DleenMath.E7Unitarity.reduced_longest_of_certificate
+#print axioms DleenMath.E7Unitarity.closed_cube_face_coverage
+#print axioms DleenMath.E7Unitarity.canonical_face_witnesses
+#print axioms DleenMath.E7Unitarity.distinct_canonical_faces
+#print axioms DleenMath.E7Unitarity.isolated_exclusion
+#print axioms DleenMath.E7Unitarity.closed_table_in_cube
+#print axioms DleenMath.E7Unitarity.root_level_identity
+#print axioms DleenMath.E7Unitarity.arrangement_from_roots
+#print axioms DleenMath.E7Unitarity.open_cube_face_coverage
+#print axioms DleenMath.E7Unitarity.reflection_space_witnesses
+#print axioms DleenMath.E7Unitarity.weyl_conjugation_preserves_quad
+#print axioms DleenMath.E7Unitarity.root_vectors_distinct
+#print axioms DleenMath.E7Unitarity.gamma_coordinates

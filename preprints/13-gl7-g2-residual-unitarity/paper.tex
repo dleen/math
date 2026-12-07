@@ -1,0 +1,384 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,hyperref}
+\emergencystretch=2.5em
+\hypersetup{hidelinks,pdfauthor={David Leen},pdftitle={Unconditional Automorphic Descent from GL7 to G2 via Residual Spherical Unitarity}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\PGSp}{\mathrm{PGSp}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\scg}{\mathrm{sc}}
+\newcommand{\wt}{\widetilde\varpi}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\id}[1]{\texttt{\detokenize{#1}}}
+\title[Automorphic descent from $\GL_7$ to $G_2$]{Unconditional Automorphic Descent from $\mathrm{GL}_7$ to $G_2$ via Residual Spherical Unitarity}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Let $\Pi$ be a self-contragredient cuspidal automorphic representation of $\GL_7$ over a number field. If its partial exterior-cube $L$-function has a pole at one, its Satake class at every unramified finite place belongs, up to conjugacy, to the seven-dimensional image of $G_2$. This supplies the local hypothesis in the descent theorem of Hundley and Liu and proves their two conjectures. The global input is their square-integrable residue on the similitude group of type $E_7$. After removing its central character, local unitarity forces simultaneous relations on the arguments and absolute values of the seven Satake eigenvalues. We prove this necessity by computing a Hermitian form on reflection representations. A Lean~4 certificate checks rational witnesses and real face coverage. The passage from these witnesses to automorphic descent uses the spherical Hecke correspondence and constancy of Weyl-type multiplicities on faces, including singular faces.
+\end{abstract}
+\maketitle
+
+\section{The descent statement}
+Let $r_7:G_2(\C)\hookrightarrow\SO_7(\C)$ be the irreducible representation of dimension seven. The six nonzero weights of $r_7$ are the short roots. On a maximal torus they give the three reciprocal pairs associated with $a,b,ab$. This describes \emph{semisimple} conjugacy into the image, including eigenvalues with multiplicity. Write $c_v(\Pi)$ for the Satake class in the normalization in which a tempered representation has eigenvalues of modulus one.
+
+\begin{theorem}\label{th:main}
+Let $F$ be a number field and $\Pi\simeq\widetilde\Pi$ an irreducible cuspidal automorphic representation of $\GL_7(\A_F)$. Suppose $L^S(s,\Pi,\wedge^3)$ has a pole at $s=1$ for some finite $S$ containing the infinite places and the ramified places of $\Pi$.
+\begin{enumerate}
+\item At every unramified finite place of $\Pi$, $c_v(\Pi)$ is $\GL_7(\C)$-conjugate into $r_7(G_2(\C))$.
+\item There exists a globally generic cuspidal representation of split $G_2(\A_F)$ with weak transfer $\Pi$.
+\item The irreducible generic Ginzburg--Rallis--Soudry descent of $\Pi$ to $\Sp_6(\A_F)$ has trivial central character and occurs in the exceptional theta lift from split $G_2$. It satisfies the three equivalent conditions of Ginzburg and Jiang in the sense of \cite[Conj.~1.0.1]{HL}.
+\end{enumerate}
+\end{theorem}
+
+Part (1) strengthens Conjecture 1.0.3 of Hundley and Liu. The all-places assertion concerns membership of $c_v(\Pi)$ in the image. The transfer in (2) matches the two representations at almost all places. The hypotheses impose neither temperedness nor algebraicity. The argument uses local representation theory in characteristic zero and applies at dyadic places as well. Section~\ref{sec:descent} identifies the symplectic descent without Arthur's classification or Galois representations.
+
+The step from a pole to membership at one place is indirect. A residue gives a unitary representation of an ambient group. Its spherical local constituent tests the proposed $\GL_7$ eigenvalues against the unitary dual of that group. One negative direction on a single Weyl type suffices for exclusion. We give the normalization of this test before enumerating its cases.
+
+\begin{remark}
+In his Tsinghua lecture of February 28, 2025, Wee Teck Gan announced joint work with Erez Lapid characterizing lifts from globally generic cuspidal $G_2$ to $\GL_7$ \cite{Gan}. As of December 2026 the author knows of no public preprint of that work. The lecture abstract supplies neither the local hypotheses nor a proof with which to compare the all-unramified-places assertion.
+\end{remark}
+
+\section{The pole and its denominator}\label{sec:analytic}
+Use the maximal Levi $GE_7$ of split $E_8$ and the parabolic $P=MU$ of $GE_7$ with $M\simeq\GL_7\times\GL_1$ in the conventions of \cite[\S\S4.1--4.2]{HL}. Take normalized induction of $(\Pi\boxtimes1)|\wt_2|^s$. On the dual unipotent Lie algebra the two grades give $\wedge^3 V\otimes z$ and $\wedge^6 V\otimes z^2$, with $V$ the standard representation and $z$ the $\GL_1$ character. The second is $V^\vee\otimes\det V\otimes z^2$. By \cite[Lem.~4.2.9, Rem.~4.2.11]{HL}, $\omega_\Pi=1$. Indeed the lemma writes $\Pi$ as a cubic twist of a self-dual representation of determinant one, whereas self-duality makes $\omega_\Pi$ quadratic. In odd degree $\Pi$ is of orthogonal type.
+
+The spherical scalar in the nonidentity constant term, away from $S$, is
+\[
+ \frac{L^S(s,\Pi,\wedge^3)}{L^S(s+1,\Pi,\wedge^3)}
+ \frac{L^S(2s,\widetilde\Pi)}{L^S(2s+1,\widetilde\Pi)} .
+\]
+The standard factors are regular and nonzero at their indicated arguments for $s=1$. Hundley--Liu, Proposition~4.2.12, invoking Kim--Shahidi \cite[Lem.~5.1]{KS} at $2$, gives a nonzero simple Eisenstein residue at $1$. Their Proposition~4.2.3 applies the square-integrability criterion to this positive pole, modulo the split center. Both propositions precede the local assumption in their descent argument. Here are two direct checks of the exterior-cube denominator.
+
+\begin{lemma}\label{lem:two}
+For a unitary cuspidal representation of $\GL_7(\A_F)$, the partial exterior-cube Euler logarithm converges locally uniformly after grouping the first term at each unramified prime, in an open neighborhood of $2$. In particular $L^S(s,\Pi,\wedge^3)$ is holomorphic and nonzero there.
+\end{lemma}
+\begin{proof}
+At an unramified prime of norm $q$ write $\alpha=(\alpha_1,\ldots,\alpha_7)$ and $\theta=\tfrac12-\tfrac1{50}=\tfrac{12}{25}$. The Luo--Rudnick--Sarnak bound gives $|\alpha_i|\leq q^\theta$ \cite{LRS}. For $e_3$ the third elementary symmetric polynomial, the logarithm on its initial half-plane is
+\[
+ \sum_{v\notin S}\sum_{k\geq1}\frac{e_3(\alpha_v^k)}{k q_v^{ks}} .
+\]
+The terms with $k\geq2$ converge absolutely and locally uniformly for $2(\Re s-3\theta)>1$: each numerator has modulus at most $35q^{3k\theta}$ and the resulting geometric tail is summable over primes.
+
+For $k=1$ let $\lambda_v(q^3)$ denote the degree-three coefficient of the local Rankin--Selberg Euler factor for $\Pi\times\widetilde\Pi$. Unitarity identifies the dual parameters with $\overline\alpha$ as a multiset. The Cauchy identity for Schur polynomials gives
+\[
+ \lambda_v(q^3)=\sum_{\lambda\vdash3}|s_\lambda(\alpha)|^2
+ \ \geq\ |s_{(1,1,1)}(\alpha)|^2=|e_3(\alpha)|^2.
+\]
+Jiang \cite[Th.~1.3, v2]{Jiang} bounds the positive Euler product with local terms $1+\sum_{k\ge2}\lambda_v(q^k)q^{-k t}$ for $t>49/50$. Its bounded partial products dominate $1+\sum_v\lambda_v(q^3)q^{-3t}$ over the same finite sets. Cauchy--Schwarz therefore bounds the absolute first-term sum by
+\[
+ \left(\sum_v\lambda_v(q_v^3)q_v^{-3t}\right)^{1/2}
+ \left(\sum_v q_v^{-(2\Re s-3t)}\right)^{1/2}.
+\]
+Choose $t=99/100$. Both inequalities $2\Re s-3t>1$ and $2(\Re s-3\theta)>1$ are strict at $s=2$. These bounds give normal convergence, for example on compact subsets of $\Re s>397/200$. Exponentiating gives a nonvanishing continuation agreeing with the original Euler product.
+\end{proof}
+
+\begin{remark}[An argument using only the classical Rankin--Selberg pole and meromorphy]\label{rem:classical}
+There is also a way to see the order at $2$ without the prime-power estimate of Jiang. Put $p_j=\sum_i\alpha_i^j$ and $6e_3=p_1^3-3p_1p_2+2p_3$. For real $t>1$, positivity of the unramified Rankin--Selberg logarithm gives
+\[
+ \sum_{v\notin S}\frac{|p_j(v)|^2}{j q_v^{jt}}
+ \ \leq\ \log L^S(t,\Pi\times\widetilde\Pi)
+ \ \leq\ \log(1/(t-1))+O(1) \quad(t\downarrow1).
+\]
+The last inequality uses the simple pole at one. At $\Re s=2$ the cubic term is summable by $|p_1|\le7q^\theta$ and the $j=1$ sum at $2-\theta$. For $p_1p_2$, use Cauchy--Schwarz with weights $q^{-u}$ and $q^{-(4-u)}$, where $1<u<3-4\theta$. The second square sum converges by $|p_2|\le7q^{2\theta}$. For $s=2+\epsilon$ choose $t=1+\epsilon/2$. Cauchy--Schwarz bounds the remaining term in absolute value by
+\[
+ \frac13\left(\sum_v |p_3(v)|^2 q_v^{-3t}\right)^{1/2}
+          \left(\sum_v q_v^{-t}\right)^{1/2}
+ \le \frac{1}{\sqrt3}\log(1/\epsilon)+O(1),
+\]
+using the simple pole of $\zeta_F$ for the second sum. These estimates also give normal convergence on $\Re s>2$, with the $k\ge2$ tail bounded at $2$ as above. A zero or pole of integer order $m$ at $2$ in the meromorphic continuation would give $|\log|L^S(2+\epsilon)||=|m|\log(1/\epsilon)+O(1)$. Thus $|m|\le1/\sqrt3$ forces $m=0$. This proof of regular nonvanishing uses no prime-power estimate to the left of one.
+\end{remark}
+
+\section{The adjoint group and all unramified places}\label{sec:local}
+In the simple-coroot basis the central cocharacter $z$ of $GE_7$ has coordinates $(2,3,4,6,5,4,3,2)$ \cite[Rem.~4.1.3]{HL}. It is primitive and parametrizes the whole center. The pairing with $\wt_2$ is $3$, and the pairing with $\wt_8$ is $2$. The latter weight extends to a rational character of $GE_7$ since it annihilates its derived coroots. At $s=1$ the inducing family, hence its residue $E_\Pi$, has central character $z(t)\mapsto|t|^3$. The $\GL_7$ contribution on scalar matrices is trivial. Set
+\begin{equation}\label{eq:twist}
+ E^\circ=E_\Pi\otimes|\wt_8|^{-3/2}.
+\end{equation}
+The twist kills the entire central character and preserves the root pairings. The quotient by $z(\mathbb G_m)$ is split $E_7^{\ad}$. Hilbert 90 gives surjectivity on rational and local points, and the integral torus has trivial first cohomology over the unramified valuation rings. Thus the adelic quotient is the adjoint adelic group. Equivalently one can take the norm-one subgroup before twisting and extending trivially along the split real center. The square-integrability statement modulo center now puts $E^\circ$ in the discrete $L^2$-spectrum of the adjoint group.
+
+Choose an irreducible summand of this residual image. Taking the residue and projecting to it gives a nonzero equivariant map from the specialized normalized induction. Specialization is valid because the pole is simple: sections vanishing to first order have zero residue. At each $v$ one may fix the other tensor factors with nonzero image to see that the local irreducible constituent is a quotient of the local induction. All its local components are unitary.
+
+Fix any finite place with $\Pi_v$ unramified and write $q=q_v$. The eigenvalues are inversion-stable and have product one. In odd degree there is an unpaired $+1$ and all other entries can be paired reciprocally (the multiplicity of $-1$ is even). Write the eigenvalues as
+\[
+  1,\ t_1,t_1^{-1},t_2,t_2^{-1},t_3,t_3^{-1},
+  \qquad t_i=e^{2\pi i a_i}q^{x_i},\quad |x_i|<\tfrac12 .
+\]
+The last inequality follows already from \cite{LRS}. In the trace-zero hyperplane of $\R^8$ index coordinates by $0,\dots,7$ and write
+\[
+ d=(1,1,1,1,1,1,1,-7)/4,\quad
+ b(x)=(0,x_1,-x_1,x_2,-x_2,x_3,-x_3,0),\quad \nu=d+b(x).
+\]
+The compact torus element $u$ has angles $b(a)$. In the $\mathfrak{sl}_8\oplus\wedge^4\C^8$ realization the positive roots, of squared length two, are
+\begin{equation}\label{eq:roots}
+ \begin{array}{ccl}
+ 0&21&e_i-e_j\quad(0\le i<j<7),\\
+ 1&35&\sum_{i\in I}e_i-\tfrac12\mathbf1\quad(I\subset\{0,\dots,6\},\ |I|=4),\\
+ 2&7&e_i-e_7\quad(0\le i<7).
+ \end{array}
+\end{equation}
+The first column is the pairing with $d$, as follows by taking the dot product. In determinant one the four-index sums restrict to negatives of the complementary three-index sums. The contragredient convention for the $A_6$ torus gives the same inducing multiset by self-duality. These pairings realize the two dual grades above and the $A_6$ roots. They determine the real parameter uniquely; a central ambiguity in lifting the compact part in the dual group leaves all the root values unchanged.
+
+\begin{lemma}\label{lem:cyclic}
+The local component of the chosen residual summand at $v$ is the spherical irreducible subquotient $J(uq^\nu)$. In particular $J(uq^\nu)$ is unitary, including when $v\in S$.
+\end{lemma}
+\begin{proof}
+Every difference between two real exponents of the inducing $\GL_7$ has absolute value $<1$. The unramified principal series for this general linear group is irreducible, by the rank-one reducibility criterion. Induction in stages identifies the specialized ambient induction with the Borel principal series, in the positive convention where the spherical vector generates at dominant real parameter.
+
+For the three rows of \eqref{eq:roots} the ranges of the real pairings are respectively $(-1,1)$, $(-1/2,5/2)$ and $(3/2,5/2)$. In the middle row one can use the complementary triple and the zero total sum of $b(x)$. In particular no positive root has pairing $-1$. To see why this is a quotient criterion even at singular parameters, pass to the real graded block for the elliptic part $u$ under the Barbasch--Moy reduction \cite[\S\S4,6,8]{BM}. Its roots are the roots trivial on $u$, with inherited positives, as detailed below. The reduction carries principal series to the corresponding induced module and detects the spherical constituent: on finite Weyl types the passage back induces from the stabilizer, so trivial-type multiplicity is preserved by Frobenius reciprocity. One may choose the identity coset for the block at $u$; the positive active roots then have the order inherited from the original induction. Equivalently, use invertible rank-one intertwiners across negative real pairings to put the inducing character in the closed positive chamber. Every root crossed has pairing strictly between $-1$ and $0$, hence avoids both reducibility values.
+
+In the equal-parameter graded principal series at real $\nu$ the spherical generator criterion is $\prod_{\alpha>0}(1+\pair{\alpha}{\nu})\ne0$ \cite[Prop.~2.9(b)]{KR}, with the product over active positive roots. It applies also on the walls of the dominant chamber. A generator has nonzero image in every nonzero quotient. The spherical line has multiplicity one, so the irreducible quotient furnished by the residue is $J(uq^\nu)$. This argument used only that $\Pi_v$ is unramified.
+\end{proof}
+
+\section{The Hermitian form on a face}\label{sec:form}
+Let $D=Z_{E_7^{\scg}(\C)}(u)$ in the dual of the adjoint group. The simply connected hypothesis matters: Steinberg's connected-centralizer theorem \cite{Steinberg} gives
+\[
+ \Phi_D=\{\alpha:\alpha(u)=1\},\qquad
+ W_D=W(\Phi_D)=\operatorname{Stab}_{W(E_7)}(u).
+\]
+Indeed a Weyl element fixing $u$ has a representative in the normalizer of the torus in $D$. There is therefore no extra component group in the reduction at $u$. Barbasch--Moy \cite[\S4, Th.~8.1]{BM} identifies unitarity of the spherical subquotient with unitarity of the spherical simple of the graded Hecke algebra for $D$ at the real parameter $\nu$. The rank-one parameters equal one in logarithms base $q$: the ambient group is split, with simply laced roots and equal Hecke parameters. The spherical type corresponds on both sides as in Lemma~\ref{lem:cyclic}.
+
+Write $x=(x_1,x_2,x_3)$ and partition the seven slots according to their angles modulo one. The local Hermitian condition is that in each angle block the multiset of real exponents equals its negative. This follows from unitarity under $\lambda\mapsto1/\overline\lambda$. Conversely this condition gives the indicated multiset symmetry. Inversion symmetry is built into the reciprocal coordinates. Composing the two permutations gives $p\in S_7$ negating the angles while fixing the real vector and $d$. Since $-1\in W(E_7)$, $-p$ fixes $u$ and sends $\nu$ to $-\nu$. This can also be seen directly on the determinant-one diagonal seven-torus, where $p$ acts by permuting entries. Thus the central projection of $\nu$ in $D$ is zero. In each simple factor the dominant projection $\eta$ satisfies $w_0\eta=-\eta$: both sides represent the unique antidominant point of the Weyl orbit. When testing one factor the components orthogonal to its roots must first be discarded.
+
+Let $V$ be the reflection representation of such a factor with Euclidean inner product. Choose a reduced word for its longest element, with simple roots $\beta_1,\ldots,\beta_l$ in chronological order. Starting from $p_0=\eta$, define
+\begin{equation}\label{eq:long}
+ c_i=\pair{\beta_i}{p_{i-1}},\quad p_i=s_{\beta_i}p_{i-1},\quad
+ R_i=\frac{I+c_i s_{\beta_i}}{1+c_i},\qquad M=R_l\cdots R_1 .
+\end{equation}
+Each $c_i$ is the pairing of $\eta$ with a positive inversion root, hence nonnegative. Barbasch--Ciubotaru--Pantano \cite[Prop.~3.6, Cor.~3.7, (3.25)--(3.26)]{BCP} identify the image of the normalized long intertwiner with the spherical simple, also for weak dominance. In the compact realization of the principal series its block on the multiplicity space of a Weyl type gives the pullback of the invariant form, normalized to be positive on the trivial type. To see the normalization in \eqref{eq:long}, on the two eigenspaces of a simple reflection the normalized factors are $1$ and $(1-c_i)/(1+c_i)$. Applying the factors in word order to the contragredient of the type gives precisely \eqref{eq:long} in the Euclidean reflection model. The product is self-adjoint at opposition. The kernel is the radical. Thus $\pair{v}{Mv}<0$ for \emph{one} $v\in V$ rules out unitarity, including when $M$ has a kernel.
+
+Cut the cube $(-\tfrac12,\tfrac12)^3$ by the levels $-1,0,1$ of $\pair{\alpha}{d+b(x)}$ for the roots in \eqref{eq:roots}. A face means the relative interior of a cell, in any dimension. Fix $u$ and a face on which the block Hermitian condition holds. The root signs are fixed, so a single Weyl element moves the component parameter into the closed dominant chamber throughout the face. Every positive root in that chamber has fixed status $0$, $(0,1)$, $1$, or $(1,\infty)$. In particular both $\Phi_0$ and $\Phi_1$, the roots pairing to $0$ and $1$, are fixed. Barbasch--Ciubotaru \cite[Th.~in \S2.4]{BC} show that each Weyl-type multiplicity of the spherical simple is constant there. By the image statement this is precisely the rank of the corresponding block of $M$. The matrices are continuous, with positive denominators; a nonzero eigenvalue can change sign only through zero. Constant rank therefore makes their positive and negative indices locally constant, hence constant on the connected face. This uses the multiplicity theorem \emph{on} the face and makes no rank comparison to an adjacent face.
+
+\section{Compact parameters and real faces}\label{sec:cases}
+A parameter is in the seven-dimensional image exactly when
+\begin{equation}\label{eq:relation}
+ a_1+j a_2+k a_3=0\pmod1,\qquad x_1+j x_2+k x_3=0
+ \quad\text{for one }(j,k)\in\{\pm1\}^2 .
+\end{equation}
+Indeed one can choose one member of each reciprocal pair so their product is one. The torus weights in Section~1 give the converse. This remains true for repeated roots of unity: removing a single $1$ leaves a unique multiset of inverse pairs up to order and inversion. Using independent signs in the two equations would enlarge the locus.
+
+The Weyl group $W(B_3)$ of signed permutations acts by relabeling the inverse pairs, simultaneously on $a$ and $x$. The positive roots restricted to angles give, up to sign and omission of the zero functional, the following sixteen forms:
+\begin{equation}\label{eq:functionals}
+ a_i,\quad 2a_i,\quad a_i\pm a_j\ (i<j),\quad a_1\pm a_2\pm a_3 .
+\end{equation}
+This list follows by substitution in \eqref{eq:roots}. Knowledge of which forms are integral determines the embedded centralizer, equality of angles in all seven slots, and the permitted signs in \eqref{eq:relation}. On the real side the corresponding matching tests involve only $x_i=0$, $x_i=\pm x_j$ and $x_1\pm x_2\pm x_3=0$. These are all cuts of the real arrangement. Thus the tests are constant on each relative interior.
+
+\begin{proposition}\label{prop:census}
+There are nineteen signed-permutation orbits of compact vanishing patterns. The closed real cube has face vector $(59,250,336,144)$ and $499$ faces are contained in its interior. Among the $19\cdot499$ orbit--face pairs, $2,225$ satisfy the Hermitian condition. Of these, $190$ satisfy \eqref{eq:relation}.
+\end{proposition}
+\begin{proof}
+Here is a common enumeration for the compact and real calculations. Represent angles modulo integers in the chamber $0\le C\le B\le A\le1/2$ by changes of sign and order. For real shifts use the same chamber after sorting absolute values. In its relative interior only the two extra planes
+\[
+ A-B-C=0,\qquad A+B+C=1
+\]
+can occur. For the compact problem this follows by setting each form of \eqref{eq:functionals} equal to an integer. On the chamber boundary, equalities such as $A+B-C=1$ can occur only where the bounding coordinates force them. For the real problem direct substitution in \eqref{eq:roots} gives the $21$ interior planes: the three coordinates at zero, the six pairwise signed equalities, and the four forms $x_1\pm x_2\pm x_3$ at each of $-1,0,1$. Add the six outer planes. Consequently both arrangements on the sorted chamber are stratified by the signs, including zeros, of
+\begin{equation}\label{eq:six}
+ 1/2-A,\quad A-B,\quad B-C,\quad C,\quad A-B-C,\quad A+B+C-1 .
+\end{equation}
+
+Table~\ref{tab:chamber} is the complete enumeration in this chamber. An entry $t$ stands for $t/144$; its distinct signed permutations represent all indicated real faces. To reproduce the enumeration, intersect triples of independent planes of \eqref{eq:six}, retaining vertices in the chamber. For each sign choice, take the vertices satisfying its weak inequalities and equalities, and average these vertices. Retain the choice precisely if the vertex set is nonempty and the average has its specified signs. This works in every dimension: each nonempty closed cell is a bounded polytope and is the convex hull of these vertices, and the average lies in its relative interior. The indicated representatives have those same signs. The dimension is three minus the rank of the normals of the tight planes in the full cube. If the nonzero absolute coordinates of a chamber point have multiplicities $m_i$ and $m_0$ coordinates vanish, its orbit size is $2^{3-m_0}3!/(m_0!\prod m_i!)$. Summing by dimension gives the stated face vector and $59-250+336-144=1$ for the closed cube. Omitting the eleven chamber entries with $A=1/2$ gives $499$.
+
+For the compact orbit column, at each point compute the set of integral forms of \eqref{eq:functionals} and identify sets related by signed permutations. More explicitly, evaluate each of the sixteen integer coefficient rows on $t$ modulo $144$; for each signed permutation of the selected rows make their first nonzero entries positive and sort the rows lexicographically. The least of these sorted lists is the orbit key. Comparing the keys with those of Table~\ref{tab:patterns} yields its nineteen labels, all distinct. For each listed compact representative, group the slots $0,\pm a_1,\pm a_2,\pm a_3$ modulo one. For each of the $499$ signed real representatives retain those giving identical sorted lists of exponents and their negatives in each block. Among these, test the four sign choices of \eqref{eq:relation}. Table~\ref{tab:patterns} records both counts per orbit.
+\end{proof}
+
+\begin{table}[htbp]
+\caption{The complete face table up to signed permutations. Here $t=144(A,B,C)$, $m$ is its real orbit size, and $o$ is the compact pattern at the same point.}\label{tab:chamber}
+\centering\small
+\begin{tabular}{rrr@{\qquad}rrr@{\qquad}rrr}\toprule
+$t$&$m$&$o$&$t$&$m$&$o$&$t$&$m$&$o$\\\midrule
+$(0,0,0)$ & 1 & 19 & $(48,48,48)$ & 8 & 13 & $(72,36,0)$ & 24 & 8 \\
+$(24,24,24)$ & 8 & 10 & $(54,27,9)$ & 48 & 1 & $(72,36,12)$ & 48 & 2 \\
+$(36,0,0)$ & 6 & 15 & $(60,42,42)$ & 24 & 7 & $(72,36,36)$ & 24 & 12 \\
+$(36,18,18)$ & 24 & 7 & $(60,60,24)$ & 24 & 7 & $(72,54,18)$ & 48 & 9 \\
+$(36,36,0)$ & 12 & 14 & $(60,60,60)$ & 8 & 10 & $(72,54,54)$ & 24 & 6 \\
+$(40,28,28)$ & 24 & 3 & $(64,52,28)$ & 48 & 4 & $(72,60,36)$ & 48 & 2 \\
+$(40,40,16)$ & 24 & 3 & $(64,52,52)$ & 24 & 3 & $(72,72,0)$ & 12 & 18 \\
+$(48,12,12)$ & 24 & 3 & $(64,64,40)$ & 24 & 3 & $(72,72,36)$ & 24 & 11 \\
+$(48,24,0)$ & 24 & 5 & $(66,57,39)$ & 48 & 1 & $(72,72,72)$ & 8 & 17 \\
+$(48,36,12)$ & 48 & 4 & $(72,0,0)$ & 6 & 16 &  &  &  \\
+$(48,39,21)$ & 48 & 1 & $(72,18,18)$ & 24 & 6 &  &  &  \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Compact patterns and Hermitian faces. The variables $a,b,c$ are independent modulo rational relations with $1$ and $h=1/2$. The labels specify embedded root systems. Columns $G$ and $N$ count on-image and off-image faces. Column $K$ counts canonical witnesses; a star denotes the uniform $A_1$ argument.}\label{tab:patterns}
+\centering\small
+\begin{tabular}{rl l rrr}\toprule
+$o$&$(a_1,a_2,a_3)$&type of $\Phi_D$&$G$&$N$&$K$\\\midrule
+1 & $(a,b,c)$ & $A_1^{4}$ & 0 & 1 & $\ast$ \\
+2 & $(a,b,h)$ & $A_1^{5}$ & 0 & 3 & $\ast$ \\
+3 & $(a,b,b)$ & $A_3\,A_1^{2}$ & 0 & 3 & $\ast$ \\
+4 & $(a+b,a,b)$ & $A_2\,A_1^{3}$ & 1 & 0 & 0 \\
+5 & $(a,b,0)$ & $D_4\,A_1$ & 0 & 3 & 2 \\
+6 & $(a,a,h)$ & $A_3\,A_1^{3}$ & 0 & 49 & $\ast$ \\
+7 & $(a,a/2,a/2)$ & $A_3\,A_2\,A_1$ & 3 & 0 & 0 \\
+8 & $(a,h,0)$ & $D_4\,A_1^{2}$ & 0 & 17 & 6 \\
+9 & $(a,a,h-a)$ & $A_3\,A_1^{3}$ & 1 & 2 & 1 \\
+10 & $(a,a,a)$ & $A_5\,A_1$ & 0 & 7 & $\ast$ \\
+11 & $(a,h,h)$ & $D_4\,A_1^{2}$ & 0 & 17 & $\ast$ \\
+12 & $(1/4,1/4,h)$ & $A_3^{2}\,A_1$ & 3 & 46 & 12 \\
+13 & $(1/3,1/3,1/3)$ & $A_5\,A_2$ & 7 & 0 & 0 \\
+14 & $(a,a,0)$ & $D_5\,A_1$ & 5 & 44 & 12 \\
+15 & $(a,0,0)$ & $D_6$ & 0 & 17 & 4 \\
+16 & $(0,0,h)$ & $D_6\,A_1$ & 0 & 499 & 42 \\
+17 & $(h,h,h)$ & $D_6\,A_1$ & 0 & 499 & $\ast$ \\
+18 & $(0,h,h)$ & $D_6\,A_1$ & 85 & 414 & 34 \\
+19 & $(0,0,0)$ & $E_7$ & 85 & 414 & 16 \\
+\midrule
+&\multicolumn{2}{l}{Total}&190&2035&129\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exact exclusion on the reflection representation}\label{sec:exclusion}
+\begin{proposition}\label{prop:exclude}
+At every Hermitian point of the open cube failing \eqref{eq:relation}, the spherical simple for $D$ has a negative direction on the reflection type of a simple factor.
+\end{proposition}
+\begin{proof}
+Let $\gamma=e_0-e_7$. In the seven starred rows of Table~\ref{tab:patterns}, applying the integral-form test to \eqref{eq:roots} gives $\gamma$ as the only active grade-two root, perpendicular to every other active positive root. Thus it is a simple $A_1$ component. At \emph{every} shift its pairing with $\nu$ is $2$, giving eigenvalue $-1/3$ on its root line and quadratic value $-2/3$ on $\gamma$. This excludes $579$ pairs at once.
+
+For the other rows select the connected component of the active roots containing $\gamma$. Two positive roots are joined if they have nonzero dot product. The simple roots are those which are not the sum of two positive roots of this component. For a given angle pattern, two representatives with matching multisets of shifts in each angle block are related by permutations inside these blocks. Such permutations fix $d$ and are generated by active grade-zero reflections. They preserve the ambient spherical parameter up to $W_D$. This reduces the remaining $1,456$ pairs to the $129$ different signatures in Table~\ref{tab:canonical}. Its multiplicities count all lifts by these permutations, without identifying different compact patterns. A change of positive system of a component gives the same block up to isometry: conjugate all the roots, the parameter and the test vector by the same orthogonal transformation in \eqref{eq:long}.
+
+Here are the rational operations used for each canonical entry. Move $d+b(t/144)$ to component dominance by reflecting in simple roots of negative pairing. A reduced longest word is obtained by starting a regular interior point in the chamber and reflecting in a simple root of positive pairing until the point is antidominant. Each step adds an inversion; equivalently check that the word sends all positive roots to negatives and has length the number of positive roots. In \eqref{eq:long} one can then use the ambient dominant vector $p$ for all pairings. Its component projection is $(p-w_0p)/2$, since $w_0$ negates the projection and fixes its perpendicular part. The full ambient vector need not be negated by this one factor.
+
+For an independent way to reproduce the sign column implicit in Table~\ref{tab:canonical}, start $B$ with the simple roots of the factor as columns and $Y=B$. For each successive root $\beta$ of the chosen word perform the updates
+\[
+ c=\beta^T p,\qquad p\gets p-c\beta,\qquad
+ Y\gets Y-\frac{c}{1+c}\,\beta(\beta^T Y).
+\]
+The final small symmetric matrix $H=B^TY$ is the form in a basis of the reflection space; no orthonormalization is needed. Its inertia can be computed with rational symmetric elimination. Split off a nonzero diagonal pivot and take its Schur complement, counting the sign of the pivot. If all diagonal entries vanish and some off-diagonal entry is nonzero, its principal two-by-two block has one sign of each kind and is invertible. A zero remainder contributes only to the radical. Applying these rules gives a negative direction in each of the $129$ cases. For a kernel-checkable alternative, each entry also carries an integer vector in the span of the simple roots with strictly negative quadratic value. The exact word, vector, simple-root coordinates and rational replay proof are in the accompanying module (Appendix~\ref{sec:lean}). Thus the finite sign assertion can be checked either by computing $H$ or by testing the supplied vector.
+
+\begin{example}
+For row $5$ and $t=0$ the factor is $D_4$. In order, label its four simple roots $A=e_0-e_5$, $B=e_{\{3,4,5,6\}}-\mathbf1/2$, $C=e_{\{1,2,5,6\}}-\mathbf1/2$, $D'=e_5-e_6$, where $e_I=\sum_{i\in I}e_i$. A chronological longest word is
+$A,B,A,C,A,B,D',A,B,C,A,D'$.
+Starting at $p=d$, on the vector $2D'$ the recurrence gives $\pair{2D'}{M(2D')}=-8/27$. This example is on several walls and uses the form on the image of the intertwiner.
+\end{example}
+
+Every other point of a given face has the same Hermitian eligibility and image test as its representative. Section~\ref{sec:form} transports the strict negative index throughout that face. This completes the exclusion.
+\end{proof}
+
+For example, in row $19$ the compact element is the identity, yet the Hermitian shift $x=(1/4,0,0)$ fails every real equation in \eqref{eq:relation}. It occurs as the entry $(36,0,0)$ in Table~\ref{tab:canonical}. Compact membership alone would miss this exclusion. As a calibration, applying the same inertia calculation to every simple factor on the $190$ Hermitian on-image faces gives positive semidefinite reflection forms on all $190$. Sufficiency for unitarity would require positivity on every Weyl type. The argument above uses only necessity.
+
+\section{Completion of the global descent}\label{sec:descent}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The spherical constituent of Lemma~\ref{lem:cyclic} is unitary at the chosen $v$. Proposition~\ref{prop:exclude} forces \eqref{eq:relation}, giving (1). Thus the pole and the almost-everywhere Satake condition of Hundley--Liu \cite[Th.~1.0.2]{HL} both hold. Their descent produces the globally generic cuspidal representation $\tau$ of $G_2(\A_F)$ in (2).
+
+For (3), use the exceptional theta tower \cite{tower} to lift $\tau$ to $\PGSp_6$. Savin's Whittaker calculation \cite[App.~A]{HKT} gives global genericity. The unramified correspondence gives standard weak transfer $\Pi$. As in \cite[p.~4398]{HL}, cuspidality here follows from cuspidality of $\Pi$: a contribution from a lower stage has standard transfer with proper isobaric support, which cannot agree with $\Pi$ almost everywhere by strong multiplicity one on $\GL_7$. In the tower the lower $A_2$ transfer restricts $r_7$ as $\mathbf1\oplus\mathbf3\oplus\mathbf3^\vee$. Take a globally generic constituent $\sigma'$ on restriction to $\Sp_6$. The center of $\Sp_6$ acts trivially on it, since the action factors through $\PGSp_6$.
+
+Let $\sigma$ be the irreducible generic classical descent of $\Pi$ \cite{GRS}. Fix its global Whittaker datum. The theta restriction admits a constituent for that datum: the rational adjoint torus acts transitively on the nondegenerate characters with respect to a fixed global additive character. Conjugation by a rational similitude transports the Whittaker integral and preserves the space of the theta lift. Use such a $\sigma'$ throughout. Both standard transfers are $\Pi$, by strong multiplicity one for general linear groups.
+
+At every finite $v$, Cogdell--Kim--Piatetski-Shapiro--Shahidi \cite[Prop.~7.2 and proof of Th.~9.2]{CKPSS} identify the twisted $\gamma$-factors for either local representation with those of $\Pi_v$ against every supercuspidal general linear twist, and identify the standard $\varepsilon$-factors. Lapid's identity \cite[Th.~1]{Lapid} gives
+\[
+ \sigma_v(-I)=\varepsilon(1/2,\sigma_v,\psi_v)
+ =\varepsilon(1/2,\sigma'_v,\psi_v)=\sigma'_v(-I).
+\]
+This supplies the common central character in Jo's local converse theorem \cite[Th.~A]{Jo}. With the same Whittaker datum, twists by $\GL_m$ for $1\le m\le3$ suffice; the normalized integral and Langlands--Shahidi factors agree by \cite[Th.~3.5]{Jo}. Hence $\sigma_v\simeq\sigma'_v$.
+
+At an infinite place \cite[Th.~1.1]{CKPSS} gives the transfer of the archimedean Langlands parameter. Equality of the seven-dimensional parameters determines the $\SO_7(\C)$-conjugacy class: a semisimple Weil representation has a unique invariant nondegenerate symmetric form up to its commutant, by its isotypic decomposition; an orthogonal conjugator of determinant $-1$ can be multiplied by $-I$ in odd dimension. In the resulting real Langlands packet at most one member is generic for the chosen datum (use \cite[Th.~11.5]{Shelstad} on the tempered inducing Levi; a Whittaker functional on a quotient pulls back to the standard module, where heredity forces its tempered inducing datum to be generic). At a complex place the packet is a singleton. Therefore all local components agree. The restricted tensor products identify $\sigma$ with the constituent in the theta lift. In particular its center acts trivially. In the formulation on $\PGSp_6$ the three conditions are occurrence in the exceptional lift, the pole at one of the spin $L$-function, and nonvanishing of the generalized Shalika period \cite[Th.~1.1]{GJ}. Applied to the theta representation containing $\sigma$, this gives the assertion in the formulation of Hundley--Liu.
+\end{proof}
+
+\clearpage
+\appendix
+\section{Canonical shift representatives}\label{sec:canonical}
+Table~\ref{tab:canonical} uses the orientation of the angles in Table~\ref{tab:patterns}, which matters when coordinates are interchanged. Each integer triple $t$ specifies the actual shift $t/144$. The multiplicity $m$ is the number of distinct source faces with the same sorted shift list in every angle block. For example the two representatives in row $5$ stand for three faces, since $(0,0,36)$ and $(0,0,-36)$ are interchanged inside the zero-angle block. Canonical means one stored representative for each such signature in each non-isolated row.
+\begin{table}[h!]
+\caption{All $129$ canonical witnesses, in certificate order down columns. Each has strictly negative quadratic value on the selected reflection type.}\label{tab:canonical}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrr@{\qquad}rrr@{\qquad}rrr@{\qquad}rrr}\toprule
+$o$&$t$&$m$&$o$&$t$&$m$&$o$&$t$&$m$&$o$&$t$&$m$\\\midrule
+5 & $(0,0,0)$ & 1 & 15 & $(0,0,0)$ & 1 & 16 & $(54,27,9)$ & 16 & 18 & $(48,24,0)$ & 8 \\
+5 & $(0,0,36)$ & 2 & 15 & $(0,36,0)$ & 4 & 16 & $(57,39,66)$ & 16 & 18 & $(48,39,21)$ & 16 \\
+8 & $(0,0,0)$ & 1 & 15 & $(0,36,36)$ & 4 & 16 & $(60,24,60)$ & 16 & 18 & $(48,48,48)$ & 8 \\
+8 & $(0,0,36)$ & 2 & 15 & $(0,48,24)$ & 8 & 16 & $(60,42,42)$ & 16 & 18 & $(52,64,28)$ & 16 \\
+8 & $(0,24,48)$ & 4 & 16 & $(0,0,0)$ & 1 & 16 & $(60,60,24)$ & 8 & 18 & $(52,64,52)$ & 16 \\
+8 & $(0,36,0)$ & 2 & 16 & $(0,0,36)$ & 2 & 16 & $(60,60,60)$ & 8 & 18 & $(54,27,9)$ & 16 \\
+8 & $(0,36,36)$ & 4 & 16 & $(12,12,48)$ & 8 & 16 & $(64,28,52)$ & 16 & 18 & $(57,66,39)$ & 16 \\
+8 & $(0,48,24)$ & 4 & 16 & $(18,18,36)$ & 8 & 16 & $(64,40,64)$ & 16 & 18 & $(60,42,42)$ & 8 \\
+9 & $(0,0,36)$ & 2 & 16 & $(24,0,48)$ & 8 & 16 & $(64,52,28)$ & 16 & 18 & $(60,60,24)$ & 16 \\
+12 & $(0,0,36)$ & 2 & 16 & $(24,24,24)$ & 8 & 16 & $(64,52,52)$ & 16 & 18 & $(60,60,60)$ & 8 \\
+12 & $(12,-12,48)$ & 4 & 16 & $(27,9,54)$ & 16 & 16 & $(64,64,40)$ & 8 & 18 & $(64,52,28)$ & 16 \\
+12 & $(18,-18,36)$ & 4 & 16 & $(28,28,40)$ & 8 & 16 & $(66,39,57)$ & 16 & 18 & $(64,52,52)$ & 8 \\
+12 & $(24,-24,24)$ & 4 & 16 & $(36,0,0)$ & 4 & 16 & $(66,57,39)$ & 16 & 18 & $(64,64,40)$ & 16 \\
+12 & $(28,-28,40)$ & 4 & 16 & $(36,0,36)$ & 8 & 18 & $(0,36,0)$ & 4 & 18 & $(66,57,39)$ & 16 \\
+12 & $(40,-40,16)$ & 4 & 16 & $(36,12,48)$ & 16 & 18 & $(0,48,24)$ & 8 & 19 & $(24,24,24)$ & 8 \\
+12 & $(42,-42,60)$ & 4 & 16 & $(36,18,18)$ & 16 & 18 & $(9,54,27)$ & 16 & 19 & $(36,0,0)$ & 6 \\
+12 & $(48,-48,48)$ & 4 & 16 & $(36,36,0)$ & 4 & 18 & $(12,48,12)$ & 16 & 19 & $(40,28,28)$ & 24 \\
+12 & $(52,-52,64)$ & 4 & 16 & $(39,21,48)$ & 16 & 18 & $(16,40,40)$ & 8 & 19 & $(40,40,16)$ & 24 \\
+12 & $(60,-60,24)$ & 4 & 16 & $(40,16,40)$ & 16 & 18 & $(21,48,39)$ & 16 & 19 & $(48,12,12)$ & 24 \\
+12 & $(60,-60,60)$ & 4 & 16 & $(40,28,28)$ & 16 & 18 & $(24,24,24)$ & 8 & 19 & $(48,24,0)$ & 24 \\
+12 & $(64,-64,40)$ & 4 & 16 & $(40,40,16)$ & 8 & 18 & $(24,48,0)$ & 8 & 19 & $(48,39,21)$ & 48 \\
+14 & $(0,0,36)$ & 2 & 16 & $(42,42,60)$ & 8 & 18 & $(24,60,60)$ & 8 & 19 & $(48,48,48)$ & 8 \\
+14 & $(12,-12,48)$ & 4 & 16 & $(48,0,24)$ & 8 & 18 & $(27,54,9)$ & 16 & 19 & $(54,27,9)$ & 48 \\
+14 & $(24,-24,24)$ & 4 & 16 & $(48,12,12)$ & 16 & 18 & $(28,40,28)$ & 16 & 19 & $(60,42,42)$ & 24 \\
+14 & $(28,-28,40)$ & 4 & 16 & $(48,12,36)$ & 16 & 18 & $(28,64,52)$ & 16 & 19 & $(60,60,24)$ & 24 \\
+14 & $(36,-36,0)$ & 2 & 16 & $(48,21,39)$ & 16 & 18 & $(36,0,0)$ & 2 & 19 & $(60,60,60)$ & 8 \\
+14 & $(40,-40,16)$ & 4 & 16 & $(48,24,0)$ & 8 & 18 & $(39,48,21)$ & 16 & 19 & $(64,52,28)$ & 48 \\
+14 & $(42,-42,60)$ & 4 & 16 & $(48,36,12)$ & 16 & 18 & $(39,66,57)$ & 16 & 19 & $(64,52,52)$ & 24 \\
+14 & $(48,-48,48)$ & 4 & 16 & $(48,39,21)$ & 16 & 18 & $(40,28,28)$ & 8 & 19 & $(64,64,40)$ & 24 \\
+14 & $(52,-52,64)$ & 4 & 16 & $(48,48,48)$ & 8 & 18 & $(40,40,16)$ & 16 & 19 & $(66,57,39)$ & 48 \\
+14 & $(60,-60,24)$ & 4 & 16 & $(52,28,64)$ & 16 & 18 & $(40,64,64)$ & 8 &  &  &  \\
+14 & $(60,-60,60)$ & 4 & 16 & $(52,52,64)$ & 8 & 18 & $(42,60,42)$ & 16 &  &  &  \\
+14 & $(64,-64,40)$ & 4 & 16 & $(54,9,27)$ & 16 & 18 & $(48,12,12)$ & 8 &  &  &  \\
+\bottomrule\end{tabular}
+\end{table}
+
+\section{Formal statements and their mathematical scope}\label{sec:lean}
+The module is \id{DleenMath.E7UnitarityCertificate}. All theorems in Table~\ref{tab:lean} belong to the namespace \id{DleenMath.E7Unitarity}. The integer encoding uses twice the root vector, $144$ times the shift triple and $576$ times the ambient parameter. Rational replay clears positive denominators, checks integer identities at each step, and pulls back the final strict inequality to the Euclidean quadratic form. The real coverage theorems quantify over arbitrary real coordinates.
+
+\begin{table}[htbp]
+\caption{Paper claims and Lean endpoints.}\label{tab:lean}
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.43\linewidth}>{\raggedright\arraybackslash}p{0.53\linewidth}@{}}\toprule
+Claim & Theorem within the namespace\\\midrule
+Root counts, grades, distinct vectors & \id{positive_roots_certificate}, \id{root_vectors_distinct}\\
+Root levels and the 21 internal planes & \id{root_level_identity}, \id{arrangement_from_roots}\\
+Distinct sign faces, $f$-vector, Euler sum & \id{face_census}\\
+Every real cube point has a table sign vector & \id{closed_cube_face_coverage}, \id{open_cube_face_coverage}\\
+Selected connected components and shortest longest words & \id{all_reduced_longest}\\
+Integer replay implies rational negativity & \id{replay_sound}, \id{accepted_excludes}\\
+Opposition on the component projection & \id{component_opposition}, \id{ambient_opposition_counterexample}\\
+Grade-zero lifts and coverage of eligible listed faces & \id{coverage_sound}, \id{all_packet_exclusions}\\
+Canonical witnesses and distinct signatures & \id{canonical_face_witnesses}, \id{distinct_canonical_faces}\\
+Negative vectors in the simple-root span & \id{reflection_space_witnesses}\\
+Orthogonal transport of the quadratic test & \id{weyl_conjugation_preserves_quad}\\
+The isolated root and all real shifts & \id{gamma_coordinates}, \id{isolated_exclusion}\\
+Per-pattern counts, $129$ blocks, $2035$ pairs & \id{coverage_counts}\\\bottomrule
+\end{tabular}
+\end{table}
+
+The compact list enters the module as nineteen explicit formal angular patterns. The reduction of \emph{arbitrary} angles modulo one to this list is the chamber calculation in Proposition~\ref{prop:census}. The module verifies real coverage for the shift arrangement, the combinatorial action of the selected roots, and strict quadratic inequalities at the rational representatives (uniformly in the real shift for the isolated root). Interpreting these roots and matrices in the dual group and its spherical Hecke algebra, deforming the inertia, obtaining the Eisenstein residue, and identifying the two global descents are arguments of the text. The calibration on the $190$ on-image faces is a separate rational calculation. The companion \id{Audit.lean} prints the axiom dependencies of the certificate; it is run after \id{lake --wfail build} by \id{lake env lean Audit.lean} from the Lean project.
+
+\begin{thebibliography}{99}
+\bibitem{BC} D. Barbasch and D. Ciubotaru, \emph{Spherical unitary principal series}, Pure Appl. Math. Q. \textbf{1} (2005), 755--789.
+\bibitem{BCP} D. Barbasch, D. Ciubotaru and A. Pantano, \emph{Unitarizable minimal principal series of reductive groups}, in Representation Theory of Real Reductive Lie Groups, Contemp. Math. \textbf{472} (2008). \href{https://www.math.uci.edu/~apantano/pdf_documents/papers/BCP.pdf}{Authors' text}.
+\bibitem{BM} D. Barbasch and A. Moy, \emph{Reduction to real infinitesimal character in affine Hecke algebras}, J. Amer. Math. Soc. \textbf{6} (1993), 611--635.
+\bibitem{CKPSS} J. W. Cogdell, H. H. Kim, I. I. Piatetski-Shapiro and F. Shahidi, \emph{Functoriality for the classical groups}, Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{99} (2004), 163--233.
+\bibitem{Gan} W. T. Gan, \emph{Global Langlands parameters for $G_2$}, Zhongguancun Number Theory Colloquium, Tsinghua, February 28, 2025. Joint work with E. Lapid announced in the \href{https://ymsc.tsinghua.edu.cn/info/1056/4210.htm}{lecture abstract}.
+\bibitem{GJ} D. Ginzburg and D. Jiang, \emph{Periods and liftings: from $G_2$ to $C_3$}, Israel J. Math. \textbf{123} (2001), 29--59.
+\bibitem{tower} D. Ginzburg, S. Rallis and D. Soudry, \emph{A tower of theta correspondences for $G_2$}, Duke Math. J. \textbf{88} (1997), 537--624.
+\bibitem{GRS} D. Ginzburg, S. Rallis and D. Soudry, \emph{The Descent Map from Automorphic Representations of $\GL(n)$ to Classical Groups}, World Scientific, 2011.
+\bibitem{HKT} M. Harris, C. B. Khare and J. A. Thorne, \emph{A local Langlands parameterization for generic supercuspidal representations of $p$-adic $G_2$}, with an appendix by G. Savin, Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{56} (2023), 257--286.
+\bibitem{HL} J. Hundley and B. Liu, \emph{On automorphic descent from $\GL_7$ to $G_2$}, J. Eur. Math. Soc. \textbf{25} (2023), 4395--4458. \href{https://doi.org/10.4171/JEMS/1282}{doi:10.4171/JEMS/1282}.
+\bibitem{Jiang} Y. Jiang, \emph{On Hypothesis H of Rudnick and Sarnak}, preprint (2025), \href{https://arxiv.org/abs/2507.20653v2}{arXiv:2507.20653v2}, revised November 2026.
+\bibitem{Jo} Y. Jo, \emph{The local converse theorem for odd special orthogonal and symplectic groups in positive characteristic}, \href{https://arxiv.org/abs/2205.09004}{arXiv:2205.09004}, Q. J. Math. \textbf{77} (2026), 275--302.
+\bibitem{KS} H. H. Kim and F. Shahidi, \emph{On the holomorphy of certain $L$-functions}, in Contributions to Automorphic Forms, Geometry, and Number Theory, Johns Hopkins Univ. Press, 2004, 561--572.
+\bibitem{KR} C. Kriloff and A. Ram, \emph{Representations of graded Hecke algebras}, Represent. Theory \textbf{6} (2002), 31--69.
+\bibitem{Lapid} E. M. Lapid, \emph{On the root number of representations of orthogonal type}, Compos. Math. \textbf{140} (2004), 274--286.
+\bibitem{LRS} W. Luo, Z. Rudnick and P. Sarnak, \emph{On the generalized Ramanujan conjecture for $\GL(n)$}, Proc. Sympos. Pure Math. \textbf{66}, part 2 (1999), 301--310.
+\bibitem{Shelstad} D. Shelstad, \emph{Tempered endoscopy for real groups III: inversion of transfer and $L$-packet structure}, Represent. Theory \textbf{12} (2008). \href{https://sites.rutgers.edu/diana-shelstad/wp-content/uploads/sites/189/2019/10/shelstadtempend3.pdf}{author's text}.
+\bibitem{Steinberg} R. Steinberg, \emph{Regular elements of semisimple algebraic groups}, Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{25} (1965), 49--80.
+\end{thebibliography}
+\end{document}
