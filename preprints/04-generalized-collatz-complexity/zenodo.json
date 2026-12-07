@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "title": "Factor Complexity of Generalized Collatz Maps and Rational-Base Carry Words",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-07",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "For any generalized Collatz map T(x) = (a_r x + b_r)/d on residue classes modulo d >= 2 satisfying uniform p-adic block expansion at some prime p | d, we prove that for every diagonal algebraic seed the residue word is eventually periodic if and only if the orbit is eventually periodic, if and only if liminf p(n)/n < infinity; otherwise lim p(n)/n = infinity with no speed, recurrence, or frequency hypothesis. In particular, every non-eventually-periodic shortcut Collatz itinerary of an algebraic 2-adic seed satisfies p(n)/n -> infinity. The proof stops at coefficientwise formal character vanishing via the translated p-adic Subspace Theorem, eliminating irrational seeds by rational coordinate projection and rational seeds by a single-monomial real valuation comparison at a last-exit reset. We also classify componentwise algebraic seeds and exact coding fibers, prove p(n)/n -> infinity unconditionally for every unbounded bounded-carry integer sequence in any rational base P/Q > 1 (answering Stephan's automaticity question for g_{3/2} negatively in every integer base and resolving the first horn of his Theorem C unconditionally), characterize bounded-lift linear-complexity carry words by a finite graph criterion, and construct sharp counterexamples modulo 30 and modulo 330.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Collatz conjecture",
+      "generalized Collatz maps",
+      "factor complexity",
+      "Subspace Theorem",
+      "rational-base representations",
+      "automatic sequences",
+      "transcendence"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/tree/main/preprints/04-generalized-collatz-complexity",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      }
+    ]
+  }
+}

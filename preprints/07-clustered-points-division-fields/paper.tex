@@ -1,0 +1,180 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\hhat}{\widehat{h}}
+
+\title[Archimedean Clustering and Division Fields]{Archimedean Clustering and Exponential Growth of Elliptic Division Fields}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We prove an exponential finite-family lower bound for the $3$-division fields of the positive-sheet elliptic marks attached to dyadic first crossings of the Syracuse map, allowing arbitrarily repeated cubic point fields and requiring no hypothesis on elapsed orbit time. Fix a finite number field $F \supset \Q(\zeta_3)$ containing the $3$-torsion of the six reciprocal receivers $W_{r,\pm}$ ($r \in \{(2,2), (2,4), (4,2)\}$), let $T = F(W_{r,\pm}[3^\infty] : r)$ be their full six-receiver $3$-primary torsion tower, and for each derived depth $\ell \ge 0$ define $K_\ell := T \operatorname{Fix}(G_F^{(\ell+1)})$ (so $K_0 = B = T F^{\mathrm{ab}}$). Let $a \ge 1$ be a common $3$-adic open-image level of the three plus curves over $F$, and set $C_\ell := 2a(2^\ell - 1)$ (halving the previous derived-depth delay). Using the last mark in the largest row-and-parity class as a single common anchor for centered $0/1$ subset sums together with the Lean-4-verified open-ball height-packing theorem of~\cite{Leen2026Paper03}, we prove that any $N$ physical plus marks at distinct dyadic levels in $[\lceil J/2 \rceil, J]$ ($J \ge J_0(F)$) satisfy
+\[
+  \bigl[K_\ell\bigl(3^{-n} Q_{r_j,+}(p_j) : 1 \le j \le N\bigr) : K_\ell\bigr] \ge 2^{N/12 - 1}
+\]
+at the exact logarithmic depth $n = C_\ell + c_1 + \lceil \frac{1}{2}\log_3(8 r J / c_h) \rceil$ ($r = \lceil N/6 \rceil - 1$), doubling the leading exponent over consecutive-pair differencing. Because $F^{\mathrm{ab}} F^{\mathrm{Kum}} \subseteq \operatorname{Fix}(G_F^{(2)})$, the same exponential lower bound holds over the enlarged Kummer-paid base $T F^{\mathrm{ab}} F^{\mathrm{Kum}} \subseteq K_1$ at depth delay $C_1 = 2a$. For all-depth ordinary-fibre realization on a single $g$-dimensional abelian variety with fixed finite prepayment and depth shift, the finite-level estimate yields $g \gg_F N / \log N$ under no admission hypothesis, while combining dyadic-band repulsion~\cite{Leen2026Paper06} with distinct-character lattice separation upgrades this on complete admitted bands to the \emph{optimal linear order} $g \gg_F J$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+The central mechanism of this paper is a tension between two notions of smallness. Late dyadic first-crossing marks $Q_{r,+}(p)$ on the three reciprocal plus elliptic curves $E_r := W_{r,+}$ ($r \in \cR = \{(2,2), (2,4), (4,2)\}$) have large canonical height $\hhat(Q_{r,+}(p)) = \frac{2}{3}\log p + O(1)$, yet under a real embedding they cluster exponentially tightly around a single limiting point $Q_{r,+}(\infty)$ at distances $\asymp p^{-1}$. Taking differences $D_i = Q_{r,+}(p_i) - Q_{r,+}(p_m)$ against one common anchor $Q_{r,+}(p_m)$ produces exponentially many subset sums in a tiny real neighborhood of the identity — too small to collide modulo finite $F^{\mathrm{ab}}$-torsion — while centered quadratic-form averaging confines at least half of them inside an open height ball of diameter $O(\sqrt{r J})$. Descending divisibility from the nonabelian paid base $K_\ell$ back to $F^{\mathrm{ab}}$ via a common $3$-adic scalar and a unit-factor commutator step then invokes Silverman's abelian height gap~\cite{Silverman2004} to forbid Kummer character collisions.
+
+Recall from~\cite{Leen2026Paper06} the three first-crossing rows $\cR = \{(2,2), (2,4), (4,2)\}$, the six reciprocal elliptic receivers $W_{r,\pm}$ over $\Q$ with rational $3$-torsion flexes $T_{r,\pm}$, and for each physical departure $p$ in row $r = (d,e)$ the calibrated specialization $s = \frac{e}{2}\frac{(3p+1)(9p+5)}{(ep-1)(dep-d-3)}$, positive real cube root $t = \sqrt[3]{s} > 0$, rational ordinate $D$, and translated physical mark $Q_{r,+}(p) = \pi_+(t, D) - T_{r,+} \in E_r(\Q(t))$. Note that each curve $E_r$ has $v_5(j(E_r)) < 0$, hence is geometrically non-CM.
+
+Fix once and for all a finite number field $F \supset \Q(\zeta_3)$ containing the $3$-torsion of all six receivers and the row/isogeny data. Because the $F$-defined crossed degree-$3$ isogenies $f_r : W_{r,+} \to W_{r,-}$ are surjective on geometric $3$-primary torsion, the full six-receiver torsion tower is generated by the three plus curves:
+\[
+  T := F\bigl(W_{r,\pm}[3^\infty] : r \in \cR\bigr) = F\bigl(E_r[3^\infty] : r \in \cR\bigr).
+\]
+Let $G_F^{(0)} := G_F$ and $G_F^{(q+1)} := \overline{[G_F^{(q)}, G_F^{(q)}]}$ be the closed derived series, and set
+\[
+  K_\ell := T \operatorname{Fix}(G_F^{(\ell+1)}) \qquad (\ell \ge 0),
+\]
+so $K_0 = B := T F^{\mathrm{ab}}$. By Serre's open-image theorem~\cite{Serre1972} (and Rosen--Silverman~\cite[Theorem~13(a)]{RosenSilverman2006}), choose an integer $a \ge 1$ such that for each $r \in \cR$ the image of $\rho_r : G_F \to \GL_2(\Z_3)$ on $T_3 E_r$ contains the principal congruence subgroup $\Gamma(3^a) := \ker(\SL_2(\Z_3) \to \SL_2(\Z/3^a\Z))$ (with $a$ chosen large enough so that $\rho_r(G_F^{(1)}) \supseteq \Gamma(3^{2a})$). Define the halved derived-depth delay
+\begin{equation}\label{eq:Cl}
+  C_\ell := 2a(2^\ell - 1) \qquad (\ell \ge 0,\; C_0 = 0).
+\end{equation}
+
+\begin{theorem}[Doubled exponential division-field growth]\label{thm:main}
+There exist constants $J_0 = J_0(F)$, $c_1 = c_1(F) \ge 0$, and $c_h = c_h(F) > 0$ depending only on the fixed number field $F$ (independent of $N, J, \ell$, and any rank-three admission test) such that the following holds. Let $J \ge J_0$, let $\ell \ge 0$, and let $p_1, \dots, p_N$ be physical first-crossing departures at $N \ge 1$ distinct dyadic levels in $[\lceil J/2 \rceil, J]$ with rows $r_1, \dots, r_N \in \cR$. Set $m := \lceil N/6 \rceil$ and $r := m - 1$. Then for every
+\[
+  n \ge C_\ell + c_1 + \left\lceil \frac{1}{2} \log_3\!\left(\frac{8 \max(r,1) J}{c_h}\right) \right\rceil
+\]
+(in particular, $n = \lceil \frac{1}{2}\log_3(NJ) \rceil + C_F + C_\ell$ for a constant $C_F$ depending only on $F$), the joint $3^n$-division field satisfies
+\begin{equation}\label{eq:main-bound}
+  \bigl[K_\ell\bigl(3^{-n} Q_{r_j,+}(p_j) : 1 \le j \le N\bigr) : K_\ell\bigr] \ge 2^{N/12 - 1}.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Metabelian Kummer-payment base]\label{cor:kummer}
+Let $F^{\mathrm{Kum}} := F(\mu_\infty, (F^\times)^{1/\infty})$ be the maximal Kummer extension of $F$. Since $F^{\mathrm{Kum}}/F(\mu_\infty)$ and $F(\mu_\infty)/F$ are abelian, $F^{\mathrm{ab}} F^{\mathrm{Kum}} \subseteq \operatorname{Fix}(G_F^{(2)})$ and hence $T F^{\mathrm{ab}} F^{\mathrm{Kum}} \subseteq K_1$. Consequently,~\eqref{eq:main-bound} holds unchanged over the base $T F^{\mathrm{ab}} F^{\mathrm{Kum}}$ at every depth $n \ge 2a + c_1 + \lceil \frac{1}{2}\log_3(8\max(r,1)J/c_h)\rceil$.
+\end{corollary}
+
+\begin{theorem}[All-depth receiver dimension: elementary and optimal linear bounds]\label{thm:receiver}
+Let $\mathcal{N} = \{p_1, \dots, p_N\}$ be physical first-crossing departures at distinct dyadic levels in $[\lceil J/2 \rceil, J]$ ($J \ge J_0$). Suppose there exist a fixed finite extension $E/K_\ell$, a fixed integer shift $\Delta \ge 0$, a $g$-dimensional abelian variety $A/E$, and a point $R_0 \in A(E)$ such that $K_\ell(3^{-h} Q_{r_j,+}(p_j) : 1 \le j \le N) \subseteq E(3^{-(h+\Delta)} R_0)$ for an unbounded sequence of depths $h \to \infty$.
+\begin{enumerate}
+  \item \textbf{Elementary bound (no admission hypothesis).} Under the hypotheses of Theorem~\ref{thm:main} alone, $g \ge c_F N / \log(NJ + 2)$; on a complete band ($N = \lfloor J/2 \rfloor$), $g \gg_F J / \log J$.
+  \item \textbf{Optimal linear order on admitted bands.} If in addition every $p_j \in \mathcal{N}$ passes rank-three admission~\cite[Prop.~2.1]{Leen2026Paper06} and the distinct-character integral separation hypothesis (Section~\ref{sec:receiver}), then $g \ge \lceil N / (60 \cdot 3^{a_0}) \rceil$; on a complete admitted band, $g \gg_F J$, which matches the trivial upper bound $g \le N \le J$ up to a constant depending only on $F$.
+\end{enumerate}
+\end{theorem}
+
+\section{Common Scalar, Sah Descent, and Halved Derived-Depth Delay}
+
+\begin{lemma}[Common $3$-adic homothety scalar]\label{lem:scalar}
+There exists an integer $a_0 = a_0(F) \ge 1$ and an element $\sigma_0 \in G_F$ whose action on $T_3 E_r$ is scalar multiplication by $\lambda_0 := 1 + 3^{a_0} \in \Z_3^\times$ simultaneously for all three plus curves $r \in \cR$.
+\end{lemma}
+
+\begin{proof}
+This is immediate from Bogomolov's homothety theorem~\cite{Bogomolov1980} applied to the single abelian threefold $\prod_{r \in \cR} E_r / F$: the $3$-adic Galois image contains an open subgroup of $\Z_3^\times \cdot \mathrm{id}$. (Alternatively, one may construct $\sigma_0$ elementarily without Bogomolov's theorem using private primes of multiplicative reduction — specifically $13, 7, 103$ for the three rows $(2,2),(2,4),(4,2)$ — to produce supported $\mathfrak{sl}_2$-ideals on each factor and combine them with the shared cyclotomic determinant.)
+\end{proof}
+
+\begin{proposition}[Pointwise divisibility descent from $K_\ell$ to $F^{\mathrm{ab}}$]\label{prop:descent}
+Fix a row $r \in \cR$, let $L \subset F^{\mathrm{ab}}$ be any multiradical extension of $F$ of exponent dividing $3$ (such as $F(t_1, \dots, t_m)$), and let $P \in E_r(L)$ be a nontorsion point. Set $c_1 := a_0 + 1 + v_3(\exp E_r(F^{\mathrm{ab}})_{\mathrm{tors}})$ (finite because $E_r$ is non-CM, by Ribet/Serre/Zarhin~\cite{Silverman2004}). If $P$ is divisible by $3^n$ in $E_r(K_\ell)$ with $n \ge C_\ell + c_1$, then there exists $Y \in E_r(F^{\mathrm{ab}})$ such that $P - 3^{n - C_\ell - c_1} Y \in E_r(F^{\mathrm{ab}})_{\mathrm{tors}}$, and consequently
+\[
+  \hhat_{E_r}(P) \ge 3^{2(n - C_\ell - c_1)} c_h,
+\]
+where $c_h = c_h(F) > 0$ is Silverman's uniform canonical height gap~\cite[Theorem~3]{Silverman2004} for the three non-CM curves $E_r$ over $F^{\mathrm{ab}}$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: Halved derived-depth descent from $K_\ell$ to $B = K_0$.} Let $D_j := G_F^{(j+1)}$ ($j \ge 0$), so $K_j = T \operatorname{Fix}(D_j)$ and $G_{K_j} = G_T \cap D_j$. Define $H_j := \kappa_P(G_T \cap D_j) \subseteq T_3 E_r$, where $\kappa_P : G_T \to T_3 E_r$ is the Kummer homomorphism of $P$ (which is a genuine homomorphism on $G_T$ since $E_r[3^\infty] \subset T$). By commutator calculus in $\SL_2(\Z_3)$ (since $2$ is a unit mod $3$, $[\Gamma(3^m), \Gamma(3^n)] = \Gamma(3^{m+n})$ for all $m, n \ge 1$), the hypothesis $\rho_r(D_0) \supseteq \Gamma(3^{2a})$ propagates by induction to $\rho_r(D_j) \supseteq \Gamma(3^{b_j})$ where $b_j := 2^{j+1} a$ ($j \ge 0$).
+
+For each $0 \le j < \ell$, choose $\sigma \in D_j$ whose image under $\rho_r$ is the diagonal matrix
+\[
+  A := \operatorname{diag}\!\bigl(1 + 3^{b_j},\; (1 + 3^{b_j})^{-1}\bigr) \in \Gamma(3^{b_j}) \le \SL_2(\Z_3).
+\]
+Observe that $A - I = 3^{b_j} U$ where $U := \operatorname{diag}\bigl(1, -(1 + 3^{b_j})^{-1}\bigr) \in \GL_2(\Z_3)$ is \emph{invertible} over $\Z_3$! For any $\tau \in G_T \cap D_j$, the commutator $[\sigma, \tau]$ lies in $G_T \cap D_{j+1}$, and the Kummer cocycle identity gives $\kappa_P([\sigma, \tau]) = (\rho_r(\sigma) - I) \kappa_P(\tau) = 3^{b_j} U \kappa_P(\tau)$. Hence $3^{b_j} U H_j \subseteq H_{j+1}$. Whenever $H_{j+1} \subseteq 3^t T_3 E_r$ with $t \ge b_j$, multiplying by $U^{-1} \in \GL_2(\Z_3)$ and cancelling $3^{b_j}$ in the torsion-free ambient lattice $T_3 E_r$ yields $H_j \subseteq 3^{t - b_j} T_3 E_r$. Starting from $H_\ell \subseteq 3^n T_3 E_r$ (divisibility of $P$ by $3^n$ over $K_\ell$) and stepping backwards for $j = \ell-1, \dots, 0$ yields
+\[
+  H_0 = \kappa_P(G_B) \subseteq 3^{n - C_\ell} T_3 E_r, \qquad
+  C_\ell = \sum_{j=0}^{\ell-1} 2^{j+1} a = 2a(2^\ell - 1).
+\]
+
+\emph{Step 2: Common-scalar Sah descent from $B = T F^{\mathrm{ab}}$ to $F^{\mathrm{ab}}$.} Let $n_0 := n - C_\ell \ge c_1$. By Step~1, $P = 3^{n_0} R$ for some $R \in E_r(B)$. Let $\sigma_0 \in G_F$ be the common scalar from Lemma~\ref{lem:scalar}, and put $\gamma := \sigma_0^3 \in G_F$. Since $L/F$ has exponent dividing $3$, $\gamma$ fixes $L$ (and hence fixes $P$!), acts on $T_3 E_r$ as multiplication by $\lambda := \lambda_0^3 = 1 + 3^{a_0+1} u$ ($u \in \Z_3^\times$), and restricts to a \emph{central} element of $\Gal(B/L)$ (since $\Gal(B/L) \hookrightarrow \Gal(T/F) \times \Gal(F^{\mathrm{ab}}/F)$ and $\gamma$ is scalar on $T$ and abelian on $F^{\mathrm{ab}}$).
+
+For every $\tau \in G_L$, the $1$-cocycle $c(\tau) := \tau(R) - R \in E_r[3^{n_0}]$ satisfies the Sah identity: since $\gamma \tau \gamma^{-1} \tau^{-1}$ fixes $B$, we have
+\[
+  (\lambda - 1) c(\tau) = \gamma c(\tau) - c(\tau) = \tau(\gamma(R) - R) - (\gamma(R) - R).
+\]
+Set $Q_0 := \gamma(R) - R \in E_r[3^{n_0}]$ and observe that for every $\tau \in G_{F^{\mathrm{ab}}}$, $\tau((\lambda - 1)R - Q_0) = (\lambda - 1)R - Q_0$! Let us verify:
+\[
+  \tau\bigl((\lambda - 1)R - Q_0\bigr) - \bigl((\lambda - 1)R - Q_0\bigr)
+  = (\lambda - 1) c(\tau) - \bigl(\tau(Q_0) - Q_0\bigr) = 0.
+\]
+Hence $Z := (\lambda - 1) R - Q_0 \in E_r(F^{\mathrm{ab}})$! Because $3^{n_0} Q_0 = \gamma(P) - P = O$ and $v_3(\lambda - 1) = a_0 + 1$, multiplying by $3^{n_0 - a_0 - 1} u^{-1}$ (mod $3^{n_0}$) shows that $3^{n_0 - a_0 - 1} Z$ differs from $u P$ by an element of $E_r[3^{a_0 + 1}] \cap E_r(F^{\mathrm{ab}})$; absorbing the finite torsion exponent $M_0 := v_3(\exp E_r(F^{\mathrm{ab}})_{\mathrm{tors}})$ gives $P - 3^{n_0 - c_1} Y \in E_r(F^{\mathrm{ab}})_{\mathrm{tors}}$ for $Y \in E_r(F^{\mathrm{ab}})$. Since $P$ is nontorsion, $Y$ is nontorsion, and Silverman's height gap~\cite[Theorem~3]{Silverman2004} gives $\hhat_{E_r}(P) = 3^{2(n_0 - c_1)} \hhat_{E_r}(Y) \ge 3^{2(n - C_\ell - c_1)} c_h$.
+\end{proof}
+
+\section{Common-Anchor Height Packing and Proof of Theorems~\ref{thm:main}--\ref{thm:receiver}}\label{sec:receiver}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Partition the $N$ departures by their row $r \in \cR$ ($3$ choices) and the parity of their dyadic level $j$ ($2$ choices, ensuring adjacent departures within the class have dyadic levels differing by at least $2$). By pigeonhole, one class contains $m \ge \lceil N/6 \rceil$ departures $p_1 < p_2 < \cdots < p_m$ on a single plus curve $E = E_{r_*}$. If $m = 1$, then $2^{N/12 - 1} \le 1$ and~\eqref{eq:main-bound} is trivial. Assume $m \ge 2$ and set $r := m - 1 \ge 1$.
+
+\emph{Real logarithmic clustering and common anchor.} As $p \to \infty$ in row $r_* = (d, e)$, $s = f_{r_*}(p) \to t_\infty^3 := \frac{27}{2 d e} > 1$ (since $2de \in \{8, 16\}$), with asymptotic expansion $t = t_\infty + \beta_{r_*} p^{-1} + O(p^{-2})$ ($\beta_{r_*} \neq 0$) and nonzero limiting ordinate on the smooth identity-component chart of $E(\R)$. Under the elliptic logarithm $\log_E : U_\infty \xrightarrow{\sim} (-\delta_0, \delta_0)$ centered at $Q_\infty := Q_{r_*,+}(\infty)$, each $Q_i := Q_{r_*,+}(p_i)$ has signed displacement $z(p_i) = \gamma_{r_*} p_i^{-1} + O(p_i^{-2})$ ($\gamma_{r_*} \neq 0$). Since distinct departures in our class have dyadic levels differing by at least $2$ (and $p_i \in [2^{j_i-1}, 2^{j_i}]$ with $x_{i+1} = (3p_i+1)/2 > 2^{j_i} \implies p_i > \frac{2}{3} 2^{j_i}$), we have $p_{i+1} / p_i \ge \frac{8}{3} - o(1)$, so $u_i := |z(p_i)| > 0$ satisfies $u_{i+1}/u_i \le \frac{3}{8} + o(1) < \frac{1}{2}$ uniformly for $J \ge J_0$.
+
+Now use the \emph{last mark} $Q_m$ as a single common anchor and define
+\[
+  D_i := Q_i - Q_m \in E(L) \qquad (1 \le i \le r = m - 1),
+\]
+where $L := F(t_1, \dots, t_m) \subset F^{\mathrm{ab}}$. Their logarithmic weights $w_i := u_i - u_m > 0$ satisfy
+\[
+  \frac{w_{i+1}}{w_i} = \frac{u_{i+1} - u_m}{u_i - u_m} \le \frac{u_{i+1}}{u_i} \le \frac{3}{8} + o(1) < \frac{1}{2},
+\]
+and $\sum_{i=1}^r w_i < \sum_{i < m} u_i < 2 u_1 = O(2^{-J/2})$. Moreover, each $Q_i$ has $\hhat_E(Q_i) = \frac{2}{3}\log p_i + O(1) \le J$ for $J \ge J_0$, so by the parallelogram law $\hhat_E(D_i) \le 2\hhat_E(Q_i) + 2\hhat_E(Q_m) \le 4J =: R$.
+
+\emph{Simultaneous embedding and torsion exclusion.} The field $\Q(t_1, \dots, t_m)$ embeds in $\R$ via the positive real cube roots $t_i > 0$; extend this to a single embedding $\sigma_\C : L \hookrightarrow \C$. Since $E(F^{\mathrm{ab}})_{\mathrm{tors}}$ is finite (say of exponent $M$), the image of $E(L)_{\mathrm{tors}}$ under $\sigma_\C$ lies in the fixed finite set $E[M](\C)$ with minimum nonzero distance $\delta_{\mathrm{tors}} > 0$ from $O$. For $J \ge J_0$ we have $2 w_1 < \delta_{\mathrm{tors}}$, so by telescoping separation~\cite[Lemma~3.1]{Leen2026Paper03} every nonzero $\eta \in \{-1, 0, 1\}^r$ yields $0 < |\sum_{i=1}^r \eta_i w_i| < 2 w_1 < \delta_{\mathrm{tors}}$, forcing $\sum_{i=1}^r \eta_i D_i \in E(L)$ to be \emph{nontorsion}!
+
+\emph{Open-ball height packing and Kummer count.} Let $G_n := \Gal(K_\ell(3^{-n} Q_1, \dots, 3^{-n} Q_m) / K_\ell)$. Since $E[3^n] \subset T \subseteq K_\ell$, $G_n$ is a finite abelian group of exponent dividing $3^n$, and each $0/1$ subset sum $y_\varepsilon := \sum_{i=1}^r \frac{1+\varepsilon_i}{2} D_i$ ($\varepsilon \in \{\pm 1\}^r$) has its $3^n$-preimages inside the same joint field (using the shared $3^n$-preimage of $Q_m$), inducing a Kummer homomorphism $\kappa_\varepsilon \in \operatorname{Hom}(G_n, E[3^n])$. If $\kappa_\varepsilon = \kappa_{\varepsilon'}$ for $\varepsilon \neq \varepsilon'$, then $P := y_\varepsilon - y_{\varepsilon'}$ is nontorsion and divisible by $3^n$ over $K_\ell$; Proposition~\ref{prop:descent} forces $\hhat_E(P) \ge 3^{2(n - C_\ell - c_1)} c_h \ge 8 r J = 2 r R$. Applying the Lean-4-verified open-ball centered-height packing theorem~\cite[Theorem~3.4]{Leen2026Paper03} (with $d = 2$ and $R = 4J$, which extracts $\ge 2^{r-1}$ subset sums $y_\varepsilon$ of pairwise squared height distance $< 2rR = 8rJ$ and uses $|\operatorname{Hom}(G_n, E[3^n])| = |G_n|^2$) yields
+\[
+  |G_n|^2 \ge 2^{r-1} = 2^{m-2} \implies |G_n| \ge 2^{(m-2)/2} \ge 2^{N/12 - 1}.
+\]
+Since $[K_\ell(3^{-n} Q_{r_j,+}(p_j) : 1 \le j \le N) : K_\ell] \ge |G_n|$, this proves Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:receiver}]
+By the Smith normal form of the closed translation lattice $\mathcal{L} \le \prod_{j=1}^N T_3 E_{r_j}$, passing from $K_\ell$ to a fixed finite extension $E/K_\ell$ preserves the $\Z_3$-rank $R_{\mathrm{tot}}$ of the joint $3$-adic Kummer image. Meanwhile, on the $g$-dimensional abelian variety $A/E$, a single point $R_0 \in A(E)$ generates a $3$-adic Kummer image of $\Z_3$-rank at most $2g$, so $[E(3^{-(h+\Delta)} R_0) : E] \le 3^{2g(h+\Delta) + O(1)}$ for all $h \ge 1$.
+
+(1) Taking $h = n = \lceil \frac{1}{2}\log_3(NJ) \rceil + C_F + C_\ell$ in Theorem~\ref{thm:main} (or repeating along any unbounded sequence $h \to \infty$ using the finite-index $3$-adic lattice scaling) gives $R_{\mathrm{tot}} \cdot h \log 3 \ge (N/12 - 1)\log 2 - O(1)$ at the threshold depth, whence $2g \ge R_{\mathrm{tot}} \gg_F N / \log(NJ + 2)$.
+
+(2) Under rank-three admission, Lemma~4.1 of~\cite{Leen2026Paper06} (dyadic-band repulsion) bounds each fixed row and oriented rational cubeclass $[s]$ to at most $10$ departures in $[\lceil J/2 \rceil, J]$. Since each $T$-line has $2$ orientations and at most $3^{a_0}$ rational lifts, across the $3$ rows we may select
+\[
+  d \ge \left\lceil \frac{N}{60 \cdot 3^{a_0}} \right\rceil
+\]
+departures in $\mathcal{N}$ having pairwise distinct nonzero scalar lines $[s_j] \in \mathbb{P}(\operatorname{Hom}(G_T, \F_3))$. By distinct-character integral separation (using the Vandermonde determinant on distinct cubic characters of $\Gal(T(t_1, \dots, t_d)/T)$, which places $3^\kappa \bigoplus_{j=1}^d L_j$ inside the paid pair image over $B$ with $\kappa = \lceil \log_3 d \rceil$, preserved over $K_\ell$ with exponent $\kappa + C_\ell$ by the derived comparison), projecting to the plus factors yields full $\Z_3$-rank $2d$ inside $\prod_{j=1}^d T_3 E_{r_j}$. Since finite prepayment $E/K_\ell$ preserves $\Z_3$-rank, $2g \ge 2d$, i.e.\ $g \ge d \ge \lceil N/(60 \cdot 3^{a_0}) \rceil \gg_F J$ on a complete admitted band. Conversely, the product $\prod_{j=1}^N E_{r_j}$ with $R_0 = (Q_{r_j,+}(p_j))_{j=1}^N$ realizes all division fields with dimension $N \le J$.
+\end{proof}
+
+\begin{thebibliography}{8}
+\bibitem{Bogomolov1980} F.~A.~Bogomolov, \emph{Sur l'alg\'ebricit\'e des repr\'esentations $\ell$-adiques}, C.\ R.\ Acad.\ Sci.\ Paris S\'er.\ A-B \textbf{290} (1980), A701--A703; see also \emph{Points of finite order on an abelian variety}, Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{44} (1980), 782--804.
+\bibitem{Leen2026Paper03} D.~Leen, \emph{Exterior-Commutator Independence and Centered-Height Packing in Division Towers}, Preprint, \url{https://github.com/dleen/math/blob/main/preprints/03-elliptic-division-towers/paper.pdf} (2026).
+\bibitem{Leen2026Paper06} D.~Leen, \emph{Overlapping Kummer Data and Independent Division Towers at Collatz First Crossings}, Preprint, \url{https://github.com/dleen/math/blob/main/preprints/06-overlapping-kummer-towers/paper.pdf} (2026).
+\bibitem{LombardoSzamuely2025} D.~Lombardo and T.~Szamuely, \emph{Cohomology of varieties over the maximal Kummer extension of a number field}, arXiv:2512.18759 (2025).
+\bibitem{RosenSilverman2006} M.~Rosen and J.~H.~Silverman, \emph{On the independence of Heegner points associated to distinct quadratic imaginary fields}, J.\ Number Theory \textbf{127} (2007), 10--36 (arXiv:math/0508259).
+\bibitem{Serre1972} J.-P.~Serre, \emph{Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques}, Invent.\ Math.\ \textbf{15} (1972), 259--331.
+\bibitem{Silverman2004} J.~H.~Silverman, \emph{A lower bound for the canonical height on elliptic curves over abelian extensions}, J.\ Number Theory \textbf{104} (2004), 353--372.
+\end{thebibliography}
+
+\end{document}

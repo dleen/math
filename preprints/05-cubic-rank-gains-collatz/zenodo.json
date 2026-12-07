@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "title": "Independent Cubic Rank Gains and Exponential 3-Selmer Growth at Consecutive Collatz Records",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-07",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "We observe that consecutive dyadic first crossings of the Syracuse map occur at most in pairs, and prove that for every 0 < eps < 1 and sufficiently large X, at least X^{1-eps} odd starts in [X/2, X] produce m >>_eps log X disjoint consecutive record pairs below X^{1+eps} whose attached calibrated ratios generate jointly independent pure cubic fields of signature (1,1) over k = Q(zeta_3). The fixed non-CM elliptic curve E: y^2 - 18xy + 1950y = x^3 acquires an explicit trace-zero nontorsion point over every associated pure cubic field (rank gain >= 4m over k and >= 2m over Q). Evaluating all local root numbers (including p = 2, 3) proves that every nonzero line [a] in the F_3-span V of the 2m radicals satisfies w(E, tau_a) = +1 iff 3 does not divide v_5(a), forcing analytic rank >= 2 at every 5-ramified record and yielding the exponential 3-Selmer corank lower bound rk_3(E/L) - rk_3(E/k) >= 3^{2m-1} - 1 + 4m.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Collatz conjecture",
+      "elliptic curves",
+      "cubic fields",
+      "root numbers",
+      "3-Selmer group",
+      "Rankin-Selberg L-functions"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/tree/main/preprints/05-cubic-rank-gains-collatz",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      }
+    ]
+  }
+}

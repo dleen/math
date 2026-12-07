@@ -1,0 +1,287 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cE}{\mathcal{E}}
+
+\title[Factor Complexity of Generalized Collatz Maps]{Factor Complexity of Generalized Collatz Maps and Rational-Base Carry Words}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $d \ge 2$ and let $T(x) = (a_r x + b_r)/d$ on residue classes $x \equiv r \pmod{d}$ be a generalized Collatz map on $\Z_d = \prod_{\ell \mid d} \Z_\ell$ with $a_r, b_r \in \Z$ and $a_r r + b_r \equiv 0 \pmod{d}$. Suppose $T$ satisfies \emph{uniform $p$-adic block expansion} for some prime $p \mid d$: after a finite prefix along an orbit, every realized length-$L$ word $W$ has cumulative multiplier $A_W$ obeying $v_p(d^L / A_W) \ge 1$ (in particular, this holds whenever $v_p(a_r) < v_p(d)$ for every $r$). We prove that for every diagonal algebraic seed $x \in \Qbar$ (with $d$-integral embeddings into $\Z_d$), the residue word $w_n = T^n(x) \bmod d$ is eventually periodic if and only if the orbit is eventually periodic, if and only if $\liminf_{n \to \infty} p_w(n)/n < \infty$; otherwise, the factor complexity satisfies the full limit $\lim_{n \to \infty} p_w(n)/n = \infty$, with no growth-speed, recurrence, or frequency hypothesis. In particular, every non-eventually-periodic shortcut Collatz itinerary of an algebraic $2$-adic seed satisfies $p_w(n)/n \to \infty$, and every non-eventually-periodic binary word with $\liminf p_w(n)/n < \infty$ has a transcendental $2$-adic Collatz seed. The proof uses one-sided Rauzy powered-block decomposition and a translated $p$-adic Subspace Theorem to obtain a formal row-by-row character identity, which eliminates irrational seeds in four lines by rational coordinate projection and rational seeds by a single-monomial real valuation comparison at a last-exit reset. We also classify componentwise algebraic seeds in $\Z_d$ and exact infinite-word fibers, prove $p(n)/n \to \infty$ unconditionally for every unbounded bounded-carry integer sequence in any nonintegral rational base $P/Q > 1$ (answering Stephan's automaticity question for $g_{3/2}$ negatively in every integer base and resolving the first horn of his Theorem~C unconditionally), characterize bounded-lift linear-complexity carry words by a finite strongly-connected-component graph criterion, and construct two explicit counterexamples (modulo $30$ and modulo $330$) showing that both uniform $p$-adic expansion and the diagonal-seed hypothesis are sharp.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+Let $T_{\mathrm{Col}}(y) = y/2$ for even $y \in \Z_2$ and $T_{\mathrm{Col}}(y) = (3y+1)/2$ for odd $y \in \Z_2$ be the shortcut Collatz map. For an infinite word $w = (w_n)_{n \ge 0}$ over a finite alphabet, let $p_w(n)$ denote its \emph{factor complexity}, the number of distinct contiguous subwords of length $n$ occurring in $w$. Dubickas~\cite{Dubickas2009} proved an eventual positive linear lower slope $\liminf p_w(n)/n \ge c > 0$ for the parity word of any escaping positive Collatz orbit and for rational-base ceiling carry words. More generally, generalized Collatz maps $T(x) = (a_r x + b_r)/d$ on residue classes modulo $d \ge 2$~\cite{MatthewsWatts1984} act naturally on the profinite ring $\Z_d := \varprojlim \Z/d^n\Z \cong \prod_{\ell \mid d} \Z_\ell$ whenever
+\begin{equation}\label{eq:branch-cong}
+  a_r r + b_r \equiv 0 \pmod{d} \qquad (0 \le r < d).
+\end{equation}
+The \emph{residue word} of $X \in \Z_d$ is $w_n := T^n(X) \bmod d \in \Z/d\Z$.
+
+\begin{definition}[Seeds and uniform $p$-adic block expansion]
+A \emph{diagonal algebraic seed} is an algebraic number $x \in \Qbar$ together with embeddings $\iota_\ell : k \hookrightarrow \Q_\ell$ of $k := \Q(x)$ for each prime $\ell \mid d$ such that $\iota_\ell(x) \in \Z_\ell$. Its image $\iota(x) = (\iota_\ell(x))_{\ell \mid d} \in \Z_d$ evolves diagonally as $T^n(\iota(x)) = \iota(x_n)$ with $x_{n+1} = (a_{w_n} x_n + b_{w_n})/d \in k$. (Every rational $x \in \Z_{(d)}$ is a diagonal seed; when $d = p^s$, every $x \in \Qbar \cap \Z_p$ is a diagonal seed.) A \emph{componentwise algebraic seed} is a tuple $X = (X_\ell)_{\ell \mid d} \in \Z_d$ whose components $X_\ell \in \Z_\ell$ are each algebraic over $\Q$ (equivalently, $X$ is annihilated by a nonzero polynomial over $\Q$ in $\prod_{\ell \mid d} \Q_\ell$).
+
+For a finite word $W = (r_0, \dots, r_{b-1})$ of length $|W| = b$, write $A_W := \prod_{j=0}^{b-1} a_{r_j}$ for its cumulative numerator multiplier. Fix a prime $p \mid d$. We say that $T$ satisfies \emph{single-step $p$-adic expansion} $(E_p)$ if
+\begin{equation}\label{eq:Ep}
+  e_p := v_p(d) - \max_{0 \le r < d} v_p(a_r) \ge 1,
+\end{equation}
+and more generally that an orbit satisfies \emph{uniform $p$-adic block expansion} $(E_p^{\mathrm{blk}})$ if there exist $L \ge 1$ and $n_0 \ge 0$ such that every realized length-$L$ block $W$ occurring in the tail $(w_n)_{n \ge n_0}$ satisfies $A_W \neq 0$ and $v_p(d^L / A_W) \ge 1$.
+\end{definition}
+
+Condition $(E_p^{\mathrm{blk}})$ strictly weakens $(E_p)$ (which is the case $L = 1$): for example, $T(x) = x + 1$ on even integers and $T(x) = (x - 1)/2$ on odd integers has neutral even steps ($v_2(a_0) = v_2(2) = 1$), yet every realized $2$-block satisfies $v_2(2^2 / A_W) \ge 1$. Similarly, rational intercepts $b_r$ with common denominator $N$ coprime to $d$ reduce to integer $b_r$ by conjugating with $x \mapsto Nx$. No coprimality $\gcd(a_r, d) = 1$, no positivity of $a_r$ or $b_r$, and no multiplicative independence among the $a_r$ is assumed.
+
+\begin{theorem}[Unified full complexity limit]\label{thm:main}
+Let $T(x) = (a_r x + b_r)/d$ satisfy~\eqref{eq:branch-cong}, and let $x \in \Qbar$ be a diagonal algebraic seed whose orbit satisfies uniform $p$-adic block expansion $(E_p^{\mathrm{blk}})$ for some prime $p \mid d$. Then the following are equivalent:
+\begin{enumerate}
+  \item the orbit $(x_n)_{n \ge 0}$ is eventually periodic;
+  \item the residue word $w = (w_n)_{n \ge 0}$ is eventually periodic;
+  \item $\liminf_{n \to \infty} p_w(n)/n < \infty$.
+\end{enumerate}
+In particular, if $w$ is not eventually periodic (which is automatic whenever $x \notin \Q$), then
+\[
+  \lim_{n \to \infty} \frac{p_w(n)}{n} = \infty.
+\]
+\end{theorem}
+
+Specializing to $d = 2$, $a_0 = 1$, $b_0 = 0$, $a_1 = 3$, $b_1 = 1$ yields immediately:
+
+\begin{corollary}[Collatz parity complexity and transcendence]\label{cor:collatz}
+For every $x \in \Qbar \cap \Z_2$, the shortcut Collatz parity itinerary of $x$ is either eventually periodic or satisfies $\lim_{n \to \infty} p_w(n)/n = \infty$, with no growth-speed, recurrence, or odd-frequency assumption. Equivalently, every non-eventually-periodic binary word with $\liminf_{n \to \infty} p_w(n)/n < \infty$ has a transcendental $2$-adic Collatz seed.
+\end{corollary}
+
+For composite $d$ and componentwise algebraic seeds $X \in \Z_d$, write $P_E := \{p \mid d : (E_p) \text{ holds}\}$, and for a realized word $w$ set $S_{\ell, 0} := 0$ and $S_{\ell, j} := j v_\ell(d) - v_\ell(A_{w_0 \cdots w_{j-1}})$.
+
+\begin{theorem}[Componentwise seeds, exact fibers, and residue counts]\label{thm:componentwise}
+Assume $P_E \neq \emptyset$.
+\begin{enumerate}
+  \item \textbf{Exact coding fibers.} Two seeds $X, X' \in \Z_d$ share the same length-$h$ prefix of their residue words if and only if, for every prime $\ell \mid d$,
+  \[
+    v_\ell(X'_\ell - X_\ell) \ge v_\ell(d) + \max_{0 \le j < h} S_{\ell, j}.
+  \]
+  In particular, the infinite-word fiber of $w$ is a product of explicit $\ell$-adic balls (singletons at every $\ell \in P_E$, since $S_{\ell, j} \ge e_\ell j \to \infty$).
+  \item \textbf{Componentwise transcendence.} Suppose $X \in \Z_d$ has a non-eventually-periodic residue word $w$ with $\liminf p_w(n)/n < \infty$. Then either $X_p$ is transcendental over $\Q$ for every $p \in P_E$, or there exists a single rational number $y \in \Q$ (with $v_p(y) \ge 0$ for all $p \in P_E$) such that $X_p = y$ for all $p \in P_E$ while $X_{\ell'} \neq y$ for at least one prime $\ell' \mid d$ outside $P_E$. In that exceptional case, along a single subsequence $n_k \to \infty$, the rational shadow $y_n = T_w^n(y)$ satisfies $h(y_{n_k})/n_k \to 0$ and simultaneously $\max_{\ell : X_\ell \neq y} \max(S_{\ell, n_k}, 0) / n_k \to 0$.
+  \item \textbf{All-prime expansion and coprime coding.} If $P_E$ contains every prime divisor of $d$, then every component $X_\ell$ of any non-eventually-periodic seed with $\liminf p_w(n)/n < \infty$ is transcendental. If in addition $\gcd(a_r, d) = 1$ for all $r$, then the coding map $\Phi_T : \Z_d \to (\Z/d\Z)^\N$ is a homeomorphism, and for any rational seed $x \in \Z_{(d)}$ the orbit is bounded if and only if $\liminf_h R_x(h)/h < \infty$, where $R_x(h) := \#\{T^j(x) \bmod d^h : j \ge 0\} = p_w(h)$. (Even under $(E_p)$ alone, boundedness of a rational orbit is equivalent to $\liminf_h R_x(h)/h < \infty$ since $p_w(h) \le R_x(h)$.)
+\end{enumerate}
+\end{theorem}
+
+Next we treat rational-base bounded-carry sequences (in the sense of Akiyama--Frougny--Sakarovitch~\cite{AFS2008} and Stephan~\cite{Stephan2026a,Stephan2026b}).
+
+\begin{theorem}[Rational-base bounded-carry sequences and integer-lift graph criterion]\label{thm:carry}
+Fix coprime integers $P > Q \ge 2$ and a finite integer alphabet $\cE \subset \Z$.
+\begin{enumerate}
+  \item \textbf{Unbounded lifts.} Let $(z_n)_{n \ge 0} \subset \Z$ be any unbounded integer sequence satisfying $Q z_{n+1} = P z_n + e_n$ with $e_n \in \cE$ for all $n \ge 0$. Then the carry word $e = (e_n)_{n \ge 0}$ is not eventually periodic and satisfies
+  \[
+    \lim_{n \to \infty} \frac{p_e(n)}{n} = \infty.
+  \]
+  In particular, for the iterated ceiling sequence $z_0 = 1$, $z_{n+1} = \lceil 3 z_n / 2 \rceil$, the minimal word $g_{3/2}(n) = 2 z_{n+1} - 3 z_n = z_n \bmod 2$ satisfies $\lim p_{g_{3/2}}(n)/n = \infty$; hence $g_{3/2}$ is not $k$-automatic for any integer base $k \ge 2$, resolving Stephan's automaticity question~\cite{Stephan2026b} negatively and establishing the first horn of his Theorem~C unconditionally.
+  \item \textbf{Exact linear-complexity criterion for integer lifts.} Every bounded integer lift $(z_n)_{n \ge 0}$ with $Q z_{n+1} = P z_n + e_n$ ($e_n \in \cE$) lies in the finite interval $[-\max\cE/(P-Q), -\min\cE/(P-Q)] \cap \Z$. Form the finite directed graph $\mathcal{G}_{\cE}$ on those integers with an edge $u \to v$ whenever $Qv - Pu \in \cE$. Then there exists a non-eventually-periodic word $e \in \cE^\N$ with $p_e(n) = O(n)$ admitting an integer lift $(z_n) \subset \Z$ if and only if some strongly connected component of $\mathcal{G}_{\cE}$ contains a vertex with at least two distinct outgoing edges inside that component.
+\end{enumerate}
+\end{theorem}
+
+Note that Theorem~\ref{thm:carry}(1) is a statement about \emph{actual} integer orbits (and applies equally to $3x-1$, $5x+1$, and the everywhere-divergent $3/2$ ceiling map): superlinear factor complexity is a necessary arithmetic cost of escape, not by itself an exclusion of divergence. Finally, two explicit constructions prove that both hypotheses of Theorem~\ref{thm:main} and the exceptional clause of Theorem~\ref{thm:componentwise}(2) are genuinely sharp.
+
+\begin{theorem}[Sharpness counterexamples]\label{thm:counterexamples}
+\begin{enumerate}
+  \item \textbf{Failure outside uniform $p$-adic expansion (modulus $30$).} There exists a generalized Collatz map $T$ modulo $30$ (with $b_r = 0$, $a_r > 0$) and a positive integer seed $x_0 = 16$ whose orbit $(x_n)_{n \ge 0}$ is strictly increasing to $+\infty$, yet whose full residue word modulo $30$ is non-eventually-periodic and has globally linear complexity $p_w(n) = O(n)$.
+  \item \textbf{Realization of the componentwise exception (modulus $330$).} There exists a generalized Collatz map $T$ modulo $330$ with $P_E = \{11\}$ and a seed $X \in \Z_{330}$ whose components are \emph{all rational} ($X_2 = X_3 = X_5 = 16$, $X_{11} = 0$) whose residue word modulo $330$ is non-eventually-periodic and has $p_w(n) = O(n)$. Here the rational $11$-adic shadow is identically $y_n = 0$.
+\end{enumerate}
+\end{theorem}
+
+\section{One-Sided Powered-Block Decomposition and Sequence Field}
+
+We first reduce uniform block expansion $(E_p^{\mathrm{blk}})$ to single-step expansion $(E_p)$ on a finite alphabet of realized blocks. Discard the initial prefix of length $n_0$ (which changes $p_w(n)$ by at most $n_0$ and acts by an invertible rational affine map, preserving algebraic degree and rationality of the seed) and group the remaining word into aligned nonoverlapping $L$-blocks $W_0, W_1, \dots$ over the finite alphabet $\Sigma_L$ of realized length-$L$ blocks. Each block $W \in \Sigma_L$ defines an affine map $T_W(y) = (A_W y + B_W)/d^L$ with $A_W \neq 0$ and $v_p(d^L/A_W) \ge 1$. Moreover, if $X, X' \in \Z_p$ are actual endpoints of an occurrence of $W$ along the orbit, then $T_W^{-1}(z) = X + (d^L/A_W)(z - X')$ maps $\Z_p$ into itself with Lipschitz constant at most $p^{-1}$. The aligned block word $w^{(L)}$ is eventually periodic if and only if $w$ is, and monotonicity gives $p_{w^{(L)}}(\lfloor n/L \rfloor) \le p_w(n)$. Replacing $w$ by $w^{(L)}$ and $d$ by $d^L$, we assume without loss of generality that $L = 1$, $e_p \ge 1$, every realized letter $r$ has $T_r^{-1}(\Z_p) \subseteq \Z_p$ with $p$-adic Lipschitz constant $\le p^{-e_p}$, and all slopes and intercepts satisfy $|a_r|, |b_r|, d \le M$ for a fixed integer $M \ge 2$.
+
+\begin{lemma}[One-sided Rauzy powered-block decomposition]\label{lem:rauzy}
+Let $w$ be a non-eventually-periodic infinite word over a finite alphabet $\mathcal{A}$ with $\liminf_{n \to \infty} p_w(n)/n < \infty$. Choose $K > 0$ and $n_i \to \infty$ with $p_w(n_i) \le K n_i$. Then for each $i$ there exists an integer $q_i \in [\lfloor n_i/2 \rfloor, n_i)$ with $p_w(q_i) \le 3 K q_i$ and $s_i := p_w(q_i+1) - p_w(q_i) \le 6 K + 2$. For any starting shift $t_{\mathrm{reset}}(i) \ge 0$, after discarding an initial head of length at most $p_w(q_i)$, the suffix starting at $t_{\mathrm{reset}}(i)$ decomposes into consecutive powered pieces $R_{\rho_0,i}^{e_{0,i}} R_{\rho_1,i}^{e_{1,i}} \cdots$ with starting indices $0 = u_{0,i} < u_{1,i} < \cdots$ such that:
+\begin{enumerate}
+  \item the roots $R_{a,i}$ come from a catalogue of size $R_0 = R_0(K, |\mathcal{A}|)$ independent of $i$, each of physical length $1 \le |R_{a,i}| \le C_0 q_i$;
+  \item there exist constants $c > 0$ and $A \ge 1$ depending only on $K, |\mathcal{A}|$ such that for all $0 \le j < l$,
+  \[
+    \bigl(c(l - j) - A\bigr) q_i \le u_{l,i} - u_{j,i} \le A(l - j) q_i.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Averaging $p_w(q+1) - p_w(q)$ over $q \in [\lfloor n_i/2 \rfloor, n_i)$ gives $q_i$ with $p_w(q_i) \le 3K q_i$ and $s_i = \sum_V (\deg^+ V - 1) \le 6K + 2$ on the directed Rauzy graph of length-$q_i$ factors of $w$ (every vertex has $\deg^+ V \ge 1$ since $w$ is right-infinite). Hence there are at most $s_i$ branching vertices ($\deg^+ V \ge 2$) and at most $2 s_i$ arcs obtained by collapsing deterministic paths between branching vertices; each arc has length at most $p_w(q_i) + 1$, as otherwise a repeated deterministic vertex would trap the tail in a cycle.
+
+Starting at the first branching vertex reached from $t_{\mathrm{reset}}(i)$ (within $p_w(q_i)$ steps), partition the walk into consecutive chunks by ending each chunk at the first arc boundary after advancing at least $q_i/4$ symbols. Each chunk has length in $[q_i/4, q_i/4 + p_w(q_i) + 1]$, while the prefix before its final arc has length $< q_i/4$. Within that short prefix, any two complete first returns to the same branching vertex $V$ have lengths $a, b < q_i/4$, which are both periods of the length-$q_i$ word $V$. By the Fine--Wilf theorem~\cite{FineWilf1965}, $\gcd(a,b)$ is also a period of $V$, and hence of the overlapping length-$(q_i + a)$ return segment; a proper divisor $\gcd(a,b) < a$ would force $V$ to recur earlier, so $a = b$ and the two returns trace the identical arc path.
+
+On at most $S := \lceil 6K + 2 \rceil$ branching vertices, scanning a short prefix to its first repeated vertex, emitting the simple head before it, all copies of its unique first-return cycle through its \emph{last} occurrence, and (if present) one outgoing arc removes that vertex from the remaining suffix. Induction on $S$ followed by appending the final arc splits each chunk into at most $P := 3S + 2$ powered pieces whose roots are strings of at most $S$ arcs, giving a bounded catalogue of roots of length $O(q_i)$ and clock bounds~(2).
+\end{proof}
+
+\subsection{Fixed points, telescoping, and the sequence field}
+
+For any realized root word $W$ of length $b \le C_0 q_i$, its forward affine map is $T_W(y) = (A_W y + B_W)/d^b$ with $v_p(d^b / A_W) \ge e_p b \ge 1$. Its fixed point $\xi_W := B_W / (d^b - A_W) \in \Q$ is well defined (since $v_p(A_W) < v_p(d^b)$ forces $A_W \neq d^b$), lies in $\Z_p$ (as the unique fixed point of the strict contraction $T_W^{-1} : \Z_p \to \Z_p$), and has logarithmic Weil height $h_2(\xi_W) \le b \log_2 M + \log_2(2b) = O(q_i)$ (using base-$2$ logarithms throughout). Moreover, any power $T_W^e$ has the \emph{same} fixed point $\xi_W$, and its inverse acts by $y \mapsto \xi_W + \mu (y - \xi_W)$ where $\mu = (d^b/A_W)^e$.
+
+Writing $y_{j,i}$ for the state at piece start $u_{j,i}$ and $U_{j,i} := d^{u_{j,i}} / A_{w[0..u_{j,i}-1]} \in \Q^\times$ for the cumulative inverse slope through $j$ pieces (with $U_{0,i} = 1$), we have $e_p u_{j,i} \le v_p(U_{j,i}) \le v_p(d) u_{j,i}$ and $h_2(U_{j,i}) \le u_{j,i} \log_2 M = O_j(q_i)$. Telescoping the inverse action yields, for every $m \ge 1$,
+\begin{equation}\label{eq:telescope}
+  y_{0,i} - \xi_{\rho_0,i} - \sum_{j=1}^{m-1} (\xi_{\rho_j,i} - \xi_{\rho_{j-1},i}) U_{j,i}
+  = U_{m,i} (y_{m,i} - \xi_{\rho_{m-1},i}).
+\end{equation}
+
+Let $S$ be the finite set of places of $\Q$ consisting of $\infty$ and all primes dividing $d \prod_{r} a_r$. Note that every $U_{j,i}$ is an $S$-unit in $\Q^\times$. Pass diagonally to a subsequence of $i \to \infty$ along which:
+\begin{itemize}
+  \item the root labels $\rho_0, \rho_1, \dots$ stabilize;
+  \item every polynomial over the countable field $k = \Q(x)$ in finitely many of the input sequences $y_0, \xi_a, U_j, U_j^{-1}$ is either eventually zero or eventually nonzero;
+  \item for every fixed nonzero element $f$ of the resulting integral domain (and hence its fraction field $\mathcal{K}$) and every place $v \in S$, the normalized valuation $v^*(f) := \lim_i v(f_i)/q_i \in \R$ (with $v_\infty(z) := -\log_2 |z|$) exists (by compactness, since every fixed expression has height $O(q_i)$).
+\end{itemize}
+Note that any identity holding infinitely often holds eventually on the subsequence. Let $\Gamma$ be the multiplicative group of sequences generated by $\{U_j\}_{j \ge 0}$ modulo eventually constant nonzero rational sequences. Since $M_i^s = c \in \Q^\times$ has at most two rational solutions, any torsion element of $\Gamma$ is eventually constant; hence $\Gamma$ is torsion-free! Choose a representative $M_\nu$ for each class $\nu \in \Gamma$ (with $M_0 = 1$). Distinct classes are linearly independent over $\Q$ in $\mathcal{K}$: in a minimal putative relation $\sum_{r=1}^k c_r M_{\nu_r} = 0$, dividing by one term produces an $S$-unit equation in $(\cO_S^\times)^{k-1}$ with no vanishing proper subsum, and the Evertse--Schlickewei--Schmidt $S$-unit theorem~\cite[Theorem~1.1]{ESS2002} forces some ratio $M_{\nu_r}/M_{\nu_s}$ to take finitely many values, hence to be eventually constant, contradiction. Moreover, the $p$-adic weight $w(\nu) := \lim_i v_p(M_{\nu,i})/q_i$ is additive on $\Gamma$ and satisfies $w(U_j) \ge e_p (c j - A) \to +\infty$; refine $w$ to a translation-invariant total order $\prec$ on $\Gamma$.
+
+\section{Formal Character Vanishing and the Short Book Proof of Theorem~\ref{thm:main}}
+
+Let $K_{\mathrm{coef}} \subset \mathcal{K}$ be the subfield generated over $\Q$ by the rational coordinates (with respect to a fixed $\Q$-basis of $k$ beginning with $1$) of $y_0$ and all root fixed points $\xi_a$ ($1 \le a \le R_0$). Let $R_{\mathrm{char}} := \mathcal{K}_{\mathrm{base}}[\Gamma]$ be the $\Gamma$-graded group ring over the $\Q$-subspace generated by $K_{\mathrm{coef}}$. Since there are finitely many inputs $y_0, \xi_1, \dots, \xi_{R_0}$, their $\Q$-coordinates together with $1$ lie in a finite-dimensional $L$-vector space over the fraction field $\Q(\Gamma)$ of the character ring: pick a finite basis $\{z_1, \dots, z_b\} \subset K_{\mathrm{coef}}$ of their $\Q(\Gamma)$-span, and choose a common nonzero denominator $D \in \Q[\Gamma]$ so that for every input coordinate $\eta$ we have an exact expansion
+\begin{equation}\label{eq:basis-exp}
+  D \eta = \sum_{h=1}^b z_h P_{h,\eta}, \qquad P_{h,\eta} \in \Q[\Gamma].
+\end{equation}
+
+\begin{proposition}[Coefficientwise formal vanishing via translated Subspace Theorem]\label{prop:vanishing}
+For every row $h \in \{1, \dots, b\}$, the formal character-polynomial identity
+\begin{equation}\label{eq:formal-star}
+  P_{h, y_0} = P_{h, \xi_{\rho_0}} + \sum_{j \ge 1} U_j P_{h, \xi_{\rho_j} - \xi_{\rho_{j-1}}}
+\end{equation}
+holds coefficientwise in $\Gamma$ (where each class $\nu \in \Gamma$ receives only finitely many terms from the sum because $w(U_j) \to +\infty$, and $P_{h, y_0}$ denotes the vector of $k$-coefficients in the chosen $\Q$-basis of $k$).
+\end{proposition}
+
+\begin{proof}
+Fix a coordinate projection $\pi : k \to \Q$ (either the $1$-coordinate or a nonrational coordinate), and suppose for contradiction that the finite character polynomial
+\[
+  \Delta_m^{(h)} := P_{h, \pi(y_0)} - \pi(1) P_{h, \xi_{\rho_0}} - \pi(1) \sum_{j=1}^{m-1} U_j P_{h, \xi_{\rho_j} - \xi_{\rho_{j-1}}}
+\]
+fails to vanish identically in $\Gamma$ as $m \to \infty$. Since $w(U_j) \ge e_p(cj - A) \to +\infty$, for sufficiently large $m$ the $\prec$-least surviving class $\ell \in \Gamma$ in some row $h_0$ stabilizes, with a fixed nonzero rational coefficient $c_\ell \in \Q^\times$. Fix this $h_0, \ell$, and $c_\ell$ \emph{before} choosing $m$.
+
+Multiply~\eqref{eq:telescope} by $D$ and project by $\pi$:
+\begin{equation}\label{eq:proj-tel}
+  \sum_{h=1}^b z_h \Delta_m^{(h)} = D U_m \bigl(\pi(y_m) - \pi(1)\xi_{\rho_{m-1}}\bigr).
+\end{equation}
+Since $y_{m,i}, \xi_{\rho_{m-1},i} \in \Z_p$ (for the physical $p$-adic embedding) and $D_i$ has bounded $p$-adic denominator growth $O(q_i)$, the right-hand side of~\eqref{eq:proj-tel} has $p$-adic valuation at least $(e_p c m - C_1) q_i - O_m(1)$ with $C_1$ independent of $m$.
+
+Let $P_m \subset \Gamma$ be the finite support of all $\Delta_m^{(h)}$ ($1 \le h \le b$) together with $\{0\}$. Since $\Gamma$ is finitely generated and torsion-free, for any $m$ we may pick a large finite box $E \subset \Gamma$ (containing a nonzero clock class) such that $|E + P_m| \le 2|E|$. Consider the $N := b |E + P_m|$ rational coordinates $X_{h, \nu, i} := g_i z_{h,i} M_{\nu,i}$ ($1 \le h \le b$, $\nu \in E + P_m$), where $g_i \in \Z_{>0}$ is the product of the reduced denominators of $z_{1,i}, \dots, z_{b,i}$ ($\log_2 g_i \le \sum_h h_2(z_{h,i}) = O(q_i)$). Every $X_{h,\nu,i}$ is an $S$-integer, and the $S$-unit magnitudes of $M_{\nu,i}$ cancel across $v \in S$, giving pre-replacement double product
+\[
+  \prod_{v \in S} \prod_{h,\nu} |X_{h,\nu,i}|_v \le 2^{C_0 |E + P_m| q_i}
+\]
+with $C_0$ independent of $m$ and $E$.
+
+At the single place $p \in S$, for each $\gamma \in E$, replace the coordinate form $X_{h_0, \gamma + \ell}$ by the translated linear form $L_\gamma(X) := g_i \sum_{h=1}^b z_{h,i} \Delta_m^{(h)} M_{\gamma,i} = g_i D_i U_{m,i}(\pi(y_{m,i}) - \pi(1)\xi_{\rho_{m-1},i}) M_{\gamma,i}$. Because $\prec$ is translation-invariant and $\ell$ is $\prec$-minimal in row $h_0$, the replacement matrix is triangular with diagonal entries $c_\ell \neq 0$ (up to fixed nonzero conversion constants), so the linear forms remain linearly independent at $p$. Each replacement multiplies the $p$-adic product by $|L_\gamma(X_i) / X_{h_0, \gamma + \ell, i}|_p$, gaining at least $(e_p c m \log_2 p - C_1) q_i - O_{m,E}(1)$ bits (with $M_{\gamma,i}$ cancelling). Choosing $m$ so large that $e_p c m \log_2 p > 2 C_0 + C_1 + 1$, the resulting double product over $v \in S$ is at most $2^{-|E| q_i + O_{m,E}(1)}$. Clearing $S$-denominators preserves the product and dividing out any common prime factor outside $S$ only decreases it, while the projective height of $X_i$ satisfies $\log_2 H(X_i) \le C_{m,E} q_i$. Applying Schlickewei's $p$-adic Subspace Theorem~\cite[Theorem~2.3]{Bilu2009} with $\varepsilon < |E|/(2 C_{m,E})$ confines infinitely many $X_i$ to a proper rational hyperplane; by our diagonal extraction that relation holds eventually, contradicting linear independence of $\{z_h\}$ over $\Q(\Gamma)$ and of $\Gamma$ over $\Q$.
+\end{proof}
+
+\begin{proof}[Short Book proof of Theorem~\ref{thm:main}]
+Equivalence of (1) and (2) is elementary: an eventually periodic orbit has an eventually periodic residue word; conversely, if $w$ has period $W$ from time $n_1$, the strict $p$-adic contraction $T_W^{-1}$ pins $\iota_p(x_{n_1})$ to the rational fixed point $\xi_W$, so injectivity of $\iota_p : k \hookrightarrow \Q_p$ forces $x_{n_1} = \xi_W \in \Q$, hence the orbit is eventually periodic (and every earlier nonzero slope forces $x \in \Q$). Clearly (2) $\implies$ (3). Now assume $w$ is not eventually periodic and $\liminf p_w(n)/n < \infty$.
+
+\smallskip\noindent\textbf{Case 1: Irrational diagonal seed ($x \notin \Q$).}
+Choose a $\Q$-basis of $k$ beginning with $1$, and apply Proposition~\ref{prop:vanishing} to a nonrational coordinate projection $\pi : k \to \Q$ (so $\pi(1) = 0$). Then the right-hand side of~\eqref{eq:formal-star} vanishes identically, giving $P_{h, \pi(y_0)} = 0$ for every $h$. Reassembling~\eqref{eq:basis-exp} yields $D_i \pi(y_{0,i}) = 0$ eventually; since $D_i \neq 0$ eventually, $\pi(y_{0,i}) = 0$ for every nonrational coordinate, so $y_{0,i} \in \Q$ eventually. Since the finite prefix map from $x$ to $y_{0,i}$ is an invertible rational affine map, $x \in \Q$, contradiction!
+
+\smallskip\noindent\textbf{Case 2: Rational seed ($x \in \Q$).}
+Fix a positive denominator $b$ coprime to $d$ with $b x \in \Z$. Since $w$ is not eventually periodic, the orbit states $x_t \in b^{-1}\Z$ are pairwise distinct and nonzero (except possibly at most once), hence $|x_t| \to \infty$. At each sparse scale $q_i$, set $t_{\mathrm{reset}}(i)$ to be the step immediately \emph{after} the last time $t$ with $|x_t| \le 2^{q_i}$. By the preceding step,
+\begin{equation}\label{eq:reset-window}
+  2^{q_i} < |x_{t_{\mathrm{reset}}(i)}| \le M \cdot 2^{q_i} + M,
+\end{equation}
+and every subsequent state ($t \ge t_{\mathrm{reset}}(i)$) satisfies $|x_t| > 2^{q_i}$. Apply Lemma~\ref{lem:rauzy} starting at $t_{\mathrm{reset}}(i)$ and re-extract the sequence field on these reset tails.
+
+First we establish the \emph{real minimum rule}: for any nonzero character polynomial $P = \sum_{\nu \in F} c_\nu M_\nu \in \Q[\Gamma]$, we have $v_\infty(P) = \min_{\nu \in F} v_\infty(M_\nu)$ (where $v_\infty(z) = -\lim_i q_i^{-1}\log_2 |z_i|$). Indeed, if $v_\infty(P) > \min_{\nu \in F} v_\infty(M_\nu) = v_\infty(M_{\nu_0})$, replacing the $\nu_0$-coordinate by $P$ at $\infty$ in the $S$-unit vector $(M_{\nu,i})_{\nu \in F}$ lowers the $S$-product exponentially, so Schlickewei's Subspace Theorem forces a nontrivial rational relation among $\{M_\nu\}_{\nu \in F}$, contradiction.
+
+Second, choose the $\Q(\Gamma)$-basis $\{z_1, \dots, z_b\}$ of the span of $\{y_0, \xi_1, \dots, \xi_{R_0}\}$ to be \emph{real-adapted}: among all $b$-element subsets of $\{y_0, \xi_1, \dots, \xi_{R_0}\}$ forming a $\Q(\Gamma)$-basis, pick one minimizing $v_\infty(\det)$ (equivalently, maximizing the real size of the determinant in the ambient vector space). By Cramer's rule, any expansion $\eta = \sum_{h=1}^b z_h f_{h,\eta}$ ($f_{h,\eta} \in \Q(\Gamma)$) changes the basis determinant by $f_{h,\eta}$ upon replacing $z_h$ by $\eta$, whence $v_\infty(z_h f_{h,\eta}) \ge v_\infty(\eta)$ for every $h$. Clearing denominators by $D$ and applying the real minimum rule to each nonzero polynomial $P_{h,\eta} = D f_{h,\eta}$ gives, for every monomial $c_\nu M_\nu$ occurring in $P_{h,\eta}$,
+\begin{equation}\label{eq:adapted-floor}
+  v_\infty(z_h M_\nu) \ge v_\infty(D \eta).
+\end{equation}
+
+Third, compare real sizes along any fixed finite prefix of pieces from the reset head. For every step $t \ge t_{\mathrm{reset}}(i)$, $|x_t| > 2^{q_i}$ implies $x_{t+1}/x_t = (a_{w_t}/d)(1 + b_{w_t}/(a_{w_t} x_t))$ with $|b_{w_t}/(a_{w_t} x_t)| \le M 2^{-q_i}$. Over the $O_j(q_i)$ steps from $u_{0,i}$ to $u_{j,i}$, the product of these factors is $1 + O_j(q_i 2^{-q_i})$, giving
+\begin{equation}\label{eq:real-ratio}
+  |U_{j,i} y_{j,i}| = \bigl(1 + o(1)\bigr) |y_{0,i}| \qquad \text{for every fixed } j \ge 0.
+\end{equation}
+Moreover, at every switch $j \ge 1$ (and for $\rho_0$ at $j = 0$), a literal single copy of the root $R = R_{\rho_j,i}$ (resp.\ $R_{\rho_{j-1},i}$) starts (resp.\ ends) at $u_{j,i}$ with endpoints $y, y'$ obeying $|y|, |y'| > 2^{q_i}$ and $y' = \Lambda y + \xi_R (1 - \Lambda)$, where $\Lambda$ is the forward slope of $R$. If $\Lambda$ is nonconstant in $\Gamma$, the real minimum rule gives $|1 - \Lambda| = \max(1, |\Lambda|) 2^{o(q_i)}$; if $\Lambda$ is constant in $\Gamma$, expanding prime $p$ gives $\Lambda \neq 1$, so $|1 - \Lambda| \asymp 1$. Moreover, on the $|R| = O(q_i)$ steps of a single copy of $R$ ending at $u_{j,i}$ (with start $y_-$ and end $y_{j,i}$), the same ratio estimate gives $y_{j,i} = \Lambda y_- \bigl(1 + O(q_i 2^{-q_i})\bigr)$, hence $|y_{j,i} - \Lambda y_-| = O\bigl(q_i 2^{-q_i} |y_{j,i}|\bigr)$ and $|y_{j,i}| = (1+o(1))|\Lambda y_-|$. Dividing by $|1 - \Lambda| = \max(1, |\Lambda|) 2^{o(q_i)}$ (and applying the same calculation to the copy of $R_{\rho_j,i}$ starting at $u_{j,i}$) immediately gives
+\begin{equation}\label{eq:root-small}
+  |\xi_{\rho_{j-1},i}| \le |y_{j,i}| \cdot 2^{-q_i + o(q_i)}, \qquad
+  |\xi_{\rho_j,i}| \le |y_{j,i}| \cdot 2^{-q_i + o(q_i)},
+\end{equation}
+and the same estimate at $j = 0$ gives $|\xi_{\rho_0,i}| \le |y_{0,i}| \cdot 2^{-q_i + o(q_i)}$.
+
+Now combine~\eqref{eq:adapted-floor}, \eqref{eq:real-ratio}, and~\eqref{eq:root-small}: for every fixed $j \ge 1$ and every nonzero monomial $c_\nu M_\nu$ of $U_j P_{h, \xi_{\rho_j} - \xi_{\rho_{j-1}}}$ (and similarly of $P_{h, \xi_{\rho_0}}$), multiplying by $z_h$ gives
+\[
+  v_\infty(z_h M_\nu) \ge v_\infty(D U_j (\xi_{\rho_j} - \xi_{\rho_{j-1}})) \ge v_\infty(D U_j y_j) + 1 = v_\infty(D y_0) + 1.
+\]
+On the other hand, on the left-hand side of~\eqref{eq:formal-star}, the finite sum $\sum_{h=1}^b z_h P_{h, y_0} = D y_0$ has every monomial satisfying $v_\infty(z_h M_\nu) \ge v_\infty(D y_0)$ by~\eqref{eq:adapted-floor}, and by the ultrametric inequality for $v_\infty$ on finite sums at least one nonzero monomial $(h_*, \nu_*)$ on the left-hand side attains \emph{equality} $v_\infty(z_{h_*} M_{\nu_*}) = v_\infty(D y_0)$. Because any nonzero term on the right-hand side of~\eqref{eq:formal-star} in row $h_*$ and class $\nu_*$ differs from it by a nonzero rational constant, it would have the \emph{same} valuation $v_\infty(D y_0)$, contradicting the lower bound $v_\infty(D y_0) + 1$. Thus no right-hand term can occupy $(h_*, \nu_*)$, contradicting~\eqref{eq:formal-star}!
+\end{proof}
+
+\section{Componentwise Seeds, Rational-Base Carries, and Sharp Counterexamples}
+
+\begin{proof}[Proof of Theorem~\ref{thm:componentwise}]
+(1) Let $T_w^j(X) = (A_j X + B_j)/d^j$ be the $j$-step affine map along the first $h$ letters of $w$. For $X, X' \in \Z_d$ sharing those $h$ letters, subtracting gives $T_w^j(X'_\ell) - T_w^j(X_\ell) = (A_j/d^j)(X'_\ell - X_\ell) \in d \Z_\ell$ for every $0 \le j < h$ and $\ell \mid d$, which is equivalent to $v_\ell(X'_\ell - X_\ell) \ge v_\ell(d) + S_{\ell,j}$ for all $0 \le j < h$. Conversely, induction on $j$ shows this inequality forces $T^j(X') \equiv T^j(X) \pmod{d}$ for $0 \le j < h$.
+
+(2) Fix $p \in P_E$ and suppose $X_p$ is algebraic over $\Q$. Apply the sequence-field construction and Proposition~\ref{prop:vanishing} at the prime $p$. If $X_p \notin \Q$, Case~1 of Theorem~\ref{thm:main} (which uses only the single expanding prime $p$ and rational coefficients of the branch maps) gives an immediate contradiction. Thus $X_p \in \Q$ for every $p \in P_E$ where $X_p$ is algebraic. Moreover, Proposition~\ref{prop:vanishing} holds for the rational seed $y := X_p$ simultaneously at every $p \in P_E$: the cut-height consequence of~\eqref{eq:telescope} and~\eqref{eq:formal-star} yields a subsequence $n_k \to \infty$ with $h(y_{n_k})/n_k \to 0$ (where $y_n = T_w^n(y)$). If two primes $p, p' \in P_E$ had $X_p \neq X_{p'}$, then $y_n - y'_n = (A_n/d^n)(X_p - X_{p'})$ would have $p'$-adic denominator growing at rate $\ge e_{p'} n$, contradicting $h(y_{n_k})/n_k \to 0$. Hence all algebraic components $X_p$ ($p \in P_E$) equal one rational number $y$. If $X_{\ell'} = y$ for all $\ell' \mid d$, then $X$ is the diagonal rational seed $y$, contradicting Theorem~\ref{thm:main}. For every $\ell$ with $X_\ell \neq y$, the $n_k$-step difference $y_{n_k} - T^{n_k}(X_\ell) = (A_{n_k}/d^{n_k})(y - X_\ell)$ satisfies $T^{n_k}(X_\ell) \in \Z_\ell$; hence whenever $S_{\ell, n_k} > v_\ell(y - X_\ell)$, the ultrametric inequality gives $v_\ell(y_{n_k}) = v_\ell(y - X_\ell) - S_{\ell, n_k} < 0$, contributing at least $(S_{\ell, n_k} - v_\ell(y - X_\ell)) \log_2 \ell$ to $h_2(y_{n_k})$. Since $h_2(y_{n_k})/n_k \to 0$, we obtain $\max_{\ell : X_\ell \neq y} \max(S_{\ell, n_k}, 0) / n_k \to 0$.
+
+(3) Immediate from (1)--(2): if $P_E$ contains all primes dividing $d$, no $\ell' \notin P_E$ exists; under $\gcd(a_r, d) = 1$, every finite prefix determines a unique residue class modulo $d^h$ by~(1) (since $S_{\ell, j} = j v_\ell(d)$), giving a bijection $\Phi_T : \Z_d \to (\Z/d\Z)^\N$ and $R_x(h) = p_w(h)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:carry}]
+(1) Let $t := Q/P \in (0,1)$. Summing $e_j t^j = P(t^{j+1} z_{j+1} - t^j z_j)$ gives
+\[
+  \sum_{j=0}^{n-1} e_j t^j = P(t^n z_n - z_0).
+\]
+At every prime $\ell \mid Q$, $|t|_\ell = |Q|_\ell < 1$ and $z_n \in \Z \subseteq \Z_\ell$, so $\sum_{j \ge 0} e_j t^j = -P z_0$ in $\Q_\ell$. At $\infty$, since $|e_j| \le C := \max_{e \in \cE}|e|$, the series $\gamma := z_0 + P^{-1}\sum_{j \ge 0} e_j t^j = \lim_{n \to \infty} t^n z_n$ converges in $\R$, and $|z_n - \gamma (P/Q)^n| \le C/(P-Q)$ for all $n \ge 0$. Because $(z_n)$ is unbounded, $\gamma \neq 0$, so the real sum $P(\gamma - z_0)$ differs from the $\ell$-adic sum $-P z_0$. By the coherence theorem of~\cite[Theorem~1.1]{Leen2026Paper01} (applied over $K = \Q$ at $t = Q/P$ with the rational $\ell$-adic value $-P z_0$), we immediately obtain $\lim_{n \to \infty} p_e(n)/n = \infty$ (and non-periodicity). Equivalently, for a self-contained proof without~\cite{Leen2026Paper01}, treat $e_n \in \cE$ as the letter of the affine map $z \mapsto (Pz + e_n)/Q$; at any prime $p \mid Q$ every branch satisfies $v_p(Q/P) = v_p(Q) \ge 1$ and preserves $\Z_p$ on the realized integer orbit, while $z_n = \gamma (P/Q)^n + O(1)$ supplies the real reset for Case~2 of Theorem~\ref{thm:main}. For $z_0 = 1$, $z_{n+1} = \lceil 3z_n/2 \rceil$, we have $2z_{n+1} = 3z_n + (z_n \bmod 2)$ and $z_n \to \infty$, so $p_{g_{3/2}}(n)/n \to \infty$. Every $k$-automatic sequence satisfies $p(n) = O(n)$~\cite{Cobham1972}, so $g_{3/2}$ is not $k$-automatic in any base $k \ge 2$.
+
+(2) If $(z_n) \subset \Z$ is bounded, then $\gamma = \lim t^n z_n = 0$, so $z_n = -P^{-1}\sum_{j \ge 0} e_{n+j} t^j$ lies in $[-\max\cE/(P-Q), -\min\cE/(P-Q)] \cap \Z$. Thus $(z_n)$ is an infinite walk in the finite graph $\mathcal{G}_{\cE}$, which eventually enters and stays inside a single strongly connected component $C$. If every vertex of $C$ has outdegree $1$ inside $C$, the walk is eventually periodic (so $e$ is eventually periodic). Conversely, if $u \in C$ has two distinct outgoing edges $u \to v_1$ and $u \to v_2$ inside $C$ (necessarily carrying distinct carry letters $e^{(1)} \neq e^{(2)}$ since $Qv_1 - Pu \neq Qv_2 - Pu$), choose return paths in $C$ from $v_1, v_2$ back to $u$ to form two closed loops $L_1, L_2$ at $u$ with distinct first letters. Repeating $L_1$ by $|L_2|$ times and $L_2$ by $|L_1|$ times yields two loops $U, V$ at $u$ of equal length $m$ with distinct first letters. Concatenating $U$ and $V$ according to any aperiodic $O(n)$-complexity binary word (for instance the indicator of powers of $2$, $1_{k \in \{2^j\}}$) produces an infinite walk in $C$ starting at $u$ whose carry word $e$ is non-eventually-periodic (since $U, V$ differ in their first position and the powers-of-$2$ word has arbitrarily long runs of $0$s separated by single $1$s) and satisfies $p_e(n) = O(n)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:counterexamples}]
+(1) Define $T(x) = \lambda_r x$ on residue classes modulo $30$ (so $a_r = 30 \lambda_r \in \Z$, $b_r = 0$) by
+\[
+  \lambda_r := \begin{cases}
+    27/2 & \text{if } r \equiv 1 \pmod 5 \text{ and } 2 \mid r, \\
+    19   & \text{if } r \equiv 1 \pmod 5 \text{ and } 2 \nmid r, \\
+    8/3  & \text{if } r \equiv 4 \pmod 5 \text{ and } 3 \mid r, \\
+    19   & \text{if } r \equiv 4 \pmod 5 \text{ and } 3 \nmid r, \\
+    1    & \text{otherwise.}
+  \end{cases}
+\]
+Every branch congruence $a_r r \equiv 0 \pmod{30}$ holds because each denominator ($2$ or $3$) divides $r$ on its active classes. Start at $x_0 = 16$. Notice $27/2 \equiv 8/3 \equiv 1 \pmod 5$ while $19 \equiv -1 \pmod 5$. Tracking $(u, v) := (v_2(x), v_3(x))$: in phase $x \equiv 1 \pmod 5$, each step sends $(u,v) \mapsto (u-1, v+3)$ until $u = 0$, at which point multiplication by $19$ preserves $(u,v)$ and flips the phase to $x \equiv 4 \pmod 5$; in phase $x \equiv 4 \pmod 5$, each step sends $(u,v) \mapsto (u+3, v-1)$ until $v = 0$, when multiplication by $19$ flips back. Starting from $(u,v) = (4,0)$ in phase $1 \pmod 5$, the successive phase durations are $4, 12, 36, 108, \dots, 4 \cdot 3^j, \dots$. Every multiplier satisfies $\lambda_r > 1$, so $(x_n)$ is a strictly increasing sequence of positive integers. Whenever both $u, v > 0$, CRT fixes the full residue modulo $30$ as $6$ (in phase $1 \pmod 5$) or $24$ (in phase $4 \pmod 5$). Hence $w$ consists of alternating constant runs of $6$ and $24$ of lengths $4 \cdot 3^j - 1$, separated by bounded boundary clusters of length at most $3$ (specifically $21, 9$ and $4, 16$). Because $w$ has arbitrarily long constant runs of two distinct letters, it is not eventually periodic. Given $n \ge 1$, the prefix before the first run of length $\ge n$ has length $O(n)$ by geometric summation, and every subsequent length-$n$ factor meets at most one boundary cluster, whose type ($2$ choices) and offset ($n$ choices) determine the factor; thus $p_w(n) = O(n)$.
+
+(2) Take $d = 330 = 30 \cdot 11$. For $r \equiv 0 \pmod{11}$, set $T(x) = (\lambda_{r \bmod 30} / 11) x$ (so $a_r = 30 \lambda_{r \bmod 30} \in \{405, 80, 570, 30\}$, all coprime to $11$, and $b_r = 0$). For $r \not\equiv 0 \pmod{11}$, set $T(x) = (x - r)/330$ ($a_r = 1$, $b_r = -r$). Then~\eqref{eq:branch-cong} holds everywhere and $P_E = \{11\}$. Start at the componentwise rational seed $X_2 = X_3 = X_5 = 16$, $X_{11} = 0$. The $11$-adic component remains $0$ at every step, so $T^n(X) \equiv 0 \pmod{11}$ for all $n$. Because $11 \equiv 1 \pmod 5$ and $\gcd(11, 6) = 1$, dividing by $11$ preserves the phase modulo $5$ and both valuations $(v_2, v_3)$ on the $2,3,5$-components. By CRT, the interior runs of $w \bmod 330$ are constant runs of $66$ and $264$ of exact lengths $4 \cdot 3^j - 1$, yielding a non-eventually-periodic word with $p_w(n) = O(n)$ despite all components being rational and $P_E = \{11\} \neq \emptyset$.
+\end{proof}
+
+\begin{remark}[Partial extension to number fields]
+If $T$ is defined over a number field $K$ with integral modulus $\delta$, residues in $\cO_K/\delta$, and an expanding prime $\mathfrak{p} \mid \delta$, the number-field projective Subspace Theorem and the same rational-coordinate projection immediately exclude every diagonal algebraic seed outside $K$; for seeds inside $K$ on an invariant fractional-ideal lattice, Case~2 also extends whenever $K$ has a single archimedean place (such as imaginary quadratic fields), using complex modulus in~\eqref{eq:real-ratio}--\eqref{eq:root-small}. For number fields with multiple archimedean places, a discrete lattice forces escape only in the maximum norm rather than at a single fixed embedding.
+\end{remark}
+
+\begin{thebibliography}{14}
+\bibitem{AB2007Ann} B.~Adamczewski and Y.~Bugeaud, \emph{On the complexity of algebraic numbers~I. Expansions in integer bases}, Ann.\ of Math.\ (2) \textbf{165} (2007), 547--565.
+\bibitem{AFS2008} S.~Akiyama, C.~Frougny, and J.~Sakarovitch, \emph{Powers of rationals modulo $1$ and rational base number systems}, Israel J.\ Math.\ \textbf{168} (2008), 53--91.
+\bibitem{BernsteinLagarias1996} D.~J.~Bernstein and J.~C.~Lagarias, \emph{The $3x+1$ conjugacy map}, Canad.\ J.\ Math.\ \textbf{48} (1996), 1154--1169.
+\bibitem{Bilu2009} Y.~Bilu, \emph{The $p$-adic Subspace Theorem and applications}, arXiv:0907.2098 (2009).
+\bibitem{Cobham1972} A.~Cobham, \emph{Uniform tag sequences}, Math.\ Systems Theory \textbf{6} (1972), 164--192.
+\bibitem{Dubickas2009} A.~Dubickas, \emph{On the powers of $3/2$ and other rational numbers}, Math.\ Nachr.\ \textbf{281} (2008), 951--958; and \emph{On a sequence related to that of Thue--Morse and its applications}, Discrete Math.\ \textbf{307} (2007), 1082--1093; see also \emph{On the fractional parts of powers of $3/2$}, Glasg.\ Math.\ J.\ \textbf{50} (2008), 325--336.
+\bibitem{ESS2002} J.-H.~Evertse, H.~P.~Schlickewei, and W.~M.~Schmidt, \emph{Linear equations in variables which lie in a multiplicative group}, Ann.\ of Math.\ (2) \textbf{155} (2002), 807--836. \texttt{doi:10.2307/3062133}.
+\bibitem{FineWilf1965} N.~J.~Fine and H.~S.~Wilf, \emph{Uniqueness theorems for periodic functions}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{16} (1965), 109--114.
+\bibitem{Leen2026Paper01} D.~Leen, \emph{Factor Complexity of Greedy $\beta$-Expansions in Every Algebraic Base and Exact-Overlap Transcendence}, Preprint, \url{https://github.com/dleen/math/blob/main/preprints/01-algebraic-base-complexity/paper.pdf} (2026).
+\bibitem{MatthewsWatts1984} K.~R.~Matthews and A.~M.~Watts, \emph{A generalization of Hasse's generalization of the Syracuse algorithm}, Acta Arith.\ \textbf{43} (1984), 167--175.
+\bibitem{Stephan2026a} R.~Stephan, \emph{On the factor complexity of the $(3/2)^n$ steering word}, arXiv:2607.11648 (2026).
+\bibitem{Stephan2026b} R.~Stephan, \emph{On the minimal word $g_{3/2}$ and Mahler's $3/2$-problem}, arXiv:2609.19007 (2026).
+\bibitem{Stephan2026c} R.~Stephan, \emph{A quantitative lower bound on the factor complexity of algebraic expansions}, arXiv:2611.16536 (2026).
+\end{thebibliography}
+
+\end{document}

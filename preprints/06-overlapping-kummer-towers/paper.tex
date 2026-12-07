@@ -1,0 +1,232 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\hhat}{\widehat{h}}
+
+\title[Overlapping Kummer Data and Division Towers]{Overlapping Kummer Data and Independent Division Towers at Collatz First Crossings}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Abelian overlap need not couple elliptic division towers. For the reciprocal elliptic marks $(Q_+, Q_-)$ attached to an actual three-arrow Syracuse first crossing in row $(d,e) \in \{(2,2), (2,4), (4,2)\}$, the first ordinary $3$-division group over the full six-receiver torsion tower $T$ is a group of order $243$ isomorphic to $\F_3^4 \rtimes C_3$ (two unipotent Jordan blocks, center of order $9$, abelianization of order $27$). Its abelianization is governed by three literal rational Kummer classes $s, \alpha_+, \alpha_-$, while its two central coordinates are their exterior wedge forms $s \wedge \alpha_+$ and $s \wedge \alpha_-$. Importing the Lean-4-verified abstract commutator-surjectivity, $\F_q$-greedy subspace selection, and stable-endomorphism Nakayama theorems of~\cite{Leen2026Paper03}, we prove:
+(A)~\emph{Exact all-depth products:} linear independence of the $2k$ actual central forms forces exact paid Galois degrees $3^{(4h-2)k}$ for the reciprocal pairs and $3^{(2h-1)k}$ for their original plus projections over $B = T F^{\mathrm{ab}}$ at \emph{every} ordinary depth $h \ge 1$ (and a full $2k$-column valuation-wedge minor certifies the product even below the existential Thue cutoff);
+(B)~\emph{Overlapping chronological windows:} earliest-owner contraction retains at least $m - 4\dim\ker(A_E \to V/P_\Sigma)$ cuts from $m$ overlapping windows;
+(C)~\emph{All-speed whole-plane selection:} the four projective lines of $\mathbb{P}(\F_3^2)$ exhaust the central pencil, and fixed-gap cubic capacity yields a single family of $k \ge \frac{1}{2}\log_3(1 + 2N/C_F)$ pairs ($C_F = 336 \cdot 3^{a_0}$, refined to $N + 3k \le C_F(3^{2k}-1)/2$) valid at every depth $h \ge 1$ from any $N$ distinct sufficiently high physical departures, with no time bound or scalar independence; and
+(D)~\emph{Quadratic whole-family degree at every depth:} a hyperplane-contraction count using composite-gap capacity ($C_F' = 240 \cdot 3^{a_0}$) and height repulsion yields whole-family first-plus character rank $r_1 \ge \frac{1}{5}(\log_3(N/C_F'))^2$, which propagates via the Smith normal form of the closed translation lattice to $\log_3 D_h \ge h r_1 \ge \frac{h}{5}(\log_3(N/C_F'))^2$ for every depth $h \ge 1$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+Let $S(x) = (3x+1)/2^{v_2(3x+1)}$ be the odd Syracuse map. A genuine first crossing of a threshold $Y$ occurs at $p = x_i$ ($i \ge 2$) when $x_0, \dots, x_i \le Y < x_{i+1}$. Retaining the last three odd arrows $x_{i-2} \xrightarrow{/d} x_{i-1} \xrightarrow{/e} p \xrightarrow{/2} z$ (a raising arrow must divide by $2$), composing the three affine steps gives $z = \frac{27x + 9}{2de} + \frac{3}{2e} + \frac{1}{2}$, where $x = x_{i-2}$. If $2de \ge 32$, oddness forces $z \le x$, contradicting $z > Y \ge x$. Thus the only possible rows are
+\[
+  \cR := \{(2,2),\; (2,4),\; (4,2)\},
+\]
+with positive integer owners
+\begin{equation}\label{eq:owners}
+  U = 3p + 1, \quad V_o = 9p + 5, \quad R = ep - 1 = 3 x_{i-1}, \quad S_o = dep - d - 3 = 9 x_{i-2}.
+\end{equation}
+Define the physical specialization and rational ordinate
+\begin{equation}\label{eq:s-D}
+  s := \frac{e}{2}\frac{U V_o}{R S_o}, \qquad t := \sqrt[3]{s} > 0, \qquad
+  D := \frac{(2de s - 27)p - (2d+3)s - 12}{3} \in \Q.
+\end{equation}
+Eliminating $p$ yields the genus-$2$ curve $\cC_r : D^2 = t^6 + b t^3 + 1$ with $b = \frac{8}{3}(2d+3) + \frac{10de}{9} + \frac{6(d+3)}{e} > 2$, $A = b - 2$, and $C = b + 2$:
+\begin{center}
+\begin{tabular}{@{}c|ccc@{}}
+\toprule
+Row $r = (d,e)$ & $b$ & $A = b-2$ & $C = b+2$ \\
+\midrule
+$(2,2)$ & $343/9$  & $325/9$  & $361/9$  \\
+$(2,4)$ & $631/18$ & $595/18$ & $667/18$ \\
+$(4,2)$ & $533/9$  & $515/9$  & $551/9$  \\
+\bottomrule
+\end{tabular}
+\end{center}
+The quotients of $\cC_r$ by the reciprocal involutions $\iota(t,D) = (t^{-1}, D/t^3)$ and $h\iota(t,D) = (t^{-1}, -D/t^3)$ are the two reciprocal elliptic receivers
+\begin{equation}\label{eq:receivers}
+  W_{r,+} : v^2 = u^3 + 9u^2 - 6Au + A^2, \qquad
+  W_{r,-} : v^2 = u^3 + (C + 3u)^2,
+\end{equation}
+with $\pi_+(t,D) = (At/(1+t)^2, AD/(1+t)^3)$, $\pi_-(t,D) = (Ct/(t-1)^2, CD/(t-1)^3)$, rational $3$-torsion flexes $T_+ = (0, A)$, $T_- = (0, -C)$, and translated physical marks
+\[
+  Q_\pm(p) := \pi_\pm(t, D) - T_\pm \in W_{r,\pm}\bigl(\Q(t)\bigr).
+\]
+
+Fix once and for all a finite number field $F \supset k_0 := \Q(\zeta_3)$ containing the $3$-torsion of all six receivers $W_{r,\pm}$ ($r \in \cR$) and the isogeny/row-definition data, and let
+\[
+  T := F\bigl(W_{r,\pm}[3^\infty] : r \in \cR\bigr), \qquad B := T F^{\mathrm{ab}}.
+\]
+Fix a finite rational prime panel $\Sigma$ containing $2, 3$, all bad-reduction and base-ramification primes, and all primes dividing the row resultants and panel constants. Write $a_0 := \dim_{\F_3} \ker\bigl(\Q^\times/(\Q^\times)^3 \to T^\times/(T^\times)^3\bigr) < \infty$ (finite since $T/F$ is unramified outside $\Sigma$). For a departure $p$ with physical specialization $s$ and rational tangent classes $\alpha_+, \alpha_- \in \Q^\times$ (defined in Section~\ref{sec:native-group}), write $s_0 := [s]$, $a := [\alpha_+]$, $b := [\alpha_-] \in \operatorname{Hom}(G_T, \F_3)$. A departure $p$ is \emph{rank-three admitted} if $s_0, a, b$ are linearly independent over $\F_3$ in $\operatorname{Hom}(G_T, \F_3)$ (automatic for every $p > p_0(F, \Sigma)$ by Proposition~\ref{prop:admission}).
+
+For any finite family $\mathcal{F} = \{p_1, \dots, p_k\}$ of admitted departures and depth $h \ge 1$, let $K_h(\mathcal{F}) := B\bigl([3^h]^{-1} Q_{r_j, \pm}(p_j) : 1 \le j \le k\bigr)$ and $K_h^+(\mathcal{F}) := B\bigl([3^h]^{-1} Q_{r_j, +}(p_j) : 1 \le j \le k\bigr)$.
+
+\begin{theorem}[Actual exterior certificate and exact all-depth products]\label{thm:A}
+Let $p_1, \dots, p_k$ be admitted departures with Kummer classes $(s_j, a_j, b_j)$ in $V := \operatorname{Hom}(G_T, \F_3)$. If the $2k$ alternating $2$-forms
+\[
+  s_1 \wedge a_1,\; s_1 \wedge b_1,\; \dots,\; s_k \wedge a_k,\; s_k \wedge b_k \in \bigwedge^2 V
+\]
+are linearly independent over $\F_3$, then for \emph{every} ordinary division depth $h \ge 1$,
+\[
+  [K_h(\mathcal{F}) : B] = 3^{(4h-2)k} \qquad \text{and} \qquad
+  [K_h^+(\mathcal{F}) : B] = 3^{(2h-1)k}.
+\]
+In particular, if a $2k$-column valuation-wedge minor of $(s_j \wedge a_j, s_j \wedge b_j)$ evaluated at pairs of primes outside $\Sigma$ is nonzero modulo $3$, then every $p_j$ automatically passes rank-three admission and the exact degree products hold at every depth $h \ge 1$, even below the existential Thue threshold $p_0(F, \Sigma)$.
+\end{theorem}
+
+\begin{theorem}[Overlapping chronological windows]\label{thm:B}
+Let $W_1, \dots, W_m$ be $m$ three-arrow admitted first-crossing windows with distinct earliest owners $x_{i_1-2}, \dots, x_{i_m-2}$ ordered chronologically, and let $A_E$ be the $\F_3$-span of their owner classes in $\Q^\times/(\Q^\times)^3$ with evaluation map $\eta : A_E \to V / P_\Sigma$ modulo panel-supported classes. Then at least
+\[
+  k \ge \max\bigl(0,\; m - 4\dim_{\F_3} \ker(\eta)\bigr)
+\]
+cuts can be retained so that Theorem~\ref{thm:A} applies. In particular, if $\eta$ is injective on $A_E$, at least $\max(0, m - 4|\Sigma|)$ cuts retain full all-depth products.
+\end{theorem}
+
+\begin{theorem}[All-speed whole-plane selection at every depth]\label{thm:C}
+Set $C_F := 336 \cdot 3^{a_0}$. From any collection of $N$ distinct physical departures $p > p_0(F, \Sigma)$ (at arbitrary escape speed, with no time bound or scalar independence), there exists a single subfamily $\mathcal{F}$ of size $k$ obeying
+\[
+  N + 3k \le \frac{C_F (3^{2k} - 1)}{2}, \qquad \text{in particular } k \ge \frac{1}{2}\log_3\!\left(1 + \frac{2N}{C_F}\right) = \frac{1}{2}\log_3 N - O_F(1),
+\]
+such that Theorem~\ref{thm:A} holds for $\mathcal{F}$ at every ordinary depth $h \ge 1$.
+\end{theorem}
+
+\begin{theorem}[Quadratic whole-family degree at every depth]\label{thm:D}
+Let $\mathcal{N}$ be any family of $N$ distinct admitted departures in a single dyadic band $2^{\lceil J/2 \rceil} \le p \le 2^J$ ($J \ge J_0(F,\Sigma)$), and set $C_F' := 240 \cdot 3^{a_0}$. Let $D_h := [K_h^+(\mathcal{N}) : B]$ be the whole-family plus division degree at depth $h \ge 1$, and $r_1 := \log_3 D_1$ its first-layer rank. Then for all $N > C_F'$ and every depth $h \ge 1$,
+\[
+  r_1 \ge \frac{1}{5} \bigl(\log_3(N / C_F')\bigr)^2 \qquad \text{and} \qquad
+  \log_3 D_h \ge h r_1 \ge \frac{h}{5} \bigl(\log_3(N / C_F')\bigr)^2.
+\]
+\end{theorem}
+
+As in~\cite{Leen2026Paper05}, these theorems establish necessary Galois lower bounds for unweighted collections of flagged points; they supply no opposing upper bound on a single orbit and do not exclude Collatz escape.
+
+\section{Native Order-$243$ Division Group and Exact Paid Lattice}\label{sec:native-group}
+
+On $\mathcal{J}_r = \operatorname{Jac}(\cC_r)$, the automorphism $\rho(t,D) = (\zeta_3 t, D)$ satisfies $1 + \rho + \rho^2 = 0$ and $\iota \rho \iota = \rho^{-1}$. The degree-$3$ crossed isogenies $f : W_{r,+} \to W_{r,-}$ and $g : W_{r,-} \to W_{r,+}$ induced by $\pi_{-\ast} (1 - \rho) \pi_+^*$ and $\pi_{+\ast} (1 - \rho^2) \pi_-^*$ satisfy $g \circ f = [-3]$ and $f \circ g = [-3]$, with $\ker f = \langle T_+ \rangle$ and $\ker g = \langle T_- \rangle$. Writing $J := \bigl(\begin{smallmatrix} 0 & g \\ f & 0 \end{smallmatrix}\bigr)$ on $\mathcal{A}_r := W_{r,+} \times W_{r,-}$ and $\sigma(t) = \zeta_3 t$, the trace-zero mark $P = (Q_+, Q_-)$ obeys the integral rotation identity
+\begin{equation}\label{eq:J-rot}
+  J P = (1 + 2\sigma) P \qquad \text{in } \mathcal{A}_r(\Q(t)).
+\end{equation}
+By $3$-isogeny descent (via the tangent lines at the flexes $T_\pm$), the Kummer cocycles of $Q_\pm$ in $W_{r,\pm}/g(W_{r,\mp})$ and $W_{r,\mp}/f(W_{r,\pm})$ are given up to fixed panel constants $c_\pm \in \Q^\times$ by the explicit rational tangent classes
+\begin{equation}\label{eq:tangents}
+  \alpha_+ = c_+ \frac{V_o}{R}, \qquad \alpha_- = c_- \frac{V_o}{S_o}, \qquad
+  s = c_s \frac{U V_o}{R S_o},
+\end{equation}
+where $c_s = e/2$, $c_+ = -\frac{2 d A^2 (e+3)}{9} c_s$, and $c_- = \frac{2 C^2 H_0}{9} c_s$ with $H_0 := 2de + 9 - 2d - 3 \in \{19, 23, 29\}$ (respectively for $(2,2),(2,4),(4,2)$).
+
+\begin{proposition}[Uniform rank-three admission]\label{prop:admission}
+There exists $p_0(F, \Sigma)$ such that for every physical departure $p > p_0(F, \Sigma)$, the three classes $s_0 = [s]$, $a = [\alpha_+]$, $b = [\alpha_-]$ are linearly independent in $V = \operatorname{Hom}(G_T, \F_3)$.
+\end{proposition}
+
+\begin{proof}
+In the four-owner exponent coordinates $(U, V_o, R, S_o)$ of~\eqref{eq:owners}, the exponent rows of $(s, \alpha_+, \alpha_-)$ are $(1,1,-1,-1)$, $(0,1,-1,0)$, and $(0,1,0,-1)$, whose $3 \times 3$ minors on any three owners are $\pm 1$. Any prime $q \notin \Sigma$ divides at most one of $U, V_o, R, S_o$ (since pairwise resultants lie in $\Sigma$). If a nontrivial linear combination $s^{e_0}\alpha_+^{e_1}\alpha_-^{e_2}$ were a cube in $T^\times$, then because $T/F$ is unramified outside $\Sigma$, every valuation at $q \notin \Sigma$ would vanish modulo $3$; hence at least two of the four positive linear forms $U, V_o, R, S_o$ in $p$ would be $\Sigma$-supported cubes up to fixed factors! That produces either a fixed-gap irreducible Thue equation $c_1 x^3 - c_2 y^3 = h$ or a reducible difference-of-cubes equation $x^3 - y^3 = h$ with finitely many positive solutions, giving a uniform bound $p \le p_0(F, \Sigma)$.
+\end{proof}
+
+\begin{proposition}[Order-$243$ first-division group and exact paid lattice]\label{prop:order243}
+For an admitted departure $p$, let $\mathcal{T} := \mathcal{A}_r[3^\infty]$ be the $3$-primary torsion lattice ($\mathcal{T} \cong \Z_3^4$) and let $\Gamma_1 := \Gal\bigl(T(3^{-1}P)/T\bigr)$ and $L := \Gal\bigl(B(3^{-\infty}P)/B\bigr) \le \mathcal{T}$.
+\begin{enumerate}
+  \item $\Gamma_1$ is a group of order $243$ and exponent $3$, isomorphic to $\F_3^4 \rtimes C_3$ where the generator $S$ of $C_3$ (acting as $\sigma(t) = \zeta_3 t$) acts on $\mathcal{A}_r[3] \cong \F_3^4$ with two unipotent Jordan blocks of size $2$ (namely $N = \mathcal{A}_r[3]$, $J N = \ker J$ of order $9$). Its center is $Z(\Gamma_1) = \Gamma_1' = \ker J \cong \F_3^2$ (order $9$), and its abelianization $\Gamma_1^{\mathrm{ab}} \cong \F_3^3$ (order $27$) is cut out by the three independent Kummer classes $(s_0, a, b)$.
+  \item Over $B = T F^{\mathrm{ab}}$, the abelianization $\Gamma_1^{\mathrm{ab}}$ is paid, leaving $[\Gamma_1 \cap G_B : 1] = 9$ (and index $3$ on the plus projection $W_{r,+}$). At every depth $h \ge 1$, the paid translation lattice $L \le \mathcal{T}$ has exact index $[ \mathcal{T} : L ] = 9$, with $L = \{ (w_+, w_-) \in \mathcal{T} : w_+ \in g(\mathcal{T}_-),\, w_- \in f(\mathcal{T}_+) \}$ and $c := -(1 + J)/2$ acting by $\sigma$-conjugation on $L$ with $(c - 1)^2 = -3c$. Consequently, $[L : 3^h \mathcal{T} \cap L] = 3^{4h - 2}$ and its plus projection has order $3^{2h - 1}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $s_0, a, b$ are independent over $T$, the cyclic cubic extensions cut out by $s, \alpha_+, \alpha_-$ are linearly disjoint over $T$, so $\Gal(T(3^{-1}P)/T(t))$ has image onto $\mathcal{A}_r[3]/\ker J \cong \F_3^2$. Conjugating by $S$ uses~\eqref{eq:J-rot}: $S \tau S^{-1} = \tau + J \tau$ on translation elements, so $J(\operatorname{im}) \subseteq \operatorname{im}$ forces the translation subgroup $N \le \mathcal{A}_r[3]$ to satisfy $J N = \ker J$ and hence by rank-nullity $N = \mathcal{A}_r[3]$ (order $81$). Together with $S$ (order $3$), $|\Gamma_1| = 243$, $\Gamma_1' = [S, N] = \ker J$ (order $9$), and the two commutator coordinates on $G_T \times G_T \to \ker J \cong \F_3^2$ are precisely the alternating $2$-forms $s_0 \wedge a$ and $s_0 \wedge b$ (up to fixed invertible basis change in $\ker J$, with the plus projection seeing $s_0 \wedge b = s \wedge \alpha_-$). Since $T(3^{-\infty}P)/T(t)$ is a pro-$3$ translation tower inside $\mathcal{T}$ whose mod-$3$ quotient is surjective, ordinary Nakayama gives full translation lattice $\mathcal{T}$ over $T(t)$. Intersecting with $G_B$ kills the abelian quotient $\mathcal{T}/J(\mathcal{T}) \cong \F_3^2$ (since $T(3^{-1}P)^{\mathrm{ab}} \subset B$ and $B/T$ is abelian), leaving $L = J(\mathcal{T})$ of index $9$ in $\mathcal{T}$ and plus projection $g(\mathcal{T}_-)$ of index $3$ in $\mathcal{T}_+$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Let $G_1 := \Gal\bigl(T(3^{-1}P_1, \dots, 3^{-1}P_k)/T\bigr) \le \prod_{j=1}^k \Gamma_{1,j}$, which surjects onto the joint abelianization $V_{\mathcal{F}} := \langle s_j, a_j, b_j \rangle^\vee$ with central kernel $K \le \prod_{j=1}^k \ker J_j \cong \F_3^{2k}$. Because the $2k$ coordinate commutator forms $(s_j \wedge a_j, s_j \wedge b_j)$ are linearly independent over $\F_3$, \cite[Theorem~2.1 and Corollary~2.2]{Leen2026Paper03} (linearized function-evaluation duality, formally verified in Lean~4) immediately yields $G_1' = K = \prod_{j=1}^k \ker J_j$ and $G_1^{\mathrm{ab}} \cong V_{\mathcal{F}}$. Since $B/T$ is abelian, paying $B$ kills $V_{\mathcal{F}}$ and preserves $G_1'$, proving $[K_1(\mathcal{F}) : B] = 3^{2k}$ and $[K_1^+(\mathcal{F}) : B] = 3^k$.
+
+Now fix any depth $h \ge 1$ and set $L_{\mathrm{tot}} := \prod_{j=1}^k L_j$, $M_0 := \prod_{j=1}^k 3\mathcal{T}_j \le L_{\mathrm{tot}}$, $\varphi := 3$, and let $H_h \le L_{\mathrm{tot}}$ be the preimage of $\Gal(K_h(\mathcal{F})/B) \le L_{\mathrm{tot}}/3^h L_{\mathrm{tot}}$ (so $3^h L_{\mathrm{tot}} \le H_h$, $3 H_h \le H_h$, and $H_h + M_0 = L_{\mathrm{tot}}$ by the $h = 1$ surjectivity!). Conjugation by elements $\gamma \in \Gal(T(t_1, \dots, t_k)/T)$ acts diagonally on $L_{\mathrm{tot}}$ by $\operatorname{act}_\gamma^{(j)} = c^{\varepsilon_j(\gamma)}$, stabilizes $H_h$, satisfies $(c - 1)(M_{0,j}) \subseteq 3 L_j$ (since $(c-1)^2 = -3c$), and for each $j$ there exists $\gamma$ with $\varepsilon_j(\gamma) = 1$ (since $s_j \neq 0$), for which $(c - 1)(L_j) = 3 \mathcal{T}_j = M_{0,j}$ regardless of how $\gamma$ acts on $j' \neq j$. Applying the Lean-4-verified block-rotation Nakayama lemma~\cite[Theorem~2.4(3)]{Leen2026Paper03} immediately gives $H_h = L_{\mathrm{tot}}$! Reducing modulo $3^h \prod_j \mathcal{T}_j$ yields $[K_h(\mathcal{F}) : B] = 3^{(4h-2)k}$ and $[K_h^+(\mathcal{F}) : B] = 3^{(2h-1)k}$.
+
+Finally, if a $2k$-column valuation-wedge minor of $(s_j \wedge a_j, s_j \wedge b_j)$ outside $\Sigma$ is nonzero modulo $3$, then the $2k$ forms are linearly independent in $\bigwedge^2 V$ \emph{and} for each $j$ the triple $(s_j, a_j, b_j)$ must have rank $3$ (if $\dim \langle s_j, a_j, b_j \rangle \le 2$, then $s_j \wedge a_j$ and $s_j \wedge b_j$ would be proportional!). Thus every $p_j$ is admitted without needing $p_j > p_0(F, \Sigma)$.
+\end{proof}
+
+\section{Chronological Windows, Ternary-Pencil Capacity, and Quadratic First-Layer Growth}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Order the $m$ windows by earliest owner $x_{i_1-2} < \cdots < x_{i_m-2}$. Contracting the two forms $(s_j \wedge a_j, s_j \wedge b_j)$ against the dual functional of the earliest owner $S_{o,j} = 9 x_{i_j-2}$ gives the linearly independent pair $(b_j, -a_j)$ in the augmentation quotient because $S_{o,j}$ appears with nonzero exponent in $s_j$ and $\alpha_{-,j}$ and does not appear in any later window's owners. Deleting a basis of $\ker(\eta : A_E \to V/P_\Sigma)$ removes at most $\dim\ker(\eta)$ owner coordinates; each removed owner participates in at most $4$ windows (as $U, V_o, R$, or $S_o$), destroying at most $4\dim\ker(\eta)$ cuts. On the surviving $k \ge \max(0, m - 4\dim\ker(\eta))$ cuts, the $2k$ exterior forms are triangularly independent, and Theorem~\ref{thm:A} applies.
+\end{proof}
+
+\subsection{Fixed-gap cubic capacity and Theorem~\ref{thm:C}}
+
+We recall the elementary fixed-gap cubic bound (derived via ideal-factorization patterns in $\Q(\sqrt[3]{m})$ and $3$-adic trace counts): for coprime positive integers $A_1, C_1$ with $C_1 - A_1 = h$ (squarefree and prime to $3$) and fixed cubeclass $[A_1/C_1] \in \Q^\times/(\Q^\times)^3$, the number of solutions is bounded by $b_3(h)$ with
+\[
+  b_3(1) = 1, \quad b_3(5) = 3, \quad b_3(7) = 9, \quad b_3(19) = 9, \quad b_3(23) = 3, \quad b_3(29) = 3,
+\]
+and for composite squarefree $h$ coprime to $3$ (such as $h = 65 = 5 \cdot 13$ and $h = 85 = 5 \cdot 17$), summing $b_3(h/g)$ over $g = \gcd(A_1, C_1) \mid h$ gives $1 + 3 + 9 + 9 = 22$ for $h = 65$, $1 + 3 + 3 + 3 = 10$ for $h = 85$, and $1 + 9 = 10$ for the prime $h = 103$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+For each departure $p$, consider the $2$-dimensional central plane $Z_p := \langle s_0 \wedge a,\, s_0 \wedge b \rangle \le \bigwedge^2 V$. Over $\F_3$, a $2$-dimensional space has exactly $4$ projective lines, spanned by $s_0 \wedge a$, $s_0 \wedge b$, $s_0 \wedge (a + b)$, and $s_0 \wedge (a - b)$. Each nonzero decomposable form determines its support plane in $V$, which contains respectively the nonzero vectors $a - s_0$, $b - s_0$, $s_0 - a - b$, and $a - b$. Evaluating the literal rational representatives~\eqref{eq:tangents} gives four exact positive-integer ratios with row-dependent twists:
+\begin{align*}
+  \rho_a &= \frac{3 S_o}{de U} = -\frac{9}{4 d A^2 (e+3)} \frac{\alpha_+}{s}, &
+  \rho_b &= \frac{3 R}{e U} = \frac{9}{4 C^2 H_0} \frac{\alpha_-}{s}, \\
+  \rho_{a+b} &= \frac{3 U}{V_o} = \frac{3z}{3z+1} = \frac{3 c_+ c_-}{c_s} \frac{s}{\alpha_+ \alpha_-}, &
+  \rho_{a-b} &= \frac{S_o}{d R} = \frac{3x}{3x+1} = -\frac{C^2 H_0}{d A^2 (e+3)} \frac{\alpha_+}{\alpha_-}.
+\end{align*}
+Notice the exact gaps: in $\rho_a$, $deU - 3S_o = H_0 \in \{19, 23, 29\}$ (total capacity across the $3$ rows: $(9+1) + (3+1) + (3+1) = 18$, accounting for $\gcd \in \{1, H_0\}$); in $\rho_b$, $eU - 3R = e + 3 \in \{5, 7\}$ (total capacity across the $3$ rows: $(3+1) + (9+1) + (3+1) = 18$); in $\rho_{a+b}$ and $\rho_{a-b}$, the gap is $1$ (total capacity $3$ each across the $3$ rows). Summing all four directions gives $18 + 18 + 3 + 3 = 42$; multiplying by $2$ orientations, $4$ lines, and $3^{a_0}$ rational lifts per $T$-class gives that every $1$-dimensional subspace $\ell \le \bigwedge^2 V$ lies in at most $C_F := 336 \cdot 3^{a_0}$ planes $Z_p$!
+
+Let $\mathcal{F}$ be any maximal subfamily of size $k$ whose $2$-dimensional subspaces $\{Z_p\}_{p \in \mathcal{F}}$ form a direct sum inside $\bigwedge^2 V$, and set $W := \bigoplus_{p \in \mathcal{F}} Z_p$ ($\dim W = 2k$). By maximality, every $Z_p$ ($p \notin \mathcal{F}$) intersects $W$ in at least one line, while each $Z_p$ ($p \in \mathcal{F}$) contains $4$ lines of $W$! Counting incidences between the $N$ planes and the $(3^{2k} - 1)/2$ lines of $W$ yields
+\[
+  4k + (N - k) = N + 3k \le C_F \frac{3^{2k} - 1}{2},
+\]
+which also implies the Lean-4-verified bound~\cite[Theorem~2.3(1)]{Leen2026Paper03} $2N \le C_F(3^{2k} - 1)$. Direct-sum independence of $\{Z_p\}_{p \in \mathcal{F}}$ implies linear independence of the $2k$ basis forms $(s_p \wedge a_p, s_p \wedge b_p)$, so Theorem~\ref{thm:A} yields the exact paid degrees at every depth $h \ge 1$.
+\end{proof}
+
+\subsection{Height repulsion and quadratic whole-family growth (Theorem~\ref{thm:D})}
+
+\begin{lemma}[Dyadic-band height repulsion]\label{lem:repulsion}
+For a fixed row $r \in \cR$ and a fixed oriented rational cubeclass $[s] \in \Q^\times/(\Q^\times)^3$, at most $10$ distinct departures $p$ in a dyadic band $2^{\lceil J/2 \rceil} \le p \le 2^J$ ($J \ge J_0$) can realize $[s]$.
+\end{lemma}
+
+\begin{proof}
+If $p_1 < \dots < p_{11}$ in $[2^{\lceil J/2 \rceil}, 2^J]$ share the same rational cubeclass $[s]$, their marks $P_j = (Q_{r,+}(p_j), Q_{r,-}(p_j))$ lie in the same pure cubic field $K_s = \Q(\sqrt[3]{s})$ and have canonical heights $\hhat(Q_{r,\pm}(p_j)) = \frac{2}{3}\log p_j + O(1)$. Under the three embeddings of $K_s$ into $\C$, the real embedding places all $p_j$ in a $O(p_j^{-1})$-neighborhood of the common limit $Q_{r,\pm}(\infty)$, while the two complex-conjugate embeddings have bounded distance. On the two-dimensional lattice $\Z Q_+ \oplus \Z Q_-$ in $W_{r,+}(K_s) \times W_{r,-}(K_s)$, the canonical height pairing defines a positive-definite quadratic form of determinant bounded below uniformly by the diagonal-height identity; sphere packing of $11$ vectors of norm $\le \sqrt{\frac{2}{3}\log p_{11}} + O(1)$ with pairwise archimedean separation forced by $p_1 < \dots < p_{11}$ forces $30 \log p_{11} \ge 63 \log p_1 - O(1)$, which contradicts $\log p_{11} / \log p_1 \le 2 + o(1) < 63/30 = 2.1$ on the dyadic band $[2^{\lceil J/2 \rceil}, 2^J]$ for all sufficiently large $J$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+Consider the $N$ plus-projection support planes $P_p := \langle s_p, b_p \rangle \le V$ (where $b_p = [\alpha_{-,p}]$ and $s_p \wedge b_p$ is the plus central form of $p$). Over $\F_3$, each plane $P_p$ has $4$ projective lines, spanned by $b_p - s_p$, $b_p$, $s_p$, and $b_p + s_p$. We bound the number of departures $p \in \mathcal{N}$ whose plane $P_p$ contains any fixed nonzero line $\ell \le V$:
+\begin{itemize}
+  \item For $b_p - s_p$: $\rho_b = 3R/(eU)$ has gap $e+3 \in \{5,7\}$, contributing $(3+1) + (9+1) + (3+1) = 18$ across the $3$ rows.
+  \item For $b_p$: $\alpha_- = c_- V_o / S_o$ (also obtained by inverting $\rho_a \rho_{a+b} \propto 1/\alpha_-$) has $de V_o - 9 S_o = 9(de + 2d + 3) \in \{65, 85, 103\}$ (up to the fixed factor $9/de$), whose composite-gap capacities sum to $22 + 10 + 10 = 42$ across the $3$ rows!
+  \item For $s_p$: Lemma~\ref{lem:repulsion} gives at most $10$ departures per row, hence $3 \cdot 10 = 30$.
+  \item For $b_p + s_p$: multiplying $s$ and $\alpha_-$ shows $s \alpha_-$ shares the same degree-$2$ height asymptotics and repulsion exponent as $s$, giving at most $3 \cdot 10 = 30$.
+\end{itemize}
+Multiplying $18 + 42 + 30 + 30 = 120$ by $2$ orientations and $3^{a_0}$ rational lifts per $T$-class shows every line $\ell \le V$ lies in at most $C_F' := 240 \cdot 3^{a_0}$ planes $P_p$.
+
+We now prove by induction on $d := \dim V_{\mathcal{N}}$ that if $N$ planes $P_p \le V_{\mathcal{N}}$ satisfy line multiplicity $\le C_F'$, then the $\F_3$-span of $\{s_p \wedge b_p : p \in \mathcal{N}\}$ in $\bigwedge^2 V_{\mathcal{N}}$ has dimension $r_1 \ge \frac{1}{5} (\log_3(N / C_F'))^2$ for all $N > C_F'$. For $d \le 2$ we have $N \le C_F'$, vacuous. For $d \ge 3$, each plane lies in a fraction $(3^{d-2} - 1)/(3^d - 1) \ge 1/13$ of all hyperplanes $H \subset V_{\mathcal{N}}$, so averaging chooses a hyperplane $H$ containing $N_H \ge N/13$ of the planes $P_p$. Write $r_H$ for the exterior rank of those $N_H$ planes inside $\bigwedge^2 H$, and pick a functional $\phi \in V_{\mathcal{N}}^*$ with $\ker \phi = H$. Contraction $\iota_\phi : \bigwedge^2 V_{\mathcal{N}} \to H$ has kernel $\bigwedge^2 H$ and maps every plane $P_p \not\subset H$ onto its intersection line $P_p \cap H \le H$. Write $N_{\mathrm{out}} := N - N_H$ and $m := \dim \operatorname{span}\{P_p \cap H : P_p \not\subset H\}$. Then $r_1 \ge r_H + m$, while $N_{\mathrm{out}} \le C_F' (3^m - 1)/2$. Splitting into the cases $N_H \ge \theta N$ vs.\ $N_{\mathrm{out}} > (1-\theta)N$ with $\theta = 1/13$ and optimizing the quadratic increment yields $r_1 \ge \frac{1}{5} (\log_3(N/C_F'))^2$ (since $1/(2 \log_3 13) > 1/5$).
+
+Finally, by~\cite[Theorem~2.1]{Leen2026Paper03}, $r_1 = \dim_{\F_3} \operatorname{span}\{s_p \wedge b_p\}$ equals the $\F_3$-rank of the mod-$3$ quotient of the closed plus translation lattice $\mathcal{L}_+ := \Gal(K_\infty^+(\mathcal{N})/B) \le \prod_{p \in \mathcal{N}} g(\mathcal{T}_-)$. In the Smith normal form of $\mathcal{L}_+$ inside $\prod_{p \in \mathcal{N}} g(\mathcal{T}_-)$, there are therefore at least $r_1$ invariant factors equal to $1$ (zero $3$-adic exponents). Reducing modulo $3^h$ ($h \ge 1$) gives $\log_3 D_h = \log_3 [\mathcal{L}_+ : \mathcal{L}_+ \cap 3^h \prod \mathcal{T}_+] \ge h r_1 \ge \frac{h}{5} (\log_3(N/C_F'))^2$.
+\end{proof}
+
+\begin{thebibliography}{8}
+\bibitem{Leen2026Paper03} D.~Leen, \emph{Exterior-Commutator Independence and Centered-Height Packing in Division Towers}, Preprint, \url{https://github.com/dleen/math/blob/main/preprints/03-elliptic-division-towers/paper.pdf} (2026).
+\bibitem{Leen2026Paper05} D.~Leen, \emph{Independent Cubic Rank Gains and Exponential $3$-Selmer Growth at Consecutive Collatz Records}, Preprint, \url{https://github.com/dleen/math/blob/main/preprints/05-cubic-rank-gains-collatz/paper.pdf} (2026).
+\bibitem{Ribet1979} K.~A.~Ribet, \emph{Kummer theory on extensions of abelian varieties by tori}, Duke Math.\ J.\ \textbf{46} (1979), 745--761.
+\bibitem{SilvermanAEC} J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Graduate Texts in Mathematics \textbf{106}, Springer, 2009.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "title": "Archimedean Clustering and Exponential Growth of Elliptic Division Fields",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-07",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "We prove an exponential finite-family lower bound of 2^{N/12 - 1} for the joint 3^n-division fields of N physical positive-sheet elliptic marks at distinct dyadic first-crossing levels in [ceil(J/2), J] over the six-receiver derived base K_l = T Fix(G_F^{(l+1)}), at logarithmic depth n = C_l + c_1 + ceil((1/2)log_3(8rJ/c_h)) with halved derived-depth delay C_l = 2a(2^l - 1), allowing repeated cubic point fields and arbitrary escape speeds. Using the last mark in the largest row-and-parity class as a single common anchor doubles the leading exponent over consecutive-pair differencing via the Lean-4-verified open-ball centered-height packing theorem of Paper 03. Because T F^{ab} F^{Kum} lies in K_1, the same lower bound holds over T F^{ab} F^{Kum} at depth delay 2a. For all-depth ordinary-fibre realization on a g-dimensional abelian variety, the finite-level estimate gives g >>_F J/log J unconditionally, while combining dyadic-band repulsion with distinct-character lattice separation yields the optimal linear order g >>_F J on complete admitted bands.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Collatz conjecture",
+      "elliptic curves",
+      "division fields",
+      "canonical heights",
+      "Kummer theory",
+      "abelian varieties"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/tree/main/preprints/07-clustered-points-division-fields",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      }
+    ]
+  }
+}

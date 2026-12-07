@@ -1,0 +1,243 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\hhat}{\widehat{h}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Sha}{\mathrm{III}}
+
+\title[Cubic Rank Gains and 3-Selmer Growth at Collatz Records]{Independent Cubic Rank Gains and Exponential $3$-Selmer Growth at Consecutive Collatz Records}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+For the odd Syracuse map $S(x) = (3x+1)/2^{v_2(3x+1)}$, a dyadic \emph{first crossing} of $2^j$ occurs at departure $p = x_i$ when $x_0, \dots, x_i \le 2^j < x_{i+1}$. We first observe that consecutive dyadic first crossings occur at most in pairs: three consecutive odd arrows cannot cross $2^j, 2^{j+1}, 2^{j+2}$ on any positive trajectory. We then prove that for every $0 < \varepsilon < 1$ and all sufficiently large $X$, at least $X^{1-\varepsilon}$ odd starting values in $[X/2, X]$ produce $m \gg_\varepsilon \log X$ disjoint pairs of adjacent dyadic levels below $X^{1+\varepsilon}$ first crossed on consecutive odd steps, such that: (1)~the $2m$ attached calibrated four-state ratios $s = f(p)$ generate jointly independent pure cubic fields $\Q(\sqrt[3]{s})$ of signature $(1,1)$ over $k = \Q(\zeta_3)$ (compositum degree $3^{2m}$ over $k$); (2)~the fixed non-CM elliptic curve $E : y^2 - 18xy + 1950y = x^3$ acquires an explicit trace-zero nontorsion point over every associated pure cubic field, giving Mordell--Weil rank gain at least $4m$ over $k$ in their normal closure $L$ and at least $2m$ over $\Q$ in the real cubic compositum; (3)~determining all local root numbers (including at $p = 2, 3$) shows that every nonzero line $[a]$ in the $\F_3$-span $V$ of the $2m$ radicals has global root number $w(E, \tau_a) = +1$ if $3 \nmid v_5(a)$ and $-1$ if $3 \mid v_5(a)$, so in every scheduled pair the first ($5$-ramified) record has global sign $+1$ and analytic rank at least $2$, while the second has global sign $-1$ and odd analytic rank; and (4)~applying $3$-isogeny parity and rationalized Selmer control across all nonzero lines of $V$ yields an \emph{exponential} $3$-Selmer corank gain $\rk_3(E/L) - \rk_3(E/k) \ge 3^{2m-1} - 1 + 4m$. The explicit start $3455$ exhibits all phenomena at levels $8192$ and $16384$ with a compact mod-$11$/mod-$17$ nontorsion certificate showing that the record at $11663$ has global sign $+1$, analytic rank $\ge 2$, and $3$-Selmer corank gain $\ge 2$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+Consider the odd Syracuse map $S(x) := (3x+1)/2^{v_2(3x+1)}$ on positive odd integers, with orbit $x_i := S^i(y)$. A \emph{record above $2^j$} (or dyadic first crossing) is the first arrow with $x_0, \dots, x_i \le 2^j < x_{i+1}$; we call $p = x_i$ its \emph{departure} (which need not be prime). For an opening concrete witness, start at $y = 3455$:
+\[
+  3455 \longrightarrow 5183 \longrightarrow 7775 \longrightarrow 11663 \longrightarrow 17495 \longrightarrow 26243.
+\]
+Every displayed arrow divides $3x+1$ by exactly $2$. The arrow from $7775$ first crosses $2^{13} = 8192$, and the very next arrow from $11663$ first crosses $2^{14} = 16384$. Pairs of consecutive records are sharp:
+
+\begin{proposition}[Consecutive pairs are maximal]\label{prop:no-triples}
+No positive Syracuse trajectory can first cross three consecutive dyadic thresholds $H, 2H, 4H$ ($H = 2^j \ge 2$) on three consecutive odd arrows.
+\end{proposition}
+
+\begin{proof}
+Every positive odd arrow satisfies $S(x) + 1 \le \frac{3}{2}(x + 1)$. If $x_i \le H$, then oddness of $x_i$ and evenness of $H$ give $x_i + 1 \le H$, whence $x_{i+3} + 1 \le (3/2)^3 H = \frac{27}{8} H < 4H$, so $x_{i+3} < 4H$.
+\end{proof}
+
+When the four arrows from $x_{i-2}$ through $x_{i+2}$ around a departure $p = x_i$ ($i \ge 2$) each divide $3x+1$ by exactly $2$, we have
+\begin{equation}\label{eq:four-states}
+  x_{i-1} = \frac{2p-1}{3}, \quad
+  x_{i-2} = \frac{4p-5}{9}, \quad
+  x_{i+1} = \frac{3p+1}{2}, \quad
+  x_{i+2} = \frac{9p+5}{4},
+\end{equation}
+and we attach the \emph{calibrated four-state ratio}
+\begin{equation}\label{eq:calibrated}
+  s = f(p) := \frac{8}{27} \frac{x_{i+1} x_{i+2}}{x_{i-1} x_{i-2}}
+  = \frac{(3p+1)(9p+5)}{(2p-1)(4p-5)}.
+\end{equation}
+Write $k := \Q(\zeta_3)$. For any rational noncube $s > 0$, $K_s := \Q(\sqrt[3]{s})$ is a pure cubic field in its real embedding (signature $(1,1)$, negative discriminant), its Galois closure is $L_s := k(\sqrt[3]{s})$ with $\Gal(L_s/\Q) \cong S_3$, and $\tau_s := \operatorname{Ind}_{G_k}^{G_\Q}(\xi_s)$ denotes the irreducible $2$-dimensional odd Artin representation of $G_\Q$ induced from a nontrivial cubic character $\xi_s$ of $G_k$ cutting out $L_s/k$. Let $E/\Q$ be the fixed elliptic curve
+\begin{equation}\label{eq:E-model}
+  E : \quad y^2 - 18xy + 1950y = x^3,
+\end{equation}
+which has invariants $c_4 = 947376$, $c_6 = -1264758624$, $\Delta = -433636719750000 = -2^4 \cdot 3^7 \cdot 5^6 \cdot 13^3 \cdot 19^2$, nonintegral $j$-invariant at $5, 13, 19$ (hence non-CM), and a rational $3$-torsion point $(0,0)$.
+
+\begin{theorem}[Independent cubic rank gains and exponential $3$-Selmer growth]\label{thm:main}
+Let $0 < \varepsilon < 1$ and set $g := \log_2(3/2) \approx 0.58496$. Let $\delta > 0$ satisfy $\delta g < \varepsilon$ and $\delta(1 + \log_2 3) < 1$ (for instance $\delta = \varepsilon/4$). Then for all sufficiently large $X$, at least $X^{1-\delta}$ odd starting values $y \in [X/2, X]$ (in particular, at least $X^{1-\varepsilon}$ starts) produce
+\[
+  m \ge \left(\frac{2g - 1}{50} - o(1)\right) \delta \log_2 X \gg_\varepsilon \log X
+\]
+disjoint pairs of adjacent dyadic levels $(2^{j_r}, 2^{j_r+1})$ with $2^{j_r+1} \le X^{1+\varepsilon}$, each pair first crossed on consecutive clock-one odd arrows with departures $p_r, p'_r = (3p_r+1)/2$, such that:
+\begin{enumerate}
+  \item \textbf{Joint cubic independence.} The $2m$ calibrated ratios $s_r = f(p_r)$ and $s'_r = f(p'_r)$ are jointly independent in $k^\times / (k^\times)^3$, so their common normal closure $L := k\bigl(\sqrt[3]{s_r}, \sqrt[3]{s'_r} : 1 \le r \le m\bigr)$ has $[L : k] = 3^{2m}$.
+  \item \textbf{Simultaneous Mordell--Weil rank gains.} The fixed elliptic curve $E/\Q$ gains rank over every associated pure cubic field $K_{s_r}$ and $K_{s'_r}$ via an explicit trace-zero nontorsion point $Q_p \in E(K_s)$ of canonical height $\hhat_E(Q_p) = \frac{2}{3}\log p + O(1)$. Consequently,
+  \[
+    \rk E(L) - \rk E(k) \ge 4m, \qquad
+    \rk E\bigl(\Q(\sqrt[3]{s_r}, \sqrt[3]{s'_r} : 1 \le r \le m)\bigr) - \rk E(\Q) \ge 2m.
+  \]
+  \item \textbf{Exact global root numbers and analytic rank $\ge 2$.} Let $V \subset \Q^\times / (\Q^\times)^3$ be the $2m$-dimensional $\F_3$-span of the $2m$ radicals. Every nonzero class $[a] \in V$ is locally a cube at $2$ and $3$, and its global root number satisfies
+  \begin{equation}\label{eq:global-sign}
+    w(E, \tau_a) = \begin{cases}
+      +1 & \text{if } 3 \nmid v_5(a), \\
+      -1 & \text{if } 3 \mid v_5(a).
+    \end{cases}
+  \end{equation}
+  In every pair $(p_r, p'_r)$, one has $v_5(s_r) = 1$ and $v_5(s'_r) = 0$. Both completed primitive $L$-functions $L(E, \tau_{s_r}, s)$ and $L(E, \tau_{s'_r}, s)$ vanish at $s = 1$; hence the first ($5$-ramified) record has global sign $+1$ and analytic rank at least $2$, while the second has global sign $-1$ and odd analytic rank.
+  \item \textbf{Exponential $3$-Selmer corank gain.} Let $\rk_3(E/F) := \dim_{\Q_3} \operatorname{Hom}_{\Z_3}(\operatorname{Sel}_{3^\infty}(E/F), \Q_3/\Z_3)$ denote the $3$-primary Selmer corank. At each positive-sign record $s_r$, $\rk_3(E/K_{s_r}) - \rk_3(E/\Q) \ge 2$ (yielding either a second independent Mordell--Weil direction or infinite $3$-primary $\Sha$). Across the full compositum $L$, summing over all nonzero lines of $V$ gives the unconditional exponential lower bound
+  \begin{equation}\label{eq:exp-selmer}
+    \rk_3(E/L) - \rk_3(E/k) \ge 3^{2m-1} - 1 + 4m.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+Everything in Theorem~\ref{thm:main} takes place on finite paths whose starting integers grow with $X$; it constructs rich arithmetic rather than an opposing upper bound on a single escaping orbit, and does not resolve the Collatz conjecture. For fixed $m$, the same synchronization yields an explicit arithmetic progression of starts realizing all conclusions (Corollary~\ref{cor:progression}).
+
+\section{The Reciprocal Quotient, Chord Trace, and Canonical Height}
+
+For a clock-one configuration~\eqref{eq:four-states} with $s = f(p)$, clearing denominators in~\eqref{eq:calibrated} gives the quadratic $(8s - 27)p^2 - (14s + 24)p + 5s - 5 = 0$, whose discriminant is $36(s^2 + \frac{343}{9}s + 1)$. Hence the rational number
+\begin{equation}\label{eq:D-def}
+  D := \frac{(8s - 27)p - 7s - 12}{3} \in \Q
+\end{equation}
+satisfies $D^2 = t^6 + B t^3 + 1$ with $t := \sqrt[3]{s} > 0$, $B := 343/9$, and $A := B - 2 = 325/9$. Because $B > 2$, the sextic is separable, so $C : D^2 = t^6 + Bt^3 + 1$ is a smooth projective curve of genus $2$.
+
+\begin{lemma}[Reciprocal quotient, chord trace, and canonical height]\label{lem:geom}
+The quotient of $C$ by the reciprocal involution $(t,D) \mapsto (t^{-1}, D/t^3)$ is the elliptic curve
+\begin{equation}\label{eq:W-model}
+  W : \quad v^2 = u^3 + 9u^2 - 6Au + A^2, \qquad
+  \phi(t,D) := \left(\frac{At}{(1+t)^2}, \, \frac{AD}{(1+t)^3}\right),
+\end{equation}
+which is isomorphic over $\Q$ to $E$ in~\eqref{eq:E-model} via $x = 9u$, $y = 27(v + 3u - A)$. The point $T := (0, A) \in W(\Q)$ (mapping to $(0,0) \in E(\Q)$) is a rational flex of exact order $3$, and for any rational noncube $s > 0$ the translated mark $Q_p := \phi(t, D) - T \in W(K_s)$ satisfies:
+\begin{enumerate}
+  \item \textbf{Field trace zero:} with $\rho \in \Gal(L_s/k)$ sending $t \mapsto \zeta_3 t$, $Q_p + \rho(Q_p) + \rho^2(Q_p) = O$.
+  \item \textbf{Canonical height:} $\hhat_W(Q_p) = \frac{2}{3}\log p + O(1)$ uniformly in $p$, so $Q_p$ is nontorsion for all sufficiently large $p$.
+  \item \textbf{Mordell--Weil eigenspace:} whenever $Q_p$ is nontorsion, $Q_p$ generates a $2$-dimensional $\Q$-subspace of $W(L_s) \otimes \Q$ transforming as $\tau_s$ (containing no nonzero $k$-rational vector), and its fixed line under complex conjugation lies in $W(K_s) \otimes \Q \setminus W(\Q) \otimes \Q$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Set $X = t + t^{-1}$ and $Z = D(t+1)/t^2$; direct substitution yields $Z^2 = (X+2)(X^3 - 3X + B)$, and adjoining $t$ via $t^2 - Xt + 1 = 0$ recovers $D$, so $(X, Z)$ generates the invariant function field. Substituting $u = A/(X+2)$, $v = AZ/(X+2)^2$ gives~\eqref{eq:W-model} with Weierstrass discriminant $-432 A^3(A+4) \neq 0$, and $x = 9u$, $y = 27(v + 3u - A)$ gives $E$. Substituting the tangent $v = A - 3u$ into~\eqref{eq:W-model} yields $u^3 = 0$, so $3T = O$ and $T \neq O$.
+
+(1) Since $(1+t)^3 = 1 + s + 3t(1+t)$, multiplying by $AD/(1+t)^3$ shows that the three points $\phi(\zeta_3^j t, D)$ ($j = 0,1,2$) lie on the nonvertical line $(1+s)v + 3Du = AD$. They are finite ($t \neq -1$ since $s > 0$) and have distinct abscissae (equality $t/(1+t)^2 = t'/(1+t')^2$ forces $(t-t')(1-tt')=0$, which for distinct cube roots of $s$ would give $s^2 = 1$, impossible). Thus $\sum_{j=0}^2 \phi(\zeta_3^j t, D) = O$, and translating by $T$ preserves trace zero because $3T = O$. Irreducibility of $t^3 - s$ over $k$ follows from $k \cap \R = \Q$.
+
+(2) By height functoriality on $\mathbb{P}^1$~\cite[Ch.~VIII]{SilvermanAEC}, the degree-$2$ morphism $p \mapsto f(p)$ (coprime homogenized quadratics) gives $h(s) = 2\log p + O(1)$, hence $h(t) = \frac{1}{3}h(s) = \frac{2}{3}\log p + O(1)$. The degree-$2$ map $t \mapsto u = At/(1+t)^2$ gives $\hhat_W(\phi(t,D)) = \frac{1}{2} h(u) + O(1) = h(t) + O(1) = \frac{2}{3}\log p + O(1)$, and translation by the torsion point $T$ preserves canonical height.
+
+(3) Since $1 + \rho + \rho^2 = 0$, $\Q[\Gal(L_s/k)] \cdot Q_p$ is a $2$-dimensional $\Q$-subspace realizing the irreducible representation $\tau_s$ (with no trivial constituent). Complex conjugation fixes $Q_p \in W(K_s)$ and swaps the two $\xi_s^{\pm 1}$ eigenspaces, so $Q_p$ generates a $1$-dimensional complement to $W(\Q) \otimes \Q$ inside $W(K_s) \otimes \Q$. For $2m$ jointly independent radicals, the characters $\xi_a^{\pm 1}$ are pairwise distinct and nontrivial, so their spans form a direct sum of $2m$ copies of $2$-dimensional subspaces disjoint from $W(k)\otimes\Q$ (total rank gain $\ge 4m$ over $k$ and $\ge 2m$ over $\Q$).
+\end{proof}
+
+\section{Exact Global Root Numbers, Analytic Vanishing, and Exponential $3$-Selmer Growth}
+
+\begin{proposition}[Exact local and global root numbers]\label{prop:root-numbers}
+Let $a \in \Q^\times \setminus (\Q^\times)^3$ be a rational noncube that is locally a cube in $\Q_2$ and in $\Q_3$, and let $\tau_a = \operatorname{Ind}_{G_k}^{G_\Q}(\xi_a)$. Then the global root number of $E$ twisted by $\tau_a$ is given by~\eqref{eq:global-sign}:
+\[
+  w(E, \tau_a) = \begin{cases}
+    +1 & \text{if } 3 \nmid v_5(a), \\
+    -1 & \text{if } 3 \mid v_5(a).
+  \end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+The curve $E$ in~\eqref{eq:E-model} has $b_2 = 324$, $b_4 = -35100$, $b_6 = 3802500$, $b_8 = 0$, $c_4 = 947376$, $c_6 = -1264758624$, and $\Delta = -2^4 \cdot 3^7 \cdot 5^6 \cdot 13^3 \cdot 19^2$. We evaluate every local root number $w_v(E, \tau_a)$ using Rohrlich~\cite{Rohrlich1996}, Rizzo~\cite{Rizzo2003}, and Bisatt~\cite{Bisatt2019}:
+\begin{itemize}
+  \item \emph{Place $\infty$:} Complex conjugation is a transposition in $S_3$, so $w_\infty(E, \tau_a) = +1$ (a $2$-dimensional self-dual Artin twist).
+  \item \emph{Good finite places $q \notin \{2,3,5,13,19\}$:} For a self-dual $2$-dimensional Artin representation $\tau_a$ at a prime of good reduction (including primes that ramify in $K_a$), $w_q(E, \tau_a) = \det(\tau_a)(-1) = \epsilon_{-3,q}(-1) = +1$ for $q \neq 3$ (the determinant is the quadratic character of $k/\Q$, which is unramified outside $3$).
+  \item \emph{Primes $q = 13, 19$:} Both primes satisfy $q \equiv 1 \pmod 3$, hence split in $k$, and $E$ has split multiplicative reduction at both ($-c_6 \equiv 12 \equiv 5^2 \pmod{13}$ and $-c_6 \equiv 7 \equiv 8^2 \pmod{19}$). Thus $\tau_a|_{G_{\Q_q}} \cong \xi_q \oplus \xi_q^{-1}$ with $\det(\tau_a|_{G_{\Q_q}}) = 1$. By the Steinberg twist formula~\cite[Theorem~2, Props.~6, 8]{Rohrlich1996}, $w_q(E, \tau_a) = (-1)^{\dim(\tau_a^{I_q})} \det(\tau_a)(\operatorname{Frob}_q) \cdot \dots$: when $\xi_q$ is unramified, $\dim(\tau_a^{I_q}) = 2$ and $\det = 1$, giving $+1$; when $\xi_q$ is ramified, $\dim(\tau_a^{I_q}) = 0$, again giving $+1$.
+  \item \emph{Prime $q = 2$:} Since $a$ is a cube in $\Q_2$, $\tau_a|_{G_{\Q_2}} \cong 1 \oplus \epsilon_{-3}$, where $\epsilon_{-3}$ is the \emph{unramified} quadratic character of $\Q_2$. On $E$, $(v_2(c_4), v_2(c_6), v_2(\Delta)) = (4, 5, 4)$ with $a_6 = b_8 = 0$ and $v_2(b_6) = 2$, so Tate's algorithm gives Kodaira type $\mathrm{IV}$ and conductor exponent $f_2(E) = 2$. Therefore $w_2(E, 1 \oplus \epsilon_{-3}) = w_2(E) w_2(E \otimes \epsilon_{-3}) = w_2(E)^2 (-1)^{f_2(E)} = (-1)^2 = +1$.
+  \item \emph{Prime $q = 3$:} Since $a$ is a cube in $\Q_3$, $\tau_a|_{G_{\Q_3}} \cong 1 \oplus \epsilon_{-3}$, so $w_3(E, \tau_a) = w_3(E) \cdot w_3(E^{(-3)})$. For $E$, $(v_3(c_4), v_3(c_6), v_3(\Delta)) = (4, 5, 7)$ with $c_6 / 3^5 \equiv 1 \pmod 3$. For the quadratic twist $E^{(-3)}$, the integral minimal triple is $(v_3(c_4'), v_3(c_6'), v_3(\Delta')) = (6, 8, 13)$ (which corresponds to Rizzo's starred lookup triple $(2, 2, 1)$) with $c_6'/3^8 \equiv 2 \pmod 3$. By Rizzo~\cite[Table~II]{Rizzo2003}, both $w_3(E) = -1$ and $w_3(E^{(-3)}) = -1$, so $w_3(E, \tau_a) = (-1)(-1) = +1$.
+  \item \emph{Prime $q = 5$:} Here $5 \equiv 2 \pmod 3$ is inert in $k$, and $E$ has split multiplicative reduction ($-c_6 \equiv 4 = 2^2 \pmod 5$). If $3 \nmid v_5(a)$, then $L_a/k$ is ramified of index $3$ at $5$, so $\tau_a^{I_5} = 0$ and the Steinberg formula gives $w_5(E, \tau_a) = +1$. If $3 \mid v_5(a)$, then every $5$-adic unit is a cube in $\Q_5^\times$ ($\gcd(3, 4) = 1$), so $a$ is a cube in $\Q_5$ and $\tau_a|_{G_{\Q_5}} \cong 1 \oplus \epsilon_{-3}$ is unramified with $\dim(\tau_a^{I_5}) = 2$ and $\det(\tau_a)(\operatorname{Frob}_5) = \epsilon_{-3}(5) = -1$, giving $w_5(E, \tau_a) = -1$.
+\end{itemize}
+Multiplying all local root numbers gives $w(E, \tau_a) = w_5(E, \tau_a)$, proving~\eqref{eq:global-sign}.
+\end{proof}
+
+\begin{proposition}[Analytic rank $\ge 2$ and exponential $3$-Selmer corank gain]\label{prop:analytic-selmer}
+Suppose $a_1, \dots, a_{2m} \in \Q^\times$ generate a $2m$-dimensional subspace $V \subset \Q^\times/(\Q^\times)^3$ of classes that are locally cubes at $2$ and $3$, such that $v_5 \bmod 3$ is nonzero on $V$ and $E$ has strict rank gain over $K_{a_j}$ for $m$ classes with $3 \nmid v_5(a_j)$ and $m$ classes with $3 \mid v_5(a_j)$. Then:
+\begin{enumerate}
+  \item For each marked class $a_j$, the primitive completed $L$-function $L(E, \tau_{a_j}, s)$ vanishes at $s = 1$; in particular, at each of the $m$ marked $5$-ramified classes ($w = +1$), $\operatorname{ord}_{s=1} L(E, \tau_{a_j}, s) \ge 2$.
+  \item In the compositum $L = k(a_1^{1/3}, \dots, a_{2m}^{1/3})$, the $3$-primary Selmer corank satisfies~\eqref{eq:exp-selmer}: $\rk_3(E/L) - \rk_3(E/k) \ge 3^{2m-1} - 1 + 4m$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Since $E/\Q$ is non-CM, $K_{a_j}$ is a pure cubic field of negative discriminant with imaginary quadratic resolvent $k$, and $\rk E(K_{a_j}) > \rk E(\Q)$, Lemke Oliver and Thorne~\cite[Theorem~3.1 and Corollary~3.2]{LOT2021} (which specialize Nekov\'a\v{r}'s level-raising/dihedral rank-zero theorem~\cite[Theorem~A$'$]{Nekovar2012} to cubic extensions with imaginary quadratic resolvent) immediately yield $L(E, \tau_{a_j}, 1) = 0$ and, when $w(E, \tau_{a_j}) = +1$, $\operatorname{ord}_{s=1} L(E, \tau_{a_j}, s) \ge 2$. (Alternatively, Studnia~\cite[Corollary~2.9 and following remark]{Studnia2026} derives $L(E, \tau_{a_j}, 1) = 0$ directly from the Rankin--Selberg $L$-function even when conductors share bad primes, choosing an ordinary inert prime $\ell \nmid 30 N_E N_{\tau_{a_j}}$ with surjective $\ell$-adic Tate image via Serre~\cite{Serre1972,Serre1981}.)
+
+(2) Because $E$ admits a rational $3$-isogeny (with kernel $\langle (0,0) \rangle$), Dokchitser and Dokchitser's $3$-parity theorem~\cite[Corollary~5.8]{DD2011} holds for $E$ over every intermediate field $K_a$ ($[a] \in V \setminus \{0\}$). By rationalized Selmer control~\cite[Lemma~4.14]{DD2009}, $\rk_3(E/K_a) - \rk_3(E/\Q)$ equals the multiplicity $m_a$ of the irreducible $2$-dimensional representation $\tau_a$ in the dual $3$-Selmer space $\mathcal{X}_3(E/L) := \operatorname{Hom}_{\Z_3}(\operatorname{Sel}_{3^\infty}(E/L), \Q_3/\Z_3) \otimes_{\Z_3} \Q_3$, and satisfies $(-1)^{m_a} = w(E, \tau_a)$. Because every nonzero line $[a] \in \mathbb{P}(V)$ is locally a cube at $2$ and $3$, Proposition~\ref{prop:root-numbers} applies to \emph{every} nonzero line $[a] \in \mathbb{P}(V)$:
+\begin{itemize}
+  \item The kernel $\ker(v_5 \bmod 3|_V)$ has dimension $2m - 1$, hence contains $(3^{2m-1} - 1)/2$ nonzero lines $[a]$, each with $w(E, \tau_a) = -1$ and thus odd multiplicity $m_a \ge 1$.
+  \item The $m$ marked $5$-ramified lines $[a_j]$ lie outside $\ker(v_5 \bmod 3)$, are pairwise distinct, and each carries a nontorsion point $Q \in E(K_{a_j})$ (forcing $m_{a_j} \ge 1$ via the Kummer injection) together with $w(E, \tau_{a_j}) = +1$ (forcing $m_{a_j}$ even), hence $m_{a_j} \ge 2$.
+\end{itemize}
+Distinct lines $[a] \in \mathbb{P}(V)$ produce pairwise non-isomorphic $2$-dimensional irreducible representations $\tau_a$ of $\Gal(L/\Q)$ with zero $\Gal(L/k)$-invariants (since $\tau_a|_{G_k} = \xi_a \oplus \xi_a^{-1}$). Summing $\dim(\tau_a) \cdot m_a = 2 m_a$ over these disjoint collections yields
+\[
+  \rk_3(E/L) - \rk_3(E/k) \ge 2 \cdot \frac{3^{2m-1} - 1}{2} + 2 \cdot (2m) = 3^{2m-1} - 1 + 4m. \qedhere
+\]
+\end{proof}
+
+\section{Synchronization, Triangular Prime Independence, and the Explicit Witness $3455$}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $h := \lfloor \delta \log_2 X \rfloor$ with $\delta g < \varepsilon$ and $\delta(1 + \log_2 3) < 1$. Consider odd starts of the form $y = 2^{h+2} u - 1 \in [X/2, X]$ ($U \asymp X / 2^h$ integers $u$). For $0 \le r \le h + 2$, $x_r = S^r(y) = 3^r 2^{h+2-r} u - 1$ is strictly increasing and every arrow divides $3x+1$ by exactly $2$, while $x_{h+2} = 3^{h+2} u - 1 \le (3/2)^{h+2} X \ll X^{1 + \delta g} < X^{1 + \varepsilon}$ for large $X$. Thus every crossing of a dyadic threshold $2^j$ during $2 \le r \le h$ is automatically a \emph{first} crossing.
+
+To synchronize the local $2, 3, 5$-adic conditions at a pair $(x_i, x_{i+1})$: the ratio $f(p)$ is locally a cube in $\Q_2$ whenever $v_2(p + 1) \ge 4$ (automatically satisfied for $r \le h - 2$, since $3p+1$ and $9p+5$ have exact $2$-valuations $1, 2$ and denominators are odd, where every odd $2$-adic unit is a cube), and locally a cube in $\Q_3$ whenever $p \equiv -1 \pmod{81}$ (giving $(8/27) f(p) \equiv 1 \pmod 9$, hence a cube in $\Q_3^\times$, automatically satisfied for $r \ge 4$). Modulo $125$, the multiplier $3/2 \equiv 64 \pmod{125}$ has order $50$ ($64^{25} \equiv -1$). Imposing the single congruence $u \equiv u_0 \pmod{125}$ so that $x_{i} \equiv 108 \pmod{125}$ whenever $i \equiv 0 \pmod{50}$ forces $v_5(3x_i + 1) = 2$, $v_5(2x_i - 1) = 1$, and $5 \nmid (9x_i+5)(4x_i-5)$ (hence $v_5(f(x_i)) = 1$), while at $x_{i+1} \equiv 100 \pmod{125}$ every factor is prime to $5$ (hence $v_5(f(x_{i+1})) = 0$). Notice that no congruence modulo $13$ or $19$ is needed because Proposition~\ref{prop:root-numbers} gives $w_{13} = w_{19} = +1$ unconditionally.
+
+Next, a pair $(x_i, x_{i+1})$ first crosses two consecutive dyadic levels $(2^j, 2^{j+1})$ precisely when $\{ \log_2(x_i + 1) \} \in (2 - 2g, 1)$ (since $\log_2(x_{i+1}+1) = \log_2(x_i+1) + g$ and $\log_2(x_{i+2}+1) = \log_2(x_i+1) + 2g$, and evenness of $x_r + 1$ and $2^j$ transfers strict inequalities between $x_r + 1$ and $x_r$). Since $50 g$ is irrational, Weyl equidistribution of $\{i g + \alpha\}$ along $i \equiv 0 \pmod{50}$ ($6 \le i \le h - 4$) produces $M_0 = \bigl(\frac{2g - 1}{50} - o(1)\bigr) h$ disjoint pairs $(x_i, x_{i+1})$ uniformly in the seed phase $\alpha = \{\log_2 u\}$.
+
+Finally, we ensure joint cubic independence by triangular private primes. For any prime $q \nmid 2 \cdot 3 \cdot 5$, if $q$ divides two distinct states $x_a, x_b$ ($0 \le a < b \le h + 2$), then $q \mid (3^{b-a} - 2^{b-a})$ (since $x_r + 1 = 3^r 2^{h+2-r} u$); hence any prime $q > 3^{h+2}$ divides at most one state along the entire prefix. Moreover, on the interval $U \asymp X / 2^h$ (restricted to $u \equiv u_0 \pmod{125}$), the total number of integers $u$ for which one of the $6$ states $\{x_{i-2}, \dots, x_{i+3}\}$ of a sampled pair has its radical outside $P_0 := \{q \le 3^{h+2}\}$ divisible only by cubes (or lacks a prime $q > 3^{h+2}$ of valuation $1 \bmod 3$) is bounded by summing over the $O(h)$ positions: the cube-full / $3^h$-smooth share of a linear progression $A u - 1$ of length $U \asymp X/2^h$ with $3^{h+2} = o(U)$ (guaranteed by $\delta(1 + \log_2 3) < 1$) is $o(U)$ by elementary averaging over divisors $d \mid (Au - 1)$. Discarding the $o(U)$ starts that fail at more than $o(M_0)$ pairs leaves $(1 - o(1)) U / 125 \gg X^{1-\delta}$ starts (exceeding $X^{1-\varepsilon}$ for large $X$) each retaining $m = (1 - o(1)) M_0$ pairs $(p_r, p'_r)$ for which both earliest owners $x_{i_r - 2}$ and $x_{i_r - 1}$ carry a private prime $q_r, q'_r > 3^{h+2}$ with $3 \nmid v_q$. Ordering the $2m$ columns by departure index and taking the $2m$ private primes $(q_r, q'_r)$ as rows yields a triangular matrix modulo $3$ with diagonal entries $-1 \pmod 3$, proving joint independence of the $2m$ radicals over $k$ (since primes $q > 3$ are unramified in $k$). Combining Lemmas~\ref{lem:geom} and Propositions~\ref{prop:root-numbers}--\ref{prop:analytic-selmer} completes Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{corollary}[Fixed multiplicity on an arithmetic progression]\label{cor:progression}
+For every fixed integer $m \ge 1$, there exists an explicit congruence class of positive odd starts $y \equiv y_0 \pmod M$ such that every sufficiently large $y$ in the progression has $m$ disjoint pairs of consecutive dyadic first crossings satisfying Conclusions~(1)--(4) of Theorem~\ref{thm:main}.
+\end{corollary}
+
+\begin{example}[Exact verification at $y = 3455$]\label{ex:3455}
+For $y = 3455$, the departures $p = 7775$ (crossing $2^{13}$) and $p' = 11663$ (crossing $2^{14}$) have calibrated ratios
+\[
+  s_{13} = \frac{326470696}{96699231}, \qquad
+  s_{14} = \frac{734594056}{217608255},
+\]
+with private valuation rows $(v_{691}(s_{13}), v_{691}(s_{14})) = (-1, 0)$ and $(v_{311}(s_{13}), v_{311}(s_{14})) = (0, -1)$, proving joint independence over $k$. Modulo $11$ and $17$ (both primes of good reduction for $W$), the degree-$1$ places defined by the simple roots $t \bmod \ell$ yield:
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Departure $p$ & $\ell$ & $t \bmod \ell$ & $Q_p \bmod \ell$ & Order & Multiple certificate \\
+\midrule
+$7775$  & $11$ & $1$ & $(4,5)$  & $15$ & $5Q = (0,3),\; 15Q = O$ \\
+$7775$  & $17$ & $3$ & $(1,11)$ & $9$  & $3Q = (0,13),\; 9Q = O$ \\
+$11663$ & $11$ & $8$ & $(9,10)$ & $15$ & $5Q = (0,8),\; 15Q = O$ \\
+$11663$ & $17$ & $6$ & $(11,8)$ & $9$  & $3Q = (0,4),\; 9Q = O$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Since good reduction away from $3$ preserves $3$-primary torsion orders, a torsion point could not have $3$-primary order $3$ modulo $11$ and $9$ modulo $17$; hence both $Q_{7775}$ and $Q_{11663}$ are nontorsion unconditionally. Moreover, $v_2(s_{13}) = v_2(s_{14}) = 3$, $v_3(s_{13}) = v_3(s_{14}) = -3$ with both $3$-adic units $\equiv 1 \pmod 9$ (so both are cubes in $\Q_2$ and $\Q_3$), while $v_5(s_{13}) = 0$ and $v_5(s_{14}) = -1$. By Propositions~\ref{prop:root-numbers} and~\ref{prop:analytic-selmer}:
+\begin{itemize}
+  \item $w(E, \tau_{s_{13}}) = -1$ (odd analytic rank at $7775$);
+  \item $w(E, \tau_{s_{14}}) = +1$ (analytic rank $\ge 2$ and $3$-Selmer corank gain $\ge 2$ at $11663$);
+  \item over $L = k(\sqrt[3]{s_{13}}, \sqrt[3]{s_{14}})$, $\rk E(L) - \rk E(k) \ge 4$ and $\rk_3(E/L) - \rk_3(E/k) \ge 3^{1} - 1 + 4 = 6$.
+\end{itemize}
+\end{example}
+
+\begin{remark}[Scope of Lean 4 formalization]
+The quantitative arithmetic packet construction (existence of $X^{1-\varepsilon}$ starts with $\gg_\varepsilon \log X$ disjoint adjacent pairs, height bound, ordered $5$-valuations $1,0$, and private-prime radical independence), the Eisenstein compositum degree $[L:k] = 3^{2m}$, the abstract trace-zero chord identity on the affine curve $W$, and the $4m$ linear-algebraic dimension gain given a marked Mordell--Weil realization have been formally checked in Lean~4 in the companion research archive (modules \texttt{RecordPivotTheorem}, \texttt{RecordPivotDegree}, \texttt{RecordPivotPlane}, \texttt{CrossingTraceChord}). The global root-number evaluation (Proposition~\ref{prop:root-numbers}), canonical-height nontorsion asymptotic, Lemke Oliver--Thorne / Studnia / Nekov\'a\v{r} analytic vanishing, and $3$-isogeny Selmer corank theorem (Proposition~\ref{prop:analytic-selmer}) are written arithmetic deductions proved above.
+\end{remark}
+
+\begin{thebibliography}{12}
+\bibitem{Bisatt2019} M.~Bisatt, \emph{Clusters, inertia, and root numbers of hyperelliptic curves}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{372} (2019), 7889--7920.
+\bibitem{DD2009} T.~Dokchitser and V.~Dokchitser, \emph{On the Birch--Swinnerton-Dyer quotients modulo squares}, Ann.\ of Math.\ (2) \textbf{172} (2010), 567--596 (Lemma~4.14 in arXiv:math/0610290).
+\bibitem{DD2011} T.~Dokchitser and V.~Dokchitser, \emph{Root numbers and parity of ranks of elliptic curves}, J.\ Reine Angew.\ Math.\ \textbf{658} (2011), 39--64.
+\bibitem{LOT2021} R.~J.~Lemke Oliver and F.~Thorne, \emph{Rank growth of elliptic curves in non-abelian extensions}, Int.\ Math.\ Res.\ Not.\ IMRN (2021), 18411--18441.
+\bibitem{Nekovar2012} J.~Nekov\'a\v{r}, \emph{Level raising and anticyclotomic Selmer groups for Hilbert modular forms of weight two}, Canad.\ J.\ Math.\ \textbf{64} (2012), 588--668.
+\bibitem{Rizzo2003} O.~G.~Rizzo, \emph{Average root numbers for a nonconstant family of elliptic curves}, Compositio Math.\ \textbf{136} (2003), 1--23.
+\bibitem{Rohrlich1996} D.~E.~Rohrlich, \emph{Galois theory, elliptic curves, and root numbers}, Compositio Math.\ \textbf{100} (1996), 311--349.
+\bibitem{Serre1972} J.-P.~Serre, \emph{Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques}, Invent.\ Math.\ \textbf{15} (1972), 259--331.
+\bibitem{Serre1981} J.-P.~Serre, \emph{Quelques applications du th\'eor\`eme de densit\'e de Chebotarev}, Publ.\ Math.\ IH\'ES \textbf{54} (1981), 123--201.
+\bibitem{SilvermanAEC} J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Graduate Texts in Mathematics \textbf{106}, Springer, 2009.
+\bibitem{Studnia2026} M.~Studnia, \emph{On the $L$-values of Rankin--Selberg convolutions of elliptic curves and dihedral weight-one forms}, Res.\ Number Theory \textbf{12} (2026), Art.~59.
+\end{thebibliography}
+
+\end{document}

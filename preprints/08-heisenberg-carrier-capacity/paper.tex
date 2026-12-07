@@ -1,0 +1,203 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\rd}{\operatorname{rd}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\title[Exact Ramification Capacity and Heisenberg Carrier Bills]{Exact Ramification Capacity and Heisenberg Carrier Bills for Class-Two Division Flags}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $p$ be an odd prime, $F \supset \mu_p$ a number field, $\Sigma$ a finite set of places of $F$ containing all $v \mid p$ and a generating set of $\Cl(F)/p$, $T/F$ a Galois extension unramified outside $\Sigma$, $B := T F^{\mathrm{ab}}$, and $\rho : G_F \twoheadrightarrow Q$ a finite quotient of nilpotency class at most $2$ with center $Z := Q'$, abelianization $A := Q/Z$, and commutator pairing $\beta : \bigwedge^2 A \to Z$. A finite extension $E/F$ (not assumed Galois) is a \emph{faithful carrier} if $\rho(G_B \cap G_E) = 1$. We prove an exact variational formula for the good-prime root-discriminant cost $b_\Sigma(E)$ over \emph{all} finite faithful carriers $E/F$:
+(1)~for any class-$2$ quotient (without assuming exponent $p$), every carrier $E/F$ has isotropic space $W_E := \bar\rho(G_{ET}) \le A$ and normalized discriminant exponent at each good prime $v \notin \Sigma$ with nonzero inertia direction $t_v \in A$ and contraction rank $b_v := \dim_{\F_p} \beta(A, t_v)$ at least $\frac{p-1}{p}(1 - \mathbf{1}_{t_v \in W_E} p^{-b_v})$;
+(2)~when $Q$ has exponent $p$, this universal lower bound is \emph{attained simultaneously at every good prime} by a $p$-Kummer central twist of a non-Galois carrier inside the $\frac{1}{2}\beta$ group model, yielding the exact conflict-graph minimum
+\[
+  \min_{E/F \text{ carrier}} b_\Sigma(E) = \frac{p-1}{p}\bigl(U - \alpha_h\bigr),
+\]
+where $\alpha_h$ is the maximum independent-set weight of the prime-conflict graph ($v \sim w \iff \beta(t_v, t_w) \neq 0$) with vertex weights $h_v = p^{-b_v} \frac{\log Nv}{[F:\Q]}$;
+(3)~for a single order-$p^3$ Heisenberg flag, degree-$p^2$ non-Galois carriers $E_\ell$ attain the exact bill $\frac{(p-1)^2}{p^2} L + \frac{p-1}{p^2}(L - L_\ell)$ (hence $\frac{(p-1)^2}{p^2}\log P + \frac{p-1}{p^2}\min(\log P_{\mathrm{in}}, \log P_{\mathrm{out}})$ for two realized lines) and admit the Artin factorization $\zeta_{E_\ell}(s) = \zeta_{F(\sqrt[p]{c_\ell})}(s)\prod_{\chi \neq 1} L(s, \rho_\chi)$; and
+(4)~the explicit global extension $M = \Q(\zeta_{p^2}, q^{1/p^2})/\Q(\zeta_p)$ ($q \equiv 1 + p \pmod{p^2}$, $\Gal(M/F) \cong C_{p^2}\rtimes C_p$) forces normalized exponent $1 - p^{-2} > (p-1)^2/p^2$ on every carrier, proving that exponent $p$ cannot be dropped from attainment.
+Specializing to $p = 3$ and the native Collatz cubic division flags of~\cite{Leen2026Paper06} establishes binary-slope exhaustion on the radical quotient $A/\rad\beta$, the band lower bound $\log\rd(E) \ge \log\rd(F) + \frac{2}{3\log 3}\log N(\log\log N - O_{F,\Sigma}(1))$ for $N$ distinct admitted departures, exact certificates at $31$ and $3455$, and an explicit non-bipartite $9$-cycle of admitted positive integer departures.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+When an arithmetic problem supplies nonabelian central extensions (such as the cyclic cubic first-division flags $E_\psi/B$ of elliptic curves over $B = T F^{\mathrm{ab}}$ studied in~\cite{Leen2026Paper06}), one may attempt to lower the root discriminant of a defining number field $E/F$ by passing to a smaller non-Galois subfield $E/F$ whose compositum $BE$ still captures the flag. How much ramification can clever carrier design save?
+
+We answer this question \emph{exactly} for arbitrary finite class-$2$ quotients of odd-prime exponent $p$. Fix an odd prime $p$, a number field $F \supset \mu_p$, a finite set of places $\Sigma$ of $F$, a Galois extension $T/F$ unramified outside $\Sigma$, and $B := T F^{\mathrm{ab}}$. Let $\rho : G_F \twoheadrightarrow Q$ be a surjective homomorphism onto a finite $p$-group $Q$ of nilpotency class at most $2$, with derived subgroup $Z := Q' \le Z(Q)$, abelianization $A := Q/Z$ with projection $\bar\rho : G_F \to A$, and commutator pairing $\beta : \bigwedge^2 A \to Z$. A finite extension $E/F$ (not assumed Galois) is a \emph{faithful carrier} for $\rho$ if $\rho(G_B \cap G_E) = 1$ (equivalently, the central extension cut out by $Z$ over $B$ is contained in $BE$).
+
+For a finite extension $E/F$ of degree $n$, define its outside-panel normalized root-discriminant cost by
+\[
+  b_\Sigma(E) := \frac{1}{n [F:\Q]} \sum_{v \notin \Sigma} v(\mathfrak{d}_{E/F}) \log Nv.
+\]
+For each good prime $v \notin \Sigma$ ($v \nmid p$), let $\tau_v \in I_v$ be a pro-$p$ tame inertia generator of $G_F$ at a chosen place above $v$, let $t_v := \bar\rho(\tau_v) \in A$ be its abelian inertia image, and set $b_v := \dim_{\F_p} \beta(A, t_v)$ (counting the number of distinct $Q$-conjugates $p^{b_v}$ of $\rho(\tau_v)$ when $Z$ has exponent $p$). Call $v$ \emph{active} if $t_v \neq 0$, and let $U := \sum_{v \notin \Sigma,\, t_v \neq 0} \frac{\log Nv}{[F:\Q]}$.
+
+\begin{theorem}[Universal non-Galois permutation bound]\label{thm:perm}
+Assume only that $Q$ has nilpotency class at most $2$ and $Z$ has exponent dividing $p$ (we do \emph{not} assume $Q$ has exponent $p$). For \emph{every} finite faithful carrier $E/F$ of degree $n$, the image $W_E := \bar\rho(G_{ET}) \le A$ is isotropic for $\beta$ ($\beta|_{W_E \times W_E} = 0$), and at every good prime $v \notin \Sigma$ ($v \nmid p$) with $t_v \neq 0$,
+\begin{equation}\label{eq:local-lower}
+  \frac{v(\mathfrak{d}_{E/F})}{n} \ge \frac{p-1}{p} \bigl(1 - \mathbf{1}_{t_v \in W_E} \, p^{-b_v}\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Exact conflict-graph capacity and global attainment]\label{thm:capacity}
+Assume in addition that $Q$ has exponent $p$ and that $\Sigma$ contains all places dividing $p$ together with a finite set of primes generating $\Cl(F)/p$. Define the \emph{prime-conflict graph} $\cG$ whose vertices are the active good primes $v \notin \Sigma$ ($t_v \neq 0$), with an edge $v \sim w$ if and only if $\beta(t_v, t_w) \neq 0$, and vertex weights $h_v := p^{-b_v} \frac{\log Nv}{[F:\Q]}$. Let $\alpha_h(\cG)$ be the maximum weight of an independent set in $\cG$. Then:
+\begin{enumerate}
+  \item \textbf{Exact good-prime minimum:}
+  \begin{equation}\label{eq:graph-min}
+    \min_{E/F \text{ faithful carrier}} b_\Sigma(E) = \frac{p-1}{p}\bigl(U - \alpha_h(\cG)\bigr).
+  \end{equation}
+  The minimum is attained simultaneously at every good prime $v \notin \Sigma$ (making purely central good inertia $t_v = 0$ completely unramified as well!) by a $p$-Kummer central twist $E_\chi / F$ of a subgroup $W \times 0 \le Q$.
+  \item \textbf{Uniform total-cost bound:} There exists a constant $\varkappa_{F,\Sigma}$ depending only on $F$ and $\Sigma$ (independent of $Q$ and its active primes) such that the infimum of total log root discriminants over all faithful carriers satisfies
+  \[
+    \log\rd(F) + \frac{p-1}{p}\bigl(U - \alpha_h(\cG)\bigr)
+    \le \inf_{E/F \text{ carrier}} \log\rd(E)
+    \le \log\rd(F) + \frac{p-1}{p}\bigl(U - \alpha_h(\cG)\bigr) + \varkappa_{F,\Sigma}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Single Heisenberg flag and Artin $L$-function factorization]\label{thm:heisenberg}
+Suppose $Q \cong \mathrm{Heis}_3(\F_p)$ is the order-$p^3$ exponent-$p$ Heisenberg group ($A \cong \F_p^2$, $Z \cong \F_p$, $\beta$ nondegenerate). For each line $\ell \le A$, the preimage of $\ell$ contains $p$ noncentral order-$p$ subgroups, all conjugate in $Q$, defining a degree-$p^2$ non-Galois faithful carrier $E_\ell/F$ (after removing purely central good inertia by a $p$-Kummer central twist). Writing $L := \sum_{t_v \neq 0} \frac{\log Nv}{[F:\Q]}$ and $L_\ell := \sum_{t_v \in \ell \setminus \{0\}} \frac{\log Nv}{[F:\Q]}$:
+\begin{enumerate}
+  \item The exact outside-panel bill of $E_\ell$ is
+  \[
+    b_\Sigma(E_\ell) = \frac{(p-1)^2}{p^2} L + \frac{p-1}{p^2}(L - L_\ell).
+  \]
+  In particular, minimizing over all lines $\ell$ gives $\frac{(p-1)^2}{p^2} L + \frac{p-1}{p^2}(L - \max_\ell L_\ell)$; when the active good primes lie on exactly two lines (inner and outer, with log-norm sums $\log P_{\mathrm{in}}, \log P_{\mathrm{out}}$ and $L = \log P$), the exact minimum over \emph{all} finite carriers is
+  \begin{equation}\label{eq:two-line}
+    \min_{E/F \text{ carrier}} b_\Sigma(E) = \frac{(p-1)^2}{p^2} \log P + \frac{p-1}{p^2} \min(\log P_{\mathrm{in}}, \log P_{\mathrm{out}}).
+  \end{equation}
+  Moreover, every faithful carrier $E/F$ satisfies $\sqrt[p]{c} \in ET$ for at least one nonzero Kummer class $c$ in the support plane $A^\vee$ (without taking Galois closure).
+  \item Let $F(\sqrt[p]{c_\ell})/F$ be the cyclic degree-$p$ subextension cut out by the annihilator of $\ell$, and let $\{\rho_\chi : \chi \in Z^\vee \setminus \{1\}\}$ be the $p - 1$ irreducible $p$-dimensional representations of $Q$ with nontrivial central characters. Then
+  \begin{equation}\label{eq:artin}
+    \zeta_{E_\ell}(s) = \zeta_{F(\sqrt[p]{c_\ell})}(s) \prod_{\chi \neq 1} L(s, \rho_\chi).
+  \end{equation}
+  At every active good prime $v$, each nonlinear factor $L(s, \rho_\chi)$ has conductor exponent $p - 1$ (contributing the universal floor $\frac{(p-1)^2}{p^2}$), while $\zeta_{F(\sqrt[p]{c_\ell})}$ contributes $0$ if $t_v \in \ell$ and $p - 1$ if $t_v \notin \ell$ (contributing the alignment fee $\frac{p-1}{p^2}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exponent $p$ is indispensable for attainment]\label{thm:sharp-exp}
+Let $p$ be any odd prime, $F = T = \Q(\zeta_p)$, and $q \equiv 1 + p \pmod{p^2}$ a rational prime. The Galois extension $M := F(\zeta_{p^2}, q^{1/p^2})/F$ has $\Gal(M/F) \cong C_{p^2} \rtimes C_p$ ($\langle x, y \mid x^{p^2} = y^p = 1,\, yxy^{-1} = x^{1+p}\rangle$), class $2$, $Z = \langle x^p \rangle \cong \F_p$, and nondegenerate pairing $\beta$ on $A \cong \F_p^2$. All good inertia above $q$ lies on the single isotropic line $\langle \bar x \rangle$, for which~\eqref{eq:graph-min} would predict $\frac{(p-1)^2}{p^2}$. Yet \emph{every} finite faithful carrier $E/F$ (normal or not) has normalized discriminant exponent at every $v \mid q$ at least $1 - p^{-2} > \frac{(p-1)^2}{p^2}$, attained by $E = F(q^{1/p^2})$.
+\end{theorem}
+
+\section{Proofs of the General Odd-Prime Theorems}
+
+\begin{proof}[Proof of Theorem~\ref{thm:perm}]
+First, $W_E = \bar\rho(G_{ET})$ is isotropic: for any $x, y \in G_{ET}$, $[x, y] \in G_{ET} \cap G_{F^{\mathrm{ab}}} = G_B \cap G_E$, so $\beta(\bar\rho(x), \bar\rho(y)) = \rho([x, y]) = 1$.
+
+Now let $X := G_F / G_E$ be the $n$-element set of embeddings of $E$ over $F$. By the discriminant--different formula, for any good prime $v \notin \Sigma$ ($v \nmid p$),
+\[
+  v(\mathfrak{d}_{E/F}) \ge \sum_{w \mid v} f_w (e_w - 1) = \sum_{x \in X} \left(1 - \frac{1}{|I_v \cdot x|}\right),
+\]
+where wild ramification can only increase the left-hand side. Let $\sigma \in I_v$ be a pro-$p$ inertia generator whose image $\bar\rho(\sigma) = t_v \neq 0$ has order $p$ in $A$. Every $x \in X$ moved by $\sigma$ lies in an $I_v$-orbit of size at least $|\langle \sigma \rangle \cdot x| \ge p$, hence contributes at least $1 - 1/p = (p-1)/p$ to the sum.
+
+It remains to bound the fixed-point fraction $|\operatorname{Fix}_X(\sigma)| / n$. Suppose $\sigma$ fixes some $x_0 = g_0 G_E \in X$, i.e.\ $g_0^{-1} \sigma g_0 \in G_E$. Because $T/F$ is Galois and unramified at $v$, we have $I_v \subseteq G_T$ and thus $g_0^{-1} \sigma g_0 \in G_{ET}$. Since $Q/Z$ is abelian, $t_v = \bar\rho(g_0^{-1} \sigma g_0) \in W_E$! Thus if $t_v \notin W_E$, then $\operatorname{Fix}_X(\sigma) = \emptyset$.
+
+Now suppose $t_v \in W_E$ and let $g G_E$ be any other fixed point of $\sigma$ in $X$. Then both $g_0^{-1}\sigma g_0$ and $g^{-1}\sigma g$ lie in $G_{ET}$, so their quotient
+\[
+  y := (g^{-1}\sigma g)(g_0^{-1}\sigma g_0)^{-1}
+\]
+lies in $G_E \cap G_T \cap G_{F^{\mathrm{ab}}} = G_B \cap G_E$ (as both factors are $G_F$-conjugate to $\sigma$ and thus have equal abelianization in $G_F^{\mathrm{ab}}$). By faithfulness, $1 = \rho(y) = \rho(g^{-1}\sigma g)\rho(g_0^{-1}\sigma g_0)^{-1} = \beta(\bar\rho(g) - \bar\rho(g_0), t_v)$! Equivalently, $\bar\rho(g)$ lies in the single coset $\bar\rho(g_0) + t_v^\perp \subset A$, where $t_v^\perp := \{a \in A : \beta(a, t_v) = 0\}$ has index $p^{b_v}$ in $A$. Because the $p^{b_v}$ distinct conjugates $\rho(h^{-1}\sigma h)$ (as $h$ ranges over coset representatives of $t_v^\perp$ in $A$) have pairwise disjoint fixed-point sets in $X$ of equal cardinality $|\operatorname{Fix}_X(\sigma)|$, we obtain $|\operatorname{Fix}_X(\sigma)| \le n p^{-b_v}$. Therefore at least $n(1 - \mathbf{1}_{t_v \in W_E} p^{-b_v})$ elements of $X$ are moved by $\sigma$, proving~\eqref{eq:local-lower}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:capacity}]
+(1) \emph{Lower bound:} For any carrier $E/F$, the set $S_E := \{v \notin \Sigma : t_v \in W_E \setminus \{0\}\}$ is an independent set in $\cG$ because $W_E$ is isotropic ($\beta(t_v, t_w) = 0$ for $v, w \in S_E$). Summing~\eqref{eq:local-lower} over active good $v \notin \Sigma$ yields
+\[
+  b_\Sigma(E) \ge \frac{p-1}{p} \left(U - \sum_{v \in S_E} h_v\right) \ge \frac{p-1}{p}\bigl(U - \alpha_h(\cG)\bigr).
+\]
+
+\emph{Exact global attainment:} Because $p$ is odd and $Q$ has nilpotency class $\le 2$ and exponent $p$, choosing a section of $Q \to A$ puts $Q$ in exact coordinates $A \times Z$ with group law
+\[
+  (a, z) \cdot (a', z') = \bigl(a + a',\; z + z' + \tfrac{1}{2}\beta(a, a')\bigr).
+\]
+In particular, for any isotropic subspace $W \le A$, the subset $W \times 0$ is a subgroup of $Q$ satisfying $(W \times 0) \cap Z = \{0\}$.
+
+Let $S^*$ be a maximum-weight independent set in $\cG$, and let $W := \operatorname{span}_{\F_p}\{t_v : v \in S^*\} \le A$. By bilinearity of $\beta$, $W$ is isotropic. Since all weights $h_v$ are strictly positive, $S^*$ is inclusion-maximal, so $t_v \notin W$ for every active $v \notin S^*$.
+
+For every good prime $v \notin \Sigma$ at which $\rho(I_v) \neq 1$ (including purely central inertia $t_v = 0$), write $\rho(\tau_v) = (t_v, z_v) \in A \times Z$. Because $\Sigma$ contains all $v \mid p$ and a set of primes generating $\Cl(F)/p$, global $p$-Kummer theory supplies a homomorphism $\chi : G_F \to Z$ unramified outside $\Sigma$ and the finite set of initially ramified good primes of $\rho$, such that $\chi(\tau_v) = -z_v$ at every such good prime $v \notin \Sigma$ (prescribing the valuation of each coordinate Kummer element modulo $p$ at those primes and adjusting the ideal class using primes in $\Sigma$). Consider the twisted homomorphism $\rho_\chi := \rho \cdot \chi : G_F \to Q$. Because $Z$ is central, $\rho_\chi$ is a homomorphism; it remains surjective because its image $H$ satisfies $HZ = Q$ and hence $H' = Q' = Z$; and since $\chi$ factors through $G_F^{\mathrm{ab}}$, $\rho_\chi|_{G_B} = \rho|_{G_B}$.
+
+Let $E_\chi / F$ be the fixed field of $\rho_\chi^{-1}(W \times 0)$. Faithfulness holds because $\rho(G_B \cap G_{E_\chi}) = \rho_\chi(G_B \cap G_{E_\chi}) \subseteq Z \cap (W \times 0) = \{0\}$. At every good prime $v \notin \Sigma$, we have $\rho_\chi(\tau_v) = (t_v, 0)$ (in particular, purely central inertia $t_v = 0$ becomes \emph{unramified} in $E_\chi$!). Because $v \nmid p$ and $Q$ has exponent $p$, ramification at $v$ is tame of order $p$, so every non-fixed coset lies in an orbit of exact size $p$. A coset $(a, z)(W \times 0)$ is fixed by $(t_v, 0)$ iff $t_v \in W$ and $\beta(t_v, a) = 0$, which holds for an exact fraction $p^{-b_v}$ of the cosets when $v \in S^*$ and for $0$ cosets when $v \notin S^*$. Thus~\eqref{eq:local-lower} is an equality at every good prime $v \notin \Sigma$, giving $b_\Sigma(E_\chi) = \frac{p-1}{p}(U - \alpha_h(\cG))$.
+
+(2) At each fixed place $v \in \Sigma$, the local Galois group $G_{F_v}$ has bounded rank $d_v = \dim_{\F_p} F_v^\times / (F_v^\times)^p$, so any finite class-$2$ exponent-$p$ quotient of $G_{F_v}$ has order bounded uniformly by $p^{d_v + \binom{d_v}{2}}$; hence the local different exponent at $v \in \Sigma$ in $E_\chi / F$ is bounded by a constant depending only on $(F, \Sigma)$, yielding the uniform panel gap $\varkappa_{F,\Sigma}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:heisenberg}]
+(1) In $Q = \mathrm{Heis}_3(\F_p)$, for any line $\ell \le A$ we have $\beta(w, A) = Z$ for $0 \neq w \in \ell$, so all $p$ noncentral order-$p$ subgroups over $\ell$ are conjugate, defining $E_\ell/F$ of degree $p^2$ up to conjugacy (with $b_v = 1 = \dim Z$, so no twist is needed at $t_v \neq 0$, and a central twist removes $t_v = 0$). Active inertia fixes $p$ of the $p^2$ sheets when $t_v \in \ell$ (leaving $p^2 - p$ moved sheets in $p - 1$ orbits of size $p$, hence discriminant exponent $(p-1)^2$ and normalized cost $(p-1)^2/p^2$) and $0$ sheets when $t_v \notin \ell$ (exponent $p(p-1)$, normalized $(p-1)/p$). Thus
+\[
+  b_\Sigma(E_\ell) = \frac{(p-1)^2}{p^2} L_\ell + \frac{p-1}{p}(L - L_\ell) = \frac{(p-1)^2}{p^2} L + \frac{p-1}{p^2}(L - L_\ell).
+\] For any carrier $E/F$, the isotropic space $W_E = \bar\rho(G_{ET}) \le \F_p^2$ has $\dim W_E \le 1$, so its annihilator in $A^\vee$ is nonzero, providing a nontrivial $p$-th root $\sqrt[p]{c} \in ET$.
+
+(2) Let $H \le Q$ be the noncentral order-$p$ stabilizer of $E_\ell$ over $\ell$. By Frobenius reciprocity, $\Ind_H^Q(1_H)$ contains each of the $p$ linear characters $\lambda$ of $Q/Z$ trivial on $\ell$ with multiplicity $1$ (their $L$-product is $\zeta_{F(\sqrt[p]{c_\ell})}(s)$ because $\mu_p \subset F$), and each of the $p - 1$ irreducible $p$-dimensional representations $\rho_\chi$ ($\chi \in Z^\vee \setminus \{1\}$) has character vanishing off $Z$, hence $\langle \operatorname{Res}_H^Q \rho_\chi, 1_H \rangle = \frac{1}{p}(\dim \rho_\chi + 0) = 1$. Since $p \cdot 1 + (p-1) \cdot p = p^2 = [Q:H]$, this exhausts $\Ind_H^Q(1_H)$ and yields~\eqref{eq:artin}. At any active good prime $v$, $\rho_\chi|_{I_v}$ is the regular representation of $I_v \cong C_p$, giving conductor exponent $p - 1$ for each $\rho_\chi$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp-exp}]
+In $F = \Q(\zeta_p)$, $q \equiv 1 + p \pmod{p^2}$ splits completely in $F$, and $F(\zeta_{p^2})/F$ is unramified at $q$ while $X^{p^2} - q$ is Eisenstein at every $v \mid q$. Thus $\Gal(M/F) \cong C_{p^2} \rtimes C_p = \langle x, y \mid x^{p^2} = y^p = 1,\, yxy^{-1} = x^{1+p} \rangle$, with inertia $I_v = \langle x \rangle$ of order $p^2$ at $v \mid q$. Since $F_v = \Q_q$ and $v_p(q - 1) = 1$, the pro-$p$ abelianization of $I_v$ in $G_F^{\mathrm{ab}}$ has order $p$, so a generator $\tau_v \in I_v$ satisfies $\tau_v^p \in G_{F^{\mathrm{ab}}} = G_B$ while $\rho(\tau_v^p) = x^p \neq 1$. For any faithful carrier $E/F$, $\rho(G_B \cap G_E) = 1$ forbids $\tau_v^p$ from fixing \emph{any} embedding of $E$ (since $g^{-1}\tau_v^p g \in G_B$ as well). Thus every $\langle \tau_v \rangle$-orbit on $G_F/G_E$ has size $p^2$, giving normalized discriminant exponent at least $1 - p^{-2}$ (attained by $E = F(q^{1/p^2})$).
+\end{proof}
+
+\section{Specialization to Collatz Cubic Division Flags ($p = 3$)}
+
+We now specialize Theorems~\ref{thm:perm}--\ref{thm:heisenberg} to $p = 3$ and the native Collatz first-plus division flags $E_{\psi_j}/B$ of~\cite{Leen2026Paper06} attached to a finite family $I$ of admitted departures $p_j$ in rows $(d_j, e_j) \in \{(2,2), (2,4), (4,2)\}$ with owners $(U_j, V_{o,j}, R_j, S_{o,j})$ and support plane $\langle [s_j], [\alpha_{-,j}] \rangle$. Recall that the order-$243$ native division group $\Gamma_1$ projects onto a degree-$27$ Heisenberg quotient $Y_{\psi_j}/F$ of exponent $3$ cutting out the plus flag $E_{\psi_j}/B$ with commutator bracket $\psi_j([g,h]) = \epsilon (s_j(g)\alpha_{-,j}(h) - s_j(h)\alpha_{-,j}(g))$.
+
+\begin{theorem}[Collatz division-flag capacity, binary exhaustion, and band lower bound]\label{thm:collatz-flags}
+Let $F, T, B, \Sigma$ be as in~\cite{Leen2026Paper06} (with $\Sigma$ enlarged to generate $\Cl(F)/3$), and let $I$ be a finite set of admitted departures with active good rational primes $M_I = \prod q$.
+\begin{enumerate}
+  \item \textbf{Single flag ($|I| = 1$).} Modulo $3$, $(v_q(s), v_q(\alpha_-))$ is $(m, 0)$ at inner primes ($q \mid U R$) and $(m, m)$ at outer primes ($q \mid V_o S_o$). By Theorem~\ref{thm:heisenberg}, the exact minimum outside-panel bill over all finite carriers $E/F$ is
+  \[
+    \min_{E/F \text{ carrier}} b_\Sigma(E) = \frac{4}{9}\log P + \frac{2}{9}\min(\log P_{\mathrm{in}}, \log P_{\mathrm{out}}),
+  \]
+  attained by the two native degree-$9$ carriers $E_{\mathrm{in}}, E_{\mathrm{out}} \subset Y_\psi$ with $\zeta_{E_\ell}(s) = \zeta_{F(\sqrt[3]{c_\ell})}(s) L(s, \rho_\psi) L(s, \bar\rho_\psi)$.
+  \item \textbf{Binary-slope exhaustion and conflict-graph minimum.} Passing to the quotient $A/\rad\beta$ (where $\rad\beta$ is the common kernel of all marked flag coordinates, so rational inertia directions are well defined above every rational prime $q \notin \Sigma$), every flag's nonzero inertia projections occupy only two lines (inner vs.\ outer). Hence any independent set in $\cG$ selects at most one of those two lines per flag, so binary-slope polarizations exhaust the optimum $\frac{2}{3}(U_I - \alpha_h(\cG))$ even in the presence of arbitrary charge relations among the flags.
+  \item \textbf{Band lower bound.} If $I$ consists of $N$ distinct admitted departures, then every finite faithful carrier $E/F$ satisfies
+  \[
+    \log\rd(E) \ge \log\rd(F) + \frac{2}{3\log 3} \log N \bigl(\log\log N - O_{F,\Sigma}(1)\bigr) \qquad (N \to \infty).
+  \]
+  \item \textbf{Non-bipartite integer obstruction.} There exists an explicit family of nine admitted first-crossing departures (with varying starts at horizon $H = 346$) whose prime-conflict graph $\cG$ contains an odd $9$-cycle, proving that $\cG$ need not be bipartite.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)--(2) follow directly from Theorems~\ref{thm:capacity} and~\ref{thm:heisenberg} at $p = 3$ after enlarging $W_E$ by $\rad\beta$ (which preserves isotropy and can only improve the captured set) and working in $A/\rad\beta$. For (3), by Theorem~\ref{thm:heisenberg}(1), $ET$ contains a transversal Kummer field $T(\sqrt[3]{c_j} : j \in I)$ where each $c_j$ is active at all inner primes or all outer primes of $p_j$. At least $N/2$ departures share the same active type; by the uniform fixed-gap cubic capacities of~\cite{Leen2026Paper06} ($18$ for inner gaps $5, 7$ and $42$ for outer gaps $65, 85, 103$, plus $\Sigma$-lifts), the product $X_E$ of primes active in some $c_j$ satisfies $\omega(X_E) \ge \log_3 N - O_{F,\Sigma}(1)$. Each prime $q \mid X_E$ pays at least $2/3$ in~\eqref{eq:local-lower}, and the prime-number theorem bound $\sum_{i=1}^k \log p_i \ge k(\log k - O(1))$ gives $\frac{2}{3}\log X_E \ge \frac{2}{3\log 3}\log N(\log\log N - O_{F,\Sigma}(1))$.
+
+(4) Using the fact that $3/2 \equiv 25 \pmod{47}$ has multiplicative order $23$, CRT imposes a $23$-step clock-$1$ prefix in which $47$ reappears at opposite roles (inner vs.\ outer) at the two endpoints while eight private primes $[31, 59, 67, 83, 107, 127, 139, 157]$ witness the eight intermediate conflicts (at horizon $H = 346$); in the order $(s, \alpha_+, \alpha_-)$, the four owner valuation rows $(U, V_o, R, S_o)$ are $(1,0,0)$, $(1,1,1)$, $(-1,-1,0)$, $(-1,0,-1)$, every $3 \times 3$ minor of which is $\pm 1$, guaranteeing native rank-$3$ admission in every window and producing an embedded $9$-cycle in $\cG$.
+\end{proof}
+
+\begin{example}[Concrete bills at $31$ and $3455$]
+At the $2^{10}$ release of $31$ (departure $719$), $P_{\mathrm{in}} = 83 \cdot 479$ and $P_{\mathrm{out}} = 11 \cdot 1619$, giving exact minimum $b_\Sigma = \frac{4}{9}\log(83\cdot 479) + \frac{2}{3}\log(11\cdot 1619) \approx 11.2319$ (versus $9.0569$ at $4/9$ and $13.5853$ at $2/3$). On the two-flag system from $31$, the conflict-graph optimum is $\approx 21.2621$ (aligning at $11$ rather than $83$, where $83$ pays $2/3$). For the three consecutive records of $3455$ at levels $13, 14, 15$, shared primes raise the exact conflict-graph minimum to $\approx 34.3626$ (versus $26.1908$ at $4/9$ and $39.2861$ at $2/3$).
+\end{example}
+
+\begin{thebibliography}{6}
+\bibitem{Leen2026Paper06} D.~Leen, \emph{Overlapping Kummer Data and Independent Division Towers at Collatz First Crossings}, Preprint, \url{https://github.com/dleen/math/blob/main/preprints/06-overlapping-kummer-towers/paper.pdf} (2026).
+\bibitem{Leen2026Paper09} D.~Leen, \emph{Common Ramification Under Changes of Arithmetic Presentation}, Preprint, \url{https://github.com/dleen/math/blob/main/preprints/09-common-ramification-incoming-paths/paper.pdf} (2026).
+\bibitem{Neukirch1999} J.~Neukirch, \emph{Algebraic Number Theory}, Grundlehren der mathematischen Wissenschaften \textbf{322}, Springer, 1999.
+\bibitem{SerreLF} J.-P.~Serre, \emph{Local Fields}, Graduate Texts in Mathematics \textbf{67}, Springer, 1979.
+\end{thebibliography}
+
+\end{document}

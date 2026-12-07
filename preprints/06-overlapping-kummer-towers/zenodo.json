@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "title": "Overlapping Kummer Data and Independent Division Towers at Collatz First Crossings",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-07",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "For the reciprocal elliptic marks attached to three-arrow Syracuse first crossings, the first ordinary 3-division group over the full six-receiver torsion tower T is a group of order 243 isomorphic to F_3^4 rtimes C_3 with center of order 9 and abelianization of order 27. Importing the Lean-4-verified commutator-surjectivity, F_q-greedy subspace selection, and stable-endomorphism Nakayama theorems of Paper 03, we prove exact paid Galois degrees 3^{(4h-2)k} (pairs) and 3^{(2h-1)k} (plus projections) at every ordinary depth h >= 1 over B = T F^{ab}, chronological window retention, an all-speed whole-plane selection of k >= (1/2)log_3(1 + 2N/C_F) pairs (C_F = 336 * 3^{a_0}), and the quadratic whole-family degree bound log_3 D_h >= h r_1 >= (h/5)(log_3(N/C_F'))^2 (C_F' = 240 * 3^{a_0}) at every depth h >= 1.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Collatz conjecture",
+      "elliptic curves",
+      "division fields",
+      "Kummer theory",
+      "Nakayama lemma",
+      "exterior commutators"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/tree/main/preprints/06-overlapping-kummer-towers",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      }
+    ]
+  }
+}
