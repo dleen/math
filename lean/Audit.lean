@@ -84,3 +84,23 @@ standard axioms `{propext, Classical.choice, Quot.sound}` (or a subset thereof).
 #print axioms DleenMath.E7Unitarity.weyl_conjugation_preserves_quad
 #print axioms DleenMath.E7Unitarity.root_vectors_distinct
 #print axioms DleenMath.E7Unitarity.gamma_coordinates
+
+-- Paper 14: exceptional residual spherical unitarity
+#print axioms DleenMath.ExceptionalUnitarity.rankOne9_symmetric
+#print axioms DleenMath.ExceptionalUnitarity.replay9_sound
+#print axioms DleenMath.ExceptionalUnitarity.checkRefl9_sound
+#print axioms DleenMath.ExceptionalUnitarity.permStep_symmetric
+#print axioms DleenMath.ExceptionalUnitarity.replayLineFin_sound
+#print axioms DleenMath.ExceptionalUnitarity.negative_of_replayLineFin
+#print axioms DleenMath.ExceptionalUnitarity.psd_of_rankOne_sum
+#print axioms DleenMath.ExceptionalUnitarity.positive_e8_sl9_certificate
+#print axioms DleenMath.ExceptionalUnitarity.all_active_systems_valid
+#print axioms DleenMath.ExceptionalUnitarity.checkRootLine_sound
+#print axioms DleenMath.ExceptionalUnitarity.e8_a7_bypass_showcase
+#print axioms DleenMath.ExceptionalUnitarity.e8_a7_inner_all_2269_exclusions
+#print axioms DleenMath.ExceptionalUnitarity.e8_a7_outer_all_531_exclusions
+#print axioms DleenMath.ExceptionalUnitarity.exceptional_root_systems_valid
+#print axioms DleenMath.ExceptionalUnitarity.all_23_maximal_gradings
+#print axioms DleenMath.ExceptionalUnitarity.e6_e7_alcove_bounds
+#print axioms DleenMath.ExceptionalUnitarity.e8_e7_contact_and_controls
+#print axioms DleenMath.ExceptionalUnitarity.e8_d7_halfspin_control

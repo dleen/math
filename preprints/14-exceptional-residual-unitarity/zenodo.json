@@ -9,7 +9,7 @@
         "name": "Leen, David"
       }
     ],
-    "description": "We identify the exact residual spherical unitary spectra on the reciprocal generic unitary GL(8) slices of determinant \u00b11 for the E8/A7 parabolic, using reflection and active-root-line Weyl representations. An exterior-cube pole at 1 forces these spectra after cubic normalization. Clozel rationality, a sign identity, and quadratic base change give holomorphy at 1 for every unitary regular C-algebraic cuspidal GL(8) representation over any number field. At unequal-gap weights over totally real fields we rule out weak GL(3) adjoint preimages and give the standard orthogonal Galois attachment at good coefficient primes under the stated pole hypotheses. The degree-27 and degree-56 cases give F4 and E6 Satake containment with their quadratic alternatives. The paper tabulates all 23 exceptional maximal parabolics and includes exact reproducible checks for the finite calculations.",
+    "description": "We identify the exact residual spherical unitary spectra on the reciprocal generic unitary GL(8) slices of determinant \u00b11 for the E8/A7 parabolic, using reflection and active-root-line Weyl representations. An exterior-cube pole at 1 forces these spectra after cubic normalization. Clozel rationality, a sign identity, and quadratic base change give holomorphy at 1 for every unitary regular C-algebraic cuspidal GL(8) representation over any number field. At unequal-gap weights over totally real fields we rule out weak GL(3) adjoint preimages and give the standard orthogonal Galois attachment at good coefficient primes under the stated pole hypotheses. The degree-27 and degree-56 cases give F4 and E6 Satake containment with their quadratic alternatives. The paper tabulates all 23 exceptional maximal parabolics and includes both an embedded exact rational verifier and a kernel-checked Lean 4 certificate (DleenMath.ExceptionalUnitarityCertificate) covering all 2,800 E8/A7 exclusions, all 23 maximal gradings, alcove bounds, and controls.",
     "access_right": "open",
     "license": "cc-by-4.0",
     "keywords": [
@@ -18,7 +18,8 @@
       "spherical unitarity",
       "Satake parameters",
       "exceptional groups",
-      "automorphic representations"
+      "automorphic representations",
+      "Lean 4"
     ],
     "related_identifiers": [
       {

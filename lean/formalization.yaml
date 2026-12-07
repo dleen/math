@@ -32,3 +32,9 @@ sources:
     id: ../preprints/13-gl7-g2-residual-unitarity/paper.pdf
     type: article
     module: DleenMath.E7UnitarityCertificate
+
+  - title: "Residual Spherical Unitarity and Satake Containment for Exceptional Langlands–Shahidi L-Functions"
+    authors: ["David Leen"]
+    id: ../preprints/14-exceptional-residual-unitarity/paper.pdf
+    type: article
+    module: DleenMath.ExceptionalUnitarityCertificate

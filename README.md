@@ -6,11 +6,11 @@ Each manuscript lives in its own directory under [`preprints/`](preprints/) with
 
 ## Navigating the collection
 
-The collection currently contains **27 manuscripts across 7 families**: 3 standalone monographs accompanied by Lean 4 formalizations in `lean/`, 4 Lean-4-backed Collatz preprints on Dirichlet transfer operators, polynomial descent, $3$-adic Syracuse measures, and open-path run bounds, 5 preprints on generalized Collatz complexity, elliptic division towers, and Heisenberg ramification capacity, 2 preprints on exceptional Langlands functoriality and residual spherical unitarity (including a Lean 4 certificate in `DleenMath`), and 13 Zenodo preprints (plus 1 linked computational supplement).
+The collection currently contains **27 manuscripts across 7 families**: 3 standalone monographs accompanied by Lean 4 formalizations in `lean/`, 4 Lean-4-backed Collatz preprints on Dirichlet transfer operators, polynomial descent, $3$-adic Syracuse measures, and open-path run bounds, 5 preprints on generalized Collatz complexity, elliptic division towers, and Heisenberg ramification capacity, 2 Lean-4-backed preprints on exceptional Langlands functoriality and residual spherical unitarity (`DleenMath`), and 13 Zenodo preprints (plus 1 linked computational supplement).
 
 - Use the [manuscript map](CONTENTS.md) to browse all papers, abstracts, Zenodo DOIs, and Lean links.
 - The [`preprints/`](preprints/) directory holds compiled PDFs, LaTeX sources, build commands, and citation entries (plus structured metadata files).
-- The [Lean 4 library](lean/README.md) and [formalization catalogue](lean/formalization.yaml) contain standalone Mathlib-only formalizations for Papers 01–03 and 13 (`DleenMath`, audited in [`lean/Audit.lean`](lean/Audit.lean)) and the self-contained 120-module formalizations for Papers 09–12 (`CollatzSuites`, audited in [`lean/AuditCollatzSuites.lean`](lean/AuditCollatzSuites.lean), `leanprover/lean4:v4.33.1`, zero `sorry`, zero `native_decide`, standard axioms only).
+- The [Lean 4 library](lean/README.md) and [formalization catalogue](lean/formalization.yaml) contain standalone Mathlib-only formalizations for Papers 01–03, 13, and 14 (`DleenMath`, audited in [`lean/Audit.lean`](lean/Audit.lean)) and the self-contained 120-module formalizations for Papers 09–12 (`CollatzSuites`, audited in [`lean/AuditCollatzSuites.lean`](lean/AuditCollatzSuites.lean), `leanprover/lean4:v4.33.1`, zero `sorry`, zero `native_decide`, standard axioms only).
 
 ## Standalone monographs (Lean 4 verified)
 
@@ -44,7 +44,7 @@ The collection currently contains **27 manuscripts across 7 families**: 3 standa
 | # | Manuscript | Scope |
 |---|---|---|
 | 13 | [Unconditional Automorphic Descent from $\mathrm{GL}_7$ to $G_2$ via Residual Spherical Unitarity](preprints/13-gl7-g2-residual-unitarity/paper.pdf) | Unconditional Hundley–Liu Conjectures 1.0.3 & 1.0.1 over all number fields (every unramified finite place, no Ramanujan/Arthur); Lean 4 certificate [`DleenMath/E7UnitarityCertificate.lean`](lean/DleenMath/E7UnitarityCertificate.lean) (2,035 off-image exclusions, real cube coverage) |
-| 14 | [Residual Spherical Unitarity and Satake Containment for Exceptional Langlands–Shahidi $L$-Functions](preprints/14-exceptional-residual-unitarity/paper.pdf) | Exact $E_8/A_7$ ($\mathrm{GL}_8$) residual spherical spectra, all-field regular $C$-algebraic $\wedge^3$ holomorphy at $s=1$, unequal-gap $\mathrm{PGL}_3$ obstructions & $\mathrm{SO}_8$ Galois attachment, $E_7/E_6$ ($F_4$) & $E_8/E_7$ ($E_6$) containment, 23-parabolic survey |
+| 14 | [Residual Spherical Unitarity and Satake Containment for Exceptional Langlands–Shahidi $L$-Functions](preprints/14-exceptional-residual-unitarity/paper.pdf) | Exact $E_8/A_7$ ($\mathrm{GL}_8$) residual spherical spectra, all-field regular $C$-algebraic $\wedge^3$ holomorphy at $s=1$, unequal-gap $\mathrm{PGL}_3$ obstructions & $\mathrm{SO}_8$ Galois attachment, $E_7/E_6$ ($F_4$) & $E_8/E_7$ ($E_6$) containment, 23-parabolic survey; Lean 4 certificate [`DleenMath/ExceptionalUnitarityCertificate.lean`](lean/DleenMath/ExceptionalUnitarityCertificate.lean) (all 2,800 $E_8/A_7$ exclusions, 23 gradings, alcove bounds & controls) |
 
 ## Verifying the Lean 4 formalizations
 
