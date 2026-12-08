@@ -102,6 +102,23 @@ disjoint pairs of adjacent dyadic levels $(2^{j_r}, 2^{j_r+1})$ with $2^{j_r+1} 
 
 Everything in Theorem~\ref{thm:main} takes place on finite paths whose starting integers grow with $X$; it constructs rich arithmetic rather than an opposing upper bound on a single escaping orbit, and does not resolve the Collatz conjecture. For fixed $m$, the same synchronization yields an explicit arithmetic progression of starts realizing all conclusions (Corollary~\ref{cor:progression}).
 
+The points in part~(2) give a linear lower bound for Mordell--Weil
+rank. Part~(4) sums parity contributions over cubic lines, and measures
+the corank of $\operatorname{Sel}_{3^\infty}$. The Kummer exact sequence
+includes the $3$-primary Tate--Shafarevich group in that corank, so
+turning the exponential estimate into one for rational points would
+require control of its divisible part. For dihedral towers,
+Mazur--Rubin~\cite{MazurRubin} derive Selmer lower bounds from local
+constants. Keliher--Park~\cite[Theorem~1.1]{KeliherPark} study rank
+growth in families of $S_3$-cubics with prescribed quadratic resolvent
+assuming that the mod-$3$ image contains $\mathrm{SL}_2(\F_3)$.
+Here the rational point $(0,0)$ of order three forces that image to
+fix a nonzero vector. In the companion Brauer construction~\cite{Paper15},
+the same sign calculation gives relative $3^\infty$-Selmer corank gain
+at least $3^{r+1}-1$ in a literal mark field of degree $3^{r+1}$.
+That construction applies both to terminating trajectories and to
+steered prefixes at infinitely many prime starts.
+
 \section{The Reciprocal Quotient, Chord Trace, and Canonical Height}
 
 For a clock-one configuration~\eqref{eq:four-states} with $s = f(p)$, clearing denominators in~\eqref{eq:calibrated} gives the quadratic $(8s - 27)p^2 - (14s + 24)p + 5s - 5 = 0$, whose discriminant is $36(s^2 + \frac{343}{9}s + 1)$. Hence the rational number
@@ -134,7 +151,7 @@ Set $X = t + t^{-1}$ and $Z = D(t+1)/t^2$; direct substitution yields $Z^2 = (X+
 (3) Since $1 + \rho + \rho^2 = 0$, $\Q[\Gal(L_s/k)] \cdot Q_p$ is a $2$-dimensional $\Q$-subspace realizing the irreducible representation $\tau_s$ (with no trivial constituent). Complex conjugation fixes $Q_p \in W(K_s)$ and swaps the two $\xi_s^{\pm 1}$ eigenspaces, so $Q_p$ generates a $1$-dimensional complement to $W(\Q) \otimes \Q$ inside $W(K_s) \otimes \Q$. For $2m$ jointly independent radicals, the characters $\xi_a^{\pm 1}$ are pairwise distinct and nontrivial, so their spans form a direct sum of $2m$ copies of $2$-dimensional subspaces disjoint from $W(k)\otimes\Q$ (total rank gain $\ge 4m$ over $k$ and $\ge 2m$ over $\Q$).
 \end{proof}
 
-\section{Exact Global Root Numbers, Analytic Vanishing, and Exponential $3$-Selmer Growth}
+\section{Exact Global Root Numbers, Analytic Vanishing, and Exponential 3-Selmer Growth}
 
 \begin{proposition}[Exact local and global root numbers]\label{prop:root-numbers}
 Let $a \in \Q^\times \setminus (\Q^\times)^3$ be a rational noncube that is locally a cube in $\Q_2$ and in $\Q_3$, and let $\tau_a = \operatorname{Ind}_{G_k}^{G_\Q}(\xi_a)$. Then the global root number of $E$ twisted by $\tau_a$ is given by~\eqref{eq:global-sign}:
@@ -168,7 +185,7 @@ Suppose $a_1, \dots, a_{2m} \in \Q^\times$ generate a $2m$-dimensional subspace 
 \end{proposition}
 
 \begin{proof}
-(1) Since $E/\Q$ is non-CM, $K_{a_j}$ is a pure cubic field of negative discriminant with imaginary quadratic resolvent $k$, and $\rk E(K_{a_j}) > \rk E(\Q)$, Lemke Oliver and Thorne~\cite[Theorem~3.1 and Corollary~3.2]{LOT2021} (which specialize Nekov\'a\v{r}'s level-raising/dihedral rank-zero theorem~\cite[Theorem~A$'$]{Nekovar2012} to cubic extensions with imaginary quadratic resolvent) immediately yield $L(E, \tau_{a_j}, 1) = 0$ and, when $w(E, \tau_{a_j}) = +1$, $\operatorname{ord}_{s=1} L(E, \tau_{a_j}, s) \ge 2$. (Alternatively, Studnia~\cite[Corollary~2.9 and following remark]{Studnia2026} derives $L(E, \tau_{a_j}, 1) = 0$ directly from the Rankin--Selberg $L$-function even when conductors share bad primes, choosing an ordinary inert prime $\ell \nmid 30 N_E N_{\tau_{a_j}}$ with surjective $\ell$-adic Tate image via Serre~\cite{Serre1972,Serre1981}.)
+(1) Since $E/\Q$ is non-CM, $K_{a_j}$ is a pure cubic field of negative discriminant with imaginary quadratic resolvent $k$, and $\rk E(K_{a_j}) > \rk E(\Q)$, Lemke Oliver and Thorne~\cite[Theorem~3.1 and Corollary~3.2]{LOT2021} (which specialize Nekov\'a\v{r}'s level-raising/dihedral rank-zero theorem~\cite[Theorem~A$'$]{Nekovar2012} to cubic extensions with imaginary quadratic resolvent) immediately yield $L(E, \tau_{a_j}, 1) = 0$ and, when $w(E, \tau_{a_j}) = +1$, $\operatorname{ord}_{s=1} L(E, \tau_{a_j}, s) \ge 2$. Studnia's Corollary~2.9~\cite{Studnia2026} gives another route. Choose an ordinary prime $\ell$ inert in $k$, prime to $30N_E N_{\tau_{a_j}}$, at which the Tate image is surjective. Such primes exist by open image, density one of ordinary primes for a non-CM curve, and Chebotarev~\cite{Serre1972,Serre1981}. Frobenius is a transposition on the cubic roots, with eigenvalues $1,-1$ on $\tau_{a_j}$, and the rotation subgroup has order $3$ prime to $\ell$. The marked Mordell--Weil component gives an infinite $\tau_{a_j}$-component in the $\ell^\infty$-Selmer group by Kummer theory. The contrapositive of the corollary forces the imprimitive Rankin--Selberg value to vanish. Studnia's remark immediately following the corollary identifies this vanishing with that of the primitive automorphic central value, including when the two conductors share a prime.
 
 (2) Because $E$ admits a rational $3$-isogeny (with kernel $\langle (0,0) \rangle$), Dokchitser and Dokchitser's $3$-parity theorem~\cite[Corollary~5.8]{DD2011} holds for $E$ over every intermediate field $K_a$ ($[a] \in V \setminus \{0\}$). By rationalized Selmer control~\cite[Lemma~4.14]{DD2009}, $\rk_3(E/K_a) - \rk_3(E/\Q)$ equals the multiplicity $m_a$ of the irreducible $2$-dimensional representation $\tau_a$ in the dual $3$-Selmer space $\mathcal{X}_3(E/L) := \operatorname{Hom}_{\Z_3}(\operatorname{Sel}_{3^\infty}(E/L), \Q_3/\Z_3) \otimes_{\Z_3} \Q_3$, and satisfies $(-1)^{m_a} = w(E, \tau_a)$. Because every nonzero line $[a] \in \mathbb{P}(V)$ is locally a cube at $2$ and $3$, Proposition~\ref{prop:root-numbers} applies to \emph{every} nonzero line $[a] \in \mathbb{P}(V)$:
 \begin{itemize}
@@ -181,7 +198,7 @@ Distinct lines $[a] \in \mathbb{P}(V)$ produce pairwise non-isomorphic $2$-dimen
 \]
 \end{proof}
 
-\section{Synchronization, Triangular Prime Independence, and the Explicit Witness $3455$}
+\section{Synchronization, Triangular Prime Independence, and the Explicit Witness 3455}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 Let $h := \lfloor \delta \log_2 X \rfloor-12$ with $\delta g < \varepsilon$ and $\delta(1 + \log_2 3) < 1$. Consider odd starts of the form $y = 2^{h+2} u - 1 \in [X/2, X]$ ($U \asymp X / 2^h$ integers $u$). We take $u$ even so the final state is odd as well. For $0 \le r \le h + 2$, $x_r = S^r(y) = 3^r 2^{h+2-r} u - 1$ is strictly increasing and every arrow divides $3x+1$ by exactly $2$, while $x_{h+2} = 3^{h+2} u - 1 \le (3/2)^{h+2} (X+1) \ll X^{1 + \delta g} < X^{1 + \varepsilon}$ for large $X$. Thus every crossing of a dyadic threshold $2^j$ during $2 \le r \le h$ is automatically a \emph{first} crossing.
@@ -286,6 +303,9 @@ The quantitative arithmetic packet construction (existence of $X^{1-\varepsilon}
 \bibitem{Bisatt2019} M.~Bisatt, \emph{Clusters, inertia, and root numbers of hyperelliptic curves}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{372} (2019), 7889--7920.
 \bibitem{DD2009} T.~Dokchitser and V.~Dokchitser, \emph{On the Birch--Swinnerton-Dyer quotients modulo squares}, Ann.\ of Math.\ (2) \textbf{172} (2010), 567--596 (Lemma~4.14 in arXiv:math/0610290).
 \bibitem{DD2011} T.~Dokchitser and V.~Dokchitser, \emph{Root numbers and parity of ranks of elliptic curves}, J.\ Reine Angew.\ Math.\ \textbf{658} (2011), 39--64.
+\bibitem{KeliherPark} D.~Keliher and S.~W.~Park, \emph{Rank growth of elliptic curves over $S_3$ extensions with fixed quadratic resolvents}, \href{https://arxiv.org/abs/2502.05705}{arXiv:2502.05705} (2025).
+\bibitem{Paper15} D.~Leen, \emph{Cubic Brauer classes and weight-one cusp forms on terminating Collatz trajectories}, \href{https://github.com/dleen/math/blob/main/preprints/15-cubic-brauer-weight-one-collatz/paper.pdf}{companion preprint} (2026).
+\bibitem{MazurRubin} B.~Mazur and K.~Rubin, \emph{Finding large Selmer rank via an arithmetic theory of local constants}, Ann.\ of Math.\ (2) \textbf{166} (2007), 579--612.
 \bibitem{LOT2021} R.~J.~Lemke Oliver and F.~Thorne, \emph{Rank growth of elliptic curves in non-abelian extensions}, Int.\ Math.\ Res.\ Not.\ IMRN (2021), 18411--18441.
 \bibitem{Nekovar2012} J.~Nekov\'a\v{r}, \emph{Level raising and anticyclotomic Selmer groups for Hilbert modular forms of weight two}, Canad.\ J.\ Math.\ \textbf{64} (2012), 588--668.
 \bibitem{Rizzo2003} O.~G.~Rizzo, \emph{Average root numbers for a nonconstant family of elliptic curves}, Compositio Math.\ \textbf{136} (2003), 1--23.
@@ -293,7 +313,7 @@ The quantitative arithmetic packet construction (existence of $X^{1-\varepsilon}
 \bibitem{Serre1972} J.-P.~Serre, \emph{Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques}, Invent.\ Math.\ \textbf{15} (1972), 259--331.
 \bibitem{Serre1981} J.-P.~Serre, \emph{Quelques applications du th\'eor\`eme de densit\'e de Chebotarev}, Publ.\ Math.\ IH\'ES \textbf{54} (1981), 123--201.
 \bibitem{SilvermanAEC} J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Graduate Texts in Mathematics \textbf{106}, Springer, 2009.
-\bibitem{Studnia2026} M.~Studnia, \emph{On the $L$-values of Rankin--Selberg convolutions of elliptic curves and dihedral weight-one forms}, Res.\ Number Theory \textbf{12} (2026), Art.~59.
+\bibitem{Studnia2026} E.~Studnia, \emph{On obstructions to the Euler system method for Rankin--Selberg convolutions}, Res.\ Number Theory \textbf{12} (2026), Paper No.~59, \href{https://doi.org/10.1007/s40993-026-00718-1}{doi:10.1007/s40993-026-00718-1}.
 \end{thebibliography}
 
 \end{document}

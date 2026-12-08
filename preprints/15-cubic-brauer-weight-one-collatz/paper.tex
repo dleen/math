@@ -1,6 +1,6 @@
 \documentclass[11pt]{amsart}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,hyperref}
 \emergencystretch=2.5em
 
 \newtheorem{theorem}{Theorem}[section]
@@ -25,6 +25,7 @@
 \newcommand{\Br}{\operatorname{Br}}
 \newcommand{\ord}{\operatorname{ord}}
 \newcommand{\re}{\operatorname{Re}}
+\newcommand{\rk}{\operatorname{rk}}
 
 \title[Cubic Brauer Classes and Weight-One Cusp Forms on Collatz Trajectories]{Cubic Brauer Classes and Weight-One Cusp Forms on Terminating Collatz Trajectories}
 \author{David Leen}
@@ -35,7 +36,32 @@
 \raggedbottom
 
 \begin{abstract}
-Every completed $\mathtt{110}$ block on a positive shortcut Collatz trajectory supplies four canonical points $P_1,P_2,P_3,P_4$ on the elliptic curve $E_6 : Y^2 = X^3 + 1$ over the rational cubic Kummer tower $M_3/k$, $k=\Q(\zeta_3)$, together with a compact readout factor $a_x = (Y-1)/(Y+1)$ evaluated at $P_1+P_2-P_3-P_4$. Fixing the constant field $F_0 = \Q(\zeta_3,\sqrt[3]{2},\sqrt[3]{3},\sqrt[3]{5},\sqrt[3]{7},\sqrt[3]{11})$, we prove a complete joint-occurrence theorem (\texttt{Langlands.\allowbreak JointBrauerOccurrence.\allowbreak joint\_\allowbreak occurrence}, formally verified in Lean~4): over any finite number field $L \supset F_0$, the cubic cyclic-algebra pairing $(t_1/t_3, t_1/t_2)_3 \in \Br(L)[3]$ of the original mark ratios vanishes identically at every single seam $x \in \N$, yet for every rank $r \ge 0$ and tolerance $\varepsilon > 0$ there exists a single positive first-hit trajectory $n \to \cdots \to 1$ and strictly increasing later seam clocks $1 < c_1 < \cdots < c_r$ such that (i) the $r$ delayed cross-site Brauer classes $(t_1(x_0)/t_3(x_0),\, t_1(x_{c_i})/t_2(x_{c_i}))_3$ are $\F_3$-linearly independent in $\Br(L)[3]$, (ii) every complex embedding of $\Q(\cP_{n,t})$ sends the complete terminal product $\cP_{n,t} = \prod_{j \in \mathrm{terminalSites}(n,t)} a_{x_j}$ within $\varepsilon$ of $1$, (iii) the corresponding global mark-ratio characters and their inverses all have nonzero Fourier coefficients in the full Haar profile of $\log|\cP_{n,t}|$ on $\Gal(M_3/k)$, and (iv) the exact same rational radicands define normalized weight-one cusp forms $f \in S_1(\Gamma_1(N))$ via binary Eisenstein theta series (satisfying the good-prime Hecke coefficient recurrence away from the level), with $a_1(f)=1$, $a_p(f) = \#\{r \in \F_p : q^{\mathrm{den}} r^3 = q^{\mathrm{num}}\} - 1$, and the weight-one Hecke recurrence $a_{pn}(f) + \chi_{-3}(p)\mathbf{1}_{p \mid n} a_{n/p}(f) = a_p(f)a_n(f)$ at every prime $p \nmid N$. We also record the concrete $63$-step control at $n = 1132923$ ($p = 21787$), explain why arbitrary finite rank is realizable on varying terminating trajectories without obstructing convergence, and collect in a separate written-results section the prime-square inertia readout, single-cusp conductor measurement, and fixed-orbit cusp bounds, isolating the opposing fixed-orbit estimate that remains open.
+Fix any finite number field $L$ containing
+$F_0=\Q(\zeta_3,\sqrt[3]{2},\sqrt[3]{3},\sqrt[3]{5},\sqrt[3]{7},\sqrt[3]{11})$.
+For every $r\ge0$ and $\varepsilon>0$, we construct a positive first-hit
+shortcut Collatz trajectory ending at $1$ with $r$ independent delayed
+cubic Brauer classes and $r+1$ selected literal mark-ratio radicands
+$q_0,\ldots,q_r$. Their field
+$M=L(\sqrt[3]{q_0},\ldots,\sqrt[3]{q_r})$ has degree $3^{r+1}$ over $L$.
+For the fixed curve $E:y^2-18xy+1950y=x^3$ of Paper~05, we prove
+$\rk_3(E/M)-\rk_3(E/L)\ge3^{r+1}-1$, where $\rk_3$ is the
+$3^\infty$-Selmer corank. The same terminating trajectory retains both
+inverse directions of every selected full Haar Fourier coefficient,
+places every complex conjugate of its complete terminal product within
+$\varepsilon$ of $1$, and supplies normalized weight-one dihedral cusp
+forms for the exact rational radicands. The same-site Brauer symbol
+$(q_A(x),q_B(x))_3$ nevertheless vanishes identically over $L$.
+The new Selmer deduction normalizes valuations at $2,3,5$ and the
+$3$-adic unit by factors that are cubes in $L$, applies Paper~05's
+root-number formula and $3$-isogeny parity on every projective line over
+$k=\Q(\zeta_3)$, and uses rational restriction and corestriction for
+arbitrary, possibly non-Galois, $L/k$. One extra delayed site handles
+$r=0$. A separate reduced CRT construction gives infinitely many prime
+starts realizing the finite-prefix arithmetic conclusions; their
+termination and complete terminal Fourier conclusions are not asserted.
+The earlier joint Brauer--Fourier--theta theorem is Lean-verified in the
+companion archive; the Selmer and prime-start extensions are written
+proofs with their published inputs stated explicitly.
 \end{abstract}
 
 \maketitle
@@ -125,7 +151,11 @@ For a rank $r \in \N$ and a tuple of clocks $c : \{1,\dots,r\} \to \N$ with $c_i
     (c_i - 1,\; 1,\; q_B(T^{c_i}(n))), & m = i \in \{1,\dots,r\}.
   \end{cases}
 \]
-Note that $x_{j_0} = T(n)$ and $x_{j_i} = T^{c_i}(n)$, so in every case $q_m = \mathrm{markCube}(x_{j_m}, 0) / \mathrm{markCube}(x_{j_m}, v_m)$.
+Thus $x_{j_0}=T(n)$ and $x_{j_i}=T^{c_i}(n)$. In every case,
+\[
+ q_m=\frac{\mathrm{markCube}(x_{j_m},0)}
+              {\mathrm{markCube}(x_{j_m},v_m)}.
+\]
 
 \begin{theorem}[Joint Brauer occurrence and weight-one modularity; Lean~4 verified]\label{thm:joint}
 Let $L$ be any finite number field containing $F_0 = \Q(\zeta_3, \sqrt[3]{2}, \sqrt[3]{3}, \sqrt[3]{5}, \sqrt[3]{7}, \sqrt[3]{11})$, let $r \in \N$, and let $\varepsilon > 0$.
@@ -155,6 +185,30 @@ Let $L$ be any finite number field containing $F_0 = \Q(\zeta_3, \sqrt[3]{2}, \s
 \end{enumerate}
 \end{theorem}
 
+\begin{theorem}[Literal mark fields and exponential Selmer growth; written extension]\label{thm:selmer-main}
+For every $L,r,\varepsilon$ as in Theorem~\ref{thm:joint}, its terminating
+trajectory can be chosen so that all of its conclusions hold and, in
+addition, the selected literal radicands satisfy
+\begin{equation}\label{eq:literal-selmer}
+\begin{gathered}
+ M:=L(\sqrt[3]{q_0},\ldots,\sqrt[3]{q_r}),\qquad [M:L]=3^{r+1},\\
+ E:\ y^2-18xy+1950y=x^3,\qquad
+ \rk_3(E/M)-\rk_3(E/L)\ge3^{r+1}-1.
+\end{gathered}
+\end{equation}
+Here $\rk_3(E/F)=\operatorname{corank}_{\Z_3}
+\operatorname{Sel}_{3^\infty}(E/F)$, and $M$ is exactly the displayed
+mark field, without additional radicals. No Galois hypothesis on $L/k$
+is required. In particular, for $r=0$ this gives a cubic extension and
+relative Selmer corank at least $2$ on a terminating trajectory with the
+stated Fourier and proximity properties.
+\end{theorem}
+
+Section~\ref{sec:selmer} proves this extension from Theorem~\ref{thm:joint},
+Paper~05's root-number proposition, and the published parity and control
+theorems. Corollary~\ref{cor:prime-starts} separately treats infinitely
+many prime starts with the finite-prefix arithmetic conclusions.
+
 Theorem~\ref{thm:joint} is the exact mathematical content of \texttt{Langlands.\allowbreak JointBrauerOccurrence.\allowbreak joint\_\allowbreak occurrence} (Section~\ref{sec:formal}). Its proof has four clean parts, presented in logical order in Sections~\ref{sec:same-site}--\ref{sec:theta}:
 \begin{itemize}
   \item Section~\ref{sec:same-site} proves same-site vanishing via an explicit fractional linear norm identity over $F_0$ and the cube-rescaling isomorphism linking $(q_A(x), q_B(y))_3$ to $(A(x), B(y))_3$.
@@ -165,7 +219,7 @@ Theorem~\ref{thm:joint} is the exact mathematical content of \texttt{Langlands.\
 
 Section~\ref{sec:why-terminating} explains why the theorem yields arbitrary finite rank on terminating trajectories and why no bounded-rank or shifted-vanishing axiom can distinguish escaping trajectories from terminating ones. Section~\ref{sec:written} presents the separate written-results program (at its explicitly declared classical inputs) on the prime-square inertia readout, single-cusp conductor measurement, squared-energy bound, and finite shortcut deadlines, and isolates the precise open problem on a single fixed escaping orbit. Section~\ref{sec:formal} records the exact Lean~4 formalization map, provenance, and licenses (including the adapted TauCeti cubic reciprocity port and Xie--Zhang Brauer group law).
 
-\section{The $\mathtt{110}$ Seam and the Same-Site Norm Identity}\label{sec:same-site}
+\section{The \texorpdfstring{$\mathtt{110}$}{110} Seam and the Same-Site Norm Identity}\label{sec:same-site}
 
 We first verify that the literal global mark ratios differ from the normalized seam charges $A(x), B(y)$ by explicit cubes in $F_0$, and that at any single seam $x$ the charge $B(x)$ is an explicit norm from $F_0(\sqrt[3]{A(x)})$.
 
@@ -238,7 +292,16 @@ Let $L$ be a field of characteristic zero containing $\zeta_3$, and let $a, b_1,
 \begin{proof}
 (1) It suffices to show $\mathrm{Symbol}(a, b_1, \zeta_3) \otimes_L \mathrm{Symbol}(a, b_2, \zeta_3) \cong \mathrm{Symbol}(a, b_1 b_2, \zeta_3) \otimes_L M_3(L)$. Inside the tensor product (with generators $X_1, Y_1$ and $X_2, Y_2$), the subalgebra generated by $X_1$ and $Y_1 Y_2$ is isomorphic to $\mathrm{Symbol}(a, b_1 b_2, \zeta_3)$, while its centralizer is generated by $X_1^{-1} X_2$ (which has cube $1$) and $Y_2$ (which satisfies $Y_2 (X_1^{-1} X_2) = \zeta_3 (X_1^{-1} X_2) Y_2$), hence is isomorphic to $\mathrm{Symbol}(1, b_2, \zeta_3) \cong M_3(L)$. Since both factors are $9$-dimensional central simple subalgebras commuting elementwise, their multiplication map is an isomorphism onto the $81$-dimensional tensor product.
 
-(2) Extending scalars along $\iota : L \hookrightarrow \Q_p$, if $(a, b)_3 = 0$ in $\Br(L)$ then $M_m(\mathrm{Symbol}(\iota(a), \iota(b), \iota(\zeta_3))) \cong M_{3m}(\Q_p)$ for some $m \ge 1$. Consider the diagonal idempotent $e = e_{11} \in M_m(\mathrm{Symbol}(\iota(a), \iota(b), \iota(\zeta_3)))$: its corner $e M_m(D) e \cong D := \mathrm{Symbol}(\iota(a), \iota(b), \iota(\zeta_3))$ is isomorphic to the endomorphism algebra $\operatorname{End}_{\Q_p}(V)$ of the image $V = e(\Q_p^{3m})$. Comparing dimensions over $\Q_p$ forces $\dim_{\Q_p} V = 3$, so $D \cong M_3(\Q_p)$ (\emph{matrix cancellation}). In particular $D$ cannot be a division algebra, so there exists a nonzero element with zero norm, or equivalently $\iota(a)$ must be a norm from $E = \Q_p(\beta)$ where $\beta^3 = \iota(b)$ (using the opposite convention $(a,b)_3 = -(b,a)_3$, $\iota(a) = N_{E/\Q_p}(c_0 + c_1\beta + c_2\beta^2)$). Explicitly, the cubic norm form
+(2) Extend scalars along $\iota:L\hookrightarrow\Q_p$ and write
+$D=\mathrm{Symbol}(\iota(a),\iota(b),\iota(\zeta_3))$.
+If $(a,b)_3=0$ then $M_m(D)\cong M_{3m}(\Q_p)$ for some $m\ge1$.
+The corner at the diagonal idempotent $e=e_{11}$ is $D$ on the left
+and $\operatorname{End}_{\Q_p}(e\Q_p^{3m})$ on the right.
+Dimensions force $\dim_{\Q_p}(e\Q_p^{3m})=3$, hence
+$D\cong M_3(\Q_p)$ (\emph{matrix cancellation}).
+By the cyclic-algebra norm criterion and $(a,b)_3=-(b,a)_3$,
+$\iota(a)$ must be a norm from $E=\Q_p(\beta)$, $\beta^3=\iota(b)$.
+Explicitly, the cubic norm form
 \[
   N(x_0, x_1, x_2) = x_0^3 + \bar b x_1^3 + \bar b^2 x_2^3 - 3\bar b x_0 x_1 x_2 \in \F_p[x_0, x_1, x_2]
 \]
@@ -272,7 +335,7 @@ Thus $(T_1 \circ T_0) \circ (T_0 \circ T_1)^{-1}$ realizes the translation $y \m
 \begin{proposition}[Diagonal local panel on a steered finite word]\label{prop:steered-panel}
 Let $L \supset F_0$ be a finite number field and $r \ge 0$. Choose $r$ distinct primes $p_1, \dots, p_r > 29$ with embeddings $\iota_j : L \hookrightarrow \Q_{p_j}$ by Lemma~\ref{lem:schur-hensel}. Set $M_0 := \prod_{j=1}^r p_j^2$ and $M := 13\, M_0$. There exist a residue class $c \in \Z/3M\Z$, a finite binary parity word $W$ starting with $\mathtt{110}$ and ending in $\mathtt{0}$, and strictly increasing clocks $1 < c_1 < \cdots < c_r$ with $c_i + 1 < |W|$ such that for every positive integer $n$ admitting the parity word $W$ with $n \equiv c \pmod{3M}$:
 \begin{enumerate}
-  \item $n \equiv 0 \pmod 3$ (in particular $n \not\equiv 2 \pmod 3$), $n \equiv 6 \pmod{13}$, and the initial block departing at clock $0$ is $\mathtt{110}$ with middle $x_0 = T(n)$;
+  \item $n \equiv 1 \pmod 3$ (in particular $n \not\equiv 2 \pmod 3$), $n \equiv 6 \pmod{13}$, and the initial block departing at clock $0$ is $\mathtt{110}$ with middle $x_0 = T(n)$;
   \item for each $1 \le i \le r$, the subword of $W$ starting at clock $c_i - 3$ is the $7$-step \emph{tame marker} $\mathtt{1111010}$ (two odd steps preceding the selected $\mathtt{110}$ at clock $c_i - 1$, followed by $\mathtt{10}$), so $x_{c_i} = T^{c_i}(n)$ is a genuine $\mathtt{110}$ middle state, and $x_{c_i} \equiv 9 \pmod{13}$;
   \item at each prime $p_j$ ($1 \le j \le r$), $v_{p_j}(A(x_0)) = 1$, $3x_{c_i} + 1 \not\equiv 0 \pmod{p_j}$, and
   \[
@@ -289,14 +352,14 @@ Let $L \supset F_0$ be a finite number field and $r \ge 0$. Choose $r$ distinct 
 \begin{proof}
 Since $p_j > 29$ and $p_j \equiv 1 \pmod 3$, the multiplicative group $\F_{p_j}^\times$ contains $(2/3)(p_j - 1) \ge 20$ noncubes, so we may pick a noncube $u_j \in \F_{p_j}^\times \setminus \{2/3\}$. The fractional linear map $B(x) = 2(x+10)/(3x+1)$ has determinant $2 \cdot 1 - 20 \cdot 3 = -58$, which is a unit modulo $p_j > 29$. Its unique preimage of $u_j \neq 2/3$ is $r_j^{\mathrm{diag}} := (20 - u_j)/(3 u_j - 2) \in \F_{p_j}$, with $3 r_j^{\mathrm{diag}} + 1 = 58/(3 u_j - 2) \neq 0$. For the off-diagonal entries, $x = 19$ gives $3 \cdot 19 + 1 = 58 \neq 0 \pmod{p_j}$ and $B(19) = 2 \cdot 29 / 58 = 1$.
 
-For each row $1 \le i \le r$, use the Chinese Remainder Theorem (since $13$ and $p_1, \dots, p_r > 29$ are pairwise coprime) to choose a target residue $R_i \in \Z/M\Z$ with $R_i \equiv 9 \pmod{13}$, $R_i \equiv r_i^{\mathrm{diag}} \pmod{p_i}$, and $R_i \equiv 19 \pmod{p_j}$ for $j \neq i$. Independently, for the initial state $n$, impose $n \equiv 0 \pmod 3$, $n \equiv 6 \pmod{13}$, and $n \equiv p_j - 1 \pmod{p_j^2}$ for every $1 \le j \le r$ (matching \texttt{BrauerTameSteering.\allowbreak tame\_\allowbreak source\_\allowbreak class}). Then $2(x_0 + 1) = 3n + 3 \equiv 3 p_j \pmod{p_j^2}$ and $x_0 + 5 \equiv 4 \pmod{p_j}$ ($p_j > 29$), forcing $v_{p_j}(A(x_0)) = 1$ for every $j$.
+For each row $1 \le i \le r$, use the Chinese Remainder Theorem (since $13$ and $p_1, \dots, p_r > 29$ are pairwise coprime) to choose a target residue $R_i \in \Z/M\Z$ with $R_i \equiv 9 \pmod{13}$, $R_i \equiv r_i^{\mathrm{diag}} \pmod{p_i}$, and $R_i \equiv 19 \pmod{p_j}$ for $j \neq i$. Independently, for the initial state $n$, impose $n \equiv 1 \pmod 3$, $n \equiv 6 \pmod{13}$, and $n \equiv p_j - 1 \pmod{p_j^2}$ for every $1 \le j \le r$ (a written reduced-class variant of \texttt{BrauerTameSteering.\allowbreak tame\_\allowbreak source\_\allowbreak class}, whose pinned Lean version uses $n\equiv0\pmod3$). Then $2(x_0 + 1) = 3n + 3 \equiv 3 p_j \pmod{p_j^2}$ and $x_0 + 5 \equiv 4 \pmod{p_j}$ ($p_j > 29$), forcing $v_{p_j}(A(x_0)) = 1$ for every $j$.
 
 Starting from $n \bmod M$, apply the initial word $\mathtt{110}$. Inductively for $i = 1, \dots, r$, compute the unique residue $u_i^* \in \Z/M\Z$ such that applying the first three steps $\mathtt{111}$ of the tame marker $\mathtt{1111010}$ sends $u_i^*$ to $R_i$ modulo $M$; by Lemma~\ref{lem:steering} (as $\gcd(M, 6) = 1$), append a finite gap word steering the current residue to $u_i^*$, and then append the $7$-step tame marker $\mathtt{1111010}$. Record the middle clock $c_i$ (the third step of the $i$-th tame marker). Because every tame marker ends in $\mathtt{0}$, the combined word $W$ starts with $\mathtt{110}$ and ends in $\mathtt{0}$, and its length and clocks depend only on the residue classes, not on the specific integer lift $n$.
 
 Finally, to prove (4), suppose $\sum_{i=1}^r e_i \mathrm{markPair}_L(x_0, x_{c_i}) = 0$ in $\Br(L)[3]$ with $e_i \in \{0, 1, 2\}$ not all zero, and pick $j$ with $e_j \neq 0$. By~\eqref{eq:mark-eq-charge} and Lemma~\ref{lem:common-slot}(1), this equals $(A(x_0),\, \prod_{i=1}^r B(x_{c_i})^{e_i})_3$. Under $\iota_j : L \hookrightarrow \Q_{p_j}$, we have $v_{p_j}(A(x_0)) = 1$, while $\prod_{i=1}^r B(x_{c_i})^{e_i} \in \Z_{p_j}^\times$ reduces modulo $p_j$ to $u_j^{e_j} \cdot \prod_{i \neq j} 1^{e_i} = u_j^{e_j}$, which is a noncube in $\F_{p_j}^\times$ since $e_j \in \{1, 2\}$. Lemma~\ref{lem:common-slot}(2) yields a contradiction.
 \end{proof}
 
-\subsection{Finite control at $n = 1132923$ ($p = 21787$) and the generic two-block criterion}
+\subsection{Finite control at \texorpdfstring{$n = 1132923$ ($p = 21787$)}{n = 1132923 (p = 21787)} and the generic two-block criterion}
 
 Before turning to the terminal Fourier profile and weight-one theta forms, we record two sharp benchmarks.
 
@@ -338,25 +401,72 @@ We now show how to lift the residue-and-word specification of Proposition~\ref{p
 
 A key obstacle to retaining Fourier support in the \emph{complete} terminal product $\cP_{n, t}$ is that arbitrary trailing steps from the end of the prescribed word $W$ down to $1$ might introduce uncontrolled extra $\mathtt{110}$ seams whose characters collide with the selected ones. The following padded-connector construction eliminates all trailing $\mathtt{110}$ seams completely.
 
-\begin{proposition}[Padded seam-free connector and private-prime separation; outline of \texttt{BrauerPrivateTrajectory}]\label{prop:quiet-tail}
+\begin{proposition}[Quiet connector and private primes]\label{prop:quiet-tail}
 Let $W$ be a finite parity word of length $L_W$ ending in $\mathtt{0}$, let $M_{\mathrm{odd}} \ge 1$ be any odd modulus (allowing $3 \mid M_{\mathrm{odd}}$, such as $M_{\mathrm{odd}} = 3M$ from Proposition~\ref{prop:steered-panel}), and let $c \in \Z/M_{\mathrm{odd}}\Z$ be a prescribed residue class. Let $J_W \subset \{0, \dots, L_W - 3\}$ be the set of $\mathtt{110}$ sites inside $W$.
 \begin{enumerate}
   \item \emph{(Seam-free quiet tail; \texttt{QuietTerminalConnector}.)} There exist an integer $E \ge 0$ (depending only on $W, M_{\mathrm{odd}}, c$) and a finite parity word $V$ of length $E$ with no adjacent $\mathtt{1}$'s (so $V$ contains no $\mathtt{11}$ subword), together with an arithmetic progression of arbitrarily large exponents $s \to \infty$ and corresponding positive integers $n_s \equiv c \pmod{M_{\mathrm{odd}}}$ admitting $W \cdot V \cdot \mathtt{0}^s$ whose orbit hits $2^s$ at clock $L_W + E$ and satisfies $\mathrm{FirstHitOne}(n_s, L_W + E + s)$ with
   \[
     \mathrm{terminalSites}(n_s, L_W + E + s) = J_W
   \]
-  and $\min_{j \in J_W} x_j(n_s) \to \infty$ as $s \to \infty$.
-  \item \emph{(Private valuation primes; \texttt{SeamChargeSeparation}, \texttt{BrauerPrivateTrajectory}.)} Enlarging $M_{\mathrm{odd}}$ by $\prod_{j \in J_W} \prod_{\ell=1}^4 q_{j,\ell}^2$ for $4|J_W|$ distinct auxiliary primes $q_{j,\ell} > 29$ exceeding $M_{\mathrm{odd}}$ and all affine slopes and pairwise charge resultants, one can prescribe simultaneously for every $j \in J_W$ and every charge $\ell \in \{1, 2, 3, 4\}$ that charge $\ell$ at $x_j$ has exact $q_{j,\ell}$-adic valuation $1$ while all other charges at all sites in $J_W$ are $q_{j,\ell}$-adic units.
+  and $x_j(n_s)\to\infty$ uniformly for $j\in J_W$ as $s\to\infty$.
+  \item \emph{(Private valuation primes; \texttt{SeamChargeSeparation}, \texttt{BrauerPrivateTrajectory}.)} Enlarging $M_{\mathrm{odd}}$ by $\prod_{j \in J_W} \prod_{\ell=1}^4 q_{j,\ell}^2$ for $4|J_W|$ distinct auxiliary primes $q_{j,\ell} > 29$ exceeding $M_{\mathrm{odd}}$ and the absolute numerators and denominators of all nonzero affine slopes and pairwise charge resultants, one can prescribe simultaneously for every $j \in J_W$ and every charge $\ell \in \{1, 2, 3, 4\}$ that charge $\ell$ at $x_j$ has exact $q_{j,\ell}$-adic valuation $1$ while all other charges at all sites in $J_W$ are $q_{j,\ell}$-adic units.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}[Proof outline]
-(1) Write the affine map of $W$ as $T^{L_W}(n) = (3^{a_0} n + b_0)/2^{L_W}$, and choose a positive integer $n_0 \equiv c \pmod{M_{\mathrm{odd}}}$ admitting $W$ whose endpoint $y_0 = T^{L_W}(n_0)$ lies in a fertile residue class reaching a power of $2$ via a finite parity word $U$ with $u_1$ odd steps (\texttt{BrauerTerminalClock}; note that the congruence on $n$ modulo $3^{v_3(M_{\mathrm{odd}})}$ is absorbed into the finite starting choice $n_0$, rather than steered modulo $3$). Set $P := \varphi(M_{\mathrm{odd}} \cdot 3^{a_0 + u_1})$, so $2^P \equiv 1 \pmod{M_{\mathrm{odd}} \cdot 3^{a_0 + u_1}}$, and construct $V$ by inserting $\mathtt{0}^P$ immediately after every $\mathtt{1}$ in $U$. Because $2^P \equiv 1 \pmod{M_{\mathrm{odd}} \cdot 3^{a_0 + u_1}}$, inserting $P$ halvings after each odd step preserves every intermediate divisibility and the endpoint residue class, while eliminating all $\mathtt{11}$ subwords from $V$. Since $W$ ends in $\mathtt{0}$, the word $W \cdot V \cdot \mathtt{0}^s$ creates no new $\mathtt{110}$ site after $W$. Writing the affine map of $W \cdot V$ as $T^{L_W + E}(n) = (3^{a} n + b)/2^{L_W + E}$ with $n_0$ giving a solution $3^a n_0 + b = 2^{L_W + E + s_0}$, increasing $s = s_0 + k \varphi(3^a M_{\mathrm{odd}})$ preserves $2^s \equiv 2^{s_0} \pmod{3^a M_{\mathrm{odd}}}$ and lifts $n_0$ to a sequence $n_s \equiv n_0 \equiv c \pmod{M_{\mathrm{odd}}}$ with $T^{L_W + E}(n_s) = 2^s$, giving $\mathrm{FirstHitOne}(n_s, L_W + E + s)$ for large $s$, fixed $\mathrm{terminalSites} = J_W$, and $x_j(n_s) \ge 2^{s - L_W - E} \to \infty$ since $T(u) \le 2u$.
+(1) We use the exact terminating-residue theorem
+\texttt{Langlands.\allowbreak Seam.\allowbreak terminating\_\allowbreak residue\_\allowbreak infinite}:
+every class modulo a positive integer contains infinitely many positive
+sources reaching $1$. Its map is literally $T$, by
+\texttt{crandall\_eq\_shortcut}; its imported Crandall-tree theorem is
+specialized at $q=3$, $\ell=2$, using $3\mid2^2-1$ and
+$9\nmid2^2-1$. This is a theorem about terminating integers, with no
+primality conclusion.
+
+Here is the precise gluing argument. Choose a positive source $a\equiv c$
+modulo $m:=M_{\mathrm{odd}}$ admitting $W$ by its dyadic parity cylinder
+and CRT. Write $\ell=L_W$, let $h$ be the number of odd steps in $W$,
+and put $b=T^\ell(a)$ and $N=m3^h$. Apply the terminating-residue theorem
+to the class $b\pmod N$, obtaining $y_0>0$ and a word $U$ taking $y_0$
+to $1$. If $u$ counts the odd steps in $U$, set
+$P=\varphi(N3^u)>0$ and let $V$ be $U$ with $P$ zeros inserted after
+every one. Its length $E$ is fixed and it has no adjacent ones.
+For the affine coefficients
+\[
+ T_U(y)=\frac{3^u y+C_U}{2^{|U|}},\qquad
+ T_V(y)=\frac{3^u y+C_V}{2^E},
+\]
+the identity $2^P\equiv1\pmod{N3^u}$ gives
+$C_V\equiv C_U$ and $2^E\equiv2^{|U|}$ modulo $N3^u$.
+For $s=P(k+1)$ it follows from $3^u y_0+C_U=2^{|U|}$ that
+\[
+ y_s:=\frac{2^{E+s}-C_V}{3^u}\in\Z,\qquad y_s\equiv y_0\equiv b\pmod N.
+\]
+The integral affine endpoint equation forces the actual parity word $V$;
+positivity of the endpoint forces positivity of the source. Writing
+$T_W(n)=(3^h n+C_W)/2^\ell$, set
+\[
+ n_s=a+2^\ell\frac{y_s-b}{3^h}.
+\]
+Then $n_s\equiv a\pmod m$, the same endpoint equation forces $W$,
+and $T^{\ell+E}(n_s)=2^s$. Thus the whole word is
+$W V\mathtt{0}^s$. There are no seams crossing the splice because $W$
+ends in zero, and none in $V$ or the power-of-two tail. Every state
+through clock $\ell+E$ is at least $2^{s-\ell-E}$, since $T(v)\le2v$.
+For large $s$ these states exceed $1$, so the first hit is exactly at
+$\ell+E+s$ and the terminal sites are $J_W$. This is the content of
+\texttt{QuietTerminalConnector.\allowbreak prefix\_quiet\_terminal\_family},
+followed by its first-hit and site-identification lemmas. Padding changes
+the source; it does not preserve one fixed integer's intermediate states.
 
 (2) In the source coordinate $n$, each charge $\ell \in \{1, 2, 3, 4\}$ at each site $j \in J_W$ is an explicit rational affine linear form $\alpha_{j,\ell} n + \beta_{j,\ell}$ with $\alpha_{j,\ell} > 0$. \texttt{SeamChargeSeparation} verifies that all $4|J_W|$ rational roots $-\beta_{j,\ell}/\alpha_{j,\ell}$ are pairwise distinct: at one site $j$, the four charges $b, d, c, z$ have pairwise resultants dividing $2\cdot 3\cdot 5\cdot 7\cdot 29$; across distinct sites $j < j'$, the affine orbit transitions force strictly separated rational roots (equivalently, no two forms are proportional). Picking $4|J_W|$ distinct primes $q_{j,\ell} > 29$ larger than $M_{\mathrm{odd}}$, all denominators, all numerators of $\alpha_{j,\ell}$, and all nonzero pairwise resultants, each linear congruence $\alpha_{j,\ell} n + \beta_{j,\ell} \equiv q_{j,\ell} \pmod{q_{j,\ell}^2}$ is solvable modulo $q_{j,\ell}^2$ (as $q_{j,\ell} \nmid \alpha_{j,\ell}$). Combining by CRT preserves $n \equiv c \pmod{M_{\mathrm{odd}}}$ and makes every other charge at every site in $J_W$ a $q_{j,\ell}$-adic unit.
 \end{proof}
 
-As a consequence of Proposition~\ref{prop:quiet-tail}(2) and Kummer theory over $k = \Q(\zeta_3)$ (\texttt{SeamPrivateRotation.\allowbreak relativeCharacterMap\_\allowbreak injective\_\allowbreak of\_\allowbreak private\_\allowbreak charges}), the relative mark ratios at each site $j \in J_W$ behave as follows. On a single site $x_j$, the three relative mark cubes $t_2^3/t_1^3$, $t_3^3/t_1^3$, $t_4^3/t_1^3$ span a $3$-dimensional subspace of $\Q^\times/\Q^{\times 3}$: the private primes of $d_j$ and $z_j$ supply rank $2$ (with valuation vectors $(0,1,1)$ and $(1,0,1)$ modulo $3$ on the three ratios), while the shared rational constant relation $t_1^3 t_4^3 / (t_2^3 t_3^3) = 25/(81 \cdot 49)$ has $5$-adic valuation $2 \not\equiv 0 \pmod 3$, supplying the third independent relative phase direction. Across all sites $j \in J_W$, the private primes give rank $2$ per site for the variable mark ratios ($t_1/t_2$ and $t_1/t_3$), together with the one shared constant direction at $5$. Taking a finite subgroup $G$ of $\Gal(M_3/k)$ whose restriction surjects onto the finite Galois group of the compositum of all terminal mark cube roots $\{\sqrt[3]{\mathrm{markCube}(x_j, i)} : j \in J_W,\; i \in \{0,1,2,3\}\}$ yields a finite Kummer action $\rho : G \to \Gal(M_3/k)$ satisfying \texttt{CoversAllEmbeddings}: for every $\sigma \in \Gal(M_3/k)$ there exists $g \in G$ agreeing with $\sigma$ on all terminal mark cube roots. Moreover, for each site $j \in J_W$, the private primes $q_{j,\ell}$ give elements of $G$ fixing every mark root at every other site $j' \neq j$ while acting nontrivially on $t_1(x_j)/t_2(x_j)$ and $t_1(x_j)/t_3(x_j)$, so no other site $j' \neq j$ contributes to their Fourier coefficients.
+Proposition~\ref{prop:quiet-tail}(2) and Kummer theory give the following
+relative mark-ratio structure at each site $j\in J_W$.
+The exact declaration is \texttt{SeamPrivateRotation.\allowbreak
+relativeCharacterMap\_\allowbreak injective\_\allowbreak of\_\allowbreak
+private\_\allowbreak charges}. On a single site $x_j$, the three relative mark cubes $t_2^3/t_1^3$, $t_3^3/t_1^3$, $t_4^3/t_1^3$ span a $3$-dimensional subspace of $\Q^\times/\Q^{\times 3}$: the private primes of $d_j$ and $z_j$ supply rank $2$ (with valuation vectors $(0,1,1)$ and $(1,0,1)$ modulo $3$ on the three ratios), while the shared rational constant relation $t_1^3 t_4^3 / (t_2^3 t_3^3) = 25/(81 \cdot 49)$ has $5$-adic valuation $2 \not\equiv 0 \pmod 3$, supplying the third independent relative phase direction. Across all sites $j \in J_W$, the private primes give rank $2$ per site for the variable mark ratios ($t_1/t_2$ and $t_1/t_3$), together with the one shared constant direction at $5$. Taking a finite subgroup $G$ of $\Gal(M_3/k)$ whose restriction surjects onto the finite Galois group of the compositum of all terminal mark cube roots $\{\sqrt[3]{\mathrm{markCube}(x_j, i)} : j \in J_W,\; i \in \{0,1,2,3\}\}$ yields a finite Kummer action $\rho : G \to \Gal(M_3/k)$ satisfying \texttt{CoversAllEmbeddings}: for every $\sigma \in \Gal(M_3/k)$ there exists $g \in G$ agreeing with $\sigma$ on all terminal mark cube roots. Moreover, for each site $j \in J_W$, the private primes $q_{j,\ell}$ give elements of $G$ fixing every mark root at every other site $j' \neq j$ while acting nontrivially on $t_1(x_j)/t_2(x_j)$ and $t_1(x_j)/t_3(x_j)$, so no other site $j' \neq j$ contributes to their Fourier coefficients.
 
 \subsection{Local elliptic chart and the six nonzero ratio coefficients}
 
@@ -447,6 +557,16 @@ as $s \to \infty$. Since $\log|\cP_{n_s, t_s}|$ is real-valued, $\widehat{\log|\
 \section{Direct Eisenstein Theta Modularity and Hecke Calculation}\label{sec:theta}
 
 It remains to prove clause (e) of Theorem~\ref{thm:joint}(2): that every selected rational radicand $q_m$ ($m \in \{0, 1, \dots, r\}$) on the very same trajectory $n_s$ satisfies actual weight-one modularity.
+
+The classical comparison is Hecke's construction of dihedral theta
+forms; Kani~\cite[Theorems~1, 3 and 14]{Kani2012} distinguishes cusp
+forms from Eisenstein forms and primitive forms from oldforms.
+Deligne--Serre~\cite[Theorems~4.1 and 4.6]{DeligneSerre1974} associates
+an Artin representation to a weight-one eigenform, and identifies
+conductor and all Euler factors for a primitive form. It is not being
+used here as a converse modularity theorem for arbitrary Artin
+representations. Our directly constructed, possibly imprimitive forms
+retain only the good-prime assertions stated in Theorem~\ref{thm:joint}.
 
 \subsection{Tame calibration and good representatives}
 
@@ -544,7 +664,11 @@ Let $q = A s^3$ be a good representative with odd modulus $M = 3A$ and weight $w
 \begin{proof}
 Consider the finite-dimensional vector space $V = \C^{D_M}$ of odd dimension $|D_M| = 3 M^4$. The standard generators $S = \bigl(\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\bigr)$ and $T = \bigl(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\bigr)$ of $\mathrm{SL}_2(\Z)$ act on $V$ via the finite Weil operators:
 \begin{itemize}
-  \item $T$ acts diagonally by multiplication by $e^{2\pi i Q_M(d)}$, where $Q_M(\mathrm{smith}_M(z)) := N(z)/(3M^2) \bmod 1$ is well-defined on $D_M$;
+  \item $T$ multiplies the $d$-coordinate by $e^{2\pi i Q_M(d)}$.
+  The quadratic form is well-defined on $D_M$ and satisfies
+  \[
+    Q_M(\mathrm{smith}_M(z))=\frac{N(z)}{3M^2}\pmod1;
+  \]
   \item $S$ acts by the finite Fourier transform $(U_S f)(d) = \frac{1}{i\sqrt{|D_M|}} \sum_{d' \in D_M} e^{-2\pi i B_M(d, d')} f(d')$, where $B_M(d, d') = Q_M(d + d') - Q_M(d) - Q_M(d')$ is the nondegenerate symmetric bilinear pairing on $D_M$.
 \end{itemize}
 By two-variable Poisson summation (Jacobi theta transformation, \texttt{ThetaShiftedAnalytic}), for every $f \in V$ and every word $\gamma \in \mathrm{SL}_2(\Z)$ with Weil matrix $U(\gamma) \in \mathrm{GL}(V)$,
@@ -561,7 +685,7 @@ By two-variable Poisson summation (Jacobi theta transformation, \texttt{ThetaShi
 Since $w(u) \neq 1$, we conclude $(U(\gamma)\phi_w)(0) = 0$ for every $\gamma \in \mathrm{SL}_2(\Z)$. By dominated convergence as $\operatorname{Im}\tau \to \infty$ (the $z = 0$ term vanishes while every $z \neq 0$ term decays exponentially), $\Theta_w |_1 \gamma \to 0$ at $\infty$ for every $\gamma \in \mathrm{SL}_2(\Z)$. Hence $\Theta_w \in S_1(\Gamma_1(36 M^2))$.
 \end{proof}
 
-\subsection{Direct $q$-expansion, cubic root-count trace, and Hecke recurrence}
+\subsection{Direct \texorpdfstring{$q$}{q}-expansion, cubic root-count trace, and Hecke recurrence}
 
 Regrouping the absolutely convergent sum $\Theta_w(\tau)$ by the positive integer norm $m = N(u)$ gives the analytic $q$-expansion $\Theta_w(\tau) = \sum_{m \ge 1} a_m q^m$ ($q = e^{2\pi i \tau}$) with
 \[
@@ -603,6 +727,237 @@ Dividing by $6$ and using $w(p) = 1$ and $\chi_{-3}(p) = +1$ gives $a_{pn} + \ma
 
 Combining Propositions~\ref{prop:same-site}, \ref{prop:steered-panel}, \ref{prop:quiet-tail}, \ref{prop:local-elliptic}, \ref{prop:calibration}, \ref{prop:hecke} and Lemma~\ref{lem:haar-abs} completes the proof of Theorem~\ref{thm:joint}.
 
+\section{The Literal Mark Field and the Fixed Curve of Paper 05}\label{sec:selmer}
+
+We distinguish the seam curve $E_6$ from the fixed curve
+\[
+ E:\quad y^2-18xy+1950y=x^3
+\]
+of Paper~05~\cite{Leen2026Paper05}. Only the latter enters the Selmer
+bound. We use Paper~05, Proposition ``Exact local and global root
+numbers'', in its full stated scope: for every rational noncube $a$
+that is a cube in $\Q_2$ and $\Q_3$,
+\begin{equation}\label{eq:paper05-sign}
+ w(E,\tau_a)=
+ \begin{cases}+1,&3\nmid v_5(a),\\-1,&3\mid v_5(a),\end{cases}
+ \qquad \tau_a=\operatorname{Ind}_{G_k}^{G_\Q}\xi_a.
+\end{equation}
+Here $\xi_a$ cuts out $k(\sqrt[3]{a})/k$. This proposition is not limited
+to Paper~05's record ratios and imposes no condition at $13$ or $19$.
+We do not import that paper's explicit nontorsion-point or analytic
+rank-gain hypotheses: those concern its special four-state ratios,
+which are different from the present mark ratios.
+
+\begin{lemma}[Independent common-slot symbols force independent radicals]\label{lem:radical-independence}
+Let $R\ge1$ and suppose $(q_0,q_i)_3$, $1\le i\le R$, are independent
+in $\Br(L)[3]$. Then $[q_0],\ldots,[q_R]$ are independent in
+$L^\times/L^{\times3}$.
+\end{lemma}
+\begin{proof}
+A relation $q_0^{e_0}\prod_{i=1}^R q_i^{e_i}\in L^{\times3}$ gives
+$\sum_{i=1}^R e_i(q_0,q_i)_3=0$, by bilinearity and
+$(q_0,q_0)_3=0$. The latter follows from skew-symmetry and $3$-torsion.
+Thus all $e_i=0$ for $i\ge1$. The nonzero symbol $(q_0,q_1)_3$ also
+forces $q_0\notin L^{\times3}$, hence $e_0=0$.
+\end{proof}
+
+\begin{lemma}[Local normalization without enlarging the literal field]\label{lem:local-normalization}
+For every $q\in\Q^\times$ there are $e_2,e_3,e_5,e_7\in\{0,1,2\}$ such that
+\begin{equation}\label{eq:normalized-radicand}
+ a=2^{e_2}3^{e_3}5^{e_5}7^{e_7}q
+ \in\Q_2^{\times3}\cap\Q_3^{\times3}\cap\Q_5^{\times3}.
+\end{equation}
+For every $L\supset F_0$, $[a]=[q]$ in $L^\times/L^{\times3}$ and
+$L(\sqrt[3]{a})=L(\sqrt[3]{q})$.
+\end{lemma}
+\begin{proof}
+Choose $e_p\equiv-v_p(q)\pmod3$ for $p=2,3,5$ and set
+$a'=2^{e_2}3^{e_3}5^{e_5}q$. The valuations at these three primes are
+multiples of three. Cubing is an automorphism of $\Z_2^\times$ and of
+$\Z_5^\times$, so $a'$ is already a cube in $\Q_2$ and $\Q_5$.
+For $u=3^{-v_3(a')}a'\in\Z_3^\times$, the unit-cube criterion is
+$u\equiv\pm1\pmod9$. The quotient
+$(\Z/9\Z)^\times/\{\pm1\}$ has order three and is generated by $7$.
+Choose $e_7$ with $7^{e_7}u\equiv\pm1\pmod9$; this makes $a$ a cube
+in $\Q_3$, and multiplication by $7^{e_7}$ preserves the cube conditions
+at $2$ and $5$. Finally every factor $2,3,5,7$ has a cube root in $F_0$,
+so the multiplier is a cube in $L$.
+\end{proof}
+
+The normalization need not preserve the rational cubeclass or the
+extension over $k$. In particular, we do not apply
+\eqref{eq:paper05-sign} directly to unnormalized $q_m$, nor replace their
+Fourier labels or theta forms by those of $a_m$.
+
+\begin{proposition}[All-line parity bound over $k$]\label{prop:all-line-parity}
+Let $a_1,\ldots,a_d\in\Q^\times$ have independent cubeclasses over $k$,
+and suppose each is locally a cube at $2,3,5$. Every nonzero projective
+line $[a]$ in their span has
+\[
+ w(E/k,\xi_a)=w(E/k,\xi_a^{-1})=w(E/\Q,\tau_a)=-1.
+\]
+For $F=k(\sqrt[3]{a_1},\ldots,\sqrt[3]{a_d})$ one consequently has
+\[
+ \rk_3(E/F)-\rk_3(E/k)\ge3^d-1.
+\]
+\end{proposition}
+\begin{proof}
+Every nonzero class in the $d$-dimensional rational cubeclass space $V$
+is still a noncube over $k$, and every representative product remains a
+local cube at $2,3,5$. Thus \eqref{eq:paper05-sign} gives $-1$ on each
+of the $(3^d-1)/2$ projective lines $\ell\in\mathbb P(V)$.
+Artin induction gives the identity of completed global $L$-functions
+\begin{equation}\label{eq:global-induction}
+ \Lambda(E/k,\xi_a,s)=
+ \Lambda\bigl(E/\Q,\operatorname{Ind}_{G_k}^{G_\Q}\xi_a,s\bigr),
+\end{equation}
+with equality of global epsilon factors. Equivalently, the local
+induction lambda factors cancel in the global product; one must not
+identify individual local factors without them
+(cf.~\cite[Section~8]{DD2011}). Hence the normalized individual cubic
+character over $k$ also has $w(E/k,\xi_a)=-1$. Replacing $\xi_a$ by its
+inverse gives the same induced representation $\tau_a$, and therefore
+the same sign. These assertions apply to the normalized $a$-classes;
+they assert no such signs for the unadjusted $q_m$ over $k$.
+
+The extension $F/\Q$ has group $(\Z/3\Z)^d\rtimes\langle c\rangle$,
+where complex conjugation $c$ acts by inversion. For a line $\ell=[a]$,
+let $m_\ell$ be the multiplicity of its two-dimensional representation
+$\tau_a$ in the rational dual Selmer representation $\mathcal X_3(E/F)$.
+These representations are realizable over $\Q_3$: each factors through
+$S_3$ and is its standard representation. Rationalized Selmer
+control~\cite[Lemma~4.14]{DD2010} and
+$\operatorname{Ind}_{G_{\Q(\sqrt[3]{a})}}^{G_\Q}1=1\oplus\tau_a$ give
+\[
+ m_\ell=\rk_3(E/\Q(\sqrt[3]{a}))-\rk_3(E/\Q).
+\]
+The point $(0,0)$ on $E$ is a rational flex of exact order $3$: its
+tangent $y=0$ meets the nonsingular cubic with multiplicity three.
+Hence $E$ has a rational $3$-isogeny over every number field.
+Dokchitser--Dokchitser's $3$-parity theorem
+\cite[Corollary~5.8]{DD2011}, applied over $\Q$ and
+$\Q(\sqrt[3]{a})$, together with root-number induction, yields
+\[
+ (-1)^{m_\ell}
+ =\frac{w(E/\Q(\sqrt[3]{a}))}{w(E/\Q)}
+ =w(E,\tau_a)=-1.
+\]
+In particular $m_\ell\ge1$, without any finiteness assumption on
+Tate--Shafarevich groups. The trivial and quadratic representations
+are exactly the $\Gal(F/k)$-invariant part. Each remaining line
+contributes $2m_\ell$ dimensions, so
+\[
+ \rk_3(E/F)-\rk_3(E/k)
+ =2\sum_{\ell\in\mathbb P(V)}m_\ell\ge3^d-1.
+\]
+This is a Selmer-corank conclusion; no corresponding Mordell--Weil
+rank lower bound is claimed.
+\end{proof}
+
+\begin{lemma}[Relative control over an arbitrary base extension]\label{lem:relative-control}
+Let $F/k$ be finite Galois and $L/k$ finite, with $F\cap L=k$.
+For $M=FL$ one has
+\[
+ \rk_3(E/M)-\rk_3(E/L)
+ \ge\rk_3(E/F)-\rk_3(E/k).
+\]
+\end{lemma}
+\begin{proof}
+Take a finite Galois closure $\Omega/k$ containing $M$.
+Write $\mathcal S_3(E/K)=T_3\operatorname{Sel}_{3^\infty}(E/K)
+\otimes_{\Z_3}\Q_3$ for the covariant rational Selmer realization;
+its dimension is $\rk_3(E/K)$. Restriction and corestriction identify it
+with $\mathcal S_3(E/\Omega)^{\Gal(\Omega/K)}$ for each intermediate
+$K$, by the rational control underlying~\cite[Lemma~4.14]{DD2010}.
+The integral kernels and cokernels have bounded exponent; rationalizing
+makes the degree scalars invertible even when divisible by $3$.
+
+Put $G=\Gal(\Omega/k)$, $H=\Gal(\Omega/F)$ and
+$J=\Gal(\Omega/L)$. Since $H$ is normal and $F\cap L=k$,
+$\langle H,J\rangle=G$. Thus for $\mathcal S=\mathcal S_3(E/\Omega)$,
+\[
+ \mathcal S^H\cap\mathcal S^J=\mathcal S^G,\qquad
+ \mathcal S^H,\mathcal S^J\subset\mathcal S^{H\cap J}.
+\]
+Consequently restriction induces an injection
+\[
+ \mathcal S_3(E/F)/\mathcal S_3(E/k)
+ \lhook\joinrel\longrightarrow
+ \mathcal S_3(E/M)/\mathcal S_3(E/L).
+\]
+Taking dimensions proves the claim. This argument uses Galois control
+only for $\Omega/K$, never an assumption that $L/k$ is Galois.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:selmer-main}]
+Apply Theorem~\ref{thm:joint} with $R=r+1$ delayed sites, retain the
+first $r$ of them, and discard the final site from the list of selected
+modes. The complete terminal product and trajectory are unchanged.
+Lemma~\ref{lem:radical-independence} gives independence over $L$ of all
+$R+1$ initial and delayed radicands, hence of the retained
+$q_0,\ldots,q_r$. This also handles $r=0$: the one discarded delayed
+symbol certifies that $q_0$ is a noncube. Merely citing independence of
+an empty Brauer family would not give that certificate.
+
+Normalize each retained $q_m$ to $a_m$ by
+Lemma~\ref{lem:local-normalization} and put
+$F=k(\sqrt[3]{a_0},\ldots,\sqrt[3]{a_r})$.
+The normalized classes are independent over $L$ and therefore over $k$.
+Kummer theory gives
+\[
+ [F:k]=3^{r+1},\qquad FL=M,\qquad [M:L]=3^{r+1}.
+\]
+The equality of these degrees implies $F$ and $L$ are linearly disjoint
+over $k$ (and $F\cap L=k$). Apply Proposition~\ref{prop:all-line-parity}
+and Lemma~\ref{lem:relative-control} to obtain
+\eqref{eq:literal-selmer}. Every Fourier, absolute-proximity and
+weight-one assertion is inherited for the retained original $q_m$;
+normalization is used only in this arithmetic proof.
+\end{proof}
+
+\begin{corollary}[Infinitely many prime starts for the finite prefix]\label{cor:prime-starts}
+For each finite number field $L\supset F_0$ and integer $r\ge0$, infinitely many rational prime
+starts admit a finite parity prefix with $r$ independent delayed
+mark-pair Brauer classes, good representatives and weight-one forms
+for its $r+1$ retained literal radicands, and the literal-field degree
+and Selmer bound~\eqref{eq:literal-selmer}. This statement concerns a
+finite prefix; it asserts neither termination of these primes nor a
+complete terminal product with the Fourier or proximity properties.
+\end{corollary}
+\begin{proof}
+Use Proposition~\ref{prop:steered-panel} with $R=r+1$ delayed sites,
+its written condition $n\equiv1\pmod3$, and the source conditions
+\[
+ n\equiv6\pmod{13},\qquad n\equiv p_j-1\pmod{p_j^2}
+ \quad(1\le j\le R).
+\]
+A word $W$ has a unique parity cylinder modulo $2^{|W|}$; because its
+first bit is one this cylinder is odd. CRT combines these conditions
+into one class $n\equiv a\pmod D$, where
+\[
+ D=2^{|W|}\,3\cdot13\prod_{j=1}^R p_j^2,\qquad \gcd(a,D)=1.
+\]
+Dirichlet's theorem on primes in reduced arithmetic
+progressions~\cite{IrelandRosen1990} supplies infinitely many prime
+starts. The local panel and Proposition~\ref{prop:calibration} hold on
+every sufficiently large positive member, and give the theta forms
+by Section~\ref{sec:theta}. Retain the first $r$ delayed radicands and
+use the discarded site's nonzero symbol exactly as above, including
+when $r=0$. Lemmas~\ref{lem:local-normalization} and
+\ref{lem:relative-control} and Proposition~\ref{prop:all-line-parity}
+give the arithmetic conclusions without any termination premise.
+
+The pinned Lean source class is $0\pmod3$, which contains only one
+possible prime and cannot support Dirichlet's conclusion. The change
+to $1\pmod3$ is legitimate in this written proof because initial
+calibration requires only $n\not\equiv2\pmod3$, and the steering is
+performed modulo $13\prod p_j^2$, coprime to $6$.
+By contrast, the terminating family in Proposition~\ref{prop:quiet-tail}
+is obtained by changing affine endpoints to powers of two, not by
+Dirichlet. Even with a reduced source class, it need not contain any
+prime. Two infinite subsets of a progression need not intersect.
+\end{proof}
+
 \section{Why Arbitrary Finite Rank Occurs on Terminating Trajectories}\label{sec:why-terminating}
 
 Theorem~\ref{thm:joint} reveals a sharp structural boundary between pointwise laws at a single seam and multi-time laws along a trajectory. At any fixed seam $x$, the norm identity~\eqref{eq:fl-norm} forces $(A(x), B(x))_3 = 0$ over $F_0$ uniformly for all $x \in \N$: the two cubic characters extracted from one $\mathtt{110}$ block satisfy an exact simultaneous arithmetic relation. One might be tempted to conjecture that the delayed pairings $(A(x_0), B(x_{c_i}))_3$ on a terminating trajectory must either vanish over a fixed constant field or span a Brauer subgroup of bounded $\F_3$-rank.
@@ -616,7 +971,7 @@ Consequently, finite-prefix richness (unbounded Brauer rank, rich weight-one cus
 
 \section{Written Results: Prime-Square Inertia Readout, Cusp Conductor, and Open Fixed-Orbit Target}\label{sec:written}
 
-We now summarize the companion analytic-automorphic readout attached to the complete log-profile packet of a single trajectory. Unlike Theorem~\ref{thm:joint}, the results in this section are \emph{written deductions} relying on declared classical inputs beyond the Lean kernel (specifically Kani's primitive theta forms~\cite{Kani2014}, the Atkin--Lehner--Li / Fricke involution on weight-one newforms~\cite{AtkinLi1978}, Chebotarev's density theorem, Mordell-curve integral-point bounds, and orbit interval sparsity). Only the underlying four-case local coefficient table (\texttt{HeckeSeamPacket}) and integer carrier gap (\texttt{CubicCarrierGap}) are formalized in Lean.
+We now summarize the companion analytic-automorphic readout attached to the complete log-profile packet of a single trajectory. Unlike Theorem~\ref{thm:joint}, the results in this section are \emph{written deductions} relying on declared classical inputs beyond the Lean kernel (specifically Kani's primitive theta forms~\cite{Kani2012}, the Atkin--Lehner--Li / Fricke involution on weight-one newforms~\cite{AtkinLi1978}, Chebotarev's density theorem, Mordell-curve integral-point bounds, and orbit interval sparsity). Only the underlying four-case local coefficient table (\texttt{HeckeSeamPacket}) and integer carrier gap (\texttt{CubicCarrierGap}) are formalized in Lean.
 
 Fix either a finite seam product or the nonzero infinite product $\cP$ on one escaping positive ordinary shortcut orbit, and set $g(\sigma) = \log|\cP(\sigma)|$ on $G_\infty = \Gal(M_3/k)$. Write $c_\chi = \widehat{g}(\chi)$ once per nontrivial inverse pair $\{\chi, \chi^{-1}\}$ of cubic characters; these are real and absolutely summable. For each such pair, let $\theta_\chi(q) = \sum_{m \ge 1} a_\chi(m) q^m$ be the normalized \emph{primitive} weight-one dihedral newform of primitive level $N_\chi$ associated to $\operatorname{Ind}_k^\Q \chi$, and form the packet generating series
 \[
@@ -709,10 +1064,10 @@ Theorem~\ref{thm:joint} shows that finite terminating trajectories can realize a
 
 The main theorem (Theorem~\ref{thm:joint}) and its concrete control (Example~\ref{ex:21787}) are formally verified in Lean~4 (\texttt{leanprover/\allowbreak lean4:v4.\allowbreak 33.\allowbreak 1}, Mathlib commit \texttt{0df444a3}, zero \texttt{sorry}, standard axioms \texttt{propext}, \texttt{Classical.\allowbreak choice}, \texttt{Quot.\allowbreak sound} only) in the companion research repository at commit \texttt{c50b14b}. Table~\ref{tab:formal} maps each result in this manuscript to its exact Lean declaration or written-proof scope.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \footnotesize
-\begin{tabular}{@{}p{0.34\linewidth}p{0.36\linewidth}p{0.25\linewidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}@{}}
 \toprule
 Manuscript result & Pinned Lean~4 declaration (\texttt{c50b14b}) & Scope / status \\
 \midrule
@@ -720,9 +1075,9 @@ Theorem~\ref{thm:joint} (full joint occurrence) & \texttt{Langlands.\allowbreak 
 Lemma~\ref{lem:rescale} \& \eqref{eq:mark-eq-charge} & \texttt{Langlands.\allowbreak MarkRatioSymbol.\allowbreak \linebreak actualRatioEquiv}, \texttt{SeamBrauerTheorem.\allowbreak markPair\_\allowbreak eq} & Complete over every $L \supset F_0$ \\
 Proposition~\ref{prop:same-site} (same-site vanishing) & \texttt{Langlands.\allowbreak SeamBaseField.\allowbreak sameSiteSplit}, \texttt{SeamBrauerTheorem.\allowbreak same\_\allowbreak site\_\allowbreak marks\_\allowbreak vanish} & Complete for all $x \in \N$ \\
 Lemma~\ref{lem:common-slot} (common slot \& local obstruction) & \texttt{CommonSlotBrauer}, \texttt{CubicNonSplit}, \texttt{BrauerMatrixCancellation} & Complete in $\Br(L)[3]$ \\
-Proposition~\ref{prop:steered-panel} (steered delayed rank) & \texttt{Langlands.\allowbreak BrauerTameSteering}, \texttt{SeamBrauerTheorem.\allowbreak \linebreak terminating\_\allowbreak independent\_\allowbreak marks} & Complete for all $L \supset F_0$, $r \in \N$ \\
+Proposition~\ref{prop:steered-panel} (steered delayed rank) & \texttt{Langlands.\allowbreak BrauerTameSteering}, \texttt{SeamBrauerTheorem.\allowbreak \linebreak terminating\_\allowbreak independent\_\allowbreak marks} & Pinned source class $0\pmod3$; written reduced variant $1\pmod3$ \\
 Example~\ref{ex:21787} ($n=1132923$, $p=21787$) & \texttt{Langlands.\allowbreak BrauerExample21787.\allowbreak \linebreak terminating\_\allowbreak control\_\allowbreak same\_\allowbreak site\_\allowbreak and\_\allowbreak delayed} & Complete over literal $F_0$ \\
-Propositions~\ref{prop:quiet-tail}--\ref{prop:local-elliptic} \& Lemma~\ref{lem:haar-abs} & \texttt{BrauerPacketAssembly}, \texttt{SeamCoefficient}, \texttt{FullHaarPacket}, \texttt{AbsolutePacketConjugates} & Complete for all $r, \varepsilon > 0$ \\
+Propositions~\ref{prop:quiet-tail}--\ref{prop:local-elliptic} \& Lemma~\ref{lem:haar-abs} & \texttt{BrauerPacketAssembly}, \texttt{SeamCoefficient}, \texttt{FullHaarPacket}, \texttt{AbsolutePacketConjugates} & Complete for $r\ge0$, $\varepsilon>0$ \\
 Propositions~\ref{prop:calibration}--\ref{prop:hecke} (theta modularity \& Hecke) & \texttt{Langlands.\allowbreak TerminalHecke.\allowbreak weight\_\allowbreak one\_\allowbreak hecke}, \texttt{terminal\_\allowbreak hecke\_\allowbreak packet}, \texttt{EisensteinThetaModularity} & Complete for calibrated good representatives; $p \nmid N$ \\
 Proposition~\ref{prop:generic-two-block} (generic $13, 53$) & Written proof (\texttt{results/\allowbreak seam-brauer-return.\allowbreak md}) & Not in Lean endpoint \\
 Propositions~\ref{prop:prime-square}--\ref{prop:cusp-conductor} (prime-square \& cusp) & Written proofs (\texttt{results/\allowbreak hecke-seam-packet.\allowbreak md}); table in \texttt{HeckeSeamPacket}, gap in \texttt{CubicCarrierGap} & Classical Fricke, Chebotarev, Mordell, sparsity inputs \\
@@ -732,42 +1087,84 @@ Propositions~\ref{prop:prime-square}--\ref{prop:cusp-conductor} (prime-square \&
 \label{tab:formal}
 \end{table}
 
+Theorem~\ref{thm:selmer-main}, the normalization and relative-control
+lemmas, and Corollary~\ref{cor:prime-starts} are written extensions, not
+claims about the pinned Lean endpoint. The $1\pmod3$ variant of
+Proposition~\ref{prop:steered-panel} is also written: the pinned
+\texttt{BrauerTameSteering} uses $0\pmod3$. Both satisfy the exact
+calibration hypothesis $n\not\equiv2\pmod3$. The original endpoint
+suffices for the terminating Selmer theorem, by taking one additional
+delayed site and discarding it from the selected list.
+
 \subsection*{Exact formal boundaries}
 The Lean endpoint \texttt{JointBrauerOccurrence.\allowbreak joint\_\allowbreak occurrence} proves existence of a positive level $N_m$ divisible by $3|q_m^{\mathrm{num}}|q_m^{\mathrm{den}}$ and a normalized weight-one cusp form $f_m \in S_1(\Gamma_1(N_m))$ satisfying the exact cubic root-count trace and Hecke recurrence at every prime $p \nmid N_m$. It does \emph{not} assert a minimal conductor $N_m$, a common level across distinct modes or trajectories, or primitive local Euler factors at bad primes $p \mid N_m$.
 
 \subsection*{Attribution, port provenance, and licenses}
 Two upstream Lean~4 libraries were adapted under their original Apache~2.0 licenses inside the research repository:
 \begin{enumerate}
-  \item \emph{Cubic reciprocity (TauCeti port).} Proposition~\ref{prop:reciprocity} uses an adapted subset of the \href{https://github.com/TauCetiProject/TauCeti/tree/37c29af415b0e53426f94a3fd8d7de6849a984c4}{TauCeti} formalization at upstream commit \texttt{37c29af415b0e53426f94a3fd8d7de6849a984c4} (69 staged modules totaling 601,435 source bytes: 63 upstream sources adapted to Lean~4.33.1 / Mathlib \texttt{0df444a3}, 4 compatibility modules, and 2 binding modules; upstream Apache~2.0 license preserved in \texttt{licenses/\allowbreak TauCeti-LICENSE}, origin and port manifests recorded in \texttt{sources/\allowbreak tauceti/\allowbreak }). The uniform-convergence and holomorphy structure of \texttt{EisensteinThetaSeries} also adapts the mechanism of TauCeti's \texttt{ThetaSeries/\allowbreak Basic.\allowbreak lean} specialized to the Eisenstein lattice.
-  \item \emph{Brauer group tensor law.} The group law on Mathlib's Brauer quotient in \texttt{BrauerGroupLaw} / \texttt{BrauerGroupSourceTensor} adapts the construction of Xie and Zhang (\href{https://github.com/Whysoserioushah/BrauerGroup/tree/cae7d35558aa7ab03424fcdb834cce6e389b8c15}{\texttt{BrauerGroup}}, commit \texttt{cae7d35558aa7ab03424fcdb834cce6e389b8c15}, Apache~2.0 license preserved in \texttt{licenses/\allowbreak BrauerGroup-LICENSE}).
+  \item \emph{Cubic reciprocity (TauCeti port).}
+  Proposition~\ref{prop:reciprocity} uses an adapted subset of
+  \href{https://github.com/TauCetiProject/TauCeti/tree/37c29af415b0e53426f94a3fd8d7de6849a984c4}{TauCeti}
+  at upstream commit
+  \texttt{37c29af4\allowbreak 15b0e534\allowbreak 26f94a3f\allowbreak d8d7de68\allowbreak 49a984c4}.
+  The staged port has 69 modules and 601,435 source bytes:
+  63 adapted upstream sources, 4 compatibility modules, and 2 binding
+  modules, targeting Lean~4.33.1 and Mathlib \texttt{0df444a3}.
+  Its Apache~2.0 license is retained in
+  \texttt{licenses/\allowbreak TauCeti-LICENSE}; origin and port manifests
+  are in \texttt{sources/\allowbreak tauceti/}.
+  The uniform-convergence and holomorphy structure of
+  \texttt{EisensteinThetaSeries} also adapts TauCeti's
+  \texttt{ThetaSeries/\allowbreak Basic.\allowbreak lean} for the Eisenstein lattice.
+  \item \emph{Brauer group tensor law.} The group law on Mathlib's Brauer quotient in \texttt{BrauerGroupLaw} / \texttt{BrauerGroupSourceTensor} adapts the construction of Xie and Zhang (\href{https://github.com/Whysoserioushah/BrauerGroup/tree/cae7d35558aa7ab03424fcdb834cce6e389b8c15}{\texttt{BrauerGroup}}, commit \texttt{cae7d355\allowbreak 58aa7ab0\allowbreak 3424fcdb\allowbreak 834cce6e\allowbreak 389b8c15}, Apache~2.0 license preserved in \texttt{licenses/\allowbreak BrauerGroup-LICENSE}).
 \end{enumerate}
-Porting this formalization closure into the standalone Mathlib-only library \texttt{lean/\allowbreak } of the present collection is a separately scoped engineering task requiring its own dependency and license review; the manuscript itself is mathematically self-contained.
+Porting this formalization closure into the standalone Mathlib-only library \texttt{lean/\allowbreak } of the present collection requires a separate dependency and license review. The written arithmetic extension states its external theorem inputs explicitly.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
 \bibitem{AtkinLi1978}
 A.~O.~L.~Atkin and W.-C.~W.~Li,
 \emph{Twists of newforms and pseudo-eigenvalues of $W$-operators},
 Invent.\ Math.\ \textbf{48} (1978), 221--243.
+
+\bibitem{DeligneSerre1974}
+P.~Deligne and J.-P.~Serre,
+\emph{Formes modulaires de poids $1$},
+Ann.\ Sci.\ \'Ecole Norm.\ Sup.\ (4) \textbf{7} (1974), 507--530,
+\href{https://doi.org/10.24033/asens.1277}{doi:10.24033/asens.1277}.
+
+\bibitem{DD2010}
+T.~Dokchitser and V.~Dokchitser,
+\emph{On the Birch--Swinnerton-Dyer quotients modulo squares},
+Ann.\ of Math.\ (2) \textbf{172} (2010), 567--596;
+\href{https://arxiv.org/abs/math/0610290}{arXiv:math/0610290}, Lemma~4.14.
+
+\bibitem{DD2011}
+T.~Dokchitser and V.~Dokchitser,
+\emph{Root numbers and parity of ranks of elliptic curves},
+J.\ Reine Angew.\ Math.\ \textbf{658} (2011), 39--64;
+\href{https://arxiv.org/abs/0906.1815}{arXiv:0906.1815}, Corollary~5.8.
 
 \bibitem{IrelandRosen1990}
 K.~Ireland and M.~Rosen,
 \emph{A Classical Introduction to Modern Number Theory}, 2nd ed.,
 Graduate Texts in Mathematics, vol.~84, Springer, 1990.
 
-\bibitem{Kani2014}
+\bibitem{Kani2012}
 E.~Kani,
 \emph{The space of binary theta series},
-Ann.\ Sci.\ Math.\ Qu\'ebec \textbf{38} (2014), 1--36.
+Ann.\ Sci.\ Math.\ Qu\'ebec \textbf{36} (2012), 501--534 (published 2013);
+\href{https://www.queensu.ca/academia/kani/sites/acadkaniwww/files/uploaded_files/Papers/theta3.pdf}{author's text}.
 
 \bibitem{Leen2026Paper05}
 D.~Leen,
 \emph{Independent cubic rank gains and exponential $3$-Selmer growth at consecutive Collatz records},
-Preprint, 2026.
+Preprint, 2026, Paper~05 in this collection,
+\href{https://github.com/dleen/math/blob/main/preprints/05-cubic-rank-gains-collatz/paper.pdf}{companion manuscript}.
 
 \bibitem{TauCeti2026}
 TauCeti Project contributors,
 \emph{TauCeti: Cubic reciprocity and theta series in Lean~4},
-commit \texttt{37c29af415b0e53426f94a3fd8d7de6849a984c4}, Apache~2.0 license.
+commit \texttt{37c29af4\allowbreak 15b0e534\allowbreak 26f94a3f\allowbreak d8d7de68\allowbreak 49a984c4}, Apache~2.0 license.
 
 \bibitem{WeibelKBook}
 C.~A.~Weibel,
@@ -777,7 +1174,7 @@ Graduate Studies in Mathematics, vol.~145, AMS, 2013.
 \bibitem{XieZhangBrauer}
 J.~Xie and Z.~Zhang,
 \emph{BrauerGroup: Tensor-product group law on the Brauer group in Lean~4},
-commit \texttt{cae7d35558aa7ab03424fcdb834cce6e389b8c15}, Apache~2.0 license.
+commit \texttt{cae7d355\allowbreak 58aa7ab0\allowbreak 3424fcdb\allowbreak 834cce6e\allowbreak 389b8c15}, Apache~2.0 license.
 \end{thebibliography}
 
 \end{document}

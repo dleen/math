@@ -25,6 +25,18 @@ On the compact derived $\mathrm{Spin}_{14}(\mathbb C)$ torus of $E_8/D_7$, spher
 
 On the reciprocal generic unitary $\mathrm{GL}_8$ slice of $E_8/A_7$, the minimal tests are reflection, its symmetric square, and Frame's $15_q=\phi_{15,4}$ on each active $E_6$ factor. The symmetric square catches 24 of the 27 inner reflection bypasses. On the remaining three faces of the $E_6+A_2$ ray the $15_q$ block has inertia $(2,1,12)$. The grading table has 25 labelled rows for $F_4,E_6,E_7,E_8$ and 23 classes up to $E_6$ diagram symmetry.
 
+## Exterior cubes and singular weights
+
+For unitary cuspidal $\Pi$ on $\mathrm{GL}_n$ over any number field, the spherical exterior-cube Euler logarithm converges locally normally for $\Re s>2-3/(2(n^2+1))$. The product is holomorphic and nonvanishing there. For $\mathrm{GL}_9$ the threshold is $2-3/164$.
+
+On $\mathrm{GL}_8$, Theorem B gives holomorphy at $1$ if $\det(X-q_v^{7/2}c_v(\Pi))$ has coefficients in one number field at almost all good places. Finite-order twists retain this hypothesis. Regular $C$-algebraic input is one application of the odd-residue-degree sign argument.
+
+Over a totally real field, a unitary self-dual cuspidal $\mathrm{GL}_8$ representation of determinant one has a semisimple $\mathrm{SO}_8$ Galois attachment at every coefficient prime above which it is unramified, provided the infinitesimal character at each real embedding has integral entries $\{0,0,\pm a,\pm b,\pm c\}$ with $0<a<b<c$. The compact highest weight is $(c-3,b-2,a-1,0)$. The nondegenerate two-dimensional generalized zero eigenspace of the Sen operator gives the labelled Hodge–Tate conclusion. An exterior-cube pole first enters the adjoint-monodromy argument, where it forces $c=a+b$.
+
+Gan gives the determinant-one $Q_8$ example. The paper computes the exterior-cube Euler factors for both $Q_8$ and $C_8$ and shows that the $C_8$ example realizes the outer determinant branch. [Gan, §§11.4–11.5](https://arxiv.org/html/2512.08307v3#S11.SS5)
+
+On the compact derived $F_4/C_3$ torus with multiplier one and $x=0$, the spherical simple at parameter one is unitary exactly when the active grade-one roots contain one of the four complementary long pairs in the characteristic-two conflict graph. [Paper 08](../08-heisenberg-carrier-capacity/)
+
 ## The global half-spin residue
 
 For unitary globally generic cuspidal Levi data the unramified constant-term scalar is

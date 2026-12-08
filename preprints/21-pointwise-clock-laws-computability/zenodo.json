@@ -9,7 +9,7 @@
         "name": "Leen, David"
       }
     ],
-    "description": "For both shortcut and ordinary clocks, the modulated Gaussian local law on the basin of 1 holds at every central bin. A measure-preserving fold gives uniform atom bounds and the sharp order of large neighbouring clock jumps of either sign. A finite-octave formula yields one-sided power rates and equates a two-sided power saving with control of the slow tail. On the basin this rate is equivalent to polynomial growth of the odd-step count of every convergent integer. A computable onset exists exactly when the basin is decidable, equivalently when its natural density is a computable real. All five computability assertions hold if the Collatz conjecture is true. A finite-scale reciprocal lower bound for odd safe predecessors has a common polynomial onset with an arbitrarily small loss in the reciprocal exponent.",
+    "description": "For shortcut and ordinary Collatz clocks, the modulated Gaussian local law on the basin of 1 holds at every central bin. Folding gives uniform atom bounds and sharp-order large neighbouring jumps. A finite-octave formula gives one-sided rates and equates two-sided power rates with polynomial growth of individual convergent odd-step counts. The original theorem equates decidability of the basin, a computable stopping-count majorant, computable one-bin and central-band onsets, and computability of the basin density. Two short corollaries identify these with computability of Paper 09's distance at any fixed computable supercritical parameter and transfer the shortcut local law to dyadic least polynomial relation heights via Paper 16's exact clock identity. The periodic modulation, uniform relative error, and onsets are preserved exactly on the basin. These are written proofs; no new Lean verification or effective numerical onset is claimed.",
     "access_right": "open",
     "license": "cc-by-4.0",
     "keywords": [
@@ -18,7 +18,9 @@
       "stopping-time histogram",
       "terminal residue law",
       "computability",
-      "safe predecessors"
+      "safe predecessors",
+      "polynomial relation height",
+      "Dirichlet basin distance"
     ],
     "related_identifiers": [
       {

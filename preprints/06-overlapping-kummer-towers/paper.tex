@@ -125,7 +125,22 @@ Let $\mathcal{N}$ be any family of $N$ distinct admitted departures in a single 
 
 As in~\cite{Leen2026Paper05}, these theorems establish necessary Galois lower bounds for unweighted collections of flagged points; they supply no opposing upper bound on a single orbit and do not exclude Collatz escape.
 
-\section{Native Order-$243$ Division Group and Exact Paid Lattice}\label{sec:native-group}
+\paragraph{Relation to general Kummer bounds.}
+For an infinite-order point $\alpha\in E(K)$ over a number field with $\operatorname{End}_K(E)=\Z$, Lombardo--Tronto~\cite[Theorem~1.1]{LombardoTronto2019} bound the defect
+\[
+ \frac{N^2}{[K(E[M],N^{-1}\alpha):K(E[M])]}
+\]
+by an explicit integer independent of $M,N$ with $N\mid M$, depending on the point and torsion representations. Their universal constant over $K=\Q$ requires that $\alpha$ be primitive in $E(\Q)/E(\Q)_{\mathrm{tors}}$~\cite[Theorem~1.2]{LombardoTronto2019}. Tronto~\cite[Theorem~5.7]{Tronto2025} places such bounds in a division-module framework with explicit divisibility, cohomology, torsion-image, and finite-generation hypotheses; the effective elliptic specialization in \S5.3, Theorem~5.21, uses a base defining all geometric endomorphisms and assumes effectively computable Mordell--Weil and submodule structures. These fixed-base results do not assert uniformity as the cubic point fields vary, or the exact joint paid products over the infinite base $B$ proved here from the native rotation and exterior forms.
+
+\paragraph{Ordinary one-point receiver comparison.}
+For a family in Theorem~\ref{thm:A} at distinct dyadic first-crossing levels in a sufficiently high band $[\lceil J/2\rceil,J]$, Paper~07~\cite[Theorem~1.3]{Leen2026Paper07} bounds any fixed ordinary one-point receiver as follows. Let $E/B$ be finite, let $A/E$ be an abelian variety of dimension $g$, and fix $P\in A(E)$. If
+\[
+ \bigcup_{h\ge1} E K_h^+(\mathcal F)
+ \ \subseteq\ \bigcup_{m\ge1}E([3^m]^{-1}P),
+\]
+where the right side uses full geometric fibres, then the source Kummer rank is at most $2g$, with no assumption that the receiver torsion is paid. Here the exact plus degrees give rank $2k$, hence $g\ge k$. A fixed division-depth shift along an unbounded sequence also gives this union containment. Paper~07's Corollary~1.4 combines its receiver theorem with our uniform admission and common-cubeclass repulsion to obtain a dimension bound linear in the number of physical band departures. All these comparisons keep the finite extension, receiver, and point fixed across the tower.
+
+\section{Native Order-243 Division Group and Exact Paid Lattice}\label{sec:native-group}
 
 On $\mathcal{J}_r = \operatorname{Jac}(\cC_r)$, the automorphism $\rho(t,D) = (\zeta_3 t, D)$ satisfies $1 + \rho + \rho^2 = 0$ and $\iota \rho \iota = \rho^{-1}$. The degree-$3$ crossed isogenies $f : W_{r,+} \to W_{r,-}$ and $g : W_{r,-} \to W_{r,+}$ induced by $\pi_{-\ast} (1 - \rho) \pi_+^*$ and $\pi_{+\ast} (1 - \rho^2) \pi_-^*$ satisfy $g \circ f = [-3]$ and $f \circ g = [-3]$, with $\ker f = \langle T_+ \rangle$ and $\ker g = \langle T_- \rangle$. Writing $J := \bigl(\begin{smallmatrix} 0 & g \\ f & 0 \end{smallmatrix}\bigr)$ on $\mathcal{A}_r := W_{r,+} \times W_{r,-}$ and $\sigma(t) = \zeta_3 t$, the trace-zero mark $P = (Q_+, Q_-)$ obeys the integral rotation identity
 \begin{equation}\label{eq:J-rot}
@@ -295,7 +310,10 @@ vanish. This proves $\log_3 D_h\ge h r_1$.
 \begin{thebibliography}{8}
 \bibitem{Leen2026Paper03} D.~Leen, \emph{Exterior-Commutator Independence and Centered-Height Packing in Division Towers}, Preprint, \url{https://github.com/dleen/math/blob/main/preprints/03-elliptic-division-towers/paper.pdf} (2026).
 \bibitem{Leen2026Paper05} D.~Leen, \emph{Independent Cubic Rank Gains and Exponential $3$-Selmer Growth at Consecutive Collatz Records}, Preprint, \url{https://github.com/dleen/math/blob/main/preprints/05-cubic-rank-gains-collatz/paper.pdf} (2026).
+\bibitem{Leen2026Paper07} D.~Leen, \emph{Archimedean Clustering and Exponential Growth of Elliptic Division Fields}, Preprint, \url{https://github.com/dleen/math/blob/main/preprints/07-clustered-points-division-fields/paper.pdf} (2026).
 \bibitem{Ribet1979} K.~A.~Ribet, \emph{Kummer theory on extensions of abelian varieties by tori}, Duke Math.\ J.\ \textbf{46} (1979), 745--761.
+\bibitem{LombardoTronto2019} D.~Lombardo and S.~Tronto, \emph{Explicit Kummer Theory for Elliptic Curves}, \href{https://arxiv.org/abs/1909.05376v1}{arXiv:1909.05376v1} (2019).
+\bibitem{Tronto2025} S.~Tronto, \emph{Division in Modules and Kummer Theory}, J.\ Th\'eor.\ Nombres Bordeaux \textbf{37} (2025), no.~2, 389--441, \href{https://doi.org/10.5802/jtnb.1326}{doi:10.5802/jtnb.1326}.
 \bibitem{SilvermanAEC} J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Graduate Texts in Mathematics \textbf{106}, Springer, 2009.
 \end{thebibliography}
 

@@ -29,6 +29,8 @@
 \begin{abstract}
 Let $\beta>1$ and $x$ be real algebraic. We prove that the greedy $\beta$-expansion of $x$ is eventually periodic or its factor complexity satisfies $p_d(n)/n\to\infty$, removing the Pisot and Salem restriction from the qualitative dichotomy. The proof gives a tail-height criterion for finite-alphabet power series over a number field $K$. For a word of finite lower linear complexity with sum algebraic over $K$ at one contracting place, the tail heights are sublinear along a subsequence. This is equivalent to a common value in $K$ at every contracting place and to logarithmic tail height. In reduced rational base $P/Q>1$, the local inequality $v_\ell(x)<v_\ell(Q)$ at some prime $\ell\mid Q$ forces nonperiodicity and the full complexity limit, in particular for $x=1$.
 
+For arbitrary algebraic bases, a ratio of local contraction rates excludes repeated factors with moving starts and boundedly many mismatches. Consequently the number of digit changes in the first $N$ digits of every aperiodic greedy expansion above grows faster than $\log N$, and is $\gg N/\log N$ when all contracting places agree.
+
 For every $t\in K^\times$ with $|t|_v\ne 1$ at all archimedean places and every finite alphabet in $\mathcal O_K$, a finite carry graph decides whether there is an exact overlap. Closed carries are integral even when $t$ has denominators. An overlap yields an aperiodic linear-complexity word with one common value in $K$. In the absence of overlap, every aperiodic word of finite lower linear complexity has transcendental sums at all contracting places. A unit-modulus conjugate can force a nonregular overlap language for a bounded integer alphabet. The number-field carry graph and neutral-place construction are proved in the text. Lean~4 verifies the rational carry graph, both rational residue criteria, the finite-tail periodicity and overlap witness statements, and complexity from polynomial state separation.
 \end{abstract}
 
@@ -69,8 +71,12 @@ Let $P > Q \ge 2$ be coprime integers and $\beta = P/Q$. For every rational numb
 
 The valuation hypothesis in Corollary~\ref{cor:rational} cannot simply be dropped as a universal sufficient condition: at $\beta = 5/2$ and $x = 2/3$ ($v_2(2/3) = 1 = v_2(2)$), one has $\frac{5}{2}\cdot\frac{2}{3} - 1 = \frac{2}{3}$, so the greedy expansion is the constant word $1, 1, 1, \dots$ (whereas an individual seed failing the hypothesis at step~$0$ may satisfy it after one shift, e.g.\ $x = 2/7$ in base $5/2$, whose first tail is $5/7$). Likewise, dropping tail determinism in Theorem~\ref{thm:greedy} permits linear-complexity aperiodic expansions even over $\{0,1\}$: at the golden ratio $\beta = \varphi$ ($t = \varphi^{-1}$ satisfies $1 = t + t^2$), the blocks $100$ and $011$ have equal value, so substituting them into an aperiodic linear-complexity binary word gives an aperiodic linear-complexity expansion of $\varphi/2 \in [0,1]$.
 
+Theorem~\ref{thm:mismatch} quantifies the obstruction when the local sums disagree. The logarithmic contraction at places sharing the selected value pays for the errors, while the remaining contracting places determine the exponential growth of a difference of tails. The resulting bound applies to two freely moving factors, without a complexity or determinism assumption. Corollary~\ref{cor:greedy-mismatch} gives a threshold in terms of the Mahler measure and a superlogarithmic count of digit changes.
+
+Luca, Ouaknine and Worrell~\cite{LOW} prove transcendence for every binary Sturmian word in a complex algebraic base of modulus greater than one and characterize linear independence for common slope and different intercepts. Their sparse-error coordinates and the rational-base moving-start argument of Paper~18~\cite{Leen18} motivate the proof below. Our coherence criterion treats every finite number-field alphabet and every word of finite lower linear complexity. For these more general words an exact overlap can give an algebraic sum, as the preceding example illustrates.
+
 For rational $t = Q/P$ and arbitrary integer alphabets $\cA \subset \Z$, exact block collisions characterize completely when aperiodic linear-complexity words can produce algebraic values.
-Theorem~\ref{thm:hyperbolic} extends the carry-graph criterion and the dichotomy to every archimedean-hyperbolic algebraic $t$ with integral digits. Its vertices are algebraic integers in a bounded Minkowski box. Theorem~\ref{thm:neutral} shows that at a neutral archimedean place the full overlap language can require infinitely many states. The Lean~4 correspondence below concerns the rational carry graph and finite-tail results.
+Theorem~\ref{thm:hyperbolic} extends the carry-graph criterion and the dichotomy to every archimedean-hyperbolic algebraic $t$ with integral digits. For bounded integer digits, Akiyama, Thuswaldner and Za\"imi~\cite[Theorem~3]{ATZ} proved regularity of the finite zero representations whenever the base has no conjugate on the unit circle. In the real algebraic base setting, \v{S}\'ima and Savick\'y~\cite[Theorem~3 and (95)]{SS} proved the converse: a unit-modulus conjugate yields a nonregular zero language for some bounded integer alphabet. Reversing words interchanges the two reading orders, and taking letterwise differences converts equal-value pairs to zero representations. Our carry graph gives an explicit box for alphabets in $\mathcal O_K$ and connects its closed paths to the multi-place transcendence dichotomy. Theorem~\ref{thm:neutral} gives a direct construction at a neutral conjugate. The Lean~4 correspondence below concerns the rational carry graph and finite-tail results.
 
 \begin{definition}[Exact overlap]
 Fix coprime integers $P > Q \ge 1$, $t = Q/P$, and a nonempty finite alphabet $\cA \subset \Z$. An \emph{exact overlap} is a pair of distinct words $U, V \in \cA^m$ ($m \ge 1$) such that $[U]_t = [V]_t$, where $[U]_t := \sum_{j=0}^{m-1} U_j t^j$.
@@ -176,7 +182,7 @@ Thus $m - j$ is bounded by a constant $J_0$ independent of $m$. Deleting zero cl
 \]
 expressing $Y_{m,i}$ from $O(1)$ inputs of height $O(q_i)$ and powers $t^{u_{j,i} - u_{m,i}}$ of height at most $A_0 J_0 q_i h(t)$. Therefore $\limsup_i h(Y_{m,i})/q_i \le B$ with $B$ independent of $m$. Fixing $m > A_0/c$, taking $i \to \infty$, and then letting $m \to \infty$ gives $\liminf_n h(X_n)/n = 0$, completing Theorem~\ref{thm:coherence}. \qed
 
-\section{Greedy $\beta$-Expansions, Local Obstructions, and Exact Overlaps}
+\section{Greedy \texorpdfstring{$\beta$}{beta}-Expansions, Local Obstructions, and Exact Overlaps}
 
 \begin{proof}[Proof of Theorem~\ref{thm:greedy} and Corollary~\ref{cor:rational}]
 Suppose $\liminf p_a(n)/n < \infty$ and $a$ is not eventually periodic. By Theorem~\ref{thm:coherence}, $x \in K := \Q(\beta)$ and $h(X_n) = O(\log(n+2))$, hence $h(x_n) = O(\log(n+2))$. Since $a$ is not eventually periodic and each state determines the continuation, all states $x_n$ are pairwise distinct. By the product formula in $K$, distinct $x_i, x_j$ ($1 \le i < j \le M+1$) satisfy $|x_i - x_j| \ge c_1 (M+2)^{-E}$ for fixed $c_1, E > 0$. Taking $M = p_a(n)$, pigeonhole gives $1 \le i < j \le p_a(n)+1$ sharing the same length-$n$ factor, whence $c_1(p_a(n)+2)^{-E} \le |x_i - x_j| = \beta^{-n}|x_{i+n} - x_{j+n}| \le C_R \beta^{-n}$. Thus $p_a(n)$ grows exponentially in $n$ — contradicting $\liminf p_a(n)/n < \infty$. (For arbitrary real algebraic $x$, $x_1 = \{\beta x\} \in [0,1)$ is algebraic and dropping one prefix digit changes $p_d(n)$ by at most $1$.)
@@ -199,6 +205,133 @@ Suppose $\liminf p_a(n)/n < \infty$ and $a$ is not eventually periodic. By Theor
 \begin{remark}[Relation to quantitative rational-base and integer-base bounds]
 For integer bases $b \ge 2$ and for the $(3/2)^n$ steering word, Stephan~\cite{Stephan2026} recently uniformized the Evertse--Ferretti interval theorem over arbitrary sets of weights to prove the quantitative lower bound $p(n) > C n(\log n)^\eta$ infinitely often for every $\eta < 1/2$ (machine-verified in Lean~4), while Bugeaud~\cite{Bugeaud2026} showed that only finitely many powers of $3$ have Sturmian or linear-complexity binary expansions. By contrast, Theorems~\ref{thm:coherence}--\ref{thm:greedy} operate qualitatively across \emph{every} real algebraic base $\beta > 1$ (removing the Pisot/Salem hypothesis $M(\beta) = \beta$), and Theorem~\ref{thm:overlap} characterizes exact overlap redundancy for arbitrary integer alphabets at $t = Q/P$.
 \end{remark}
+
+\section{Moving starts and digit changes}\label{sec:mismatch}
+
+Use absolute values raised to the local degree divided by $[K:\Q]$, so
+$\prod_v|u|_v=1$ for $u\in K^\times$ and $h(u)=\sum_v\log^+|u|_v$.
+Write $F_v=\sum_{j\ge0}a_jt^j$ at each contracting place $|t|_v<1$.
+For $\alpha\in K$ put
+\[
+ C=\sum_{\substack{|t|_v<1\\F_v=\alpha}}\log|t|_v^{-1},
+ \qquad
+ E=\sum_{\substack{|t|_v<1\\F_v\ne\alpha}}\log|t|_v^{-1}.
+\]
+We call a contracting place \emph{coherent} if $F_v=\alpha$.
+
+\begin{theorem}[Algebraic-base moving-start mismatch theorem]\label{thm:mismatch}
+Let $t\in K^\times$, $\alpha\in K$, and let $(a_j)_{j\ge0}$ take values
+in a finite subset of $K$. If $C,E>0$, then for every integer $D\ge0$
+and every $w>E/C$ there are only finitely many pairs $0\le a<b$ with
+\[
+ \#\{0\le j<\lceil wb\rceil:a_{a+j}\ne a_{b+j}\}\le D .
+\]
+\end{theorem}
+\begin{proof}
+Put $X_n=t^{-n}(\alpha-\sum_{j<n}a_jt^j)$ and $U=X_b-X_a$.
+At a contracting place let $T_{n,v}=\sum_{j\ge0}a_{n+j}t^j$.
+These local tails are uniformly bounded, and
+\[
+ U=t^{-b}(1-t^{b-a})(\alpha-F_v)+T_{b,v}-T_{a,v}.
+\]
+At each incoherent contracting place $|U|_v\asymp_v |t|_v^{-b}$ for
+large $b$, uniformly in $a$: $1-t^{b-a}$ is bounded away from zero
+there (use the ordinary modulus before normalization at infinity).
+In particular $U\ne0$. At $|t|_v>1$ the recurrence
+$X_{n+1}=t^{-1}(X_n-a_n)$ gives a uniform bound by a geometric sum.
+At $|t|_v=1$ it gives a uniform bound at finite places and $O_v(b+1)$
+for $|U|_v$ at infinity. Choose a finite set $S$ containing the
+archimedean places and all finite places where $t$ is a nonunit or
+a digit or $\alpha$ is nonintegral. Outside $S$, $|U|_v\le1$.
+
+Suppose infinitely many pairs qualify, pass to $b\to\infty$, and set
+$m=\lceil wb\rceil$. On a subsequence the number of errors and their
+ordered nonzero digit differences $a_{b+j}-a_{a+j}$ are fixed. Pass
+again so each consecutive gap is constant or tends to infinity.
+Group errors across constant gaps. Their polynomial in $t$ is
+$\sum_{i=1}^r k_i t^{j_i}$ after deleting zero groups, where $j_i$ is
+the first exponent of a surviving group, $k_i\in K^\times$ is fixed,
+and $j_{i+1}-j_i\to\infty$. At every coherent place the error is
+\[
+ \left|U-\sum_{i=1}^r k_it^{j_i}\right|_v
+ =|t|_v^m |T_{b+m,v}-T_{a+m,v}|_v\ll_v |t|_v^m.
+\]
+If $r=0$, these estimates give
+$1=\prod_v|U|_v\le\exp(bE-mC+O(\log(b+2)))$, impossible for large $b$.
+
+Otherwise set $z=(U,t^{j_1},\ldots,t^{j_r})$. At each $v\in S$
+use the coordinate forms, replacing the first by
+$Z_0-\sum_i k_iZ_i$ at every coherent contracting place. Each system
+has determinant one. The last $r$ coordinates are $S$-units, so
+\[
+ \prod_{v\in S}\prod_{i=0}^r |L_{v,i}(z)|_v
+ \le \exp\bigl(bE-mC+O(\log(b+2))\bigr).
+\]
+For $H(z)=\prod_v\|z\|_v$, with $\|z\|_v=\max_i|z_i|_v$, we have
+$\|z\|_v=1$ outside $S$, and $\log H(z)=O(b+m)=O(b)$ by the preceding
+local bounds and $j_i<m$. Normalizing projectively by $t^{j_1}$ gives a
+coordinate $1$, so $H(z)\ge |U/t^{j_1}|_v\to\infty$ at any incoherent
+contracting place. The Euclidean-at-infinity height $H_2(z)$ of~\cite{Evertse2002}
+differs from $H(z)$ by a bounded factor, absorbed by shrinking $\epsilon$.
+Thus for some fixed $\epsilon>0$ the last display is $<H_2(z)^{-\epsilon}$
+for all large $b$, satisfying the large-height hypothesis of the number-field
+Subspace Theorem~\cite[Theorem~3.1]{Evertse2002}. Some fixed
+proper $K$-subspace contains infinitely many vectors, giving
+$c_0 U+\sum_i c_i t^{j_i}=0$ with fixed coefficients, not all zero.
+If $c_0\ne0$, this bounds $U$ at an incoherent contracting place,
+where it grows exponentially. If $c_0=0$, divide by $t^{j_i}$ at
+the first nonzero $c_i$. At any contracting place all subsequent
+terms tend to zero by the diverging gaps, forcing $c_i=0$.
+\end{proof}
+
+\begin{corollary}[Greedy expansions]\label{cor:greedy-mismatch}
+Let $\beta>1$ and $x$ be real algebraic, and let $(a_j)$ be the greedy
+digits of $x$ in the convention of Theorem~\ref{thm:greedy}. Suppose
+the word is not eventually periodic. For each fixed $D\ge0$ the
+finiteness conclusion of Theorem~\ref{thm:mismatch} holds whenever
+\[
+ w>[\Q(\beta,x):\Q(\beta)]\,\frac{\log M(\beta)}{\log\beta}-1 .
+\]
+If $E=0$ for $K=\Q(\beta,x)$, $t=\beta^{-1}$ and $\alpha=\beta x$,
+even the longest match with at most $D$ errors at starts $a<b$ has
+length $O_D(\log(b+2))$. In all cases the change count
+$\operatorname{Ch}(N)=\#\{0\le j<N-1:a_j\ne a_{j+1}\}$ satisfies
+$\operatorname{Ch}(N)/\log N\to\infty$.
+When $E=0$ it satisfies $\operatorname{Ch}(N)\gg N/\log(N+2)$.
+\end{corollary}
+\begin{proof}
+The specified real embedding is coherent and contributes
+$\log\beta/[K:\Q]$ to $C$. The height formula for the Mahler measure
+of the primitive minimal polynomial gives
+$C+E=h(\beta)=\log M(\beta)/[\Q(\beta):\Q]$.
+Dividing by the lower bound for $C$ proves the stated sufficient
+threshold when $E>0$.
+
+If $E=0$, the bounded local tails and the noncontracting estimates
+in the proof above give $h(X_n)=O(\log(n+2))$. Distinct starting
+positions have distinct states: equality of states gives equality
+of all later greedy digits and hence eventual periodicity. Thus
+$U\ne0$ and $h(U)\le h(X_a)+h(X_b)+\log 2=O(\log(b+2))$. The
+product formula gives $|U|_v\ge\exp(-h(U))$ at the real place $v$.
+An exact match of length $l$ gives $|U|_v\ll |t|_v^l$ there,
+so $l\ll\log(b+2)$. With at most $D$ errors a match of length $m$
+breaks into at most $D+1$ exact matches with later starts at most
+$b+m$. Hence $m\le D+O_D(\log(b+m+2))=O_D(\log(b+2))$,
+where the final bound follows by considering $m\le b+2$ and $m>b+2$
+separately. This proves finiteness for every $w>0$ in this case.
+
+Fix one admissible $w>0$. Given any integer $D$, compare starts
+$a,a+1$ on $\lceil w(a+1)\rceil$ letters. For all sufficiently large
+$a$ their differences give more than $D$ changes with left index in
+$[a,a+\lceil w(a+1)\rceil)$. Tile consecutive intervals of this form,
+starting beyond the exceptions. Successive endpoints grow by a factor
+at most $w+3$ for large $a$, so at least
+$\log N/\log(w+3)-O_D(1)$ complete intervals end by $N-1$.
+Letting $D$ increase gives the limit. If $E=0$, each constant run
+among the first $N$ digits has length $O(\log(N+2))$, by applying the
+exact match bound to consecutive starts in the run. Counting runs
+gives the stronger estimate.
+\end{proof}
 
 \section{Hyperbolic Algebraic Carry Graphs}
 
@@ -299,6 +432,10 @@ The powered-block decomposition (Lemma~\ref{lem:decomp}), Subspace Theorem vanis
 The number-field carry graph and the neutral-place construction are proved in Theorems~\ref{thm:hyperbolic} and~\ref{thm:neutral}. The Lean carry-graph and overlap statements listed here use rational $t$.
 
 \begin{thebibliography}{9}
+\bibitem{Leen18} D.~Leen, \emph{Exact interval endpoints for fractional parts of $\xi(p/q)^n$, bounded-error near-repetitions, and sparse odd times in $\lceil5Y/2\rceil$}, \href{https://github.com/dleen/math/blob/main/preprints/18-exact-interval-endpoints-near-repetitions/paper.pdf}{Paper 18}, moving-start $D$-mismatch theorem.
+\bibitem{ATZ} S.~Akiyama, J.~M.~Thuswaldner and T.~Za\"imi, \emph{Comments on the height reducing property II}. \href{https://arxiv.org/abs/1403.7480}{arXiv:1403.7480}.
+\bibitem{SS} J.~\v{S}\'ima and P.~Savick\'y, \emph{Quasi-periodic $\beta$-expansions and cut languages}, Theoret.\ Comput.\ Sci.\ \textbf{720} (2018), 1--23. \href{https://doi.org/10.1016/j.tcs.2018.02.028}{doi:10.1016/j.tcs.2018.02.028}.
+\bibitem{LOW} F.~Luca, J.~Ouaknine and J.~Worrell, \emph{Transcendence of Sturmian numbers over an algebraic base}. \href{https://arxiv.org/abs/2308.13657}{arXiv:2308.13657}.
 \bibitem{AB2007Ann} B.~Adamczewski and Y.~Bugeaud, \emph{On the complexity of algebraic numbers I. Expansions in integer bases}, Ann.\ of Math.\ \textbf{165} (2007), 547--565.
 \bibitem{AB2007ETDS} B.~Adamczewski and Y.~Bugeaud, \emph{Dynamics for $\beta$-shifts and Diophantine approximation}, Ergodic Theory Dynam.\ Systems \textbf{27} (2007), 1695--1711.
 \bibitem{Evertse2002} J.-H.~Evertse and H.~P.~Schlickewei, \emph{A quantitative version of the absolute Subspace Theorem}, J.\ Reine Angew.\ Math.\ \textbf{548} (2002), 21--127.

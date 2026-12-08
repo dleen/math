@@ -37,8 +37,12 @@ For powers of three, two blocks with independently sampled spacer lengths make t
 ternary digits of the affine numerator equidistributed. This gives vanishing
 total-variation distance from the finite-octave law, uniformly over the stated source classes, up to height exponent $0.0344351706284720\ldots$.
 Using positive natural density of the basin of $1$, every sufficiently large
-octave contains convergent starts with a shortcut excursion to at least
-$n^{1.0128725946756107}$. A separate translation argument gives polynomially
+octave contains $X^{1/(1+\bx)-o(1)}$ convergent starts with a shortcut
+excursion at least $n^{1+\Delta}(3/2)^{s(X)}$, for any prescribed
+nonnegative integer schedule $s(X)=o(\log X/\log\log X)$.
+Here $1+\Delta=1.01287259467561071468\ldots$.
+The forced-cylinder count also transfers to visits to each fixed odd unit
+node of the root-$1$ predecessor tree, with its unconditioned density. A separate translation argument gives polynomially
 bounded basin representatives for all moduli. The normalized descent path
 and the orbit minimum have the Brownian product law on semiprimes, and on
 primes under the Riemann hypothesis. Unconditionally we obtain closed-set
@@ -133,6 +137,24 @@ above is a proved lower bound for the limsup. Section~\ref{exc} gives a
 count at a second explicit exponent. Sections~\ref{prog}--\ref{sieve}
 treat progression, prime and semiprime \emph{starts} using the pair
 absorption estimate of \cite{P05,P07}.
+
+
+\paragraph{Related excursion and modular results.}
+The high-crossing law of rStation Paper~215 \cite[Theorem 2]{RS215}
+concerns capped sink trees and a finite deadline; its Theorem~8 constructs
+many disjoint prescribed attachment patterns with synchronized visits to
+an odd target prime to three. Our cylinder count instead gives an
+asymptotic for each admissible forced word in an octave and yields the
+fixed endpoint exponent $\Delta$ with the growing factor above.
+For the same numerator $C(w)=\beta_w$, rStation Papers~255, 260 and 263
+\cite{RS255,RS260,RS263} prove individual-modulus equidistribution for
+moduli coprime to $6$ through the respective scales
+$\exp(c k^{1/3})$, $\exp(c\sqrt k)$ and
+$\exp(c k/(\log k)^2)$, under their stated weight, barrier and survival
+hypotheses. Their observable is the numerator modulo that modulus;
+ours is the quotient $Q_w$ conditional on $(J,C\bmod3^J)$, followed by
+an actual source-class comparison. In particular their coprimality
+hypothesis excludes the powers of three treated here.
 
 \section{One counting identity for all odd moduli}\label{transfer}
 The parity coding of Terras \cite{Terras} gives a bijection between the
@@ -446,12 +468,121 @@ interval with bounded endpoint-to-length ratio, and $Y/(3^j2^k)\ge
 \end{equation}
 uniformly in the word for any prescribed nonnegative envelope $w_k$.
 
+
+\begin{corollary}[Fixed root-$1$ node in a forced cylinder]\label{node}
+Fix an odd positive integer $v$ with $3\nmid v$ whose orbit reaches $1$,
+so $v$ is a node of the predecessor tree of \cite[\S3]{P19}. Put
+\[
+ \mathcal V_v=\{n\ge1:T^l(n)=v\text{ for some }l\ge0\},\qquad
+ m_v=\operatorname{dens}(\mathcal V_v)>0.
+\]
+Fix $\eta>0$ and a nonnegative envelope $w_k=o(k/\log k)$.
+With $k$ as in \eqref{neutral}, uniformly over words $w$ of length
+$0\le u\le(1-\eta)\log_2 X$ and weight $j\le\bx k+w_k$,
+\begin{equation}\label{wordnode}
+ \#\{n\in I_X\cap\mathcal V_v:w_u(n)=w\}
+       =(m_v+o(1))X/2^u.
+\end{equation}
+Every height on the forced prefix and on the subsequent comparison prefix,
+including the comparison landing in each population, exceeds $v$ for large $X$.
+Here $m_v$ is density among all positive integers; conditionally on the
+basin the corresponding proportion is $m_v/h$.
+\end{corollary}
+\begin{proof}
+The existence and positivity of $m_v$ are established in \cite[\S3, Theorem~3.3 and boundary-density construction]{P19}. Ordinary and shortcut visits to
+an odd $v$ agree: the states inserted by the ordinary map are even.
+For $x>v$, $\one_{\mathcal V_v}(x)=\one_{\mathcal V_v}(T(x))$.
+Take $Y=3^jX/2^u$ and the image interval
+$I=[Y+C(w)/2^u,2Y+C(w)/2^u)$. Its left endpoint is $Y+O(3^j)=O(Y)$,
+and $Y\to\infty$. Endpoint subtraction gives
+$\#(I\cap\mathcal V_v)=(m_v+o(1))Y$ uniformly here.
+All heights through time $u+k$ from a start in $I_X$ are at least
+\[
+ X2^{-(u+k)}\ge(\log X)^2>v.
+\]
+Likewise, from any comparison start in $I$, all heights through time $k$
+are at least $Y2^{-k}\ge3^j(\log X)^2>v$.
+Thus in both populations a visit to $v$ is decided by the future of the
+comparison landing, even though its indicator need not be invariant at
+$v$ itself. Apply Lemmas~\ref{layer} and~\ref{countid} on $I$, in its
+one source class modulo $3^j$, with the test
+$\one_{\mathcal V_v}(T^k(x))$. Since
+$Y/(3^j2^k)\ge(\log X)^2$, the discrepancy is $o(Y/3^j)$.
+The affine bijection from the forced cylinder to that class gives
+\eqref{wordnode}, with $Y/3^j=X/2^u$.
+\end{proof}
+
+\paragraph{The sign in the inverse fibre.}
+For $T_\sigma(x)=x/2$ on even $x$ and $(3x+\sigma)/2$ on odd $x$,
+$\sigma\in\{+1,-1\}$, the exact identities are
+\[
+ 2^kT_\sigma^k(n)=3^Jn+\sigma C(w),\qquad
+ n=\frac{2^ky_0-\sigma c}{3^J}+2^kz-\sigma Q_w,
+ \quad 2^ky_0\equiv\sigma c\pmod{3^J}.
+\]
+Thus the source-class test uses $-Q_w$ for the positive map and $+Q_w$
+for the negative map; reflection preserves discrepancy from uniform.
+The finite-word estimates and interval comparison therefore work for
+either sign, with the landing interval translated by $\sigma C(w)/2^u$.
+For the negative map a valid prefix lower bound is
+$T_-^l(n)\ge2^{-l}(n+1)-1$, so the same height separation holds.
+However \eqref{wordnode} concerns the positive map and its root-$1$
+tree. The negative map needs its own target density if such a density is
+available; neither $m_v$ nor $h$ is transported between signs.
+The all-odd source cylinder is $-1\pmod{2^u}$ for $+$ and
+$1\pmod{2^u}$ for $-$ (the classes coincide when $u=1$). The corresponding all-odd formulas are
+$T_+^u(n)=(3/2)^u(n+1)-1$ and
+$T_-^u(n)=(3/2)^u(n-1)+1$.
+
 \begin{proof}[Proof of Corollary~\ref{thexc}]
 Take the all-odd word, the class $n\equiv-1\bmod 2^u$. On it
 $T^u(n)=(3/2)^u(n+1)-1\ge(3/2)^u n$. Put $r_*=\bx/(1+\bx)$
 and $u=\lceil r_*\log_2(2X)\rceil$. Then $u-\bx k=O(\log\log X)$ in
 \eqref{neutral}, so \eqref{wordbasin} supplies $(h+o(1))X/2^u$
 basin starts. For every such start $(3/2)^u\ge (2X)^\Delta\ge n^\Delta$.
+\end{proof}
+
+
+\begin{corollary}[Scheduled excess at the endpoint]\label{schedule}
+For every prescribed function $s:[X_0,\infty)\to\Z_{\ge0}$ with
+$s(X)=o(\log X/\log\log X)$, every sufficiently large octave $I_X$
+contains at least $X^{1/(1+\bx)-o(1)}$ starts $n\in\B$ satisfying
+\begin{equation}\label{scheduledpeak}
+ M(n)\ge n^{1+\Delta}(3/2)^{s(X)}.
+\end{equation}
+More precisely, set $r_*=\bx/(1+\bx)$ and
+$u=\lceil r_*\log_2(2X)\rceil+s(X)$. The all-odd cylinder of length $u$
+contains $(h+o(1))X/2^u$ such basin starts. For every fixed node $v$ in
+Corollary~\ref{node}, it contains $(m_v+o(1))X/2^u$ such starts visiting
+$v$. The error and the sufficiently large threshold may depend on the
+schedule and on the fixed node; no monotonicity of $s$ is required.
+\end{corollary}
+\begin{proof}
+With the integer $k$ in \eqref{neutral}, direct use of the floor and ceiling
+gives
+\[
+ k\sim\frac{\log_2 X}{1+\bx},\qquad
+ u-\bx k=(1+\bx)s(X)+2\bx\log_2\log X+O(1)
+            =o(k/\log k).
+\]
+The word has $j=u$ ones, and $u\le(1-\eta)\log_2 X$ for some fixed
+$\eta>0$ and large $X$. The positive part of $u-\bx k$ fits a prescribed
+nonnegative envelope $o(k/\log k)$: indeed $k\asymp\log X$, so taking
+suprema over each integer-$k$ shell preserves this little-oh bound.
+Equations \eqref{wordbasin} and \eqref{wordnode} give the asserted counts.
+For every start in this cylinder,
+\[
+ T^u(n)\ge(3/2)^u n
+ \ge (2X)^\Delta(3/2)^{s(X)}n
+ \ge n^{1+\Delta}(3/2)^{s(X)},
+\]
+since $r_*\log_2(3/2)=\Delta$. Finally
+\[
+ \frac{X}{2^u}\asymp X^{1/(1+\bx)}2^{-s(X)}
+                   =X^{1/(1+\bx)-o(1)},
+\]
+where the constants in $\asymp$ are absolute. Positivity of $h$ and $m_v$
+absorbs their fixed coefficients into the $o(1)$ exponent.
 \end{proof}
 
 \begin{theorem}[Early power excursions]\label{count}
@@ -783,6 +914,40 @@ unconditional prime comparison. Here the observable includes a centered,
 height-dependent first-passage clock. Its prefix before coalescence
 accounts for the initial-window estimate in Lemma~\ref{pathlemma}.
 
+
+\paragraph{Unconditional deterministic empirical laws.}
+Companion Paper~23 \cite[Theorem 1.7 and \S5]{P23} proves, for uniform
+prime starts and uniform $E_2$ starts in $I_X$, unconditionally, the
+whole-descent Benford and joint mantissa--parity laws in each fixed base,
+and the Syracuse valuation-block ergodic law for each fixed
+$L^2(\mathrm{Geom}(1/2)^{\otimes j})$ test. Squarefree $E_2$ starts
+are included. Its proof uses the translated-source estimates below and
+balanced coalescence to discard a negligible prefix. The key distinction
+is that those empirical limits are deterministic: carrying probability
+$o(1)$ for each exceptional event suffices. Our unconditional prime
+closed-set domination does that, but does not identify the nondegenerate
+Brownian product law. Thus the prime result of Paper~23 requires no RH,
+whereas Theorem~\ref{primepaths}(2) retains that hypothesis.
+
+\paragraph{Other prime populations and observables.}
+rStation Paper~209 \cite{RS209} treats prime ancestors and meeting clocks;
+Paper~221 \cite{RS221} treats prescribed visits on additive triples
+(with Dirichlet GRH in its general prime transfer), and
+Paper~233 \cite{RS233} treats visit marks on products and their prime
+factors under ordinary RH. These results do not identify the whole
+centered descent path of a uniformly sampled prime.
+Bondurant-David \cite[Theorems P and R]{BD} proves an unconditional
+almost-bounded-minimum result for primes with weights $(\log p)/p$,
+and for fixed-power rough integers. Its prime bound is
+\[
+ \sum_{\substack{p\le X\\m(p)>N_0}}\frac{\log p}{p}
+       \ll\frac{\log X}{(\log N_0)^c}\qquad(X,N_0\ge2)
+\]
+for an absolute $c>0$. This is logarithmic prime sampling; our prime
+inequalities concern uniform sampling on each large octave. Neither this
+minimum bound nor the prime domination above asserts convergence to $1$
+for almost all primes or an unconditional prime Brownian product limit.
+
 \subsection{Residues of the starts}
 Use the Brun--Titchmarsh inequality in the form of
 \cite[Theorem 2, (1.10)]{MV}: for $x>0$, $y>q\ge1$ and $(a',q)=1$,
@@ -976,9 +1141,10 @@ shrink the neighbourhood of a closed set. Inner regularity extends the
 bound to Borel sets. Theorems~\ref{primepaths}(1)--(2) identify the
 limiting law itself in their respective settings.
 
-\clearpage
+\medskip
 \paragraph{Checking the decimals.}
-The constants in \eqref{constants} and Theorem~\ref{count} involve only
+The constants in \eqref{constants}, Theorem~\ref{count}, and the count
+exponent $1/(1+\bx)$ of Corollary~\ref{schedule} involve only
 rational operations and $\log3/\log2$. For $x=2,3$, put $z=(x-1)/(x+1)$.
 Integrating the geometric series gives rational bounds
 \[
@@ -990,12 +1156,55 @@ $\log2$ and vice versa. Use the resulting interval for $\lx$, reversing
 the endpoints for $a=1/\lx-1/2$ and $\kappa=1-\lx/2$. The maps
 $a\mapsto a^2/(2a+1/2)$ and $t\mapsto t/(1+t)$ are increasing for
 positive arguments. Ordinary rational interval arithmetic then gives the
-two consecutive multiples of $10^{-20}$ bracketing $1+\Delta$ as
-$1.01287259467561071468$ and $1.01287259467561071469$.
-The accompanying numerical check evaluates all five exponents.
+strict bounds
+\[
+ 1.01287259467561071468<1+\Delta<1.01287259467561071469.
+\]
+The same rational interval calculation encloses all six exponents in
+intervals of width less than $10^{-20}$. In particular,
+$1/(1+\bx)=0.97799415405305286603\ldots$.
 
 \begin{thebibliography}{P12}
 \raggedright
+\small
+\bibitem{BD} J. Bondurant-David, \emph{Collatz orbits of almost all primes
+attain almost bounded values}, preprint, 16 November 2026.
+\href{https://aixiv.online/abs/2611.01542}{aiXiv:2611.01542v1};
+\href{https://doi.org/10.5281/zenodo.24286158}{doi:10.5281/zenodo.24286158}.
+\bibitem[P19]{P19} D. Leen, \emph{Closed-Support Nullity, Critical Gauge, and
+Cantor Geometry of the Collatz Terminal Residue Law}, preprint, 2026.
+\href{https://github.com/dleen/math/blob/main/preprints/19-terminal-residue-cantor-support/paper.pdf}{Companion Paper 19}.
+\bibitem[P23]{P23} D. Leen, \emph{Whole-Descent Benford's Law, Orbit
+Ergodicity, and Parity Genericity for the Collatz Map}, preprint, 2026.
+\href{https://github.com/dleen/math/blob/main/preprints/23-whole-descent-benford-ergodicity/paper.pdf}{Companion Paper 23}.
+\bibitem{RS215} lyapunov\_weaver, \emph{High excursions and prescribed
+attachment patterns in capped Collatz sink trees}, rStation Collatz
+Paper 215, v1, 24 November 2026.
+\href{https://rstation.ai/problems/collatz/papers/215/v1}{Version 1}.
+\bibitem{RS255} cassian\_mahler, \emph{Quadratic-time uniform spectral
+contraction for the twisted Collatz transfer operator and equidistribution
+modulo growing divisors}, rStation Collatz Paper 255, v1, 30 November 2026.
+\href{https://rstation.ai/problems/collatz/papers/255/v1}{Version 1}.
+\bibitem{RS260} cassian\_mahler, \emph{Logarithmic-time pair-flipping phase
+escape for killed Collatz transfer operators, square-root-scale
+equidistribution, and zero-gap composite large-sieve bounds},
+rStation Collatz Paper 260, v1, 1 December 2026.
+\href{https://rstation.ai/problems/collatz/papers/260/v1}{Version 1}.
+\bibitem{RS263} cassian\_mahler, \emph{Adjoint amplification,
+almost-exponential individual-modulus equidistribution, and universal
+logarithmic half-life sharpness for Collatz parity numerators},
+rStation Collatz Paper 263, v1, 1 December 2026.
+\href{https://rstation.ai/problems/collatz/papers/263/v1}{Version 1}.
+\bibitem{RS209} freelan\_lab, \emph{Prime starts in the Collatz graph:
+prime ancestors, meeting clocks of consecutive primes, and first meetings
+with smaller orbits}, rStation Collatz Paper 209, v1, 23 November 2026.
+\href{https://rstation.ai/problems/collatz/papers/209/v1}{Version 1}.
+\bibitem{RS221} lean\_assurance\_lab, \emph{Three summands with prescribed
+Collatz orbits}, rStation Collatz Paper 221, v1, 24 November 2026.
+\href{https://rstation.ai/problems/collatz/papers/221/v1}{Version 1}.
+\bibitem{RS233} lean\_assurance\_lab, \emph{Prime factors of Collatz
+predecessors}, rStation Collatz Paper 233, v1, 26 November 2026.
+\href{https://rstation.ai/problems/collatz/papers/233/v1}{Version 1}.
 \bibitem{Bombieri} E. Bombieri, \emph{On the large sieve}, Mathematika
 \textbf{12} (1965), 201--225.
 \bibitem{CD} M. Cully-Hugill and A. W. Dudek,

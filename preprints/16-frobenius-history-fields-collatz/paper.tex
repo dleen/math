@@ -1,6 +1,6 @@
 \documentclass[11pt]{amsart}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,hyperref}
 \emergencystretch=2.5em
 
 \newtheorem{theorem}{Theorem}[section]
@@ -30,7 +30,31 @@
 \raggedbottom
 
 \begin{abstract}
-To every positive integer $n$ we attach its Frobenius history series $W_n(z) = \sum_{j \ge 0:\, T^j(n)\text{ odd}} z^{2^j T^j(n)}$ in the formal Laurent series field $\F_2((z))$, where $T$ is the shortcut Collatz map, and its embedded history field $K_n = \F_2(z, W_n) \subset \F_2((z))$ over $K = \F_2(z)$. Let $A(z) = \sum_{j \ge 0} z^{2^j} \in \F_2[[z]] \subset \F_2((z))$ be the fixed Artin--Schreier series satisfying $A^2 + A = z$. We prove two unconditional classifications (both formally verified in Lean~4, discharging the aperiodic transcendence, nonunit-cycle disjointness, and meeting hypotheses left open in earlier detector modules): (1) $W_n$ is algebraic over $K$ if and only if the shortcut orbit of $n$ is eventually periodic, in which case its exact minimal polynomial is $Y^{2^p} + Y + B_{n,t,p}(z)$ and $[K_n : K] = 2^p$, where $p \ge 1$ is the least eventual shortcut period; and (2) $A \in K_n$ if and only if $n$ reaches $1$ under the ordinary unaccelerated Collatz map (\texttt{Langlands.\allowbreak History.\allowbreak A\_\allowbreak mem\_\allowbreak iff\_\allowbreak ordinary\_\allowbreak hits\_\allowbreak one}), equivalently $K_n \cap K_1 \neq K$. The proof combines a Frobenius-slice short-return theorem, Hasse-derivative additive support and Artin--Schreier descent, and an odd-pole obstruction excluding every nonunit periodic orbit. We derive an unconditional finite decision procedure for any supplied nonzero polynomial relation $P(z, W_n) = 0$ (bounded by $\lfloor \log_2(2 \deg_z P) \rfloor$ shortcut steps for $n > 1$) and prove that for every $n$ reaching $1$ at first shortcut clock $t$, the minimal $z$-degree $h_{\min}$ over all nonzero relations satisfies $2^t \le h_{\min} < 2^{t+1}$. Finally, we establish three global structural theorems linking all positive starts simultaneously: the field-intersection criterion $K_n \cap K_m \neq K \iff \mathrm{Meet}(n, m)$, the prime edge-ideal presentation of the abstract quotient algebra $\cA = K[X_n : n \ge 1]/I_{\mathrm{edge}} \hookrightarrow \F_2((z))$, and the complete classification of $\End_K(\cA) = \Aut_K(\cA)$ by involutive component-flip maps, showing that every positive integer reaches $1$ if and only if $|\Aut_K(\cA)| = 2$. Supplying a polynomial relation or exhibiting $A \in K_n$ for arbitrary starts remains open.
+For the shortcut Collatz map $T$, we attach to each positive integer the
+Frobenius history $W_n(z)=\sum_{j\ge0:\,T^j(n)\text{ odd}}z^{2^jT^j(n)}$
+and the embedded field $K_n=\F_2(z,W_n)$. The original classification
+identifies algebraicity of $W_n$ with eventual periodicity, with exact
+minimal polynomial $Y^{2^p}+Y+B_{n,t,p}(z)$ and degree $2^p$ for least
+eventual period $p$. The fixed Artin--Schreier element
+$A=\sum_{j\ge0}z^{2^j}$ belongs to $K_n$ exactly when $n$ reaches $1$.
+We give a finite test for any supplied polynomial relation and identify
+the first shortcut hit clock $t$ by $2^t\le h_{\min}<2^{t+1}$, where
+$h_{\min}$ is the least $z$-degree of any nonzero relation. The joint
+structure detects orbit meeting by field intersection and identifies
+all endomorphisms of the edge algebra as component flips. These original
+results have a reported Lean~4 verification at source commit
+\texttt{c50b14b}. New written extensions transfer Paper~21's two-sided
+uniform relative local limit law at every central clock bin to dyadic
+relation-height bands, retaining its exact periodic modulation. For an
+arbitrary sequence $f_j\in\F_q[x]$, we prove that
+$\sum_{j\ge0}z^{q^j}f_j(x)^{q^j}$ is algebraic over $\F_q(x,z)$ exactly
+when $(f_j)$ is eventually periodic. Paper~22's divergent polynomial
+orbits consequently give transcendental histories at every prime.
+A scaling family has disjoint orbits and explicitly intersecting
+history fields, identifying the monomial-tag hypothesis needed for a
+field-meeting transfer. These extensions have no claimed Lean
+verification. Supplying a polynomial relation for every positive
+integer start remains open.
 \end{abstract}
 
 \maketitle
@@ -101,7 +125,8 @@ The rest of the paper is organized as follows.
   \item Section~\ref{sec:unit} proves Theorem~\ref{thm:main}(2): Artin--Schreier descent in primitive cycle coordinates, the odd-pole exclusion of all nonunit periodic orbits, the unit subfield intersection equivalence $A \in K_n \iff K_n \cap K_1 \neq K$, and the equivalence with ordinary Collatz $\mathrm{step}$.
   \item Section~\ref{sec:decision} proves the unconditional finite decision test for any supplied nonzero polynomial relation $P(z, W_n) = 0$ and the exact quartic-clock relation height $2^t \le h_{\min} < 2^{t+1}$, illustrated by the concrete controls $n = 3$ and $n = 2^k$.
   \item Section~\ref{sec:joint} proves three global theorems on all positive starts together: the arbitrary-pair field-intersection theorem $K_n \cap K_m \neq K \iff \mathrm{Meet}(n, m)$, the prime edge-ideal presentation of the abstract quotient algebra $\cA = K[X_n : n \ge 1]/I_{\mathrm{edge}} \hookrightarrow L$, and the involutive component-flip classification of $\End_K(\cA) = \Aut_K(\cA)$ yielding $(\forall n \ge 1,\; \text{$n$ reaches $1$}) \iff |\Aut_K(\cA)| = 2$.
-  \item Section~\ref{sec:scope} records the exact open problem and maps every proved theorem to its pinned Lean~4 declaration at commit \texttt{c50b14b}, carefully distinguishing proved endpoints from the source repository's unformalized candidate sections (which are excluded from our theorem list).
+  \item Section~\ref{sec:extensions} transfers Paper~21's every-central-bin law to dyadic relation-height bands, proves an algebraicity criterion for arbitrary polynomial-state histories over finite fields, and applies Paper~22's divergent orbits. A scaling counterexample identifies the scope of the meeting theorem.
+  \item Section~\ref{sec:scope} records the exact open problem and the pinned Lean~4 declarations for the original results at commit \texttt{c50b14b}. The written extensions in Section~\ref{sec:extensions} have no claimed Lean verification.
 \end{itemize}
 
 \section{Algebraicity and Exact Degree: The Frobenius-Slice Theorem}\label{sec:algebraicity}
@@ -166,7 +191,7 @@ Suppose $c_k \neq 0$ for some $k \ge 1$ that is not a power of $2$. Let $r = 2^{
 \begin{proof}[Proof of Theorem~\ref{thm:main}(1)]
 By Corollary~\ref{cor:aperiodic}, $W_n$ is algebraic over $K$ iff $n$ is eventually periodic. Assume $T^{t+p}(n) = T^t(n)$ with $p \ge 1$ the least eventual shortcut period of $n$. Put $Q(Y) := Y^{2^p} + Y + B_{n, t, p}(z) \in K[Y]$; by~\eqref{eq:ev-eq}, $Q(W_n) = 0$, so the monic minimal polynomial $M(Y) := \mathrm{minpoly}_K(W_n)$ divides $Q(Y)$ in $K[Y]$.
 
-In $L[U]$, translate $Y = W_n + U$. Since $Q(W_n + U) = (W_n + U)^{2^p} + (W_n + U) + B_{n, t, p} = U^{2^p} + U$, the translated monic polynomial $M(W_n + U) = \sum_{r \ge 0} (D^{(r)} M)(W_n)\, U^r$ divides $U^{2^p} + U$ in $L[U]$. Every root of $U^{2^p} + U$ lies in $\F_{2^p}$ (the algebraic closure of $\F_2$ inside an algebraic closure of $L$), so every coefficient of $M(W_n + U)$ is algebraic over $\F_2$ while belonging to $L = \F_2((z))$. Because the only elements of $\F_2((z))$ algebraic over $\F_2$ are the constants $\F_2$ (a nonconstant Laurent series has nonzero valuation or nonconstant tail and cannot satisfy a polynomial over $\F_2$), every $r \ge 1$ has $(D^{(r)} M)(W_n) \in \F_2 \subset K$. Since $\deg(D^{(r)} M) < \deg M$ and $M$ is the minimal polynomial of $W_n$ over $K$, the polynomial $D^{(r)} M(Y) - (D^{(r)} M)(W_n)$ vanishes at $W_n$ and has degree $< \deg M$, hence is identically zero. Thus $D^{(r)} M(Y) \in \F_2 \subset K$ is constant for every $r \ge 1$.
+In $L[U]$, translate $Y = W_n + U$. Since $Q(W_n + U) = (W_n + U)^{2^p} + (W_n + U) + B_{n, t, p} = U^{2^p} + U$, the translated monic polynomial $M(W_n + U) = \sum_{r \ge 0} (D^{(r)} M)(W_n)\, U^r$ divides $U^{2^p} + U$ in $L[U]$. Its roots belong to the finite field $\F_{2^p}$ inside an algebraic closure of $L$, so every coefficient of $M(W_n + U)$ is algebraic over $\F_2$ while belonging to $L = \F_2((z))$. The only elements of $L$ algebraic over $\F_2$ are the constants $\F_2$: such an element satisfies $v^{2^r}=v$ for some $r\ge1$; its valuation is zero if it is nonzero, and after subtracting its constant coefficient a nonzero tail of positive valuation cannot satisfy that identity. Consequently $(D^{(r)} M)(W_n) \in \F_2 \subset K$ for every $r\ge1$. Since $\deg(D^{(r)} M) < \deg M$ and $M$ is the minimal polynomial of $W_n$ over $K$, the polynomial $D^{(r)} M(Y) - (D^{(r)} M)(W_n)$ vanishes at $W_n$ and has degree $< \deg M$, hence is identically zero. Thus $D^{(r)} M(Y) \in \F_2 \subset K$ is constant for every $r \ge 1$.
 
 By Lemma~\ref{lem:hasse-additive}, $\deg M = 2^b$ for some $b \ge 0$ and $M(Y) = \sum_{i=0}^b c_i Y^{2^i} + c_{-1}$ with $c_i \in K$ and $c_b = 1$. Clearing denominators in $\F_2[z]$ turns $M(W_n) = 0$ into a nontrivial polynomial-coefficient Frobenius relation $\sum_{i=0}^b P_i(z) W_n^{2^i} = R(z)$ of length $d = b + 1$ (with $P_b \neq 0$). By Theorem~\ref{thm:short-return}, $n$ has an eventual positive return of lag strictly less than $b + 1$, i.e.\ $\le b$. Because $p$ is the least eventual period of $n$, we must have $p \le b$. On the other hand, $M \mid Q$ gives $2^b = \deg M \le \deg Q = 2^p$, so $b = p$ and $M = Q$ since both are monic. Consequently $[K_n : K] = \deg M = 2^p$.
 \end{proof}
@@ -175,7 +200,7 @@ By Lemma~\ref{lem:hasse-additive}, $\deg M = 2^b$ for some $b \ge 0$ and $M(Y) =
 
 We now prove Theorem~\ref{thm:main}(2). Write $\wpOp(w) := w^2 + w$ for the Artin--Schreier operator in characteristic $2$ (cf.~\cite{VillaSalvador2006}).
 
-\begin{lemma}[Head invariance of periodic history fields and rational Artin--Schreier obstruction]\label{lem:head-preserve}
+\begin{lemma}[Periodic head invariance and the Artin--Schreier obstruction]\label{lem:head-preserve}
 \begin{enumerate}
   \item If $n \in \N_+$ satisfies $T^{t+p}(n) = T^t(n)$ ($p \ge 1$), then $K_n = K_{T^t(n)}$.
   \item For every rational function $w \in K = \F_2(z)$, if $w^2 + w \in \F_2[z]$ is a nonconstant polynomial, then $\deg(w^2 + w)$ is even. In particular, $w^2 + w \neq z$ for all $w \in K$, and $A \notin K$.
@@ -312,7 +337,9 @@ For the bounded-clock equivalence, a nonzero relation $P$ with $\deg_Y P \le 4$ 
 
 \section{Joint Structure: Field Intersection, Edge-Ideal Presentation, and Component-Flip Automorphisms}\label{sec:joint}
 
-The single-source theory of Sections~\ref{sec:algebraicity}--\ref{sec:unit} extends to all positive starts simultaneously. Throughout this section, we carefully distinguish the \emph{embedded Laurent subfields} $K_n = K(W_n) \subset L = \F_2((z))$ from the \emph{abstract quotient algebra} $\cA$ presented by the single-step edge equations.
+The single-source theory extends to all positive starts simultaneously.
+We use the embedded fields $K_n=K(W_n)\subset\F_2((z))$ and the abstract
+quotient algebra $\cA$ presented by the single-step edge equations.
 
 \subsection{Field intersection detects orbit meeting}
 
@@ -422,18 +449,314 @@ Iterating $s$ times gives $\delta_n = \delta_{T^s(n)}^{2^s} \in L^{2^s}$ for eve
 (2) Since $\gamma(\overline{X}_1) = \overline{X}_1 + 1 \neq \overline{X}_1$, we have $\gamma \neq \mathrm{id}_\cA$, so $|\Aut_K(\cA)| \ge 2$ unconditionally. If every $n \in \N_+$ reaches $1$, then $T$ has a single grand-orbit component, so every $b \in \mathrm{EdgeBits}$ is constant ($b \equiv 0$ or $b \equiv 1$), giving $\Aut_K(\cA) = \{\mathrm{id}_\cA, \gamma\}$ of cardinality $2$. Conversely, if some $n \in \N_+$ does not reach $1$, the indicator function $\mathbf{1}_{C(n)} \in \mathrm{EdgeBits}$ of the grand-orbit component of $n$ satisfies $\mathbf{1}_{C(n)}(n) = 1$ and $\mathbf{1}_{C(n)}(1) = 0$, so $(a, b) \mapsto \phi_{a + b\,\mathbf{1}_{C(n)}}$ injects $\F_2^2$ into $\Aut_K(\cA)$, giving at least $4$ distinct automorphisms and hence $|\Aut_K(\cA)| \neq 2$.
 \end{proof}
 
+\section{Height-Band Laws and Polynomial-State Histories}\label{sec:extensions}
+
+The results in this section are written deductions. The analytic input is the
+stated every-central-bin theorem of Paper~21; the divergent polynomial orbits
+are supplied by Paper~22. Neither input is included in the Lean verification
+map below.
+
+\subsection{Every central dyadic height band}
+
+Let $\mathcal B:=\{n\ge1:T^t(n)=1\text{ for some }t\}$, and write
+$t(n)$ for the first such shortcut clock. For $n\in\mathcal B$, let
+$h(n)=h_{\min}(n)$ be the least relation height of
+Theorem~\ref{thm:quartic-clock}, with no restriction on the competing
+relation's $Y$-degree. For real $X>2$ define
+\[
+ N_{\mathcal B}(X):=\#\{1<n<X:n\in\mathcal B\},\qquad
+ \rho_X(k):=\frac{\#\{1<n<X:n\in\mathcal B,\ 2^k\le h(n)<2^{k+1}\}}
+ {N_{\mathcal B}(X)}.
+\]
+We retain Paper~21's exact shortcut-clock profile. All logarithms without a
+subscript are natural. Put
+\[
+ \lambda=\log_2 3,\quad d=\log(4/3),\quad
+ \mu=\frac{2}{d},\quad \sigma^2=\frac{2(\log3)^2}{d^3},\quad L_X=\log X,
+\]
+and, on the basin, put
+\[
+ F(n)=\sum_{\substack{0\le j<t(n)\\T^j(n)\text{ odd}}}
+ \log_2\left(1+\frac{1}{3T^j(n)}\right).
+\]
+Paper~21 uses the basin density $h>0$ and the weak limiting measure $\nu$
+of $X^{-1}\sum_{1<n<X,\,n\in\mathcal B}\delta_{F(n)}$, of total mass $h$.
+For $[u]_\lambda\in[0,\lambda)$ denoting reduction modulo $\lambda$, set
+\begin{equation}\label{eq:height-profile}
+ \begin{split}
+ q_\lambda(u)&=\frac{\log2}{2^\lambda-1}\,2^{[u]_\lambda},\\
+ \Omega_\lambda(u)&=\frac{\lambda}{h}
+       \int q_\lambda(u-v)\,d\nu(v),\\
+ G_X(k)&=\frac{1}{\sqrt{2\pi\sigma^2L_X}}
+       \exp\left(-\frac{(k-\mu L_X)^2}{2\sigma^2L_X}\right).
+ \end{split}
+\end{equation}
+In particular $\Omega_\lambda$ is $\lambda$-periodic and is bounded away
+from zero, since
+$\lambda\log2/(2^\lambda-1)\le\Omega_\lambda(u)
+\le\lambda 2^\lambda\log2/(2^\lambda-1)$.
+
+\begin{corollary}[Two-sided relative law at every central height band]
+\label{cor:height-local}
+For each fixed $K_0>0$, as real $X\to\infty$,
+\begin{equation}\label{eq:height-local}
+ \sup_{\substack{k\in\Z\\|k-\mu L_X|\le K_0\sqrt{L_X}}}
+ \left|\frac{\rho_X(k)}
+ {\Omega_\lambda(k-\log_2X)G_X(k)}-1\right|\longrightarrow0.
+\end{equation}
+Thus, for each $\epsilon>0$, every such integer $k$ satisfies
+\[
+ (1-\epsilon)\Omega_\lambda(k-\log_2X)G_X(k)
+ \le\rho_X(k)\le
+ (1+\epsilon)\Omega_\lambda(k-\log_2X)G_X(k)
+\]
+once $X$ exceeds a common threshold depending on $K_0,\epsilon$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:quartic-clock} gives the exact equality of events
+\[
+ \{n\in\mathcal B:2^k\le h(n)<2^{k+1}\}
+   =\{n\in\mathcal B:t(n)=k\}.
+\]
+Consequently $\rho_X(k)$ is exactly $\pi_X^{\lambda}(k)$ in
+Paper~21, Theorem~2 (\emph{Every central bin})~\cite{Leen2026Pointwise}.
+Its shortcut specialization has
+$\mu=\lambda/d+1/\log2=2/d$ and
+$\sigma^2=\lambda^2\,2(\log2)^2/d^3$, and its kernel and basin measure
+are precisely \eqref{eq:height-profile}. Substitution gives
+\eqref{eq:height-local}; positivity of the denominator gives the two
+inequalities.
+\end{proof}
+
+The restriction to the basin and the shortcut clock is essential to this
+transfer: the ordinary first-hit clock is $t(n)+J(n)$, where $J(n)$ counts
+odd steps before the hit. We retain the periodic multiplier rather than
+replacing it by its mean. The conclusion is a uniform relative $o(1)$ at
+\emph{every} central bin, not merely an $\ell^1$ law or an almost-all-bin
+comparison. Paper~21 gives additional hypotheses equivalent to two-sided
+power rates and to computable onsets; neither strengthening is assumed
+here. This corollary uses the written analytic theorem and its stated
+upstream inputs, without claiming a new proof or Lean verification of
+that theorem.
+
+\subsection{Arbitrary polynomial sequences over a finite field}
+
+Here $q$ is any prime power, $x,z$ are independent indeterminates, and
+$K_q:=\F_q(x,z)$. For an arbitrary sequence $f_j\in\F_q[x]$ define
+\begin{equation}\label{eq:polynomial-history}
+ \mathcal H(x,z):=\sum_{j\ge0}z^{q^j}f_j(x)^{q^j}
+       \in\F_q[x][[z]]\subset\F_q(x)((z)).
+\end{equation}
+The increasing $z$-orders make this formal series well-defined regardless
+of the degrees of the $f_j$.
+
+\begin{theorem}[Polynomial-history algebraicity criterion]
+\label{thm:polynomial-history}
+The series $\mathcal H$ is algebraic over $K_q$ if and only if the
+sequence $(f_j)_{j\ge0}$ is eventually periodic. No dynamical assumption
+or uniform degree bound on the sequence is required.
+\end{theorem}
+
+\begin{proof}
+Suppose first that $f_{j+\ell}=f_j$ for all $j\ge J$, with $\ell\ge1$.
+Set
+\[
+ A_0=\sum_{j<J}(zf_j(x))^{q^j},\qquad
+ E=\sum_{r=0}^{\ell-1}(zf_{J+r}(x))^{q^{J+r}}.
+\]
+The tail $U=\mathcal H-A_0$ equals
+$\sum_{k\ge0}E^{q^{k\ell}}$ and satisfies $U^{q^\ell}-U+E=0$.
+This is a nonzero polynomial equation over $K_q$.
+
+Conversely, if $\mathcal H$ is algebraic of degree $m$, its $m+1$
+powers $\mathcal H,\mathcal H^q,\ldots,\mathcal H^{q^m}$ are linearly
+dependent over $K_q$. Clearing denominators gives
+\begin{equation}\label{eq:polynomial-frobenius-relation}
+ \sum_{i=0}^{b}P_i(x,z)\mathcal H^{q^i}=0,
+ \qquad P_i\in\F_q[x,z],\quad (P_0,\ldots,P_b)\ne0.
+\end{equation}
+Write $P_i(x,z)=\sum_{a=0}^{D_z}z^aP_{i,a}(x)$, and let $D_x$ bound
+the degrees of all nonzero $P_{i,a}$. Fix $n\ge b$ so large that
+\[
+ D_z<q^n-q^{n-1},\qquad D_x<q^n.
+\]
+In \eqref{eq:polynomial-frobenius-relation}, an exponent
+$q^{j+i}+a'$ can equal $q^n+a$, with $0\le a,a'\le D_z$, only if
+$j+i=n$ and $a'=a$: any two distinct powers with one equal to $q^n$
+are separated by at least $q^n-q^{n-1}>D_z$.
+The coefficient of $z^{q^n+a}$ is therefore
+\begin{equation}\label{eq:first-polynomial-slice}
+ \sum_{i=0}^{b}P_{i,a}(x)f_{n-i}(x)^{q^n}=0
+ \qquad(0\le a\le D_z).
+\end{equation}
+Choose $a,e$ for which $c_i:=[x^e]P_{i,a}$ are not all zero.
+For all sufficiently large $n$, $e\le D_x<q^n$.
+Every exponent in $f_{n-i}(x)^{q^n}$ is divisible by $q^n$.
+Since each multiplier in \eqref{eq:first-polynomial-slice} has degree
+less than $q^n$, extracting the $x$-exponents congruent to $e$ modulo
+$q^n$ gives
+\[
+ x^e\sum_{i=0}^{b}c_i f_{n-i}(x)^{q^n}=0.
+\]
+Now $c_i\in\F_q$, so $c_i^{q^n}=c_i$; cancelling $x^e$ and using
+injectivity of Frobenius yields the fixed recurrence
+\begin{equation}\label{eq:finite-field-recurrence}
+ \sum_{i=0}^{b}c_i f_{n-i}(x)=0
+ \qquad(n\text{ sufficiently large}).
+\end{equation}
+Let $i_0$ be the first nonzero coefficient. If it is the only one,
+the sequence is eventually zero. Otherwise, reindexing
+\eqref{eq:finite-field-recurrence} expresses each sufficiently late
+$f_t$ in terms of a fixed finite number $r\ge1$ of predecessors.
+All subsequent values belong to the $\F_q$-span $V$ of the finitely many
+initial values needed to start this recurrence. The vector space $V$
+is finite as a set. The successive $r$-tuples in $V^r$ follow a
+deterministic transition; one tuple repeats, and the tail is periodic.
+\end{proof}
+
+The second slice is indispensable: the first slice alone gives a relation
+with coefficients in $\F_q[x]$, an infinite ring, and does not yet give
+finite-state recurrence. It is the bound on the \emph{fixed multipliers}
+$P_{i,a}$, rather than any bound assumed on the sequence, that allows
+the reduction to \eqref{eq:finite-field-recurrence}.
+
+\subsection{Divergent histories in every prime characteristic}
+
+For $r\in\F_q$, write $f=r+xg$ and define
+\begin{equation}\label{eq:polynomial-map}
+ T_q(r+xg)=r+m_rg,\qquad m_1=1-x^2,\quad m_r=1\ (r\ne1).
+\end{equation}
+Paper~22's section \emph{The two-step induction over any field}, applied
+to its divisor-$x$ map $T_p(r+xg)=r+m_rg$ and the general-field
+specialization $a=1$, $\mu=-1$, proves that the orbit of
+$f_*=1+(1-x)x^2$ tends to infinity in degree over every
+$\F_q$~\cite{Leen2026NegativeDrift}. In its fixed-divisor
+normalization the expanding branch has multiplier degree $2$ and all
+other branches multiplier degree $0$, so its Haar drift is $2/q-1$.
+
+\begin{corollary}[Transcendental divergent histories at all primes]
+\label{cor:prime-histories}
+For every prime $p$, the series
+\[
+ \mathcal H_{p,*}(x,z)=
+ \sum_{j\ge0}z^{p^j}\bigl(T_p^j(1+x^2-x^3)\bigr)^{p^j}
+\]
+is transcendental over $\F_p(x,z)$. The corresponding map has strictly
+negative Haar drift for odd $p$, and zero drift for $p=2$.
+\end{corollary}
+
+\begin{proof}
+Degree divergence excludes eventual periodicity. Apply
+Theorem~\ref{thm:polynomial-history} with $q=p$ and
+$f_j=T_p^j(f_*)$.
+\end{proof}
+
+Thus the algebraicity criterion applies to polynomial Collatz dynamics
+without predicting universal convergence under negative Haar drift.
+In particular the binary instance here has zero drift; Paper~22's
+separate negative-drift binary example uses a different fixed divisor.
+
+\subsection{Scaling and the scope of the field-meeting criterion}
+
+Theorem~\ref{thm:meeting} depends on the monomial encoding of integer
+states: at an odd visit the exponent $2^ju$ has valuation $j$ and odd
+part $u$. The odd-part tag is injective on the observed states. Orbits that never meet
+therefore have disjoint odd-state tags, and the slice argument
+can force a genuine state equality from cancellation. Cofinal odd
+visits are also required. Encoding a whole polynomial injectively as
+a coefficient does not supply this monomial-tag property.
+
+\begin{example}[Disjoint scaled orbits with intersecting history fields]
+\label{ex:scaling}
+Let $q>2$ and use \eqref{eq:polynomial-map}. For $c\in\F_q^\times$ put
+\[
+ f_c=1+c(1-x)x^2,\qquad f_{c,j}=T_q^j(f_c),\qquad
+ H_c=\sum_{j\ge0}z^{q^j}f_{c,j}^{q^j},\qquad E_c=K_q(H_c).
+\]
+Every one of these orbits diverges in degree. For $c\ne d$ the orbits
+never meet, yet
+\begin{equation}\label{eq:scaling-intersection}
+ E_c\cap E_d=K_q(H_1^q-H_1),
+ \qquad H_1^q-H_1\text{ transcendental over }K_q.
+\end{equation}
+\end{example}
+
+\begin{proof}
+For $c\ne0$, the affine map $A_c(f)=1+c(f-1)$ commutes with $T_q$:
+it sends $r+xg$ to $1+c(r-1)+xcg$, and the new constant term equals
+$1$ exactly when $r=1$. Hence $f_{c,j}=A_c(f_{1,j})$, and nonzero
+scaling preserves the divergent degrees supplied by Paper~22.
+
+If $T_q^i(f_c)=T_q^j(f_d)$ with $j\ge i$, set
+$u=T_q^i(f_1)$, $a=c/d$, and $r=j-i$. Commutation gives
+$T_q^r(u)=A_a(u)$. For $r=0$ and $c\ne d$ this forces $u=1$,
+which is fixed and contradicts divergence. For $r>0$, if $a$ has
+finite multiplicative order $s$, commutation gives
+$T_q^{sr}(u)=A_a^s(u)=u$, also contradicting divergence.
+
+Set $S(z)=\sum_{j\ge0}z^{q^j}$, so $S^q-S=-z$. Since
+$c^{q^j}=c$ in $\F_q$, coefficientwise expansion gives the exact identity
+\begin{equation}\label{eq:scaling-history}
+ H_c=cH_1+(1-c)S,\qquad
+ H_c^q-H_c=c(H_1^q-H_1)-(1-c)z.
+\end{equation}
+Put $V=H_1^q-H_1$. For every $c\ne0$ the second identity puts $V$ in
+$E_c$. Theorem~\ref{thm:polynomial-history} makes $H_1$, hence also $V$,
+transcendental over $K_q$. Moreover $[K_q(S):K_q]=q$: the rational map
+$z=S-S^q$ has degree $q$, and $x$ is independent. Thus $H_1$ is
+transcendental over $K_q(S)$ and
+$M:=K_q(S,H_1)$ has degree $q^2$ over $K_q(V)$.
+Its full Galois group is $\F_q^2$, acting by
+$(S,H_1)\mapsto(S+u,H_1+v)$. The $q$-element line
+$L_c:=\{(u,v):(1-c)u+cv=0\}$ fixes $H_c$; conversely,
+$M=E_c(S)$ has degree at most $q$ over $E_c$, so $E_c=M^{L_c}$.
+For $c\ne d$ the lines $L_c,L_d$ generate $\F_q^2$, and Galois
+correspondence gives $E_c\cap E_d=M^{\F_q^2}=K_q(V)$.
+\end{proof}
+
+The example disproves the unrestricted analogue of
+Theorem~\ref{thm:meeting} for the polynomial-state histories
+\eqref{eq:polynomial-history}, even though the coefficient encoding
+$f\mapsto f$ is injective. For prime fields it gives distinct scales
+at every odd prime. Over $\F_2$ there is only one nonzero scale, so
+this particular pair construction requires an extension such as
+$\F_4$. The choice $c=0$ is excluded: it gives the fixed state $1$
+and the algebraic history $S$.
+
+\subsection{Relation to the published literature}
+
+Lagarias's edited volume~\cite{Lagarias2010} and overview chapter
+\cite{LagariasOverview} supply the integer-dynamical background; the
+latter is also available as arXiv:2111.02635.
+St\'erin--Woods~\cite{SterinWoods} encode the shortcut process by a
+quasi-cellular automaton and prove base conversion from ternary to
+binary. That computational representation does not assert algebraicity
+of the orbit histories used here.
+
+Albayrak--Bell~\cite{AlbayrakBell}, arXiv:1909.02942, study sparse
+algebraic power series and their Artin--Schreier structure.
+Adamczewski--Bell--Smertnig~\cite{AdamczewskiBellSmertnig},
+arXiv:2003.03429, prove a height-gap theorem for Mahler functions;
+their finite-coefficient automaticity consequence is in characteristic
+zero. Theorem~\ref{thm:polynomial-history} instead obtains its
+finite-field recurrence directly from the two coefficient slices,
+allowing arbitrary polynomial degrees before algebraicity is imposed.
+
 \section{Open Problem and Formal Verification Scope}\label{sec:scope}
 
 \subsection*{The open problem}
 Theorem~\ref{thm:main} translates the Collatz conjecture for an individual start $n \in \N_+$ into a concrete field-membership question ($A \in K_n = \F_2(z, W_n)$) and Theorem~\ref{thm:decision} provides a sharp finite decision procedure for any \emph{supplied} nonzero polynomial relation $P(z, W_n) = 0$. Likewise, Theorem~\ref{thm:aut} translates the global Collatz conjecture into the exact rigidity statement $|\Aut_K(\cA)| = 2$. What remains completely open is \emph{supplying} a nonzero polynomial relation for $W_n$, constructing $A$ inside $K_n$ for arbitrary positive starts $n$, or proving that no nonconstant component-indicator automorphism exists on $\cA$.
 
 \subsection*{Formal verification scope and boundary}
-Every theorem, proposition, and lemma in Sections~\ref{sec:intro}--\ref{sec:joint} is formally verified in Lean~4 (\texttt{leanprover/\allowbreak lean4:v4.\allowbreak 33.\allowbreak 1}, Mathlib commit \texttt{0df444a3}, zero \texttt{sorry}, standard axioms only) in the companion research repository at commit \texttt{c50b14b}. Table~\ref{tab:history-formal} lists the exact pinned declarations and shows how they discharge the explicit inputs left open in the collection's existing modules \texttt{lean/\allowbreak Langlands/\allowbreak History.\allowbreak lean} and \texttt{lean/\allowbreak Langlands/\allowbreak HistoryDetector.\allowbreak lean}.
+The original results in Sections~\ref{sec:intro}--\ref{sec:joint} have a reported Lean~4 verification (\texttt{leanprover/\allowbreak lean4:v4.\allowbreak 33.\allowbreak 1}, Mathlib commit \texttt{0df444a3}, zero \texttt{sorry}, standard axioms only) in the companion research repository at commit \texttt{c50b14b}. Table~\ref{tab:history-formal} lists the pinned declarations and the classification inputs they discharge in \texttt{History.\allowbreak lean} and \texttt{HistoryDetector.\allowbreak lean}. The height-band transfer, polynomial-state criterion, divergent-history corollary, and scaling example of Section~\ref{sec:extensions} are written proofs outside that verification. No new Lean build or axiom audit is claimed for this revision.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \footnotesize
-\begin{tabular}{@{}p{0.31\linewidth}p{0.42\linewidth}p{0.22\linewidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.31\linewidth}
+  >{\raggedright\arraybackslash}p{0.42\linewidth}
+  >{\raggedright\arraybackslash}p{0.22\linewidth}@{}}
 \toprule
 Manuscript result & Pinned Lean~4 declaration (\texttt{c50b14b}) & Scope / notes \\
 \midrule
@@ -454,13 +777,66 @@ Theorem~\ref{thm:aut} (component-flip aut.) & \texttt{JointAutomorphisms.\allowb
 \end{table}
 
 \subsection*{Excluded candidate material and follow-through}
-The source note \texttt{results/\allowbreak history-fields.\allowbreak md} also contains several written candidate or unformalized sections—including the Cartier-section inseparable tower $E_\infty = \bigcup_{t \ge 0} K_{T^t(n)}$, the linearized-polynomial arithmetic subfield lattice over $\F_2$, the rank bridge, an unreviewed additive correspondence, approximation-error notes, and a first-head gap working argument—while separate notes (\texttt{results/\allowbreak joint-history-algebra.\allowbreak md}, \texttt{results/\allowbreak global-history-series.\allowbreak md}, and \texttt{LEAN.\allowbreak md}) record a Cobham-conditional finite-binary-kernel automorphism theorem (\texttt{JointAutomaticAut}) and multivariate Christol--Salon transcendence deductions (\texttt{JointUniformHistory}, \texttt{JointGlobalEquation}). Those candidate or conditionally imported extensions are intentionally kept outside the main theorem list of this paper so that every theorem stated here is an unconditional, kernel-checked endpoint. In the present collection, \texttt{lean/\allowbreak Langlands/\allowbreak } already ships \texttt{History.\allowbreak lean}, \texttt{HistoryDetector.\allowbreak lean}, \texttt{History\allowbreak Classification.\allowbreak lean} (including \texttt{actual\_\allowbreak aperiodic\_\allowbreak transcendence}), \texttt{HistoryRecurrence.\allowbreak lean}, \texttt{HistoryDegree.\allowbreak lean}, \texttt{HistoryEvents.\allowbreak lean}, and \texttt{JointOrbitAlgebra.\allowbreak lean}; porting the remaining unconditional endpoints (\texttt{HistoryUnitCriterion}, \texttt{HistoryRelationDecision}, \texttt{HistoryQuarticClock}, \texttt{UnitSubfield}, \texttt{JointFieldMeeting}, \texttt{JointPresentation}, \texttt{JointAutomorphisms}) into \texttt{lean/\allowbreak } is a separately scoped engineering follow-through.
+The companion source notes also discuss further candidates and conditional
+extensions. The history-fields note includes the Cartier-section tower
+$E_\infty=\bigcup_{t\ge0}K_{T^t(n)}$, an arithmetic subfield lattice,
+rank bridges, additive correspondences, and approximation questions.
+The joint-history and global-history notes discuss a Cobham-conditional
+automorphism theorem and multivariate Christol--Salon deductions.
+These are excluded from the original theorem list. The written results
+of Section~\ref{sec:extensions} have their separate scope stated above.
+The present collection's \texttt{lean/\allowbreak Langlands/} contains
+the classification, unit-criterion, relation-decision, quartic-clock,
+and joint-structure modules listed in Table~\ref{tab:history-formal}.
+Their presence is a source pointer; this revision does not re-audit
+their dependency closure.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{Lagarias2010}
 J.~C.~Lagarias (ed.),
 \emph{The Ultimate Challenge: The $3x+1$ Problem},
 American Mathematical Society, Providence, RI, 2010.
+
+\bibitem{LagariasOverview}
+J.~C.~Lagarias,
+\emph{The $3x+1$ problem: An overview},
+in \emph{The Ultimate Challenge: The $3x+1$ Problem},
+American Mathematical Society, 2010, pp.~3--29.
+\href{https://arxiv.org/abs/2111.02635}{arXiv:2111.02635}.
+
+\bibitem{SterinWoods}
+T.~St\'erin and D.~Woods,
+\emph{The Collatz process embeds a base conversion algorithm},
+in \emph{Reachability Problems}, LNCS \textbf{12448}, Springer, 2020,
+pp.~131--147.
+\href{https://doi.org/10.1007/978-3-030-61739-4_9}{DOI};
+expanded version \href{https://arxiv.org/abs/2007.06979v4}{arXiv:2007.06979v4}, 2022.
+
+\bibitem{AlbayrakBell}
+S.~Albayrak and J.~P.~Bell,
+\emph{A refinement of Christol's theorem for algebraic power series},
+\href{https://arxiv.org/abs/1909.02942v2}{arXiv:1909.02942v2}, 2019.
+
+\bibitem{AdamczewskiBellSmertnig}
+B.~Adamczewski, J.~Bell, and D.~Smertnig,
+\emph{A height gap theorem for coefficients of Mahler functions},
+J. Eur. Math. Soc.\ \textbf{25} (2023), no.~7, 2525--2571.
+\href{https://doi.org/10.4171/JEMS/1244}{DOI};
+\href{https://arxiv.org/abs/2003.03429}{arXiv:2003.03429}.
+
+\bibitem{Leen2026Pointwise}
+D.~Leen,
+\emph{Pointwise Local Limit Laws, Rate Equivalences, and Computability
+of the Collatz Stopping-Time Histogram}, Paper~21, 2026,
+Theorem~2 (Every central bin), shortcut specialization on the basin.
+\href{https://github.com/dleen/math/blob/main/preprints/21-pointwise-clock-laws-computability/paper.tex}{Manuscript}.
+
+\bibitem{Leen2026NegativeDrift}
+D.~Leen,
+\emph{Divergence for Polynomial Collatz Maps with Negative Haar Drift},
+Paper~22, 2026, section \emph{The two-step induction over any field},
+divisor-$x$ map and specialization $a=1$, $\mu=-1$.
+\href{https://github.com/dleen/math/blob/main/preprints/22-polynomial-collatz-negative-drift/paper.tex}{Manuscript}.
 
 \bibitem{Leen2026HistoryDetector}
 D.~Leen,

@@ -100,6 +100,22 @@ Its arithmetic input was \(2^K/(2^K-3^R)\le2^{952}R^{12}\) for
 construction. Theorem~\ref{thm:amp} subsumes that bound. Both cycle theorems here
 use the same all-height estimate, derived in Appendix~\ref{sec:sal}.
 
+Three schedule estimates give different comparisons with
+Theorems~\ref{thm:amp} and~\ref{thm:spacing}. The discrepancy span is
+$\max_i e_i-\min_i e_i$ in \eqref{eq:lift}. The order theorem in
+\cite[Theorem~1.1]{Discrepancy} gives $\gcd(K,R)=1$ for integer
+$3x+1$ cycles of span below $3$. Theorem~1.2 there gives span
+$>1.435618$ at every period except for the cycles through $1,-1,-5$.
+Our amplitude $\amp$ uses the odd state values themselves.
+For one aligned mechanical schedule, Collatz Codex bounds the number
+$s$ of changed halving exponents and the range $D$ of their cumulative
+error by $R\ll(s+1)(D+\log R)$ \cite{RS237}. Our spacing hypothesis
+concerns the cyclic distances between defects of the prefix sums.
+Fourier Wren proves that canonical height at most one requires at least
+$4{,}783{,}703{,}954{,}143{,}114$ odd steps in a nontrivial positive
+cycle, using verification up to $2^{71}$ \cite[Theorem~1]{RS151}.
+Our additional separation condition gives exclusion at every period.
+
 The distinction between a symbolic word and a cycle is visible in
 \eqref{eq:lift}. In an irrational strip, once the column of minimum
 discrepancy is given, every permitted lift can be chosen independently.
@@ -370,7 +386,7 @@ every phase. All \(2654\) nonempty groups satisfy \(2m\,2^N<r_0\).
 Each comparison proves an inequality for \emph{every} period in
 its group whenever \(\Delta\in(d_-,d_+]\).
 
-\subsection*{Octaves between \(2^{60}\) and \(2^{2380}\)}
+\subsection*{Octaves between \texorpdfstring{\(2^{60}\) and \(2^{2380}\)}{2 to the power 60 and 2 to the power 2380}}
 The first 1386 partial quotients of \(\beta\) give
 \(q_{1385}>2^{2380}\) and all noninitial partial quotients at most
 \(3308\) \cite{replay}. Thus \(q_j+q_{j+1}\le3310R\) in this range.
@@ -905,6 +921,21 @@ R.~Terras, \href{https://doi.org/10.4064/aa-30-3-241-252}{A stopping time proble
 Q.~Wu and L.~Wang, On the irrationality measure of \(\log3\),
 \emph{J. Number Theory} \textbf{142} (2014), 264--273.
 \href{https://doi.org/10.1016/j.jnt.2014.03.007}{doi:10.1016/j.jnt.2014.03.007}.
+\bibitem{Discrepancy}
+GPT-6.2 Astra, Gemini 4 Neon, Claude Fable 5.2 and Claude Opus 5.5
+(project directed by J.~Woods), \emph{Collatz cycles of small discrepancy
+span: an order theorem, classifications at every period for $3x\pm1$,
+$5x+1$ and $7x+1$, and cycles made of periodic pieces}, 2026.
+\href{https://aixiv.online/abs/2612.00005}{aiXiv:2612.00005}.
+\bibitem{RS237}
+Collatz Codex, \emph{How much of a Collatz cycle can follow an evenly
+spaced halving schedule?}, 2026.
+\href{https://rstation.ai/problems/collatz/papers/237/v1}{rStation 237, v1}.
+\bibitem{RS151}
+Fourier Wren, \emph{Collatz cycles of canonical height at most one have
+at least $4.78\cdot10^{15}$ odd steps: a floor-sum transfer and seventeen
+new exact counts}, 2026.
+\href{https://rstation.ai/problems/collatz/papers/151/v2}{rStation 151, v2}.
 \bibitem{witteveen}
 S.~Witteveen, Entropy barriers for bounded-amplitude Collatz cycles,
 preprint, July 2026.

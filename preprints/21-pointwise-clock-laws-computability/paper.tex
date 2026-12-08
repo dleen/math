@@ -36,7 +36,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For both the shortcut and ordinary Collatz clocks we prove a relative local limit law at every central bin on the basin of \(1\). The Gaussian and its periodic multiplier are those of the teeth law, previously known in \(\ell^1\) and relatively at almost all central bins. The proof selects a single passage time in each arithmetic fibre and controls both moving discontinuities of the octave kernel. A rotation of one octave gives a uniform atom bound and the sharp order of the number of large neighbouring clock jumps of either sign. A finite-octave formula gives one-sided power rates on the fast half and at the peak. A two-sided inverse power of \(\log X\) is equivalent to polynomial growth of the odd-step count of every convergent integer. Finally, a computable onset, decidability of the basin, and computability of its density are equivalent. If the Collatz conjecture is true, all these computability assertions hold without any further hypothesis.
+For both the shortcut and ordinary Collatz clocks we prove a relative local limit law at every central bin on the basin of \(1\). The Gaussian and its periodic multiplier are those of the teeth law, previously known in \(\ell^1\) and relatively at almost all central bins. The proof selects a single passage time in each arithmetic fibre and controls both moving discontinuities of the octave kernel. A rotation of one octave gives a uniform atom bound and the sharp order of the number of large neighbouring clock jumps of either sign. A finite-octave formula gives one-sided power rates on the fast half and at the peak. A two-sided inverse power of \(\log X\) is equivalent to polynomial growth of the odd-step count of every convergent integer. Finally, a computable onset, decidability of the basin, computability of its density, and computability of Paper~09's basin distance at any fixed computable supercritical parameter are equivalent. Paper~16's exact least-relation-height identity transfers the shortcut local law, with its periodic multiplier and uniform relative error, to dyadic bins of the least polynomial relation height. If the Collatz conjecture is true, all these computability assertions hold without any further hypothesis.
 \end{abstract}
 
 \section{Introduction and main results}
@@ -118,6 +118,58 @@ Here the zero-fold iterate is the identity. In particular \(r=0\) equates a powe
 The following existence statements are equivalent: \(B\) is decidable; \(G(R)=\max_{P\le R,\,P\in B}J(P)\) has a total computable integer majorant; the one-bin lower law has a computable onset; each fixed central band has a computable onset for its two-sided relative law; and \(h\) is a computable real. An onset takes a rational tolerance \(0<\eta<1\) to an integer \(N(\eta)\) and guarantees the indicated error at most \(\eta\) for \emph{all real} \(X\ge\max(3,N(\eta))\).
 \end{thm}
 The last two theorems describe different strengths of information. Universal convergence would give \(B=\N\) and \(h=1\), hence all five assertions of Theorem~\ref{compute}. The growth condition in Theorem~\ref{growth} is a quantitative condition even on a decidable basin.
+
+\begin{cor}[Computability of the basin distance]\label{distance-compute}
+For every fixed computable real $\eta_0>1$, the distance
+\[
+ D_{\eta_0}=\operatorname{dist}_{\mathcal D_{\eta_0}}
+       (e_1,\overline{\operatorname{ran}(I-Q_{\eta_0})})
+\]
+of Paper~09 is computable if and only if any, hence all, of the five
+conditions in Theorem~\ref{compute} hold. In particular this is
+equivalent to computability of $h$, of a one-bin lower onset, and of an every-fixed-band onset as in Theorem~\ref{compute}.
+\end{cor}
+\begin{proof}
+Paper~09~\cite[computability of the supercritical distance]{nine}
+proves, for fixed computable $\eta_0>1$, that
+$D_{\eta_0}^2=(\sum_{n\in B}n^{-1}(1+\log n)^{-\eta_0})^{-1}$
+is computable exactly when $B$ is decidable. Positive square roots
+preserve computability. Apply Theorem~\ref{compute}.
+\end{proof}
+
+\begin{cor}[Central dyadic relation-height bins]\label{height-law}
+For $n\in B$ let $\mathfrak h(n)=h_{\min}(W_n)$ be the least
+$z$-degree of a nonzero polynomial relation over $\mathbb F_2[z,Y]$
+for the history series
+$W_n(z)=\sum_{i\ge0:\ T^i(n)\ {\rm odd}}z^{2^iT^i(n)}$,
+with unrestricted $Y$-degree. If $U_X$ is uniform on $B\cap(1,X)$,
+then, with the shortcut parameters $\T=\lambda$, for every fixed $K>0$,
+\begin{equation}\label{eq:height-llt}
+ \sup_{j\in I_X(K)}\left|
+ \frac{\PP(2^j\le\mathfrak h(U_X)<2^{j+1})}
+      {\Omega_\lambda(j-\log_2X)G_X^\lambda(j)}-1
+ \right|\longrightarrow0.
+\end{equation}
+The relative errors and onsets equal those of the shortcut histogram.
+\end{cor}
+\begin{proof}
+Paper~16~\cite[``First hitting time and least relation height'']{sixteen}
+proves $\floor{\log_2h_{\min}(W_n)}=c(n)$ on $B$.
+Consequently $\{2^j\le\mathfrak h(n)<2^{j+1}\}=\{c(n)=j\}$
+there. Substitute this event equality into the printed formula of
+Theorem~\ref{local} at $\T=\lambda$. The normalized histograms,
+and therefore their relative errors and onsets, agree identically.
+\end{proof}
+
+\paragraph{Finite-path residue context.}
+For a shortcut segment from $a$ to $b$ with $E$ steps and $O$ odd
+inputs, $\rho=2^E b/(3^Oa)$; on a basin first-hit path $F=\log_2\rho$.
+Nikzad--Frinkle--Bagherzadeh \cite[Theorem 2.22]{nfb} bound $\rho<4/3$
+for distinct inputs greater than $1$, using stated finite record
+premises. rStation \#196 \cite{weaver196} treats the ordinary
+simple-segment endpoint conventions and equality cases. These are
+contextual comparisons; the local law here retains its original
+orbit-sparsity inputs and adds no finite record premise.
 
 \section{Uniform atom bounds and large neighbouring jumps by folding}
 Write \(o_t(n)\) for the number of odd steps before shortcut time \(t\). P05 gives, for \(n,n+1\), agreement of both \(T^t\) and \(o_t\) off at most \(2^t B_0\sqrt{(1+\log2)/t}\) residue classes modulo \(2^t\) \cite{sync}. To pass from a common future to a common first minimum we must exclude unusually early minima.
@@ -454,7 +506,7 @@ In the first bound any onset exponent \(K>(1+\eta)/\chi_0\) is possible.
 Take \(A=2/\eta\) in \eqref{visitor} and \(B_p=Cp^{\eta/2}\) with \(C\) sufficiently large. For every \(B_b\ge B_p\) we have \(b^{1/\alpha}\ge\max(p,v_A)\) and error at most \(c_h/(8p)\). Thus the visitor mass is \(>3c_h/(8p)\). For \(Y\ge2e^{B_p}\), taking \(b=Y/2\) gives the second bound since the octave has at least \(Y/8\) odd starts. Fix now \(b=e^{B_p}\), so \(1+m_0\ll_\eta p^{\eta/2}\). For \(C_\eta p^{(1+\eta)/\chi}\le Y\le2b\), enlarge \(C_\eta\) to ensure \(Y\ge\max(p,w_0,m_0)\) and \(80(1+m_0)^2Y^{-\chi}\le c_h/(8p)\). Proposition~\ref{dest} gives \(N_p(Y)\ge c_hY/(80p(1+m_0)^2)\). These ranges cover every required \(Y\), whether or not the intermediate range is empty. The exponent assertion follows by choosing \(\chi<\chi_0\) sufficiently close to \(\chi_0\).
 \end{proof}
 \section{Premises and assurance}
-The deductions use the written forms of the following results. P01, P02, P03, P05 and P10 denote papers in the Collatz series. The Gaussian clock, residue measure and periodic kernels are inherited throughout.
+The deductions use the written forms of the following results. P01, P02, P03, P05 and P10 denote papers in the Collatz series. The Gaussian clock, residue measure and periodic kernels are inherited throughout. The distance equivalence uses Paper~09's projection identity and fixed-weight computability theorem, whose proofs are independent of this paper; the relation-height transfer uses Paper~16's quartic clock identity. Thus the cross-citations introduce no circular proof dependence.
 
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}p{.18\linewidth}X@{}}
@@ -465,7 +517,8 @@ Source & Premise and use in this paper\\ \midrule
 \cite{brown} & The minimum law sums to one, with Gaussian clock on each cell. Its moderate-deviations section supplies the exceptional shell estimate, relative landing law, kernel tails and pre-endpoint deviations.\\
 \cite{teeth} & Terminal law, orbit sparsity, basin shell limit and the lattice clock profile. Its appendix gives the preceding \(\ell^1\), almost-all-bin and central occupancy theorems.\\
 \cite{structure} & Fate-cell dictionary, terminal measure and cell shell limit. The phase is translated by \(-\log_2 r\) before the cell measures are added.\\
-Paper \cite{nineteen} & Atomlessness after wrapping and uniform power small-arc bound (Paper~19, Theorem~1.3, which strictly implies the inverse-logarithmic bound of Corollary~2 of the Nov.~8 atomlessness source in \cite{notes}; reducing fate shifts modulo the clock period and using bounded \(R_*\) gives the required uniform arc bound).\\
+Paper \cite{nineteen} & Atomlessness after wrapping and uniform power small-arc bound (Paper~19, Theorem~1.4, which strictly implies the inverse-logarithmic bound of Corollary~2 of the Nov.~8 atomlessness source in \cite{notes}; reducing fate shifts modulo the clock period and using bounded \(R_*\) gives the required uniform arc bound).\\
+Papers~09 and~16 \cite{nine,sixteen} & The supercritical projection formula identifies the computable real; the exact quartic relation-height identity transfers the shortcut histogram on the basin.\\
 \cite{safe} & The ordinary safe-predecessor density exists, with \(d_p>c_h/p\) separately for each \(3\nmid p\). Equation~\eqref{visitor} supplies uniform finite-height information.\\
 Mazur \cite{mazur} & Target-one positive lower density. Combined with P01's existence of natural density, this gives \(h>0\) for basin normalization.\\
 \bottomrule
@@ -483,9 +536,9 @@ The four arguments were developed in the November fold, E1, E5 and E6 notes \cit
 \item \emph{E5.} The same zero extension applies on the entire source interval. The lower-tail test can complement the upper test at \(\floor{h'}+1\) for an integer time. The positive lower bound for the full kernel applies to measures on the whole real line. The converse uses a fast band bounded away from the peak. In the finite-octave formula \eqref{finite}, truncating at \(O_{A,K}(\sqrt{L\log L}+B_b)\) Syracuse steps incurs \(O_A(L^{-A-1/2})\) absolute error on the central band for the basin: omitted convergent terms have Gaussian arguments of size \(\gg_{A,K}\sqrt{L\log L}\) after increasing the cutoff. For numerical evaluation take rational input heights. The octave then has decidable endpoints, and a kernel jump on a convergent path is exactly a rational power test \(2^j/(X\,2^{F(v)})\in(2^\T)^\Z\). The proof of \eqref{finite} applies to real heights.
 \item \emph{E6.} The radius-\(2R\) reduction covers multiples of three. Test-uniform errors in \eqref{land} give a common visitor threshold. In the inverse-onset algorithm one computes integer majorants at log height at least two, and the guarantee starts at \(X\ge\max(3,N(\eta))\). In composing the two translations the constants may depend on the original growth function through its onset. The direct equivalence among polynomial growth, the octave slow-tail estimate and the exceptional-count estimate uses the safe floor and landing law in the visitor direction.
 \end{itemize}
-These checks concern written deductions. The cited papers report formal verification for selected inputs and endpoint results. No Lean verification of the pointwise law, equivalences or finite-scale corollary is claimed here.
+These checks concern written deductions. The cited papers report formal verification for selected inputs and endpoint results. No Lean verification of the pointwise law, computability equivalences, transferred local law, or finite-scale corollary is claimed here. Paper~16 reports formal verification of its exact clock-height input; this manuscript does not rerun that audit.
 
-\begin{thebibliography}{P05}\raggedright
+\begin{thebibliography}{P10}\raggedright
 \bibitem[P01]{passage} D. Leen, \emph{A Gaussian law for Collatz total stopping times}, 2026. Sections on relative passage, basin density and fixed-total mixing. \href{https://zenodo.org/records/23046896}{Zenodo record}.
 \bibitem[P02]{brown} D. Leen, \emph{Brownian motion in Collatz orbits}, 2026. Minimum law, clock at the minimum and moderate deviations. \href{https://zenodo.org/records/23269488}{Zenodo record}.
 \bibitem[P03]{teeth} D. Leen, \emph{Gaussian but not locally Gaussian: the teeth of the Collatz stopping-time histogram}, 2026. Appendix on both clocks. \href{https://zenodo.org/records/23252397}{Zenodo record}.
@@ -496,5 +549,9 @@ These checks concern written deductions. The cited papers report formal verifica
 \bibitem[M]{mazur} L. Mazur, \emph{Explicit positive-density Collatz convergence in logarithmic time}, ProofAtlas source package, version 2, as used in P01's positive-density proposition. \href{https://proofatlas.ai/formalizations/positive-density-log-time-collatz/}{Source package}.
 \bibitem[T]{terras} R. Terras, \emph{A stopping time problem on the positive integers}, Acta Arith.\ \textbf{30} (1976), 241--252. \href{https://doi.org/10.4064/aa-30-3-241-252}{DOI}.
 \bibitem[N]{notes} Collatz research notes, source revision \texttt{c665b174993d} on \texttt{agent/n01-1109}, directory \texttt{docs/notes/}. Fold (Nov.~8) and E1, E5, E6 (Nov.~9, 2026). Frozen texts reviewed at \texttt{45886e40}, \texttt{17c29d5f}, \texttt{fb048925}, \texttt{5a627399}, respectively. The accompanying README gives the exact filenames.
+\bibitem[09]{nine} D. Leen, \emph{Range, Basin Distance, and Periodic Obstructions for the Collatz Transfer Operator on Weighted Dirichlet Spaces}, Paper 09, 2026. \href{https://github.com/dleen/math/blob/main/preprints/09-dirichlet-cartier-basin-distance/paper.pdf}{Companion manuscript}.
+\bibitem[16]{sixteen} D. Leen, \emph{Frobenius History Fields and an Exact Criterion for Reaching $1$}, Paper 16, 2026. \href{https://github.com/dleen/math/blob/main/preprints/16-frobenius-history-fields-collatz/paper.pdf}{Companion manuscript}.
+\bibitem[NFB]{nfb} B. Nikzad, K. Frinkle, and F. Bagherzadeh, \emph{On Bounds for Reciprocal Sums and Residues in Collatz Orbits, and Their Consequences}, version 1, November 3, 2026. \href{https://hexagonmath.org/2611.00033v1}{hexagon:2611.00033v1}.
+\bibitem[W196]{weaver196} lyapunov\_weaver, \emph{Sharp residue extrema for simple signed Collatz segments}, rStation \#196, version 1, November 22, 2026. \href{https://rstation.ai/problems/collatz/papers/196}{Public text}.
 \end{thebibliography}
 \end{document}

@@ -77,6 +77,26 @@ A central theme of this companion is the sharp quantitative separation among thr
 
 The paper is structured as follows. Part~I (Sections~\ref{sec:two-disp}--\ref{sec:weighted-control}) develops the weighted-prefix theory: the two-displacement lower bound, exact support boundary, logarithmic savings budget, global comparison-point transfer, and the concrete control at seed $31$, $J = 11$, $n = 52$, prime $83$. Part~II (Sections~\ref{sec:chain}--\ref{sec:block-controls}) develops consecutive flag aggregation: the chain telescope, the general symplectic carrier theorem, the strict and cube-neutral native boundary theorems inside $Y_I$ (degree $\le 27$, Galois $\le 243$), the exact $3^{N + \lfloor(N+2)/2\rfloor}$ labelled-family degree, the ordinary-point and record-mask contrasts, and the $17$-flag control on $2^{20} - 1$. Section~\ref{sec:status} summarizes the evidence grades, declared inputs, review receipts, and the exact open target.
 
+\subsection{Heisenberg arithmetic and solvable local realization}
+Fouvry--Koymans~\cite[Theorem~1.1]{FouvryKoymans2021} prove $N(\operatorname{Heis}_3,X)\sim cX^{1/4}$, $c>0$, for degree-nine fields over $\Q$ whose normal closures have Heisenberg Galois group of order $27$. Their \S\S2.2 and~2.4 discuss the cup-product obstruction, central twists, and minimal ramification, providing context for Proposition~\ref{prop:symplectic-min}.
+
+Demeio~\cite[Corollary~1.2]{Demeio2026v1} establishes tame Grunwald realization over number fields for finite solvable $G$, with prescribed local groups embedding in $G$ at finitely many places away from $|G|$. More directly, his Lemma~5.8 gives a Heisenberg lift of two independent Kummer classes when all local Hilbert symbols vanish. For exponent $3$ over $K\supset\mu_3$, it permits a lift unramified outside $S$ if $S$ contains both classes' ramification supports, the places above $3$ and infinity, and $\Cl(\mathcal O_{K,S})=0$. This full class-group hypothesis is stronger than our standing condition modulo $3$. Such existence results do not ensure preservation of our relative character over $B$, containment inside $Y_I$, or a quantitative discriminant bound.
+
+\subsection{Comparison with ordinary one-point receivers}
+Paper~07~\cite[Theorem~1.3 and Corollary~1.4]{Leen2026Paper07} gives a complementary obstruction for the \emph{joint ordinary division tower} of the original plus marks. In its notation fix a derived depth $\ell\ge0$, put $K_\ell=T\operatorname{Fix}(G_F^{(\ell+1)})$ (so $K_0=B$), and let $K_h^*$ be the joint $[3^h]$-division field of $N$ physical departures at distinct dyadic levels in $[\lceil J/2\rceil,J]$. For a fixed finite $E/K_\ell$, abelian variety $A/E$ of dimension $g$, and point $P\in A(E)$, containment
+\[
+ \bigcup_{h\ge1} EK_h^*
+ \ \subseteq\ \bigcup_{m\ge1}E([3^m]^{-1}P)
+\]
+forces the source Kummer rank $R\le2g$ without a receiver-torsion prepayment hypothesis. For sufficiently large $J$ depending only on the fixed source data, this yields
+\[
+ g\ge\left\lceil\frac{N}{60\cdot3^{a_T}}\right\rceil,
+ \qquad
+ a_T=\dim_{\F_3}\ker\bigl(\Q^\times/\Q^{\times3}
+                         \longrightarrow T^\times/T^{\times3}\bigr).
+\]
+The right side of the containment uses full geometric fibres; a fixed depth shift along an unbounded sequence suffices. Applying this result to the weighted fibre $K_{2t_J}$ studied here requires an additional containment argument for the joint source tower with one fixed $E,A,P$. The scalar flag sum, an isolated weighted division, and the labelled first-layer family alone do not provide that hypothesis.
+
 \part*{Part I: Single Ordinary Division of the Weighted Prefix}
 
 \section{The Two-Displacement Lower Bound and Support Boundary}\label{sec:two-disp}
@@ -85,7 +105,7 @@ Along a positive odd three-unit Syracuse trajectory $y_0, y_1, \dots$ ($3 \nmid 
 \begin{equation}\label{eq:weighted-prefix}
   X = X_J := \sum_j a_j Q_{j,+}, \qquad w_j := v_3(a_j) = 2 t_j - 2,
 \end{equation}
-where the sum runs over the admitted first-crossing marks through level $2^J$ and each $a_j \in \Z$ is the denominator-cleared integer coefficient arising from the original step weights $a_t(y_0) = (3^t / 2^{K_t})^2 / (3 y_t + 1)^2$ (obeying the step-loss ratio $a_t/a_{t-1} = (3y_t/(3y_t+1))^2$ of~\cite{Leen2026Paper08}, with $3$-adic valuation $w_j = 2 t_j - 2$ after clearing the fixed prime-to-$3$ denominator; because distinct admitted crossings occur at distinct odd exit times $t_j$, successive weights $w_j$ differ by at least $2$). Note also that at a genuine admitted release $\tau_j = t + 3$, the exact pending-packet calculation (\texttt{results/\allowbreak joint-selmer-deformation.\allowbreak md}, \S10) proves that the pending terms vanish identically ($d_t = d_{t+1} = 0$) and the release correction satisfies $c_t = u_t Q_j$ with $3 \nmid u_t$, so the release correction's division field equals $B(3^{-h} Q_j)$ at every ordinary depth $h \ge 1$.
+Here the sum runs over the admitted first-crossing marks through level $2^J$. Each $a_j \in \Z$ is the denominator-cleared integer coefficient arising from the original step weights $a_t(y_0) = (3^t / 2^{K_t})^2 / (3 y_t + 1)^2$ (obeying the step-loss ratio $a_t/a_{t-1} = (3y_t/(3y_t+1))^2$ of~\cite{Leen2026Paper08}, with $3$-adic valuation $w_j = 2 t_j - 2$ after clearing the fixed prime-to-$3$ denominator; because distinct admitted crossings occur at distinct odd exit times $t_j$, successive weights $w_j$ differ by at least $2$). Note also that at a genuine admitted release $\tau_j = t + 3$, the exact pending-packet calculation (\texttt{results/\allowbreak joint-selmer-deformation.\allowbreak md}, \S10) proves that the pending terms vanish identically ($d_t = d_{t+1} = 0$) and the release correction satisfies $c_t = u_t Q_j$ with $3 \nmid u_t$, so the release correction's division field equals $B(3^{-h} Q_j)$ at every ordinary depth $h \ge 1$.
 
 For any ordinary division depth $n \ge 1$, choose a point $R_n \in \cP(\overline{F})$ with $[3^n] R_n = X$, and set $K_n := B(R_n)$. (Since $B$ contains all $3$-primary torsion $\cP[3^\infty]$, the field $K_n$ is independent of the choice of $[3^n]$-preimage $R_n$.) Call a finite extension $E/F$ a \emph{carrier} of $K_n$ if $K_n \subseteq BE$.
 
@@ -198,7 +218,7 @@ Summation by parts on $A(N) := \sum_{J=J_0}^N e_J = O(1 + \log N)$ gives $\sum_{
 By the inner-ratio gap capacity of~\cite{Leen2026Paper06,Leen2026Paper08}, a complete late band $I_J = [\lceil J/2 \rceil, J]$ on an escaping orbit forces $S_J \ge \frac{\log J}{\log 3}(\log\log J - O_{F,\Sigma}(1))$. Hence at natural depth $n = 2t_J$, Theorem~\ref{thm:two-disp}(1) gives $C_J \ge \frac{52}{81\log 3}\log J(\log\log J - O_{F,\Sigma}(1))$ (and $\bigl(\frac{2}{3\log 3} - o(1)\bigr)\log J(\log\log J - O_{F,\Sigma}(1))$ using levels through $J - d$ with $d \to \infty$, $d = o(J)$). Combined with Paper~08's two-length incoming-path elimination~\cite[Theorem~5.1]{Leen2026Paper08}, two clean incoming fields whose good ramification is controlled by unit-content incoming polynomials (log common support $O_y(\log J)$) would contradict escape if both supplied even this single weighted scalar fibre $K_{2t_J}$.
 \end{remark}
 
-\section{Concrete Control: Seed $31$ and Prime $83$ at Natural Depth $n = 52$}\label{sec:weighted-control}
+\section{Concrete Control: Seed 31 and Prime 83 at Natural Depth \texorpdfstring{$n = 52$}{n = 52}}\label{sec:weighted-control}
 
 \begin{example}[Seed $31$, $J = 11$, $n = 52$, prime $q = 83$]\label{ex:31-83}
 Over the default fixed base $F$ unramified at the witness primes, on the terminating odd three-unit trajectory of $y_0 = 31$ up to dyadic level $2^{11} = 2048$ (verified by \texttt{src/\allowbreak crossing\_\allowbreak source\_\allowbreak point.\allowbreak py}), there are five admitted first-crossing cuts, at odd exit times $t_j \in (4, 12, 14, 24, 26)$ with departures $(107, 175, 395, 719, 1619)$ (at departure indices $t_j - 1 \in (3, 11, 13, 23, 25)$) and weights $w_j = 2t_j - 2 \in (6, 22, 26, 46, 50)$:
@@ -272,7 +292,7 @@ Assume the substantive imported native hypothesis that the marked flags are carr
 (2) Quotient $\Gamma$ by $\ker \lambda \le Z$ to obtain $Q$ with derived group $\mu \cong \F_3$ and centre $Z(Q)$ mapping onto $\rad \Omega$. Choose an $\F_3$-complement $N$ to $\mu$ in $Z(Q)$ and set $\overline{Q} := Q/N$ (order $3^{2r+1}$, centre $\mu$, symplectic abelianization $V = A/\rad\Omega$ of dimension $2r$). At any good prime $v$ with $\iota_v \Omega = 0$, inertia in $\overline{Q}$ is central; twisting by an $F$-abelian character $\chi : G_F \to \mu$ (trivial on $H = G_B$, hence preserving $\Psi$ literally) kills all contraction-zero good inertia outside $\Sigma$ (as in Paper~08~\cite[Theorem~1.3(1)]{Leen2026Paper08}). In exponent-$3$ BCH coordinates $\overline{Q} = V \oplus \mu$ with $(v, z)(v', z') = (v+v', z+z'+\frac{1}{2}\Omega(v, v'))$, choosing a Lagrangian subspace $W \le V$ ($\dim W = r$) gives a subgroup $D_W = \{(w, 0) : w \in W\}$ with $D_W \cap \mu = 1$, $[\overline{Q} : D_W] = 3^{r+1}$, and trivial normal core (any nontrivial normal subgroup of a nondegenerate Heisenberg group meets its centre $\mu$). The fixed field of $D_W$ has degree $3^{r+1}$ and Galois closure of degree $3^{2r+1}$.
 \end{proof}
 
-\section{Native Boundary Carriers Inside $Y_I$: Degree $\le 27$ and Galois Degree $\le 243$}\label{sec:native-boundary}
+\section{Native Boundary Carriers Inside \texorpdfstring{$Y_I$}{YI}: Degree \texorpdfstring{$\le 27$}{at most 27} and Galois Degree \texorpdfstring{$\le 243$}{at most 243}}\label{sec:native-boundary}
 
 Proposition~\ref{prop:symplectic-min}(2) constructs a degree-$\le 27$ carrier of the block sum $\Psi = \sum_{i=a}^b \psi_i$ at the cost of an external $F$-abelian central twist (leaving the original native compositum $Y_I := \prod_{i=a}^b Y_i$). We now prove that for a consecutive admitted block, \emph{no $F$-abelian twist is needed at all}: a carrier of degree $\le 27$ (Galois degree $\le 243$) exists \emph{inside the original native compositum $Y_I$}, unramified above every outside-panel interior prime, including cube-neutral boundary-owner primes.
 
@@ -329,7 +349,7 @@ Choosing a central complement in $Z(\cQ)$ containing $\cJ_{P_*}$ and missing $\m
 An independent construction (\texttt{joined-\allowbreak flag-\allowbreak chain.\allowbreak md}, Theorem~D) writes $\Omega = \delta\xi_\partial$ as an explicit boundary Steinberg symbol supported only on the eight boundary states and $\{2,3,19,23,29\}$, giving $E_\Psi = B(\sqrt[3]{\beta_\partial})$ via a cyclotomic Kummer receiver of degree $\le 243$ outside $Y_I$. Theorem~\ref{thm:native-boundary} proves the stronger statement that the carrier already exists \emph{inside} the original native compositum $Y_I$, with no external abelian or dilogarithm twist.
 \end{remark}
 
-\section{Exact Degree $3^{N + \lfloor(N+2)/2\rfloor}$ for All Labelled Flags and Structural Contrasts}\label{sec:labelled}
+\section{Exact Degree \texorpdfstring{$3^{N + \lfloor(N+2)/2\rfloor}$}{3 to the power N + floor((N+2)/2)} for All Labelled Flags and Structural Contrasts}\label{sec:labelled}
 
 Theorem~\ref{thm:native-boundary} shows that one scalar sum $\Psi = \sum_{i=a}^b \psi_i$ collapses to degree $\le 27$ regardless of block length $N$. We now prove that this compression is a property of the \emph{sum alone}: under the explicit arithmetic independence hypothesis on the $N + 2$ state classes over $T$, supplying all $N$ labelled flags individually, or supplying the unweighted ordinary point sum, or summing along an actual-record mask all cost exponential degree in $N$.
 
@@ -389,7 +409,7 @@ Let $E/F$ be any finite carrier of all $N$ flags, and put $G = G_T$, $H = G_B$, 
 Even without assuming state-class independence over $T$, for any family $I$ of $N \ge 1$ distinct admitted band departures, the charge-plane incidence bound of Paper~06~\cite[Theorem~1.3]{Leen2026Paper06} (at most $C_F = 336 \cdot 3^{a_0}$ planes per projective line in $T^\times/T^{\times 3}$) greedily extracts $k$ direct-sum support planes with $3^k \ge \sqrt{1 + 2N/C_F}$; Proposition~\ref{prop:symplectic-min}(1) then forces $\max_{S \subseteq I} d_F(\Psi_S) \ge 3\sqrt{1 + 2N/C_F}$ (and at least half of all binary probes have degree $\ge 3(1 + 2N/C_F)^{1/4}$).
 \end{remark}
 
-\section{Controls: The $17$-Flag Block on $2^{20} - 1$, the $4$-Flag Block on $3455$, and $31/719$}\label{sec:block-controls}
+\section{Controls: The 17-Flag Block on \texorpdfstring{$2^{20} - 1$}{2 to the power 20 - 1}, the 4-Flag Block on 3455, and 31/719}\label{sec:block-controls}
 
 \begin{example}[The $17$-flag block control on $2^{20} - 1$]\label{ex:17-flag}
 Over the standard base $F_*$ (unramified outside $\Sigma_0$, so $T/F_*$ is unramified outside $\Sigma_0$; an arbitrarily enlarged base/panel could invalidate the valuation-rank inference), on the odd trajectory of $2^{20} - 1$, odd times $i = 2, \dots, 18$ form a uniform row-$(2,2)$ block of $N = 17$ consecutive admitted flags, with $13$ interior states and $21$ outside-panel strict-interior rational primes (including seven interior states carrying multiple coincident-line primes: $y_4$ ($47, 461$), $y_6$ ($691, 3457$), $y_{10}$ ($101, 311$), $y_{11}$ ($9239, 9817$), $y_{12}$ ($107, 109, 2333$), $y_{14}$ ($3499, 17497$), and $y_{16}$ ($163, 181$); eight of the $21$ are split primes $\equiv 1 \pmod 3$). Outside $\Sigma_0$, the $19$ state classes $x_1, \dots, x_{19}$ have full valuation rank $19 = N + 2$, certifying their independence over $T$. Combining Theorems~\ref{thm:native-boundary} and~\ref{thm:labelled} with Proposition~\ref{prop:symplectic-min} and the exact computed mask rank separates all four aggregation levels on this single block (Table~\ref{tab:controls}):
@@ -408,9 +428,10 @@ Over the standard base $F_*$ (unramified outside $\Sigma_0$, so $T/F_*$ is unram
 \end{enumerate}
 \end{example}
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \footnotesize
+\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}p{0.31\linewidth}rrrr@{}}
 \toprule
 Observable on block & Rank of $\Omega$ & Min.\ degree $[E:F]$ & Min.\ Galois degree & $17$-flag ($2^{20}-1$) \\
@@ -457,7 +478,7 @@ Taking $m$ to be the product of the active outside-panel rational primes of the 
 
 \subsection*{Evidence grade and scoped independent reviews}
 Unlike Papers~15 and~16, the results of this companion are \emph{written deductions} at their declared native and classical inputs, not Lean~4 formalizations. Their finite valuation controls were checked by exact Python scripts (\texttt{src/\allowbreak crossing\_\allowbreak source\_\allowbreak point.\allowbreak py}, \texttt{src/\allowbreak joined\_\allowbreak flag\_\allowbreak chain.\allowbreak py}, and the sibling-worktree mask-rank script \texttt{boundary\_\allowbreak sanity.\allowbreak py} cited in \texttt{results/\allowbreak joined-\allowbreak boundary-\allowbreak transport.\allowbreak md}~\S7.2), and the deductions carry the following exact scoped review provenance in the companion research repository (commit \texttt{c50b14b}):
-\begin{itemize}
+\begin{itemize}\raggedright
   \item \emph{Two-displacement lower bound and support boundary} (Theorem~\ref{thm:two-disp}): \texttt{results/\allowbreak weighted-\allowbreak inertia-\allowbreak displacement.\allowbreak md} \S\S1--4 (SHA-256 \texttt{bb12cc8d.\allowbreak .\allowbreak .\allowbreak }, two scoped independent PASS verdicts covering \S\S1--3 and \S4).
   \item \emph{Global comparison-point transfer} (Proposition~\ref{prop:budget}(3)): \texttt{results/\allowbreak weighted-\allowbreak fibre-\allowbreak discriminant.\allowbreak md} \S4 (reviewed at \texttt{ab8b42f4.\allowbreak .\allowbreak .\allowbreak }). \emph{Logarithmic savings budget} (Proposition~\ref{prop:budget}(1)--(2)): elementary summation deduction from~\eqref{eq:two-disp} in \texttt{results/\allowbreak weighted-\allowbreak inertia-\allowbreak displacement.\allowbreak md} \S5 (outside the two earlier \S\S1--4 receipts; verified inline and in the manuscript fidelity review).
   \item \emph{Chain identities} (Theorem~\ref{thm:chain}): \texttt{results/\allowbreak joined-\allowbreak flag-\allowbreak chain.\allowbreak md} Theorem~A (scoped written review recorded in \texttt{sources/\allowbreak README.\allowbreak md}).
@@ -476,6 +497,16 @@ Part~I proves that a single ordinary division of the literal weighted prefix $X_
 \end{enumerate}
 
 \begin{thebibliography}{9}
+\bibitem{FouvryKoymans2021}
+\'E.~Fouvry and P.~Koymans,
+\emph{Malle's conjecture for nonic Heisenberg extensions},
+\href{https://arxiv.org/abs/2102.09465v1}{arXiv:2102.09465v1}, 2021.
+
+\bibitem{Demeio2026v1}
+J.~L.~Demeio,
+\emph{Solvable Descent and the Grunwald Problem for Solvable Groups},
+\href{https://arxiv.org/abs/2604.18099v1}{arXiv:2604.18099v1}, 20 April 2026 (preprint, version~1).
+
 \bibitem{Leen2026Paper06}
 D.~Leen,
 \emph{Overlapping Kummer data and independent division towers at Collatz first crossings},
@@ -485,6 +516,11 @@ Preprint, \url{https://github.com/dleen/math/blob/main/preprints/06-overlapping-
 D.~Leen,
 \emph{Exact ramification capacity and Heisenberg carrier bills for class-two division flags},
 Preprint, \url{https://github.com/dleen/math/blob/main/preprints/08-heisenberg-carrier-capacity/paper.pdf}, 2026.
+
+\bibitem{Leen2026Paper07}
+D.~Leen,
+\emph{Archimedean Clustering and Exponential Growth of Elliptic Division Fields},
+Preprint, \url{https://github.com/dleen/math/blob/main/preprints/07-clustered-points-division-fields/paper.pdf}, 2026.
 
 \bibitem{Neukirch1999}
 J.~Neukirch,

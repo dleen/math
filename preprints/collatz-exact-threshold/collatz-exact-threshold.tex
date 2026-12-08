@@ -7,6 +7,7 @@
 \hypersetup{pdftitle={A Gaussian law for Collatz total stopping times},pdfauthor={David Leen}}
 \setlength{\emergencystretch}{3em}
 \setcounter{tocdepth}{1}
+\raggedbottom
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -119,6 +120,8 @@ Let $W_y$ be uniform on the odd integers in $[y,2y)$, let $x^{\alpha}\le y\le x^
 where the landing functional $\widehat H_x^\theta$ does not depend on $y$. Two starting scales $y_1<y_2$ share this functional, so subtraction eliminates it without asserting independence of the passage time and the landing point. What remains is the Gaussian factor $e^{-\sigma_J^2\theta^2\log(y_2/y_1)/2}$, and these factors telescope across scales (Section~\ref{sec:chain}). At $\theta=0$ the same comparison says that the basin proportions at the two scales are close, which makes them Cauchy (Section~\ref{sec:density}).
 
 Natural rather than logarithmic density enters through the passage kernel of Lemma~\ref{lem:kernel}. A start drawn from an octave contributes, at passage time $k$, a factor $2^{-\{u-k\beta\}}$ for a real $u$ depending on the terminal state. Averaged over the window of width about $\sqrt{\log x}$ in which passage occurs, this factor tends to its mean $1/(2\log2)$ because the fractional parts $\{k\beta\}$ equidistribute; Rhin's irrationality measure for $\log_2 3$ makes this quantitative (Proposition~\ref{prop:discrepancy}). Natural-density versions of Tao's theorem have been announced by Allikvere \cite{Allikvere}, whose abstract describes fine-scale mixing conditioned on the total valuation and a local limit theorem along the Kronecker orbit of $\log_2 3$, and by Mazur and ProofAtlas \cite{MazurND}.
+
+Mazur~\cite{MazurPos} supplies a positive lower natural-density bound for convergence to $1$ with an explicit logarithmic deadline. Shaik~\cite[Theorem~I.1]{ShaikRate} proves positive lower density for every ordinary-clock coefficient strictly above $3/d$, with a lower bound independent of the coefficient. Valbuena~\cite{Valbuena} proves the existence of natural densities for the individual target basins. Theorem~\ref{thm:gaussian} identifies the first-hit fluctuations on the basin of $1$, and Corollary~\ref{cor:threshold} gives density $h/2$ at or above the exact shortcut coefficient $2/d$ of Kontorovich and Lagarias~\cite[\S2.3]{KL}.
 
 Section~\ref{sec:transfer} proves two transfer lemmas and Corollary~\ref{cor:threshold}. Section~\ref{sec:inputs} states the three inputs. Sections~\ref{sec:gaussian-sums}--\ref{sec:passage} prove the passage estimate. Sections~\ref{sec:density}--\ref{sec:chain} extract its mass and Gaussian limits, and Section~\ref{sec:clock} transfers the clock and counts. The joint location and valuation law in Section~\ref{sec:joint} is a further consequence of the scalar theorem. Section~\ref{sec:extensions} records further consequences: uniformity and extreme thresholds, other step counts including the ordinary map, adjacent equality, and fixed residues of the start and of the stopping time. It also states the scope of the nonnegative-density exports.
 
@@ -947,6 +950,14 @@ T. Tao,
 \emph{Almost all orbits of the Collatz map attain almost bounded values},
 Forum Math. Pi \textbf{10} (2022), e12.
 \href{https://doi.org/10.1017/fmp.2022.8}{doi:10.1017/fmp.2022.8}.
+
+\bibitem{ShaikRate} I.~A. Shaik, \emph{Positive density of Collatz convergence at every rate above $3/\log(4/3)$},
+preprint, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.22871622}.
+
+\bibitem{Valbuena} L.~Valbuena, \emph{Collatz basin densities and canonical traces from first-passage stabilization},
+preprint, 2026.
+\href{https://github.com/x1xhlol/collatz-two-coordinate-obstruction/blob/main/paper/tao-basin-densities.tex}{Manuscript}.
 
 \end{thebibliography}
 \end{document}

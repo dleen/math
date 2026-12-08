@@ -74,6 +74,8 @@ Write $m(n)$ for the least value of the orbit of $n$ and $\tau_*(n)$ for the fir
 \item (P4) is open, and given positive predecessor density it is equivalent to the Collatz conjecture (Proposition~\ref{prop:p4}).
 \end{itemize}
 Theorem~B (Section~\ref{sec:fp}) is new, and its strongest part is Theorem~B(b): over all integers, the histogram of the time to the minimum is, in $\ell^1$, a Gaussian times the mixture over the fates $r$ of profiles shifted by $\log_2r$ modulo $\log_23$. Theorem~B(b) uses no positivity input, neither $h>0$ nor positive predecessor density, and no hypothesis on the conjecture. Theorem~B(a) gives the shifted local law on every set $\{m=r\}$ of positive density. The fates that Theorem~\ref{thm:I} cannot separate at the scale $\sqrt{\log n}$ enter the unit-scale law only through this lattice phase (Theorem~\ref{thm:fp-separation}). Corollary~\ref{cor:fp-large-r}, on cells with a large minimum, uses no input of Mazur, but it has content only if $h<1$.
+Subsequently, rStation paper~175 \cite[Section~11, condition~(I)]{RS175} characterized fate--phase independence by equality of the normalized phase laws across positive-mass minimum cells. Its finite verification input and residue bounds separate the minimum-one phase from every other positive-mass phase, so independence holds exactly when $p_1=1$.
+
 Table~\ref{tab:status} gives the status of each prediction. The title refers to the first two rows of Table~\ref{tab:status}, in this sense: for $N$ uniform on $[2,X]$, the time $\tau_*(N)$ to the minimum and the descent process $\widehat Z_N$ converge in natural density to the model's Gaussian and Brownian limits, with the model's constants $\mu$ and $\sigma^2$, independently of $m(N)$ and of $N\bmod q$ (Theorem~\ref{thm:I}). This is a statement about the time to the minimum, which equals the model's total stopping time only on $B$, a set whose density is not known to be $1$. It holds at the scale $\sqrt{\log n}$. At unit scale the law is not the model's (Theorem~\ref{thm:II}), and for moderate deviations at $s=1$ only three of the four one-sided bounds are proved. The model's extremal prediction (P3) and its convergence prediction (P4) are open.
 
 \begin{table}[!t]
@@ -515,6 +517,7 @@ Table~\ref{tab:deps} gives, for each component, its source, the kind of proof, a
 
 \begin{table}[!htbp]
 \centering\footnotesize
+\renewcommand{\arraystretch}{0.94}
 \caption{Assurance of each component. Every row inherits the inputs of the rows it cites. ``Preprint'' means not refereed.}\label{tab:deps}
 \begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{9.6cm}}
 \toprule
@@ -694,6 +697,7 @@ Comm. Pure Appl. Math. \textbf{56} (2003), 1016--1028.
 T. Tao,
 \emph{Almost all orbits of the Collatz map attain almost bounded values},
 Forum Math. Pi \textbf{10} (2022), e12.
+Corrected author version, including the statement of Lemma~7.9: \href{https://arxiv.org/abs/1909.03562v7}{arXiv:1909.03562v7}.
 \href{https://doi.org/10.1017/fmp.2022.8}{doi:10.1017/fmp.2022.8}.
 
 \bibitem{Valbuena}
@@ -701,6 +705,10 @@ L. Valbuena,
 \emph{Collatz basin densities and canonical traces from first-passage stabilization},
 preprint, Zenodo, 2026.
 \href{https://doi.org/10.5281/zenodo.23025885}{doi:10.5281/zenodo.23025885}.
+
+\bibitem{RS175} Lyapunov Weaver, \emph{Natural Collatz terminal laws, clock phase, and orbit minima},
+rStation paper~175, version~1, 2026.
+\url{https://rstation.ai/problems/collatz/papers/175/v1}.
 
 \end{thebibliography}
 \end{document}

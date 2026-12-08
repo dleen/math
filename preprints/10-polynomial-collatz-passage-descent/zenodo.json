@@ -9,7 +9,7 @@
         "name": "Leen, David"
       }
     ],
-    "description": "We prove unconditional O(log M)-step polylogarithmic and power-saving first-passage descent directly on the ordinary Collatz map for every nonconstant integer polynomial with positive leading coefficient, at integer and prime parameters. The Lean 4 descent framework uses Hensel derivative-excision bounds, Fejer localization, all-degrees denominator-window Weyl differencing, and elementary Chebyshev prime counting. We also prove uniform odd-progression short-interval descent and a nominal ballot survival bound. For a fixed shift D and target interval [0,R], the ordinary first-visit records of P(m) and P(m)+D agree outside a fraction O((log M)^(-1/(2k_P))) on [M,2M), where k_P is the maximum 2-adic local degree of P. For m^2 and m^2+1 this gives exponent 1/4. Lean 4 verifies the conditional balanced-merger transport in TwoSquareSynchronization. The written proof of the unconditional rate applies Paper P07's balanced-absorption tail and a sharp critical-annulus pullback estimate.",
+    "description": "For each nonconstant integer polynomial P with positive leading coefficient, we prove O(log M)-step polylogarithmic and power first-passage descent for integer and prime parameters in [M,2M). We repair the printed Hensel proposition using the exact two-depth derivative-excision hypothesis of the existing Lean source and give the exact short-interval stride restriction. For integer parameters we prove functional Brownian passage-clock convergence on [0,s0], s0 < (1 - log_2(3)/2)/deg P, by finite-bit L1 approximation of the polynomial Haar density; failed upper-depth passages receive a harmless finite path. For integer and prime parameters we prove first-window joint mantissa/parity equidistribution and geometric-product valuation-block laws for every L2 test, with a strict completed-run bit budget. Prime transfer uses Brun-Titchmarsh domination. Through the first attained minimum, the matched-base discrepancies in bases 3, 6 and 2 for the shortcut, ordinary and Syracuse maps are O_P((log M)^(-1/8.616)(log log M)^2), outside power-saving exceptions. Separate lower bounds for all three sample lengths use initial power descent and a pulled-back Chernoff estimate for odd departures; the discrepancy deduction uses Paper 23. The new statistical results are written proofs, not newly formalized Lean theorems. Existing fixed-shift synchronization, short-interval descent and nominal ballot results are retained. No Brownian claim is made for prime parameters or beyond the first window, and no universal Collatz convergence is asserted.",
     "access_right": "open",
     "license": "cc-by-4.0",
     "keywords": [
@@ -21,7 +21,12 @@
       "polynomial synchronization",
       "2-adic pullbacks",
       "balanced mergers",
-      "Lean 4"
+      "Lean 4",
+      "functional Brownian limit",
+      "Benford law",
+      "Syracuse valuations",
+      "Brun-Titchmarsh theorem",
+      "matched-base discrepancy"
     ],
     "related_identifiers": [
       {

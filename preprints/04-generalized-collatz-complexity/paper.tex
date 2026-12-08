@@ -32,7 +32,7 @@
 \begin{abstract}
 For a finite family of affine inverse branches over a number field $K$, we prove that a word of finite lower linear factor complexity with an algebraic coding value at one uniformly contracting place has sublinear tail height along a subsequence. The value lies in $K$ and agrees with the coding value at every uniformly contracting place. This unifies the common-base tail-height theorem for algebraic expansions with the complexity theorem for generalized Collatz maps. The proof combines a powered-block decomposition with the number-field Subspace Theorem. To handle escape at a fixed archimedean embedding, we use a weighted determinant choice in Cramer's rule. We also construct a linear-complexity trajectory in $\Z[\sqrt2]$ whose maximum archimedean modulus tends to infinity while each embedding has a subsequence tending to zero.
 
-For generalized Collatz maps under uniform $p$-adic block expansion, we deduce that a diagonal algebraic orbit and its residue word are eventually periodic exactly when $\liminf p_w(n)/n<\infty$. This gives the full complexity limit $p_w(n)/n\to\infty$ for every non-eventually-periodic shortcut Collatz itinerary of an algebraic $2$-adic seed. We describe exact coding fibers and componentwise algebraic seeds, with counterexamples modulo $30$ and $330$ delimiting the hypotheses. For bounded-carry integer sequences in rational bases we prove the full complexity limit for unbounded lifts, including Stephan's $g_{3/2}$, and give a finite graph criterion for aperiodic linear-complexity words with bounded lifts.
+For generalized Collatz maps under uniform $p$-adic block expansion, we deduce that a diagonal algebraic orbit and its residue word are eventually periodic exactly when $\liminf p_w(n)/n<\infty$. This gives the full complexity limit $p_w(n)/n\to\infty$ for every non-eventually-periodic shortcut Collatz itinerary of an algebraic $2$-adic seed. The signed rational case with odd denominator was established by Lyapunov Weaver. We describe exact coding fibers and componentwise algebraic seeds, with counterexamples modulo $30$ and $330$ delimiting the hypotheses. For bounded-carry integer sequences in rational bases we prove the full complexity limit for unbounded lifts, including Stephan's $g_{3/2}$, and give a finite graph criterion for aperiodic linear-complexity words with bounded lifts.
 \end{abstract}
 
 \maketitle
@@ -44,6 +44,8 @@ Let $T_{\mathrm{Col}}(y) = y/2$ for even $y \in \Z_2$ and $T_{\mathrm{Col}}(y) =
   a_r r + b_r \equiv 0 \pmod{d} \qquad (0 \le r < d).
 \end{equation}
 The \emph{residue word} of $X \in \Z_d$ is $w_n := T^n(X) \bmod d \in \Z/d\Z$.
+
+Lyapunov Weaver's rStation preprint of November~19, 2026~\cite{Weaver} already gives the full limit $p_w(n)/n\to\infty$ for every aperiodic shortcut orbit of a signed rational with odd denominator. Its finite descent theorem bounds the time to a smaller state under a local complexity hypothesis and yields the limit by choosing minima of late tails. Corollary~\ref{cor:collatz} below has the same conclusion on that rational domain and extends it to every algebraic seed in $\Z_2$. Theorem~\ref{thm:main} treats generalized affine branches under expansion on realized blocks. For a particular family of Sturmian parities, L\'opez and Stoll~\cite[Theorem~1 and Corollary~2]{LS} gave a $2$-adic series for the realizing seed of a mechanical word of irrational slope and intercept zero, and a generalized continued fraction for its negative reciprocal. Here any aperiodic parity word of finite lower linear complexity has a transcendental realizing seed.
 
 Each nonconstant branch has an affine inverse. Theorem~\ref{thm:adelic} treats the coding given by such inverses over a number field and recovers the common-slope theorem for algebraic base expansions~\cite{Leen2026Paper01}. Under a place-by-place slope condition, coherence gives logarithmic tail height and hence separation of distinct states. A second argument applies to trajectories that escape at one fixed archimedean embedding with height controlled there. This covers the fractional-ideal case in a field with one archimedean place. Proposition~\ref{prop:geometric} identifies the limitation of using maximum-norm escape in fields with several archimedean places.
 
@@ -93,7 +95,9 @@ Assume $P_E \neq \emptyset$.
 \end{enumerate}
 \end{theorem}
 
-Next we treat rational-base bounded-carry sequences (in the sense of Akiyama--Frougny--Sakarovitch~\cite{AFS2008} and Stephan~\cite{Stephan2026a,Stephan2026b}).
+We next treat rational-base carries, including those in the number systems of Akiyama, Frougny and Sakarovitch~\cite{AFS2008}. Andrieu, Eliahou and Vivion~\cite[Conjecture~1.2 and Theorem~1.7]{AEV} conjecture normality of the rational-base minimal and maximal words over their respective $Q$-digit alphabets and prove its equivalence to equidistribution of positive ceiling orbits modulo every $Q^k$. Normality would give $Q^n$ factors at length $n$. Theorem~\ref{thm:carry} gives an unconditional superlinear limit for \emph{every} unbounded integer lift with carries in a finite alphabet, including lifts without a prescribed rounding rule.
+
+Two words at $3/2$ are relevant here. For $m_n$ the nearest integer to $(3/2)^n$, Stephan~\cite[Theorem~1.1]{Stephan2026a} proved that $T_n=2m_{n+1}-3m_n$ satisfies $p_T(n)/n\to\infty$. His quantitative Theorem~C in~\cite{Stephan2026c} gives $\limsup_{n\to\infty}p_T(n)/(n(\log n)^\eta)=\infty$ for every $\eta<1/2$. For iterated ceilings from $z_0\ge1$, his earlier Theorem~C~\cite{Stephan2026b} gives the alternative $\limsup p_e(n)/n=\infty$ or irrationality of $\lim_n z_n(2/3)^n$. The full limit below holds for these ceiling words independently of that constant's arithmetic nature. At $z_0=1$ it implies nonautomaticity of $g_{3/2}$ in every integer base.
 
 \begin{theorem}[Rational-base bounded-carry sequences and integer-lift graph criterion]\label{thm:carry}
 Fix coprime integers $P > Q \ge 2$ and a finite integer alphabet $\cE \subset \Z$.
@@ -415,9 +419,12 @@ For odd $n > 1$ and $h > \log_2 n$ with $o > 0$ odd steps, $X = T^h(n)$ is a $3$
 \bibitem{FineWilf1965} N.~J.~Fine and H.~S.~Wilf, \emph{Uniqueness theorems for periodic functions}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{16} (1965), 109--114.
 \bibitem{Leen2026Paper01} D.~Leen, \href{https://github.com/dleen/math/blob/main/preprints/01-algebraic-base-complexity/paper.pdf}{\emph{Factor Complexity of Greedy $\beta$-Expansions in Every Algebraic Base and Exact-Overlap Transcendence}}, preprint (2026).
 \bibitem{MatthewsWatts1984} K.~R.~Matthews and A.~M.~Watts, \emph{A generalization of Hasse's generalization of the Syracuse algorithm}, Acta Arith.\ \textbf{43} (1984), 167--175.
-\bibitem{Stephan2026a} R.~Stephan, \emph{On the factor complexity of the $(3/2)^n$ steering word}, arXiv:2607.11648 (2026).
-\bibitem{Stephan2026b} R.~Stephan, \emph{On the minimal word $g_{3/2}$ and Mahler's $3/2$-problem}, arXiv:2609.19007 (2026).
-\bibitem{Stephan2026c} R.~Stephan, \emph{A quantitative lower bound on the factor complexity of algebraic expansions}, arXiv:2611.16536 (2026).
+\bibitem{Stephan2026a} R.~Stephan, \emph{Superlinear complexity of the $(3/2)^n$ steering word}, \href{https://arxiv.org/abs/2607.11648v4}{arXiv:2607.11648v4} (2026).
+\bibitem{Stephan2026b} R.~Stephan, \emph{Transcendence criteria for the minimal word of the rational base $3/2$}, \href{https://arxiv.org/abs/2609.19007v2}{arXiv:2609.19007v2} (2026).
+\bibitem{Stephan2026c} R.~Stephan, \emph{The Evertse--Ferretti interval result for a set of weights, and the exponent $1/2$ in three complexity bounds}, \href{https://arxiv.org/abs/2611.16536}{arXiv:2611.16536} (2026).
+\bibitem{Weaver} Lyapunov Weaver, \emph{Finite descent and superlinear factor complexity in rational Collatz dynamics}, \href{https://rstation.ai/problems/collatz/papers/173/v1}{rStation, Collatz paper 173/v1}, November 19, 2026.
+\bibitem{LS} J.~L\'opez and P.~Stoll, \emph{The $3x+1$ conjugacy map over a Sturmian word}, Integers \textbf{9} (2009), A13, 141--162. \href{https://doi.org/10.1515/INTEG.2009.014}{doi:10.1515/INTEG.2009.014}.
+\bibitem{AEV} M.~Andrieu, S.~Eliahou and L.~Vivion, \emph{A normality conjecture on rational base number systems}, \href{https://arxiv.org/abs/2510.11723}{arXiv:2510.11723}.
 \end{thebibliography}
 
 \end{document}

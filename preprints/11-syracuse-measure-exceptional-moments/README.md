@@ -14,7 +14,9 @@ On $[8/15,2/3]$ the maximizing residue is $-1$ at depths one and two. It switche
 
 At $r=2/3$, the Haar density has finite relative entropy, with refinement information $I_n=O(n^{-5/4})$ and $\|W_n-f\|_1=O(n^{-1/8})$. The fixed point $-1$ rules out a continuous density and absolutely summable Fourier coefficients. The transfer operator preserves Haar integral and has spectral radius $e^{p(2/3)}$ on continuous mean-zero functions, while every finite projected chain is nilpotent on mean-zero densities. Fine Hölder oscillations rule out a contracting Lasota–Yorke inequality with an $L^1$ remainder, and factor one is impossible for a positive finite-depth Lyapunov witness.
 
-The positive normalized limsup locus and the zero-dimensional minimum-lower-dimension locus are classified on $0<r\le8/15$. The paper also gives two-sided fair second-moment brackets, the all-geometric sharp child floor and the mod-81 slow-periodic exclusion.
+The positive normalized limsup locus and the zero-dimensional minimum-lower-dimension locus are classified on $0<r\le8/15$. The paper gives the clock-restricted bracket $\sqrt m\ll\mathbb E_U H_m^2\ll m$, the all-geometric sharp child floor and the mod-81 slow-periodic exclusion. For the unrestricted fair law, Lyapunov Weaver established the pressure exponents on both sides of order two and the sharp order $\mathbb E_U f_m^2\asymp m$. The latter improves the suite's $O(m^{3/2})$ upper bound after conversion to unit Haar. [rStation 9, Theorem 9](https://rstation.ai/problems/collatz/papers/9/v2) · [rStation 146, collision-energy corollary](https://rstation.ai/problems/collatz/papers/146/v1)
+
+Reading finite Collatz gaps in reverse turns the uniform peak estimate into a bound on the number of canonical words with a fixed endpoint residue. [Paper 25, reversed-gap peak fibre theorem](../25-prescribed-collatz-continuations-horizon/paper.pdf)
 
 ## Lean 4 Verification
 

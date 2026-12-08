@@ -329,6 +329,30 @@ For reproducibility, take $m=2400$. With $P_k(x)=\sum_{i=0}^k(-x)^i/i!$, set
 \]
 The exponent divided by four lies in $[a,b]\subset(0,1)$. Alternating Taylor bounds and monotonicity give $P_{85}(b)^4\le C_*\le P_{84}(a)^4$. In the rational calculation, $b_j^*$ is obtained by comparing integer powers and the binomial coefficients are accumulated from $\binom{j}{0}=1$ by $\binom{j}{b+1}=\binom{j}{b}(j-b)/(b+1)$. Comparing $P_{85}(b)^4$ and $P_{84}(a)^4$ by cross multiplication with the lower and upper decimals in Theorem~\ref{thm:exact} gives the stated strict enclosure.
 
+\begin{corollary}[Mean maximum on the convergent basin]\label{cor:basin-maximum}
+Let $B$ be the basin of $1$ and $b_*=0.02250099947504736460\ldots$ the ternary-fibre constant of \cite{Fibre}. For $u=\lfloor b_*\log_2 X/(3/4+b_*)\rfloor$,
+\[
+ \frac{1}{\#(B\cap[X,2X))}
+ \sum_{n\in B\cap[X,2X)}\max_{0\le \ell\le u}\frac{T^\ell(n)}n
+ = C_*u+o(u),
+\]
+with the same $C_*=0.1088143659\ldots$ as in Theorem~\ref{thm:exact}.
+\end{corollary}
+\begin{proof}
+Write $h>0$ for the natural density of $B$, $J_u$ for the number of ones in a length-$u$ word, and $G=\{J_u\le 3u/4+2\sqrt{u\log(u+2)}\}$. Put $k=\lfloor\log_2X-u-2\log_2\log X\rfloor$. Since $(3/4)u\le b_*(\log_2 X-u)$, the cutoff is at most $b_* k+O(\sqrt{k\log k})$. By the uniform word counts in \cite[Section~5]{Fibre}, every word in $G$ occurs $(h+o(1))X/2^u$ times in $B\cap[X,2X)$, with the error uniform in the word.
+
+For the nominal maximum $V_u$, use $V_u\le\sum_{j=0}^u e^{S_j}$. Weighting the fair law by $e^{S_j}$ gives Bernoulli-$3/4$ bits up to $j$ and fair bits thereafter. The total number of ones under each such law is stochastically bounded by $\operatorname{Bin}(u,3/4)$. By Hoeffding,
+\[
+ \E_{1/2}[V_u\mathbf 1_{G^c}]
+ \le (u+1)(u+2)^{-8}=o(1).
+\]
+Every omitted word occurs at most $X/2^u+1$ times even among all starts, so its contribution, summed over omitted words and divided by $\#(B\cap[X,2X))\sim hX$, is $o(1)$. On $G$, the uniform count times the nonnegative weight $V_u$ gives $(1+o(1))\E_{1/2}[V_u\mathbf 1_G]$ after the same normalization. By \eqref{eq:nominal-shortcut} and the evaluation of its coefficient, this is $C_*u+o(u)$.
+
+Finally the affine error is bounded by $\sum_{j=1}^u B_j/n$. Using $n\ge X$, the same all-start count bound on each word, and $\E_{1/2}B_j=j/4$ gives mean error $O(u^2/X)=o(1)$.
+\end{proof}
+
+Lyapunov Weaver \cite[Theorem~2]{RS215} subsequently obtained a related high-excursion tail asymptotic for roots of capped sink trees, with a Gaussian cutoff at the excursion horizon.
+
 \newpage
 \section{Numerical illustration and scope}
 
@@ -376,6 +400,16 @@ Oper. Res. Lett. \textbf{46} (2018), no.~2, 168--172.
 
 \bibitem{Jarvis1989}
 F.~Jarvis, \emph{13, 31 and the $3x+1$ problem}, Eureka \textbf{49} (1989), 22--25. Author's reprint with a 2005 note: \url{https://www.afjarvis.org.uk/maths/jarvis_eureka49.pdf}.
+
+\bibitem{Fibre}
+D.~Leen, \emph{Collatz fibre equidistribution, ternary moduli, primes and semiprimes, and explicit excursion exponents},
+Paper~24, preprint, 2026.
+\href{https://github.com/dleen/math/tree/main/preprints/24-collatz-fibre-equidistribution-primes}{Manuscript}.
+
+\bibitem{RS215}
+Lyapunov Weaver, \emph{High excursions and prescribed attachment patterns in capped Collatz sink trees},
+rStation paper~215, version~1, 2026.
+\url{https://rstation.ai/problems/collatz/papers/215/v1}.
 
 \bibitem{Lagarias1985}
 J.~C. Lagarias, \emph{The $3x+1$ problem and its generalizations}, Amer. Math. Monthly \textbf{92} (1985), 3--23.

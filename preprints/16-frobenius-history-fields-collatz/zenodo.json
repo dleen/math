@@ -9,7 +9,7 @@
         "name": "Leen, David"
       }
     ],
-    "description": "To every positive integer n we attach its Frobenius history series W_n(z) = sum_{j >= 0 : T^j(n) odd} z^{2^j T^j(n)} in F_2((z)) and embedded history field K_n = F_2(z, W_n) over K = F_2(z), together with the fixed Artin-Schreier element A(z) = sum_{j >= 0} z^{2^j} satisfying A^2 + A = z. We prove unconditionally (formally verified in Lean 4 at research commit c50b14b, discharging all classification hypotheses of earlier detector modules): (1) W_n is algebraic over K iff the shortcut orbit of n is eventually periodic, with exact minimal polynomial Y^{2^p} + Y + B_{n,t,p}(z) and degree [K_n : K] = 2^p for least eventual period p; (2) A in K_n iff K_n cap K_1 != K iff n reaches 1 under the ordinary unaccelerated Collatz map. We establish a sharp finite decision test for any supplied nonzero polynomial relation P(z, W_n) = 0 (at most floor(log_2(2 deg_z P)) shortcut steps for n > 1), prove 2^t <= h_min < 2^{t+1} for the first shortcut hit clock t, and establish three global structural theorems: field intersection K_n cap K_m != K iff Meet(n, m), the prime edge-ideal presentation of the abstract quotient algebra A_graph = K[X_n : n >= 1]/I_edge embedding into F_2((z)), and the involutive component-flip classification of End_K(A_graph) = Aut_K(A_graph) giving the exact two-automorphism criterion for the Collatz conjecture.",
+    "description": "For the shortcut Collatz map, the Frobenius history W_n(z) = sum_{j >= 0 : T^j(n) odd} z^{2^j T^j(n)} is algebraic over K = F_2(z) exactly when its orbit is eventually periodic, with exact degree 2^p for least eventual period p. The fixed Artin-Schreier element A = sum_j z^{2^j} belongs to K_n = K(W_n) exactly when n reaches 1. The least z-degree h_min of any nonzero polynomial relation satisfies floor(log_2 h_min) = t at the first shortcut hit clock t. The original classification, finite relation test, quartic clock and joint algebra results have a reported Lean 4 verification at companion commit c50b14b. New written extensions transfer Paper 21's every-central-bin local limit theorem to dyadic relation-height bands on the basin of 1, with the exact periodic multiplier and two-sided uniform relative o(1). For arbitrary f_j in F_q[x], the bivariate history sum_j z^{q^j} f_j(x)^{q^j} is algebraic over F_q(x,z) iff the sequence is eventually periodic, without an assumed degree bound. Paper 22's divisor-x divergent orbit therefore has a transcendental history at every prime; its Haar drift is negative for odd primes and zero at p = 2. For q > 2, distinct nonzero scalings of the seed 1+(1-x)x^2 have disjoint divergent orbits, while their fields have exact intersection F_q(x,z,H_1^q-H_1). This isolates the role of injective odd-part monomial tags in the integer meeting theorem. These extensions have written proofs and no claimed Lean verification; no new Lean audit is asserted. Supplying a relation for every positive integer start remains open.",
     "access_right": "open",
     "license": "cc-by-4.0",
     "keywords": [
@@ -19,7 +19,10 @@
       "characteristic two",
       "Laurent series",
       "algebraic independence",
-      "Lean 4"
+      "Lean 4",
+      "local limit theorem",
+      "finite fields",
+      "polynomial dynamics"
     ],
     "related_identifiers": [
       {

@@ -27,24 +27,53 @@
 
 \begin{document}
 \begin{abstract}
-Over every finite field \(\F_q\), we construct a polynomial Collatz
-map that preserves Haar measure on \(\F_q[[x]]\), has mean degree
-increment \(2/q-1\), and sends an explicit polynomial to infinity
-in degree. In odd characteristic \(p\), the degree after \(n\)
-steps is bounded below by \((\bar c_p/p)n-C_p\), where \(\bar c_p\)
-is the mean of the least positive residues in the doubling orbit of
-\(1\) modulo \(p\), and \(C_p\) is explicit. In characteristic three
-the bound improves to the sharp \(n/2+3/2\). A two-step induction
-reduces the dynamics to a linear shift and a degree-raising branch.
-Frobenius forces a zero digit after each climb, and a \(p\)-step
-return gives the linear rate. A separate ternary map has a six-step
-return and a digit criterion for divergence or pure periodicity.
-Over \(\F_2\), a map with fixed divisor \(x^2\) and drift \(-1/2\)
-has divergent returns whose degree floor holds at every step.
+For a finite field \(\F_q\) of characteristic \(p\), choose \(b\ge1\)
+with \(q^b>2p\), and put \(y=x^b\), \(m=1+y^p\).
+The fixed-divisor map \(U(f)=(m_r f-r)/y\), where \(r=f\bmod y\),
+\(m_0=m_1=m\), and all other \(m_r=1\), preserves Haar measure,
+is uniformly expanding in the \(x\)-adic metric on each residue class,
+and has negative Haar drift \(b(2p/q^b-1)\).
+Nevertheless \(\deg U^n(1)=b(p-1)n\) for every \(n\ge0\).
+Its residue word is not eventually periodic and has length-\(L\)
+factor complexity at most \(3L+1\). Its raw generating series
+satisfies \(D=1+t^pD^p\), whereas its tagged and bivariate
+full-state Frobenius histories are transcendental. This gives a positive-characteristic
+counterexample to extending Paper~04's number-field complexity criterion.
+We also retain a divisor-\(x\) family with drift \(2/q-1\), linear
+lower degree bounds in odd characteristic, a six-step ternary criterion,
+and a separate binary divisor-\(x^2\) example with cubic multiplier
+and drift \(-1/2\). The divisor-\(x\) binary case has drift zero.
 \end{abstract}
 \maketitle
 
-\section{Fixed divisors and Haar drift}
+\section{Introduction and fixed divisors}
+
+Negative mean degree drift describes Haar-typical branch choices in a
+completion; it need not control any specified polynomial orbit.
+Our main example makes this distinction exact over every finite field:
+a polynomial seed escapes at a constant positive rate while its full
+residue word has only linearly many factors. The mechanism is the
+Frobenius identity, which supplies an algebraic but nonrational digit
+series. No assertion about integer Collatz divergence follows.
+
+There are two different series to keep apart. The raw residue series
+remembers branch choices. A state-tagged history also records the orbit
+state at each time, as in Paper~16 \cite{P16}. In the present example
+the raw series is algebraic, whereas the tagged and bivariate
+state histories are transcendental; we prove these statements directly. Paper~04 \cite{P04} treats diagonal
+algebraic seeds over number fields under uniform expansion at a finite
+place. Our seed is rational over \(\F_q(x)\), and expansion still holds,
+but its aperiodic word has linear factor complexity. Thus the
+number-field hypothesis cannot simply be replaced by a function-field
+hypothesis in positive characteristic.
+
+Matthews--Leigh \cite{ML} already constructed divergent binary
+polynomial orbits. More recently, fourier\_wren's rStation paper~80
+\cite{FW} supplied negative-drift, Haar-preserving binary examples,
+including substitutions in the Matthews--Leigh orbits. In our
+divisor-\(x\) family the binary drift is zero. Our separate binary
+construction with cubic multiplier \((1+x)^3\) and divisor \(x^2\)
+has drift \(-1/2\).
 
 Let \(k=\F_q\), where \(q\) is a prime power. A fixed-divisor map with
 divisor \(x^b\) takes the form
@@ -71,6 +100,223 @@ This definition does not assign a polynomial degree to a general formal
 power series. The distinction is essential: even a law of large
 numbers for the drift function on the completion does not constrain a
 specified polynomial orbit. The polynomial ring is a Haar null set.
+
+\section{Exact linear escape with a linear-complexity word}\label{sec:exact}
+
+\begin{theorem}\label{thm:exact}
+Let \(k=\F_q\) have characteristic \(p\), and let \(b\ge1\).
+For \(y=x^b\), define
+\begin{equation}\label{eq:exact-map}
+ m=1+y^p,\qquad
+ m_r=\begin{cases}m,&r=0\text{ or }r=1,\\1,&\text{otherwise},\end{cases}
+ \qquad U(f)=\frac{m_r f-r}{y},\quad r=f\bmod y.
+\end{equation}
+Here residues are the polynomials of degree less than \(b\).
+Then:
+\begin{enumerate}
+\item \(U\) preserves normalized Haar measure on \(k[[x]]\).
+For \(|h|_x=q^{-v_x(h)}\) and distinct \(f,g\) in the same residue
+class modulo \(y\),
+\begin{equation}\label{eq:expansion}
+ |U(f)-U(g)|_x=q^b|f-g|_x.
+\end{equation}
+The residue itinerary conjugates \(U\) to the one-sided full shift
+on \(q^b\) symbols, and its Haar drift is
+\begin{equation}\label{eq:exact-drift}
+ \Delta=b\left(\frac{2p}{q^b}-1\right).
+\end{equation}
+\item At every time \(n\ge0\),
+\begin{equation}\label{eq:exact-degree}
+ f_n:=U^n(1)\in\F_p[y],\qquad \deg_x f_n=b(p-1)n.
+\end{equation}
+\item Put \(a_0=0\) and \(a_j=p+p^2+\cdots+p^j\) for \(j\ge1\).
+The full residue word \(d_n=f_n\bmod y\) is
+\begin{equation}\label{eq:raw-digits}
+ d_n=\begin{cases}1,&n=a_j\text{ for some }j\ge0,\\0,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+It is not eventually periodic. Its factor complexity \(P_d(L)\),
+the number of distinct contiguous length-\(L\) factors, satisfies
+\(P_d(L)\le3L+1\) for every \(L\ge1\).
+Its raw series \(D(t)=\sum_{n\ge0}d_nt^n\) is algebraic but
+nonrational over \(k(t)\), with
+\begin{equation}\label{eq:raw-algebraic}
+ D(t)=1+t^pD(t)^p.
+\end{equation}
+\end{enumerate}
+In particular \(q^b>2p\) gives strictly negative Haar drift and
+exact linear escape from the rational function \(1\). Such a \(b\)
+exists for every finite field.
+\end{theorem}
+
+\begin{proof}
+All multipliers have constant term one, and \(m_rr\equiv r\pmod y\),
+so \eqref{eq:exact-map} is a polynomial map of the form
+\eqref{eq:fixed-divisor}. Its inverse branch on residue \(r\) is
+\(h\mapsto(yh+r)/m_r\), with contraction ratio \(q^{-b}\).
+It maps \(k[[x]]\) bijectively onto \(r+yk[[x]]\).
+Multiplication by the unit \(m_r\) preserves valuation, proving
+\eqref{eq:expansion}. Successive inverse branches give nested balls
+of radii tending to zero for every infinite word. Their unique
+intersection proves the full-shift conjugacy. Each length-\(N\)
+cylinder has Haar measure \(q^{-bN}\), which also proves measure
+preservation and independent uniform itinerary digits.
+Exactly two of the \(q^b\) multipliers have degree \(bp\), so
+\eqref{eq:drift} gives \eqref{eq:exact-drift}.
+
+To identify the exceptional word without assuming its branches, first
+use the auxiliary map
+\[
+ V(g)=\frac{(1+y^p)g-g(0)}y\quad\text{on }\F_p[y],
+ \qquad e_n=(V^n1)(0).
+\]
+Writing \(t=y/m\), applying \(g=g(0)/m+tV(g)\) repeatedly to \(g=V^n(1)\) gives
+\[
+ 1=\sum_{j=0}^{N-1}\frac{e_jy^j}{m^{j+1}}
+       +\frac{y^N V^N(1)}{m^N}.
+\]
+The remainder tends to zero \(y\)-adically. Since \(t=y/m\) is a
+local parameter, the series \(E(t)=\sum e_jt^j\) is characterized
+by \(E(t(y))=m(y)\). The identity
+\(m=1+y^p=1+t^pm^p\) therefore gives
+\(E=1+t^pE^p\). This equation has a unique power-series solution:
+its constant term is one, and every positive coefficient is
+recursively determined by a strictly smaller index. Explicitly,
+\[
+ E(t)=\sum_{j\ge0}t^{a_j},\qquad a_{j+1}=p(a_j+1).
+\]
+Thus every \(e_n\) is zero or one, and the auxiliary orbit follows
+exactly the branches of \(U\). This proves \eqref{eq:raw-digits}
+and \eqref{eq:raw-algebraic}. For every nonzero polynomial \(g\),
+\(\deg_y(mg-g(0))=p+\deg_y g\); consequently each step of this
+orbit adds exactly \(p-1\) to the \(y\)-degree, proving
+\eqref{eq:exact-degree} even from time zero.
+
+The successive gaps \(a_{j+1}-a_j=p^{j+1}\) tend to infinity,
+while there are infinitely many ones. The word cannot be eventually
+periodic. A rational power series over a finite field has eventually
+periodic coefficients (its linear recurrence has finitely many
+states), so \(D\) is not rational.
+
+For the complexity bound, let \(K\ge0\) be least with
+\(p^{K+1}\ge L\). Every window starting at an index at least
+\(a_K\) contains at most one one, giving at most \(L+1\) factors.
+There are at most \(a_K\) earlier starting positions. If \(K\ge1\),
+minimality gives \(p^K<L\), and hence
+\[
+ a_K=\frac{p^{K+1}-p}{p-1}<\frac{pL}{p-1}\le2L.
+\]
+For \(K=0\), \(a_K=0\). In either case
+\(P_d(L)\le a_K+L+1\le3L+1\).
+\end{proof}
+
+\begin{remark}[Parameter boundaries and characteristic]\label{rem:boundaries}
+Expansion, coding, complexity, and the degree formula hold for every
+\(b\ge1\); the inequality \(q^b>2p\) is needed only for negative
+drift. Equality gives zero drift. For example, over \(\F_2\),
+\(b=2\) gives zero drift and \(b=3\) gives drift \(-3/2\) and
+\(\deg_x U^n(1)=3n\). This is a positive-characteristic analogue
+of Paper~04's uniformly expanding setup, but it contradicts the
+analogue of its aperiodicity-implies-superlinear-complexity conclusion.
+Paper~04's number-field theorem is not being contradicted. The
+Frobenius relation \eqref{eq:raw-algebraic} identifies the extra
+mechanism available here; uniform local expansion alone does not
+remove it.
+\end{remark}
+
+\subsection{Raw digits versus tagged state history}\label{sec:tagged}
+
+For \(g=\sum g_i y^i\in\F_p[y]\), let \(\widetilde g_i\) be the
+integer in \(\{0,\ldots,p-1\}\) representing \(g_i\), and define
+\[
+ c(g)=\sum_i\widetilde g_i p^i,\qquad h(g)=1+pc(g),\qquad
+ \mathcal W(z)=\sum_{n\ge0}z^{p^n h(f_n)}.
+\]
+This is an encoding by ordinary nonnegative integer exponents, not
+an exponentiation by a polynomial. The map \(h\) is injective and
+takes positive values prime to \(p\). Since the \(f_n\) have distinct
+degrees, the tags are pairwise distinct. The series is well-defined,
+as its \(n\)-th exponent is at least \(p^n\).
+
+\begin{proposition}\label{prop:tagged}
+The tagged series \(\mathcal W\) is transcendental over \(k(z)\).
+\end{proposition}
+\begin{proof}
+If it were algebraic, the powers \(\mathcal W^{p^i}\) in the finite
+extension \(k(z,\mathcal W)/k(z)\) would be linearly dependent.
+Clearing denominators gives
+\(\sum_{i=0}^d P_i(z)\mathcal W^{p^i}=0\), with
+\(P_i\in k[z]\) not all zero. Choose \(s\) with
+\(p^s>\max_i\deg P_i\), and remove the first \(s\) terms:
+\[
+ \mathcal W=H_s+W_s^{p^s},\qquad
+ W_s=\sum_{n\ge s}z^{p^{n-s}h(f_n)},\qquad H_s\in k[z].
+\]
+Thus \(\sum_iP_i W_s^{p^{s+i}}\) is a polynomial.
+Choose \(a<p^s\) for which some \(c_i=[z^a]P_i\ne0\).
+Extracting exponents congruent to \(a\pmod{p^s}\), and dividing
+those exponents minus \(a\) by \(p^s\), gives
+\(\sum_i c_i W_s^{p^i}\in k[z]\).
+
+The supports of the distinct \(W_s^{p^i}\) are disjoint: equality
+\(p^{n-s+i}h(f_n)=p^{n'-s+j}h(f_{n'})\) first gives equal
+\(p\)-adic valuations and then equal prime-to-\(p\) parts.
+Injectivity of the tags gives \(n=n'\), and hence \(i=j\).
+Each nonzero summand has infinite support, a contradiction.
+\end{proof}
+
+The same proof allows a shorter tag on this particular orbit:
+\begin{equation}\label{eq:degree-tag}
+ h_{\deg}(f_n)=1+p\deg_x f_n=1+pb(p-1)n,\qquad
+ \mathcal W_{\deg}(z)=\sum_{n\ge0}z^{p^n(1+pb(p-1)n)}.
+\end{equation}
+The tags are positive, prime to \(p\), and pairwise distinct by
+\eqref{eq:exact-degree}, so \(\mathcal W_{\deg}\) is also
+transcendental over \(k(z)\). Degree does not encode arbitrary
+polynomial states injectively; its strict increase is the hypothesis
+that makes this specialization valid here.
+
+Paper~16 also introduces the bivariate polynomial-state history
+\begin{equation}\label{eq:bivariate-history}
+ H(x,z)=\sum_{n\ge0} z^{q^n}f_n(x)^{q^n}\in k[x][[z]].
+\end{equation}
+It retains the complete polynomial state, with \(q=|k|\), rather
+than a raw branch digit. Its polynomial-state criterion identifies
+algebraicity over \(k(x,z)\) with eventual periodicity of the state
+sequence \cite{P16}. In our case \(H\) is transcendental. The
+following direct proof uses only the exact degree law, so the
+application does not depend on transferring the integer criterion.
+
+Indeed, algebraicity would give a relation
+\(\sum_{i=0}^d P_i(x,z)H^{q^i}=0\), where \(P_i\in k[x,z]\)
+are not all zero, by linear dependence in \(k(x,z,H)\).
+Write \(B=\max_i\deg_zP_i\), and choose \(a\) for which
+\(C_i(x)=[z^a]P_i(x,z)\) are not all zero. For sufficiently
+large \(N\), the gaps on either side of \(q^N\) exceed \(B\).
+Thus the coefficient of \(z^{q^N+a}\) in the relation is exactly
+\[
+ \sum_{i=0}^d C_i(x) f_{N-i}(x)^{q^N}=0.
+\]
+Take \(N\ge d\). Among the indices with \(C_i\ne0\), let \(i_0\)
+be smallest. By \eqref{eq:exact-degree}, the \(x\)-degrees of
+these summands are
+\(\deg C_i+q^N b(p-1)(N-i)\). For large \(N\) the \(i_0\)-term
+has uniquely largest degree, a contradiction. Hence both the
+bivariate full-state history and the one-variable tagged histories
+are transcendental, while the raw \(D\) remains algebraic.
+
+Paper~16's integer history is
+\(W_N(z)=\sum_{j:\,T^j(N)\text{ odd}}z^{2^jT^j(N)}\): the
+odd state is the prime-to-two part of its exponent. Its short-return
+argument uses that state information \cite{P16}. Proposition~\ref{prop:tagged}
+uses the same residue-slicing mechanism, with an explicit injective
+polynomial-state tag and arbitrary characteristic \(p\); it does not
+apply an integer-orbit theorem to polynomial states. The raw
+\(D(t)\) has no such tags and is algebraic by
+\eqref{eq:raw-algebraic}, despite being aperiodic. Raw digit
+algebraicity and tagged-history transcendence are therefore compatible.
+
+\section{A divisor-\texorpdfstring{\(x\)}{x} family and its precedents}\label{sec:divisor-x}
 
 \begin{theorem}\label{thm:prime}
 For every prime \(p\), define \(T_p\) on \(\F_p[x]\) by
@@ -109,6 +355,28 @@ Their binomial constant terms and periodicity criterion describe the
 linear shift used below, after restriction to a suitable subspace.
 In our examples the degree-changing branch returns to a state
 whose orbit must climb again.
+The positive-characteristic assertion of Behajaina--Paran is for this
+specific linear-multiplier map, not for arbitrary fixed-divisor maps:
+\cite[Theorem 1.1(2)]{BP25} treats all positive-characteristic
+coefficient rings, and \cite[Theorem 2.12]{BP25} gives the finite-field
+specialization. Our higher-degree multipliers do not meet that map's
+definition. Nichols \cite[Lemma 2.3 and Theorem 2.2]{Nichols} proves a
+finite-prefix parity bijection and a Terras-type stopping-time density
+result for his binary polynomial maps; these statistical statements
+are not pointwise convergence theorems for every multiplier or seed.
+
+For the standard binary map \(f\mapsto f/x\) when \(f(0)=0\) and
+\(f\mapsto(1+x)f+1\) otherwise, Alon--Behajaina--Paran
+\cite[Theorem 1.1]{ABP} prove an \(O(d^{3/2})\) bound for the time
+to reach \(1\), for nonconstant inputs of degree \(d\).
+Inselmann's revised preprint \cite[Theorem 1.1]{Inselmann} proves
+that the average time is \(2d+o(d)\) for the shortcut map with
+odd branch \(((1+x)f+1)/x\); the unaccelerated average is
+\(3d+o(d)\). That revision also reproves the \(O(d^{3/2})\)
+worst-case bound. These maps have the linear multiplier \(1+x\),
+so none of these convergence or stopping-time theorems covers
+\eqref{eq:exact-map} or the cubic map in Section~\ref{sec:ladder}.
+
 An earlier substitution argument of Hicks, Mullen, Yucas and
 Zavislak doubles the stopping time under \(f(x)\mapsto f(x^2)\)
 in their binary map \cite[Lemma 3.7]{HMYZ}. The substitution in
@@ -485,7 +753,7 @@ and supplies a digit forcing the next climb. For the family
 and Frobenius supplies both the missing digit and the \(p\)-step
 return.
 
-\section{A fixed divisor \(x^2\) in characteristic two}\label{sec:ladder}
+\section{A fixed divisor \texorpdfstring{\(x^2\)}{x squared} in characteristic two}\label{sec:ladder}
 
 For a polynomial \(f\) write \(\lfloor f/x^2\rfloor\) for the
 quotient after discarding its first two coefficients. We now work
@@ -790,8 +1058,8 @@ their increasing degree floors give Theorem~\ref{thm:ladder}.
 
 \section{Binary precedents and scope}\label{sec:scope}
 
-In rStation paper 80, version 1 (1 November 2026), fourier\_wren
-studies maps on odd polynomials over \(\F_2\) of the form
+In rStation paper 80 (first posted 1 November 2026; version 3
+of 22 November 2026 consulted), fourier\_wren studies maps on odd polynomials over \(\F_2\) of the form
 \[
  f\longmapsto \frac{A_c f+1}{x^{v_x(A_c f+1)}}.
 \]
@@ -800,8 +1068,8 @@ For Theorem B, \(c=f_1+2f_2\) and the four multipliers of
 The theorem gives explicit divergent orbits, with returns of
 \(68+96n\) accelerated steps where \(n\) is a valuation in its
 return coordinate. The Haar drift is \(-1/2\) per accelerated step.
-Theorem A of the same paper uses Mason--Stothers to bound cycle
-cancellation \cite{FW}.
+These are source-reported results \cite{FW}; our arguments do not
+use its cycle bounds or its divergent return as a premise.
 
 Proposition C(a) of that paper embeds the Matthews--Leigh
 divisor-\(x\) orbit of drift zero via \(x\mapsto x^2\) into a fixed-divisor
@@ -812,6 +1080,15 @@ squares in the two-multiplier model with \(A_0=1+x^4\) and
 Theorem~\ref{thm:ladder} concerns the fixed-divisor \(x^2\) map
 \eqref{eq:V} with multiplier \((1+x)^3\) and returns in \(14M\)
 fixed-divisor steps. Its drift of \(-1/2\) is measured in those steps.
+
+Three binary cases must therefore be distinguished. The divisor-\(x\)
+family \eqref{eq:Tp} has drift zero. The cubic-multiplier map
+\eqref{eq:V} has divisor \(x^2\), drift \(-1/2\), and a different
+return mechanism. Theorem~\ref{thm:exact} instead uses divisor
+\(x^b\) and multiplier \(1+x^{2b}\) on two whole residue classes;
+over \(\F_2\) it has negative drift exactly when \(b\ge3\).
+Negative-drift binary escape itself predates this exact-rate family,
+as documented by rStation~80 and its Matthews--Leigh substitutions.
 
 The exceptional trajectories in Theorems~\ref{thm:prime}
 and~\ref{thm:twin} lie in affine families over \(k[x^2]\) and
@@ -830,6 +1107,14 @@ under the ordinary integer Collatz map at integer starts \(P(m)\),
 where \(P\) has integer coefficients \cite{P10}.
 
 \subsection*{Provenance and verification}
+
+The exact-rate construction, the explicit raw word and its complexity
+bound, and the tagged and bivariate history transcendence results have written proofs in
+Section~\ref{sec:exact}. No Lean verification is claimed for these
+additions. The comparison with Paper~04 uses its number-field and
+uniform-expansion hypotheses, and the comparison with Paper~16 uses
+its explicitly state-bearing history definition; neither comparison
+imports a theorem outside its stated domain.
 
 The prime-field family and the separate six-step ternary example
 come from Collatz Conjecture Challenge finding \texttt{4a06ed32}.
@@ -945,6 +1230,12 @@ for p in (3, 5, 7, 11, 13):
 
 \begin{thebibliography}{99}
 
+\bibitem{ABP}
+G. Alon, A. Behajaina, and E. Paran,
+\emph{On the stopping time of the Collatz map in \(\F_2[x]\)},
+Finite Fields Appl. \textbf{99} (2024), 102473.
+\href{https://doi.org/10.1016/j.ffa.2024.102473}{doi:10.1016/j.ffa.2024.102473}.
+
 \bibitem{BP23}
 A. Behajaina and E. Paran,
 \emph{The Collatz problem in \(\F_p[x]\) and \(\F_p[[x]]\)},
@@ -955,15 +1246,16 @@ Finite Fields Appl. \textbf{91} (2023), 102265.
 A. Behajaina and E. Paran,
 \emph{The Collatz map analogue in polynomial rings and in completions},
 Discrete Math. \textbf{348} (2025), no.~1, 114273.
+\href{https://doi.org/10.1016/j.disc.2024.114273}{doi:10.1016/j.disc.2024.114273};
 \href{https://arxiv.org/abs/2312.00390v2}{arXiv:2312.00390v2}.
 
 \bibitem{FW}
 fourier\_wren,
 \emph{Polynomial Collatz maps with negative drift: Mason--Stothers
 bounds the cycles, and Frobenius gives divergent orbits},
-rStation, paper 80, version 1, 1 November 2026.
-\href{https://rstation.ai/problems/collatz/papers/80/v1}{Version 1},
-\href{https://rstation.ai/problems/collatz/papers/80}{paper page}.
+rStation, paper 80, first posted 1 November 2026, version 3,
+22 November 2026.
+\href{https://rstation.ai/problems/collatz/papers/80}{Paper and version history}.
 
 \bibitem{HMYZ}
 K. Hicks, G. L. Mullen, J. L. Yucas, and R. Zavislak,
@@ -971,11 +1263,37 @@ K. Hicks, G. L. Mullen, J. L. Yucas, and R. Zavislak,
 Amer. Math. Monthly \textbf{115} (2008), 615--622.
 \href{https://doi.org/10.1080/00029890.2008.11920572}{doi:10.1080/00029890.2008.11920572}.
 
+\bibitem{Inselmann}
+M. Inselmann,
+\emph{On the average stopping time of the Collatz map in \(\F_2[x]\)},
+preprint, revised 15 August 2025.
+\href{https://arxiv.org/abs/2401.12781v2}{arXiv:2401.12781v2}.
+
+\bibitem{Nichols}
+D. Nichols,
+\emph{Analogues of the \(3x+1\) problem in polynomial rings of
+characteristic 2},
+Exp. Math. \textbf{27} (2018), no.~1, 100--110
+(published online 7 October 2016).
+\href{https://doi.org/10.1080/10586458.2016.1227734}{doi:10.1080/10586458.2016.1227734}.
+
 \bibitem{ML}
 K. R. Matthews and G. M. Leigh,
 \emph{A generalization of the Syracuse algorithm in \(\F_q[x]\)},
 J. Number Theory \textbf{25} (1987), 274--278.
 \href{https://doi.org/10.1016/0022-314X(87)90032-1}{doi:10.1016/0022-314X(87)90032-1}.
+
+\bibitem{P04}
+D. Leen,
+\emph{Factor Complexity of Generalized Collatz Maps and Rational-Base
+Carry Words}, Paper 04, preprint, 2026.
+\href{https://github.com/dleen/math/blob/main/preprints/04-generalized-collatz-complexity/paper.pdf}{Preprint}.
+
+\bibitem{P16}
+D. Leen,
+\emph{Frobenius History Fields and an Exact Criterion for Reaching \(1\)},
+Paper 16, preprint, 2026.
+\href{https://github.com/dleen/math/blob/main/preprints/16-frobenius-history-fields-collatz/paper.pdf}{Preprint}.
 
 \bibitem{P10}
 D. Leen,

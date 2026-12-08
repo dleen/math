@@ -9,7 +9,7 @@
         "name": "Leen, David"
       }
     ],
-    "description": "For N consecutive length-ell windows of a binary word, the smallest first dual minimum of the affine relation lattice has natural logarithm -(ell/2) log ell + ell log 2 + o(ell), uniformly for N at least ell+2. The same rate holds with full affine rank, pairwise distinct windows and no period below N through N = exp(ell^(1/3)/(16 log ell)). One infinite aperiodic word attains the rate on a common sequence of widths throughout that range. For ell >= 2 at N = 2^ell, the distinct-window minimum is at least 1/2. The proof uses a cofactor lower bound and a cyclotomic filter preserved by sparse periodic markers.",
+    "description": "For N consecutive length-ell windows of a binary word, the smallest first dual minimum of the affine relation lattice has natural logarithm -(ell/2) log ell + ell log 2 + o(ell), uniformly for N at least ell+2. The same rate holds with full affine rank, pairwise distinct windows and no period below N through N = exp(ell^(1/3)/(16 log ell)). One infinite aperiodic word attains the rate on a common sequence of widths throughout that range. For ell >= 2 at N = 2^ell, the distinct-window minimum is at least 1/2. The proof uses a cofactor lower bound and a cyclotomic filter preserved by sparse periodic markers. For every integer d >= 1 and odd prime p, an explicit square binary Hankel matrix of order ell = d(8p+1) has rational nullity exactly d and every nonzero integral kernel vector has l1 norm at least M = (p^(2p)-1)/(p^2-1). The complete proof gives the finite extension, zero interlacing, dilation, kernel, and arbitrary placement. With q = ell/d, log M = (q/4) log q - (q/4) log 8 + O(log q), matching the order of Paper 25's Appendix A, Lemma A.1 bound when log(ell/d) is comparable to log ell, including fixed d; no uniform sharpness in independently varying ell and d or dynamical admissibility is claimed. Background comparisons cite Graham-Sloane Theorems 3 and 5 and Danesh-Bianchetti (2026), DOI 10.59973/ipil.433, on determinant extrema at orders 16 and 17.",
     "access_right": "open",
     "license": "cc-by-4.0",
     "keywords": [
@@ -19,13 +19,32 @@
       "Hadamard bound",
       "Hankel matrices",
       "Gauss sums",
-      "anti-Hadamard matrices"
+      "anti-Hadamard matrices",
+      "integer kernel vectors",
+      "rank deficit"
     ],
     "related_identifiers": [
       {
         "identifier": "https://github.com/dleen/math/tree/main/preprints/26-extremal-lattice-skewness-binary-windows",
         "relation": "isSupplementedBy",
         "resource_type": "software"
+      },
+      {
+        "identifier": "10.1016/0024-3795(84)90090-9",
+        "scheme": "doi",
+        "relation": "references",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.59973/ipil.433",
+        "scheme": "doi",
+        "relation": "references",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "https://github.com/dleen/math/tree/main/preprints/25-prescribed-collatz-continuations-horizon",
+        "relation": "references",
+        "resource_type": "publication-preprint"
       }
     ]
   }

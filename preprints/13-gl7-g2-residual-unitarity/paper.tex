@@ -31,7 +31,7 @@
 \date{December 2026}
 \begin{document}
 \begin{abstract}
-Let $\Pi$ be a self-contragredient cuspidal automorphic representation of $\GL_7$ over a number field. If its partial exterior-cube $L$-function has a pole at one, its Satake class at every unramified finite place belongs, up to conjugacy, to the seven-dimensional image of $G_2$. This supplies the local hypothesis in the descent theorem of Hundley and Liu and proves their two conjectures. The global input is their square-integrable residue on the similitude group of type $E_7$. After removing its central character, local unitarity forces simultaneous relations on the arguments and absolute values of the seven Satake eigenvalues. We prove this necessity by computing a Hermitian form on reflection representations. A Lean~4 certificate checks rational witnesses and real face coverage. The passage from these witnesses to automorphic descent uses the spherical Hecke correspondence and constancy of Weyl-type multiplicities on faces, including singular faces.
+Let $\Pi$ be a cuspidal automorphic representation of $\GL_7$ over a number field whose untwisted partial exterior-cube $L$-function has a pole at one. Hundley--Liu's cubic-twist lemma implies that its central character $\omega$ satisfies $\omega^3=1$ and that $\Pi_0=\Pi\otimes\omega^{-1}$ is self-contragredient with trivial central character and the same exterior-cube $L$-function. We prove that the Satake class of $\Pi_0$ at every unramified finite place belongs, up to conjugacy, to the seven-dimensional image of $G_2$. Hundley--Liu descent then gives a globally generic cuspidal representation of split $G_2$ with weak transfer $\Pi_0$, without Ramanujan or Arthur's classification. In particular $\Pi$ itself descends when $\omega=1$, as necessarily holds when $\Pi$ is self-contragredient. The global input is Hundley--Liu's square-integrable residue on the similitude group of type $E_7$. After removing its central character, local unitarity forces simultaneous relations on the arguments and absolute values of the seven Satake eigenvalues. A Hermitian-form calculation on reflection representations supplies the exclusions. A Lean~4 certificate checks rational witnesses and real face coverage; the spherical Hecke correspondence and constancy of Weyl-type multiplicities on faces, including singular faces, connect these checks to descent.
 \end{abstract}
 \maketitle
 
@@ -49,14 +49,36 @@ Let $F$ be a number field and $\Pi\simeq\widetilde\Pi$ an irreducible cuspidal a
 
 Part (1) strengthens Conjecture 1.0.3 of Hundley and Liu. The all-places assertion concerns membership of $c_v(\Pi)$ in the image. The transfer in (2) matches the two representations at almost all places. The hypotheses impose neither temperedness nor algebraicity. The argument uses local representation theory in characteristic zero and applies at dyadic places as well. Section~\ref{sec:descent} identifies the symplectic descent without Arthur's classification or Galois representations.
 
+\begin{corollary}[Untwisted exterior-cube pole]\label{cor:untwisted}
+Let $\Pi$ be an irreducible cuspidal automorphic representation of $\GL_7(\A_F)$ with central character $\omega=\omega_\Pi$, without assuming self-contragredience. Suppose $L^S(s,\Pi,\wedge^3)$ has a pole at $s=1$, with $S$ as in Theorem~\ref{th:main}. Then $\omega^3=1$ and
+\[
+ \Pi_0:=\Pi\otimes(\omega^{-1}\circ\det),\qquad
+ \Pi_0\simeq\widetilde\Pi_0,\qquad \omega_{\Pi_0}=1,
+ \qquad L^S(s,\Pi_0,\wedge^3)=L^S(s,\Pi,\wedge^3).
+\]
+All conclusions of Theorem~\ref{th:main} hold for $\Pi_0$. In particular $\Pi_0$ is the weak transfer of a globally generic cuspidal representation of split $G_2(\A_F)$, without a Ramanujan hypothesis or Arthur's classification. When $\omega=1$, the split-$G_2$ representation has weak transfer $\Pi$.
+\end{corollary}
+\begin{proof}
+Hundley--Liu \cite[Lem.~4.2.9]{HL} write $\Pi=\Pi'\otimes(\eta\circ\det)$ with $\eta^3=1$, $\Pi'$ self-contragredient and $\omega_{\Pi'}=1$. Taking central characters gives $\omega=\eta^7=\eta$. Thus $\Pi_0=\Pi'$; twisting preserves irreducibility and cuspidality. Moreover
+\[
+ \wedge^3(\phi\otimes\omega^{-1})
+   =(\wedge^3\phi)\otimes\omega^{-3}=\wedge^3\phi
+\]
+for every unramified local parameter $\phi$. At such a place $\omega$ is unramified whenever $\Pi$ is, so the same $S$ suffices. Equality of the partial Euler products, hence of their meromorphic continuations, preserves the pole. Apply Theorem~\ref{th:main} to $\Pi_0$.
+\end{proof}
+
+A nontrivial cubic central character cannot be omitted from this conclusion: since $\det r_7=1$, a cuspidal $\GL_7$ weak transfer through $r_7$ has trivial central character, by strong multiplicity one for Hecke characters. For self-contragredient $\Pi$, the additional relation $\omega^2=1$ forces $\omega=1$.
+
 The step from a pole to membership at one place is indirect. A residue gives a unitary representation of an ambient group. Its spherical local constituent tests the proposed $\GL_7$ eigenvalues against the unitary dual of that group. One negative direction on a single Weyl type suffices for exclusion. We give the normalization of this test before enumerating its cases.
 
-\begin{remark}
-In his Tsinghua lecture of February 28, 2025, Wee Teck Gan announced joint work with Erez Lapid characterizing lifts from globally generic cuspidal $G_2$ to $\GL_7$ \cite{Gan}. As of December 2026 the author knows of no public preprint of that work. The lecture abstract supplies neither the local hypotheses nor a proof with which to compare the all-unramified-places assertion.
+\begin{remark}[Earlier announcements and local Langlands results]\label{rem:prior}
+Gan announced joint work with Erez Lapid determining the image of the globally generic cuspidal lift from $G_2$ to $\GL_7$ at the University of Maryland's Representation Theory and Lie Groups workshop on October 15, 2024 \cite[pp.~7, 14]{GanUMD}. His Tsinghua lecture on February 28, 2025 described the same joint project as a refinement of Hundley--Liu \cite{Gan}. Thus the public announcement predates February 2025. These abstracts do not state the exact pole criterion or its proof, or an all-unramified-places assertion. We make no priority claim for the image characterization; the contribution presented here is the explicit residual spherical-unitarity argument and its stated local conclusion.
+
+Gan--Savin \cite{GS} establish the local Langlands correspondence for $G_2$ over non-archimedean fields of characteristic zero; they explicitly leave stability and endoscopic character identities untreated in that paper. Takanashi \cite[Th.~0.1, Rem.~0.3]{Takanashi}, in version~3 of December 1, 2026, proves endoscopic character identities for tempered Gan--Savin packets and twisted identities involving triality on $\mathrm{PGSO}_8$, under the twisted weighted fundamental lemma hypothesis specified there. His Theorem~0.2 gives a global multiplicity formula for the spectrum arising from cuspidal $\mathrm{PGL}_3$. These local and endoscopic results have different stated scope from the cuspidal $\GL_7$ descent proved here; none is used in its proof. In particular their hypotheses do not enter Theorem~\ref{th:main} or Corollary~\ref{cor:untwisted}.
 \end{remark}
 
 \section{The pole and its denominator}\label{sec:analytic}
-Use the maximal Levi $GE_7$ of split $E_8$ and the parabolic $P=MU$ of $GE_7$ with $M\simeq\GL_7\times\GL_1$ in the conventions of \cite[\S\S4.1--4.2]{HL}. Take normalized induction of $(\Pi\boxtimes1)|\wt_2|^s$. On the dual unipotent Lie algebra the two grades give $\wedge^3 V\otimes z$ and $\wedge^6 V\otimes z^2$, with $V$ the standard representation and $z$ the $\GL_1$ character. The second is $V^\vee\otimes\det V\otimes z^2$. By \cite[Lem.~4.2.9, Rem.~4.2.11]{HL}, $\omega_\Pi=1$. Indeed the lemma writes $\Pi$ as a cubic twist of a self-dual representation of determinant one, whereas self-duality makes $\omega_\Pi$ quadratic. In odd degree $\Pi$ is of orthogonal type.
+Use the maximal Levi $GE_7$ of split $E_8$ and the parabolic $P=MU$ of $GE_7$ with $M\simeq\GL_7\times\GL_1$ in the conventions of \cite[\S\S4.1--4.2]{HL}. Take normalized induction of $(\Pi\boxtimes1)|\wt_2|^s$. On the dual unipotent Lie algebra the two grades give $\wedge^3 V\otimes z$ and $\wedge^6 V\otimes z^2$, with $V$ the standard representation and $z$ the $\GL_1$ character. The second is $V^\vee\otimes\det V\otimes z^2$. Throughout the proof of Theorem~\ref{th:main}, $\Pi$ is self-contragredient. Independently of the theorem's conclusion, \cite[Lem.~4.2.9, Rem.~4.2.11]{HL} gives $\omega_\Pi^3=1$; self-duality gives $\omega_\Pi^2=1$, so $\omega_\Pi=1$. The central-character calculation is the one used in Corollary~\ref{cor:untwisted}. In odd degree $\Pi$ is of orthogonal type.
 
 The spherical scalar in the nonidentity constant term, away from $S$, is
 \[
@@ -80,7 +102,7 @@ For $k=1$ let $\lambda_v(q^3)$ denote the degree-three coefficient of the local 
  \lambda_v(q^3)=\sum_{\lambda\vdash3}|s_\lambda(\alpha)|^2
  \ \geq\ |s_{(1,1,1)}(\alpha)|^2=|e_3(\alpha)|^2.
 \]
-Jiang \cite[Th.~1.3, v2]{Jiang} bounds the positive Euler product with local terms $1+\sum_{k\ge2}\lambda_v(q^k)q^{-k t}$ for $t>49/50$. Its bounded partial products dominate $1+\sum_v\lambda_v(q^3)q^{-3t}$ over the same finite sets. Cauchy--Schwarz therefore bounds the absolute first-term sum by
+Jiang's fixed-representation prime-power estimate \cite[\S5.1, eq.~(5.6), $k=3$, v2]{Jiang} bounds $\sum_v\lambda_v(q_v^3)q_v^{-3t}$ for every $t>49/50$. Cauchy--Schwarz therefore bounds the absolute first-term sum by
 \[
  \left(\sum_v\lambda_v(q_v^3)q_v^{-3t}\right)^{1/2}
  \left(\sum_v q_v^{-(2\Re s-3t)}\right)^{1/2}.
@@ -367,6 +389,8 @@ The compact list enters the module as nineteen explicit formal angular patterns.
 \bibitem{BM} D. Barbasch and A. Moy, \emph{Reduction to real infinitesimal character in affine Hecke algebras}, J. Amer. Math. Soc. \textbf{6} (1993), 611--635.
 \bibitem{CKPSS} J. W. Cogdell, H. H. Kim, I. I. Piatetski-Shapiro and F. Shahidi, \emph{Functoriality for the classical groups}, Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{99} (2004), 163--233.
 \bibitem{Gan} W. T. Gan, \emph{Global Langlands parameters for $G_2$}, Zhongguancun Number Theory Colloquium, Tsinghua, February 28, 2025. Joint work with E. Lapid announced in the \href{https://ymsc.tsinghua.edu.cn/info/1056/4210.htm}{lecture abstract}.
+\bibitem{GanUMD} W. T. Gan, \emph{Global $L$-parameters for $G_2$}, Representation Theory and Lie Groups, University of Maryland, October 15, 2024. Joint work with E. Lapid; \href{https://bpb-us-e1.wpmucdn.com/blog.umd.edu/dist/e/1233/files/2025/07/RTLG_Program_v5-with-poster-1.pdf}{workshop program}, pp.~7, 14 (schedule and abstract).
+\bibitem{GS} W. T. Gan and G. Savin, \emph{The local Langlands conjecture for $G_2$}, Forum Math. Pi \textbf{11} (2023), e28. \href{https://doi.org/10.1017/fmp.2023.27}{doi:10.1017/fmp.2023.27}.
 \bibitem{GJ} D. Ginzburg and D. Jiang, \emph{Periods and liftings: from $G_2$ to $C_3$}, Israel J. Math. \textbf{123} (2001), 29--59.
 \bibitem{tower} D. Ginzburg, S. Rallis and D. Soudry, \emph{A tower of theta correspondences for $G_2$}, Duke Math. J. \textbf{88} (1997), 537--624.
 \bibitem{GRS} D. Ginzburg, S. Rallis and D. Soudry, \emph{The Descent Map from Automorphic Representations of $\GL(n)$ to Classical Groups}, World Scientific, 2011.
@@ -380,5 +404,6 @@ The compact list enters the module as nineteen explicit formal angular patterns.
 \bibitem{LRS} W. Luo, Z. Rudnick and P. Sarnak, \emph{On the generalized Ramanujan conjecture for $\GL(n)$}, Proc. Sympos. Pure Math. \textbf{66}, part 2 (1999), 301--310.
 \bibitem{Shelstad} D. Shelstad, \emph{Tempered endoscopy for real groups III: inversion of transfer and $L$-packet structure}, Represent. Theory \textbf{12} (2008). \href{https://sites.rutgers.edu/diana-shelstad/wp-content/uploads/sites/189/2019/10/shelstadtempend3.pdf}{author's text}.
 \bibitem{Steinberg} R. Steinberg, \emph{Regular elements of semisimple algebraic groups}, Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{25} (1965), 49--80.
+\bibitem{Takanashi} Y. Takanashi, \emph{Endoscopic description of the local Langlands correspondence for $\mathrm{G}_2$}, \href{https://arxiv.org/abs/2609.19439v3}{arXiv:2609.19439v3}, revised December 1, 2026. See Remark~0.3 for the weighted fundamental lemma hypothesis.
 \end{thebibliography}
 \end{document}

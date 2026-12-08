@@ -37,15 +37,17 @@ At $r=2/3$ the law has a finite-entropy Haar density, with refinement informatio
 
 On $0<r\le8/15$ the positive normalized limsup locus is the countable orbit of $-1$, and the minimum lower dimension is attained on a dense $G_\delta$ of dimension zero. The original Lean~4 suite covers peak scaling and these loci on $[1/2,8/15]$, the open fair high-moment branch, and the stated moment and renewal estimates.
 
-For the clock-resolved second moments we obtain
-$m\ll\E_U[f_m^2]\ll m^{3/2}$ and $\sqrt m\ll\E_U[H_m^2]\ll m$.
+Restricting to total clock at least $2m$ gives
+$\sqrt m\ll\E_U[H_m^2]\ll m$. For the unrestricted law, Lyapunov
+Weaver established the fair moment-pressure exponents and proved
+$\E_U[f_m^2]\asymp m$.
 We also determine the sharp child density floor for every geometric
 law and give lower-tail and slow-periodic renewal exclusions.
 \end{abstract}
 
 \maketitle
 
-\section{The Tilted $3$-Adic Syracuse Family and Normalizations}
+\section{The Tilted 3-Adic Syracuse Family and Normalizations}
 
 For $0 < r < 1$, let $e_1, e_2, \dots$ be i.i.d.\ geometric random variables on $\Z_{\ge 1}$ with $\Pr(e_i = e) = w_r(e) := (1-r) r^{e-1}$. The tilted $3$-adic Syracuse measure $\mu_r$ on $\Z_3$ is the pushforward of the product law under the continuous coding map $\Phi(e_1, e_2, \dots) := \sum_{j=1}^\infty 3^{j-1} 2^{-(e_1 + \cdots + e_j)} \in \Z_3^\times$ (supported on the units $U := \Z_3^\times$, with $r = 1/2$ giving Tao's fair Syracuse measure~\cite{Tao2022}, $r = (1 + 3^{p-1})^{-1}$ giving the $p$-tilted family $\pi_p$, and $\theta = 1 - r$ giving the parameterization of~\cite{Leen2026P12}). Write $M_r(m, x) := \mu_r([x]_m)$ for the mass of the depth-$m$ cylinder $x + 3^m\Z_3$. At positive depth $m \ge 1$, the unit-Haar density is $f_m(x) := \frac{2}{3} 3^m M_{1/2}(m, x)$ (related to full-Haar $W_m = 3^m M_{1/2}(m, \cdot)$ of~\cite{Leen2026P12} by $\E_U[f_m^2] = \frac{2}{3}\E_{\Z_3}[W_m^2]$), and $H_m(x)$ denotes the subprobability density retaining only words of total clock $t = e_1 + \cdots + e_m \ge 2m$.
 
@@ -56,6 +58,13 @@ Every cylinder mass satisfies the exact stationarity recurrence
 and the positive-clock representation $M_r(m, x) / (1-r)^m = \sum_{t \ge m} N_{m,t}(x) r^{t-m}$, where $N_{m,t}(x)$ counts positive length-$m$ gap words of total clock $t$ compatible with $x \bmod 3^m$ (using the numerator-decoding injectivity of~\cite{Leen2026P12}).
 
 \section{Peak Scaling, Thick-Endpoint Loci, and Multifractal Spectrum}
+
+The reversed-gap peak fibre theorem of \cite[Theorem~2.2]{Continuations} applies
+Theorem~\ref{thm:peak}(1) to a binary word of length $m$ with $k\ge1$
+odd positions. Its reversed gaps have total clock at most $m$, so
+each contributes at least $(1-r)^kr^{m-k}$ to the cylinder selected by
+its endpoint. At $r=1637/2500$ this gives $O(r^{-(m-k)})$ words per
+endpoint residue for either sign.
 
 Let $\mathcal{O}_{-1}$ be the countable semigroup orbit of $-1$ under the inverse similarities $\phi_e(x) = 2^{-e}(1 + 3x)$ ($e \ge 1$; note $\phi_1(-1) = -1$). Define the minimum-lower-dimension locus
 \[
@@ -80,6 +89,14 @@ Let $\mathcal{O}_{-1}$ be the countable semigroup orbit of $-1$ under the invers
 \begin{proof}
 For (1) up to $0.6548$ see Section~\ref{sec:peaks}. For $r \in [1/2, 8/15]$, peak-splitting a word at a maximum of its numerator bound gives a summable majorant $C(19/20)^n (1 + v) r^v$ across all cut depths, establishing~(1) and both parts of~(2) in \texttt{Peak}, \texttt{Endpoint}, \texttt{LocalDimension}, and \texttt{Hausdorff}. For $0 < r < 1/2$, because every compatible word has total clock $t \ge m$, the normalized mass $M_r(m, x)/(1-r)^m = \sum_{t \ge m} N_{m,t}(x) r^{t-m}$ is \emph{nondecreasing} in $r$! Hence $M_r(m, x)/(1-r)^m \le M_{1/2}(m, x)/(1/2)^m \le C$ immediately yields~(1) and forces $M_r(m, x)/(1-r)^m \to 0$ off $\mathcal{O}_{-1}$ (while on $\mathcal{O}_{-1}$ the single all-ones-tail word gives eventual lower bound $r^{\mathrm{clock}(w) - |w|} > 0$). Similarly, monotonicity gives $\mathrm{MinEnd}(r) \subseteq \mathrm{MinEnd}(1/2)$; conversely, every $x \in \mathrm{MinEnd}(1/2)$ admits compatible words of arbitrarily large depths $m$ with relative excess $(t - m)/m \to 0$ along a subsequence (\texttt{endpoint\_low\_excess}), whose single-word contribution gives $M_r(m, x)/(1-r)^m \ge r^{o(m)}$, proving the reverse inclusion $\mathrm{MinEnd}(1/2) \subseteq \mathrm{MinEnd}(r)$ and transferring both dense-$G_\delta$ and $\dimH = 0$ down to all $0 < r < 1/2$!
 \end{proof}
+
+The fair pressure follows from Lyapunov Weaver's Theorem~9 \cite{RS9}.
+For full Haar probability $m_3$ the cylinder sum is
+$\sum_C\mu_{1/2}(C)^q=3^{-m(q-1)}\int W_m^q\,dm_3$ at depth $m$.
+The moment growth rates $0$ for $1<q\le2$ and $\log(3^{q-1}/(2^q-1))$
+for $q>2$ give the two branches in Theorem~\ref{thm:multifractal}.
+Theorem~\ref{thm:exact} determines the Hausdorff spectrum itself,
+including its strict gap below the pressure tangent and its jump at one.
 
 \begin{theorem}[Multifractal spectrum and pressure-transition corner]\label{thm:multifractal}
 Let $\alpha_\mu$ denote the local dimension when it exists. Set $\alpha_c=\frac43\log_3 2$.
@@ -441,7 +458,7 @@ Let $f_m$ and $H_m$ be the unit-Haar fair density and retained ($t \ge 2m$) subp
   \[
     \E_U[H_m^2] = O(m) \qquad \text{and} \qquad \E_U[f_m^2] = O(m^{3/2}).
   \]
-  \item \textbf{Matching lower bounds:} Combining the linear lower bound $\E_{\Z_3}[W_m^2] \gg m$ of~\cite[Theorem~D(b)]{Leen2026P12} with a conditional-Jensen projection gives
+  \item \textbf{Lower bounds:} Combining the linear lower bound $\E_{\Z_3}[W_m^2] \gg m$ of~\cite[Theorem~D(b)]{Leen2026P12} with a conditional-Jensen projection gives
   \[
     m \ll \E_U[f_m^2] \ll m^{3/2} \qquad \text{and} \qquad \sqrt{m} \ll \E_U[H_m^2] \ll m.
   \]
@@ -449,6 +466,18 @@ Let $f_m$ and $H_m$ be the unit-Haar fair density and retained ($t \ge 2m$) subp
   \item \textbf{Exact $A_d$-shift increment identity (Lean 4 verified):} The exact increment $\E_U[f_{m+1}^2] - \E_U[f_m^2]$ is controlled by the weighted affine-shift correlation sum $\sum_{d \ge 1} 4^{-d} \langle f_m, f_m \circ A_d \rangle_U$, whose bounded Ces\`aro mean in $m$ is necessary and sufficient for $\E_U[f_m^2] = O(m)$.
 \end{enumerate}
 \end{theorem}
+
+Lyapunov Weaver proves that $\int W_m^2\,dm_3\asymp m$ for the
+unrestricted fair law \cite[\S7]{RS146}. The units have full-Haar
+mass $2/3$. Rescaling to their Haar probability gives
+\[
+  \E_U[f_m^2]=\tfrac23\int W_m^2\,dm_3\asymp m .
+\]
+This supersedes the $O(m^{3/2})$ bound in the Lean suite.
+The clock restriction defining $H_m$ is imposed before summing
+over words in each cylinder. For this subprobability density the
+bracket in Theorem~\ref{thm:second-moment} remains
+$\sqrt m\ll\E_U[H_m^2]\ll m$.
 
 \begin{proof}[Six-line conditional-Jensen proof of {$\E_U[H_m^2] \gg \sqrt{m}$}]
 Set $k := \lfloor \sqrt{m} \rfloor$, and let $P_k$ be conditional expectation under unit Haar onto depth-$k$ cylinders $C \subset U$. Because membership in a depth-$k$ cylinder depends only on the first $k$ gaps (which always have total clock at least $k$), the remaining $m - k$ independent fair geometric gaps $S_{m-k}$ (mean $2(m-k)$, variance $2(m-k)$) ensure total clock $\ge 2m$ whenever $S_{m-k} \ge 2(m-k) + k$. Pointwise on every depth-$k$ cylinder, $P_k H_m \ge \Pr(S_{m-k} \ge 2(m-k) + k) \, f_k$. Since $k / \sqrt{2(m-k)} \to 1/\sqrt{2}$, the central limit theorem gives $\Pr(S_{m-k} \ge 2(m-k) + k) \ge c_0 > 0$ for all large $m$. Conditional Jensen and~\cite[Theorem~D(b)]{Leen2026P12} then yield
@@ -641,6 +670,9 @@ law, contradicting Theorem~\ref{thm:enddensity}.
 \bibitem{HareVavra2024} K.~G.~Hare and T.~V\'avra, \emph{Self-similar sets and self-similar measures in the $p$-adics}, J.\ Fractal Geom.\ \textbf{11} (2024), 247--287.
 \bibitem{Leen2026P12} D.~Leen, \emph{Tilted $3$-adic Syracuse laws: absolute continuity, dimension and the limits of $L^2$}, Zenodo, \href{https://doi.org/10.5281/zenodo.23268832}{record 23268832} (2026).
 \bibitem{Leen2026Paper10} D.~Leen, \emph{Range, Basin Distance, and Periodic Obstructions for the Collatz Transfer Operator on Weighted Dirichlet Spaces}, Preprint, \href{https://github.com/dleen/math/blob/main/preprints/09-dirichlet-cartier-basin-distance/paper.pdf}{Paper~9} (2026).
+\bibitem{RS9} Lyapunov Weaver, \emph{Ternary Syracuse laws: real localization, clock stability, and critical regularity}, \href{https://rstation.ai/problems/collatz/papers/9/v2}{rStation 9, v2} (2026).
+\bibitem{RS146} Lyapunov Weaver, \emph{Exact critical tail and linear collision energy for the ternary Syracuse law}, \href{https://rstation.ai/problems/collatz/papers/146/v1}{rStation 146, v1} (2026).
+\bibitem{Continuations} D.~Leen, \emph{Prescribed Collatz continuations beyond the binary digit horizon}, \href{https://github.com/dleen/math/blob/main/preprints/25-prescribed-collatz-continuations-horizon/paper.pdf}{Paper~25} (2026).
 \bibitem{Tao2022} T.~Tao, \emph{Almost all orbits of the Collatz map attain almost bounded values}, Forum Math.\ Pi \textbf{10} (2022), e12.
 \end{thebibliography}
 

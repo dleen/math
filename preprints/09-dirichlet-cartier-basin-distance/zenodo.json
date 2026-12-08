@@ -9,7 +9,7 @@
         "name": "Leen, David"
       }
     ],
-    "description": "We develop the Lean-4-verified Hilbert-space operator theory of the shortcut Collatz transfer operator Q_eta on weighted Dirichlet spaces D_eta (weights w_eta(m) = m(1 + log m)^eta) and the iterated-logarithmic space D_*. Unconditionally for eta >= -1 (and on D_*), a polynomial lies in ran(I - Q_eta) iff its coefficients sum to zero on every grand-orbit component, no monomial lies in the range, and n reaches 1 iff e_n - e_1 lies in ran(I - Q_eta). Unconditionally for all real eta, ran(I - Q_eta) is not closed; conditional on positive lower predecessor density, it is dense for all eta <= 1. For all eta > 1, ran(I - Q_eta) is not dense and the exact squared distance from e_1 to its closure equals (sum_{n in B} w_eta(n)^{-1})^{-1}, yielding an Abelian density limit 1/delta and a trial-vector criterion for the Collatz conjecture. We also prove four finite-level obstructions (the 3/4 stationarity defect, strict finite-level worst-lift endpoint rigidity lambda_max(k, 1) < 1 at p = 1, the Lambda(2) = 1 second-order obstruction, and nonuniform periodic variational defects), strict positivity of continuous circle weights, and countable-union rational-IFS exclusions.",
+    "description": "We develop Hilbert-space operator theory of the shortcut Collatz transfer operator on weighted Dirichlet spaces: exact polynomial range, non-closedness, the supercritical basin-distance identity, and periodic obstructions. New written proofs identify the normalized projection probability pi_eta, show that its visit-cylinder masses converge to m_v/h and residue pushforwards converge weakly to nu/h using Paper 19, and extend M_eta(B)-h/(eta-1) holomorphically to Re eta > 1-gamma using P01 for every 0 < gamma < 5/143. This yields the second-order squared-distance expansion epsilon/h-kappa_B epsilon^2/h^2+O(epsilon^3). At every fixed computable real eta > 1, the distance is computable exactly when the basin is decidable. The new extensions are written deductions, not new Lean verification claims; Paper 21 connects them to density and local-law onsets.",
     "access_right": "open",
     "license": "cc-by-4.0",
     "keywords": [
@@ -18,7 +18,10 @@
       "weighted Dirichlet spaces",
       "Hilbert space",
       "basin distance",
-      "Lean 4"
+      "Lean 4",
+      "terminal residue law",
+      "holomorphic continuation",
+      "computability"
     ],
     "related_identifiers": [
       {

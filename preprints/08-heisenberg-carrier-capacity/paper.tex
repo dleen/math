@@ -52,9 +52,13 @@ arbitrary relative log-norm weights for class-two groups over a fixed
 panel, and for finite $p$-groups of any class after absorbing auxiliary
 ramification into the panel. For individual grade-one root elements in exceptional
 parabolic radicals we compute the class sizes and sharp simultaneous
-capacities for all 25 labelled deletions of $F_4,E_6,E_7,E_8$.
+capacities for all 27 labelled deletions of $G_2,F_4,E_6,E_7,E_8$
+(25 up to diagram symmetry). The $G_2$ calculation retains higher
+commutator terms at two and distinguishes the two deletions at three.
 The exterior-cube capacities are $10,15,21$; the $E_8/D_7$ half-spin
-capacity is $22$ of $64$. These are the same gradings studied in Paper~14.
+capacity is $22$ of $64$. For $F_4/C_3$ we identify the active
+characteristic-two conflict graph exactly with the long-weight
+criterion in Paper~14's compact proposition.
 For odd-prime class-two flags we retain the central-twist construction,
 the Heisenberg Artin factorization and the higher-inertia obstruction.
 Applications to cubic Syracuse division flags include the two-line cost,
@@ -515,7 +519,7 @@ over every completion. Replacing the local coordinates of the
 adelic base point at $S_*$ by arbitrary points of $X(F_v)$
 therefore preserves the Brauer--Manin condition on a smooth proper
 compactification. Harpaz--Wittenberg's Theorem B
-\cite{HarpazWittenberg} gives density of rational points in that
+\cite{HarpazWittenberg2020} gives density of rational points in that
 Brauer--Manin set. It applies because $\mathrm{SL}_n$ is semisimple
 simply connected and the stabilizer is constant supersolvable,
 so its outer Galois action is trivial. Weak approximation on
@@ -524,6 +528,11 @@ $X$ at $S_*$ gives precisely the displayed surjectivity by
 is a continuous homomorphism up to $Q$-conjugacy, which retains the
 specified local marking. This theorem has no coprimality condition
 on the roots of unity in $F$.
+Alternatively, apply \cite[Corollary 4.14]{HarpazWittenberg} with
+normal subgroup $N=1$: its hypothesis is weak approximation for
+torsors under $\mathrm{SL}_n$, which follows from their triviality
+and weak approximation for $\mathrm{SL}_n$. This gives the same
+tame Grunwald statement directly.
 
 A finite $p$-group is supersolvable by refining a central series to
 factors of order $p$. At each $v_i$ choose a uniformizer and take
@@ -604,9 +613,55 @@ This condition need not hold. Theorem~\ref{thm:enlarged-panel}
 prescribes the local maps in the full group at once.
 \end{remark}
 
+\subsection{Comparison with the realization and subgroup literature}
+\label{sec:source-scope}
+Fouvry--Koymans \cite[Theorem 2.10]{FK} work over $\Q$ with two
+independent cyclic characters and a vanishing Heisenberg obstruction.
+Their minimal extension has no ramification outside that of the
+bicyclic field, together with a specified condition at $p$.
+For its degree-$p^2$ nonnormal subfield their discriminant has tame
+exponents $p(p-1)$ at primes ramifying in the distinguished cyclic
+subfield, and $(p-1)^2$ at the remaining bicyclic ramified primes.
+Choose that cyclic character to annihilate our line $\ell$.
+The first case is $t_v\notin\ell$, the second
+$0\ne t_v\in\ell$. Dividing these exponents by $p^2$ gives
+exactly Theorem~\ref{thm:heisenberg}; the factor supported at $p$
+is a panel contribution. The arithmetic minimum here ranges over
+all finite carriers of an already given quotient over
+$TF^{\rm ab}$; it does not assert that its panel cost is the
+minimal wild factor of \cite{FK}. Central twisting is shared with
+that work, rather than a new mechanism for solving a nonzero
+embedding obstruction.
+
+The two Harpaz--Wittenberg references serve different purposes.
+Theorem B of \cite{HarpazWittenberg2020} is the earlier result used
+in the expanded Brauer--Manin argument above.
+\emph{Supersolvable descent for rational points}
+\cite{HarpazWittenberg} is in Algebra \& Number Theory
+\textbf{18} (2024), 787--814.
+Its Corollary 4.14, with $N=1$, supplies the tame Grunwald statement
+for every constant supersolvable group. The local places must avoid
+the group order; the resulting extension is not asserted to be
+unramified outside the prescribed places. This is precisely why
+Theorem~\ref{thm:enlarged-panel} enlarges its panel after realization.
+
+Demeio \cite[Lemma 5.8]{Demeio}, specifically version 1, gives the
+Heisenberg lifting criterion for two independent Kummer classes:
+all their local Hilbert symbols must vanish. Its additional
+unramified-outside-$S$ assertion assumes that $S$ contains their
+supports and the places above $n$ and infinity, and that
+$\Cl(\mathcal O_{F,S})=0$. In our use $n=p$ and $\mu_p\subset F$,
+so the coefficient twists are constant. Our restricted
+Poitou--Tate argument supplies its own lifting proof under
+generation of $\Cl(F)/p$ by panel primes; we do not replace
+Demeio's stated class-group hypothesis when citing his lemma.
+Neither that lemma nor our central twists provide arbitrary local
+marks in higher nilpotency class; Theorem~\ref{thm:enlarged-panel}
+uses the full tame Grunwald result for that purpose.
+
 \section{Exceptional parabolic radicals}\label{sec:exceptional}
 Take the split maximal parabolic of Bourbaki node $j$ in type
-$\Phi\in\{F_4,E_6,E_7,E_8\}$ and write $U$ for its unipotent radical over
+$\Phi\in\{G_2,F_4,E_6,E_7,E_8\}$ and write $U$ for its unipotent radical over
 $\F_p$. These are the graded radicals whose Levi representations occur
 in Paper~14~\cite{Paper14}. Here conjugacy is inside $U(\F_p)$.
 Let $P$ be the positive-grade roots, where the grade is the coefficient
@@ -614,14 +669,17 @@ of node $j$, and let $A_1$ be the grade-one roots.
 
 \begin{theorem}[Root-element classes and simultaneous capture]\label{thm:roots}
 For $\alpha\in A_1$ and $t\in\F_p^\times$, the $U(\F_p)$-class of
-$x_\alpha(t)$ has size $p^{D_p(\alpha)}$, where
+$x_\alpha(t)$ has size $p^{D_p(\alpha)}$. Outside type $G_2$,
 \begin{equation}\label{eq:class-exponent}
  D_p(\alpha)=\#\{\beta\in P:\ \alpha+\beta\in\Phi,\quad
               p\nmid 1+r_{\alpha\beta}\},\quad
  r_{\alpha\beta}=\max\{k\ge0:\beta-k\alpha\in\Phi\}.
 \end{equation}
 Join distinct vertices $\alpha,\beta\in A_1$ when $\beta$ contributes
-to $D_p(\alpha)$. A collection of individual nonzero grade-one
+to $D_p(\alpha)$. In $G_2$ use instead the exponents and edges of
+Proposition~\ref{prop:g2}; the leading-term formula
+\eqref{eq:class-exponent} alone is insufficient there at two.
+A collection of individual nonzero grade-one
 root-element classes meets one elementary abelian subgroup
 simultaneously exactly when its labels form an independent set.
 Thus for any quotient in Theorem~\ref{thm:diagonal} with these inertia
@@ -634,6 +692,7 @@ occur over number fields by Corollary~\ref{cor:exceptional-realization}.
 \end{theorem}
 
 \begin{proof}
+First exclude $G_2$, treated in Proposition~\ref{prop:g2}.
 Filter $U(\F_p)$ by the subgroups $U_{\ge k}$ generated by roots of
 grade at least $k$. Ordered root-group coordinates are unique in any
 fixed order and $[U_{\ge i},U_{\ge k}]\subseteq U_{\ge i+k}$.
@@ -664,15 +723,95 @@ and have order $p$, including multiple parameters at one label.
 They generate the required elementary abelian group.
 \end{proof}
 
+\subsection{\texorpdfstring{Both $G_2$ deletions, including the bad primes}{Both G2 deletions, including the bad primes}}
+Write $a=\alpha_1$ (short), $b=\alpha_2$ (long), and
+\[
+ c=a+b,\qquad d=2a+b,\qquad e=3a+b,\qquad f=3a+2b.
+\]
+The letters in a root set below denote roots, not group elements.
+The short deletion has $P_s=\{a,c,d,e,f\}$, with grades
+$\{a,c\},\{d\},\{e,f\}$ and dimensions $(2,1,2)$.
+The long deletion has $P_l=\{b,c,d,e,f\}$, with grades
+$\{b,c,d,e\},\{f\}$ and dimensions $(4,1)$.
+
+\begin{proposition}[$G_2$ classes and capacities]\label{prop:g2}
+For every nonzero root parameter, the complete lists of class
+exponents inside the indicated radical are
+\[
+\begin{array}{c|c|c|c}
+ &\text{root order}&p\ne3&p=3\\ \hline
+ U_s&(a,c,d,e,f)&(2,2,2,0,0)&(1,1,0,0,0)\\
+ U_l&(b,c,d,e,f)&(1,1,1,1,0)&(1,0,0,1,0).
+\end{array}
+\]
+The $p\ne3$ column includes $p=2$. On grade one the short-deletion
+graph is the single edge $ac$ at every prime, of capacity $1$.
+The long-deletion graph has edges $be,cd$ at $p\ne3$, of capacity
+$2$, and just $be$ at $p=3$, of capacity $3$.
+The nilpotency class of $U_s$ is $3$ for $p>3$ and $2$ for $p=2,3$;
+that of $U_l$ is $2$ at every prime. Here class means group
+nilpotency class; conjugacy class sizes are $p^D$.
+\end{proposition}
+\begin{proof}
+Choose the Chevalley signs of \cite[Proposition 2.30]{ODonnellPratt}.
+With the commutator convention used there, the only nontrivial
+commutators needed inside these radicals are
+\begin{align}
+ [x_c(s),x_a(t)]&=x_d(2st)x_e(3st^2)x_f(-3s^2t),
+       \label{eq:g2-higher}\\
+ [x_d(s),x_a(t)]&=x_e(3st),&
+ [x_d(s),x_c(t)]&=x_f(-3st),\label{eq:g2-short}\\
+ [x_e(s),x_b(t)]&=x_f(st).\label{eq:g2-long}
+\end{align}
+These are integral root-group identities, so their reductions apply
+also at two and three. All unlisted pairs in either radical commute.
+Changing a Chevalley sign convention changes signs, not the conclusions.
+
+In $U_s$ write a conjugator uniquely as
+$x_a(u)x_c(v)x_d(w)x_e(z)x_f(q)$.
+For fixed $x_a(t)$, $t\ne0$, if $p$ is odd the $d$ coordinate of
+its commutator forces $v=0$. If $p\ne3$ the $e$ coordinate next
+forces $w=0$, leaving three free coordinates and class size $p^2$.
+At $p=3$, $w$ is free, giving size $p$.
+At $p=2$ the $d$ coordinate vanishes, but the $f$ coordinate in
+\eqref{eq:g2-higher} is $v^2t$; it forces $v=0$, and the $e$
+coordinate then forces $w=0$. Thus the class still has size $4$.
+The Levi reflection in $b$ exchanges $a,c$ and $e,f$, and fixes
+$d$, proving the same exponents for $c$.
+For $x_d(t)$ the two independent central coordinates in
+\eqref{eq:g2-short} force $u=v=0$ if $p\ne3$, and impose no
+condition at three. The roots $e,f$ are central. This proves the
+first exponent list. In $U_l$ all commutators are central, and
+\eqref{eq:g2-short}--\eqref{eq:g2-long} give the second list directly.
+
+At $p>3$, $[U_s,U_s]\subseteq\langle U_d,U_e,U_f\rangle$ and
+its further commutator is central; the nested commutator of
+$x_c(1),x_a(1),x_a(1)$ has nonzero $e$ coordinate of magnitude $6$.
+At two, \eqref{eq:g2-higher} takes values in the central
+$U_eU_f$ and remains nonzero; at three its nonzero value is in
+the central $U_d$. This proves the stated classes.
+The long deletion has central derived group $U_f$ and a nonzero
+$be$ commutator at every prime.
+
+For odd $p$, the $ac$ edge survives in grade two and cannot be
+removed by conjugating either representative. At two $U_s$ is
+class two, so conjugates differ by central elements and their
+$ac$ commutator is still $x_e(1)x_f(1)\ne1$.
+The same centrality argument handles every long-deletion edge.
+Nonedges have commuting coordinate representatives of order $p$.
+This proves both simultaneous-capture tests and the capacities.
+\end{proof}
+
 \begin{corollary}[Realization for the exceptional radicals]
 \label{cor:exceptional-realization}
-In each of the 25 rows of Table~\ref{tab:radicals}, at every prime
+In each of the 27 rows of Table~\ref{tab:radicals}, at every prime
 $p$, any list of nonzero grade-one root-element conjugacy classes
 and any positive target relative weights occur as the only
 outside-panel inertia classes of a surjection onto $U(\F_p)$, to
 the accuracy in~\eqref{eq:relative-weights}. The panel may be
-enlarged as in Theorem~\ref{thm:enlarged-panel}. In the odd-prime
-rows of class at most two, a list containing a nonzero element
+enlarged as in Theorem~\ref{thm:enlarged-panel}. In the odd-prime,
+non-$G_2$ rows of class at most two, and in the long $G_2$ deletion
+at every odd prime, a list containing a nonzero element
 from every grade-one root group can be realized over any fixed
 panel by Theorem~\ref{thm:fixed-panel}.
 \end{corollary}
@@ -683,8 +822,17 @@ identifies its root group with the additive group of $\F_p$.
 Theorem~\ref{thm:enlarged-panel} therefore applies for every prime
 and every list, whether or not it generates $U(\F_p)$.
 
-For the fixed-panel assertion, in odd characteristic the grade-one
-root groups generate $U(\F_p)$. To see this, let $\mathfrak g_k$
+For the long $G_2$ deletion, $[U_e,U_b]=U_f$ at every prime, so
+the four grade-one groups generate the whole radical. Its class is
+two, giving the claimed fixed-panel realization at odd $p$.
+For the short deletion at $p=3$ the grade-one groups generate only
+$U_aU_cU_d$ and miss the two central grade-three groups $U_e,U_f$.
+Its actual class two therefore does not justify a grade-one
+fixed-panel assertion. The enlarged-panel assertion still applies.
+
+For the remaining fixed-panel cases, outside $G_2$ and in odd
+characteristic the grade-one root groups generate $U(\F_p)$.
+To see this, let $\mathfrak g_k$
 be the root-space summand of grade $k$ of the Chevalley Lie algebra
 over $\F_p$. For $k>1$ the space $[\mathfrak g_1,\mathfrak g_{k-1}]$
 is stable under $\mathfrak g_0$ by the Jacobi identity. For any
@@ -737,14 +885,17 @@ gives~\eqref{eq:class-exponent}.
 
 \begin{table}[tp]
 \centering\small
-\caption{Root-element capacities in the 25 labelled deletions.
+\caption{Root-element capacities in the 27 labelled deletions.
 $e$ counts conflict edges and $a$ is the maximum independent-set
-size. The final column replaces $(D,e,a)$ at $p=2$ where indicated.
-In $F_4$ a slash in $D$ separates short and long roots.}
+size. The final column replaces $(D,e,a)$ at $p=2$ in $F_4$ and
+at $p=3$ in $G_2$. A slash in $D$ separates short and long roots.}
 \label{tab:radicals}
 \begin{tabular}{@{}lllr r r l@{}}
 \toprule
-Node & Derived Levi & Grade dimensions & $D$ & $e$ & $a$ & At $p=2$\\
+Node & Derived Levi & Grade dimensions & $D$ & $e$ & $a$ & Exceptions\\
+\midrule
+$G_2/1$ & $A_1$ (long) & $2,1,2$ & $2$ & 1 & 1 & $p=3:\ (1,1,1)$ \\
+$G_2/2$ & $A_1$ (short) & $4,1$ & $1$ & 2 & 2 & $p=3:\ (0/1,1,3)$ \\
 \midrule
 $F_4/1$ & $C_3$ & $14,1$ & $1$ & 7 & 7 & $(0/1,4,10)$ \\
 $F_4/2$ & $A_1+A_2$ & $12,6,2$ & $5/4$ & 21 & 6 & $(3/4,18,6)$ \\
@@ -779,11 +930,73 @@ $E_8/8$ & $E_7$ & $56,1$ & $1$ & 28 & 28 &  \\
 \end{table}
 
 The diagram symmetry of $E_6$ identifies $1$ with $6$ and $3$ with $5$,
-leaving 23 inequivalent deletions. The short/long grade-one
+leaving 25 inequivalent deletions. The short/long grade-one
 multiplicities in the four $F_4$ rows are $6/8,6/6,6/0,8/0$.
 The finite calculation below proves the tabulated values directly;
 the following evaluations also explain the exterior-cube and half-spin
 rows without an independent-set search.
+
+\begin{remark}[What the capacities measure]\label{rem:ps-scope}
+Pevtsova--Stark \cite[Theorem 5.4 and Table 5]{PevtsovaStark}
+classify elementary abelian subgroups of \emph{maximal rank in the
+whole split Chevalley group}, under the hypothesis that $p$ is good.
+Our $a$ counts simultaneously capturable individual grade-one root
+labels inside a specified radical. It is neither that global rank
+nor a classification of all elementary abelian subgroups or all
+linear combinations of grade-one vectors. At good primes their
+whole-group ranks for $G_2,F_4,E_8$ over $\F_p$ are $3,9,36$,
+respectively, consistent with our smaller label counts after
+adjoining the commuting higher-grade roots as appropriate.
+In $F_4/C_3$ at two, the ten commuting labels together with the
+central grade-two root give rank eleven. This does not contradict
+their rank nine: two is a bad prime, outside their theorem.
+Their $G_2$ assertion is also restricted to $p>3$, and Table 5
+states at least three maximal-rank conjugacy classes, not a uniform
+exact count of three over all finite fields.
+\end{remark}
+
+\subsection{\texorpdfstring{The compact $F_4/C_3$ bridge}{The compact F4/C3 bridge}}
+\label{sec:compact-bridge}
+Use the connected derived compact torus of $\mathrm{Sp}_6$, in the
+simply connected ambient datum, exactly as in Paper~14,
+\S7.2, Proposition~7.1. Write its coordinates as $|z_i|=1$.
+The primitive exterior-cube weights are the eight long labels
+$\pm\varepsilon_1\pm\varepsilon_2\pm\varepsilon_3$ and six short
+labels $\pm\varepsilon_i$. A label is \emph{active} if its character
+value at $z$ is one. Let $\Gamma_2(z)$ be the characteristic-two
+conflict graph induced on active grade-one labels.
+
+\begin{proposition}[Compact edge criterion]\label{prop:compact-bridge}
+The full characteristic-two graph is four disjoint long
+complementary pairs and six isolated short vertices. On the compact
+slice just specified,
+\[
+ \Gamma_2(z)\text{ has an edge}
+ \quad\Longleftrightarrow\quad
+ \text{the spherical constituent at parameter }1\text{ is unitary}.
+\]
+Equivalently, some signed product
+$z_1^{\epsilon_1}z_2^{\epsilon_2}z_3^{\epsilon_3}$ is one, or the
+derived-Levi class meets the $\mathrm{SL}_3$ torus in $3+3^\vee$.
+Short activity alone is insufficient.
+\end{proposition}
+\begin{proof}
+The unique grade-two root $\gamma$ has character one on the derived
+torus. Grade-one root sums are exactly the complementary pairs
+$\alpha+(\gamma-\alpha)=\gamma$, whose Levi weights are opposite.
+The four long pairs have Chevalley constant of magnitude one, the
+three short pairs constant of magnitude two. Thus at two precisely
+the four long edges remain, while the short vertices are isolated.
+Complementary characters are inverse on this torus, so each pair
+is active together. Hence an active edge is equivalent to an active
+long weight. Signed coordinate permutations in $W(C_3)$ carry its
+equation to $z_1z_2z_3=1$, the torus of the indicated $\mathrm{SL}_3$.
+Paper~14, \S7.2, Proposition~7.1 \cite{Paper14}, identifies exactly
+this compact locus with spherical unitarity. This proves the bridge:
+the analytic unitarity input is the cited proposition, and the
+finite-group input is the explicit characteristic-two commutator
+calculation, with no identification of the two ambient groups.
+\end{proof}
 
 \begin{corollary}[Exterior cubes and half-spin]\label{cor:classical}
 In $E_6/A_5,E_7/A_6,E_8/A_7$ the class exponents are $1,4,13$
@@ -822,7 +1035,7 @@ family in the six-cube by $1+6+\binom62=22$. The radius-two ball
 attains equality and lifts to a commuting family.
 \end{proof}
 
-\section{Specialization to Collatz Cubic Division Flags ($p = 3$)}
+\section{Specialization to Collatz Cubic Division Flags (\texorpdfstring{$p=3$}{p=3})}
 
 We now specialize Theorems~\ref{thm:perm}--\ref{thm:heisenberg} to $p = 3$ and the native Collatz first-plus division flags $E_{\psi_j}/B$ of~\cite{Leen2026Paper06} attached to a finite family $I$ of admitted departures $p_j$ in rows $(d_j, e_j) \in \{(2,2), (2,4), (4,2)\}$ with owners $(U_j, V_{o,j}, R_j, S_{o,j})$ and support plane $\langle [s_j], [\alpha_{-,j}] \rangle$. Recall that the order-$243$ native division group $\Gamma_1$ projects onto a degree-$27$ Heisenberg quotient $Y_{\psi_j}/F$ of exponent $3$ cutting out the plus flag $E_{\psi_j}/B$ with commutator bracket $\psi_j([g,h]) = \epsilon (s_j(g)\alpha_{-,j}(h) - s_j(h)\alpha_{-,j}(g))$.
 
@@ -884,8 +1097,8 @@ Note that any finite carrier $E/F$ (normal or not, with Galois closure $N_0/F$) 
 
 \appendix
 \section{Verification of Table~\ref{tab:radicals}}
-The following standalone Python code generates all entries from the
-Cartan matrices. Reflections of the simple roots generate every root,
+The following standalone Python code generates the $F_4,E_6,E_7,E_8$
+entries from their Cartan matrices. Reflections generate every root,
 preserving its length. Node coefficients give the grade filtration.
 For the independence number, work with cliques of the complement.
 Each greedy color is an independent set in the complement, so a prefix
@@ -895,6 +1108,16 @@ with its neighbors) or removes it. The bound thus discards only
 branches unable to improve the incumbent. The output gives the grade
 dimensions, (length label, exponent) pairs, edge count and capacity;
 in $F_4$ the short and long labels are $1,2$.
+All positive grades are retained, including grade four of $F_4/3$.
+The separate $G_2$ routine uses the full polynomial equations
+\eqref{eq:g2-higher}--\eqref{eq:g2-long}, rather than the
+leading root-string coefficient. It prints every root exponent
+and both grade-one rows at $p=2,3,5$; the proof above covers all
+primes. Its edge test at two retains the higher terms. The
+invariance under arbitrary conjugate representatives is proved in
+Proposition~\ref{prop:g2}, using centrality at two and the nonzero
+grade-two coordinate at odd primes; finite output is not a
+substitute for that argument.
 {\fontsize{9.5}{11.2}\selectfont
 \begin{verbatim}
 def roots(n):
@@ -947,6 +1170,7 @@ def independent_number(edges):
     return best
 
 def row(lengths,j,p):
+    assert len(next(iter(lengths))) != 2  # G2 needs full terms.
     P = [v for v in lengths if v[j] > 0]
     A = sorted(v for v in P if v[j] == 1)
     def conflict(a,b):
@@ -970,13 +1194,73 @@ for n in (4,6,7,8):
     for j in range(n):
         for p in ((3,2) if n == 4 else (3,)):
             print(n, j+1, p, row(lengths,j,p))
+
+def exponent(size,p):
+    d = 0
+    while size > 1:
+        assert size % p == 0
+        size //= p
+        d += 1
+    return d
+
+def g2(p):
+    # Centralizer equations for xa(t), using xc(v)xd(w).
+    # The free a,e,f coordinates have already been divided out.
+    da = set()
+    for t in range(1,p):
+        central = sum(
+            all(z % p == 0 for z in
+                (2*v*t, 3*v*t*t + 3*w*t, -3*v*v*t))
+            for v in range(p) for w in range(p))
+        assert p*p % central == 0
+        da.add(exponent(p*p // central,p))
+    assert len(da) == 1
+    da = da.pop()
+    dd = exponent(p*p if 3 % p else 1,p)
+    short_D = (da,da,dd,0,0)  # a,c,d,e,f
+    long_D = (1,int(3 % p != 0),int(3 % p != 0),1,0)
+    # ac has coordinates (2st,3st^2,-3s^2t), not just 2st.
+    ac = any(k % p for k in (2,3,-3))
+    short_edges = [int(ac) << 1, int(ac)]
+    long_edges = [1 << 3, int(3 % p != 0) << 2,
+                  int(3 % p != 0) << 1, 1]
+    short = ([2,1,2], da, int(ac),
+             independent_number(short_edges))
+    long = ([4,1], sorted(set(long_D[:4])),
+            sum(e.bit_count() for e in long_edges)//2,
+            independent_number(long_edges))
+    assert short_D == ((1,1,0,0,0) if p == 3
+                       else (2,2,2,0,0))
+    assert long_D == ((1,0,0,1,0) if p == 3
+                      else (1,1,1,1,0))
+    assert short[2:] == (1,1)
+    assert long[2:] == ((1,3) if p == 3 else (2,2))
+    print('G2',p,'all-root D:',short_D,long_D)
+    print('G2',p,'grade-one rows:',short,long)
+
+for p in (2,3,5):
+    g2(p)
 \end{verbatim}
 }
 \begin{thebibliography}{99}
 \bibitem{Chevalley} R.~Steinberg, \emph{Lectures on Chevalley Groups},
-University Lecture Series 66, AMS, 2016; see also R.~O'Donnell and
-K.~Pratt, \emph{High-dimensional expanders from Chevalley groups},
-\S2.3, \url{https://www.cs.cmu.edu/~odonnell/papers/chevalley-hdx.pdf}.
+University Lecture Series 66, AMS, 2016.
+\bibitem{ODonnellPratt} R.~O'Donnell and K.~Pratt,
+\emph{High-dimensional expanders from Chevalley groups},
+\S2.4, especially Propositions 2.30--2.31,
+\url{https://www.cs.cmu.edu/~odonnell/papers/chevalley-hdx.pdf}.
+\bibitem{FK} \'E.~Fouvry and P.~Koymans,
+\emph{Malle's conjecture for nonic Heisenberg extensions},
+\url{https://arxiv.org/abs/2102.09465}, Theorem 2.10;
+Ann. Inst. Fourier, online first (2026),
+\href{https://doi.org/10.5802/aif.3779}{doi:10.5802/aif.3779}.
+\bibitem{Demeio} J.~L.~Demeio,
+\emph{Solvable Descent and the Grunwald Problem for Solvable Groups},
+\url{https://arxiv.org/abs/2604.18099v1}, Lemma 5.8 (2026).
+\bibitem{PevtsovaStark} J.~Pevtsova and J.~Stark,
+\emph{Varieties of elementary subalgebras of maximal dimension for
+modular Lie algebras}, \url{https://arxiv.org/abs/1503.01043},
+Theorem 5.4 and Table 5.
 \bibitem{EKR} P.~Erd\H{o}s, C.~Ko and R.~Rado, \emph{Intersection
 theorems for systems of finite sets}, Quart.\ J.\ Math.\ Oxford
 \textbf{12} (1961), 313--320.
@@ -985,7 +1269,9 @@ subsets of the hypercube with prescribed Hamming distances},
 \url{https://arxiv.org/abs/1812.05989}, Theorem~1.1.
 \bibitem{Paper14} D.~Leen, \emph{Residual Spherical Unitarity and
 Satake Containment for Exceptional Langlands--Shahidi $L$-Functions},
-companion Paper~14, table of positive parabolic grades (2026).
+companion Paper~14, table of positive parabolic grades and
+\S7.2, Proposition 7.1 (2026),
+\url{https://github.com/dleen/math/blob/main/preprints/14-exceptional-residual-unitarity/paper.pdf}.
 \bibitem{Leen2026Paper06} D.~Leen, \emph{Overlapping Kummer Data and Independent Division Towers at Collatz First Crossings}, Preprint, \url{https://github.com/dleen/math/blob/main/preprints/06-overlapping-kummer-towers/paper.pdf} (2026).
 \bibitem{Neukirch1999} J.~Neukirch, \emph{Algebraic Number Theory}, Grundlehren der mathematischen Wissenschaften \textbf{322}, Springer, 1999.
 \bibitem{SerreLF} J.-P.~Serre, \emph{Local Fields}, Graduate Texts in Mathematics \textbf{67}, Springer, 1979.
@@ -993,6 +1279,11 @@ companion Paper~14, table of positive parabolic grades (2026).
 \emph{Cohomology of Number Fields}, 2nd ed., Grundlehren der
 mathematischen Wissenschaften \textbf{323}, Springer, 2008.
 \bibitem{HarpazWittenberg} Y.~Harpaz and O.~Wittenberg,
+\emph{Supersolvable descent for rational points},
+Algebra \& Number Theory \textbf{18} (2024), no. 4, 787--814,
+\href{https://doi.org/10.2140/ant.2024.18.787}{doi:10.2140/ant.2024.18.787},
+Corollaries 4.7 and 4.14.
+\bibitem{HarpazWittenberg2020} Y.~Harpaz and O.~Wittenberg,
 \emph{Z\'ero-cycles sur les espaces homog\`enes et probl\`eme de
 Galois inverse}, J. Amer. Math. Soc. \textbf{33} (2020), 775--805,
 \href{https://doi.org/10.1090/jams/943}{doi:10.1090/jams/943}.

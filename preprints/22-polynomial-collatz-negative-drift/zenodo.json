@@ -9,16 +9,19 @@
         "name": "Leen, David"
       }
     ],
-    "description": "Over every finite field of order q, a Haar-preserving polynomial Collatz map with drift 2/q - 1 has an explicit divergent orbit. In every odd characteristic, Frobenius renormalization and the doubling orbit modulo the characteristic give an explicit linear lower bound on the degree at every step. In characteristic three the sharp bound is n/2 + 3/2, attained at n = 5 and 9. A separate ternary map has a six-step divergence-or-periodicity criterion with a Lean 4-verified renormalization identity. A binary fixed-divisor x^2 map with multiplier (1+x)^3 and drift -1/2 has explicit divergent returns and an exact 224-step initial replay.",
+    "description": "For every finite field F_q of characteristic p, choose b >= 1 with q^b > 2p, set y = x^b and m = 1 + y^p, and define U(f) = (m_r f - r)/y for r = f mod y, with m_0 = m_1 = m and all other multipliers 1. This Haar-preserving, uniformly locally expanding map has negative Haar drift b(2p/q^b - 1), yet deg_x U^n(1) = b(p - 1)n at every time. The full residue word is not eventually periodic and has length-L factor complexity at most 3L + 1. Its raw series is algebraic but nonrational, satisfying D = 1 + t^p D^p, while injective state-tagged and degree-tagged Frobenius histories are transcendental. Paper 16's bivariate full-state history H(x,z) = sum z^(q^n) f_n(x)^(q^n) is also transcendental over F_q(x,z), as proved directly from the strictly increasing degrees. This separates raw digits from Paper 16 history and supplies a positive-characteristic counterexample to a verbatim extension of Paper 04's number-field complexity criterion. These additions have written proofs, not Lean verification. Earlier results include a divisor-x family of drift 2/q - 1 (zero in the binary case), odd-characteristic linear lower bounds, a six-step ternary criterion with a Lean-checked renormalization identity, and a separate binary divisor-x^2 cubic-multiplier map of drift -1/2. Matthews and Leigh (1987) gave divergent binary orbits. fourier_wren's rStation paper 80 gives earlier negative-drift binary examples, including substitutions in Matthews-Leigh orbits.",
     "access_right": "open",
     "license": "cc-by-4.0",
     "keywords": [
       "polynomial Collatz maps",
       "finite fields",
-      "Haar drift",
-      "Frobenius renormalization",
-      "degree growth",
-      "Lean 4"
+      "negative Haar drift",
+      "uniform local expansion",
+      "exact degree growth",
+      "factor complexity",
+      "Frobenius",
+      "state history",
+      "positive characteristic"
     ],
     "related_identifiers": [
       {

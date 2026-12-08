@@ -37,6 +37,8 @@ We isolate two general, self-contained algebraic and analytic mechanisms for for
 
 In classical Kummer theory for elliptic curves and abelian varieties~\cite{Ribet1979}, large division-field degrees are deduced from linear independence of points and disjointness of abelian radical extensions. When points arise from overlapping algebraic families or clustered archimedean coordinates, abelian Kummer spaces overlap heavily and the ambient point fields may repeat.
 
+Tronto's division-module framework~\cite[Theorem~5.7]{Tronto2025} gives a general containment criterion for Kummer images: besides the injectivity and admissibility assumptions on the torsion module, it requires finite generation of the endomorphism-module span of the image and bounded divisibility, cohomology, and torsion-image defects. Its elliptic specialization~\cite[\S5.3, Theorem~5.21]{Tronto2025}, with all geometric endomorphisms defined over the base, gives effective index bounds when the relevant Mordell--Weil and submodule structures are effectively computable. These are results for specified base fields and modules; they do not by themselves supply the uniform descent from the enlarged base required in Section~\ref{sec:interface} below.
+
 This monograph isolates two clean, modular engines — both formally verified in Lean~4 — that bypass those requirements:
 \begin{enumerate}
   \item \textbf{Non-abelian central surjectivity and stable-endomorphism Nakayama lifting} (Section~\ref{sec:part1}): independence of central $2$-forms determines the full commutator image, direct-sum subspaces over $\F_q$ furnish such forms automatically, and a single block-isolating endomorphism lifts the first layer through arbitrary finite nilpotent depth.
@@ -45,7 +47,7 @@ This monograph isolates two clean, modular engines — both formally verified in
 
 \section{Part I: Commutator Surjectivity, Greedy Direct Sums, and Stable-Endomorphism Nakayama}\label{sec:part1}
 
-\subsection{Function-evaluation duality and class-$2$ commutators}
+\subsection{Function-evaluation duality and class-2 commutators}
 
 \begin{theorem}[Function-evaluation duality]\label{thm:eval}
 Let $F$ be a field, $X$ any set, $\iota$ a finite index set, and $f : \iota \to F^X$ an indexed family of scalar functions. The evaluation linear map
@@ -70,7 +72,7 @@ Let $p$ be an odd prime, and let $G \le \prod_{i=1}^k G_i$ be a subgroup of a pr
 Since $K$ is central and of exponent $p$, the commutator $[g, h]$ depends only on the images of $g, h$ in $V$ and defines a bilinear alternating map $V \times V \to \prod_i C_i$. Products of commutators generate the $\F_p$-linear span of its image, which equals $\prod_i C_i$ by Theorem~\ref{thm:eval}. Hence $\prod_i C_i \subseteq G' \subseteq K \subseteq \prod_i C_i$.
 \end{proof}
 
-\subsection{Greedy direct-sum selection over $\F_q$ and wedge independence}
+\subsection{Greedy direct-sum selection over \texorpdfstring{$\F_q$}{Fq} and wedge independence}
 
 \begin{theorem}[Greedy direct-sum subspace selection and wedge independence]\label{thm:greedy-subspace}
 Let $F$ be a finite field of cardinality $q$, let $V$ be a finite-dimensional $F$-vector space, and let $d \ge 1$.
@@ -180,18 +182,23 @@ By Lemma~\ref{lem:lacunary}(2), every distinct pair $\varepsilon \neq \varepsilo
 \subsection{How Part~II applies to abelian varieties over number fields}
 Let $A$ be a $g$-dimensional abelian variety over a number field $F$, $L \subseteq F^{\mathrm{ab}}$ a point field containing $D_1,\dots,D_r \in A(L)$ with canonical heights $\hhat(D_i) \le R$, and $K \supseteq L(A[p^n])$ a base field over which $A[p^n] \cong (\Z/p^n\Z)^{2g}$ is rational, so the joint $p^n$-division Galois group $G_n = \operatorname{Gal}(K([p^n]^{-1} D_1,\dots,[p^n]^{-1} D_r)/K)$ receives genuine Kummer homomorphisms $\kappa_\varepsilon \in \operatorname{Hom}(G_n, A[p^n])$. Applying Theorem~\ref{thm:packing} (with $d = 2g$) requires three arithmetic inputs:
 \begin{enumerate}
-  \item \emph{Finite point-field torsion:} $A(L)_{\mathrm{tors}}$ is finite (for non-CM elliptic curves over $F^{\mathrm{ab}}$, by Serre/Ribet/Zarhin; independently, over the maximal Kummer extension $F^{\mathrm{Kum}} = F(\mu_\infty, (F^\times)^{1/\infty})$, Lombardo--Szamuely~\cite{LombardoSzamuely2025} prove finiteness of $A(F^{\mathrm{Kum}})_{\mathrm{tors}}$ for \emph{every} abelian variety $A/F$, including CM ones. Note that $F^{\mathrm{ab}} \not\subseteq F^{\mathrm{Kum}}$ whenever $F$ has a complex place — e.g.\ for $F \supset \Q(\zeta_3)$, a $j=0$ CM curve has full torsion in $F^{\mathrm{ab}}$~\cite[Theorem~9.2]{BakerSilverman2004} while its $F^{\mathrm{Kum}}$-torsion is finite — and conversely Kim~\cite{Kim2026} proves uniform prime-level bounds over $F^{\mathrm{ab}}$ hold if and only if $F$ admits no rationally defined CM. Multiradical point fields $L \subseteq F^{\mathrm{ab}} \cap F^{\mathrm{Kum}}$ enjoy both torsion finiteness theorems.) Under a simultaneous real/complex embedding putting the $D_i$ in an injective logarithm chart with lacunary projections below $\delta_{\mathrm{tors}}/2$, distinct $y_\varepsilon - y_{\varepsilon'}$ are nontorsion.
+  \item \emph{Finite point-field torsion:} $A(L)_{\mathrm{tors}}$ is finite (for non-CM elliptic curves over $F^{\mathrm{ab}}$, by Serre/Ribet/Zarhin; independently, over the maximal Kummer extension
+  \[
+    F^{\mathrm{Kum}} = F(\mu_\infty, (F^\times)^{1/\infty}),
+  \]
+  Lombardo--Szamuely~\cite{LombardoSzamuely2025} prove finiteness of $A(F^{\mathrm{Kum}})_{\mathrm{tors}}$ for \emph{every} abelian variety $A/F$, including CM ones. Note that $F^{\mathrm{ab}} \not\subseteq F^{\mathrm{Kum}}$ whenever $F$ has a complex place — e.g.\ for $F \supset \Q(\zeta_3)$, a $j=0$ CM curve has full torsion in $F^{\mathrm{ab}}$~\cite[Theorem~9.2]{BakerSilverman2004} while its $F^{\mathrm{Kum}}$-torsion is finite — and conversely Kim~\cite{Kim2026} proves uniform prime-level bounds over $F^{\mathrm{ab}}$ hold if and only if $F$ admits no rationally defined CM. Multiradical point fields $L \subseteq F^{\mathrm{ab}} \cap F^{\mathrm{Kum}}$ enjoy both torsion finiteness theorems.) Under a simultaneous real/complex embedding putting the $D_i$ in an injective logarithm chart with lacunary projections below $\delta_{\mathrm{tors}}/2$, distinct $y_\varepsilon - y_{\varepsilon'}$ are nontorsion.
   \item \emph{Uniform abelian height gap:} $\hhat(Y) \ge c_h > 0$ for all nontorsion $Y \in A(F^{\mathrm{ab}})$ (Silverman~\cite{Silverman2004} for non-CM elliptic curves; Baker--Silverman~\cite{BakerSilverman2004} for general abelian varieties).
   \item \emph{Divisibility descent from $K$ back to $F^{\mathrm{ab}}$:} equality $\kappa_\varepsilon = \kappa_{\varepsilon'}$ makes $P = y_\varepsilon - y_{\varepsilon'}$ divisible by $p^n$ over $K$ (not automatically over $F^{\mathrm{ab}}$!). One needs a bounded-loss descent theorem (e.g.\ via Serre's open-image theorem and a common scalar when $L/F$ has bounded exponent) showing $P = [p^{n-c}] Y$ modulo torsion for some $Y \in A(F^{\mathrm{ab}})$, whence $\hhat(P) \ge p^{2(n-c)} c_h$.
 \end{enumerate}
 Once~(1)--(3) hold, choosing the exact ceiling $n := c + \lceil \frac{1}{2}\log_p(2rR/c_h) \rceil$ gives $p^{2(n-c)} c_h \ge 2rR$, so the open-ball Theorem~\ref{thm:packing} forces $|G_n| \ge 2^{(r-1)/(2g)}$ with no endpoint slack lost.
 
 \subsection{Lean 4 verification scope}
-The core abstract theorems, lemmas, and sharpness controls in Sections~2 and~3 — Theorems~\ref{thm:eval}, \ref{thm:greedy-subspace}, \ref{thm:nakayama}, \ref{thm:packing}, the 2D instability counterexample in Example~\ref{ex:nakayama-controls}, and Lemmas~\ref{lem:lacunary}, \ref{lem:averaging}, \ref{lem:char-count} — are formally verified in \texttt{lean/DleenMath/DivisionTowerBook.lean} (\texttt{Mathlib}-only, zero warnings, zero \texttt{sorry}, zero \texttt{native\_\allowbreak decide}, axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only). Corollary~\ref{cor:class2} and Section~4.1 are written arithmetic bridges connecting those verified theorems to Galois theory and abelian varieties.
+The core abstract theorems, lemmas, and sharpness controls in Sections~2 and~3 — Theorems~\ref{thm:eval}, \ref{thm:greedy-subspace}, \ref{thm:nakayama}, \ref{thm:packing}, the 2D instability counterexample in Example~\ref{ex:nakayama-controls}, and Lemmas~\ref{lem:lacunary}, \ref{lem:averaging}, \ref{lem:char-count} — are formally verified in \texttt{lean/\allowbreak DleenMath/\allowbreak DivisionTowerBook.lean}. The verification is \texttt{Mathlib}-only, with zero warnings, zero \texttt{sorry}, and zero \texttt{native\_\allowbreak decide}; its only axioms are \texttt{propext}, \texttt{Classical.\allowbreak choice}, and \texttt{Quot.\allowbreak sound}. Corollary~\ref{cor:class2} and Section~4.1 are written arithmetic bridges connecting those verified theorems to Galois theory and abelian varieties.
 
 \begin{thebibliography}{9}
 \bibitem{BakerSilverman2004} M.~H.~Baker and J.~H.~Silverman, \emph{A lower bound for the canonical height on abelian varieties over abelian extensions}, Math.\ Res.\ Lett.\ \textbf{11} (2004), 377--396.
 \bibitem{Ribet1979} K.~A.~Ribet, \emph{Kummer theory on extensions of abelian varieties by tori}, Duke Math.\ J.\ \textbf{46} (1979), 745--761.
+\bibitem{Tronto2025} S.~Tronto, \emph{Division in Modules and Kummer Theory}, J.\ Th\'eor.\ Nombres Bordeaux \textbf{37} (2025), no.~2, 389--441, \href{https://doi.org/10.5802/jtnb.1326}{doi:10.5802/jtnb.1326}.
 \bibitem{Silverman2004} J.~H.~Silverman, \emph{A lower bound for the canonical height on elliptic curves over abelian extensions}, J.\ Number Theory \textbf{104} (2004), 353--372.
 \bibitem{Kim2026} H.~Kim, \emph{Uniform bounds on prime levels of abelian division fields of elliptic curves over number fields without rationally defined CM}, arXiv:2608.12709 (2026).
 \bibitem{LombardoSzamuely2025} D.~Lombardo and T.~Szamuely, \emph{Cohomology of varieties over the maximal Kummer extension of a number field}, arXiv:2512.18759 (2025).

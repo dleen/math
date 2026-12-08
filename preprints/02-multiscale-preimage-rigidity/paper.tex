@@ -3,6 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs,xurl,hyperref}
 \hypersetup{hidelinks}
 \emergencystretch=2.5em
+\raggedbottom
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -41,7 +42,7 @@ For $k=|A|-1\ge1$, a stationary fair backward path law strengthens the critical 
 
 \section{Introduction and Main Results}
 
-Furstenberg~\cite{Furstenberg1967} proved that every infinite closed subset of $\T = \R/\Z$ invariant under both $\times 2$ and $\times 3$ is all of $\T$, and Schmieding~\cite{Schmieding2026} recently extended this rigidity to $\times p, \times q$-invariant random compacts of positive Hausdorff dimension. What rigidity survives when forward invariance is weakened to a deterministic \emph{one-sided preimage branching inclusion}
+Furstenberg~\cite{Furstenberg1967} proved that every infinite closed subset of $\T = \R/\Z$ invariant under both $\times 2$ and $\times 3$ is all of $\T$, and Schmieding~\cite{Schmieding2026} recently extended this rigidity to $\times p, \times q$-invariant random compacts of positive Hausdorff dimension. Shmerkin~\cite{Shmerkin} and Wu~\cite{Wu} give sharp dimension upper bounds for intersections of sets invariant under multiplicatively independent maps. Here the starting hypothesis is a backward inclusion for one set, and the resulting dimension bound is a lower bound. What rigidity survives when forward invariance is weakened to a deterministic \emph{one-sided preimage branching inclusion}
 \begin{equation}\label{eq:group-law}
   D^{-1} B \subseteq \bigcup_{a \in A} a^{-1} B
 \end{equation}
@@ -58,7 +59,7 @@ Let $(G, d_G)$ be a metric abelian group with translation-invariant metric $d_G(
 Let $r \ge 1$, $d \ge 2$, and let $A \subset \N$ be finite and nonempty with $\gcd(d,a) = 1$ for every $a \in A$ (or more generally, commuting integer matrices $A \subset M_r(\Z)$ with $\gcd(\det M, d) = 1$). Every nonempty closed set $B \subseteq \T^r$ obeying $d^{-1} B \subseteq \bigcup_{a \in A} a^{-1} B$ satisfies $\dimH(B) = r$.
 \end{corollary}
 
-Specializing to the circle $\T$ ($r = 1$) reveals a much finer metric structure than $\dimH(B) = 1$.
+Specializing to the circle $\T$ ($r = 1$) reveals a much finer metric structure than $\dimH(B) = 1$. Hochman and Shmerkin~\cite{HS} obtain normality from hypotheses on the scaling scenery of a measure. The route here uses a Hausdorff-gauge estimate for the exceptional set and yields genericity simultaneously for all integer bases.
 
 \begin{definition}[Polynomial-logarithmic gauges and simultaneous generic set $\mathcal{G}_k$]
 For $k \in \N$, define $h_k(t) := t\bigl(1 + \max(0, \log(1/t))\bigr)^k$ for $t > 0$ and $h_k(0) := 0$. A set $E \subseteq \T$ is \emph{$h_k$-null} if for every $\varepsilon > 0$ there exist sets $U_n \subseteq \T$ and radii $r_n \ge 0$ with $E \subseteq \bigcup_n U_n$, $\operatorname{diam}(U_n) \le r_n$, and $\sum_n h_k(r_n) < \varepsilon$.
@@ -112,6 +113,12 @@ Let $\mu$ be the $h_k$-Frostman probability measure on $B \subseteq \T$ from The
 \end{enumerate}
 \end{theorem}
 
+Rand\'e's natural-boundary theorem for one-base Mahler functions, as reproved by Bell, Coons, and Rowland~\cite{BCR}, gives the rational or full natural-boundary dichotomy. Sch\"afke and Singer~\cite{SS} give a rationality theorem for a common solution of two separate Mahler equations with multiplicatively independent bases. Theorem~\ref{thm:capacity} concerns the singular set of a single mixed-scale equation with coefficients holomorphic across the circle.
+
+\begin{remark}
+The companion study of Collatz terminal residue laws~\cite[Theorem~1.3]{TerminalResidue} uses its logarithmic gauge bounds to obtain Diophantine genericity for the circle images of the positive-mass cell laws. Their entropy dimension is one, so Burton--Juschenko also gives weak-star equidistribution along a subsequence of prime dilations.
+\end{remark}
+
 \section{Book Proofs}
 
 \subsection{Five-line ancestor-factorization proof (Theorem~\ref{thm:group} and Corollary~\ref{cor:torus})}
@@ -121,7 +128,7 @@ Fix $i \in S$ and set $m := m_i \le M$. Each leaf $t \in (\ker D)^M$ has a uniqu
 
 For Corollary~\ref{cor:torus} on $\T^r$ under the $\ell_\infty$ product metric, $D(x) = d x$ has $|\ker D| = d^r$ and $\delta_m = d^{-m}$. Since $\binom{m+k}{k} d^{-rm} \ll_{d,r,k,\sigma} d^{-\sigma m}$ for every $\sigma < r$, compactness of $B$ yields $\mathcal{H}^\sigma(B) > 0$ for all $\sigma < r$, while covering $\T^r$ by $n^r$ cubes of diameter $1/n$ gives $\dimH(B) \le r$. \qed
 
-\subsection{Universal $h_k$-null transfer (Theorem~\ref{thm:transfer})}
+\subsection{Universal \texorpdfstring{$h_k$}{h-k}-null transfer (Theorem~\ref{thm:transfer})}
 Non-$h_k$-nullity of closed $B \subseteq \T$ follows from Theorem~\ref{thm:group} ($N = d$, $\delta_m = d^{-m}$) by compactness and $\binom{m+k}{k} d^{-m} \ll_{d,k} h_k(d^{-m-1})$. Since $h_k(r) \le C_{\sigma,k} r^\sigma$ for small $r > 0$ and any $\sigma < 1$, every $\mathcal{H}^\sigma$-null set is $h_k$-null; contrapositively, non-$h_k$-nullity forces $\dimH = 1$. It therefore suffices to check that each component of $\T \setminus \mathcal{G}_k$ is $h_k$-null:
 \begin{itemize}
   \item \emph{Algebraic numbers ($\overline{\Q} \bmod 1$):} countable, hence a countable union of radius-$0$ singletons, immediately $h_k$-null.
@@ -448,7 +455,8 @@ assert Counter(next((h for h in range(1, 7) if covers(v, h)), 0)
 \endgroup
 Here $0$ records that the finite test found no covering family for the tested horizons. The positive counts certify $8+12+10+5=35$ full cylinders.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\raggedright
 \bibitem{AdamczewskiFaverjon2026} B.~Adamczewski and C.~Faverjon, \emph{A Liouville-type inequality for values of Mahler $M$-functions}, arXiv:2604.08208 (2026).
 \bibitem{BurtonJuschenko2026} P.~Burton and K.~Juschenko, \emph{Rudolph--Johnson without dynamics: endomorphic rigidity on the circle}, arXiv:2610.07317 (2026).
 \bibitem{Carleson1952} L.~Carleson, \emph{Sets of uniqueness for functions regular in the unit circle}, Acta Math.\ \textbf{87} (1952), 325--345.
@@ -457,6 +465,30 @@ Here $0$ records that the finite test found no covering family for the tested ho
 \bibitem{Mattila1995} P.~Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces}, Cambridge Univ.\ Press, 1995.
 \bibitem{NishiokaTanakaTanuma2026} K.~Nishioka, T.~Tanaka, and Y.~Tanuma, \emph{Mahler method and vanishing theorem}, arXiv:2610.23435 (2026).
 \bibitem{Schmieding2026} S.~Schmieding, \emph{Invariant random compacts for $\times p, \times q$ on the circle}, arXiv:2611.16008 (2026).
+\bibitem{BCR} J.~P. Bell, M.~Coons, and E.~Rowland, \emph{The rational-transcendental dichotomy of Mahler functions},
+J. Integer Seq. \textbf{16} (2013), Article 13.2.10.
+\href{https://arxiv.org/abs/1210.2070}{arXiv:1210.2070}.
+
+\bibitem{SS} R.~Sch\"afke and M.~F. Singer, \emph{Mahler equations and rationality},
+preprint, 2017.
+\href{https://arxiv.org/abs/1605.08830}{arXiv:1605.08830}.
+
+\bibitem{HS} M.~Hochman and P.~Shmerkin, \emph{Equidistribution from fractals},
+Invent. Math. \textbf{202} (2015), 427--479.
+\href{https://arxiv.org/abs/1302.5792}{arXiv:1302.5792}.
+
+\bibitem{Shmerkin} P.~Shmerkin, \emph{On Furstenberg's intersection conjecture, self-similar measures, and the $L^q$ norms of convolutions},
+Ann. of Math. \textbf{189} (2019), 319--391.
+\href{https://arxiv.org/abs/1609.07802}{arXiv:1609.07802}.
+
+\bibitem{Wu} M.~Wu, \emph{A proof of Furstenberg's conjecture on the intersections of $\times p$ and $\times q$-invariant sets},
+Ann. of Math. \textbf{189} (2019), 707--751.
+\href{https://arxiv.org/abs/1609.08053}{arXiv:1609.08053}.
+
+\bibitem{TerminalResidue} D.~Leen, \emph{Closed-support nullity, critical gauge, and Cantor geometry of the Collatz terminal residue law},
+Paper~19, preprint, 2026.
+\href{https://github.com/dleen/math/tree/main/preprints/19-terminal-residue-cantor-support}{Manuscript}.
+
 \end{thebibliography}
 
 \end{document}

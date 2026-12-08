@@ -27,7 +27,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For coprime $p>q\ge2$ and real $\xi\ne0$, the powers $\xi(p/q)^n$ escape every closed circle arc of length $1/p$ infinitely often. For $-p/q$ the corresponding length is $(1+\rho-\rho^2)/p$, where $\rho=q/p$. The arithmetic input controls any fixed number of errors in a local repetition of bounded integer carries, uniformly in the two starting positions. A second proof uses return words and integer divisibility. We characterize the existence of a uniform enlargement of the positive endpoint by a bounded-gap question for unit carries. Beyond the binary digit horizon, we count integer starts of $\lceil pY/2\rceil$ with $K$-sparse parities. For odd $p\ge5$ we obtain a power saving and, on shorter windows, fair-coin continuation asymptotics. The saving is explicit for $p=5$ and $K=1,2$. For $Y_{n+1}=\lceil5Y_n/2\rceil$, every nonzero integer start has at least $c(\log N)^2/\log\log N$ odd terms before time $N$, for all sufficiently large $N$. Prescribing the gaps between these terms imposes further restrictions on the initial height.
+For coprime $p>q\ge2$ and real $\xi\ne0$, the powers $\xi(p/q)^n$ escape every closed circle arc of length $1/p$ infinitely often. For $-p/q$ the corresponding length is $(1+\rho-\rho^2)/p$, where $\rho=q/p$. The positive endpoint also holds in each residue class modulo $k$ for $\beta=(p/q)^{1/k}$. For the ceiling map in every base $p/q$, a digit constraint of finite type with entropy $0<h<\log q$ has at most $O(X^{h/\log q-\kappa})$ surviving starts in any interval of $X$ integers at length $\lfloor(1+\eta)\log_q X\rfloor$, for each fixed $\eta>0$ and some $\kappa>0$. The arithmetic input controls any fixed number of errors in a local repetition of bounded integer carries, uniformly in the two starting positions. A second proof uses return words and integer divisibility. We characterize the existence of a uniform enlargement of the positive endpoint by a bounded-gap question for unit carries. Beyond the binary digit horizon, we count integer starts of $\lceil pY/2\rceil$ with $K$-sparse parities. For odd $p\ge5$ we obtain a power saving and, on shorter windows, fair-coin continuation asymptotics. The saving is explicit for $p=5$ and $K=1,2$. For $Y_{n+1}=\lceil5Y_n/2\rceil$, every nonzero integer start has at least $c(\log N)^2/\log\log N$ odd terms before time $N$, for all sufficiently large $N$. Prescribing the gaps between these terms imposes further restrictions on the initial height.
 \end{abstract}
 
 \section*{Introduction}
@@ -38,17 +38,17 @@ Write $\pi:\R\to\R/\Z$ for the quotient map. If $p>q\ge2$ are coprime and $\xi\i
 \]
 for each closed arc $I$ of length $1/p$ for the plus sign and $(1+\rho-\rho^2)/p$ for the minus sign, with $\rho=q/p$. The endpoints of the arc can straddle zero. For example, the two lengths at $p/q=5/2$ are $1/5$ and $31/125$.
 
-Flatto, Lagarias and Pollington excluded shorter positive-base intervals and obtained the endpoint for a dense set of left endpoints in $[0, 1 - 1/p]$~\cite{FLP}. Bugeaud obtained it for Lebesgue-almost every left endpoint in $[0, 1 - 1/p]$~\cite{Bugeaud}. Dubickas proved it for $p<q^2$ in 2009 and for algebraic $\xi$ when $p>q^2$ in 2019~\cite{Dub09,Dub19}. The result includes the remaining case $p>q^2$ with $\xi$ transcendental. The positive assertion already follows in one line from Paper~04. Confinement gives a Sturmian carry word by Dubickas's reduction, whereas Theorem~1.5 of Paper~04 gives factor complexity $P(n)/n\to\infty$ on the associated unbounded integer trajectory~\cite{Leen04}. Lu and Zheng obtained the negative-base bound for shorter arcs and characterized the extremal symbolic sequences~\cite{LZ1,LZ2}. We use their characterization at equality.
+Flatto, Lagarias and Pollington excluded shorter positive-base intervals and obtained the endpoint for a dense set of left endpoints in $[0, 1 - 1/p]$~\cite{FLP}. Bugeaud obtained it for Lebesgue-almost every left endpoint in $[0, 1 - 1/p]$~\cite{Bugeaud}. Dubickas proved it for $p<q^2$ in 2009 and for algebraic $\xi$ when $p>q^2$ in 2019~\cite{Dub09,Dub19}. The result includes the remaining case $p>q^2$ with $\xi$ transcendental. The finite block certificates in~\cite{Cert} formalize Dubickas's $p<q^2$ case and certify particular windows in the remaining regime, as well as some wider windows at $3/2$. Corollary~\ref{cor:radical-endpoint} gives the positive endpoint for $\beta^k=p/q$ separately in every residue class of exponents. The positive assertion already follows in one line from Paper~04. Confinement gives a Sturmian carry word by Dubickas's reduction, whereas Theorem~1.5 of Paper~04 gives factor complexity $P(n)/n\to\infty$ on the associated unbounded integer trajectory~\cite{Leen04}. Lu and Zheng obtained the negative-base bound for shorter arcs and characterized the extremal symbolic sequences~\cite{LZ1,LZ2}. We use their characterization at equality.
 
 Here the stronger conclusion concerns a \emph{single pair} of factors. Let $P=\pm p$ and let $s_n=qx_{n+1}-Px_n$ be bounded along an unbounded integer sequence. For fixed $D$ and
 \[
              w>w_0=\frac{\log(p/q)}{\log q},
 \]
-only finitely many pairs $a\ge0,\ h\ge1$ have at most $D$ differences between the length-$\lceil w(a+h)\rceil$ factors starting at $a$ and $a+h$. Theorem~\ref{thm:moving} follows from one finite congruence estimate. As a consequence the number of carry changes through $N$, divided by $\log N$, tends to infinity. This gives a superlogarithmic strengthening of the exceptional-index bound of Gao and Yip~\cite{GY} for every translate $\eta$ in a nonintegral rational base. A second argument for the endpoint uses return words and avoids the Subspace Theorem. It also yields sufficient repetition thresholds for canonical ceiling orbits with one or more errors.
+only finitely many pairs $a\ge0,\ h\ge1$ have at most $D$ differences between the length-$\lceil w(a+h)\rceil$ factors starting at $a$ and $a+h$. Theorem~\ref{thm:moving} follows from one finite congruence estimate. Paper~01~\cite{Leen01} extends this moving-start exclusion to finite number-field alphabets in algebraic bases, with threshold given by the ratio of incoherent to coherent contraction weights. As a consequence of the rational-base theorem here, the number of carry changes through $N$, divided by $\log N$, tends to infinity. This gives a superlogarithmic strengthening of the exceptional-index bound of Gao and Yip~\cite[Theorem~1.2, v3]{GY}, extending their range $(p-q)|\eta|<1$ to every translate $\eta$ in a nonintegral rational base. A second argument for the endpoint uses return words and avoids the Subspace Theorem. It also yields sufficient repetition thresholds for canonical ceiling orbits with one or more errors.
 
 Infinite escape from a fixed closed arc allows distances to that arc to tend to zero. Theorem~\ref{thm:fast} limits how quickly this can happen. The possibility of equality in the unrestricted limsup-minus-liminf bound remains open.
 
-Section~\ref{sec:uniform} reduces uniform enlargement of $1/p$ on all arcs to enlargement on the arc based at zero. Both are equivalent to the existence of $K$ such that every unbounded binary-carry orbit has two unit carries at distance at most $K$. At $5/2$ these are odd times of $Y\mapsto\lceil5Y/2\rceil$, and existence of such a $K$ remains open. Section~\ref{sec:sparse-starts} counts starts with finite $K$-sparse parity histories, with a power saving past the binary digit horizon for every odd $p\ge5$. For $p=5$ and $K=1,2$, the explicit saving is $1/2000$ in the exponent at length $(1+1/100)\log_2 X$. On shorter windows, each continuation has asymptotically its fair-coin probability conditional on the first $m$ parities being $K$-sparse. Sections~\ref{sec:counts} and~\ref{sec:gaps} bound the number of odd times from below and give height bounds for prescribed gaps. A count that grows faster than any multiple of $\log N$ still allows the gaps between successive ones to tend to infinity.
+Section~\ref{sec:uniform} reduces uniform enlargement of $1/p$ on all arcs to enlargement on the arc based at zero. Both are equivalent to the existence of $K$ such that every unbounded binary-carry orbit has two unit carries at distance at most $K$. At $5/2$ these are odd times of $Y\mapsto\lceil5Y/2\rceil$, and existence of such a $K$ remains open. Theorem~\ref{thm:sft-horizon} below counts histories in every positive-entropy proper subshift of finite type for the ceiling map of every nonintegral rational base $p/q>1$, including $3/2$. The count saves a power over the digit-horizon exponent, uniformly over translated integer intervals. Andrieu, Eliahou and Vivion~\cite[Conjecture~1.2 and Theorem~1.7]{AEV} relate normality of individual minimal words to equidistribution of positive ceiling orbits modulo every $q^k$. Our count varies the initial integer over an interval at a fixed time horizon. Section~\ref{sec:sparse-starts} also counts starts with finite $K$-sparse parity histories, with a power saving past the binary digit horizon for every odd $p\ge5$. For $p=5$ and $K=1,2$, the explicit saving is $1/2000$ in the exponent at length $(1+1/100)\log_2 X$. On shorter windows, each continuation has asymptotically its fair-coin probability conditional on the first $m$ parities being $K$-sparse. Sections~\ref{sec:counts} and~\ref{sec:gaps} bound the number of odd times from below and give height bounds for prescribed gaps. A count that grows faster than any multiple of $\log N$ still allows the gaps between successive ones to tend to infinity.
 
 \clearpage
 \tableofcontents
@@ -172,6 +172,40 @@ These sums lie in a real interval of length $\rho+\rho^2-\rho^3$. Lu and Zheng~\
 \]
 This is an unbounded lift in the positive base $p^2/q^2$, whose carry word has exactly the same mismatches as $d$. This last reduction permits Theorem~\ref{thm:two-return-sturmian} below to be used here as well.
 \end{proof}
+
+\begin{corollary}[Radicals of rational bases]\label{cor:radical-endpoint}
+Let $p>q\ge2$ be coprime, $k\ge1$ and $\beta=(p/q)^{1/k}$.
+For every real $\xi\ne0$, every closed arc of length $1/p$ is missed by
+$\pi(\xi\beta^n)$ infinitely often in each residue class modulo $k$.
+If $qX^k-p$ is irreducible over $\Q$, the reduced length of $\beta$
+is $p$, so this closed-arc length equals the reciprocal reduced length
+in Dubickas's bound for the difference of the extreme limit points
+of the fractional parts~\cite{Dub06}.
+\end{corollary}
+\begin{proof}
+For $n=km+r$, $0\le r<k$, apply Theorem~\ref{thm:endpoints} in base
+$p/q$ with nonzero multiplier $\xi\beta^r$. In the irreducible case
+$f=qX^k-p$ is the primitive minimal polynomial. Its reduced length
+is the infimum of the coefficient $\ell^1$-norm $\|fg\|_1$ over real
+polynomials $g$ with leading or constant coefficient one. Each such
+$g$ has Mahler measure $M(g)\ge1$ (by the root product, also for its
+reciprocal when the constant coefficient is one). Thus
+$\|fg\|_1\ge M(fg)=M(f)M(g)\ge p$, using the geometric mean of
+$|fg|$ on the unit circle. For $g=\sum_{i=0}^m(qX^k/p)^i$ the product
+is $-p[1-(qX^k/p)^{m+1}]$, with norm tending to $p$.
+\end{proof}
+
+The restriction on the base matters for a statement uniform in $\xi$.
+For a Pisot number $\beta$, the trace of $\beta^n$ shows that
+$\|\beta^n\|\to0$ at $\xi=1$. For a Salem number $\beta$ and any $0<L<1$, choose $j\ge1$ such that
+all unit-circle conjugates $\zeta$ satisfy $\sum_\zeta|\zeta^j-1|<L/4$
+(two simultaneous powers lie in the same box of a sufficiently fine
+partition of their product of circles). The trace of
+$(\beta^j-1)\beta^n$ is integral, its reciprocal-conjugate term is
+below $L/4$ for all large $n$, and the remaining conjugate terms have
+total modulus less than $L/4$. Thus for every $0<L<1$ there is a
+$j\ge1$ such that $\pi((\beta^j-1)\beta^n)$ eventually stays in the
+closed arc of length $L$ centered at zero.
 
 \begin{theorem}[Fast approach]\label{thm:fast}
 Let $I$ be any closed arc of length $1/p$. For every $\kappa>w_0$ and $\xi\ne0$,
@@ -1121,9 +1155,9 @@ bound yields
 Thus \(t_j<N_j\), giving the asserted estimate after conversion to the
 natural exponential.
 \end{proof}
-\section{Counting sparse starts beyond the binary horizon}\label{sec:sparse-starts}
+\section{Counting constrained ceiling histories beyond the digit horizon}\label{sec:sparse-starts}
 
-Fix an odd integer $p\ge5$ and an integer $K\ge1$. For the map
+For the sparse binary estimates fix an odd integer $p\ge5$ and an integer $K\ge1$. For the map
 $Y_{n+1}=\lceil pY_n/2\rceil$, put $e_n=Y_n\bmod 2\in\{0,1\}$, so
 $2Y_{n+1}=pY_n+e_n$. Let $E_s$ be the set of binary words of length $s$
 in which any two ones are more than $K$ places apart, and put
@@ -1156,6 +1190,8 @@ In particular there are $\eta,\kappa>0$ depending only on $p,K$ such that
 $V_K(X,(1+\eta)\log_2 X)\le X^{\theta_K-\kappa}$ for all sufficiently
 large $X$.
 \end{theorem}
+
+Theorem~\ref{thm:sft-horizon} extends the power saving to every positive-entropy proper finite-type constraint in every nonintegral rational base, including $3/2$. The next theorem gives a finer count for the sparse binary family on shorter windows.
 
 \begin{theorem}[Local count and conditional parity law]\label{thm:sparse-local}
 There is a $\nu=\nu(p,K)>0$ such that, as $X\to\infty$, for integers
@@ -1344,6 +1380,209 @@ least two and use Theorem~\ref{thm:sparse-local}. At $p=5$ these
 estimates bound the number of candidates for the sparse orbits in
 Theorem~\ref{thm:four}. Existence of a nonzero integer orbit that is
 $K$-sparse forever remains open.
+
+\subsection{Every positive-entropy proper subshift of finite type}
+
+\begin{theorem}[Counting finite-type histories beyond the digit horizon]\label{thm:sft-horizon}
+Let $p>q\ge2$ be coprime. Set $Y_{j+1}=\lceil pY_j/q\rceil$ and
+$e_j=qY_{j+1}-pY_j\in\{0,\ldots,q-1\}$. Let $\mathcal L_s(\Sigma)$ be the length-$s$
+language of a subshift of finite type on $\{0,\ldots,q-1\}$ with
+entropy $0<h<\log q$, and put $d=h/\log q$. For each fixed $\eta>0$
+there exists $\kappa>0$ such that, for $s=\lfloor(1+\eta)\log_q X\rfloor$,
+uniformly over intervals $I$ of $X$ consecutive integers,
+\[
+ \#\{Y_0\in I:(e_0,\ldots,e_{s-1})\in\mathcal L_s(\Sigma)\}
+       \ll_{\Sigma,p,q,\eta} X^{d-\kappa}.
+\]
+This includes reducible shifts, components of arbitrary period and
+the base $3/2$.
+\end{theorem}
+\begin{proof}
+Write $m=\lceil\log_q X\rceil$, $w=s-m$. It suffices to treat all
+sufficiently small fixed $\eta>0$ and $X$ large. A longer admissible
+word has an admissible prefix, and bounded $X$ can be absorbed in the
+constant. In particular $w=\eta\log_q X+O(1)>0$.
+
+\smallskip\noindent\emph{Paths and residues.}
+Take memory $M\ge1$ large enough that the forbidden words have
+length at most $M+1$. Use the higher-block graph with vertices the
+occurring $M$-words and edges the occurring $(M+1)$-words, from
+prefix to suffix. An initial vertex and the successive appended
+digits determine the path uniquely. Let $V$ denote the vertex set. A word of length $s\ge M$ gives
+its initial vertex and $s-M$ edges. Inside a strongly connected
+component the number of paths of length $n$ from $u$ to $v$ is
+$O_\Sigma(e^{hn})$. Indeed, append a fixed path of bounded length
+$c$ from $v$ to $u$. Arbitrary concatenations of $k$ of the resulting
+loops give distinct words of length $M+k(n+c)$ in the shift.
+Take $k$th roots and use $h=\lim_{t\to\infty}t^{-1}\log|\mathcal L_t|$.
+A component without a cycle consists of a single vertex and allows
+only a length-zero internal path.
+
+Choose a common block length $\ell\ge M$ for which every attainable
+pair of endpoints at distance $\ell$ within a positive-entropy
+component has at least two paths. This is the periodic
+Perron--Frobenius property: on allowed residue classes the entries
+of the component's adjacency powers grow at its spectral radius
+$>1$. Here is an elementary construction. A strongly connected
+component with an internal branch has two loops of equal length at
+each vertex. At a branching vertex choose two return walks starting
+with different edges. Concatenating them in opposite orders gives two
+different walks of the same length. To base them at another vertex,
+attach the same paths to and from the branching vertex. Take a common multiple $L_0$ of these lengths
+over all such vertices, repeating loops to length $L_0$. In a path
+of length $\ell\ge |V|L_0$, a vertex
+repeats at times $0,L_0,\ldots,|V|L_0$. The intervening segment can
+be replaced by either loop repeated the requisite number of times.
+This proves the property irrespective of period. Branching gives
+positive entropy by concatenation, while every cyclic component
+without an internal branch is a deterministic directed cycle.
+
+A digit word of length $s$ gives exactly one residue $Y_0\bmod q^s$.
+Indeed its composite affine map has numerator
+\[
+ p^sY_0+C(e),\qquad C(e)=\sum_{j=0}^{s-1}p^{s-1-j}q^j e_j,
+\]
+and denominator $q^s$. The final divisibility determines $Y_0$
+because $(p,q)=1$. Reducing successively modulo $q$, then dividing
+by $q$, shows that each intermediate value is integral and each digit
+is the unique representative $0\le e_j<q$ of $-pY_j\bmod q$.
+Thus distinct words give distinct residues, including for a block
+of length $\ell$. Since $q^s\ge X$, each contributes at most one
+start in $I$.
+
+\smallskip\noindent\emph{Conditioning on the graph.}
+Write $s=f+b\ell$ with $M\le f<M+\ell$. Freeze the first $f$
+digits and fix the states at all subsequent block boundaries.
+For each such specification with at least one path, the uniform
+law on its words chooses the $b$ internal paths independently and
+uniformly among paths with the given endpoints. Splicing preserves
+admissibility by the memory condition. In particular each block
+has multiplier $A/B$, where $A=p^\ell$, $B=q^\ell$, and a uniform
+choice of integer translation constant $c$ in its numerator. The
+possible constants for a block are distinct even modulo $B$ by the
+residue bijection and the fixed initial state. Their number is at
+most $m_*=q^\ell$ and their pairwise differences are bounded by
+a fixed integer $J\ge1$. Call a block a singleton if it has just one
+choice. This term refers to the conditioned endpoint pair.
+
+If there are more than $2w/\ell$ singleton blocks, all but at most
+$|V|-1$ of them lie wholly in deterministic cycles: a block crossing
+components uses at least one of the at most $|V|-1$ component changes.
+At least $2w-O_\Sigma(1)$ edges therefore lie inside those cycles.
+To count \emph{all} paths of this kind, specify the component itinerary,
+its entry and exit vertices, the crossing edges and their times.
+There are $O_\Sigma((s+1)^{|V|})$ possibilities. Each deterministic
+stretch is fixed by its entry and duration. The earlier path bound
+for the other stretches (and the bounded frozen prefix, if counted
+separately) gives in total
+\[
+    \ll_\Sigma (s+1)^{|V|}\exp(h(s-2w+O_\Sigma(1)))
+    \ll_\Sigma (s+1)^{|V|}e^{hm-hw}.
+\]
+The same itinerary count without a constraint gives
+$|\mathcal L_s|\ll_\Sigma (s+1)^{|V|}e^{hs}$.
+
+\smallskip\noindent\emph{Fourier estimate for the remaining paths.}
+Fix boundary data with at most $u\le 2w/\ell$ singleton blocks.
+We give the conditional integer-code argument of~\cite{Leen25}
+in this constant-multiplier setting. Index the unfrozen blocks in
+reverse order, $1\le i\le b$. Let $v$ be an inverse of $p^s$ modulo
+$q^s$. By composition the conditional law $\mu$ of $Y_0/q^s\bmod1$
+is the law of a fixed translate of $-\sum_i c_i y_i$, where
+\[
+ y_i=\frac{vA^{i-1}}{B^i}\pmod1,\qquad B y_{i+1}=A y_i\pmod1 .
+\]
+In fact block $i$ contributes $A^{i-1}q^{s-i\ell}c_i$ to
+$C(e)$. Each $y_i$ has reduced denominator $B^i$. Set $H=q^w$,
+$Q=JH$, $\delta=1/(2(A+B)Q)$ and $\rho=A/B>1$.
+
+Call $j$ regular if $\|t y_j\|\ge\delta$ for every integer $1\le t\le Q$.
+Starting at any $n$ with $B^n>Q$, one finds a regular index by
+$n'=\lceil(1+\log B/\log\rho)n\rceil$, provided $n'\le b$.
+Otherwise choose integers $h_i\in\mathbb Z$ and $1\le t_i\le Q$ with
+errors $\epsilon_i=y_i-h_i/t_i$ satisfying
+$|\epsilon_i|<\delta/t_i$ throughout. The quantity
+$t_i t_{i+1}(B\epsilon_{i+1}-A\epsilon_i)$ is an integer of
+absolute value $<\delta(Bt_i+At_{i+1})\le1/2$. Hence errors grow
+by $\rho$ at each step. Since $|\epsilon_n|\ge1/(B^n Q)$ by the
+reduced denominator, $|\epsilon_{n'}|\ge1/Q$, a contradiction.
+
+Let $L=\lceil\log(J/\delta)/\log\rho\rceil+1$. For any fixed
+integer $R\ge1$ we can fit $R$ disjoint windows $[j,j+L]$ with
+regular $j$ whenever $b\ge C_R(1+\log H)$. Indeed start at
+$\lfloor\log_B Q\rfloor+1$ and restart each search after the last
+window. Each search multiplies its start by at most
+$1+\log B/\log\rho$ up to rounding and adds $L+1=O(1+\log H)$
+for the window. Iteration gives the asserted $C_R$.
+
+In each nonsingleton block choose a positive translation difference
+$1\le d_i\le J$ and set $d_i=1$ at a singleton. For $0\le k<H$
+let $x_i(k)$ be the representative of $kd_i y_i$ in $[-1/2,1/2)$.
+For successive indices in a window form the integers
+\[
+ z_i(k)=B d_i x_{i+1}(k)-A d_{i+1}x_i(k).
+\]
+Integrality follows from the phase recurrence. The $L$ integers of
+one window determine $k$: if two codes agree, their phase differences
+divided by $d_i$ grow by $\rho$ per step. Their initial phase
+difference is at most $J\rho^{-L}<\delta$, contradicting regularity
+at $t=d_j|k-k'|$ unless $k=k'$.
+
+With $e(x)=\exp(2\pi i x)$, the selected pair in a block of size
+$M_i\ge2$ gives
+\[
+ |\mathbb E\,e(kc_i y_i)|
+ \le \frac{M_i-2+2|\cos(\pi x_i(k))|}{M_i}
+ \le \exp(-4x_i(k)^2/m_*).
+\]
+The last inequality follows from $1-\cos(\pi x)\ge2x^2$ for
+$|x|\le1/2$. Call a transition good when neither endpoint is a
+singleton. On a window, the weighted Cauchy inequality
+$(B|x|+A|y|)^2\le(A+B)(B x^2+A y^2)$ gives
+\[
+ \sum_{\rm good} z_i(k)^2
+ \le J^2(A+B)^2\sum_{\rm nonsingleton}x_i(k)^2 .
+\]
+Other transitions take at most $W=1+J(A+B)$ integer values each,
+since $|z_i|\le J(A+B)/2$. At most $2u_r$ transitions in window
+$r$ touch its $u_r$ singletons. Put $G=4/(m_*J^2(A+B)^2)$ and
+$\Theta(x)=\sum_{z\in\Z}\exp(-xz^2)$. Injectivity bounds the sum
+over $k$ of $\exp(-RG\sum_{\rm good}z_i(k)^2)$ by
+$W^{2u_r}\Theta(RG)^L$. Conditional independence bounds each
+$|\widehat\mu(k)|$ by the product of the window bounds
+$\exp(-G\sum_{\rm good} z_i(k)^2)$. Applying H\"older to the sum over
+$k$ and using $\sum_r u_r\le u$ yields
+\[
+   \sum_{0\le k<H}|\widehat\mu(k)|\le W^{2u/R}\Theta(RG)^L .
+\]
+For an arc of length $1/H$, integrate the kernel
+$H^{-1}|\sum_{k=0}^{H-1}e(kx)|^2$ centered at its midpoint.
+The sine quotient bounds it below by $4H/\pi^2$ on the arc,
+and its Fourier coefficients are $(1-|k|/H)_+$. Integrating its Fourier expansion gives $\mu(\text{arc})\le
+5H^{-1}\sum_{0\le k<H}|\widehat\mu(k)|$.
+The normalized residues from $I$ lie in such an arc since
+$X/q^s\le q^{-w}$, including when it wraps around zero.
+
+\smallskip\noindent\emph{Choice of parameters.}
+Let $\Delta=\log q-h>0$. Since $L=w\log q/\log\rho+O(1)$
+and $\Theta(RG)\to1$, choose $R$ so large that
+\[
+ \frac{\log q}{\log\rho}\log\Theta(RG)
+       +\frac{4\log W}{\ell R}<\frac{\Delta}{2}.
+\]
+Then choose $\eta_0>0$ small enough that the windows fit for all
+fixed $0<\eta\le\eta_0$ and large $X$: $b=(s-O(1))/\ell$ while
+$\log H=w\log q$. Each remaining boundary specification therefore
+has interval mass $\ll q^{-w}e^{\Delta w/2}$. Multiply this
+uniform bound by the number of words in each specification and sum.
+Using the total language bound gives
+$\ll(s+1)^{|V|}e^{hm-\Delta w/2}$. Together with the
+many-singleton estimate this saves $\exp(-w\min(h,\Delta/2))$
+over $(s+1)^{|V|}e^{hm}$. Since $e^{hm}\asymp X^d$ and $w$ is
+a positive multiple of $\log X$ up to rounding, the polynomial is
+absorbed in half the saving. For larger $\eta$ use the prefix
+at $\eta_0$.
+\end{proof}
 
 \subsection{An effective one-percent window at base \texorpdfstring{$5/2$}{5/2}}
 
@@ -2512,15 +2751,20 @@ contradiction.
 \section*{Source notes}
 The working proofs synthesized here are preserved in the November 9, 2026 research archive, \href{https://github.com/dleen/collatz-conjecture/tree/311697e8aff3abcee97fdaff71a2fc8afbab8049/artifacts/refereed-1109/sit-1108}{revision \texttt{311697e8af}}. The endpoint argument and its signed extension are in the \texttt{primary-flp} notes. The moving-start and exponential-approach arguments incorporate the refinements of \texttt{cl-harvest} and its reader. The two-tile transfer and the two-target argument draw on \texttt{cl-second}, \texttt{cx-43} and \texttt{cx-any}. The offset reduction and early-repeat lemma are due to the \texttt{cx-flp} notes. The quadratic auxiliary polynomial and the progression determinant come from \texttt{cx-odd}. The Mahler certificates come from \texttt{cl-odd} and the independent reconstruction in \texttt{ref-clodd}.
 
-The sparse-start estimates in Section~\ref{sec:sparse-starts} are Result~7 of the archive. The proof draws on the \href{https://github.com/dleen/collatz-conjecture/blob/311697e8aff3abcee97fdaff71a2fc8afbab8049/artifacts/refereed-1109/sit-1108/council2/seats/cx-countodd/ARGUMENT.md}{\texttt{cx-countodd} argument} and the \href{https://github.com/dleen/collatz-conjecture/blob/311697e8aff3abcee97fdaff71a2fc8afbab8049/artifacts/refereed-1109/sit-1108/council2/seats/ref-odd/REPORT.md}{\texttt{ref-odd} report}. The archived Python checks are \href{https://github.com/dleen/collatz-conjecture/blob/311697e8aff3abcee97fdaff71a2fc8afbab8049/artifacts/refereed-1109/sit-1108/council2/seats/cx-countodd/moment_certificate.py}{\texttt{moment\_certificate.py}}, \href{https://github.com/dleen/collatz-conjecture/blob/311697e8aff3abcee97fdaff71a2fc8afbab8049/artifacts/refereed-1109/sit-1108/council2/seats/cx-countodd/moment_k2.py}{\texttt{moment\_k2.py}} and \href{https://github.com/dleen/collatz-conjecture/blob/311697e8aff3abcee97fdaff71a2fc8afbab8049/artifacts/refereed-1109/sit-1108/council2/seats/cx-countodd/check.py}{\texttt{check.py}}. The first two check the transfer inequalities; the third compares both transfers with independent histograms through length six and checks the phase identities. These attributions identify the working derivations. The external results used by the proofs are cited below.
+The $K$-sparse binary estimates in Section~\ref{sec:sparse-starts} are Result~7 of the archive. The proof draws on the \href{https://github.com/dleen/collatz-conjecture/blob/311697e8aff3abcee97fdaff71a2fc8afbab8049/artifacts/refereed-1109/sit-1108/council2/seats/cx-countodd/ARGUMENT.md}{\texttt{cx-countodd} argument} and the \href{https://github.com/dleen/collatz-conjecture/blob/311697e8aff3abcee97fdaff71a2fc8afbab8049/artifacts/refereed-1109/sit-1108/council2/seats/ref-odd/REPORT.md}{\texttt{ref-odd} report}. The archived Python checks are \href{https://github.com/dleen/collatz-conjecture/blob/311697e8aff3abcee97fdaff71a2fc8afbab8049/artifacts/refereed-1109/sit-1108/council2/seats/cx-countodd/moment_certificate.py}{\texttt{moment\_certificate.py}}, \href{https://github.com/dleen/collatz-conjecture/blob/311697e8aff3abcee97fdaff71a2fc8afbab8049/artifacts/refereed-1109/sit-1108/council2/seats/cx-countodd/moment_k2.py}{\texttt{moment\_k2.py}} and \href{https://github.com/dleen/collatz-conjecture/blob/311697e8aff3abcee97fdaff71a2fc8afbab8049/artifacts/refereed-1109/sit-1108/council2/seats/cx-countodd/check.py}{\texttt{check.py}}. The first two check the transfer inequalities; the third compares both transfers with independent histograms through length six and checks the phase identities. These attributions identify the working derivations. The external results used by the proofs are cited below.
 
 \begin{thebibliography}{99}
+\bibitem{AEV} M.~Andrieu, S.~Eliahou and L.~Vivion, \emph{A normality conjecture on rational base number systems}. \href{https://arxiv.org/abs/2510.11723}{arXiv:2510.11723}.
+\bibitem{Cert} Fable~5 and Opus~4.8 (corresponding human R.~Stephan), \emph{Confinement certificates for powers of rational numbers modulo one}, August 2026. \href{https://aixiv.science/abs/aixiv.260808.000001}{aiXiv:260808.000001}.
+\bibitem{Dub06} A.~Dubickas, \emph{Arithmetical properties of powers of algebraic numbers}, Bull.\ London Math.\ Soc.\ \textbf{38} (2006), 70--80. \href{https://doi.org/10.1112/S0024609305017728}{doi:10.1112/S0024609305017728}.
+\bibitem{Leen01} D.~Leen, \emph{Factor complexity of greedy $\beta$-expansions in every algebraic base and exact-overlap transcendence}, \href{https://github.com/dleen/math/blob/main/preprints/01-algebraic-base-complexity/paper.pdf}{Paper 01}, Algebraic-base moving-start mismatch theorem.
+\bibitem{Leen25} D.~Leen, \emph{Prescribed Collatz continuations beyond the binary digit horizon}, \href{https://github.com/dleen/math/blob/main/preprints/25-prescribed-collatz-continuations-horizon/paper.pdf}{Paper 25}, conditional integer code lemma.
 \bibitem{Bilu} Y.~Bilu, \emph{The many faces of the Subspace Theorem}, Ast\'erisque \textbf{317} (2008), Exp.~967, 1--38. \href{https://arxiv.org/abs/0907.2098}{arXiv:0907.2098}.
 \bibitem{Bugeaud} Y.~Bugeaud, \emph{Linear mod one transformations and the distribution of fractional parts $\{\xi(p/q)^n\}$}, Acta Arith. \textbf{114} (2004), 301--311.
 \bibitem{Dub09} A.~Dubickas, \emph{Powers of a rational number modulo $1$ cannot lie in a small interval}, Acta Arith. \textbf{137} (2009), 233--239. \href{https://doi.org/10.4064/aa137-3-4}{doi:10.4064/aa137-3-4}.
 \bibitem{Dub19} A.~Dubickas, \emph{Fractional parts of powers of large rational numbers}, Discrete Math. \textbf{342} (2019), 1949--1955. \href{https://doi.org/10.1016/j.disc.2019.03.018}{doi:10.1016/j.disc.2019.03.018}.
 \bibitem{FLP} L.~Flatto, J.~C.~Lagarias and A.~D.~Pollington, \emph{On the range of fractional parts $\{\xi(p/q)^n\}$}, Acta Arith. \textbf{70} (1995), 125--147. \href{https://doi.org/10.4064/aa-70-2-125-147}{doi:10.4064/aa-70-2-125-147}.
-\bibitem{GY} X.~Gao and C.~H.~Yip, \emph{On the fractional parts of certain sequences of $\xi\alpha^n$}, 2024, revised 2026. \href{https://arxiv.org/abs/2408.02972}{arXiv:2408.02972}, Theorem~1.2.
+\bibitem{GY} X.~Gao and C.~H.~Yip, \emph{On the fractional parts of certain sequences of $\xi\alpha^n$}, 2024, revised 2026. \href{https://arxiv.org/abs/2408.02972v3}{arXiv:2408.02972v3}, Theorem~1.2.
 \bibitem{Leen04} D.~Leen, \emph{Factor complexity of generalized Collatz maps and rational-base carry words}, preprint (2026), Theorem~1.5 and its endpoint corollary. \href{https://github.com/dleen/math/blob/main/preprints/04-generalized-collatz-complexity/paper.pdf}{Paper 04}.
 \bibitem{Lothaire} M.~Lothaire, \emph{Algebraic Combinatorics on Words}, Cambridge University Press, 2002.
 \bibitem{LZ1} Q.~Lu and W.~Zheng, \emph{Fractional parts of powers of negative rationals}, Acta Arith. \textbf{224} (2026), 387--394. \href{https://arxiv.org/abs/2603.16794}{arXiv:2603.16794}.

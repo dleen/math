@@ -38,7 +38,7 @@ We prove an exponential finite-family lower bound for the $3$-division fields of
 \[
   \bigl[K_\ell\bigl(3^{-n} Q_{r_j,+}(p_j) : 1 \le j \le N\bigr) : K_\ell\bigr] \ge 2^{N/12 - 1}
 \]
-at the exact logarithmic depth $n = C_\ell + c_1 + \lceil \frac{1}{2}\log_3(8 \max(r,1) J / c_h) \rceil$ ($r = \lceil N/6 \rceil - 1$), doubling the leading exponent over consecutive-pair differencing. Because $F^{\mathrm{ab}} F^{\mathrm{Kum}} \subseteq \operatorname{Fix}(G_F^{(2)})$, the same exponential lower bound holds over the enlarged Kummer-paid base $T F^{\mathrm{ab}} F^{\mathrm{Kum}} \subseteq K_1$ at depth delay $C_1 = 2a$. For realization by the full ordinary division fibre of one point on a $g$-dimensional abelian variety, with a fixed shift and finite prepayment, the affine Galois action gives $g\gg_F\sqrt{N/\log(NJ+2)}$. When the receiver torsion is rational over the comparison field, the bound is $g\gg_F N/\log(NJ+2)$. On complete admitted bands, separation of distinct cubic characters strengthens the two bounds to $g\gg_F\sqrt J$ and $g\gg_F J$, respectively.
+at the exact logarithmic depth $n = C_\ell + c_1 + \lceil \frac{1}{2}\log_3(8 \max(r,1) J / c_h) \rceil$ ($r = \lceil N/6 \rceil - 1$), doubling the leading exponent over consecutive-pair differencing. Because $F^{\mathrm{ab}} F^{\mathrm{Kum}} \subseteq \operatorname{Fix}(G_F^{(2)})$, the same exponential lower bound holds over the enlarged Kummer-paid base $T F^{\mathrm{ab}} F^{\mathrm{Kum}} \subseteq K_1$ at depth delay $C_1 = 2a$. If the full $3$-power division tower of one point on a $g$-dimensional abelian variety contains the joint source tower after finite base change, its source Kummer rank satisfies $R\le 2g$. If the same receiver also has a tower quotient with Lie algebra $\mathfrak{sl}_2^s$, then $R+2s\le 2g$. On every sufficiently high physical band this gives $g\ge\lceil N/(60\cdot3^{a_T})\rceil$, where $a_T$ depends only on the source torsion field. The product of the $N$ source curves realizes linear order.
 \end{abstract}
 
 \maketitle
@@ -77,28 +77,58 @@ There exist constants $J_0 = J_0(F)$, $c_1 = c_1(F) \ge 0$, and $c_h = c_h(F) > 
 Let $F^{\mathrm{Kum}} := F(\mu_\infty, (F^\times)^{1/\infty})$ be the maximal Kummer extension of $F$. Since $F^{\mathrm{Kum}}/F(\mu_\infty)$ and $F(\mu_\infty)/F$ are abelian, $F^{\mathrm{ab}} F^{\mathrm{Kum}} \subseteq \operatorname{Fix}(G_F^{(2)})$ and hence $T F^{\mathrm{ab}} F^{\mathrm{Kum}} \subseteq K_1$. Consequently,~\eqref{eq:main-bound} holds unchanged over the base $T F^{\mathrm{ab}} F^{\mathrm{Kum}}$ at every depth $n \ge 2a + c_1 + \lceil \frac{1}{2}\log_3(8\max(r,1)J/c_h)\rceil$.
 \end{corollary}
 
-\begin{theorem}[All-depth receiver dimension]\label{thm:receiver}
-Under the hypotheses of Theorem~\ref{thm:main}, write $K_h^*$ for the
-joint source field on the left of~\eqref{eq:main-bound} at depth $h$.
-Let $E/K_\ell$ be finite, $\Delta\ge0$ fixed, $A/E$ an abelian
-variety of dimension $g\ge1$, and $R_0\in A(E)$. Suppose
-$K_h^*\subseteq E([3^{h+\Delta}]^{-1}R_0)$ for an unbounded sequence
-of $h$, where the right side is the field of the entire geometric fibre.
-Put $d_A=4g^2+2g$. If $[E(A[3^\infty]):E]<\infty$, one may instead
-take $d_A=2g$.
-\begin{enumerate}
- \item Without an admission condition, $d_A\gg_F N/\log(NJ+2)$.
- Thus $g\gg_F\sqrt{N/\log(NJ+2)}$ in general and
- $g\gg_F N/\log(NJ+2)$ with the receiver torsion paid.
- \item If every departure is rank-three admitted in the sense
- of~\cite{Leen2026Paper06}, put
- $a_T=\dim_{\F_3}\ker(\Q^\times/(\Q^\times)^3\to T^\times/(T^\times)^3)$
- and $d=\lceil N/(60\cdot3^{a_T})\rceil$. Then $d_A\ge2d$.
- On a complete admitted band ($N\asymp J$) this gives $g\gg_F\sqrt J$
- in general and $g\ge d\gg_F J$ with the receiver torsion paid.
- The product of the $N$ source curves realizes the latter order.
-\end{enumerate}
+A full division tower acts by affine transformations of a Tate module. Its
+abelian quotients are controlled by the translations fixed by monodromy
+and by the center of the linear action. These two contributions use
+complementary subspaces of the same Tate module.
+
+\begin{theorem}[One-point receiver at all depths]\label{thm:capacity}
+Let $K_h^*$ denote the joint source division field at depth $h$ in
+Theorem~\ref{thm:main}, and write $R$ for the $\Z_3$-rank of
+$\Gal((\bigcup_h K_h^*)/K_\ell)$. Let $E/K_\ell$ be finite,
+$A/E$ an abelian variety of dimension $g$, and $P\in A(E)$.
+If the field $D=\bigcup_{m\ge1}E([3^m]^{-1}P)$ of the full geometric
+division fibres contains $\bigcup_h EK_h^*$, then $R\le2g$.
+If $D$ also contains a Galois extension of $E$ whose $3$-adic Lie
+algebra surjects onto $\mathfrak{sl}_2(\Q_3)^s$, then
+\[
+                         R+2s\le 2g .
+\]
 \end{theorem}
+
+\begin{corollary}[Linear receiver dimension on physical bands]\label{thm:receiver}
+Under the containment in Theorem~\ref{thm:capacity}, fix
+\[
+ a_T=\dim_{\F_3}\ker\bigl(\Q^\times/(\Q^\times)^3
+                      \longrightarrow T^\times/(T^\times)^3\bigr).
+\]
+For $J$ sufficiently large depending only on the fixed source data,
+any $N$ physical departures as in Theorem~\ref{thm:main} satisfy
+\[
+              g\ \ge\ \left\lceil\frac{N}{60\cdot3^{a_T}}\right\rceil .
+\]
+In particular $g\gg_F J$ on a complete band ($N\asymp J$).
+The product of the $N$ source curves, with their marked tuple as one
+point, realizes the tower in dimension $N$. The same lower bound
+applies if $K_h^*\subseteq E([3^{h+\Delta}]^{-1}P)$ for a fixed
+shift $\Delta\ge0$ along any unbounded sequence of $h$.
+\end{corollary}
+
+The height input comes from Silverman's gap over $F^{\rm ab}$.
+Baker and Silverman prove the abelian-variety version~\cite{BakerSilverman},
+and Jenvrin gives an explicit bound for CM elliptic curves~\cite{Jenvrin}.
+Habegger treats a non-CM elliptic curve over its own torsion field
+over $\Q$~\cite{Habegger}. For degree-dependent bounds, see Masser's
+small-point count~\cite{Masser} and Mello's elliptic Lehmer bound at
+a supersingular prime~\cite{Mello}. The gap principles of
+Dimitrov--Gao--Habegger for curves in Jacobians~\cite{DGH} and of
+Gao--Ge--K\"uhne for subvarieties of abelian varieties~\cite{GGK}
+concern uniform Mordell--Lang bounds. Here the shrinking real
+neighborhood separates subset sums of marked points on a fixed elliptic
+curve. For the arithmetic of the base fields, Huryn proves torsion
+finiteness over bounded-step solvable extensions in the absence of CM
+factors~\cite{Huryn}, and Lombardo--Szamuely prove torsion finiteness
+over the maximal Kummer extension~\cite{LombardoSzamuely2025}.
 
 \section{Common Scalar, Sah Descent, and Halved Derived-Depth Delay}
 
@@ -148,7 +178,7 @@ divisibility holds with $Y=3^{c_1-k}(a'Z+b'P)$.
 Since $P$ is nontorsion, $Y$ is nontorsion, and Silverman's height gap~\cite[Theorem~3]{Silverman2004} gives $\hhat_{E_r}(P) = 3^{2(n_0 - c_1)} \hhat_{E_r}(Y) \ge 3^{2(n - C_\ell - c_1)} c_h$.
 \end{proof}
 
-\section{Common-Anchor Height Packing and Proof of Theorems~\ref{thm:main}--\ref{thm:receiver}}\label{sec:receiver}
+\section{Common-Anchor Height Packing and Receiver Dimension}\label{sec:receiver}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 Partition the $N$ departures by their row $r \in \cR$ ($3$ choices) and the parity of their dyadic level $j$ ($2$ choices, ensuring adjacent departures within the class have dyadic levels differing by at least $2$). By pigeonhole, we can select exactly $m=\lceil N/6\rceil$ departures from one class, denoted $p_1 < p_2 < \cdots < p_m$ on a single plus curve $E = E_{r_*}$. If $m = 1$, then $2^{N/12 - 1} \le 1$ and~\eqref{eq:main-bound} is trivial. Assume $m \ge 2$ and set $r := m - 1 \ge 1$.
@@ -174,7 +204,72 @@ and $\sum_{i=1}^r w_i < \sum_{i < m} u_i < 2 u_1 = O(2^{-J/2})$. Moreover, each 
 Since $[K_\ell(3^{-n} Q_{r_j,+}(p_j) : 1 \le j \le N) : K_\ell] \ge |G_n|$, this proves Theorem~\ref{thm:main}.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:receiver}]
+\begin{proof}[Proof of Theorem~\ref{thm:capacity}]
+Choose a number field $F_0\subset E$ containing $F$, generators of
+$E/K_\ell$, and definition data for $A$, a polarization, and $P$.
+Then $E=F_0K_\ell$. Both factors defining $K_\ell$ are Galois over $F$,
+so $G_E$ is normal in $G_{F_0}$. Put $V=T_3(A)\otimes_{\Z_3}\Q_3$
+and let $\mathfrak n\subseteq\operatorname{End}(V)$ be the Lie algebra
+of the torsion image of $G_E$.
+
+By Faltings' semisimplicity theorem~\cite{Faltings}, the identity
+component of the Zariski closure of the $G_{F_0}$-image on $V$ is
+reductive. Its Lie algebra contains $\mathfrak n$ as an ideal:
+the stabilizer of the subspace $\mathfrak n$ under conjugation is
+Zariski closed and contains the $G_{F_0}$-image by normality.
+After extending scalars to $\overline{\Q}_3$, an ideal of a reductive
+Lie algebra is a sum of simple ideals and a subspace of its center.
+Thus $\mathfrak n$ is reductive, its center $\mathfrak z$ lies in the
+Lie algebra of a torus and acts semisimply, and $V$ is completely
+reducible as an $\mathfrak n$-module.
+
+Compatible lifts of $P$ embed $\Gal(D/E)$ in
+$T_3(A)\rtimes\operatorname{Aut}_{\Z_3}(T_3(A))$; differences in each fibre give all its torsion.
+For its Lie algebra $\mathfrak h$ this gives an exact sequence
+\[
+       0\longrightarrow W\longrightarrow\mathfrak h
+        \longrightarrow\mathfrak n\longrightarrow0,\qquad W\subseteq V.
+\]
+Translations commute, and bracketing a lift of $X\in\mathfrak n$
+with $w\in W$ gives $Xw$. The kernel on abelianizations is therefore
+a quotient of $W/\mathfrak n W$. Complete reducibility identifies
+these coinvariants with $W^{\mathfrak n}$. In particular
+\[
+ \dim\mathfrak h^{\rm ab}
+ \le \dim\mathfrak z+\dim W^{\mathfrak n}
+ \le \dim\mathfrak z+\dim V^{\mathfrak z}\le \dim V .
+\]
+For the last inequality the nonzero weights of $\mathfrak z$ on $V$
+span its dual by faithfulness, so their spaces have total dimension
+at least $\dim\mathfrak z$. The source group is a closed subgroup of
+$\prod_j T_3E_{r_j}$ since $K_\ell$ contains all source torsion and
+marks. Restriction after the finite extension $E/K_\ell$ gives a
+finite-index subgroup, still of rank $R$. Containment in $D$ makes
+its $R$-dimensional abelian Lie algebra a quotient of $\mathfrak h$,
+which proves the first bound.
+
+For the additive bound, the abelian ideal $W$ maps to zero in the
+semisimple quotient $\mathfrak{sl}_2^s$. Reductivity then supplies
+a direct sum of simple ideals in $\mathfrak n$ isomorphic to that
+quotient. The polarization pairing on $V$ is invariant under
+$\mathfrak n$, since $E\supset F^{\rm ab}\supset F(\mu_{3^\infty})$.
+Write $U=V^{\mathfrak n}$. Its pairing with every nontrivial simple
+constituent vanishes, so nondegeneracy on $V$ gives a symplectic
+decomposition $V=U\oplus U^\perp$. The algebra $\mathfrak n$ acts
+faithfully on $U^\perp$. There the center and one diagonal generator
+from each of the $s$ simple factors span a commuting diagonalizable
+algebra of dimension $\dim\mathfrak z+s$ over $\overline{\Q}_3$.
+Its nonzero weights span the dual and occur in opposite pairs by
+symplectic invariance. At least $\dim\mathfrak z+s$ such pairs are
+needed, whence $\dim U^\perp\ge2(\dim\mathfrak z+s)$. Combining this
+with $R\le\dim\mathfrak z+\dim U$ proves $R+2s\le2g$.
+\end{proof}
+
+The semisimple quotient hypothesis occurs in the ordered Legendre
+torsion construction over $B$~\cite{Legendre}. The additive estimate
+charges those factors and the source translations to the same receiver.
+
+\begin{proof}[Proof of Corollary~\ref{thm:receiver}]
 Write $\Lambda=\prod_j T_3 E_{r_j}$, let $L_\ell\subseteq\Lambda$ be
 the closed joint Kummer image over $K_\ell$, and put
 $R=\operatorname{rank}_{\Z_3}L_\ell$. The base contains the source points
@@ -214,63 +309,89 @@ $n\ll_F 1+\log(NJ+2)$. The finite-depth Smith bound gives
 $nR\ge(N/12-1)\log_3 2$ independently of $\ell$ and of the
 depths where receiver containment holds.
 
-At level $k=h+\Delta$, choosing one lift of $R_0$ identifies its fibre
-with the torsor for $A[3^k]\simeq(\Z/3^k)^{2g}$. An automorphism acts
-by a translation followed by its linear torsion action (in affine
-coordinates $x\mapsto Mx+t$). This action is faithful on the field of
-the full fibre; differences of fibre points give all the torsion.
-Consequently
-\[
- [E([3^k]^{-1} R_0):E]\le 3^{2gk}[E(A[3^k]):E]
- \le 3^{(2g+4g^2)k},
-\]
-since there are $3^{4g^2k}$ matrices in total. If the full torsion
-extension has finite degree, the middle factor after $3^{2gk}$ is
-bounded independently of $k$. Taking logarithms along the stipulated
-unbounded sequence, dividing by $h$ and using $k/h\to1$ gives
-$R\le d_A$. The finite-depth inequality proves (1) for $N\ge24$;
-for the remaining $N$ reduce the implied constant using $g\ge1$.
-In particular, if $A$ descends to $F$ and its torsion field over $F$
-is abelian, that field already lies in $F^{\rm ab}\subseteq K_\ell$.
-If one adjoins an arbitrary infinite torsion field instead, the
-source rank in this comparison must be computed over the enlarged base.
-
-For (2), the departure at level $j$ lies between
+Thus the height-packing argument alone already gives
+$g\gg_F N/\log(NJ+2)$ by Theorem~\ref{thm:capacity} for $N\ge24$. For the linear estimate, the departure at level $j$ lies between
 $(2\cdot2^j-1)/3$ and $2^j$. Hence the whole band is contained in
 $[P,9P^2]$ for $P=2^{\lceil J/2\rceil}/3$. The common-cubeclass
-lemma of~\cite{Leen2026Paper06} applies there. Each nonzero scalar
+lemma of~\cite{Leen2026Paper06} applies there. Fix the finite bad-prime
+panel of that paper. Its uniform rank-three admission proposition applies
+to every departure once $P$ exceeds its fixed threshold. In particular
+each scalar character over $T$ is nonzero. The kernel defining $a_T$
+is finite-dimensional because $T/\Q$ is unramified away from a fixed finite
+set of primes in the sense that every finite subfield is unramified
+there, so a rational class becoming a cube in $T$ has all valuations
+outside that set divisible by three. Each nonzero scalar
 line over $T$ has two orientations, each with at most $3^{a_T}$
 rational lifts. In each of three rows each lift occurs at most ten
-times, so select $d$ departures with distinct scalar lines.
+times, so select $d=\lceil N/(60\cdot3^{a_T})\rceil$ departures with distinct scalar lines.
 
-We give the rank separation argument over $B$ before passing to
-$K_\ell$. Take the joint \emph{pair} translation image for the selected
-departures, tensor it with $\Q_3$, and denote it by $V$. It is stable
-under conjugation by $G_T$, since $B/F$ is Galois. Its projection to
-each pair block $V_j=(T_3W_{r_j,+}\oplus T_3W_{r_j,-})\otimes\Q_3$
-is onto by the one-pair lattice theorem of~\cite{Leen2026Paper06}.
-The rotation identity there makes the action on block $j$ factor
-through the scalar character $s_j$ of the elementary abelian group
-$D=\Gal(T(t_1,\ldots,t_d)/T)$. A generator acts by $c$ with
-$c^2+c+1=0$. Thus over $\Q_3(\zeta_3)$ only the two characters
-$\zeta_3^{\pm s_j}$ occur on this block. The distinct lines give
-disjoint character pairs. Summing the two character idempotents
-$|D|^{-1}\sum_{\gamma\in D}\chi(\gamma)^{-1}\gamma$ for block $j$
-projects onto that block and preserves the extended $V$. Surjectivity
-of each projection gives the full direct sum, also over $\Q_3$ by
-dimension. Projecting to the plus factors now gives rank $2d$ over $B$.
+Work over $B$ and write $Q_j$ for one of the selected plus marks.
+Its Kummer homomorphism $\kappa_j:G_B\to T_3E_{r_j}$ has image of
+rank two. Indeed $Q_j$ is nontorsion for large $J$ by the height
+asymptotic above. If $\kappa_j=0$, it is divisible by every $3^n$
+over $B$, contrary to Proposition~\ref{prop:descent} at $\ell=0$.
+The rational span of the image is stable under $G_{F(t_j)}$ by
+Kummer equivariance, since $B/F$ is Galois and this subgroup fixes
+$Q_j$. Its linear image contains a principal congruence subgroup of
+$\SL_2(\Z_3)$ by finite index. The upper and lower elementary
+unipotents there have different fixed lines, so this nonzero subspace
+is the whole two-dimensional Tate space. Thus the two scalar
+coordinates of $\kappa_j$ are linearly independent homomorphisms.
+
+To separate these pairs of coordinates, put
+$D=\Gal(T(t_1,\ldots,t_d)/T)$ and write $s_j:D\to\F_3$ for the
+character acting on $t_j$ by multiplication by $\zeta_3^{s_j}$.
+The three conjugates of $Q_j$ under this cubic action sum to zero.
+Indeed, in the row coordinates of~\cite{Leen2026Paper06} the
+untranslated plus point is $(u,v)=(At/(1+t)^2,AD_0/(1+t)^3)$,
+where $D_0$ is the rational ordinate and $A$ is the row constant.
+The three choices of $t$ with $t^3=s$ lie on the line
+$(1+s)v+3D_0u=AD_0$. Their abscissae are distinct for $s>1$:
+equality for $t\ne t'$ would give $tt'=1$. The limiting value
+$27/(2d_j e_j)>1$ in row $r_j=(d_j,e_j)$ gives $s>1$ throughout a sufficiently high
+band. Collinearity gives trace zero on the elliptic curve, also after
+translation by the flex of order three.
+
+Let $C_j$ be the span in $\operatorname{Hom}_{\rm cont}(G_B,\Q_3)$
+of the two coordinate homomorphisms and their $G_T$-conjugates.
+Since $G_T$ fixes the Tate module, conjugation carries the coordinates
+of $\kappa_{Q_j}$ to those of $\kappa_{\sigma Q_j}$. This action
+factors through $D/\ker s_j$; the trace relation just proved and
+additivity of the Kummer map show that its cyclic norm annihilates
+$C_j$. Hence after adjoining $\zeta_3$ to the coefficient field, the
+only possible characters are $\zeta_3^{s_j}$ and $\zeta_3^{-s_j}$.
+These pairs are disjoint for distinct scalar lines. The character
+decomposition for the finite abelian group $D$ therefore makes the
+sum of the $C_j$ direct. In particular the original $2d$ coordinate
+homomorphisms are independent, so the selected joint plus image has
+rank $2d$ over $B$.
 
 The derived-rank equality just proved applies to this selected subfamily,
-so the joint source rank at $K_\ell$ satisfies $R\ge2d$.
+so $R\ge2d$ over $K_\ell$.
+Theorem~\ref{thm:capacity} gives $g\ge d$. The source fields are nested,
+so containment along unbounded depths implies containment of their union.
 For the upper construction all $Q_{r_j,+}(p_j)$ are rational over
-$K_\ell$ and the product has its full torsion there.
+$K_\ell$ and taking division fibres commutes with products. For one sufficiently
+high departure the single-mark argument above gives $R=2$, realized
+by its own source elliptic curve. Thus equality in $R\le2g$ already
+occurs in dimension one.
 \end{proof}
 
-\begin{thebibliography}{8}
+\begin{thebibliography}{99}
+\bibitem{BakerSilverman} M.~Baker and J.~H.~Silverman, \emph{A lower bound for the canonical height on abelian varieties over abelian extensions}, Math.\ Res.\ Lett.\ \textbf{11} (2004), 377--396.
 \bibitem{Bogomolov1980} F.~A.~Bogomolov, \emph{Sur l'alg\'ebricit\'e des repr\'esentations $\ell$-adiques}, C.\ R.\ Acad.\ Sci.\ Paris S\'er.\ A-B \textbf{290} (1980), A701--A703; see also \emph{Points of finite order on an abelian variety}, Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{44} (1980), 782--804.
+\bibitem{DGH} V.~Dimitrov, Z.~Gao and P.~Habegger, \emph{Uniformity in Mordell--Lang for curves}, Ann.\ of Math.\ (2) \textbf{194} (2021), 237--298.
+\bibitem{Faltings} G.~Faltings, \emph{Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern}, Invent.\ Math.\ \textbf{73} (1983), 349--366.
+\bibitem{GGK} Z.~Gao, T.~Ge and L.~K\"uhne, \emph{The uniform Mordell--Lang conjecture}, Publ.\ Math.\ IH\'ES, \href{https://doi.org/10.5802/pmihes.26}{doi:10.5802/pmihes.26}.
+\bibitem{Habegger} P.~Habegger, \emph{Small height and infinite non-abelian extensions}, Duke Math.\ J.\ \textbf{162} (2013), 2027--2076, \href{https://arxiv.org/abs/1109.5859}{arXiv:1109.5859}.
+\bibitem{Huryn} J.~Huryn, \emph{Torsion of Abelian varieties over solvable extensions of number fields}, \href{https://arxiv.org/abs/2510.24588}{arXiv:2510.24588}.
+\bibitem{Jenvrin} J.~Jenvrin, \emph{Explicit uniform lower bounds for the canonical height on elliptic curves over abelian extensions}, \href{https://arxiv.org/abs/2511.19712}{arXiv:2511.19712}.
 \bibitem{Leen2026Paper03} D.~Leen, \emph{Exterior-Commutator Independence and Centered-Height Packing in Division Towers}, Preprint, \url{https://github.com/dleen/math/blob/main/preprints/03-elliptic-division-towers/paper.pdf} (2026).
 \bibitem{Leen2026Paper06} D.~Leen, \emph{Overlapping Kummer Data and Independent Division Towers at Collatz First Crossings}, Preprint, \url{https://github.com/dleen/math/blob/main/preprints/06-overlapping-kummer-towers/paper.pdf} (2026).
+\bibitem{Legendre} D.~Leen, \emph{The joint Legendre torsion of an ordered Collatz window}, \href{https://github.com/dleen/langlands/blob/main/results/ordered-legendre-torsion.md}{Langlands research note} (2026).
 \bibitem{LombardoSzamuely2025} D.~Lombardo and T.~Szamuely, \emph{Cohomology of varieties over the maximal Kummer extension of a number field}, arXiv:2512.18759 (2025).
+\bibitem{Masser} D.~W.~Masser, \emph{Counting points of small height on elliptic curves}, Bull.\ Soc.\ Math.\ France \textbf{117} (1989), 247--265.
+\bibitem{Mello} J.~Mello, \emph{An elliptic Lehmer bound of exponent one at a supersingular prime}, \href{https://arxiv.org/abs/2611.32749}{arXiv:2611.32749}.
 \bibitem{RosenSilverman2006} M.~Rosen and J.~H.~Silverman, \emph{On the independence of Heegner points associated to distinct quadratic imaginary fields}, J.\ Number Theory \textbf{127} (2007), 10--36 (arXiv:math/0508259).
 \bibitem{Serre1972} J.-P.~Serre, \emph{Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques}, Invent.\ Math.\ \textbf{15} (1972), 259--331.
 \bibitem{Silverman2004} J.~H.~Silverman, \emph{A lower bound for the canonical height on elliptic curves over abelian extensions}, J.\ Number Theory \textbf{104} (2004), 353--372.

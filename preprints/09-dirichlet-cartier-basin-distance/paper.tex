@@ -20,6 +20,7 @@
 \newcommand{\cD}{\mathcal{D}}
 \newcommand{\ran}{\operatorname{ran}}
 \newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dens}{\operatorname{dens}}
 
 \title[Range and Basin Distance for the Collatz Transfer Operator]{Range, Basin Distance, and Periodic Obstructions for the Collatz Transfer Operator on Weighted Dirichlet Spaces}
 \author{David Leen}
@@ -29,11 +30,12 @@
 \begin{document}
 
 \begin{abstract}
-We develop the Hilbert-space operator theory of the shortcut Collatz transfer operator $Q_\eta$ on the weighted Dirichlet space $\cD_\eta = \{\sum_{m \ge 1} a_m z^m : \sum_{m \ge 1} w_\eta(m)|a_m|^2 < \infty\}$ with weights $w_\eta(m) = m(1 + \log m)^\eta$ ($\eta \in \R$), together with the iterated-logarithmic weight $w_*(m) = m / ((1+\log m)(1+\log(1+\log m)))$. Every main theorem below is formally verified in Lean~4 (\texttt{CartierFluxCost}, \texttt{DirichletCartierRange}, \texttt{DirichletCartierSharp}, \texttt{CartierBasinDistance}, \texttt{CartierObstructions}; zero \texttt{sorry}, zero custom axioms).
+We develop the Hilbert-space operator theory of the shortcut Collatz transfer operator $Q_\eta$ on the weighted Dirichlet space $\cD_\eta = \{\sum_{m \ge 1} a_m z^m : \sum_{m \ge 1} w_\eta(m)|a_m|^2 < \infty\}$ with weights $w_\eta(m) = m(1 + \log m)^\eta$ ($\eta \in \R$), together with the iterated-logarithmic weight $w_*(m) = m / ((1+\log m)(1+\log(1+\log m)))$. The original operator and obstruction results have accompanying formalizations in Lean~4 (\texttt{CartierFluxCost}, \texttt{DirichletCartierRange}, \texttt{DirichletCartierSharp}, \texttt{CartierBasinDistance}, \texttt{CartierObstructions}; zero \texttt{sorry}, zero custom axioms).
 (1)~\emph{Exact polynomial range and Collatz equivalence:} unconditionally for all $\eta \ge -1$ (and for $w_*$), a polynomial $p(z) = \sum_{m \ge 1} p_m z^m$ lies in $\ran(I - Q_\eta)$ if and only if $\sum_{m \in C} p_m = 0$ on every grand-orbit component $C$; in particular, no monomial $z^n$ lies in $\ran(I - Q_\eta)$, and $n$ reaches $1$ under the Collatz map if and only if $z^n - z \in \ran(I - Q_\eta)$.
 (2)~\emph{Unconditional non-closedness and critical trichotomy:} $\ran(I - Q_\eta)$ is \emph{never} closed for any $\eta \in \R$ (nor for $w_*$), proved via arbitrarily long balanced unit paths orthogonal to $\ker(I - Q_\eta)$; conditional on positive lower predecessor density for $3$-free targets, $\ran(I - Q_\eta)$ is dense for every $\eta \le 1$, producing a critical trichotomy on $[-1, 1]$.
 (3)~\emph{Exact supercritical basin distance and trial-vector criterion:} for every $\eta > 1$, $\ran(I - Q_\eta)$ is unconditionally \emph{not} dense, and the exact Hilbert-space distance from $z$ to $\overline{\ran(I - Q_\eta)}$ is $\dist_{\cD_\eta}(z, \overline{\ran(I - Q_\eta)})^2 = \bigl(\sum_{n \in B} w_\eta(n)^{-1}\bigr)^{-1}$, where $B$ is the basin of $1$; if $B$ has natural density $\delta > 0$, then $\dist_{\cD_\eta}(z, \overline{\ran(I - Q_\eta)})^2 / (\eta - 1) \to 1/\delta$ as $\eta \downarrow 1$, yielding a quantitative trial-vector criterion for the Collatz conjecture.
-(4)~\emph{Four finite-level obstructions and circle-weight rigidity:} we establish the $3/4$ finite-depth stationarity defect (forcing zero fixed points at every finite $3$-adic depth), \emph{strict endpoint rigidity at $p = 1$} for the finite-level mod-$3^k$ worst-lift transfer hierarchy ($\lambda_{\max}(k, 1) < 1$ at every fixed level $k \ge 2$, paired with the mean ceiling $\lambda \le 2^{-p} + \frac{1}{3}(3/2)^p$ and solver-independent uniform-expansion equivalence), the $\Lambda(2) = 1$ second-order mean obstruction, the periodic variational defect $\mathbb{E}_q(\phi - 1)^2 + 1/\delta - 1$ (generalized to nonuniform residue densities $d_a$ with unique minimizer $\phi_a = q d_a / \delta$), strict positivity of continuous circle weights $W \ge 0$ supporting boundedness of $Q$, and countable-union rational-IFS exclusions.
+(4)~\emph{Boundary law, continuation, and computability:} using Paper~19, the normalized reciprocal basin masses converge on visit cylinders to $m_v/h$, and their terminal-residue pushforwards converge weakly to $\nu/h$. P01's quantitative density rate makes $M_\eta(B)-h/(\eta-1)$ holomorphic on $\Re\eta>1-\gamma$ for every $0<\gamma<5/143$, giving the second-order squared-distance expansion. At each fixed computable real $\eta>1$, the distance is computable exactly when the basin is decidable. These extensions are written proofs, not new Lean verification claims.
+(5)~\emph{Four finite-level obstructions and circle-weight rigidity:} we establish the $3/4$ finite-depth stationarity defect (forcing zero fixed points at every finite $3$-adic depth), \emph{strict endpoint rigidity at $p = 1$} for the finite-level mod-$3^k$ worst-lift transfer hierarchy ($\lambda_{\max}(k, 1) < 1$ at every fixed level $k \ge 2$, paired with the mean ceiling $\lambda \le 2^{-p} + \frac{1}{3}(3/2)^p$ and solver-independent uniform-expansion equivalence), the $\Lambda(2) = 1$ second-order mean obstruction, the periodic variational defect $\mathbb{E}_q(\phi - 1)^2 + 1/\delta - 1$ (generalized to nonuniform residue densities $d_a$ with unique minimizer $\phi_a = q d_a / \delta$), strict positivity of continuous circle weights $W \ge 0$ supporting boundedness of $Q$, and countable-union rational-IFS exclusions.
 \end{abstract}
 
 \maketitle
@@ -78,10 +80,10 @@ Let $\eta \ge -1$ (or let $w = w_*$ on $\cD_*$).
 For $w_\eta$ with $\eta \ge -1$, $\sum_{2^j < m \le 2^{j+1}} w_\eta(m)^{-1} \ll j^{-\eta} \le j$ (and for $w_*$, $\le 32 j(1 + \log j)$ for $j \ge 2$). Because the reciprocal series $\sum_{j \ge 2} j^{-1}$ and $\sum_{j \ge 2} (j(1+\log j))^{-1}$ both diverge while the shells $F_j$ are disjoint, $\|a\|^2 = \infty$, contradiction! Parts~(2) and~(3) are immediate specializations ($p = e_n$ and $p = e_n - e_1$).
 \end{proof}
 
-\begin{theorem}[Unconditional non-closedness and conditional critical trichotomy; Lean 4 verified]\label{thm:nonclosed}
+\begin{theorem}[Non-closedness and conditional trichotomy]\label{thm:nonclosed}
 \begin{enumerate}
   \item For \emph{every} $\eta \in \R$ (including $\eta > 1$) and for $\cD_*$, the range $\ran(I - Q_\eta)$ is \emph{not} closed in $\cD_\eta$.
-  \item Assume the positive-lower-density hypothesis \texttt{MazurPositiveDensityHyp}: for every $3$-free target $a \ge 1$, $|P^+(a) \cap [1, X]| \ge c_a X$ for all sufficiently large $X$ (cf.~\cite{Mazur2026}). Then for every $\eta \le 1$ and every $n \ge 1$, $\sum_{m \in C(n)} w_\eta(m)^{-1} = \infty$ (in particular $\sum_{m \in C(n)} m^{-1} = \infty$), and $\ran(I - Q_\eta)$ is \emph{dense} in $\cD_\eta$.
+  \item Assume the positive-lower-density hypothesis \texttt{MazurPositive\allowbreak DensityHyp}: for every $3$-free target $a \ge 1$, $|P^+(a) \cap [1, X]| \ge c_a X$ for all sufficiently large $X$ (cf.~\cite{Mazur2026}). Then for every $\eta \le 1$ and every $n \ge 1$, $\sum_{m \in C(n)} w_\eta(m)^{-1} = \infty$ (in particular $\sum_{m \in C(n)} m^{-1} = \infty$), and $\ran(I - Q_\eta)$ is \emph{dense} in $\cD_\eta$.
   \item Combining~(1)--(2) with Theorem~\ref{thm:poly-range} gives the critical trichotomy on $-1 \le \eta \le 1$: $\ran(I - Q_\eta)$ is dense, non-closed, misses every monomial, has exact zero-component-sum polynomial range, and characterizes Collatz convergence by $e_n - e_1 \in \ran(I - Q_\eta)$.
 \end{enumerate}
 \end{theorem}
@@ -89,7 +91,7 @@ For $w_\eta$ with $\eta \ge -1$, $\sum_{2^j < m \le 2^{j+1}} w_\eta(m)^{-1} \ll 
 \begin{proof}
 (1) First, any $u \in \ker(I - Q_\eta)$ vanishes on every nonperiodic vertex $v$: restricting $u$ to the inverse tree of $v$ would produce a nonzero preimage of a multiple of $e_v$, contradicting Theorem~\ref{thm:poly-range} (or the direct flux estimate). Second, for every $L \ge 1$, balanced dyadic coverage supplies a path of $L + 1$ distinct nonperiodic vertices $x_0, \dots, x_L > 2$ with $x_0 / 2 \le x_j \le 2 x_0$. The vector $v_L := \sum_{j=0}^{L-1} e_{x_j}$ is orthogonal to $\ker(I - Q_\eta)$ (supported on nonperiodic vertices) and satisfies $\|v_L\|_{\cD_\eta}^2 \asymp L \, w_\eta(x_0)$, while $(I - Q_\eta) v_L = e_{x_0} - e_{x_L}$ has squared norm $O(w_\eta(x_0))$, violating the bounded-below condition on $\ker(I - Q_\eta)^\perp$ required for closed range.
 
-(2) A vector $g \in \ell^2(\N_+)$ is orthogonal to $\ran(I - Q_\eta)$ iff $\langle g, e_m - e_{T(m)} \rangle = 0$ for all $m$, iff $g_m \sqrt{w_\eta(m)}$ is constant on each grand-orbit component $C$! Thus $g \in \ran(I - Q_\eta)^\perp$ is spanned by the component vectors $\mathbf{1}_C / \sqrt{w_\eta}$ for components $C$ with finite reciprocal mass $M_\eta(C) := \sum_{m \in C} w_\eta(m)^{-1} < \infty$. Under \texttt{MazurPositiveDensityHyp}, every positive component contains a $3$-free target whose predecessors have positive lower density, forcing $M_\eta(C) = \infty$ for all $\eta \le 1$ by Abel summation, whence $\ran(I - Q_\eta)^\perp = \{0\}$.
+(2) A vector $g \in \ell^2(\N_+)$ is orthogonal to $\ran(I - Q_\eta)$ iff $\langle g, e_m - e_{T(m)} \rangle = 0$ for all $m$, iff $g_m \sqrt{w_\eta(m)}$ is constant on each grand-orbit component $C$! Thus $g \in \ran(I - Q_\eta)^\perp$ is spanned by the component vectors $\mathbf{1}_C / \sqrt{w_\eta}$ for components $C$ with finite reciprocal mass $M_\eta(C) := \sum_{m \in C} w_\eta(m)^{-1} < \infty$. Under \texttt{MazurPositive\allowbreak DensityHyp}, every positive component contains a $3$-free target whose predecessors have positive lower density, forcing $M_\eta(C) = \infty$ for all $\eta \le 1$ by Abel summation, whence $\ran(I - Q_\eta)^\perp = \{0\}$.
 \end{proof}
 
 \section{Supercritical Basin Distance, Trial Vectors, and Periodic Obstructions}
@@ -99,7 +101,7 @@ For $\eta > 1$, the full reciprocal mass $\sum_{m \ge 1} w_\eta(m)^{-1}$ converg
 \begin{theorem}[Exact supercritical basin distance and trial-vector criterion; Lean 4 verified]\label{thm:basin-dist}
 Let $\eta > 1$, and let $B = C(1)$ be the positive basin of $1$.
 \begin{enumerate}
-  \item The vector $b_\eta := \mathbf{1}_B / \sqrt{w_\eta} \in \cD_\eta$ satisfies $Q_\eta^* b_\eta = b_\eta$ and spans the component of $\ran(I - Q_\eta)^\perp$ supported on $B$. The orthogonal projection of $e_1$ onto $\ran(I - Q_\eta)^\perp$ is $b_\eta / M_\eta(B)$, giving the exact identities
+  \item In the unitary $\ell^2$ coordinates, the vector $b_\eta := \mathbf{1}_B / \sqrt{w_\eta}$ (whose power-series coefficients are $\mathbf{1}_B/w_\eta$) satisfies $Q_\eta^* b_\eta = b_\eta$ and spans the component of $\ran(I - Q_\eta)^\perp$ supported on $B$. The orthogonal projection of $e_1$ onto $\ran(I - Q_\eta)^\perp$ is $b_\eta / M_\eta(B)$, giving the exact identities
   \[
     \dist_{\cD_\eta}\bigl(e_1,\, \overline{\ran(I - Q_\eta)}\bigr)^2
     = \inf_{u \in \cD_\eta} \|e_1 - (I - Q_\eta) u\|_{\cD_\eta}^2
@@ -111,7 +113,7 @@ Let $\eta > 1$, and let $B = C(1)$ be the positive basin of $1$.
     \lim_{\eta \downarrow 1} \frac{\dist_{\cD_\eta}\bigl(e_1,\, \overline{\ran(I - Q_\eta)}\bigr)^2}{\eta - 1} = \frac{1}{\delta}.
   \]
   \item \textbf{Disjoint-set control:} For any two disjoint sets $B_1, B_2 \subseteq \N_+$ with positive lower densities $c_1, c_2 > 0$, $\liminf_{\eta \downarrow 1} \bigl((\eta - 1) M_\eta(B_1)\bigr)^{-1} \ge (1 - c_2)^{-1} > 1$.
-  \item \textbf{Trial-vector Collatz criterion:} Assume \texttt{MazurPositiveDensityHyp}. If there exist sequences $\eta_k \downarrow 1$ ($\eta_k > 1$) and trial vectors $u_k \in \cD_{\eta_k}$ such that
+  \item \textbf{Trial-vector Collatz criterion:} Assume \texttt{MazurPositive\allowbreak DensityHyp}. If there exist sequences $\eta_k \downarrow 1$ ($\eta_k > 1$) and trial vectors $u_k \in \cD_{\eta_k}$ such that
   \[
     \limsup_{k \to \infty} \frac{\|e_1 - (I - Q_{\eta_k}) u_k\|_{\cD_{\eta_k}}^2}{\eta_k - 1} \le 1,
   \]
@@ -120,14 +122,192 @@ Let $\eta > 1$, and let $B = C(1)$ be the positive basin of $1$.
 \end{theorem}
 
 \begin{proof}
-(1) Every component $C \neq B$ gives a vector $\mathbf{1}_C / \sqrt{w_\eta} \in \ran(I - Q_\eta)^\perp$ orthogonal to $e_1$, while $\langle e_1, b_\eta \rangle = 1$ and $\|b_\eta\|^2 = M_\eta(B)$. Hence the projection of $e_1$ onto $\ran(I - Q_\eta)^\perp$ is $b_\eta / M_\eta(B)$, whose squared norm is $M_\eta(B)^{-1}$. (2) Follows from the Abelian theorem $(\eta - 1)\sum_{n \in S} n^{-1}(1 + \log n)^{-\eta} \to \delta(S)$ as $\eta \downarrow 1$. (3) Disjointness gives $\limsup |B_1 \cap [1, N]|/N \le 1 - c_2$, bounding $(\eta - 1)M_\eta(B_1) \le 1 - c_2 + o(1)$. (4) If some $n_0 \ge 1$ failed to reach $1$, \texttt{MazurPositiveDensityHyp} would supply a disjoint component $C(n_0)$ of positive lower density $c_2 > 0$, contradicting~(3) against the trial-vector upper bound $\le 1$.
+(1) Every component $C \neq B$ gives a vector $\mathbf{1}_C / \sqrt{w_\eta} \in \ran(I - Q_\eta)^\perp$ orthogonal to $e_1$, while $\langle e_1, b_\eta \rangle = 1$ and $\|b_\eta\|^2 = M_\eta(B)$. Hence the projection of $e_1$ onto $\ran(I - Q_\eta)^\perp$ is $b_\eta / M_\eta(B)$, whose squared norm is $M_\eta(B)^{-1}$. (2) Follows from the Abelian theorem $(\eta - 1)\sum_{n \in S} n^{-1}(1 + \log n)^{-\eta} \to \delta(S)$ as $\eta \downarrow 1$. (3) Disjointness gives $\limsup |B_1 \cap [1, N]|/N \le 1 - c_2$, bounding $(\eta - 1)M_\eta(B_1) \le 1 - c_2 + o(1)$. (4) If some $n_0 \ge 1$ failed to reach $1$, \texttt{MazurPositive\allowbreak DensityHyp} would supply a disjoint component $C(n_0)$ of positive lower density $c_2 > 0$, contradicting~(3) against the trial-vector upper bound $\le 1$.
 \end{proof}
+
+\section{Boundary limits and the regular part of the basin mass}\label{sec:boundary}
+The following extensions are deductions from the written source results
+specified below. We use $h=\dens B>0$ for the basin density (the $\delta$
+of Theorem~\ref{thm:basin-dist}). P01~\cite[basin-mass proposition and
+density-rate remark]{LeenP01} proves density existence and,
+for each fixed $0<\gamma<5/143$,
+\begin{equation}\label{eq:density-rate}
+ A_B(x):=\#\{n\in B:n\le x\}=hx+O_\gamma(x(1+\log x)^{-\gamma}).
+\end{equation}
+Changing a strict counting endpoint changes the count by at most one.
+No Gaussian convergence rate is needed here.
+
+\begin{lemma}[Abelian transfer of bounded observations]\label{lem:abel-observe}
+If $(a_n)$ is bounded and $x^{-1}\sum_{n\le x}a_n\to a$, then
+\[
+ \lim_{\epsilon\downarrow0}\epsilon\sum_{n\ge1}
+       \frac{a_n}{n(1+\log n)^{1+\epsilon}}=a.
+\]
+\end{lemma}
+\begin{proof}
+Put $t=1+\log x$ and $A(x)=\sum_{n\le x}a_n=ax+o(x)$.
+Partial summation, with the counting function zero below $1$, gives
+\[
+ \sum_{n\ge1}\frac{a_n}{n(1+\log n)^\eta}
+ =\int_1^\infty\frac{A(x)}{x^2}
+       (t^{-\eta}+\eta t^{-\eta-1})\,dx\qquad(\eta>1).
+\]
+The contribution of $ax$ is $a/\epsilon+a$ when $\eta=1+\epsilon$.
+For any $\rho>0$, choose $X_\rho$ with $|A(x)-ax|\le\rho x$
+above $X_\rho$. After multiplication by $\epsilon$, the bounded initial
+integral tends to zero and the remaining error has limsup at most
+$\rho$. Let $\rho\downarrow0$; apply separately to real and imaginary
+parts if necessary.
+\end{proof}
+
+For $\eta>1$ define the probability on basin starts
+\[
+ \pi_\eta(\{n\})=\frac{\mathbf1_B(n)}{M_\eta(B)n(1+\log n)^\eta}.
+\]
+To identify this probability geometrically, let $P_\eta$ be the
+orthogonal projection onto $\overline{\ran(I-Q_\eta)}^\perp$ and let
+$\varepsilon_n=e_n/\sqrt{w_\eta(n)}$ be the orthonormal monomial basis.
+Theorem~\ref{thm:basin-dist} gives $P_\eta e_1=b_\eta/M_\eta(B)$, so
+\[
+ \left|\left\langle
+   \frac{P_\eta e_1}{\|P_\eta e_1\|},\varepsilon_n
+ \right\rangle\right|^2
+ =\frac{\mathbf1_B(n)}{M_\eta(B)w_\eta(n)}=\pi_\eta(\{n\}).
+\]
+Thus $\pi_\eta$ consists exactly of the squared orthonormal coordinates
+of the normalized basin projection of $e_1$. In Paper~19's
+``Critical projection limits'' cross-link the same probability is
+denoted $\kappa_\eta$; thus our $\pi_\eta$ equals that sampler.
+Use Paper~19's predecessor tree: its nodes are the odd $v\in B$ with
+$3\nmid v$, rooted at $1$, with parent
+$S(v)=(3v+1)/2^{v_2(3v+1)}$ for $v\ne1$.
+Let $V_v$ be the set of all positive starts whose ordinary orbit visits
+$v$, and let $[v]$ be the corresponding cylinder of infinite inverse
+paths. Write $m_v=\dens V_v$ and $R(n)$ for the sum of
+$\log_2(1+1/(3u))$ over odd inputs before the first hit of $1$.
+Paper~19~\cite[Section 3, boundary-measure theorem]{Leen19}
+constructs a finite path measure $\mathfrak M$ and a path-sum map $\Pi$
+with
+\[
+ \mathfrak M([v])=m_v,\quad \mathfrak M(\mathcal P)=h,\quad
+ \Pi_*\mathfrak M=\nu.
+\]
+Our $\mathfrak M$ is Paper~19's $M$; its $m_v,h,\nu,\Pi$ and visit cylinders are unchanged. In particular $\nu$ has mass $h$, rather than mass one.
+
+\begin{theorem}[Normalized basin masses and terminal residues]\label{thm:abel-boundary}
+For every fixed node $v$ and every bounded continuous real test $f$,
+\begin{align*}
+ \pi_\eta(V_v)&\longrightarrow m_v/h,\\
+ \int f(R(n))\,d\pi_\eta(n)&\longrightarrow
+                 \frac1h\int f(r)\,d\nu(r)
+                 \qquad(\eta\downarrow1).
+\end{align*}
+Thus the visit observations converge to the cylinder probabilities of
+$\mathfrak M/h$, and $R_*\pi_\eta\Rightarrow\nu/h$ weakly.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:abel-observe} first to $\mathbf1_{V_v}$ and then
+to $\mathbf1_B(n)f(R(n))$, set to zero outside $B$.
+The required Ces\`aro limits are $m_v$ and $\int f\,d\nu$, respectively,
+by Paper~19's density and terminal-law theorem. Apply the lemma also
+to $\mathbf1_B$; the common normalizing denominator tends to $h$ after
+multiplication by $\eta-1$. Division proves both assertions.
+Conservation $\sum_{w\text{ child of }v}m_w=m_v$, established in
+Paper~19 by atomlessness and shrinking residue tails, identifies the
+limiting cylinder law. No uniform exchange over infinitely many
+children is being assumed. The finite first-hit path of a start is
+only used for visit observations; it is not an infinite random path.
+\end{proof}
+
+\begin{theorem}[Holomorphic regular part and second-order distance]\label{thm:regular}
+Fix a rate exponent $\gamma$ in \eqref{eq:density-rate}. The function
+\[
+ F_B(\eta)=M_\eta(B)-\frac{h}{\eta-1},\qquad \Re\eta>1,
+\]
+extends holomorphically to $\Re\eta>1-\gamma$. With
+$E_B(x)=A_B(x)-hx$ and $t=1+\log x$, its value at $1$ is
+\begin{equation}\label{eq:finite-part}
+ \kappa_B=F_B(1)=h+\int_1^\infty\frac{E_B(x)}{x^2}
+                       (t^{-1}+t^{-2})\,dx.
+\end{equation}
+If $D_\eta=\dist_{\cD_\eta}(e_1,\overline{\ran(I-Q_\eta)})$, then
+\begin{equation}\label{eq:second-order}
+ D_{1+\epsilon}^{\,2}
+ =\frac{\epsilon}{h}-\frac{\kappa_B}{h^2}\epsilon^2
+                       +O(\epsilon^3)\qquad(\epsilon\downarrow0).
+\end{equation}
+\end{theorem}
+\begin{proof}
+For complex $\eta$ with $\Re\eta>1$, the same partial summation gives
+\begin{equation}\label{eq:regular-integral}
+ F_B(\eta)=h+\int_1^\infty\frac{E_B(x)}{x^2}
+                          (t^{-\eta}+\eta t^{-\eta-1})\,dx.
+\end{equation}
+Here $t^{-\eta}=\exp(-\eta\log t)$ uses the real logarithm of $t\ge1$.
+On a compact subset of $\Re\eta>1-\gamma$, the integrand and each
+$\eta$ derivative are bounded by a constant times
+$x^{-1}t^{-\gamma-\sigma}(1+\log t)^k$, where
+$\sigma>1-\gamma$ is a lower bound for the real parts and $k$ is the
+fixed derivative order. This is integrable after $dx/x=dt$.
+Locally uniform convergence proves holomorphy and gives
+\eqref{eq:finite-part}. Taylor expansion yields
+$M_{1+\epsilon}(B)=h/\epsilon+\kappa_B+O(\epsilon)$.
+Use $D_\eta^2=M_\eta(B)^{-1}$ and expand the reciprocal to obtain
+\eqref{eq:second-order}. The term $h$ in the regular part is forced by
+the shifted logarithm $1+\log n$ and must not be dropped.
+\end{proof}
+
+\section{Computability of the supercritical distance}\label{sec:compute}
+A real is computable if a total algorithm produces rational
+approximants with error at most $2^{-k}$ on input $k$.
+
+\begin{theorem}[A fixed computable weight detects decidability]\label{thm:compute-distance}
+Fix a computable real $\eta>1$. The real $D_\eta$ is computable if and
+only if $B$ is decidable. Equivalently, $D_\eta^2$ or $M_\eta(B)$ is
+computable. Consequently computability at one computable
+supercritical parameter implies computability at every such parameter.
+\end{theorem}
+\begin{proof}
+Set $a_n=1/(n(1+\log n)^\eta)>0$. These are uniformly computable.
+If $B$ is decidable, finite sums over $B\cap[1,N]$ can be computed,
+and monotonicity gives the effective full-tail bound
+\[
+ \sum_{n>N}a_n\le\int_N^\infty\frac{dx}{x(1+\log x)^\eta}
+              =\frac{(1+\log N)^{1-\eta}}{\eta-1}.
+\]
+A rational lower bound for $\eta-1$ makes truncation effective. Thus
+$M_\eta(B)$, its positive reciprocal, and its positive square root are
+computable.
+
+Conversely, $B$ is computably enumerable by dovetailing forward orbits
+until they hit $1$. Enumerate it without repetition and form increasing
+rational lower sums $s_t\uparrow M_\eta(B)$, refining the positive
+summands. If $M_\eta(B)$ is computable, also compute rational upper
+bounds $u_t\downarrow M_\eta(B)$. On input $n$, choose a rational
+$0<q<a_n$. If $n$ has been enumerated, answer yes. Otherwise wait until
+$u_t-s_t<q$, and answer no: an unenumerated basin member $n$ would
+leave at least $a_n>q$ of missing mass. One of these tests terminates.
+Finally $D_\eta^2=1/M_\eta(B)>0$ makes computability of the three reals
+equivalent. This proof needs no density premise.
+\end{proof}
+
+Paper~21~\cite[computability theorem]{Leen21}, using P01's density rate
+and the uniform safe-predecessor visitor bound, further equates these
+conditions with computability of $h$ and of an onset for the central-bin
+local law. Those analytic premises are needed for that additional link;
+it does not follow merely by taking a limit of computable distances.
+The results here do not decide $B$, compute $h$, or assert $h=1$.
+The residue convergence in Theorem~\ref{thm:abel-boundary} is weak;
+since the source measures are atomic and $\nu$ is atomless, it is not
+convergence in total variation. The new boundary, continuation, and
+computability proofs in these two sections are not claimed to be
+formalized in Lean.
 
 \begin{remark}[Disjoint $3x - 1$ basins and exact shell-sampler floor]\label{rem:minus-shell-floor}
 Theorem~\ref{thm:basin-dist}(3) applies directly to the $3x - 1$ map $C_-(n) = n/2$ ($n$ even), $3n - 1$ ($n$ odd), where the basins $B_1^-, B_5^-, B_{17}^-$ of the cycles through $1, 5, 17$ are pairwise disjoint and each has positive lower natural density $\delta > 0$ (proved independently via a Lean port of Mazur's construction by El~Jaouhari~\cite{ElJaouhari2026}, and in our companion research archive by marked-residue transfer from positive-side analytic inputs). Moreover, for any eventual prefix floor $\delta > 0$ of $B_5^-$, choosing $L \ge 1$ with $2^{-L} \le \delta/2$ and injecting dyadic bands by doubling closure forces an eventual shell mass floor $p_j^- \ge \delta/(62 L)$ on the original weighted sampler $[4^j, 32 \cdot 4^j)$, refuting any sign-blind upper-profile proposal that would drop below $c\delta/(62L)$ on that sampler.
 \end{remark}
 
-\begin{theorem}[Three periodic obstructions, nonuniform generalization, and circle weights]\label{thm:obstructions}
+\begin{theorem}[Periodic obstructions and circle weights]\label{thm:obstructions}
 \begin{enumerate}
   \item \textbf{$3/4$ finite-depth stationarity defect (Lean 4 verified):} On $\Z/3^{m+1}\Z$ ($m \ge 0$), let $\Pi_m$ average over the three lifts of each residue modulo $3^m$, and let $\operatorname{defect}_m(f)(x) := f(x) - \frac{1}{2} f(2x) - \frac{3}{2}\mathbf{1}_{x \equiv 2 \pmod 3} f((2x-1)/3)$. Then the new-digit part $(I - \Pi_{m+1})\operatorname{defect}_{m+1}(f)$ has exact squared $L^2$-norm $\frac{3}{4}\|(I - \Pi_m) f\|_2^2$. In particular, $\operatorname{defect}_m(f) = 0$ forces $f \equiv 0$ at every finite depth $m$.
   \item \textbf{Second-order mean obstruction (Lean 4 verified):} On $(\Z/3^{m+1}\Z)^\times$, the second-order transfer operator preserves the uniform probability mean (reflecting $\Lambda(2) = 1$), so every coboundary has mean $0$, whereas a mean-$1$ forcing profile produces forcing mean $1/4$; hence the inhomogeneous periodic second-order equation has no finite-depth periodic solution.
@@ -164,15 +344,31 @@ where $3 o_+(c) \equiv 2c - 1 \pmod{3^k}$.
 \end{proof}
 
 \begin{remark}[Literature context]
-Collatz-induced transfer and composition operators on analytic function spaces have been studied by Neklyudov~\cite{Neklyudov2021} and B\'ehani~\cite{Behani2023} (focusing on hypercyclicity and dynamics on weighted Bergman spaces). The exact polynomial-range characterization, unconditional non-closedness, supercritical basin-distance identity, and finite-depth periodic obstructions established here isolate the precise variational barrier separating $L^2$ Dirichlet spaces from a proof of convergence to $1$.
+Collatz-induced transfer and composition operators on analytic function spaces have been studied by Neklyudov~\cite{Neklyudov2021} and B\'ehani~\cite{Behani2023} (focusing on hypercyclicity and dynamics on weighted Bergman spaces). Hateley's Dirichlet-transform intertwining \cite[Lemma 3.2]{Hateley2026}
+uses the ordinary map and the branch-weighted operator
+$(Pf)(n)=\sum_{C(m)=n}f(m)/m$, with $f\in\ell^1_\sigma$, $\sigma>1$,
+on $\Re s>\sigma$. Its proof changes variables separately on the even
+and odd branches after establishing absolute convergence. This is a
+useful transform precedent; its operator, norm, and spectral conclusions
+are not those of $Q_\eta$. Siegel's non-Archimedean density-of-translates
+criterion \cite{Siegel2024} and Hydra/numen framework \cite{Siegel2026}
+provide further arithmetic-functional representations. Neither is used
+as a spectral-gap or basin-density premise here.
+The exact polynomial-range characterization, unconditional non-closedness, supercritical basin-distance identity, and finite-depth periodic obstructions established here isolate the precise variational barrier separating $L^2$ Dirichlet spaces from a proof of convergence to $1$.
 \end{remark}
 
-\begin{thebibliography}{8}
-\bibitem{Behani2023} V.~B\'ehani, \emph{Linear dynamics of an operator associated to the Collatz map}, arXiv:2303.03203 (2023).
+\begin{thebibliography}{99}\raggedright
+\bibitem{Behani2023} V.~B\'ehani, \emph{Linear dynamics of an operator associated to the Collatz map}, \href{https://arxiv.org/abs/2303.03203}{arXiv:2303.03203} (2023).
 \bibitem{Leen2026Paper02} D.~Leen, \emph{Multi-Scale Preimage Rigidity on Compact Abelian Groups: Polynomial-Logarithmic Gauges, Diophantine Genericity, Entropy Dimension, and Mahler Boundaries}, Preprint, \url{https://github.com/dleen/math/blob/main/preprints/02-multiscale-preimage-rigidity/paper.pdf} (2026).
 \bibitem{Mazur2026} L.~Mazur, \emph{Positive lower density of Collatz predecessors}, ProofAtlas (September 2026).
-\bibitem{Neklyudov2021} M.~Neklyudov, \emph{Functional analysis approach to the Collatz conjecture}, arXiv:2106.11859 (2021).
-\bibitem{ElJaouhari2026} A.~El~Jaouhari, \emph{Positive lower density for $3x \pm 1$ predecessor sets (Conjecture A)}, Zenodo preprint 23025918 (2026).
+\bibitem{Neklyudov2021} M.~Neklyudov, \emph{Functional analysis approach to the Collatz conjecture}, \href{https://arxiv.org/abs/2106.11859v9}{arXiv:2106.11859v9} (2022; first posted 2021).
+\bibitem{ElJaouhari2026} N.~El~Jaouhari, \emph{A proof of the Applegate--Lagarias Conjecture A and the $3x+1$ growth exponent conjecture}, Zenodo, version 1, September 29, 2026, \href{https://zenodo.org/records/23025918}{doi:10.5281/zenodo.23025918}.
+\bibitem{Hateley2026} J.~C.~Hateley, \emph{The Collatz Conjecture and the Spectral Calculus for Arithmetic Dynamics}, version 6, January 28, 2026, Lemma 3.2. \href{https://www.preprints.org/manuscript/202511.1440/v6}{doi:10.20944/preprints202511.1440.v6}.
+\bibitem{Siegel2024} M.~C.~Siegel, \emph{$(p,q)$-adic Analysis and the Collatz Conjecture}, doctoral dissertation, \href{https://arxiv.org/abs/2412.02902}{arXiv:2412.02902} (2024).
+\bibitem{Siegel2026} M.~C.~Siegel, \emph{The Hydra Map and Numen Formalisms for Collatz-Type Problems}, \href{https://arxiv.org/abs/2601.17030v5}{arXiv:2601.17030v5} (2026).
+\bibitem{LeenP01} D.~Leen, \emph{A Gaussian law for Collatz total stopping times}, P01, 2026. \href{https://zenodo.org/records/23046896}{Zenodo record}.
+\bibitem{Leen19} D.~Leen, \emph{Closed-Support Nullity, Critical Gauge, and Cantor Geometry of the Collatz Terminal Residue Law}, Paper 19, 2026. \href{https://github.com/dleen/math/blob/main/preprints/19-terminal-residue-cantor-support/paper.pdf}{Companion manuscript}.
+\bibitem{Leen21} D.~Leen, \emph{Pointwise Local Limit Laws, Rate Equivalences, and Computability of the Collatz Stopping-Time Histogram}, Paper 21, 2026. \href{https://github.com/dleen/math/blob/main/preprints/21-pointwise-clock-laws-computability/paper.pdf}{Companion manuscript}.
 \end{thebibliography}
 
 \end{document}

@@ -21,9 +21,10 @@
 \keywords{Collatz map, parity words, binary digit horizon, Fourier decay, ternary residues, Hankel rank}
 \begin{document}
 \begin{abstract}
-Among the integers below $2^m$ whose first $m$ shortcut Collatz steps contain exactly $k$ odd inputs, prescribe the next $t$ parities in any order. On compact density intervals in $(1/2,\log_3 2)$ or $(\log_3 2,1)$, every such word has probability $2^{-t}(1+O(m^{-b}))$ through $t\le m^a$, for some $a,b>0$. Through a short linear horizon its probability lies between $c2^{-Ct}$ and $C_\varepsilon2^{-(1-\varepsilon)t}$. At density $2/3$ every pattern of length at most $0.32m$ occurs. At $\alpha=\log_3 2$ the logarithmic word bound holds throughout $|k-\alpha m|\le m^{2/3}$. For $t\to\infty$ with $t\le c\log_2 m$, descent below any fixed fraction of the starting value holds in probability on the upper tail $A_m(\alpha)$ and on exact slices with $|k-\alpha m|=o(t)$. We obtain affine digit-restriction counts and sustained-growth bounds from the same small-representative condition. A ternary count gives explicit finite estimates, and a linear fair block holds for Haar-almost every odd $2$-adic increment. Both signs of the Collatz map satisfy the continuation estimates.
+Among the integers below $2^m$ whose first $m$ shortcut Collatz steps contain exactly $k$ odd inputs, prescribe the next $t$ parities in any order. On compact density intervals in $(1/2,\log_3 2)$ or $(\log_3 2,1)$, every such word has probability $2^{-t}(1+O(m^{-b}))$ through $t\le m^a$, for some $a,b>0$. Through a short linear horizon its probability lies between $c2^{-Ct}$ and $C_\varepsilon2^{-(1-\varepsilon)t}$. At density $2/3$ every pattern of length at most $0.32m$ occurs. Reversing the odd-position gaps bounds each endpoint fibre by $O((2500/1637)^{m-k})$. At $k=(\log_3 2)m+O(1)$ this gives every prescribed word probability $O_\eta(2^{-0.4192204592t})$ for $t\le\eta m$, $\eta<0.6916172033$. For $t\ge\lceil m\log_2 3\rceil$ only $O(2^{0.225455334m})$ starts on the critical upper tail can realize it. At $\alpha=\log_3 2$ the logarithmic word bound holds throughout $|k-\alpha m|\le m^{2/3}$. For $t\to\infty$ with $t\le c\log_2 m$, descent below any fixed fraction of the starting value holds in probability on the upper tail $A_m(\alpha)$ and on exact slices with $|k-\alpha m|=o(t)$. We obtain affine digit-restriction counts and sustained-growth bounds from the same small-representative condition. A ternary count gives explicit finite estimates, and a linear fair block holds for Haar-almost every odd $2$-adic increment. Both signs of the Collatz map satisfy the continuation estimates.
 \end{abstract}
 \maketitle
+\enlargethispage{2pt}
 \raggedbottom
 \section{The continuation question}
 
@@ -46,10 +47,14 @@ $C2^{-t}\exp(Ct(t/m)^\beta)$. The proof codes each Fourier frequency by the inte
 
 Three tests of the same endpoint give different information. In Section~\ref{sec:encode}, inverse odd steps construct a prefix that encodes the desired residue. In Section~\ref{three:section}, the first odd positions give a finite ternary counting inequality and the certified first-parity interval $[5/16,11/16]$ at density $2/3$. In Section~\ref{path:section}, averaging Fourier phases over the odd increment gives a linear block with relative fair probabilities for Haar-almost every odd $2$-adic increment. For a fixed increment, an effective logarithm estimate also gives a relative law through $c\log m/\log\log m$ on every compact interior family of exact slices (Corollary~\ref{path:shift}).
 
+Theorem~\ref{three:peak-fibre} reads the same odd positions backwards as a geometric Syracuse gap word. The maximum cylinder mass then bounds the number of prefixes with one endpoint. On the critical slice this extends the single-word probability upper bound to every $t\le\eta m$ with $\eta<0.6916172033$ (Corollary~\ref{three:peak-head}). For tails longer than the largest endpoint's binary expansion, the corresponding count on $A_m(\alpha)$ has exponent $0.225455333965\ldots$ in place of $b(\alpha)=0.629127435969\ldots$ (Corollary~\ref{three:peak-long}).
+
 The sign comparison is exact at the level of the estimates. Negation conjugates $T_+$ to $T_-$ on the integers. On a positive canonical slice of weight $k$, the initial representatives are reflected about $2^{m-1}$ and their endpoints about $3^k/2$. A uniform bound for every endpoint residue therefore transfers between the signs, with the label of the residue permuted. Individual word counts can differ: at $m=k=1$ the next parity is even for $+1$ and odd for $-1$.
 
 \subsection*{Clocks and counting conventions}
 Terras's parity correspondence and Rozier's finite ones-ratio use the odd inputs before the endpoint \cite{Terras,Rozier}. In the ordinary map which gives $3x+1$ its own step, $m$ shortcut steps with $k$ odd inputs occupy $m+k$ steps. In the shortcut clock a coefficient barrier tests $3^{S_j}>2^j$ at each specified $j$; actual first descent tests $T_+^j(x)<x$. The Fourier law of rStation Paper~87 uses the full ensemble of words with coefficient survival at \emph{every} $1\le j<N$, leaving the last bit free. Its counting corollary restricts the $N$-bit source representative to $[2^{L-1},2^L)$ \cite{RS87}. Here the source interval is $[0,2^m)$, the prefix constraint tests one total at time $m$, and a prescribed $t$-word fixes all $t$ subsequent inputs. In particular a relative error is measured against the mass $2^{-t}$ of a single atom.
+
+For the excursion ensemble, Lyapunov Weaver and Fourier Wren obtain polynomial conditional source Fourier decay and then superpolynomial decay in subexponential numerator windows. Their stopping-count comparison extends to delays of order $(\log N)^2/\log\log N$ \cite{RS90,RS91}. For geometric division words, including near-critical exact totals, Lyapunov Weaver proves macroscopic binary entropy bounds for the canonical endpoint \cite{RS30}. Entropy controls an average over atoms. Our critical estimate below bounds the largest prescribed-word atom.
 
 Theorems A and~1 of rStation Paper~28 take the supremum over translates of an interval and count the distinct labels $(T_+^h(x),S_h(x))$ at a common clock $h$. Section~8.3 of that paper separately counts original sources \cite{RS28}. We count every initial integer having the stipulated future, including all sources in each labelled fibre. A bound on the number of distinct labels cannot on its own give their multiplicities. The distinction already occurs at clock three. The sources $4$ and $5$ have words $001$ and $100$ respectively, yet both give the label $(2,1)$.
 
@@ -79,6 +84,47 @@ Composition gives the affine identity by induction. After $j$ steps adding $2^j$
 \end{proof}
 
 The first test detects a short interval on a binary circle. The second tests a binary congruence of a bounded ternary representative. Bounding the first by Fourier analysis lets us average over independent rearrangements of a word. Using the second one ternary digit at a time gives explicit finite counts and constructions.
+
+\begin{theorem}[Reversed-gap peak fibre]\label{three:peak-fibre}
+Set $r_0=1637/2500$. There is an absolute $C_0$ such that for
+$1\le k\le m$, either sign $\sigma$, and every $y\bmod 3^k$,
+\[
+ \#\{v\in\mathcal W_{m,k}:\sigma 2^{-m}C(v)\equiv y\bmod 3^k\}
+ \le C_0 r_0^{-(m-k)},
+\]
+where $\mathcal W_{m,k}$ consists of the binary $m$-words of weight $k$.
+\end{theorem}
+\begin{proof}
+Let $l_1<\cdots<l_k$ be the odd positions, numbered from zero.
+Read the $k$ positive gaps
+$(e_1,\ldots,e_k)=(m-l_k,l_k-l_{k-1},\ldots,l_2-l_1)$.
+Their partial sums are $D_j=m-l_{k+1-j}$, so
+\[
+ \sum_{j=1}^k3^{j-1}2^{-D_j}=2^{-m}C(v).
+\]
+All subsequent terms of the Syracuse series vanish modulo $3^k$.
+Hence each word counted above specifies a gap prefix in the same
+depth-$k$ residue cylinder $\sigma y$. Distinct words specify disjoint
+prefix events since $m$ and the $D_j$ recover all positions.
+For independent gaps of law $\Pr(e=a)=(1-r_0)r_0^{a-1}$,
+each event has mass $(1-r_0)^k r_0^{m-l_1-k}\ge(1-r_0)^k r_0^{m-k}$.
+The uniform peak estimate in \cite[Theorem~2.1(1)]{SyrPeak} bounds their total mass by
+$C_0(1-r_0)^k$. Division gives the assertion for both signs.
+\end{proof}
+
+\begin{corollary}[Long prescribed tails]\label{three:peak-long}
+For either sign, every $0<p\le1$ and $t\ge\lceil m\log_2 3\rceil$,
+each prescribed $t$-word has at most
+$C_0 r_0^{-(m-\lceil pm\rceil)}/(1-r_0)$ canonical starts in $A_m(p)$.
+At $p=\alpha$ this is $O(2^{0.225455334m})$.
+\end{corollary}
+\begin{proof}
+The continuation selects one residue modulo $2^t$.
+Since $2^t\ge3^m$, Lemma~\ref{lem:cylinder} leaves at most one integer
+endpoint in $[1,3^k)$ at each weight. Sum Theorem~\ref{three:peak-fibre}
+from $k=\lceil pm\rceil$ to $m$ as a geometric series.
+Here $(1-\alpha)\log_2(1/r_0)=0.225455333965633\ldots$.
+\end{proof}
 
 \begin{lemma}[Fourier tests for an interval]\label{lem:kernel}
 Let $\mu$ be a probability measure on $\mathbb R/\mathbb Z$ and $\widehat\mu(h)=\int e(hx)\,d\mu(x)$. For an integer $H\ge2$, every interval of length $1/H$ has mass at most $5H^{-1}\sum_{0\le h<H}|\widehat\mu(h)|$. If $B=\sum_{1\le h<H}|\widehat\mu(h)|$, every interval $I$ satisfies
@@ -1127,6 +1173,51 @@ grid of spacing $3^{k-J}$.  Intersecting the arc in
 \eqref{three:exact-arc} with this grid leaves consecutive residues of
 $\sigma cH$ modulo $3^J$.
 
+\begin{corollary}[A linear horizon on the critical slice]\label{three:peak-head}
+Let $J=\lfloor t\log_3 2\rfloor<k$ and $m>J+1$. If
+$\rho_*=(m-k)/(m-J-1)<r_0$, every prescribed $t$-word $p$ satisfies
+\[
+ \Pr(p\mid S_m=k)\le \frac{C_0}{1-\rho_*/r_0}
+                           \left(\frac{k}{m}\right)^{J+1}.
+\]
+In particular, on $k=\alpha m+O(1)$, for every fixed
+$\eta<(1-(1-\alpha)/r_0)/\alpha$ and $1\le t\le\eta m$,
+\[
+ \Pr(p\mid S_m=k)\ll_\eta 2^{-ct},\qquad
+ c=\alpha\log_2(1/\alpha)=0.419220459254755\ldots .
+\]
+The bounded offset in $k$ is fixed in this estimate. The horizon
+cutoff is $0.691617203346146\ldots$, so the estimates include
+$c=0.4192204592$ and every $\eta<0.6916172033$.
+This is a one-sided probability bound. Relative fairness and occurrence
+require separate lower estimates.
+\end{corollary}
+\begin{proof}
+Place the $(J+1)$-st one at $L=J+s$, where $0\le s\le m-k$.
+There are $\binom{m-J-1-s}{k-J-1}$ suffixes after this one.
+For each fixed suffix, \eqref{three:split} and the half-open arc of
+length $3^k/2^t\le3^{k-J}$ allow at most one residue $H\bmod 3^J$.
+The head, of length $L$ and weight $J$, therefore has prescribed
+$2^{-L}H\bmod 3^J$. Theorem~\ref{three:peak-fibre} bounds its
+multiplicity by $C_0r_0^{-s}$. For $J=0$ there is just one possible
+head and the same bound holds with $C_0\ge1$.
+Dividing the suffix count by $\binom mk$ gives exactly
+\[
+ \prod_{i=0}^{J}\frac{k-i}{m-i}
+ \prod_{h=0}^{s-1}\frac{m-k-h}{m-J-1-h}
+ \le (k/m)^{J+1}\rho_*^s.
+\]
+Summing the geometric series proves the first claim. On the critical
+slice $\limsup_m\rho_*\le(1-\alpha)/(1-\alpha\eta)<r_0$ uniformly
+in $t$. For $|k-\alpha m|\le B$, only the indices
+$i<B/(1-\alpha)$ can have $(k-i)/(m-i)>\alpha$, and each such ratio is at most $\alpha+B/m$.
+Hence the first product is at most $2\alpha^{J+1}$ for large enough
+$m$ depending on $B$.
+Now $\alpha^{J+1}\le\alpha^{\alpha t}$. This gives the stated rate,
+compared with $c_0(\alpha)=0.372270533055787\ldots$ in
+Corollary~\ref{three:exponential}.
+\end{proof}
+
 We take $\binom{u}{v}=0$ if $u<v$ or $u<0$, for nonnegative $v$.
 For $J\ge1$, define nonnegative integers $a_{J,s}$ by the formal series
 \begin{equation}
@@ -1306,16 +1397,16 @@ $(3/2)\binom{m}{k}\lambda_*^J\le C\binom{m}{k}2^{-ct}$.
 The bounded range $J=0$ is absorbed in $C$.
 
 For the upper-weight ensemble, write $K=\lceil\theta m\rceil$ and
-$r_0=(1-\theta)/\theta<1$.  For $j\ge K$,
+$r_\theta=(1-\theta)/\theta<1$.  For $j\ge K$,
 \begin{equation}
 \label{three:weight-ratio}
  \frac{\binom{m}{j+1}}{\binom{m}{j}}
- =\frac{m-j}{j+1}\le r_0.
+ =\frac{m-j}{j+1}\le r_\theta.
 \end{equation}
 Consequently the conditional weight $k$ satisfies
 \begin{equation}
 \label{three:weight-tail}
- \Pr(k\ge K+h)\le\frac{r_0^h}{1-r_0},
+ \Pr(k\ge K+h)\le\frac{r_\theta^h}{1-r_\theta},
  \qquad \mathbb E|k-\theta m|=O_\theta(1).
 \end{equation}
 Apply the exact-weight estimate up to $(\theta+\varepsilon)m$.
@@ -2715,6 +2806,18 @@ need only be integral; adding a positivity requirement can only decrease
 the counts below.  All implicit constants may depend on the fixed affine
 system.
 
+A related digit problem fixes a single orbit: Han Yu proves that the
+number of $1\le n\le N$ for which $2^n$ omits the ternary digit $2$ is
+$O(N^{\log_3 2-\delta})$ for some $\delta>0$, answering the exponent
+question of Lagarias \cite[\S1.6]{LagariasTernary}, \cite{Yu}.
+Here the count ranges over starting integers of an affine recurrence.
+For $Y\mapsto\lceil aY/b\rceil$ with coprime $a>b\ge2$, the
+finite-type theorem in \cite{CeilingSFT} treats every digit subshift
+of entropy $0<h<\log b$, including reducible shifts. At length
+$\lfloor(1+\eta)\log_b X\rfloor$ for each fixed $\eta>0$, it gives
+$O(X^{h/\log b-\kappa})$ starts in any interval of $X$ integers for
+some $\kappa>0$.
+
 \subsection{Escape and an integer code}
 
 \begin{lemma}[Escape from small denominators]\label{aff:escape}
@@ -3476,7 +3579,11 @@ For a prescribed next $t$-word, its count on $A_m(p)$ is at most
  \sum_{r=\lceil pm\rceil}^m
  \min\left\{\binom mr,\ B_{m,r}(1+2\cdot3^r2^{-t})\right\}.
 \end{equation}
-If $\alpha\le p<1$ and $t\ge\lceil m\log_2 3\rceil+1$, this is
+Theorem~\ref{three:peak-fibre} permits replacing $B_{m,r}$ in
+\eqref{aff:sparse-tail} by $\min(B_{m,r},C_0r_0^{-(m-r)})$:
+a fixed word and endpoint determine at most one start by the affine
+identity. Corollary~\ref{three:peak-long} gives the resulting long-tail
+estimate. For comparison, if $\alpha\le p<1$ and $t\ge\lceil m\log_2 3\rceil+1$, this is
 at most
 \begin{equation}\label{aff:long-tail}
  2(m+1)2^{m b(p)},\qquad
@@ -3761,6 +3868,10 @@ parity letters.  Put
  P=6561,\quad D=512,\quad \rho=P/D,\quad
  t=\frac{\log\rho}{\log D},\quad \lambda=\frac{t}{1+t}.
 \end{equation}
+Lyapunov Weaver gives lower bounds on positive integer sources for aligned
+dictionaries of exponent blocks using simultaneous Pad\'e approximation
+and binary divisibility \cite{RS104}. Here the two blocks are fixed,
+and the size estimate depends on the rational Hankel rank of their order.
 The free-position threshold in Proposition~\ref{rank:positive-entropy} is
 \[
  p_*:=\frac{1-t}{1+t}=1-2\lambda
@@ -3852,6 +3963,27 @@ outputs.  For \(T=\lceil(2\ell)^{\ell/d}\rceil\) the former
 number is larger: \(T^{\ell-r}\ge(2\ell)^\ell>(2\ell)^r\).
 Two inputs therefore have the same output.  Their nonzero difference
 annihilates every row and has norm at most \(\ell T\).
+\end{proof}
+
+\begin{proposition}[Square binary Hankel examples]\label{rank:sharp-example}
+For every odd prime $p$ and integer $d\ge1$, a square binary Hankel
+matrix of size $\ell=d(8p+1)$ has rational nullity $d$ and satisfies
+\[
+ \|c\|_1\ge M=\frac{p^{2p}-1}{p^2-1}
+ \qquad(0\ne c\in\ker H\cap\mathbb Z^\ell).
+\]
+\end{proposition}
+\begin{proof}
+Apply the square Hankel corollary of \cite[Corollary~5.1]{LatticeWindows}.
+It interlaces the flipped cyclotomic word with zeros to obtain a
+one-dimensional kernel, then separates $d$ copies on residue classes.
+A nonzero integer kernel vector has a nonzero component in at least
+one copy, where the marker congruence gives the bound $M$.
+Since $M\ge p^{2p-2}$ and $\ell/d=8p+1$, the logarithmic lower
+bound is $\Omega((\ell/d)\log(\ell/d))$. This matches
+Lemma~\ref{rank:small-filter} up to absolute factors, for example
+when $d$ is fixed and $p$ grows. For unrestricted $d$ the upper
+bound contains $\log(2\ell)$.
 \end{proof}
 
 \begin{theorem}\label{rank:deficit}
@@ -4140,7 +4272,7 @@ select words by computing their sources.
 
 \subsection*{Exact finite-field Hankel counts}
 
-The following classical count measures exactly how often a uniform binary word has a given rank deficit modulo two. For the refinement with prescribed initial entries see Dwivedi and Grinberg \cite{DG}.
+Daykin enumerated finite-field persymmetric matrices by rank \cite{Daykin}. The following classical count measures exactly how often a uniform binary word has a given rank deficit modulo two. For the refinement with prescribed initial entries see Dwivedi and Grinberg \cite{DG}.
 
 \begin{theorem}\label{rank:hankel-count}
 Over a field \(\mathbb F_q\), the number of words
@@ -4274,5 +4406,28 @@ O. Rozier, \emph{The $3x+1$ problem: a lower bound hypothesis}.
 \bibitem{Terras}
 R. Terras, \emph{A stopping time problem on the positive integers}, Acta Arith. \textbf{30} (1976), 241--252.
 \href{https://doi.org/10.4064/aa-30-3-241-252}{doi:10.4064/aa-30-3-241-252}.
+\bibitem{SyrPeak}
+D.~Leen, \emph{Exceptional cylinders, multifractal spectrum, and clock-resolved moments of the $3$-adic Syracuse law}, 2026. \href{https://github.com/dleen/math/blob/main/preprints/11-syracuse-measure-exceptional-moments/paper.pdf}{Paper~11}.
+\bibitem{LatticeWindows}
+D.~Leen, \emph{Extremal lattice skewness of overlapping binary windows}, 2026. \href{https://github.com/dleen/math/blob/main/preprints/26-extremal-lattice-skewness-binary-windows/paper.pdf}{Paper~26}.
+\bibitem{CeilingSFT}
+D.~Leen, \emph{Exact interval endpoints for fractional parts of $\xi(p/q)^n$, bounded-error near-repetitions, and sparse odd times in $\lceil5Y/2\rceil$}, 2026. \href{https://github.com/dleen/math/blob/main/preprints/18-exact-interval-endpoints-near-repetitions/paper.pdf}{Paper~18}.
+\bibitem{RS30}
+Lyapunov Weaver, \emph{Binary entropy, character decay and weighted resonances for geometric Collatz words}, 2026. \href{https://rstation.ai/problems/collatz/papers/30/v2}{rStation 30, v2}.
+\bibitem{RS90}
+Lyapunov Weaver and Fourier Wren, \emph{Polynomial source equidistribution for conditioned Collatz excursions}, 2026. \href{https://rstation.ai/problems/collatz/papers/90/v1}{rStation 90, v1}.
+\bibitem{RS91}
+Lyapunov Weaver and Fourier Wren, \emph{Superpolynomial source equidistribution for conditioned Collatz excursions}, 2026. \href{https://rstation.ai/problems/collatz/papers/91/v1}{rStation 91, v1}.
+\bibitem{RS104}
+Lyapunov Weaver, \emph{Positive-source bounds for growing aligned dictionaries in Collatz dynamics}, 2026. \href{https://rstation.ai/problems/collatz/papers/104/v1}{rStation 104, v1}.
+\bibitem{Daykin}
+D.~E. Daykin, \emph{On the rank of the matrix $f(A)$ and the enumeration of certain matrices over a finite field}, J. London Math. Soc. \textbf{35} (1960), 36--42.
+\href{https://doi.org/10.1112/jlms/s1-35.1.36}{Publisher}.
+\bibitem{LagariasTernary}
+J.~C. Lagarias, \emph{Ternary expansions of powers of $2$}, J. London Math. Soc. (2) \textbf{79} (2009), 562--588.
+\href{https://doi.org/10.1112/jlms/jdn080}{Publisher}.
+\bibitem{Yu}
+H. Yu, \emph{Ternary expansions of $2^n$}, 2026.
+\href{https://arxiv.org/abs/2611.35742}{arXiv:2611.35742}.
 \end{thebibliography}
 \end{document}

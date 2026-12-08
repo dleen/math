@@ -28,9 +28,25 @@
 \begin{document}
 
 \begin{abstract}
-For every nonconstant integer polynomial $P$ with positive leading coefficient, we prove that the ordinary Collatz orbit of $P(m)$ reaches a polylogarithmic threshold in $O(\log M)$ steps for $m\in[M,2M)$ outside a fraction $O((\log M)^{-A})$, for any $A>0$. For each $\varepsilon>0$ it reaches $P(m)^\varepsilon$ in the same order of time outside a fraction $O(M^{-c})$ for some $c>0$. Both conclusions also hold at prime parameters. The Lean~4 formalization combines an abstract two-condition descent theorem with startup bounds from Hensel fiber excision and all-clock arc bounds from Fej\'er localization and Weyl differencing. We also give uniform short-interval descent on odd progressions and a nominal ballot survival estimate.
-
-For a fixed shift $D$ and target interval $[0,R]$, the ordinary first-visit records of $P(m)$ and $P(m)+D$ agree outside a fraction $O_{P,D,R}((\log M)^{-1/(2k_P)})$, where $k_P$ is the maximum local degree of $P$ on $\Ztwo$. This gives exponent $1/4$ for $m^2$ and $m^2+1$. The proof uses Paper~P07's balanced-absorption tail and a sharp dyadic pullback bound. Lean~4 verifies the conditional transport framework in \nolinkurl{TwoSquareSynchronization}.
+For every nonconstant integer polynomial $P$ with positive leading coefficient,
+we prove polylogarithmic and power descent in $O(\log M)$ ordinary Collatz
+steps outside an explicit exceptional fraction of integer and prime parameters
+in $[M,2M)$. We state the exact two-depth derivative-excision hypothesis needed
+by the Lean descent engine. For integer parameters the first-passage clock has
+a functional Brownian limit on $[0,s_0]$ whenever
+$s_0<(1-\tfrac12\log_2 3)/\deg P$, by finite-bit $L^1$ approximation of the
+polynomial Haar density. On each fixed subinterval $[s_1,s_0]$ with $s_1>0$,
+at both integer and prime parameters, shortcut mantissas and parity words
+converge in probability to the joint product law, and Syracuse valuation blocks
+satisfy every square-integrable test of the geometric product law. Up to the first attained minimum,
+the matched-base discrepancies for the shortcut, ordinary and Syracuse
+maps are $O_P((\log M)^{-1/8.616}(\log\log M)^2)$ outside a
+power-saving fraction of parameters. The latter deduction uses initial
+power descent, a separate lower bound on each sample length, and Paper~23's
+deterministic discrepancy theorem. We retain the quantitative fixed-shift
+polynomial synchronization theorem, with exponent $1/4$ for squares.
+The new statistical results are written proofs; the formal verification
+claims concern the previously established descent and transport modules.
 \end{abstract}
 
 \maketitle
@@ -64,12 +80,32 @@ Let $P \in \Z[x]$ be any nonconstant polynomial ($\deg P \ge 1$) with positive l
 \end{theorem}
 
 \begin{theorem}[Uniform short-interval descent on odd progressions; Lean 4 verified]\label{thm:short}
-Fix $0 < \eta \le 1$, $\beta > 0$ satisfying $\beta < 0.1718556\,\eta$ (explicitly bounded by the odd-stride entropy margin), and any $A > 0$ (resp.\ $\theta > 1 - \eta$). For all sufficiently large $X$, every interval $[X, X + H)$ with $X^\eta \le H \le X$, and every odd stride $d \le X^\beta$ and residue $r \bmod d$, the fraction of $n \in [X, X+H)$ with $n \equiv r \pmod d$ failing to descend in $O(\log X)$ literal Collatz steps below $(X/H)(\log X)^K$ (resp.\ $X^\theta$) is at most $C_{\mathrm{exc}}(\log X)^{-A}$ (resp.\ $C_{\mathrm{exc}} X^{-c}$).
+Put $g=1-\tfrac12\log_2 3$. Fix $0 < \eta \le 1$, $\beta > 0$ satisfying $\beta < g\eta/(1+g)$, and any $A > 0$ (resp.\ $\theta > 1 - \eta$). For all sufficiently large $X$, every interval $[X, X + H)$ with $X^\eta \le H \le X$, and every odd stride $d \le X^\beta$ and residue $r \bmod d$, the fraction of $n \in [X, X+H)$ with $n \equiv r \pmod d$ failing to descend in $O(\log X)$ literal Collatz steps to at most $(X/H)(\log X)^K$ (resp.\ $X^\theta$) is at most $C_{\mathrm{exc}}(\log X)^{-A}$ (resp.\ $C_{\mathrm{exc}} X^{-c}$).
 \end{theorem}
 
 \begin{remark}[Piatetski--Shapiro counting corollary]
 Applying Theorem~\ref{thm:poly}(2) with $P(x) = x$ (exception count $O(X^{1-c})$ at target $n^\varepsilon$) to an eventually injective Piatetski--Shapiro sequence $n_m = \lfloor m^\gamma \rfloor$ ($\gamma > 1$) gives exception fraction $O(M^{\gamma(1-c) - 1})$ on $[M, 2M)$ in $O(\log M)$ steps whenever $\gamma(1 - c) < 1$.
 \end{remark}
+
+The statistical results below concern the exact first passage at or below
+$n^{1-s}$, without a cap at the orbit minimum. Theorem~\ref{thm:brownian}
+gives the integer-parameter Brownian clock; Theorem~\ref{thm:first-statistics}
+gives the first-window joint and valuation laws for integers and primes;
+Theorem~\ref{thm:whole-polynomial} gives whole-descent matched-base discrepancy.
+The proof distinguishes weak convergence of a process from the transfer of
+small exceptional sets: Brun--Titchmarsh supplies the latter for primes.
+
+Shaik's v4.0.2 \cite[Theorem~1.1 and Corollary~1.2]{Shaik2026} concerns
+dense integer starts, including two-clock timing and a height ceiling.
+Weaver's translated-interval theorem \cite[Theorem~1]{RS191} is uniform
+in the interval's location, with thresholds controlled by its length.
+The periodic missing-digit shells of \cite{RS298} are different sparse
+sources, for which that paper develops fresh-digit and Fourier mechanisms.
+None of these sampling statements alone transfers to every polynomial
+image. Here polynomial pullback, and for the Brownian limit its
+absolutely continuous Haar law, provide the transfer. The first-window
+restriction is explicit; no Brownian assertion is made here for prime
+parameters or for the remainder of a polynomial orbit's descent.
 
 \section{The Abstract Two-Condition First-Passage Engine}
 
@@ -105,9 +141,82 @@ where $\mathrm{cost}(D, J) = D J (D/3 + 2)$.
 
 To instantiate Theorem~\ref{thm:abstract} on $P(m)$ ($m \in [M, 2M)$), we supply both conditions purely from self-contained elementary arguments (all verified in Lean~4):
 
-\begin{proposition}[Hensel fiber excision and $2$-adic startup; Lean 4 verified]\label{prop:hensel}
-Let $P \in \Z[x]$ have degree $d \ge 1$ and $v := v_2(\operatorname{lc}(P'))$. On any residue class modulo $2^h$ with $2^h \nmid P'(m)$, Taylor expansion gives $v_2(P(m') - P(m)) = v_2(m' - m) + v_2(P'(m))$, so $P(m') \equiv P(m) \pmod{2^k}$ ($h \le k$) forces $m' \equiv m \pmod{2^{k-h}}$, yielding a $2^{2h}$ fiber cap on regular classes. For singular classes ($2^\ell \mid P'(m)$), synthetic division of $P'$ by $X - a$ bounds the number of singular inputs in $[0, N)$ by $(d - 1)(\lfloor N/2^\ell \rfloor + 1)$. Balancing $\ell = j + 1$ and $h = (d)j + v + 1$ against the exponential bad-prefix decay $\rho^k$ yields exponentially small startup failure mass $O_P(M \sigma^{\log M})$ for $P(m)$ on $[M, 2M)$.
+\begin{proposition}[Two-depth derivative excision and regular fibers]\label{prop:hensel}
+Let $P\in\Z[X]$ have degree $d\ge1$, put $e=d-1=\deg P'$ and
+$v=\nu_2(\operatorname{lc}(P'))$. Let $h,\ell\ge0$ satisfy
+\begin{equation}\label{eq:two-depth}
+ 2^{\,h-e(\ell-1)}\nmid\operatorname{lc}(P'),
+ \quad\text{equivalently}\quad h>e(\ell-1)+v,
+\end{equation}
+where subtraction in exponents and $\ell-1$ is truncated at zero.
+Then, for integers $M,N\ge0$,
+\begin{equation}\label{eq:excision}
+ \#\{m\in[M,M+N):2^h\mid P'(m)\}
+ \le (d-1)\bigl(\lfloor N/2^\ell\rfloor+1\bigr).
+\end{equation}
+If also $N\le2^k$, $h\le k$, and $B\subseteq\Z/2^k\Z$, then
+\begin{equation}\label{eq:startup-exact}
+ \#\{m\in[M,M+N):P(m)\bmod2^k\in B\}
+ \le e\bigl(\lfloor N/2^\ell\rfloor+1\bigr)+|B|2^{2h}.
+\end{equation}
+For distinct $m,m'$ satisfying $m'\equiv m\pmod{2^h}$ and
+$2^h\nmid P'(m)$, the nonzero difference satisfies
+\[
+ \nu_2(P(m')-P(m))=\nu_2(m'-m)+\nu_2(P'(m)).
+\]
+These are the statements of \nolinkurl{poly_derivative_excision_card_le},
+\nolinkurl{poly_dyadic_startup_bound}, and
+\nolinkurl{poly_taylor_valuation_shift} in the Lean source.
 \end{proposition}
+
+\begin{proof}
+Taylor's formula factors the difference as
+$(m'-m)(P'(m)+c(m'-m))$, with $c\in\Z$. The second summand has
+valuation at least $h$, strictly above that of $P'(m)$, proving the
+valuation identity. In a fixed regular input class modulo $2^h$, two
+inputs with equal output modulo $2^k$ are congruent modulo $2^{k-h}$.
+In an interval of length $2^k$, divide into $2^h$ consecutive blocks of
+length $2^{k-h}$. Each block contains at most one such input from each
+of the $2^h$ input classes, giving the cap $2^{2h}$ per output class.
+
+For completeness, a degree-$e$ polynomial $Q$ whose leading coefficient
+is not divisible by $2^{h-e(\ell-1)}$ has roots modulo $2^h$ in at most
+$e$ classes modulo $2^\ell$. Induct on $e$. Choose one root $a$ and write
+$Q(X)-Q(a)=(X-a)Q_1(X)$ by synthetic division. At any root $m$ in a
+different class, $\nu_2(m-a)\le\ell-1$, so
+$2^{h-(\ell-1)}\mid Q_1(m)$. The leading coefficient is unchanged,
+and the inductive leading-coefficient condition is exactly
+\eqref{eq:two-depth}. There are at most $e-1$ other classes. The case
+$\ell=0$ is immediate (one class if $e\ge1$); a nonzero constant has
+no roots under the stated condition. Apply this to $Q=P'$ and count
+each class in the interval to get \eqref{eq:excision}. Excise those
+inputs and sum the regular fiber cap over $B$ to obtain
+\eqref{eq:startup-exact}.
+\end{proof}
+
+\begin{remark}[Correction and downstream startup budget]\label{rem:hensel-correction}
+The derivative depth $h$ and the counting depth $\ell$ cannot be
+identified. For $P=X^3$, $h=\ell=6$, $N=64$, $M=0$, there are $8$
+inputs with $64\mid3m^2$ (the multiples of $8$), whereas the incorrect bound
+$2(\lfloor64/64\rfloor+1)$ is $4$.
+The startup proof uses $\ell=j+1$, $h=dj+v+1$, for which
+$h-ej=j+v+1>v$; hence it satisfies the corrected hypothesis.
+More precisely, \nolinkurl{poly_dyadic_startup_power_bound} chooses
+$q_0\ge1$ with $\rho^{q_0}<1/2$ and requires
+$4q_0(dj+v+1)\le k$, in addition to $N\le2^k$. It gives
+\[
+ \#\{m\in[M,M+N):P(m)\bmod2^k\in B_k\}
+ \le e(\lfloor N/2^{j+1}\rfloor+1)+2^{k-2j}.
+\]
+Here $|B_k|\le2^k\rho^k$. The polynomial corollary takes
+$k=\lfloor\log_2M\rfloor+1$, $j=\lfloor\log_2(M^\zeta)\rfloor$
+with $\zeta=1/(8q_0d)$, for all sufficiently large $M$. Then
+$2^k\le2M$, $N=M\le2^k$, and the budget holds with fixed slack.
+Both terms are $O_P(M^{1-c})$ for some $c>0$.
+The derivative-excision theorem, the startup theorem, and their consumer
+\nolinkurl{polynomial_descent_sample} already retain these hypotheses;
+the correction is to the printed proposition, not to those source statements.
+\end{remark}
 
 \begin{proposition}[Fej\'er and Weyl arc bounds, Lean~4 verified]\label{prop:weyl}
 \leavevmode
@@ -125,7 +234,7 @@ Let $P \in \Z[x]$ have degree $d \ge 1$ and $v := v_2(\operatorname{lc}(P'))$. O
 \end{proposition}
 
 \begin{proof}[Proof of Theorem~\ref{thm:poly}]
-Propositions~\ref{prop:hensel} and~\ref{prop:weyl} verify both conditions of Theorem~\ref{thm:abstract} for $P(m)$ on $[M, 2M)$ with $b \asymp d \log_2 M$ and $\mathrm{scale} \asymp M$, proving parts~(1) and~(2). For part~(3), an elementary self-contained Chebyshev lower bound gives $|\mathcal{P}_M| \ge c_0 M / \log M$ for all large $M$ (via central binomial coefficients $\binom{2M}{M}$ and prime-power Legendre valuations). Since every exceptional prime $p \in \mathcal{P}_M$ is an exceptional integer in $[M, 2M)$, dividing the integer exception bound by $|\mathcal{P}_M| \gg M/\log M$ loses only a factor $O(\log M)$: applying~(1) with exponent $A + 1$ gives $O((\log M)^{-A})$ for primes, and applying~(2) absorbs $\log M$ into $M^{-c'}$ for any $0 < c' < c$!
+Propositions~\ref{prop:hensel} and~\ref{prop:weyl} verify both conditions of Theorem~\ref{thm:abstract} for $P(m)$ on $[M, 2M)$ with $b=\lfloor\log_2(M^{d-1/16})\rfloor$ and $\mathrm{scale} \asymp_P M$, proving parts~(1) and~(2). For part~(3), an elementary self-contained Chebyshev lower bound gives $|\mathcal{P}_M| \ge c_0 M / \log M$ for all large $M$ (via central binomial coefficients $\binom{2M}{M}$ and prime-power Legendre valuations). Since every exceptional prime $p \in \mathcal{P}_M$ is an exceptional integer in $[M, 2M)$, dividing the integer exception bound by $|\mathcal{P}_M| \gg M/\log M$ loses only a factor $O(\log M)$: applying~(1) with exponent $A + 1$ gives $O((\log M)^{-A})$ for primes, and applying~(2) absorbs $\log M$ into $M^{-c'}$ for any $0 < c' < c$!
 \end{proof}
 
 \section{Ballot Survival and Polynomial Synchronization}
@@ -209,25 +318,389 @@ Set $h=\lfloor\tfrac12\log_2 M\rfloor$. Since $P$ has positive leading coefficie
 The nominal ballot result is formalized in \nolinkurl{PassageDescentBook/Ballot.lean}. The module \nolinkurl{Langlands/TwoSquareSynchronization.lean} verifies the two-square fibre bound, the balanced-merger implication for absolute ordinary visit records, the finite polynomial transport bound, and density-one synchronization conditional on the merger failure mass tending to zero. Theorem~\ref{thm:sync} is the written composition of Paper~P07's balanced-absorption tail, Lemma~\ref{lem:pullback}, and the first-visit transport.
 \end{remark}
 
+\section{Polynomial first-window laws}\label{sec:first-window}
+
+All logarithms in this section without a base are natural. Fix a
+nonconstant $P\in\Z[X]$ with positive leading coefficient, put $d=\deg P$,
+and write
+\[
+ g=1-\tfrac12\log_2 3,\qquad
+ a=g\log2=\tfrac12\log(4/3),\qquad
+ \mu=a^{-1},\qquad \sigma=\frac{\log3}{2a^{3/2}}.
+\]
+Let $m$ be uniform on the integers in $[M,2M)$, and put $n=P(m)>0$,
+which holds for all sufficiently large $M$. A prime sample means that
+$m=p$ is uniform on $\mathcal P_M$. These are distributions on the
+parameters, with multiplicity if two polynomial values coincide.
+For $s\ge0$ define the unclipped passage
+\[
+ \tau_n(s)=\inf\{k\ge0:T^k(n)\le n^{1-s}\},\qquad
+ \inf\varnothing=\infty.
+\]
+In particular $\tau_n(0)=0$. We use at-or-below passages throughout.
+
+\begin{lemma}[Finite-bit polynomial transfer]\label{lem:bit-transfer}
+The measure $\nu_P=P_*\lambda$ has a density $f_P\in L^1(\lambda)$.
+If $\mathcal F_J$ is the sigma field of residues modulo $2^J$ and
+$f_{P,J}=\mathbb E_\lambda(f_P\mid\mathcal F_J)$, then
+\[
+ \|f_{P,J}-f_P\|_1\longrightarrow0\quad(J\longrightarrow\infty).
+\]
+The law of $P(m)\bmod2^K$ differs in total variation from that of
+$P(Z)\bmod2^K$, $Z\sim\lambda$, by at most $2^K/M$.
+If $E$ is a union of output classes modulo $2^K$, then
+\begin{align}
+ \Pr_m(P(m)\in E)&\le(1+2^K/M)C_P\lambda(E)^{1/k_P},\label{eq:integer-transfer}\\
+ \Pr_p(P(p)\in E)&\le C_{P,c}\lambda(E)^{1/k_P}
+       \quad\text{if }1\le K\le c\log_2M,\quad c<1.\label{eq:prime-transfer}
+\end{align}
+Here and below constants may depend on the fixed polynomial.
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:pullback} proves absolute continuity, so the
+Radon--Nikodym theorem supplies $f_P$. Conditional expectations on the
+increasing finite residue sigma fields converge in $L^1$: continuous
+functions on $\Ztwo$ are uniformly approximable by functions constant
+on sufficiently small dyadic balls, and continuous functions are dense
+in $L^1(\lambda)$. This also proves the assertion without any boundedness
+assumption on $f_P$; near critical values it need not be bounded.
+Counting complete input periods gives both the total-variation estimate
+and \eqref{eq:integer-transfer}.
+
+For \eqref{eq:prime-transfer}, Brun--Titchmarsh
+\cite[Theorem~2]{MontgomeryVaughan1973} gives, for each odd residue $r$
+modulo $q=2^K\le M^c$,
+\[
+ \#\{p\in[M,2M):p\equiv r\pmod q\}
+ \le\frac{2M}{\varphi(q)\log(M/q)}
+ \ll_c\frac{M}{q\log M}.
+\]
+Here the interval form is applied with left endpoint $M-1$ and length
+$M$, so its convention $M-1<p\le2M-1$ is exactly our integer interval.
+Divide by $|\mathcal P_M|\gg M/\log M$ and sum over the odd input
+classes in $P^{-1}E$. Their number divided by $q$ is at most
+$\lambda(P^{-1}E)\le C_P\lambda(E)^{1/k_P}$. This proves the claim.
+It is domination of bad-event probabilities, not total-variation
+convergence of the prime source to the unrestricted Haar law.
+\end{proof}
+
+\begin{theorem}[Functional first-window Brownian passage clock]\label{thm:brownian}
+Fix $0<s_0<g/d$. Under the integer-parameter sample, define the finite
+path
+\[
+ Z_M(s)=
+ \begin{cases}
+ \displaystyle\frac{\tau_n(s)-\mu s\log n}{\sigma\sqrt{\log n}},
+       &\tau_n(s_0)<\infty,\\[2mm]
+ 0,&\tau_n(s_0)=\infty,
+ \end{cases}
+ \qquad 0\le s\le s_0.
+\]
+Then $Z_M$ converges weakly in $\ell^\infty[0,s_0]$, with the supremum
+norm, to standard Brownian motion restricted to $[0,s_0]$.
+The failure event has probability tending to zero (in fact a power
+saving). Continuous interpolation of the jumps has the same limit.
+No rate of functional convergence is asserted.
+\end{theorem}
+
+\begin{proof}
+Choose $c$ with $ds_0/g<c<1$ and set
+$K=\lfloor c\log_2M\rfloor$. The length-$K$ shortcut parity word is
+in bijection with $n\bmod2^K$; under Haar its letters $(\epsilon_i)$
+are independent fair bits. Under the density $f_{P,J}$, for fixed $J$,
+only the first $J$ bits are reweighted: conditional on them, the
+remaining bits are still independent fair bits. Donsker's theorem
+\cite[Theorem~14.1]{Billingsley1999} therefore applies to their centered
+partial sums; deleting a fixed prefix changes the scaled path by $o(1)$.
+For a bounded path test the difference between its expectations under
+$f_{P,J}$ and $f_P$ is at most its supremum norm times
+$\|f_{P,J}-f_P\|_1$. First let $M\to\infty$ at fixed $J$, then
+$J\to\infty$. This proves the functional central limit theorem and
+tightness under $\nu_P$. Lemma~\ref{lem:bit-transfer} transfers it to
+$P(m)$ since $2^K/M\to0$. We may replace $\log n$ by
+$L_M=d\log M$ in its normalization and deterministic time changes,
+because $\log P(m)=L_M+O_P(1)$ uniformly in the parameter interval;
+the subscript here denotes dependence on $P$, not a probabilistic bound.
+
+Write $B_k=\sum_{i<k}\epsilon_i$. Positivity of the affine carry gives
+$T^i(n)\ge n/2^i\gg_P M^{d-c}$ for $i\le K$. The exact logarithmic
+identity is consequently
+\begin{equation}\label{eq:log-window}
+ \log T^k(n)=\log n-ak+\log3(B_k-k/2)+r_k,
+ \qquad 0\le r_k\ll_P K M^{-(d-c)}\quad(k\le K).
+\end{equation}
+Indeed $r_k$ is the sum of $\log(1+1/(3T^i(n)))$ over odd departures.
+Thus the error is uniform in all the paths, not merely in a typical
+nominal trajectory.
+The strict margin $s_0<cg/d$ and a Chernoff bound imply that passage
+to $n^{1-s_0}$ occurs by time $K$, outside a power-saving probability:
+otherwise \eqref{eq:log-window} at $K$ forces
+$B_K-K/2>\eta K$ for a fixed $\eta>0$.
+The exceptional output words have Haar mass $e^{-\Omega(K)}$, and
+\eqref{eq:integer-transfer} applies. This also justifies the harmless
+finite-path definition on failed passages.
+
+Functional tightness gives $\max_{k\le K}|B_k-k/2|=O_{\Pr}(\sqrt{\log M})$.
+Together with \eqref{eq:log-window} and the bounded crossing overshoot,
+this yields $\sup_{s\le s_0}|\tau_n(s)-s\log n/a|=O_{\Pr}(\sqrt{\log M})$.
+The law of large numbers alone would only give an $o_{\Pr}(\log M)$ error.
+For $s>0$ a first crossing is by an even step, so its logarithmic
+overshoot is between $0$ and $\log2$. Hence, simultaneously in $s$,
+\[
+ a\tau_n(s)-s\log n
+ =\log3\bigl(B_{\tau_n(s)}-\tau_n(s)/2\bigr)+o(1)+O(1).
+\]
+Asymptotic equicontinuity of the centered partial-sum path permits
+replacement of $\tau_n(s)$ by $\lfloor s\log n/a\rfloor$, uniformly
+in $s$, after division by $\sqrt{\log n}$. The limit coefficient is
+$(\log3)/(2a^{3/2})=\sigma$, proving the theorem. The same argument
+bounds the normalized jumps by a quantity tending to zero in
+probability, and proves the assertion about interpolation.
+The step paths need not be right-continuous at exact level equalities;
+we used $\ell^\infty$, so no change of crossing convention is hidden.
+\end{proof}
+
+For the next theorem fix $B>1$ and a word length $j\ge1$. Put
+$\theta_B(x)=\{\log_Bx\}$ and
+$w_j(k,n)=(T^k(n)\bmod2,\ldots,T^{k+j-1}(n)\bmod2)$.
+For $n=2^{e_0}v$ with $v$ odd, define the Syracuse map and its valuations by
+\[
+ U(v)=\frac{3v+1}{2^{\nu_2(3v+1)}},\qquad
+ a_i(n)=\nu_2(3U^{i-1}(v)+1)\ge1,\qquad
+ J_n(s)=\inf\{i\ge0:U^i(v)\le n^{1-s}\}.
+\]
+The initial exponent $e_0=\nu_2(n)$ is not a Syracuse valuation.
+For $G$ with $\Pr(G=a)=2^{-a}$, $a\ge1$, write
+$\pi_j=\operatorname{law}(G)^{\otimes j}$.
+
+\begin{theorem}[First-window joint and $L^2$ valuation laws]\label{thm:first-statistics}
+Fix $0<s_1\le s_0<g/d$. For both integer and prime parameters,
+\begin{align*}
+ \sup_{s_1\le s\le s_0}\max_{u\in\{0,1\}^j}\sup_{I\subset[0,1)}
+ \left|\frac1{\tau_n(s)}\sum_{k<\tau_n(s)}
+ \mathbf1_{\{\theta_B(T^k(n))\in I,\ w_j(k,n)=u\}}
+       -2^{-j}|I|\right|&\longrightarrow0,\\
+ \sup_{s_1\le s\le s_0}
+ \left|\frac1{J_n(s)}\sum_{i<J_n(s)}
+ f(a_{i+1}(n),\ldots,a_{i+j}(n))-\int f\,d\pi_j\right|
+       &\longrightarrow0\qquad(f\in L^2(\pi_j))
+\end{align*}
+in probability, where $I$ ranges over half-open intervals.
+Blocks are counted by their starting index and may extend past the
+passage. On zero-length samples or failure of a required passage, set
+the empirical averages to zero. Those events have probability tending
+to zero. No whole-descent version of these two laws is asserted here.
+\end{theorem}
+
+\begin{proof}
+Use $K$ and $c$ as in the Brownian proof, and fix $c<c'<1$.
+For sufficiently large $M$, $K+j\le c'\log_2 M$, so every
+application of the transfer lemma below uses an admissible enlarged
+bit budget. Chernoff estimates,
+\eqref{eq:log-window}, and the two transfer inequalities give, for both
+samples, uniformly over $s\in[s_1,s_0]$,
+\begin{equation}\label{eq:clock-lln}
+ \tau_n(s)=s\log n/a+o_{\Pr}(\log M).
+\end{equation}
+In particular these stopped lengths lie between fixed positive
+multiples of $K$, with their upper bound strictly below $K$.
+Only this law of large numbers, not a prime Brownian limit, is used.
+
+Here is the finite-bit joint estimate, including arbitrary entry phases.
+For a nonzero integer $h$, set
+\[
+ V_k=\exp\bigl(2\pi i h(-k\log_B2+B_k\log_B3)\bigr),\qquad
+ \chi=\tfrac12\bigl(e^{-2\pi i h\log_B2}
+                         +e^{2\pi i h\log_B(3/2)}\bigr).
+\]
+One has $\chi\ne1$: otherwise both unit phases would equal $1$,
+contradicting the irrationality of $\log2/\log3$.
+The differences $V_{k+1}-\chi V_k$ are bounded martingale differences,
+and telescoping gives
+\[
+ (1-\chi)\sum_{k<r}V_k
+ =V_0-V_r+\sum_{k<r}(V_{k+1}-\chi V_k).
+\]
+Doob's inequality bounds the second moment of the maximum over $r\le K$
+by $O_{B,h}(K)$. For each residue of $k$ modulo $j$, the variables
+$V_k(\mathbf1_{\{w_j(k)=u\}}-2^{-j})$ are bounded martingale
+differences on the nonoverlapping $j$-bit blocks. Summing the $j$
+maximal estimates gives the same $O_{B,h,j}(K)$ bound for the marked
+sums. At $h=0$ use the centered word indicators alone.
+These maximal bad events depend on at most $K+j$ bits and have Haar
+probability $O_{B,h,j,\varepsilon}(K^{-1})$ at error $\varepsilon K$.
+Lemma~\ref{lem:bit-transfer} makes their probabilities tend to zero for
+both polynomial samples.
+Multiplication by the arbitrary phase $e^{2\pi i h\log_B n}$ leaves
+absolute values unchanged, even though that phase depends on the bits.
+Equation~\eqref{eq:log-window} changes every actual phase by $o(1)$
+uniformly. Equation~\eqref{eq:clock-lln} now permits the stopped lengths.
+Erd\H{o}s--Tur\'an, first at a fixed Fourier cutoff and then with that
+cutoff tending to infinity, proves the interval-uniform joint law
+(using its finite-measure form together with the frequency-zero word count).
+
+For valuations one must check the bit budget before using an unbounded
+test. Under Haar, $e_0$ has law $\Pr(e_0=e)=2^{-e-1}$, independently of
+the odd part, and $(a_i)_{i\ge1}$ are independent with law $G$.
+This follows by the parity bijection: a valuation $a$ occupies the
+shortcut string $1\,0^{a-1}$, with probability $2^{-a}$.
+Choose a constant $r$ satisfying
+\[
+ \frac{ds_0}{2g}<r<\frac c2,\qquad
+ R_M=\lfloor r\log_2M\rfloor.
+\]
+Chernoff bounds for geometric variables show that
+\begin{equation}\label{eq:valuation-budget}
+ e_0+\sum_{i=1}^{R_M+j}a_i<K
+\end{equation}
+except on Haar mass $e^{-\Omega(K)}$. Failure is itself a length-$K$
+parity event: declare failure if there are not $R_M+j$ completed
+valuation runs with their final odd arrivals strictly before time $K$.
+In particular the odd bit at every required arrival is observed among
+positions $0,\ldots,K-1$. Thus no uncensored infinite valuation is
+being treated as a finite-bit observable.
+On the budget event all the indicated valuations are exactly determined
+by those bits. Concentration of their partial sums, together with
+\eqref{eq:log-window}, gives
+\[
+ J_n(s)=\frac{s\log n}{2a}+o_{\Pr}(\log M),\qquad
+ \sup_{s_1\le s\le s_0}J_n(s)+j\le R_M
+\]
+with probability tending to one under both samples. To see the clock conversion explicitly, let $B_k$ count odd departures before shortcut time $k$, so $J_n(s)=B_{\tau_n(s)}$ (if the threshold is crossed at an even state, the remaining halvings reach the first qualifying odd state without another odd departure); the odd arrival times are $q_i=e_0+\sum_{t\le i}a_t$, and for a crossing after the initial halvings $q_{J_n(s)-1}<\tau_n(s)\le q_{J_n(s)}$; the unfinished halving tail
+has length less than $a_{J_n(s)}$. On the budget event its maximum is
+$o_{\Pr}(K)$ by the geometric tail and transfer. Initial halvings are
+$o_{\Pr}(K)$ as well. Alternatively the same estimates applied to
+$q_i$ directly give the displayed Syracuse law of large numbers.
+
+For $F_i=f(a_{i+1},\ldots,a_{i+j})-\int f\,d\pi_j$, the blocks
+are independent within each fixed residue class of $i$ modulo $j$.
+The different residue classes need not be independent. Interlacing
+their separate $L^2$ maximal estimates and using Cauchy--Schwarz gives
+\[
+ \mathbb E\max_{t\le R_M}\left|\sum_{i<t}F_i\right|^2
+ \ll_j R_M\|f-\textstyle\int f\,d\pi_j\|_2^2.
+\]
+Intersect the corresponding deviation event with
+\eqref{eq:valuation-budget}, and include budget failure among bad words.
+This produces a genuine finite-bit event, even for unbounded $f$, of
+Haar probability $O_{f,j,\varepsilon}(K^{-1})+e^{-\Omega(K)}$.
+Pullback and Brun--Titchmarsh transfer it to the two parameter samples.
+Since $J_n(s)\gg\log M$ uniformly for $s\ge s_1$, division proves
+the assertion. The extra $j$ valuations in the budget explicitly cover
+all blocks that extend beyond the stopping index.
+\end{proof}
+
+\section{Matched-base discrepancy through the first minimum}
+
+Let $m_*(n)=\min_{k\ge0}T^k(n)$, and let $\tau_*^T(n)$ and
+$\tau_*^S(n)$ be its first arrival times under the shortcut and ordinary
+maps. With the odd start $v=n/2^{e_0}$, let
+$J_*(n)=\min\{i\ge0:U^i(v)=m_*(n)\}$.
+These minima exist by well-ordering, without any convergence assumption;
+the minimum is odd and common to the three maps.
+The samples comprise indices strictly before those respective first
+arrivals; thus their lengths are $\tau_*^T,\tau_*^S,J_*$, with the
+initial halvings omitted from the Syracuse sample.
+
+\begin{theorem}[Whole-descent polynomial matched-base discrepancy]\label{thm:whole-polynomial}
+There is $c_P>0$ such that, for integer and prime parameters in $[M,2M)$,
+all three sample lengths exceed $c_P\log M$, and their extreme mantissa
+discrepancies satisfy
+\[
+ D_3^T(P(m)),\quad D_6^S(P(m)),\quad D_2^U(P(m))
+ \ll_P(\log M)^{-1/8.616}(\log\log M)^2,
+\]
+outside a fraction $O_P(M^{-c_P})$ of parameters. Discrepancy is the
+supremum over half-open intervals of the absolute difference between their
+empirical mass and length; it is set to zero on empty samples.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:poly}(2), with $\varepsilon=1/2$, gives
+$m_*(n)\le\sqrt n$ outside a power-saving fraction for both samples
+(the prime restriction loses at most a factor $O(\log M)$).
+Put $K_0=\lfloor\tfrac14\log_2 M\rfloor$.
+Uniformly for all parameters and $k\le K_0$,
+\[
+ T^k(n)\ge n/2^k\ge n/2^{K_0}>\sqrt n
+\]
+for sufficiently large $M$. Thus $\tau_*^T(n)>K_0$ on the power-descent
+event, and $\tau_*^S(n)\ge\tau_*^T(n)>K_0$.
+A separate estimate is needed for the Syracuse length.
+By parity coding and Chernoff,
+\[
+ \lambda\{x:B_{K_0}(x)<K_0/3\}\le e^{-cK_0}
+\]
+for an absolute $c>0$. Polynomial pullback and
+\eqref{eq:integer-transfer}--\eqref{eq:prime-transfer} make this a
+power-saving exceptional event for both samples.
+Every odd departure among the first $K_0$ shortcut steps occurs before
+the first minimum and counts one Syracuse step. Exactly,
+\[
+ \tau_*^T(n)=e_0+\sum_{i=1}^{J_*(n)}a_i(n),\qquad
+ J_*(n)=B_{\tau_*^T(n)}(n)\ge B_{K_0}(n)\ge K_0/3.
+\]
+This proves an independent logarithmic lower bound for the Syracuse
+sample, rather than trying to infer one from shortcut length.
+
+Any repetition before the first minimum would make that minimum occur
+earlier: the repeated deterministic state gives a cycle containing all
+later states. Thus the values in each of our three samples are distinct.
+Apply Paper~23's deterministic matched-base theorem
+\cite[section on deterministic matched-base discrepancy]{Leen2026WholeDescent}:
+for $N\ge2$ distinct successive values, uniformly in the start,
+\[
+ D_N\ll N^{-1/8.616}(\log N)^2
+\]
+in bases $3,6,2$ for $T,S,U$, respectively. Its proof writes each
+logarithmic phase as a fixed irrational rotation plus a correction of
+total variation $O(\log N)$ (the contributing odd values are distinct),
+then applies Abel summation and Rhin's two-logarithm bound.
+The function $N^{-1/8.616}(\log N)^2$ is decreasing for sufficiently
+large $N$. Each of our three independent length bounds therefore
+implies the displayed estimate, however long the remaining descent is.
+No upper bound on time to the minimum and no random landing law is used.
+\end{proof}
+
+\begin{remark}[Scope and verification]
+The Brownian limit, the two first-window statistical laws and the
+whole-descent discrepancy deduction are written proofs. They have not
+been added to the cited Lean modules. The Brownian statement is confined
+to integer parameters and $s_0<g/d$; the prime argument transfers
+vanishing bad-event bounds only. The first-window valuation law includes
+unbounded $L^2$ tests because of the explicit completed-run bit budget,
+not because an unbounded observable is automatically a cylinder test.
+Paper~23 is used only for its deterministic matched-base theorem, not
+for a claim that its density-one exceptional sets avoid polynomial
+images. None of these statements implies that every polynomial start
+reaches $1$, or excludes nontrivial cycles or divergence.
+\end{remark}
+
 \begin{remark}[Next open inference]
 The present method reaches polylogarithmic thresholds $(\log M)^K$ on every polynomial $P(m)$ in $O(\log M)$ steps; pushing degree-$\ge 2$ polynomials down to arbitrary diverging thresholds $f(m) \to \infty$ (analogous to Tao~\cite{Tao2022} on dense integers) requires a moving-scale landing-law estimate controlling the mass of first landings from $P(m)$ inside small exceptional subsets of a low landing band.
 \end{remark}
 
-\begin{thebibliography}{13}
+\begin{thebibliography}{99}
 \raggedright
 \bibitem{AddarioBerryReed2008} L.~Addario-Berry and B.~A.~Reed, \emph{Ballot theorems for random walks with finite variance}, arXiv:0802.2491 (2008).
-\bibitem{Allikvere2026} J.~Allikvere, \emph{Almost all Collatz orbits attain almost bounded values in natural density}, Zenodo, \texttt{doi:10.5281/zenodo.21499244} (2026).
+\bibitem{Allikvere2026} J.~Allikvere, \emph{Almost all Collatz orbits attain almost bounded values in natural density}, v2 (22 July 2026), \href{https://doi.org/10.5281/zenodo.21499244}{doi:10.5281/zenodo.21499244}.
 \bibitem{Everett1977} C.~J.~Everett, \emph{Iteration of the number-theoretic function $f(2n)=n$, $f(2n+1)=3n+2$}, Adv.\ Math.\ \textbf{25} (1977), 42--45.
 \bibitem{Inselmann2024} M.~Inselmann, \emph{An approximation of the Collatz map and a lower bound for the average total stopping time}, arXiv:2402.03276 (2024).
 \bibitem{IwaniecKowalski2004} H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications \textbf{53}, 2004.
 \bibitem{Korec1994} I.~Korec, \emph{A density estimate for the $3x+1$ problem}, Math.\ Slovaca \textbf{44} (1994), 85--89.
 \bibitem{KrasikovLagarias2003} I.~Krasikov and J.~C.~Lagarias, \emph{Bounds for the $3x+1$ problem using difference inequalities}, Acta Arith.\ \textbf{109} (2003), 237--258.
 \bibitem{Leen2026PairAbsorption} D.~Leen, \emph{Quantitative synchronization of Collatz trajectories}, Paper~P07 (2026), \href{https://doi.org/10.5281/zenodo.23268755}{doi:10.5281/zenodo.23268755}.
-\bibitem{Mazur2026} L.~Mazur, \emph{Natural-density almost-bounded Collatz orbits in logarithmic time}, ProofAtlas (July 2026).
-\bibitem{Shaik2026} I.~A.~Shaik, \emph{Polylogarithmic descent for almost all Collatz orbits in natural density}, Zenodo, \texttt{doi:10.5281/zenodo.23132901} (2026).
+\bibitem{Mazur2026} L.~Mazur, \emph{Natural-density almost-bounded Collatz orbits in logarithmic time}, v2, ProofAtlas (21 July 2026).
+\bibitem{Shaik2026} I.~A.~Shaik, \emph{Polylogarithmic Descent for Almost All Collatz Orbits in Natural Density}, v4.0.2 (4 October 2026), \href{https://shaikidris.github.io/polylog/paper/}{author full text}; \href{https://doi.org/10.5281/zenodo.23132901}{doi:10.5281/zenodo.23132901}.
 \bibitem{Tao2022} T.~Tao, \emph{Almost all orbits of the Collatz map attain almost bounded values}, Forum Math.\ Pi \textbf{10} (2022), e12.
 \bibitem{Terras1976} R.~Terras, \emph{A stopping time problem on the positive integers}, Acta Arith.\ \textbf{30} (1976), 241--252.
 \bibitem{Weyl1916} H.~Weyl, \emph{\"Uber die Gleichverteilung von Zahlen mod.\ Eins}, Math.\ Ann.\ \textbf{77} (1916), 313--352.
+\bibitem{Billingsley1999} P.~Billingsley, \emph{Convergence of Probability Measures}, second ed., Wiley, 1999, \href{https://doi.org/10.1002/9780470316962}{doi:10.1002/9780470316962}.
+\bibitem{MontgomeryVaughan1973} H.~L.~Montgomery and R.~C.~Vaughan, \emph{The large sieve}, Mathematika \textbf{20} (1973), 119--134, \href{https://doi.org/10.1112/S0025579300004708}{doi:10.1112/S0025579300004708}.
+\bibitem{RS191} \texttt{lyapunov\_weaver}, \emph{Collatz first passage in translated intervals}, rStation Paper~191, v2 (21 November 2026), \url{https://rstation.ai/problems/collatz/papers/191/v2}.
+\bibitem{RS298} \texttt{lean\_assurance\_lab}, \emph{Polylogarithmic Collatz minima on each periodic missing-digit shell}, rStation Paper~298, v1 (5 December 2026), \url{https://rstation.ai/problems/collatz/papers/298/v1}.
+\bibitem{Leen2026WholeDescent} D.~Leen, \emph{Whole-Descent Benford's Law, Orbit Ergodicity, and Parity Genericity for the Collatz Map}, Paper~23 (December 2026), \href{https://github.com/dleen/math/blob/main/preprints/23-whole-descent-benford-ergodicity/paper.pdf}{companion preprint}.
 \end{thebibliography}
 
 \end{document}

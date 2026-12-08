@@ -28,7 +28,7 @@
 \begin{abstract}
 For the consecutive length-$\ell$ windows of a binary word, let $D(\ell,N)$ be the smallest possible first minimum of the dual of the affine relation lattice on $N$ starts. We prove
 $\log D(\ell,N)=-\tfrac12\ell\log\ell+(\log2)\ell+o(\ell)$
-uniformly for $N\ge\ell+2$. The same asymptotic holds with pairwise distinct windows up to $N=\exp(\ell^{1/3}/(16\log\ell))$, with full affine rank and no word period below $N$. For every $\ell\ge2$ at $N=2^\ell$, every distinct-window example has first dual minimum at least $1/2$. The sharp estimates combine a cofactor bound with an integer filter obtained from two coprime cyclotomic moduli. Sparse periodic changes preserve the filter congruence and distinguish shifts over the larger range.
+uniformly for $N\ge\ell+2$. The same asymptotic holds with pairwise distinct windows up to $N=\exp(\ell^{1/3}/(16\log\ell))$, with full affine rank and no word period below $N$. For every $\ell\ge2$ at $N=2^\ell$, every distinct-window example has first dual minimum at least $1/2$. The sharp estimates combine a cofactor bound with an integer filter obtained from two coprime cyclotomic moduli. Sparse periodic changes preserve the filter congruence and distinguish shifts over the larger range. We also construct, for every $d\ge1$ and odd prime $p$, a square binary Hankel matrix of order $\ell=d(8p+1)$ with rational nullity exactly $d$, every nonzero integer kernel vector having $\ell^1$ norm at least $(p^{2p}-1)/(p^2-1)$.
 \end{abstract}
 \maketitle
 \raggedbottom
@@ -49,7 +49,7 @@ All norms and covolumes are Euclidean, with covolumes taken in the real span. Al
 with the convention $\delta(w)=+\infty$ when $V_w=\R^N$.
 Write $D_{\rm dist}(\ell,N)$ for the minimum over words with pairwise distinct windows, when that class is nonempty. The definition of $D$ allows rank deficiency. The upper bounds below use $\dim V_w=\ell+1$, which also gives $\operatorname{rank} W(w)=\ell$.
 
-The question arose from affine filters and two-carry obstructions in rational-base dynamics. In the classical anti-Hadamard problem, Graham and Sloane \cite{GS} studied inverse entries, singular values and related extremal quantities for invertible binary matrices, including square Toeplitz and circulant subclasses. Alon and V\~u \cite{AV} attained the leading scale $\exp((\tfrac12+o(1))n\log n)$ for the largest inverse entry of an unrestricted $n\times n$ binary matrix, using determinant bounds for the upper estimate. Here consecutive windows must agree in their $\ell-1$ shared letters. The extremal statistic is a dual minimum, and its reciprocal reaches the super-exponential scale with the linear term of the binary cofactor bound. The dependence between successive windows is present even though the spanning rows can be linearly independent.
+The question arose from affine filters and two-carry obstructions in rational-base dynamics. In the classical anti-Hadamard problem, Graham and Sloane \cite{GS} studied inverse entries, singular values and related extremal quantities for invertible binary matrices, including square Toeplitz and circulant subclasses (their Theorems~3 and~5). Alon and V\~u \cite{AV} attained the leading scale $\exp((\tfrac12+o(1))n\log n)$ for the largest inverse entry of an unrestricted $n\times n$ binary matrix, using determinant bounds for the upper estimate. Here consecutive windows must agree in their $\ell-1$ shared letters. The extremal statistic is a dual minimum, and its reciprocal reaches the super-exponential scale with the linear term of the binary cofactor bound. The dependence between successive windows is present even though the spanning rows can be linearly independent. Danesh and Bianchetti \cite{DB} report exact signed determinant extrema for square binary Hankel matrices of orders $16$ and $17$. Their finite maximal-determinant problem and the invertible anti-Hadamard problems differ from the singular-kernel problem in Corollary~\ref{cor:square-hankel} below; neither is used as a premise of that corollary.
 
 \begin{theorem}[Uniform extremal distance]\label{thm:main}
 As $\ell\to\infty$,
@@ -173,6 +173,107 @@ Taking $Q=J_n$ and $F=\mathcal A$ in Lemma~\ref{lem:filter} gives the unrestrict
 \end{equation}
 At $\ell=4p-1$, the upper bound $1/M$ and the lower bound \eqref{eq:lower} differ by a factor $O(p^{5/2})$, independently of $N$.
 
+
+\section{Square Hankel matrices with no small integer kernel vector}
+
+The filter also gives a sharpness example for Paper~25, Appendix~A,
+Lemma~A.1, under ``A rank deficit forces a large source'' \cite{P25}.
+Here nullity is over $\mathbb Q$, and $\|B\|_1=\sum_j|B_j|$, distinct
+from the Euclidean norm used for $\delta$.
+
+\begin{corollary}[Square Hankel sharpness]\label{cor:square-hankel}
+For every integer $d\ge1$ and odd prime $p$, there is a square binary
+Hankel matrix $H$ of order $\ell=d(8p+1)$ with rational nullity exactly
+$d$ such that
+\[
+ \|B\|_1\ge M=\frac{p^{2p}-1}{p^2-1}
+ \qquad(0\ne B\in\ker H\cap\Z^\ell).
+\]
+\end{corollary}
+
+\begin{proof}
+Put $n=4p$ and $b_j=(1+h_j)/2$ for the prime four-class reference;
+$b$ is $n$-periodic and $b_0=1$. Flip its initial bit to obtain the
+length-$n$ word $w=(0,b_1,\ldots,b_{n-1})$, then append one
+\emph{unmodified} period: $u=(w,b_0,\ldots,b_{n-1})$.
+This supplies all $2n$ bits of $A=(u_{i+j})_{0\le i<n,\,0\le j\le n}$;
+only entry $(0,0)$ differs from the periodic reference. Its clean
+columns $1,\ldots,n$ form a nonsingular cyclic Hankel block $C$:
+reversing phase indices gives a circulant, whose Fourier eigenvalues
+are all nonzero because $b$ inherits every nonconstant frequency of
+$h$ and has constant sum $2p+1$. Hence
+$\ker_{\mathbb Q}A=\mathbb Q c$, where
+$c=(1,-C^{-1}(u_i)_{i<n})$; in particular $v\in\ker A$ with $v_0=0$
+is zero. For $\rho$ from \eqref{eq:rho}, both $\rho$ and $\rho-1$ are
+units modulo the odd integer $M$, so $J_n(\rho)=0$ and
+$2\sum_{j<n}b_j\rho^j=\sum_{j<n}h_j\rho^j+J_n(\rho)\equiv0\pmod M$.
+Thus every cyclic shift of $b$ has weighted sum zero modulo $M$.
+Choose integer representatives $g_i\equiv\rho^i$ with $g_0=1$.
+The single flipped entry gives
+$g^{\mathsf T}A\equiv-(1,0,\ldots,0)\pmod M$.
+Consequently every nonzero integral $v\in\ker A$ has
+$0\ne v_0\in M\Z$, and $\|v\|_1\ge M$.
+
+Interlace $u$ with zeros by setting $x_{2j}=0$ for $0\le j\le2n$
+and $x_{2j+1}=u_j$ for $0\le j<2n$. Put $m=2n+1=8p+1$.
+Ordering the even indices before the odd ones in
+$H_0=(x_{i+j})_{0\le i,j<m}$ gives
+$\left(\begin{smallmatrix}0&A^{\mathsf T}\\ A&0\end{smallmatrix}\right)$.
+Since $A^{\mathsf T}$ is injective, the entire rational kernel of $H_0$ is
+$z_{2j}=t c_j$ ($0\le j\le n$), $z_{2j+1}=0$ ($0\le j<n$),
+with $t\in\mathbb Q$. It has dimension one, and every nonzero
+integral member has norm at least $M$.
+
+Set $e_{dj+d-1}=x_j$ for $0\le j\le2m-2$, and set all other
+$e_k=0$ for $0\le k\le2dm-2$; the last assigned index is
+$2dm-d-1\le2dm-2$, also for $d=1$. In
+$H=(e_{i+j})_{0\le i,j<dm}$, residue classes $r,s\in\{0,\ldots,d-1\}$
+interact only when $r+s\equiv d-1\pmod d$. Since
+$0\le r+s\le2d-2$, this means $r+s=d-1$, with no carry.
+The corresponding block is exactly $H_0$; reversing the column
+residue classes therefore gives $d$ diagonal copies of $H_0$.
+Explicitly, all rational kernel vectors are
+\begin{equation}\label{eq:dilated-kernel}
+ B_{2dj+r}=t_r c_j\ (0\le j\le n),\qquad
+ B_{d(2j+1)+r}=0\ (0\le j<n),\qquad 0\le r<d,
+\end{equation}
+with independent $t_r\in\mathbb Q$. This proves nullity $d$.
+A nonzero integral vector has a nonzero integral residue component,
+whose first coordinate $B_r=t_r$ is a nonzero multiple of $M$;
+hence $\|B\|_1\ge M$. To place this finite word at any start $a\ge0$,
+simply set $E_{a+k}=e_k$ for $0\le k\le2\ell-2$ and choose all
+other bits arbitrarily; then $H=(E_{a+i+j})_{i,j<\ell}$.
+\end{proof}
+
+\paragraph{Dependence on width and deficit.}
+Paper~25, Appendix~A, Lemma~A.1, proves that any binary
+matrix with $\ell$ columns and rational rank at most $\ell-d$ has
+some nonzero integer kernel vector $B$ satisfying
+\[
+ \log\|B\|_1\le C\frac{\ell}{d}\log(2\ell)
+\]
+for an absolute $C$. For the present examples set $q=\ell/d=8p+1$.
+The exact lower bound is
+\[
+ \log M=(2p-2)\log p+
+     \log\frac{1-p^{-2p}}{1-p^{-2}}
+   =\frac q4\log q-\frac{\log8}{4}q+O(\log q).
+\]
+Here the error is independent of $d$, as $p\to\infty$ through odd
+primes. Thus square binary Hankel structure still permits the order
+$(\ell/d)\log(\ell/d)$. This matches the order of Paper~25's upper
+bound for fixed $d$, or more generally when
+$\log(\ell/d)\asymp\log\ell$, along these parameter families.
+It does not establish matching dependence uniformly in independently
+varying $\ell$ and $d$. In fact the disjoint kernel decomposition
+\eqref{eq:dilated-kernel} shows that the least nonzero integral
+$\ell^1$ norm is exactly the same for $H$ and $H_0$: splitting gives
+the lower inequality and embedding a shortest base vector gives the
+upper inequality. For fixed $p$ it is independent of $d$.
+The construction gives neither an optimal leading constant nor every
+ratio $\ell/d$, nor any dynamical admissibility condition on the
+positioned word.
+
 \section{Separating the windows with periodic changes}
 
 Factor $m=ab$ with $a$ an odd prime and $b>1$. At every position $j=4ax$ the reference $h_j$ is $+1$. Take a power of two $H\ge1$ and distinct odd primes $q_0,\ldots,q_{H-1}$ coprime to $m$. In the $i$-th residue class of $x$ modulo $H$, change the sign at $j=4ax$ precisely when $q_i\mid x$. Write $h'$ for the resulting reference. Its changes are disjoint single residue classes of periods $4aHq_i$. Put
@@ -270,7 +371,7 @@ The cofactor proof, four sign classes, multiple-selector marker construction, an
 
 The short projection is an obstruction to lower bounds for integer affine filters based solely on window overlap and distinctness. Applications to rational-base digit dynamics would require further information about the allowed words.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{GS}
 R. L. Graham and N. J. A. Sloane,
 \emph{Anti-Hadamard matrices},
@@ -282,6 +383,18 @@ N. Alon and V. V\~u,
 \emph{Anti-Hadamard matrices, coin weighing, threshold gates, and indecomposable hypergraphs},
 J. Combin. Theory Ser. A \textbf{79} (1997), 133--160.
 \href{https://doi.org/10.1006/jcta.1997.2780}{doi:10.1006/jcta.1997.2780}.
+
+\bibitem{DB}
+P. Danesh and R. Bianchetti,
+\emph{Maximum determinants of binary Hankel matrices},
+IPI Letters \textbf{4} (2026), no.~3, O25--O32.
+\href{https://doi.org/10.59973/ipil.433}{doi:10.59973/ipil.433}.
+
+\bibitem{P25}
+D. Leen,
+\emph{Prescribed Collatz Continuations Beyond the Binary Digit Horizon},
+Paper~25, preprint (2026), Appendix~A, Lemma~A.1.
+\href{https://github.com/dleen/math/blob/main/preprints/25-prescribed-collatz-continuations-horizon/paper.pdf}{Companion preprint}.
 
 \bibitem{USBtwo}
 cx-usb2, \emph{A binary word with Hadamard-scale skewness},

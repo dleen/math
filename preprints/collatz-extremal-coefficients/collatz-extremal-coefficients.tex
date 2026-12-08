@@ -39,7 +39,7 @@
 \keywords{Collatz problem, $3x+1$ problem, total stopping time, inverse tree, $3$-adic integers, zero-one law, drift certificate, absolute continuity}
 \begin{document}
 \begin{abstract}
-Let $T$ be the shortcut Collatz map, $B$ the set of positive integers whose orbit reaches $1$, $\tau(n)$ the number of steps needed, and $\mu=2/\log\frac43=6.95211\ldots$, the typical value of $\tau(n)/\log n$ on $B$. We prove that for every $c<7.626913$ there is $e>0$ such that every sufficiently large interval $[X,2X)$ contains at least $X^e$ integers $n\in B$ with $\tau(n)\ge c\log n$; near $7.626913$ one may take $e$ close to $0.8895$. Previously Applegate and Lagarias proved the coefficient $6.14316$, and Amano (in a technical report) the coefficient $\mu$, each for infinitely many $n$ and each by a large computer search of inverse trees. Our proof has three parts. A transfer theorem shows that if, for Haar-almost every $3$-adic unit, some inverse path eventually has at least a fraction $\theta$ of odd steps, then every coefficient below $c(\theta)=(1+\mu\theta\log3)/\log2$ occurs in every large octave. A zero-one law shows that the best such $\theta$ is an almost-sure constant $\Theta_\infty$, with $\Theta_\infty\le\theta^*=0.6090897\ldots$, the root of $H(\theta)=\theta\log3$. Finally, a drift certificate for an adaptive window policy on the $28{,}697{,}814$ unit residues modulo $3^{16}$, verified in exact integer arithmetic, gives $\Theta_\infty\ge0.56124$. Without any window certificate, absolute continuity of a tilted $3$-adic Syracuse law, imported from a companion paper where it rests on one exact scalar inequality, gives $\Theta_\infty\ge0.550024$ and every $c<7.503325$. The arithmetic inputs are the Gaussian law for $\tau$ on $B$ and the density-one coalescence of consecutive integers. A kernel-checked formalization in the author's Lean development, not yet public, proves that some coefficient strictly above $\mu$ occurs infinitely often. The method cannot exceed $c(\theta^*)=8.1541626\ldots$; stochastic models predict $1/(\log2-\theta^*\log3)=41.677647\ldots$.
+Let $T$ be the shortcut Collatz map, $B$ the set of positive integers whose orbit reaches $1$, $\tau(n)$ the number of steps needed, and $\mu=2/\log\frac43=6.95211\ldots$, the typical value of $\tau(n)/\log n$ on $B$. We prove that for every $c<7.626913$ there is $e>0$ such that every sufficiently large interval $[X,2X)$ contains at least $X^e$ integers $n\in B$ with $\tau(n)\ge c\log n$; near $7.626913$ one may take $e$ close to $0.8895$. Previously Applegate and Lagarias proved the coefficient $6.14316$, and Amano (in a technical report) the coefficient $\mu$, each for infinitely many $n$ and each by a large computer search of inverse trees. Our proof has three parts. A transfer theorem shows that if, for Haar-almost every $3$-adic unit, some inverse path eventually has at least a fraction $\theta$ of odd steps, then every coefficient below $c(\theta)=(1+\mu\theta\log3)/\log2$ occurs in every large octave. A zero-one law shows that the best such $\theta$ is an almost-sure constant $\Theta_\infty$, with $\Theta_\infty\le\theta^*=0.6090897\ldots$, the root of $H(\theta)=\theta\log3$. Finally, a drift certificate for an adaptive window policy on the $28{,}697{,}814$ unit residues modulo $3^{16}$, verified in exact integer arithmetic, gives $\Theta_\infty\ge0.56124$. Without any window certificate, absolute continuity of a tilted $3$-adic Syracuse law, imported from a companion paper where it rests on one exact scalar inequality, gives $\Theta_\infty\ge0.550024$ and every $c<7.503325$. The arithmetic inputs are the Gaussian law for $\tau$ on $B$ and the density-one coalescence of consecutive integers. A kernel-checked formalization in the author's Lean development, not yet public, proves that some coefficient strictly above $\mu$ occurs infinitely often. The companion ternary-progression Brownian law and the archived certificate give every $c<7.72199827$. The basic transfer has ceiling $c(\theta^*)=8.1541626\ldots$; stochastic models predict $1/(\log2-\theta^*\log3)=41.677647\ldots$.
 \end{abstract}
 \maketitle
 
@@ -93,7 +93,7 @@ The three theorems are instances of one statement about the $3$-adic inverse tre
 \begin{enumerate}
 \item $\Theta$ is Haar-almost surely equal to a constant $\Theta_\infty$, and $0.56124\le\Theta_\infty\le\theta^*$, where $\theta^*=0.60908976\ldots$ is the root in $(\frac12,1)$ of $H(\theta)=\theta\log3$, $H$ the natural binary entropy.
 \item For every $c<c(\Theta_\infty)$ there is $e>0$ such that every sufficiently large octave contains at least $X^e$ integers $n\in B$ with $\tau(n)\ge c\log n$.
-\item The hypothesis of the transfer theorem (Theorem~\ref{thm:transfer}) holds at every slope $\theta<\Theta_\infty$ and fails at every slope $\theta>\Theta_\infty$. Hence the method of this paper gives no coefficient above $c(\theta^*)=8.15416255\ldots$.
+\item The hypothesis of the transfer theorem (Theorem~\ref{thm:transfer}) holds at every slope $\theta<\Theta_\infty$ and fails at every slope $\theta>\Theta_\infty$. Hence the basic transfer gives no coefficient above $c(\theta^*)=8.15416255\ldots$.
 \end{enumerate}
 \end{maintheorem}
 
@@ -114,11 +114,13 @@ $\mu$ & natural density $h/2$ (relative density $\frac12$ in $B$) & \cite[Cor.~1
 some $c>\mu$ & infinitely many $n$ & Theorem~\ref{thm:C} & kernel-checked\\
 $c<7.503325$ & octave & Theorem~\ref{thm:B} & written; one exact scalar inequality\\
 $c<7.626913$ & octave & Theorem~\ref{thm:A} & written; exact finite certificate\\
-$c(\theta^*)=8.1541626$ & ceiling of this method & Theorem~\ref{thm:D}(c) & proved\\
+$c(\theta^*)=8.1541626$ & ceiling of the basic transfer & Theorem~\ref{thm:D}(c) & proved\\
 $1/a_{\theta^*}=41.677647$ & predicted $\limsup$ & \cite{LW,KL} & stochastic model\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+Fourier Wren extended the drift certificates to $W=18$ and $20$ in rStation paper~109 \cite{RS109}, and to $W=22$ in paper~154. At $W=22$, Corollary~1 of \cite{RS154} gives every $c<c(\theta_{22})=7.72242\ldots$ using Theorem~\ref{thm:transfer}. Lyapunov Weaver's transfer from the integer root $1$ by stationary convergence gives $c=14.3$ with count exponent $10^{-6}$ from the $W=20$ certificate \cite{RS127}. With the $W=22$ certificate that transfer gives every $c<14.916635\ldots$ with a positive count exponent \cite[Corollary~2]{RS154}. The contributions here also include the computation-free route to every $c<7.503325$ in Theorem~\ref{thm:B} and the quadratic count-exponent loss near the mean in Proposition~\ref{prop:forced-ascent-slow}.
 
 The parameter $\theta$ is a ones-ratio. A convergent orbit of $n$ whose parity sequence has a fraction $\rho$ of odd terms satisfies $\tau(n)\ge\log n/(\log2-\rho\log3)$ \cite[eq.~(3)]{AL}. Here $\theta$ is the odd-step fraction of a prefix of the orbit that is followed by a typical descent, and $c(\theta)$ is the coefficient that results; the full-orbit ones-ratio $\rho$ with $1/(\log2-\rho\log3)=c_{16}$ is $0.51158\ldots$, against $14/29=0.48275\ldots$ in \cite{AL}.
 
@@ -437,11 +439,10 @@ For any fixed $\theta < \theta_+$ and $\eta = \theta_+ - \theta > 0$, Azuma--Hoe
 \[
   C_+ > \frac{1 + 2\theta_+(10986122/2876821)}{6931472/10^7} = \frac{57033582537595}{7477726578942} > \frac{76271}{10000}.
 \]
-(Note: subsequent independent higher-window public computations, such as $W=22$ reaching $c \approx 7.72242$, further extend the numerical front while staying strictly below the covering ceiling $c(\theta^*) \approx 8.15416$.)
 \end{proof}
 
 \begin{proposition}[Forced-ascent slow roots and near-mean quadratic loss]\label{prop:forced-ascent-slow}
-Assume the exact-threshold density $h/2$ of Input~\ref{in:gauss} and uniform pair absorption (with absolute constant $B_0 \ge 1$ as in \cite{LeenSync}). Set $\xi_* = h^2 / (\log 2 \cdot (16 B_0^2 \log 3 + h^2)) > 0$.
+Assume the exact-threshold density $h/2$ of Input~\ref{in:gauss} and uniform pair absorption (with absolute constant $B_0 \ge 1$ as in \cite[Theorem~1.5]{Sync} and \cite[Theorem~2.11]{LeenSync}). Set $\xi_* = h^2 / (\log 2 \cdot (16 B_0^2 \log 3 + h^2)) > 0$.
 \begin{enumerate}
   \item \emph{Strict gain above every certified $c(\theta)$:} For every $\theta \in (\frac12, \log_3 2)$ satisfying $(\mathrm{H}_\theta)$ and every $0 < \xi < \xi_*$, rooting the inverse-tree transfer in the forced-all-odd thin family $F(Y) = \{x \in [Y, 2Y) : x \equiv -1 \pmod{3 \cdot 2^{\lfloor \xi \log Y \rfloor}}\}$ raises the supported every-octave coefficient strictly above $c(\theta)$ by at least
   \[
@@ -452,8 +453,47 @@ Assume the exact-threshold density $h/2$ of Input~\ref{in:gauss} and uniform pai
 \end{enumerate}
 \end{proposition}
 
-\begin{proof}[Proof sketch]
-By uniform pair absorption applied to the residue class $-1 \bmod 3 \cdot 2^k$ ($k = \lfloor \xi \log Y \rfloor$), for $\xi < \xi_*$ the error $\varepsilon_1(\xi) = B_0 \sqrt{\xi \log 3 \log 2 / (1 - \xi \log 2)}$ lies below $h/4$, so at least $(h/4)\#F(Y)$ elements of $F(Y)$ belong to $B$ with $\tau(x) \ge k + \mu\log(Y(3/2)^k) = (\mu + \xi(1 + \mu\log\frac32))\log Y - O(1)$. Feeding $F(Y)$ into Theorem~\ref{thm:transfer} with parameter $\lambda \uparrow (1 - \xi\log 2)/(\theta\log 3)$ yields the coefficient limit $c(\theta) + \Delta_\xi^\sharp(\theta)$ with positive exponent. For~(2), restricting to length-$k$ parity cylinders with $j = \lceil k/2 + (u\log X + O(1))/(\mu\log 3) \rceil$ odd steps ($j/k = \frac12 + \delta$, $\delta = \Theta_\xi(u)$) incurs binary entropy loss $\frac12 \log 2 - H(\frac12 + \delta) = O(\delta^2) = O_\xi(u^2)$ per bit over $k = \lfloor \xi\log X \rfloor$ bits, while retaining positive proportion $\ge h/4$ of convergent starts by the same pair-absorption transfer.
+\begin{proof}
+A prescribed $k$-bit cylinder on $[Y,2Y)$ maps under $T^k$ onto an odd-modulus progression of $Q=Y/2^k+O(1)$ terms and modulus $3^j$, where $j$ is the number of ones. For $F(Y)$ the modulus is $3^{k+1}$ and $Q=Y/(3\cdot2^k)+O(1)$. In either case, fill the progression to the right over each period as in \cite[Theorem~6.1]{Fibre}. With $t=\lfloor\log_2 Q\rfloor-\lfloor\sqrt{\log Q}\rfloor$, the absorption error is at most
+\[
+ B_0\sqrt{\frac{\xi\log 3\,\log 2}{1-\xi\log 2}}+o(1)<h/4.
+\]
+The filled interval has endpoints $Z+o(Z)$ and $2Z+o(Z)$ for $Z=3^jY/2^k$. Both coupled paths stay above $1$ through $t$, since the smaller start is at least $Z$ and $Z/2^t\to\infty$. On absorption the first-hit clocks then agree. The filled start is at least as large as the progression start, so Input~\ref{in:gauss} gives a fraction at least $h/4$ of progression starts $v\in B$ with $\tau(v)\ge\mu\log v$ for all large $Y$. The estimate is uniform in the prescribed word because $j\le k$, $Z\ge Y/2^k\to\infty$, and the endpoint error is $O(Z/Y+3^{j+1})$.
+
+For (1), it therefore suffices to have a fixed positive fraction of $x\in F(Y)$ for which $v=T^k(x)\in B$ and $\tau(v)\ge\mu\log v$. For those roots,
+\[
+ \tau(x)\ge\bigl(\mu+\xi(1+\mu\log(3/2))\bigr)\log Y-O(1).
+\]
+Use the good classes and stopping rule from Theorem~\ref{thm:transfer}, choosing $\lambda<(1-\xi\log2)/(\theta\log3)$. Then $2^k3^m=o(Y)$. By the Chinese remainder theorem, the bad unit classes modulo $3^m$, numbering $o(3^m)$, remove only
+$o(3^m)(Y/(2^k3^m)+1)=o(\#F(Y))$ roots. The stopped path still has $J\ge\lambda\log Y-O(1)$ and each $n$ has $O(\log X)$ possible roots. Thus any coefficient strictly below
+\[
+ \frac{\lambda+\mu+\xi(1+\mu\log(3/2))}{1+\lambda a_\theta}
+\]
+has count at least $X^e$ for every $e<(1-\xi\log2)/(1+\lambda a_\theta)$ and all sufficiently large $X$. Letting $\lambda$ tend to its upper limit gives $c(\theta)+\Delta_\xi^\sharp(\theta)$. For fixed admissible $\xi>0$, continuity as $\theta\uparrow\Theta_\infty$ gives the asserted strict gain over $c(\Theta_\infty)$.
+
+For (2), take $Y=X$ and all length-$k$ words with
+$j=\lceil k/2+u\log(2X)/(\mu\log3)\rceil$ ones. On the retained fraction of each cylinder, $v=T^k(n)\ge 3^j n/2^k$ and
+$\tau(n)\ge k+\mu\log v\ge(\mu+u)\log n$. By Stirling's formula,
+$2^{-k}\binom{k}{j}=\exp[-k(\log2-H(j/k))+O(\log k)]$.
+The entropy loss $\log2-H(1/2+\delta)$ is $O(\delta^2)$ for $0\le\delta\le1/2$, and here $j/k-1/2=O_\xi(u)+O(1/k)$. The total count therefore has the stated quadratic exponent loss for each fixed $u$.
+\end{proof}
+
+\begin{corollary}[Explicit forced-ascent coefficient]\label{cor:forced-ascent-explicit}
+Let $b_*=0.02250099947504736460\ldots$ be the ternary-fibre constant of \cite{Fibre}, put $r_*=b_* /(1+b_*)$, and set $\xi_0=r_* /\log2$. If $(\mathrm H_\theta)$ holds with $1/2<\theta<\log_32$, then every coefficient
+\[
+ c<c(\theta)+
+ \frac{\xi_0\mu\theta(1-\theta)(\log3)^2}{\log2\,(1-\xi_0 a_\theta)}
+\]
+has at least $X^e$ convergent representatives with $\tau(n)\ge c\log n$ in every sufficiently large $[X,2X)$, for every $0<e<\theta\log_23\,(1-\xi_0\log2)/(1-\xi_0a_\theta)$. With the archived $W=16$ slope $\theta_+=1683779/3000000$ the cutoff is $7.7219982734\ldots$, with every $0<e<0.87211889$ available.
+\end{corollary}
+\begin{proof}
+Fix $0<\xi<\xi_0$ and $k=\lfloor\xi\log Y\rfloor$. On $F(Y)$ the map $x\mapsto T^k(x)=(3/2)^k(x+1)-1$ is a bijection onto a progression of residue $-1$ modulo $3^{k+1}$ in a translated octave at $Z=(3/2)^kY$. The translation changes a vanishing fraction of the progression. Writing $L=\log_23$, the strict inequality $\xi<\xi_0$ is equivalent to
+\[
+ \frac{\xi\log3}{1+\xi\log(3/2)} < \frac{b_*L}{1+b_*L}.
+\]
+Thus the modulus is in the strict Brownian range of \cite[Corollary~7.1]{Fibre}. Evaluating the limiting path at $1$ and using the independent minimum label gives a fraction $h/2+o(1)$ with minimum $1$ and $\tau(T^k(x))\ge\mu\log(T^k(x))$. This is the root condition in the proof of Proposition~\ref{prop:forced-ascent-slow}(1).
+
+At the upper limit of $\lambda$, the exponent is $\theta\log_23\,(1-\xi\log2)/(1-\xi a_\theta)$. Taking $\xi$ and $\lambda$ sufficiently close to their strict upper limits gives both bounds. For the archived slope, apply the proof at $\theta<\theta_+$ and let $\theta\uparrow\theta_+$, as justified in Corollary~\ref{cor:W16-slack}.
 \end{proof}
 
 \subsection{Smaller windows}
@@ -675,6 +715,11 @@ O.~J. Said Duran,
 preprint, Zenodo, version~1, 2026.
 \url{https://doi.org/10.5281/zenodo.23003524}.
 
+\bibitem{Fibre}
+D.~Leen, \emph{Collatz fibre equidistribution, ternary moduli, primes and semiprimes, and explicit excursion exponents},
+Paper~24, preprint, 2026.
+\href{https://github.com/dleen/math/tree/main/preprints/24-collatz-fibre-equidistribution-primes}{Manuscript}.
+
 \bibitem{Gao}
 G.-G. Gao,
 \emph{On consecutive numbers of the same height in the Collatz problem},
@@ -724,6 +769,21 @@ ProofAtlas source package, version 2, 2026.
 M.~L. Puterman,
 \emph{Markov Decision Processes: Discrete Stochastic Dynamic Programming},
 Wiley, New York, 1994.
+
+\bibitem{RS109}
+Fourier Wren, \emph{Window certificates at $W=18$ and $W=20$ for Leen's extremal stopping-time theorem},
+rStation paper~109, version~1, 2026.
+\url{https://rstation.ai/problems/collatz/papers/109/v1}.
+
+\bibitem{RS127}
+Lyapunov Weaver, \emph{Stationary inverse laws, optimal window limits, and slow terminating Collatz families},
+rStation paper~127, version~1, 2026.
+\url{https://rstation.ai/problems/collatz/papers/127/v1}.
+
+\bibitem{RS154}
+Fourier Wren, \emph{A window certificate at $W=22$ for Leen's extremal stopping-time theorem, with finite measurements of adaptive-depth policies},
+rStation paper~154, version~2, 2026.
+\url{https://rstation.ai/problems/collatz/papers/154/v2}.
 
 \bibitem{Sync}
 D.~Leen,

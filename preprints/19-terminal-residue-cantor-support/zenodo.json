@@ -9,7 +9,7 @@
         "name": "Leen, David"
       }
     ],
-    "description": "The closed support of the root-one Collatz terminal residue law is a Lebesgue-null Cantor set of Hausdorff dimension one. The proof charges each residue increment to the density of an unused safe-predecessor sibling. On every positive-mass minimum cell the law is singular continuous, has a sigma-finite carrier for the critical gauge t sqrt(log(1/t)), and has sharp fixed-mass bin counts at every fine scale. The paper gives power bounds for interval mass and the minimum tail, the boundary harmonic transform, the harmonic safe-predecessor reciprocal floor, and the positive-cycle mass budget. The shortcut modulation has total variation 2 log 3 and the limiting empty-bin proportion tends to one as the window narrows. The reciprocal-sum caps are unconditional. The located gap interval depends on the uncertified Roosendaal delay-record premise (DR).",
+    "description": "The closed support of the root-one Collatz terminal residue law is a Lebesgue-null Cantor set of Hausdorff dimension one. The proof charges each residue increment to the density of an unused safe-predecessor sibling. On every positive-mass minimum cell the law is singular continuous, has a sigma-finite carrier for the critical gauge t sqrt(log(1/t)), and has sharp fixed-mass bin counts at every fine scale. The paper gives power bounds for interval mass and the minimum tail, the boundary harmonic transform, the harmonic safe-predecessor reciprocal floor, and the positive-cycle mass budget. The shortcut modulation has total variation 2 log 3 and the limiting empty-bin proportion tends to one as the window narrows. The reciprocal-sum caps are unconditional. The located gap interval depends on the uncertified Roosendaal delay-record premise (DR). Each positive-cell law folded modulo one is almost surely transcendental, absolutely normal with empirical digit and overlapping-word error O(sqrt(log n/n)), and of irrationality exponent two. Closed rational approximation exclusions hold simultaneously for any fixed countable family with sum_q q g_+(2 psi_j(q)) finite, including zero radii, using g_+(0)=0 and any fixed positive nondecreasing extension at large scales. A self-contained heavy-bin proof gives both entropy dimensions one; Burton-Juschenko Theorem 0.1 yields weak Haar limits along a selected subsequence of each sublacunary multiplier set, including primes. Paper 09's critical boundary theorem identifies the projection sampler limits m_v/h and nu/h. These additions are written proofs, not new Lean formalizations. The separately cited sharp four-thirds confinement inherits published finite-record premises and is not needed for the genericity or entropy theorem.",
     "access_right": "open",
     "license": "cc-by-4.0",
     "keywords": [
@@ -18,7 +18,11 @@
       "Cantor set",
       "Hausdorff measure",
       "predecessor density",
-      "stopping times"
+      "stopping times",
+      "absolute normality",
+      "Diophantine approximation",
+      "entropy dimension",
+      "sublacunary equidistribution"
     ],
     "related_identifiers": [
       {

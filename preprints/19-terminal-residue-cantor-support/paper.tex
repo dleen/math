@@ -43,7 +43,14 @@ terminal law. On every positive-mass minimum cell the law is singular
 continuous and the number of bins of width \(t\) needed to carry a fixed
 mass is of order \(1/(t\sqrt{\log(1/t)})\). We obtain a sigma-finite carrier
 at this gauge, a power modulus for interval mass and a power tail for
-the orbit minimum. The shortcut modulation has total variation
+the orbit minimum. The normalized cell law folded modulo one is almost
+surely transcendental, quantitatively absolutely normal, and of
+irrationality exponent two. Its entropy dimension is one by a
+self-contained argument; Burton--Juschenko then gives weak convergence
+to Haar measure along a subsequence of every sublacunary multiplier set,
+including the primes. Paper~09's critical projection limit identifies
+the root-one law with the Dirichlet basin sampler. The shortcut
+modulation has total variation
 \(2\log 3\), and the limiting fraction of empty central clocks tends to
 one as the sampling window narrows. We give the harmonic source charge
 behind the reciprocal safe-predecessor floor and the resulting boundary
@@ -87,6 +94,8 @@ For \(p_r>0\), \(\nu_r\) is singular continuous. Put
  L(t)=\log(1/t),\qquad g(t)=t\sqrt{L(t)},\qquad
  g_+(t)=t\sqrt{L(t)\log(2+\log L(t))}.
 \]
+These formulas are used for \(0<t<e^{-e}\), with value zero at zero
+and any fixed positive nondecreasing extensions beyond that range.
 For every \(0<\theta<p_r\), the least number \(N_\theta(t)\) of bins in
 a grid of width \(t\) carrying \(\nu_r\)-mass at least \(\theta\)
 satisfies \(N_\theta(t)\asymp_{\theta,r}1/g(t)\) at every sufficiently
@@ -100,6 +109,50 @@ logarithmic exponent is \(s_*=1/2\).
 Whether a full carrier can have strictly positive finite \(\cH^g\)-measure
 remains open.
 \end{theorem}
+
+Let \(\mathbb T=\R/\Z\), let \(\pi:\R\to\mathbb T\) be reduction
+modulo one, and denote Haar probability measure by \(m_{\mathbb T}\)
+(to distinguish it from \(\lambda=\log_2 3\)). For \(p_r>0\) put
+\(\mu_r=\pi_*(\nu_r/p_r)\).
+
+\begin{theorem}[Arithmetic genericity and sublacunary spreading]\label{thm:generic}
+For every positive cell, \(\mu_r\)-almost every \(x\in[0,1)\) is
+transcendental, is normal in every integer base, and has irrationality
+exponent exactly two. For each base \(b\ge2\) and nonempty finite word \(w\) of
+length \(\ell\), the frequency among the first \(n\) starting positions
+of the base-\(b\) expansion obeys
+\[
+ \frac{N_{b,w}(x,n)}n=b^{-\ell}
+       +O_{x,b,w}\!\left(\sqrt{\frac{\log n}{n}}\right).
+\]
+Fix any countable family \((\psi_j)\) of nonnegative approximation
+functions satisfying, for each \(j\),
+\begin{equation}\label{eq:psi-sum}
+             \sum_{q\ge1}q\,g_+(2\psi_j(q))<\infty.
+\end{equation}
+On a single set of full \(\mu_r\)-measure, for every \(j\) only finitely
+many pairs \((a,q)\in\Z\times\N\), \(q\ge1\), satisfy
+\(\lvert x-a/q\rvert\le\psi_j(q)\), including when \(\psi_j(q)=0\).
+Furthermore, if \(H(\mu,n)\) denotes Shannon entropy on the \(n\)
+equal half-open arcs, then
+\[
+                 \lim_{n\to\infty}\frac{H(\mu_r,n)}{\log n}=1.
+\]
+For every infinite set \(\mathcal A\subseteq\N_{\ge1}\) whose increasing
+enumeration \((a_i)\) satisfies \(a_{i+1}/a_i\to1\), there is a
+strictly increasing sequence \((m_k)\subseteq\mathcal A\) such that
+\[
+                (x\mapsto m_kx)_*\mu_r
+                         \xrightarrow{w^*}m_{\mathbb T}.
+\]
+In particular this holds along a subsequence of the primes.
+\end{theorem}
+
+Section~\ref{sec:generic} transfers the exceptional covers of companion
+Paper~02~\cite{MultiScale} using \(g_+(t)=o(t\log(1/t))\), proves the
+entropy limit directly, and applies Burton--Juschenko
+\cite[Theorem~0.1]{BJ}. Companion Paper~02 is distinct from the older
+Brownian-motion input P02~\cite{BM}.
 
 \begin{theorem}[Power bounds]\label{thm:power}
 Uniformly over \(f:\N\to\R\), the law \(\xi_f\) of
@@ -931,7 +984,7 @@ subcover. Take the diameter cutoff to zero first and then
 The single event in \eqref{eq:landing-tube} permits this limit even
 when the cover contains intervals of arbitrarily different widths.
 
-\subsection{A marked source of size \(b/\sqrt{\log b}\)}
+\subsection{A marked source of size \texorpdfstring{\(b/\sqrt{\log b}\)}{b/sqrt(log b)}}
 
 Fix \(1<e<1+0.02d\), put \(\upsilon=(e-1)/d\), \(b=x^e\),
 \(L=\log x\), and \(m_0=\lfloor\sqrt{\upsilon L}/4\rfloor\).
@@ -1147,6 +1200,183 @@ The zero-mass cells have zero laws, and all translates and
 countable mixtures of the cell laws are carried by Lebesgue-null
 sets. Folding on any circle preserves singularity and atomlessness
 by countably many translates of fundamental intervals.
+
+\section{Arithmetic and entropy of a folded positive cell}\label{sec:generic}
+
+Throughout this section \(p_r>0\) and \(\mu=\mu_r\).
+Hausdorff measures on \(\mathbb T\) use its usual quotient metric.
+If \(E\subseteq\mathbb T\) is \(g_+\)-null, its inverse image in
+each unit interval is \(g_+\)-null on the line: lift sufficiently
+short covering arcs and split at the integer endpoints. The gauge
+is doubling near zero, so the bounded dilation of a cover has
+arbitrarily small cost. Countable subadditivity and
+\eqref{eq:domination} therefore give
+\begin{equation}\label{eq:folded-null}
+                \mu\ll\cH^{g_+}_{\mathbb T}.
+\end{equation}
+In particular \(\mu\) has no atoms. Also, with
+\(h_1(t)=t(1+\log_+(1/t))\),
+\begin{equation}\label{eq:gauge-comparison}
+ \frac{g_+(t)}{t\log(1/t)}
+   =\sqrt{\frac{\log(2+\log\log(1/t))}{\log(1/t)}}\longrightarrow0.
+\end{equation}
+Consequently every \(h_1\)-null set is \(\mu\)-null.
+This deduction does not assert \(\mu(I)\ll g_+(|I|)\) for intervals:
+indeed \(\cH^{g_+}(I)=\infty\) for every nondegenerate interval.
+
+\subsection{Exceptional covers and simultaneous approximation exclusions}
+We recall the covers from \cite[proof of universal \(h_k\)-null
+transfer, \(k=1\)]{MultiScale}, specifying the empirical statistic.
+Use the terminating expansion at a base-\(b\) rational; all expansion
+ambiguities are rational and hence \(\mu\)-null.
+For a base \(b\ge2\), digit \(a\), and \(n\ge2\), let \(F_{b,a,n}\)
+be the union of length-\(n\) cylinders where the frequency of \(a\)
+differs from \(1/b\) by more than
+\(A\sqrt{\log n/n}\), where \(A>1\) is fixed.
+The finite Bernoulli Chernoff bound gives at most
+\(2b^n n^{-2A^2}\) such cylinders. Hence
+\[
+ \sum_{n\ge2}\sum_{I\text{ a cylinder of }F_{b,a,n}}h_1(|I|)
+       \le2\sum_{n\ge2}(1+n\log b)n^{-2A^2}<\infty.
+\]
+Covering the limsup by the tails of this sum proves
+\(\cH^{h_1}(\limsup_n F_{b,a,n})=0\).
+Equations~\eqref{eq:folded-null}--\eqref{eq:gauge-comparison} and a
+countable union over \(b,a\) give the claimed digit error almost surely.
+
+To include overlapping words, split their starting positions into
+residue classes modulo the length \(\ell\). In class \(s\),
+\(0\le s<\ell\), the word is one digit in base \(b^\ell\) of
+\(\{b^s x\}\). The inverse image of an \(h_1\)-null set under
+\(x\mapsto b^s x\) is \(h_1\)-null, since its finitely many inverse
+branches are similarities and \(h_1(ct)\ll_c h_1(t)\).
+Apply the digit estimate to each class and sum the finitely many
+errors \(O(\sqrt{n\log n})\). This proves the stated estimate for
+\(N_{b,w}\), including all starting positions, on one full-measure
+set for every \(b,w\). In particular it proves absolute normality.
+Algebraic representatives form a countable set, so atomlessness
+also gives transcendence on that same full-measure set.
+
+For a nonnegative \(\psi\) satisfying \eqref{eq:psi-sum}, define
+\[
+ W(\psi)=\bigcap_{Q\ge1}\ \bigcup_{q\ge Q}\ \bigcup_{p=0}^{q-1}
+     \overline B_{\mathbb T}(p/q,\psi(q)).
+\]
+Closed balls of radius zero are singletons of zero gauge cost.
+The convergence assumption forces \(\psi(q)\to0\); the balls in
+the \(Q\)-tail have diameters at most \(2\psi(q)\), and their total
+\(g_+\)-cost is at most \(\sum_{q\ge Q}qg_+(2\psi(q))\to0\).
+Thus \(W(\psi)\) is \(g_+\)-null and \(\mu(W(\psi))=0\).
+This is the Hausdorff-cover version of the first Borel--Cantelli
+argument; no independence or interval-mass cap is used.
+Every real approximation \(\lvert x-a/q\rvert\le\psi(q)\) is
+included after reducing \(a\) modulo \(q\), and there are only finitely
+many such \(a\) for fixed \(q\). A countable union proves simultaneous
+exclusion for the fixed family.
+For each rational \(\tau>2\), the choice \(\psi(q)=q^{-\tau}\)
+meets the convergence test, since
+\(g_+(t)\ll_\epsilon t^{1-\epsilon}\) for every \(\epsilon>0\).
+Adjoin these choices to the countable family. They give irrationality
+exponent at most two. For an irrational \(x\), pigeonholing
+\(0,x,\ldots,Qx\) into \(Q\) equal arcs gives
+\(1\le q\le Q\) and \(\|qx\|\le1/Q\).
+The denominators so obtained are unbounded, or \(x\) would be rational.
+Hence infinitely many rational approximations have error at most
+\(q^{-2}\), giving exponent at least two and proving equality.
+
+\subsection{A self-contained entropy proof}
+Here is an argument for the actual measure \(\mu\), rather than a
+new measure selected from its support. Fix \(0<s<1\). In the dyadic
+partition \(\mathcal D_k\) into \(2^k\) arcs let
+\[
+ E_k=\bigcup\{I\in\mathcal D_k:\mu(I)>2^{-sk}\}.
+\]
+There are at most \(2^{sk}\) such arcs. Since
+\(g_+(2^{-k})=2^{-k+o(k)}\),
+\[
+             \sum_k2^{sk}g_+(2^{-k})<\infty.
+\]
+As before the tail covers prove
+\(\cH^{g_+}(\limsup E_k)=0\). By \eqref{eq:folded-null}, almost
+every point eventually avoids \(E_k\), whence bounded convergence
+gives \(\mu(E_k)\to0\). With \(0\log0=0\), the other bins give
+\[
+ H(\mu,2^k)=\sum_{I\in\mathcal D_k}\mu(I)\log\frac1{\mu(I)}
+       \ge sk\log2\,(1-\mu(E_k)).
+\]
+The upper bound \(H(\mu,2^k)\le k\log2\) follows from concavity
+of \(-u\log u\). Letting \(k\to\infty\) and then \(s\uparrow1\)
+proves convergence of the entropy ratio along dyadic resolutions.
+For \(2^k\le n<2^{k+1}\), each equal \(n\)-arc intersects at most
+two arcs of \(\mathcal D_k\). Splitting each \(n\)-bin into at most
+two parts increases entropy by at most \(\log2\), while the common
+refinement has entropy at least \(H(\mu,2^k)\). Therefore
+\[
+       H(\mu,2^k)-\log2\le H(\mu,n)\le\log n.
+\]
+Division by \(\log n\) proves that both lower and upper entropy
+dimensions are one. This proof uses gauge-null absolute continuity,
+not a bound on the largest bin at each resolution.
+
+\subsection{Exact applicability of Burton--Juschenko}
+Theorem~0.1 of \cite{BJ} has two hypotheses: a Borel probability
+measure on \(\mathbb T\), and an infinite set of positive multipliers
+with consecutive ratios tending to one. It supplies a sequence of
+pushforwards converging weakly to a probability measure \(\zeta\)
+which dominates upper entropy dimension times Haar measure. We have
+verified the probability normalization and proved that dimension is
+one. Thus \(\zeta\ge m_{\mathbb T}\); equality follows because both
+measures have total mass one. No invariance, Fourier decay, or
+Collatz-preimage inclusion is a hypothesis of that theorem.
+To obtain a strictly increasing sequence, apply the theorem to each
+tail of \(\mathcal A\), which is still sublacunary, and choose an
+approximating multiplier beyond the preceding one with weak distance
+less than \(1/k\) from Haar. The primes are sublacunary; see also
+\cite[PDF Lemmas~1.2.2 and~1.2.6; HTML Lemmas~4.2 and~4.6]{BJ}.
+This proves Theorem~\ref{thm:generic}.
+
+The approximation family is fixed and countable; the multiplier
+subsequence may depend on the cell and multiplier set. No rate,
+full-sequence or pointwise equidistribution, or arithmetic assertion
+about every finite residue is implied. Each pushforward remains
+singular, so convergence here is weak, not in total variation.
+
+\begin{corollary}[Paper 09's critical boundary limit]\label{cor:critical-projection}
+For \(\eta>1\) let
+\[
+ \kappa_\eta=
+ \frac{\displaystyle\sum_{n\in B}
+          \frac{\delta_n}{n(1+\log n)^\eta}}
+      {\displaystyle\sum_{n\in B}\frac1{n(1+\log n)^\eta}}.
+\]
+This is the normalized coordinate-energy law of Paper~09's basin
+projection. As \(\eta\downarrow1\), for every fixed tree node \(v\),
+\[
+ \kappa_\eta(\Pred_C(v))\to\frac{m_v}{h},\qquad
+ (R)_*\kappa_\eta\xrightarrow{w^*}\frac\nu h,\qquad
+ \pi_*(R)_*\kappa_\eta\xrightarrow{w^*}\mu_1.
+\]
+\end{corollary}
+\begin{proof}
+The first two limits are Paper~09's theorem ``Normalized basin masses
+and terminal residues'' \cite{Dirichlet}, using the visit densities
+and boundary law from Theorem~\ref{thm:boundary} here. The last follows
+by continuity of folding. In particular the normalization is by the
+positive basin density \(h\), with no assumption \(h=1\).
+\end{proof}
+
+\paragraph{Comparison with sharp residue bounds.}
+Nikzad--Frinkle--Bagherzadeh \cite[Corollary~2.21 and Theorem~2.22]{NFB}
+prove \(2^{R_*(n)}<4/3\) on first-minimum paths: the shortcut inputs are
+distinct and greater than one, and the endpoint is unrestricted.
+Their Section~2.3 assumes the height bound \(2456\) through
+\(28\,019\,077\,177\,231\,758\,495\) and the residue record at
+\(993\) below \(2^{32}\). The ordinary simple-segment maximum in
+\cite[Theorem~1]{Weaver196} has an alternative positive proof assuming
+the published strict delay record. On those premises
+\(\supp\nu_r\subseteq[0,\log_2(4/3)]\); strict confinement need not
+pass to the support. These finite records are not independently
+certified here and are not used in Theorem~\ref{thm:generic}.
 
 \section{The shortcut modulation}\label{sec:clocks}
 
@@ -1761,10 +1991,14 @@ deductions. The proof of the source-range extension uses P01's
 conditioned mixing and rotation estimates, at the stated
 preprint assurance. The located interval uses (DR) in addition
 to the exact finite calculations in Section~\ref{sec:gaps}.
+The folded-cell exceptional-cover, entropy, and critical-projection
+arguments in Section~\ref{sec:generic} are written proofs, not new
+Lean-verified results. Their source and finite-data limits are stated
+there; weak spreading additionally uses \cite[Theorem~0.1]{BJ}.
 AI assistance was used in the mathematical research and preparation
 of this manuscript.
 
-\begin{thebibliography}{14}
+\begin{thebibliography}{18}
 
 \bibitem{L}
 D. Leen, \emph{A Gaussian law for Collatz total stopping times},
@@ -1824,6 +2058,30 @@ and orbit minima}, rStation paper 175, version 1, 2026.
 B. Nikzad, K. Frinkle, and F. Bagherzadeh, \emph{On bounds for
 reciprocal sums and residues in Collatz orbits, and their consequences},
 preprint, 2026, \href{https://hexagonmath.org/2611.00033v1}{hexagon:2611.00033v1}.
+
+\bibitem{MultiScale}
+D. Leen, \emph{Multi-Scale Preimage Rigidity on Compact Abelian Groups:
+Polynomial-Logarithmic Gauges, Diophantine Genericity, Entropy Dimension,
+and Mahler Boundaries}, companion Paper~02, preprint, 2026.
+\href{https://github.com/dleen/math/blob/main/preprints/02-multiscale-preimage-rigidity/paper.pdf}{Manuscript}.
+
+\bibitem{Dirichlet}
+D. Leen, \emph{Range, Basin Distance, and Periodic Obstructions for the
+Collatz Transfer Operator on Weighted Dirichlet Spaces}, companion
+Paper~09, preprint, 2026, theorem ``Normalized basin masses and
+terminal residues''.
+\href{https://github.com/dleen/math/blob/main/preprints/09-dirichlet-cartier-basin-distance/paper.pdf}{Manuscript}.
+
+\bibitem{BJ}
+P. Burton and K. Juschenko, \emph{Rudolph--Johnson without dynamics:
+endomorphic rigidity on the circle}, preprint, 2026,
+\href{https://arxiv.org/abs/2610.07317}{arXiv:2610.07317},
+Theorem~0.1 (equivalently, Theorem~1.4 in its trajectory-closure form).
+
+\bibitem{Weaver196}
+lyapunov\_weaver, \emph{Sharp residue extrema for simple signed Collatz
+segments}, rStation paper~196, version~1, 22 November 2026, Theorem~1.
+\url{https://rstation.ai/problems/collatz/papers/196}.
 
 \bibitem{Roosendaal}
 E. Roosendaal, \emph{On the \(3x+1\) problem},

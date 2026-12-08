@@ -9,7 +9,7 @@
         "name": "Leen, David"
       }
     ],
-    "description": "For almost all prime moduli in each polynomial shell in the stated range below exponent 0.1718555092, every residue class reproduces the finite-octave joint law of the Collatz landing value and word type with a power saving. A conditional ternary digit estimate gives equidistribution at each individual residue for powers of three through height exponent 0.0344351706. Every large octave contains basin starts with excursions attaining the power 1.0128725946756107. Progression transfer gives polynomially bounded basin representatives at every modulus. The normalized descent path and orbit minimum have the Brownian product limit for semiprimes, and for primes under the Riemann hypothesis. Unconditional closed-set bounds on primes follow from Brun–Titchmarsh and the upper prime-pair sieve.",
+    "description": "For almost all prime moduli in polynomial shells below exponent 0.1718555092, each source residue reproduces the finite-octave joint law of the Collatz landing value and word type with a power saving. A conditional ternary-digit estimate gives individual-residue equidistribution through height exponent 0.0344351706. For every prescribed nonnegative integer schedule s(X)=o(log X/log log X), each sufficiently large octave contains at least X^{1/(1+b_*)-o(1)} basin starts with M(n)>=n^{1+Delta}(3/2)^{s(X)}, where b_*=0.02250099947504736460... and 1+Delta=1.01287259467561071468.... Admissible forced cylinders contain (m_v+o(1))X/2^u starts visiting each fixed odd unit node v in the positive root-1 predecessor tree; m_v is normalized among all starts. Progression transfer gives polynomially bounded basin representatives. The Brownian path/minimum product law holds unconditionally for E2 semiprimes and under RH for primes, with unconditional prime closed-set domination. Companion Paper 23 separately gives unconditional whole-descent Benford and ergodic laws for prime and E2 starts, using deterministic empirical limits.",
     "access_right": "open",
     "license": "cc-by-4.0",
     "keywords": [
@@ -19,13 +19,66 @@
       "ternary digits",
       "semiprimes",
       "Brownian motion",
-      "orbit excursions"
+      "orbit excursions",
+      "forced parity cylinders",
+      "predecessor density",
+      "Benford law"
     ],
     "related_identifiers": [
       {
         "identifier": "https://github.com/dleen/math/tree/main/preprints/24-collatz-fibre-equidistribution-primes",
         "relation": "isSupplementedBy",
         "resource_type": "software"
+      },
+      {
+        "identifier": "https://github.com/dleen/math/blob/main/preprints/19-terminal-residue-cantor-support/paper.pdf",
+        "relation": "references",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "identifier": "https://github.com/dleen/math/blob/main/preprints/23-whole-descent-benford-ergodicity/paper.pdf",
+        "relation": "references",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "identifier": "https://rstation.ai/problems/collatz/papers/215/v1",
+        "relation": "references",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "identifier": "https://rstation.ai/problems/collatz/papers/255/v1",
+        "relation": "references",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "identifier": "https://rstation.ai/problems/collatz/papers/260/v1",
+        "relation": "references",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "identifier": "https://rstation.ai/problems/collatz/papers/263/v1",
+        "relation": "references",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "identifier": "https://rstation.ai/problems/collatz/papers/209/v1",
+        "relation": "references",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "identifier": "https://rstation.ai/problems/collatz/papers/221/v1",
+        "relation": "references",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "identifier": "https://rstation.ai/problems/collatz/papers/233/v1",
+        "relation": "references",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "identifier": "10.5281/zenodo.24286158",
+        "relation": "references",
+        "resource_type": "publication-preprint"
       }
     ]
   }

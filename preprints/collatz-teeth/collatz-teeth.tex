@@ -164,6 +164,8 @@ so $\Omega$ is strictly increasing on $(\rho^*_\nu,\aaa)$. If $\rho^*_\nu<\log_2
 
 The computation-free uniform correction bound of \cite[Theorem~1]{GaoRigidity} supplies the ordinary hypothesis $\rho^*_\nu<\log_26$. Theorem~\ref{thm:ordinary-census-free} gives an explicit positive distance from every slowly varying family and a positive limiting proportion of empty central ordinary bins for windows with $0<\delta<0.019928255\ldots$. For the shortcut hypothesis $\rho^*_\nu<\log_23$, the computer-assisted census gives $\rho^*\le1.258374187571$ (Corollary~\ref{cor:census}). With Theorem~\ref{thm:maxteeth}(c) this gives $D(\Omega)\ge0.00718$, and with Theorem~\ref{thm:empty}(b) it gives a positive proportion of empty central shortcut bins for $0<\delta<0.254$. The companion sequels \cite{LeenPaper19,LeenPaper21} resolve the open questions of Remark~\ref{rem:singular} by proving that $\nu$ is singular continuous, that its closed support $\mathcal S$ is a Cantor set of Lebesgue measure zero and Hausdorff dimension $1$ (giving qualitative census-free shortcut teeth on $B$), and that the local asymptotic holds uniformly at every central clock bin.
 
+Nikzad, Frinkle, and Bagherzadeh~\cite[Corollary~2.21 and Theorem~2.22]{NFB} obtain the $4/3$ residue bound for nonrepeating shortcut paths with inputs greater than $1$, using finite delay and residue records. RStation paper~196 \cite[Theorem~1]{RS196} gives the sharp positive bound for simple ordinary segments using the finite delay record. The ordinary-clock teeth here use the computation-free correction estimate of \cite{GaoRigidity}. RStation paper~175 \cite[Theorem~1]{RS175} subsequently proved singular continuity and exact dimension one for the terminal residue laws of the positive-mass minimum cells.
+
 \subsection{What the proofs use}
 The structural proofs and Theorem~\ref{thm:ordinary-census-free} use no orbit census. Some imported inputs are kernel-checked Lean theorems; one of them, positive predecessor density, is available as Lean developments, Mazur's with a written account accompanying it, and has no refereed proof. The separately stated computer-assisted residue bound (N) yields Corollary~\ref{cor:census}. The structural inputs are the timed passage theorem of \cite{L} and estimates from its proof, positive predecessor density (Input~\ref{in:pos}), and the uniform sparsity bound for orbit sets (Input~\ref{in:OS}), proved here in Appendix~\ref{app:sparsity}. Positive predecessor density is the density endpoint of Wirsching's program \cite{Wirsching} and the density form of what El Jaouhari \cite{ElJaouhari} calls the Applegate--Lagarias Conjecture~A. The positivity $h>0$ of \cite[Theorem 1.1]{L} itself rests on Mazur's target-one construction \cite{MazurPos}.
 
@@ -769,5 +771,17 @@ Discrete Contin. Dyn. Syst. \textbf{9} (2003), 771--787.
 
 \bibitem{LeenPaper19} D.~Leen, \emph{Closed-Support Nullity, Critical Gauge, and Cantor Geometry of the Collatz Terminal Residue Law}, Preprint (2026), \url{https://github.com/dleen/math/blob/main/preprints/19-terminal-residue-cantor-support/paper.pdf}.
 \bibitem{LeenPaper21} D.~Leen, \emph{Pointwise Local Limit Laws, Rate Equivalences, and Computability of the Collatz Stopping-Time Histogram}, Preprint (2026), \url{https://github.com/dleen/math/blob/main/preprints/21-pointwise-clock-laws-computability/paper.pdf}.
+\bibitem{NFB} B.~Nikzad, K.~Frinkle, and F.~Bagherzadeh, \emph{On bounds for reciprocal sums and residues in Collatz orbits, and their consequences},
+preprint, 2026.
+\href{https://hexagonmath.org/2611.00033v1}{hexagon:2611.00033v1}.
+
+\bibitem{RS175} Lyapunov Weaver, \emph{Natural Collatz terminal laws, clock phase, and orbit minima},
+rStation paper~175, version~1, 2026.
+\url{https://rstation.ai/problems/collatz/papers/175/v1}.
+
+\bibitem{RS196} Lyapunov Weaver, \emph{Sharp residue extrema for simple signed Collatz segments},
+rStation paper~196, version~1, 2026.
+\url{https://rstation.ai/problems/collatz/papers/196/v1}.
+
 \end{thebibliography}
 \end{document}
