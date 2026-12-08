@@ -42,7 +42,7 @@
 \keywords{Collatz problem, total stopping time, local limit theorem, natural density, terminal residue}
 \begin{document}
 \begin{abstract}
-Let $B$ be the set of positive integers whose Collatz orbit reaches $1$, and $\tau(n)$ the total stopping time. On $B$, $\tau$ satisfies a central limit theorem, but it is not locally Gaussian: in $\ell^1$, the histogram of $\tau$ on $B\cap(1,X)$ is a Gaussian times a periodic profile $\Omega(k-\log_2X)$ of period $\log_23$, built from the law $\nu$ of the terminal residue $R(n)=\sum\log_2(1+1/(3u))$ over the odd values $u$ of the orbit. Every such profile, on $B$ or on an invariant subset of positive density, is an average of translates of the sawtooth $\frac{\log3}2\,2^{z\bmod\log_23}$. Hence the total variation along clocks is at most $\frac12$ and the $\ell^1$ distance to slowly varying sequences at most $2-\sqrt3$, with equality exactly when the terminal law modulo $\log_23$ is a point mass. Given positive predecessor density, the starts whose orbit passes through $2^j$ approach both bounds as $j\to\infty$, without numerical input. On $B$, a slowly varying approximation exists only if $\nu$ is uniform modulo $\log_23$. A computer-assisted residue bound excludes this: the distance is at least $0.00718$, and a positive proportion of central clocks is empty in every window $[X,(1+\delta)X)$ with $\delta<0.254$. That proportion is given exactly by the gaps of the support of $\nu$.
+Let $B$ be the set of positive integers whose Collatz orbit reaches $1$. On $B$ the first-arrival clock satisfies a central limit theorem, and its histogram on $B\cap(1,X)$ is asymptotic in $\ell^1$ to a Gaussian times a periodic profile built from the terminal law $\nu$ of $R(n)=\sum_u\log_2(1+1/(3u))$, where $u$ ranges over the odd values before arrival. The periods are $\log_23$ for the shortcut clock and $\log_26$ for the ordinary clock. Each profile is an average of translates of a sawtooth. For the shortcut clock this bounds the total variation along clocks by $\frac12$ and the distance to slowly varying sequences by $2-\sqrt3$. Predecessors of $2^j$ approach both bounds as $j\to\infty$. On the full basin, the computation-free product bound $2^{R(n)}<B_0=(10/9)e^{5/3}<6$ gives an ordinary-clock distance of at least $(\sqrt{6/B_0}-1)^2/5>1.9661\cdot10^{-5}$ and a positive limiting proportion of empty central ordinary bins in every window $[X,(1+\delta)X)$ with $0<\delta<6/B_0-1$. For the shortcut clock, a computer-assisted bound gives distance at least $0.00718$ and empty central bins for $0<\delta<0.254$. A computation-free uniform residue cap below $3$ remains open. The support gaps of $\nu$ determine the limiting proportion of empty bins for either clock.
 \end{abstract}
 \maketitle
 
@@ -162,17 +162,17 @@ so $\Omega$ is strictly increasing on $(\rho^*_\nu,\aaa)$. If $\rho^*_\nu<\log_2
 \end{enumerate}
 \end{maintheorem}
 
-The hypotheses of Theorem~\ref{thm:basin}(b) are the numerical inputs (N) and (N$_6$) of Section~\ref{sec:basin}: the Roosendaal residues of convergent non-multiples of $3$ have supremum less than $3$, respectively $6$. They are supplied by a computer-assisted census, which gives $\rho^*\le1.258374187571$ (Corollary~\ref{cor:census}); numerically the largest residue below $2^{33}$ is at $993$, with $R(993)=0.32555\ldots$ and $\Res(993)=1.25314\ldots$. With Theorem~\ref{thm:maxteeth}(c) the census gives $D(\Omega)\ge0.00718$: every slowly varying family stays at $\ell^1$ distance at least $0.00718$ from $\pi_X$. By Theorem~\ref{thm:empty}(b), it also gives a positive proportion of empty central clocks in every window with $\delta<0.254$. Whether $\nu$ is absolutely continuous is open (Remark~\ref{rem:singular}).
+The computation-free uniform correction bound of \cite[Theorem~1]{GaoRigidity} supplies the ordinary hypothesis $\rho^*_\nu<\log_26$. Theorem~\ref{thm:ordinary-census-free} gives an explicit positive distance from every slowly varying family and a positive limiting proportion of empty central ordinary bins for windows with $0<\delta<0.019928255\ldots$. For the shortcut hypothesis $\rho^*_\nu<\log_23$, the computer-assisted census gives $\rho^*\le1.258374187571$ (Corollary~\ref{cor:census}). With Theorem~\ref{thm:maxteeth}(c) this gives $D(\Omega)\ge0.00718$, and with Theorem~\ref{thm:empty}(b) it gives a positive proportion of empty central shortcut bins for $0<\delta<0.254$. Whether $\nu$ is absolutely continuous is open (Remark~\ref{rem:singular}).
 
 \subsection{What the proofs use}
-No numerical computation enters the structural proofs, that is, Theorems~\ref{thm:A}--\ref{thm:empty} and Theorem~\ref{thm:basin}(a), with the conditional Theorem~\ref{thm:basin}(b). Some imported inputs are kernel-checked Lean theorems; one of them, positive predecessor density, is available as Lean developments, Mazur's with a written account accompanying it, and has no refereed proof. One separately stated computer-assisted residue bound, (N), yields the all-basin Corollary~\ref{cor:census} and the numerical estimates. The inputs are: the timed passage theorem of \cite{L} and estimates from its proof; the positive predecessor density (Input~\ref{in:pos}), which is the density endpoint of Wirsching's program \cite{Wirsching} and the density form of what El Jaouhari \cite{ElJaouhari} calls the Applegate--Lagarias Conjecture~A, and which is used directly only in Theorems~\ref{thm:B}(a) and~\ref{thm:C} (through Lemma~\ref{lem:avoid}, and for $\dens P_j>0$), and otherwise only through the identity $\operatorname{supp}\nu=\mathcal S$ of Theorem~\ref{thm:B}(a), in Theorem~\ref{thm:maxteeth}(b) (strictness for $B$), Theorem~\ref{thm:empty} and Corollary~\ref{cor:census}; and a uniform sparsity bound for orbit sets (Input~\ref{in:OS}), proved here in Appendix~\ref{app:sparsity}. The positivity $h>0$ of \cite[Theorem 1.1]{L} itself rests on Mazur's target-one construction \cite{MazurPos}.
+The structural proofs and Theorem~\ref{thm:ordinary-census-free} use no orbit census. Some imported inputs are kernel-checked Lean theorems; one of them, positive predecessor density, is available as Lean developments, Mazur's with a written account accompanying it, and has no refereed proof. The separately stated computer-assisted residue bound (N) yields Corollary~\ref{cor:census}. The structural inputs are the timed passage theorem of \cite{L} and estimates from its proof, positive predecessor density (Input~\ref{in:pos}), and the uniform sparsity bound for orbit sets (Input~\ref{in:OS}), proved here in Appendix~\ref{app:sparsity}. Positive predecessor density is the density endpoint of Wirsching's program \cite{Wirsching} and the density form of what El Jaouhari \cite{ElJaouhari} calls the Applegate--Lagarias Conjecture~A. The positivity $h>0$ of \cite[Theorem 1.1]{L} itself rests on Mazur's target-one construction \cite{MazurPos}.
 
 The two halves of the story use different information. The comb (Theorem~\ref{thm:C}(b), the first part of Theorem~\ref{thm:C}(f), Theorem~\ref{thm:empty}(c) and the lower bound for $E_X$) uses only the lattice identity \eqref{eq:lattice} and Input~\ref{in:OS}. The failure of every slowly varying approximation needs, beyond these, only a density and a terminal law: by the Fourier criterion (Proposition~\ref{prop:fourier}) it does not use the local law of Appendix~\ref{app:local}. The sharp form of the teeth, the limits of $\operatorname{TV}_1$ and of the $\ell^1$ distance, and the occupied bins use the local law. The section on dependencies at the end of the paper gives the inputs in detail.
 
 \subsection{Context}
 Ruggiero \cite{Ruggiero} conjectured $\tau_{\rm ord}(n)=\lceil J(n)\log_26+\log_2n\rceil$ after testing it to $10^7$; Luo \cite{Luo} studied the residue, gave a floor formula for $J(n)$ under $\Res<2$, and remarked that no prior work bounded Roosendaal's residue, whose records are tabulated by Roosendaal \cite{Roosendaal}. Theorem~\ref{thm:C}(b) proves both kinds of formula on $P_j$ for large $j$. The comb has a classical shadow at the first descent. Terras's coefficient stopping time $\chi(n)$, the least $k$ with $3^{J_k(n)}<2^k$ for the number $J_k(n)$ of odd values among $n,T(n),\ldots,T^{k-1}(n)$, takes only the values $\lfloor1+m\log_23\rfloor$, $m\ge0$, so a proportion $1-1/\log_23$ of the integers are never its values: the octave constant of Theorem~\ref{thm:C}(f). Terras conjectured that $\chi(n)$ equals the stopping time $t(n)$, the least $k$ with $T^k(n)<n$, for every $n\ge2$ \cite[Conjecture~2.9]{Terras}, and verified it for $n\le250\,000$ \cite[p.~252]{Terras}; see \cite[\S5]{RT}. Winkler states that every value $\lfloor1+m\log_23\rfloor$ is a value of $t$, on a union of residue classes modulo $2^{\lfloor1+m\log_23\rfloor}$ \cite[\S2.1, Theorem~1]{Winkler}, and Rozier and Terracol proved $t(n)=\chi(n)$ for $2\le n\le2.8\cdot10^{19}$ \cite[Corollary~5.4]{RT}. Remark~\ref{rem:cst} recasts the conjecture through the residue. Kolpakov, Al Jumas and Luo \cite{KAL} observed a bimodality in stopping-time histograms and attributed it to residue-class arithmetic; whether the modulation accounts for it is not addressed here. Shakibaei Asli \cite{Shakibaei} gives an explicit near-conjugacy of the Collatz map with the rotation by $\log_63$, with a bounded error at every step; it is the per-step form of the lattice in \eqref{eq:lattice}, whereas here the accumulated error $R(n)$ is controlled in law and in support, which is what produces the comb. Kontorovich and Miller \cite{KM} and Lagarias and Soundararajan \cite{LS} proved Benford's law, the equidistribution of the logarithms of the initial iterates modulo $1$, inside the Terras window; the teeth are, by contrast, a failure of equidistribution of the terminal phase $\bar\nu$ at the complete stopping clock. Garcia and Tal \cite{GT} proved that orbit sets have Banach density zero; Input~\ref{in:OS} gives an explicit power saving, uniform over orbit sets, and it is what makes the terminal residue continuous in its tail. The companion paper \cite{BM} proves the Brownian descent to the minimum; Lemma~\ref{lem:landing} and the central limit theorem on invariant sets (Lemma~\ref{lem:invclt}) also appear there and are proved here for self-containment.
 
-Section~\ref{sec:inputs} states the inputs. Section~\ref{sec:terminal} constructs the terminal law and proves Theorems~\ref{thm:A} and~\ref{thm:B}; Section~\ref{sec:explicit} proves the Fourier criterion and Theorems~\ref{thm:C} and~\ref{thm:maxteeth}; Sections~\ref{sec:empty} and~\ref{sec:basin} prove Theorems~\ref{thm:empty} and~\ref{thm:basin}, with the census corollary, and state the open problems. Section~\ref{sec:numerics} gives numerical illustrations. The appendices prove the local law, the local law and the teeth constants on invariant sets, and the sparsity bound.
+Section~\ref{sec:inputs} states the inputs. Section~\ref{sec:terminal} constructs the terminal law and proves Theorems~\ref{thm:A} and~\ref{thm:B}; Section~\ref{sec:explicit} proves the Fourier criterion and Theorems~\ref{thm:C} and~\ref{thm:maxteeth}; Sections~\ref{sec:empty} and~\ref{sec:basin} prove the empty-bin and full-basin results, including the census-free ordinary theorem and the census corollary, and state the open problems. Section~\ref{sec:numerics} gives numerical illustrations. The appendices prove the local law, the local law and the teeth constants on invariant sets, and the sparsity bound.
 
 \section{Conventions and inputs}\label{sec:inputs}
 \subsection{Syracuse notation}
@@ -495,11 +495,47 @@ Write $z_k=k-\log_2X$ and $P_X(k)=\Omega(z_k)G_X(k)$, so that $\norm{\pi_X-P_X}_
 (b) If $\rho^*_\nu<\aaa$, (a) shows that (i)--(vi) fail. Since $\nu$ is carried by $[0,\rho^*_\nu]\subset[0,\aaa)$, for $0\le z<\aaa$ one has $[z-r]=z-r$ when $r\le z$ and $[z-r]=z-r+\aaa$ when $r>z$; with $2^\aaa=3$ and $\aaa\log2=\log3$ this gives the formula for $\Omega$, and $\mathcal T\equiv0$ on $(\rho^*_\nu,\aaa)$. If $\rho^*_\nu<\log_26$, then $\nu$, of mass $h$ on $[0,\rho^*_\nu]$, violates $\nu\le(h/\log_26)\operatorname{Leb}$, and (a) excludes a slowly varying approximation for $\tau_{\rm ord}$.
 \end{proof}
 
-\subsection{The numerical inputs}
-The hypotheses of Theorem~\ref{thm:basin}(b) concern convergent integers only.
+\subsection{The census-free ordinary clock}
+
+\begin{theorem}[Unconditional census-free full-basin ordinary-clock teeth]
+\label{thm:ordinary-census-free}
+Put $B_0=(10/9)e^{5/3}$, and let $\pi_X^{\rm ord}$ be the law of $\tau_{\rm ord}$ for a uniform start in $B\cap(1,X)$. For every slowly varying family $S_X$,
+\[
+ \liminf_{X\to\infty}\norm{\pi_X^{\rm ord}-S_X}_1
+ \ge \frac{(\sqrt{6/B_0}-1)^2}{5}>1.9661\cdot10^{-5}.
+\]
+Fix $0<\delta<6/B_0-1=0.019928255\ldots$ and $K>0$. Let $E_X^{\rm ord}$ be the proportion of integers $k$ with $|k-(3/d)\log X|\le K\sqrt{\log X}$ for which no start in $B\cap[X,(1+\delta)X)$ has $\tau_{\rm ord}(n)=k$. Then $E_X^{\rm ord}$ has a limit and
+\[
+ \lim_{X\to\infty}E_X^{\rm ord}
+ \ge \frac{\log_2\bigl(6/(B_0(1+\delta))\bigr)}{\log_26}>0.
+\]
+\end{theorem}
+
+\begin{proof}
+The uniform correction bound of \cite[Theorem~1]{GaoRigidity} applies to the product of $(1+1/(3u))$ over the odd inputs before the first ordinary visit to $1$. Each odd shortcut step combines an odd ordinary step with the forced halving of its even output, so the two clocks have the same odd inputs before arrival. The product is therefore $2^{R(n)}$, including the empty product at $n=1$, and it is less than $B_0<6$ for every $n\in B$. Put $\mathsf L=\log_26$ and $r=\log_2 B_0<\mathsf L$. Then $\rho^*\le r$ and the terminal law of mass $h$ is supported on $[0,r]$.
+
+By Theorem~\ref{thm:B-local} the ordinary profile is $\Omega_{\mathsf L}=(\mathsf L/h)(\nu*q_{\mathsf L})$. For $r<z<\mathsf L$, every $u\in[0,r]$ has $[z-u]_{\mathsf L}=z-u$, so
+\[
+ \Omega_{\mathsf L}(z)=A2^z,\qquad
+ A=\frac{\mathsf L\log2}{5h}\int 2^{-u}\,d\nu(u)
+ \ge \frac{\mathsf L\log2}{5}\,2^{-r}.
+\]
+By Corollary~\ref{cor:C-constants}(g), the liminf is at least $D(\Omega_{\mathsf L})$. In the integral defining $D$, restrict to $(r,\mathsf L)$ and minimize over constants there. The median is $A2^{(r+\mathsf L)/2}$. Integrating on each side of the midpoint gives
+\[
+ D(\Omega_{\mathsf L})\ge
+ \frac{A}{\mathsf L\log2}\bigl(2^{\mathsf L/2}-2^{r/2}\bigr)^2
+ \ge \frac{(\sqrt{6/B_0}-1)^2}{5}.
+\]
+For the decimal estimates, the degree-$20$ Taylor sum for $e^{5/3}$ bounds it from below, and the remaining tail is at most $(5/3)^{21}/(21!(1-5/66))$. These rational bounds give $0.01992825532<6/B_0-1<0.01992825533$ and $\sqrt{6/B_0}>1.0099149$ by squaring, which gives the stated distance inequality.
+
+For the empty bins, put $\lambda=\log_2(1+\delta)$. The ordinary empty-bin law of Remark~\ref{rem:emptyordinary} gives the limiting proportion as one minus the normalized length of $(\operatorname{supp}\nu+[0,\lambda))\bmod\mathsf L$. That set lies in $[0,r+\lambda)$ in the circle since $r+\lambda<\mathsf L$. Thus the limit is at least $(\mathsf L-r-\lambda)/\mathsf L$, as claimed. The same lower bound follows directly from \eqref{eq:lattice} and equidistribution, since every start in the window has ordinary clock phase in $[0,r+\lambda)$.
+\end{proof}
+
+\subsection{The numerical input}
+The shortcut hypothesis of Theorem~\ref{thm:basin}(b) concerns convergent integers only.
 
 \begin{numinput}
-$\rho^*_\nu<\log_23$; equivalently, $\sup\{\Res(v):v\in B,\ 3\nmid v\}<3$. The weaker (N$_6$) is $\rho^*_\nu<\log_26$, that is, the same supremum is less than $6$.
+$\rho^*_\nu<\log_23$; equivalently, $\sup\{\Res(v):v\in B,\ 3\nmid v\}<3$.
 \end{numinput}
 
 A supremum is needed: if every residue were below $3$ but their supremum equal to $3$, the support of $\nu$ could cover the whole circle. Numerically, below $2^{33}$ the largest value of $R$ is $R(993)=0.325550069395$, so $\Res(993)=1.25314\ldots$; but $993=3\cdot331$, whose only predecessors are $2^k\cdot993$. Among non-multiples of $3$ up to $3\cdot10^6$ the largest value is
@@ -509,7 +545,7 @@ A supremum is needed: if every residue were below $3$ but their supremum equal t
 from $\tau(2505337)=104$ and $J(2505337)=52$; so $r_0\in\mathcal S$ and $r_0\le\rho^*_\nu$. These are finite computations.
 
 \begin{corollary}[With the census]\label{cor:census}
-The computer-assisted census bound $\rho^*\le1.258374187571$ of \cite{Supp} implies (N) and (N$_6$). Hence the conclusions of Theorem~\ref{thm:basin}(b) hold, and moreover:
+The computer-assisted census bound $\rho^*\le1.258374187571$ of \cite{Supp} implies (N) and supplies the following estimates:
 \begin{enumerate}
 \item every $n\in B\cap[X,(1+\delta)X)$ has $\tau(n)-\log_2X\in[0,1.258374187571+\log_2(1+\delta)]+\aaa\Z$;
 \item $0\le E(1)\le(\aaa-1-r_0)/\aaa=0.16378039\ldots<0.163781$, with equality in the upper bound if and only if $\rho^*_\nu=r_0$; and $E(1)>0$ if and only if $\rho^*_\nu<\log_2\frac32=0.5849625007\ldots$;
@@ -520,7 +556,7 @@ The computer-assisted census bound $\rho^*\le1.258374187571$ of \cite{Supp} impl
 \end{corollary}
 
 \begin{proof}
-(N) follows from $\rho^*_\nu\le\rho^*$, and (N$_6$) from (N). Part (a) is \eqref{eq:lattice}. Part (b) is Theorem~\ref{thm:empty} with $r_0\le\rho^*_\nu$, and part (c) is Theorem~\ref{thm:empty}(b) with $\rho^*_\nu\le1.258374187571$. Part (d) is Theorem~\ref{thm:maxteeth}(c) with $\rho=1.258374187571$, since $\nu$ is carried by $[0,\rho^*_\nu]$, together with Theorem~\ref{thm:basin}(a). Part (e) is Remark~\ref{rem:emptyordinary} with $\lambda=1$ and $r_0\le\rho^*_\nu\le1.258374187571$; the endpoints are $0.12634160\ldots$ and $0.48727429\ldots$.
+(N) follows from $\rho^*_\nu\le\rho^*$. Part (a) is \eqref{eq:lattice}. Part (b) is Theorem~\ref{thm:empty} with $r_0\le\rho^*_\nu$, and part (c) is Theorem~\ref{thm:empty}(b) with $\rho^*_\nu\le1.258374187571$. Part (d) is Theorem~\ref{thm:maxteeth}(c) with $\rho=1.258374187571$, since $\nu$ is carried by $[0,\rho^*_\nu]$, together with Theorem~\ref{thm:basin}(a). Part (e) is Remark~\ref{rem:emptyordinary} with $\lambda=1$ and $r_0\le\rho^*_\nu\le1.258374187571$; the endpoints are $0.12634160\ldots$ and $0.48727429\ldots$.
 \end{proof}
 
 The census \cite{Supp} is a guarded exhaustive census of $n<2^{39}$ with an analytic tail bound, independently reviewed but not kernel-checked.
@@ -530,7 +566,7 @@ The supplement \cite{Supp}, independently reviewed but not kernel-checked, provi
 \end{remark}
 
 \begin{remark}[Open problems]\label{rem:singular}
-(1) By Theorem~\ref{thm:basin}(a), a proof that $\nu$ is not absolutely continuous, or that $\operatorname{Leb}(\mathcal S)=0$, or of any violation of $\nu\le(h/\aaa)\operatorname{Leb}$, would remove the last computation from the failure of every slowly varying local law on $B$; we do not know whether $\nu$ is absolutely continuous, or whether it has atoms at positive residues. It has none at $0$: $\nu(\{0\})=\lim_j\dens(P_j)$, and $\dens(P_j)\to0$ is a kernel-checked theorem of the author's Lean development, \nolinkurl{Collatz.TerminalTowerTightness.density_two_pow_tendsto_zero}. For the identity, $R\le\varepsilon_j$ on $P_j$ gives $\nu([0,\varepsilon_j+\eta))\ge\dens(P_j)$ for every $\eta>0$. Conversely, if $n\in B$ is not a power of $2$ and $R(n)<\log_2\frac{4^k}{4^k-1}$, then the last odd value $(4^i-1)/3$ of its orbit before $1$ has $i>k$, so $n\in P_{2k+2}$, and hence $\nu([0,\log_2\frac{4^k}{4^k-1}))\le\dens(P_{2k+2})$.
+(1) For the shortcut clock, a computation-free proof of the cap $\sup\{\Res(v):v\in B,\ 3\nmid v\}<3$ remains open. By Theorem~\ref{thm:basin}(a), a proof that $\nu$ has a singular part, that $\operatorname{Leb}(\mathcal S)=0$, or of any violation of $\nu\le(h/\aaa)\operatorname{Leb}$ would also give census-free shortcut teeth on $B$. Whether $\nu$ is absolutely continuous or has atoms at positive residues is open. It has none at $0$: $\nu(\{0\})=\lim_j\dens(P_j)$, and $\dens(P_j)\to0$ is a kernel-checked theorem of the author's Lean development, \nolinkurl{Collatz.TerminalTowerTightness.density_two_pow_tendsto_zero}. For the identity, $R\le\varepsilon_j$ on $P_j$ gives $\nu([0,\varepsilon_j+\eta))\ge\dens(P_j)$ for every $\eta>0$. Conversely, if $n\in B$ is not a power of $2$ and $R(n)<\log_2\frac{4^k}{4^k-1}$, then the last odd value $(4^i-1)/3$ of its orbit before $1$ has $i>k$, so $n\in P_{2k+2}$, and hence $\nu([0,\log_2\frac{4^k}{4^k-1}))\le\dens(P_{2k+2})$.
 
 (2) Can one prove without computation that $\bar\nu$ is not uniform, for instance that $\widehat\nu(1)\ne0$?
 
@@ -550,7 +586,9 @@ The computations in this section are finite and illustrate the theorems; they ar
 In the samples tested, no central clock is empty under sampling from $[1,X]$, as Theorem~\ref{thm:B-occupancy} requires for large $X$. For narrow windows the gaps of $\mathcal S$ matter. The finite proxy $\mathcal S_N$, the set of residues of convergent non-multiples of $3$ below $N=10^6$, has the gap $(0.014557,0.093109)$, of length $0.078553$, below the bound of Theorem~\ref{thm:B}(b); its right end is the point $R(5)$. On $[2^{26},1.01\cdot2^{26})$ the observed proportion of empty central shortcut bins is $0.8383$, against the asymptotic upper bound $0.8262$ given by $\mathcal S_N\subseteq\mathcal S$ and Theorem~\ref{thm:empty}; as in the caption, this is a finite-$X$ effect.
 
 \section*{Dependencies}
-The paper depends on the preprint \cite{L}, in its version~1, as follows: the statement of its timed passage theorem (Input~\ref{in:timed}); the positivity and density $h=\dens(B)>0$ \cite[Theorem 1.1]{L}; the elementary \cite[Lemmas 2.1, 2.2 and 6.1]{L}; the chain of \cite[Lemma 7.1, Proposition 7.2]{L}, which Lemma~\ref{lem:chain} reruns with other tests; and the estimates (L1)--(L5) from the proof of \cite[Theorem 5.3]{L}, used in Appendix~\ref{app:local}. It also uses positive predecessor density (Input~\ref{in:pos}), proved by Mazur \cite{MazurPred} in a Lean development with a written account accompanying it, and stated for all targets also by Shaik \cite{ShaikRate}; the positivity $h>0$ of \cite{L} rests on Mazur's target-one theorem \cite{MazurPos}. Input~\ref{in:OS} is proved in Appendix~\ref{app:sparsity}. Everything else is proved here. The table records which results use which inputs; a mark means that the input is used.
+The paper depends on the preprint \cite{L}, in its version~1, as follows: the statement of its timed passage theorem (Input~\ref{in:timed}); the positivity and density $h=\dens(B)>0$ \cite[Theorem 1.1]{L}; the elementary \cite[Lemmas 2.1, 2.2 and 6.1]{L}; the chain of \cite[Lemma 7.1, Proposition 7.2]{L}, which Lemma~\ref{lem:chain} reruns with other tests; and the estimates (L1)--(L5) from the proof of \cite[Theorem 5.3]{L}, used in Appendix~\ref{app:local}. It also uses positive predecessor density (Input~\ref{in:pos}), proved by Mazur \cite{MazurPred} in a Lean development with a written account accompanying it, and stated for all targets also by Shaik \cite{ShaikRate}; the positivity $h>0$ of \cite{L} rests on Mazur's target-one theorem \cite{MazurPos}. Input~\ref{in:OS} is proved in Appendix~\ref{app:sparsity}.
+
+Theorem~\ref{thm:ordinary-census-free} uses the uniform correction bound of \cite[Theorem~1]{GaoRigidity} together with the structural inputs for the ordinary local and empty-bin laws. Its lower bound for the empty-bin proportion follows from the correction bound and the clock identity alone by equidistribution. The table records the dependencies of the structural results and the census estimates.
 
 \begin{center}
 \small
@@ -620,6 +658,10 @@ N. El Jaouhari,
 \emph{A proof of the Applegate--Lagarias Conjecture A and the $3x+1$ growth exponent conjecture},
 preprint with Lean development, Zenodo, 2026.
 \url{https://zenodo.org/records/23025918}.
+
+\bibitem{GaoRigidity}
+D. Leen, \emph{A question of Gao on neighboring Collatz trajectories},
+preprint, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.23427780}.
 
 \bibitem{GT}
 M. V. P. Garcia and F. A. Tal,

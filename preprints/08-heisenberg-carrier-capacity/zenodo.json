@@ -9,7 +9,7 @@
         "name": "Leen, David"
       }
     ],
-    "description": "For any odd prime p, number field F containing mu_p, finite panel Sigma containing v | p and generators of Cl(F)/p, Galois T/F unramified outside Sigma, B = T F^{ab}, and finite class-2 exponent-p quotient rho: G_F ->> Q, we determine the exact minimum good-prime root-discriminant cost over all finite faithful carriers E/F (normal or not): min b_Sigma(E) = ((p-1)/p)(U - alpha_h(G)), where alpha_h(G) is the maximum independent-set weight of the prime-conflict graph with vertex weights h_v = p^{-b_v} log(Nv)/[F:Q], attained simultaneously at every good prime by a p-Kummer central twist. For a single order-p^3 Heisenberg flag, degree-p^2 carriers E_l attain ((p-1)^2/p^2) L + ((p-1)/p^2)(L - L_l) with exact Artin factorization zeta_{E_l}(s) = zeta_{F(c_l^{1/p})}(s) prod_{chi != 1} L(s, rho_chi). The explicit global extension Q(zeta_{p^2}, q^{1/p^2})/Q(zeta_p) (q = 1+p mod p^2, Galois group C_{p^2} rtimes C_p) proves exponent p cannot be dropped from attainment. Specializing to p = 3 Collatz division flags proves binary-slope exhaustion, the (2/(3 log 3)) log N (log log N - O(1)) band lower bound, exact certificates at 31 and 3455, an explicit non-bipartite 9-cycle, and presentation invariance (exact common incoming prefix field and two-length common-factor elimination).",
+    "description": "For F containing mu_p, a panel containing the primes over p and generators of Cl(F)/p, and T/F Galois unramified outside the panel, we minimize the outside-panel root-discriminant cost over all finite E/F such that E T F^ab contains the quotient field. For any finite Galois quotient with nontrivial good inertia of order p, write W for the total ramified good-prime weight and M for the largest sum of w_v/|C_v| captured by one elementary abelian p-subgroup. The minimum is (1-1/p)(W-M). A diagonal subgroup attains the formula for every prime including two. Over any number field containing mu_p we realize prescribed order-p generators as the only outside-panel inertia for class-two p-groups over a fixed panel, with arbitrary relative log-norm weights to any prescribed accuracy. Tame Grunwald approximation realizes prescribed order-p inertia classes for finite p-groups of any class at selected good primes, with decomposition equal to inertia and auxiliary ramification absorbed into an enlarged panel. For grade-one root elements in the exceptional parabolic radicals we determine all class sizes and simultaneous capacities for the 25 labelled deletions of F4, E6, E7 and E8, including F4 in characteristic two. The exterior-cube series has capacities 10, 15 and 21, with exponent 13 = 10 + 3 in class three. The E8/D7 half-spin capacity is 22 of 64. The paper also gives the class-two Heisenberg carrier bill and Artin factorization, the obstruction from inertia of order p^2, Collatz division-flag costs, and incoming-path invariance for positive odd endpoints coprime to three.",
     "access_right": "open",
     "license": "cc-by-4.0",
     "keywords": [
@@ -19,7 +19,9 @@
       "Artin L-functions",
       "Kummer theory",
       "division fields",
-      "Collatz conjecture"
+      "Collatz conjecture",
+      "exceptional parabolic radicals",
+      "Chevalley groups"
     ],
     "related_identifiers": [
       {

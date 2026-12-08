@@ -1,6 +1,7 @@
 \documentclass[11pt]{amsart}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xurl,hyperref}
+\hypersetup{hidelinks}
 \emergencystretch=2.5em
 
 \newtheorem{theorem}{Theorem}[section]
@@ -17,6 +18,7 @@
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
+\newcommand{\Ztwo}{\mathbb{Z}_2}
 
 \title[First-Passage Descent for Polynomial Collatz Starts]{First-Passage Descent for Polynomial Collatz Starts at Integer and Prime Parameters}
 \author{David Leen}
@@ -26,11 +28,9 @@
 \begin{document}
 
 \begin{abstract}
-We prove unconditional bounded-time first-passage descent for sparse polynomial Collatz starts $P(m)$ at both integer and prime parameters, formally verified in Lean~4 (\texttt{PassageDescentBook} and submodules, zero \texttt{sorry}, zero custom axioms) directly on the literal ordinary Collatz map $S(n) = n/2$ ($n$ even), $3n+1$ ($n$ odd). The engine is an abstract \emph{two-condition first-passage descent theorem}: any finitely weighted source family obeying (i)~exponentially decaying $2$-adic startup bad-prefix mass and (ii)~uniform arc-mass bounds at every candidate clock multiplier and period $2^{a\lfloor e/q\rfloor}$ descends in at most $2Db$ literal Collatz steps to polylogarithmic ($< b^{K+1}$, outside $O(b^{-A})$) and power-saving ($< 2^{\varepsilon b}$, outside $O(2^{-cb})$) targets with no independence or resampling assumption across stages. Supplying both conditions via self-contained Hensel derivative-excision fiber bounds, Fej\'er kernels, and an all-degrees denominator-window Weyl differencing theorem proves that for \emph{every} nonconstant polynomial $P \in \Z[x]$ with positive leading coefficient (including squares $m^2$):
-(1)~for every $A > 0$, there exist $K, C_{\mathrm{time}}, C_{\mathrm{exc}}$ such that all $m \in [M, 2M)$ outside a fraction $C_{\mathrm{exc}}(\log M)^{-A}$ satisfy $\min_{j \le C_{\mathrm{time}}\log M} S^j(P(m)) \le (\log M)^K$;
-(2)~for every $\varepsilon > 0$, there exists $c > 0$ such that all $m \in [M, 2M)$ outside a fraction $C_{\mathrm{exc}} M^{-c}$ descend to $\le P(m)^\varepsilon$ in $O(\log M)$ steps; and
-(3)~using only an elementary Chebyshev dyadic prime-counting lower bound, both the polylogarithmic descent (directly formalized in Lean~4) and the power-saving descent (absorbing a logarithmic factor into $c$) transfer unconditionally to prime parameters $P(p)$ ($p \in [M, 2M)$ prime).
-We also prove uniform short-interval descent along odd progressions of length $X^\eta \le H \le X$ (with explicit resolution factor $X/H$ and stride exponent $\beta < 0.1718556\,\eta$), note a counting extension to Piatetski--Shapiro sequences $\lfloor m^\gamma \rfloor$, and include the Lean-verified nominal ballot survival bound $O(2^n n^{-3/2} 2^{-\kappa_* n})$ and quadratic shift-synchronization companion (\texttt{TwoSquareSynchronization}).
+For every nonconstant integer polynomial $P$ with positive leading coefficient, we prove that the ordinary Collatz orbit of $P(m)$ reaches a polylogarithmic threshold in $O(\log M)$ steps for $m\in[M,2M)$ outside a fraction $O((\log M)^{-A})$, for any $A>0$. For each $\varepsilon>0$ it reaches $P(m)^\varepsilon$ in the same order of time outside a fraction $O(M^{-c})$ for some $c>0$. Both conclusions also hold at prime parameters. The Lean~4 formalization combines an abstract two-condition descent theorem with startup bounds from Hensel fiber excision and all-clock arc bounds from Fej\'er localization and Weyl differencing. We also give uniform short-interval descent on odd progressions and a nominal ballot survival estimate.
+
+For a fixed shift $D$ and target interval $[0,R]$, the ordinary first-visit records of $P(m)$ and $P(m)+D$ agree outside a fraction $O_{P,D,R}((\log M)^{-1/(2k_P)})$, where $k_P$ is the maximum local degree of $P$ on $\Ztwo$. This gives exponent $1/4$ for $m^2$ and $m^2+1$. The proof uses Paper~P07's balanced-absorption tail and a sharp dyadic pullback bound. Lean~4 verifies the conditional transport framework in \nolinkurl{TwoSquareSynchronization}.
 \end{abstract}
 
 \maketitle
@@ -109,7 +109,8 @@ To instantiate Theorem~\ref{thm:abstract} on $P(m)$ ($m \in [M, 2M)$), we supply
 Let $P \in \Z[x]$ have degree $d \ge 1$ and $v := v_2(\operatorname{lc}(P'))$. On any residue class modulo $2^h$ with $2^h \nmid P'(m)$, Taylor expansion gives $v_2(P(m') - P(m)) = v_2(m' - m) + v_2(P'(m))$, so $P(m') \equiv P(m) \pmod{2^k}$ ($h \le k$) forces $m' \equiv m \pmod{2^{k-h}}$, yielding a $2^{2h}$ fiber cap on regular classes. For singular classes ($2^\ell \mid P'(m)$), synthetic division of $P'$ by $X - a$ bounds the number of singular inputs in $[0, N)$ by $(d - 1)(\lfloor N/2^\ell \rfloor + 1)$. Balancing $\ell = j + 1$ and $h = (d)j + v + 1$ against the exponential bad-prefix decay $\rho^k$ yields exponentially small startup failure mass $O_P(M \sigma^{\log M})$ for $P(m)$ on $[M, 2M)$.
 \end{proposition}
 
-\begin{proposition}[Fej\'er localization and denominator-window Weyl bound; Lean 4 verified]\label{prop:weyl}
+\begin{proposition}[Fej\'er and Weyl arc bounds, Lean~4 verified]\label{prop:weyl}
+\leavevmode
 \begin{enumerate}
   \item \textbf{Fej\'er arc bound:} For any $R \ge 1$, nonnegative weights $w_m$, and real phase $f(m)$, the Fej\'er kernel $R^{-1}|\sum_{j<R} e(ju)|^2 \ge R/4$ on $\|u\| \le 1/(2R)$ yields
   \[
@@ -127,23 +128,93 @@ Let $P \in \Z[x]$ have degree $d \ge 1$ and $v := v_2(\operatorname{lc}(P'))$. O
 Propositions~\ref{prop:hensel} and~\ref{prop:weyl} verify both conditions of Theorem~\ref{thm:abstract} for $P(m)$ on $[M, 2M)$ with $b \asymp d \log_2 M$ and $\mathrm{scale} \asymp M$, proving parts~(1) and~(2). For part~(3), an elementary self-contained Chebyshev lower bound gives $|\mathcal{P}_M| \ge c_0 M / \log M$ for all large $M$ (via central binomial coefficients $\binom{2M}{M}$ and prime-power Legendre valuations). Since every exceptional prime $p \in \mathcal{P}_M$ is an exceptional integer in $[M, 2M)$, dividing the integer exception bound by $|\mathcal{P}_M| \gg M/\log M$ loses only a factor $O(\log M)$: applying~(1) with exponent $A + 1$ gives $O((\log M)^{-A})$ for primes, and applying~(2) absorbs $\log M$ into $M^{-c'}$ for any $0 < c' < c$!
 \end{proof}
 
-\section{Nominal Ballot Survival and Quadratic Shift Synchronization}
+\section{Ballot Survival and Polynomial Synchronization}
 
-We conclude by recording two verified companion theorems from \texttt{PassageDescentBook/Ballot.lean} and \texttt{TwoSquareSynchronization.lean}.
-
-\begin{proposition}[Nominal ballot survival and quadratic shift synchronization; Lean 4 verified]\label{prop:companions}
+\begin{proposition}[Nominal ballot survival and two-square fibres, Lean~4 verified]\label{prop:companions}
+\leavevmode
 \begin{enumerate}
-  \item \textbf{Nominal ballot survival:} Let $B_n$ be the number of length-$n$ binary parity words whose nominal shortcut multiplier satisfies $3^{b_j}/2^j \ge 1$ for every $1 \le j \le n$. By exponential tilting to the critical rate $\kappa_* := 1 - H(1/\log_2 3)$ and a three-block strip/ballot decomposition, $B_n = O\bigl(2^n \, n^{-3/2} \, 2^{-\kappa_* n}\bigr)$.
-  \item \textbf{Sharp dyadic two-square bound:} For every $h \ge 0$, the number of pairs $(a, b)$ of integers in $[0, 2^h)$ with $a^2 + b^2$ in a fixed residue class or dyadic collision obeys the sharp bound $\le 2 \cdot 2^h$.
-  \item \textbf{Conditional quadratic shift synchronization:} Write $\operatorname{mergerFailureMass}(h, D)$ for the Haar mass of $2$-adic balanced-merger failures between $x$ and $x + D$ at depth $h$. If $\operatorname{mergerFailureMass}(h, D) \to 0$ as $h \to \infty$ (an open analytic input), then the shifted record-synchronization failure fractions for both $m^2$ versus $m^2 + D$ and $m^2 + 1$ versus $m^2 + 1 + D$ tend to $0$ as $M \to \infty$.
+  \item Let $B_n$ be the number of length-$n$ binary parity words whose nominal shortcut multiplier satisfies $3^{b_j}/2^j \ge 1$ for every $1 \le j \le n$. By exponential tilting to the critical rate $\kappa_* := 1 - H(1/\log_2 3)$ and a three-block strip/ballot decomposition, $B_n = O\bigl(2^n n^{-3/2} 2^{-\kappa_* n}\bigr)$.
+  \item For every $h\ge0$ and $b\in\Z/2^h\Z$, at most $2\cdot 2^h$ pairs $(a_1,a_2)\in[0,2^h)^2\cap\Z^2$ satisfy $a_1^2+a_2^2\equiv b\pmod{2^h}$. This uniform constant is sharp, attained at $h=1$.
 \end{enumerate}
 \end{proposition}
+
+For $n>0$ and $R\in\N$, let $V_R(n)$ record, for each $a\in[0,R]\cap\Z$, the first ordinary time $j\ge0$ at which $S^j(n)=a$, with value $\infty$ for an absent visit. For a nonconstant $P\in\Z[X]$, put
+\[
+ k_P=\max_{a\in\Ztwo}\operatorname{ord}_{X=a}(P(X)-P(a)).
+\]
+This is an integer between $1$ and $\deg P$. It is $1$ when $P'$ has no zero in $\Ztwo$.
+
+\begin{theorem}[Unconditional quantitative polynomial synchronization]\label{thm:sync}
+Let $P\in\Z[X]$ be nonconstant with positive leading coefficient, and fix $D\in\Z$ and $R\in\N$. For all sufficiently large integers $M$,
+\[
+ \frac{1}{M}\#\{m\in[M,2M)\cap\Z: V_R(P(m))\ne V_R(P(m)+D)\}
+ \ll_{P,D,R}(\log M)^{-1/(2k_P)}.
+\]
+In particular the exception fraction is $O_{D,R}((\log M)^{-1/4})$ for $P(X)=X^2$ and $P(X)=X^2+1$.
+\end{theorem}
+
+\begin{lemma}[Sharp dyadic pullback bound]\label{lem:pullback}
+For normalized Haar measure $\lambda$ on $\Ztwo$ and any measurable $E\subseteq\Ztwo$,
+\[
+ \lambda(P^{-1}E)\ll_P \lambda(E)^{1/k_P}.
+\]
+The exponent $1/k_P$ is optimal for a bound uniform in $E$.
+\end{lemma}
+
+\begin{proof}
+First, suppose $f$ on a dyadic ball $B=b+2^j\Ztwo$ satisfies
+$v_2(f(x)-f(y))=v_2(x-y)+s$ for distinct $x,y\in B$, with $s$ an integer and $j+s\ge0$. Its image is contained in $f(b)+2^{j+s}\Ztwo$. For each $t\ge0$, the $2^t$ depth-$(j+t)$ subballs of $B$ go to distinct depth-$(j+s+t)$ classes in that target ball. Every target class is therefore met, and compactness gives surjectivity onto the target ball. Counting these classes shows that $f$ transports normalized Haar on $B$ to normalized Haar on its image. In particular,
+\[
+ \lambda(B\cap f^{-1}E)=2^s\lambda(E\cap f(B)).
+\]
+
+The critical points $a$ with $P'(a)=0$ in $\Ztwo$ are finite. Remove disjoint sufficiently small balls around them. At each point $b$ in the remaining compact set, on a sufficiently small ball about $b$, the difference quotient of $P$ has valuation $v_2(P'(b))$. Indeed, writing the Taylor expansion about $b$, each term of degree $i\ge2$ in the quotient of $P(b+u)-P(b+v)$ by $u-v$ is a sum of terms divisible by $2^{j(i-1)}$ when $u,v\in2^j\Ztwo$. Take $j>v_2(P'(b))$ and the ball inside the remaining set. A finite subcover and the scaled-isometry formula give a contribution $O_P(\lambda(E))$.
+
+At a critical point $a$ of local degree $k>1$, write
+\[
+ P(a+z)-P(a)=c z^k+\sum_{i>k}c_i z^i,\qquad c\ne0.
+\]
+On an annulus $z=2^j u$, $u$ odd, normalize by $c2^{kj}$ and write the resulting polynomial as $Q_j(u)$. For all sufficiently large $j$ its lowest-degree term is $u^k$, and all coefficients of terms of degree $>k$ have valuation greater than $s=v_2(k)$. Thus $v_2(Q_j'(u))=s$ on the odd units. On each odd class modulo $2^{s+1}$, Taylor expansion about one argument gives
+$v_2(Q_j(u)-Q_j(v))=v_2(u-v)+s$: the terms after the linear term gain at least $s+1$ after division by $u-v$. In the original input coordinate on each associated ball, the scaling exponent for $P$ is $v_2(c)+(k-1)j+s$. There are $2^s$ such classes, independent of $j$. Writing $e=\lambda(E)$, the volume of the annulus and the scaled-isometry formula bound its contribution by
+\[
+ O_P\bigl(\min\{2^{-j},\,2^{(k-1)j}e\}\bigr).
+\]
+Choose the removed balls small enough for these estimates. For $0<e\le1$, the sum over $j$ up to $J=\lfloor k^{-1}\log_2(1/e)\rfloor$ is $O_P(e\,2^{(k-1)J})$ and the tail is $O(2^{-J})$. Both are $O_P(e^{1/k})$. When $e=0$, each annulus and each regular ball contributes zero. The critical points themselves have measure zero. Since $k\le k_P$, summing the finitely many contributions proves the inequality. The argument on balls first applies to Borel sets and then to the Haar completion, because null target sets have null preimages.
+
+For sharpness, take $a$ with local degree $k_P$ and choose $j$ large enough that the leading Taylor term dominates on $a+2^j\Ztwo$. That ball is mapped into $P(a)+2^{v_2(c)+k_P j}\Ztwo$, where $c$ is the first nonzero Taylor coefficient. The target ball has measure $2^{-v_2(c)-k_P j}$ and its preimage has measure at least $2^{-j}$. An exponent larger than $1/k_P$ fails as $j\to\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sync}]
+Extend the shortcut map $T$ to $\Ztwo$ by the same parity formulas. Let $E_h(D)$ be the set of bases $x\in\Ztwo$ for which $(x,x+D)$ fails \texttt{BalancedMerger} at shortcut depth $h$, meaning that either the endpoints or the two counts of odd shortcut steps differ. For any $u\in\Ztwo$, changing $x$ to $x+2^h u$ leaves the first $h$ parities unchanged, by induction on the steps. The first $i$ steps multiply the change by $3^{b_i(x)}/2^i$, so the final change is $3^{b_h(x)}u$. The same holds for $x+D$. When the counts agree, the two final changes coincide, and when the counts differ the merger already fails. Hence $E_h(D)$ is a union of classes modulo $2^h$.
+
+Paper~P07's uniform pair-absorption theorem and its exact-cylinder and clock-realization lemmas~\cite[Theorem~1.5 and Lemmas~2.1--2.2]{Leen2026PairAbsorption} supply the merger estimate. Under a Haar base, each length-$h$ labelled history is one cylinder of measure $2^{-h}$. Absorption by depth $h$ identifies the two endpoints and their odd counts, and the equality persists through depth $h$. In particular,
+\[
+ \lambda(E_h(D))\le
+ \min\left\{1,A\sqrt{\frac{1+\log(1+|D|)}{h}}\right\}
+ \qquad(h\ge1)
+\]
+for an absolute $A$. For $D=0$ the failure set is empty.
+
+For positive integer starts above $2^h R$, every shortcut value up to depth $h$ exceeds $R$ because $T(n)\ge n/2$. An intermediate ordinary value on an odd shortcut is twice the following shortcut value, so it also exceeds $R$. A balanced merger with common odd count $b$ gives the same state at ordinary time $h+b$ and the same future. The ordinary visits to $[0,R]$ can only occur in that common future, so the entire absolute first-visit records agree.
+
+For integer $m$, the condition $P(m)\in E_h(D)$ is periodic modulo $2^h$. A full period contains exactly $2^h\lambda(P^{-1}E_h(D))$ failures and an incomplete period contains at most that many. Thus, whenever both starts exceed $2^hR$ throughout the octave, the exception fraction is bounded by
+\[
+ (1+2^h/M)\lambda(P^{-1}E_h(D))
+ \ll_P(1+2^h/M)\lambda(E_h(D))^{1/k_P}.
+\]
+Set $h=\lfloor\tfrac12\log_2 M\rfloor$. Since $P$ has positive leading coefficient and degree at least one, the smaller start is $\gg_P M^{\deg P}$ throughout the octave for all sufficiently large $M$ with fixed $D$. This verifies the height condition for fixed $R$, and $2^h/M\le M^{-1/2}$. The absorption estimate now gives the claimed rate. Both square polynomials have $k_P=2$ at $a=0$.
+\end{proof}
+
+\begin{remark}[Lean~4 verification scope]
+The nominal ballot result is formalized in \nolinkurl{PassageDescentBook/Ballot.lean}. The module \nolinkurl{Langlands/TwoSquareSynchronization.lean} verifies the two-square fibre bound, the balanced-merger implication for absolute ordinary visit records, the finite polynomial transport bound, and density-one synchronization conditional on the merger failure mass tending to zero. Theorem~\ref{thm:sync} is the written composition of Paper~P07's balanced-absorption tail, Lemma~\ref{lem:pullback}, and the first-visit transport.
+\end{remark}
 
 \begin{remark}[Next open inference]
 The present method reaches polylogarithmic thresholds $(\log M)^K$ on every polynomial $P(m)$ in $O(\log M)$ steps; pushing degree-$\ge 2$ polynomials down to arbitrary diverging thresholds $f(m) \to \infty$ (analogous to Tao~\cite{Tao2022} on dense integers) requires a moving-scale landing-law estimate controlling the mass of first landings from $P(m)$ inside small exceptional subsets of a low landing band.
 \end{remark}
 
-\begin{thebibliography}{12}
+\begin{thebibliography}{13}
+\raggedright
 \bibitem{AddarioBerryReed2008} L.~Addario-Berry and B.~A.~Reed, \emph{Ballot theorems for random walks with finite variance}, arXiv:0802.2491 (2008).
 \bibitem{Allikvere2026} J.~Allikvere, \emph{Almost all Collatz orbits attain almost bounded values in natural density}, Zenodo, \texttt{doi:10.5281/zenodo.21499244} (2026).
 \bibitem{Everett1977} C.~J.~Everett, \emph{Iteration of the number-theoretic function $f(2n)=n$, $f(2n+1)=3n+2$}, Adv.\ Math.\ \textbf{25} (1977), 42--45.
@@ -151,6 +222,7 @@ The present method reaches polylogarithmic thresholds $(\log M)^K$ on every poly
 \bibitem{IwaniecKowalski2004} H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications \textbf{53}, 2004.
 \bibitem{Korec1994} I.~Korec, \emph{A density estimate for the $3x+1$ problem}, Math.\ Slovaca \textbf{44} (1994), 85--89.
 \bibitem{KrasikovLagarias2003} I.~Krasikov and J.~C.~Lagarias, \emph{Bounds for the $3x+1$ problem using difference inequalities}, Acta Arith.\ \textbf{109} (2003), 237--258.
+\bibitem{Leen2026PairAbsorption} D.~Leen, \emph{Quantitative synchronization of Collatz trajectories}, Paper~P07 (2026), \href{https://doi.org/10.5281/zenodo.23268755}{doi:10.5281/zenodo.23268755}.
 \bibitem{Mazur2026} L.~Mazur, \emph{Natural-density almost-bounded Collatz orbits in logarithmic time}, ProofAtlas (July 2026).
 \bibitem{Shaik2026} I.~A.~Shaik, \emph{Polylogarithmic descent for almost all Collatz orbits in natural density}, Zenodo, \texttt{doi:10.5281/zenodo.23132901} (2026).
 \bibitem{Tao2022} T.~Tao, \emph{Almost all orbits of the Collatz map attain almost bounded values}, Forum Math.\ Pi \textbf{10} (2022), e12.

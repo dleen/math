@@ -27,7 +27,9 @@
 \begin{document}
 
 \begin{abstract}
-Let $\beta > 1$ and $x \in \R$ be real algebraic numbers, and define the floor $\beta$-expansion of $x$ by $x_0 = x$, $d_{n+1} = \lfloor \beta x_n \rfloor$, and $x_{n+1} = \beta x_n - d_{n+1}$ (the greedy $\beta$-expansion on $[0,1]$). We prove that either the digit word $d = (d_n)_{n \ge 1}$ is eventually periodic, or its factor complexity satisfies $p_d(n)/n \to \infty$. This removes the Pisot and Salem restriction $M(\beta) = \beta$ from Adamczewski and Bugeaud's qualitative complexity dichotomy. The proof rests on a three-way tail-height equivalence for words over a finite subset of a number field $K$: if $\liminf p_a(n)/n < \infty$ and $\sum_{j \ge 0} a_j t^j$ is algebraic over $K$ at a single contracting place $v_0$ ($|t|_{v_0} < 1$), then the tails $X_n = t^{-n}(\alpha - \sum_{j<n} a_j t^j)$ satisfy $\liminf h(X_n)/n = 0$, equivalently $\alpha \in K$ agrees with $\sum_{j \ge 0} a_j t^j$ at every contracting place of $K$, equivalently $h(X_n) = O(\log(n+2))$. As a two-line local consequence, every rational seed $x$ with $v_\ell(x) < v_\ell(Q)$ at some prime $\ell \mid Q$ (in particular $x = 1$) has $p_d(n)/n \to \infty$ in every reduced rational base $P/Q > 1$. For arbitrary integer alphabets $\cA \subset \Z$ at $t = Q/P$ ($1 \le Q < P$, $\gcd(P,Q)=1$), we prove an exact-overlap dichotomy decided by a finite directed graph on $\{-H,\dots,H\}$ with $H = \lfloor (\max \cA - \min \cA)/(P-Q) \rfloor$. Lean~4 (\texttt{DleenMath.AlgebraicBaseComplexity}) verifies the finite carry-graph equivalence, both residue criteria, the infinite-word overlap converse, periodicity from finite tails without overlap, rational-base non-periodicity, and the complexity limit (indeed an exponential lower bound) under polynomial state separation; the powered-block decomposition, Subspace Theorem argument, and arithmetic derivation of separation are proved in the text.
+Let $\beta>1$ and $x$ be real algebraic. We prove that the greedy $\beta$-expansion of $x$ is eventually periodic or its factor complexity satisfies $p_d(n)/n\to\infty$, removing the Pisot and Salem restriction from the qualitative dichotomy. The proof gives a tail-height criterion for finite-alphabet power series over a number field $K$. For a word of finite lower linear complexity with sum algebraic over $K$ at one contracting place, the tail heights are sublinear along a subsequence. This is equivalent to a common value in $K$ at every contracting place and to logarithmic tail height. In reduced rational base $P/Q>1$, the local inequality $v_\ell(x)<v_\ell(Q)$ at some prime $\ell\mid Q$ forces nonperiodicity and the full complexity limit, in particular for $x=1$.
+
+For every $t\in K^\times$ with $|t|_v\ne 1$ at all archimedean places and every finite alphabet in $\mathcal O_K$, a finite carry graph decides whether there is an exact overlap. Closed carries are integral even when $t$ has denominators. An overlap yields an aperiodic linear-complexity word with one common value in $K$. In the absence of overlap, every aperiodic word of finite lower linear complexity has transcendental sums at all contracting places. A unit-modulus conjugate can force a nonregular overlap language for a bounded integer alphabet. The number-field carry graph and neutral-place construction are proved in the text. Lean~4 verifies the rational carry graph, both rational residue criteria, the finite-tail periodicity and overlap witness statements, and complexity from polynomial state separation.
 \end{abstract}
 
 \maketitle
@@ -68,6 +70,7 @@ Let $P > Q \ge 2$ be coprime integers and $\beta = P/Q$. For every rational numb
 The valuation hypothesis in Corollary~\ref{cor:rational} cannot simply be dropped as a universal sufficient condition: at $\beta = 5/2$ and $x = 2/3$ ($v_2(2/3) = 1 = v_2(2)$), one has $\frac{5}{2}\cdot\frac{2}{3} - 1 = \frac{2}{3}$, so the greedy expansion is the constant word $1, 1, 1, \dots$ (whereas an individual seed failing the hypothesis at step~$0$ may satisfy it after one shift, e.g.\ $x = 2/7$ in base $5/2$, whose first tail is $5/7$). Likewise, dropping tail determinism in Theorem~\ref{thm:greedy} permits linear-complexity aperiodic expansions even over $\{0,1\}$: at the golden ratio $\beta = \varphi$ ($t = \varphi^{-1}$ satisfies $1 = t + t^2$), the blocks $100$ and $011$ have equal value, so substituting them into an aperiodic linear-complexity binary word gives an aperiodic linear-complexity expansion of $\varphi/2 \in [0,1]$.
 
 For rational $t = Q/P$ and arbitrary integer alphabets $\cA \subset \Z$, exact block collisions characterize completely when aperiodic linear-complexity words can produce algebraic values.
+Theorem~\ref{thm:hyperbolic} extends the carry-graph criterion and the dichotomy to every archimedean-hyperbolic algebraic $t$ with integral digits. Its vertices are algebraic integers in a bounded Minkowski box. Theorem~\ref{thm:neutral} shows that at a neutral archimedean place the full overlap language can require infinitely many states. The Lean~4 correspondence below concerns the rational carry graph and finite-tail results.
 
 \begin{definition}[Exact overlap]
 Fix coprime integers $P > Q \ge 1$, $t = Q/P$, and a nonempty finite alphabet $\cA \subset \Z$. An \emph{exact overlap} is a pair of distinct words $U, V \in \cA^m$ ($m \ge 1$) such that $[U]_t = [V]_t$, where $[U]_t := \sum_{j=0}^{m-1} U_j t^j$.
@@ -197,6 +200,91 @@ Suppose $\liminf p_a(n)/n < \infty$ and $a$ is not eventually periodic. By Theor
 For integer bases $b \ge 2$ and for the $(3/2)^n$ steering word, Stephan~\cite{Stephan2026} recently uniformized the Evertse--Ferretti interval theorem over arbitrary sets of weights to prove the quantitative lower bound $p(n) > C n(\log n)^\eta$ infinitely often for every $\eta < 1/2$ (machine-verified in Lean~4), while Bugeaud~\cite{Bugeaud2026} showed that only finitely many powers of $3$ have Sturmian or linear-complexity binary expansions. By contrast, Theorems~\ref{thm:coherence}--\ref{thm:greedy} operate qualitatively across \emph{every} real algebraic base $\beta > 1$ (removing the Pisot/Salem hypothesis $M(\beta) = \beta$), and Theorem~\ref{thm:overlap} characterizes exact overlap redundancy for arbitrary integer alphabets at $t = Q/P$.
 \end{remark}
 
+\section{Hyperbolic Algebraic Carry Graphs}
+
+At an archimedean place $v$ use the ordinary modulus of a representative embedding. Say that $t\in K^\times$ is \emph{archimedean-hyperbolic} if $|t|_v\ne 1$ at every archimedean place. For a word $U$ of length $m$ write $[U]_t=\sum_{j<m}U_jt^j$ as before. An exact overlap is an equality $[U]_t=[V]_t$ with $U\ne V$ of the same length.
+
+\begin{theorem}[Hyperbolic carry graph and transcendence dichotomy]\label{thm:hyperbolic}
+Let $t\in K^\times$ be archimedean-hyperbolic, let $\cA\subset\mathcal O_K$ be finite and nonempty, and put $D=\cA-\cA$ and $\Delta_v=\max_{d\in D}|d|_v$. The set
+\[
+  \mathcal B=\left\{c\in\mathcal O_K:
+    |c|_v\le \frac{\Delta_v}{|1-|t|_v|}\text{ for every }v\mid\infty\right\}
+\]
+is finite and effectively enumerable. Give it an edge $c\to c'$ when $tc'-c\in D$.
+\begin{enumerate}
+  \item Every carry on an exact overlap is integral and lies in $\mathcal B$. An exact overlap exists if and only if the graph has a walk from $0$ to $0$ visiting a nonzero vertex. In particular, the full language of equal-value pairs, read synchronously over $\cA\times\cA$, is regular.
+  \item In the absence of exact overlaps, every word $a\in\cA^\N$ whose sums $\sum_{j\ge 0}a_jt^j$ agree with a single $\alpha\in K$ at all contracting places is eventually periodic. In the presence of an overlap, some non-eventually-periodic word with $p_a(n)=O(n)$ has such a common value in $K$.
+  \item Absence of overlaps is equivalent to the following property: for every non-eventually-periodic word $a$ with $\liminf p_a(n)/n<\infty$, the sum is transcendental over $K$ at every contracting place.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For paired digits $(U_j,V_j)$ set $d_j=U_j-V_j$ and define $c_0=0$ and $tc_{j+1}=c_j+d_j$. Induction gives $c_n=t^{-n}\sum_{j<n}d_jt^j$. Thus equal values mean $c_m=0$, and a pair consists of distinct words exactly when some carry is nonzero on the resulting closed path.
+
+At a finite place with $|t|_v\ge 1$, induction from $c_0=0$ in $c_{j+1}=t^{-1}(c_j+d_j)$ gives $|c_j|_v\le\Delta_v$ by the ultrametric inequality. At a finite place with $|t|_v<1$, the same bound follows by induction from $c_m=0$ in $c_j=tc_{j+1}-d_j$. Since $\Delta_v\le 1$ at all finite places, every closed carry belongs to $\mathcal O_K$, independently of the denominators of $t$. At an archimedean place with $|t|_v>1$, forward iteration bounds $|c_j|_v$ by $\Delta_v\sum_{k=1}^j|t|_v^{-k}\le\Delta_v/(|t|_v-1)$. For $|t|_v<1$, backward iteration bounds it by $\Delta_v\sum_{k=0}^{m-j-1}|t|_v^k\le\Delta_v/(1-|t|_v)$.
+
+Under the Minkowski embedding, $\mathcal O_K$ is a lattice and these archimedean bounds give a compact product of intervals and disks. For effective enumeration, use an integral basis and the inverse real Minkowski matrix to bound each integer coordinate by a rational enclosure. Test candidate vertices and edges by exact algebraic comparisons. Each edge can be realized by a pair with difference $tc'-c$. In the automaton one reads a pair by taking its prescribed carry transition, with a rejecting sink when the next carry is outside $\mathcal B$. The initial and accepting state is $0$. To accept only distinct pairs, one also records whether a nonzero carry has occurred.
+
+For (2), put $X_n=t^{-n}(\alpha-\sum_{j<n}a_jt^j)$. These tails are bounded at contracting places by the series for the remaining digits. At other archimedean places $|t|_v>1$, so the forward tail recurrence $X_{n+1}=t^{-1}(X_n-a_n)$ gives a uniform bound. At noncontracting finite places the same recurrence gives $|X_n|_v\le\max(1,|\alpha|_v)$. Outside a fixed finite set of places, $t$ is a unit and $\alpha$ and the digits are integral, so the tails are integral there. The heights of the $X_n\in K$ are therefore bounded, and Northcott's theorem makes the tail set $\mathcal T$ finite. In the absence of overlaps, for any fixed $m$ the pair $(X_j,X_{j+m})$ determines the length-$m$ block starting at $j$, since its value is $X_j-t^m X_{j+m}$. Thus $p_a(m)\le|\mathcal T|^2$. The nondecreasing complexity must satisfy $p_a(m+1)=p_a(m)$ at some length $m$. Each length-$m$ factor then has a unique right extension, so the successive factors follow a deterministic map on a finite set and eventually repeat periodically.
+
+Conversely, substitute distinct equal-value blocks $U,V$ of length $m$ for the two letters of the binary indicator of powers of two. That indicator has $O(n)$ complexity: starts before the least power of two $\ge n$ contribute $O(n)$ factors, and later windows contain at most one mark. In the image, a factor is determined by its alignment and a factor of the indicator of length at most $\lceil n/m\rceil+1$, so the image has $O(n)$ complexity too. If the image had an eventual period $r$, its period $mr$ would induce the eventual period $r$ of the indicator, contrary to its arbitrarily long gaps between marks. The image has common value $[U]_t/(1-t^m)\in K$ by summation in blocks.
+
+For (3), there is at least one contracting place by hyperbolicity and the product formula. Algebraicity at even one contracting place under the complexity hypothesis yields coherence by Theorem~\ref{thm:coherence}. In the absence of overlaps, (2) then gives periodicity. An overlap supplies the converse by (2).
+\end{proof}
+
+\begin{example}[Exact carry computations]
+Table~\ref{tab:hyperbolic} uses $\beta=t^{-1}>1$ at the chosen real embedding. The state counts are for vertices reachable from $0$ within the carry box, before any pruning by return to $0$. Each witness lists digits in the order of increasing powers of $t$.
+\end{example}
+
+\begin{table}[htbp]
+\centering
+\caption{Reachable binary carries and first overlaps for consecutive alphabets.}
+\label{tab:hyperbolic}
+\small
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+$\beta$ & Binary states & Binary overlap & First $M$ & Witness over $\{0,\ldots,M\}$\\
+\midrule
+$(1+\sqrt5)/2$ & $7$ & yes & $1$ & $011=100$\\
+$\sqrt2$ & $11$ & no & $2$ & $122=220$\\
+$1+\sqrt2$ & $1$ & no & $2$ & $122=201$\\
+$(3+\sqrt5)/2$ & $1$ & no & $2$ & $1221=2002$\\
+$(3+\sqrt{13})/2$ & $1$ & no & $3$ & $233=302$\\
+$3/\sqrt2$ & $1$ & no & $9$ & $799=990$\\
+Largest root of $x^3-3x^2+1$ & $1$ & no & $2$ & $122211=200022$\\
+Largest root of $x^3-3x+1$ & $3$ & no & $2$ & $112221=220002$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For these computations, start at $0$ and for each reached $c$ test $\beta(c+d)$ for all integer differences $-M\le d\le M$. For integral $\beta$ this stays in $\Z[\beta]$. Represent states in the power basis, reduce modulo the minimal polynomial, and test the bounds $|c|_v\,\big||\beta|_v-1\big|\le M|\beta|_v$ at all real conjugates by rational isolating intervals. Equality is tested by polynomial reduction. For the cubics in table order, use the isolating intervals $(-1,0),(0,1),(2,3)$ and $(-2,-1),(0,1),(1,2)$, respectively. The quadratic conjugates are given directly by their radicals. A nonzero reached vertex with a transition to $0$ certifies an overlap. For $3/\sqrt2$, reduce modulo $x^2-9/2$ and also require $c\in\Z[\sqrt2]$ at each transition. It has three reachable states for $M=3$ and fifteen for $M=9$. The lower bound $M\ge 9$ follows from Gauss's lemma: a nonzero integer difference polynomial vanishing at $t=\sqrt2/3$ is divisible in $\Z[z]$ by $9z^2-2$, so its leading coefficient has modulus at least $9$.
+
+\begin{theorem}[A neutral conjugate can force nonregularity]\label{thm:neutral}
+If $t\in K^\times$ has a conjugate $\tau$ of modulus $1$, there is an integer $M$ such that the full language of equal-value pairs over $\{0,\ldots,M\}$ is nonregular. This holds also for the language restricted to distinct pairs.
+\end{theorem}
+
+\begin{proof}
+Let $P(z)=\sum_{k=0}^d p_k z^k$ be a primitive integer minimal polynomial of $t$. For an integer $L\ge d$ put $a_j=\max(0,L-|j-L|)$ for $j\in\Z$ and form the finite complex cofactor with coefficients $b_j=a_j\tau^{-j}$. In its product with $P$, the coefficient at index $j$ is
+\[
+  \tau^{-j}\sum_{k=0}^d p_k\tau^k(a_{j-k}-a_j),
+\]
+since $P(\tau)=0$. The tent envelope satisfies $|a_{j-k}-a_j|\le k$, so these coefficients have modulus at most $\sum_k k|p_k|$. Round the real and imaginary parts of the cofactor separately to the nearest integers. Multiplying either rounded cofactor by $P$ increases the coefficient bound by at most $\tfrac12\sum_k|p_k|$. Thus the two integer products have coefficients in $[-M,M]$, where $M=\lceil\sum_k(k+\tfrac12)|p_k|\rceil$ is independent of $L$. Both products vanish at $t$. Realizing each coefficient $d_j$ by the pair $(\max(d_j,0),\max(-d_j,0))$ gives complete equal-value paths.
+
+Compute the carry at index $L$ at the embedding sending $t$ to $\tau$. For the unrounded cofactor, only terms with cofactor index $L-m$, $1\le m\le d$, contribute: all earlier indices contribute a multiple of $P(\tau)=0$. The carry is therefore
+\[
+\begin{aligned}
+  \sum_{m=1}^d b_{L-m}\tau^{-m}\sum_{k<m}p_k\tau^k
+    &= L\tau^{-L}\sum_{k<d}(d-k)p_k\tau^k+O(1)\\
+    &= -L\tau^{1-L} P'(\tau)+O(1).
+\end{aligned}
+\]
+Here $a_{L-m}=L-m$, and the constants depend only on $P$ and $\tau$. The same finite sum shows that combining the two rounded carries with coefficients $1,i$ changes the result by $O(1)$. Since $P'(\tau)\ne0$ by separability, the modulus of this combined carry grows without bound. Consequently the individual closed paths realize infinitely many distinct nonzero carries.
+
+For each such carry choose a prefix reaching it and a suffix returning it to $0$. The chosen suffix acts on an arbitrary carry by an affine map with nonzero slope $t^{-s}$, where $s$ is its length. It accepts its own prefix and rejects every prefix reaching a different carry. A finite automaton would have to reach a different state on each of these prefixes. This proves nonregularity.
+\end{proof}
+
+For example, at the Salem base with polynomial $z^4-z^3-z^2-z+1$, the real-part tent construction gives exact differences of modulus at most $6$ at tent lengths $20,40,80,160$. With rational isolating intervals at the neutral conjugate, the corresponding carry moduli are certified to exceed $53,105,215,423$, respectively. The nonregularity conclusion concerns the language of all overlap pairs.
+
 \section{Lean 4 Verification Scope}
 
 The module \texttt{lean/DleenMath/AlgebraicBaseComplexity.lean} (importing only \texttt{Mathlib}, zero warnings, zero \texttt{sorry}, axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only) verifies:
@@ -208,6 +296,7 @@ The module \texttt{lean/DleenMath/AlgebraicBaseComplexity.lean} (importing only 
   \item pointwise exponential complexity lower bound and $p_d(n)/n \to \infty$ for arbitrary real $x_0$ from polynomial state separation (\texttt{greedy\_\allowbreak factorComplexity\_\allowbreak exp\_\allowbreak lower\_\allowbreak of\_\allowbreak height\_\allowbreak lower}, \texttt{greedy\_\allowbreak complexity\_\allowbreak tendsto\_\allowbreak infty\_\allowbreak of\_\allowbreak height\_\allowbreak lower}).
 \end{itemize}
 The powered-block decomposition (Lemma~\ref{lem:decomp}), Subspace Theorem vanishing (Lemma~\ref{lem:vanishing}), and the arithmetic derivation of polynomial separation and finite tails from Theorem~\ref{thm:coherence} are proved in Sections~2--3 above.
+The number-field carry graph and the neutral-place construction are proved in Theorems~\ref{thm:hyperbolic} and~\ref{thm:neutral}. The Lean carry-graph and overlap statements listed here use rational $t$.
 
 \begin{thebibliography}{9}
 \bibitem{AB2007Ann} B.~Adamczewski and Y.~Bugeaud, \emph{On the complexity of algebraic numbers I. Expansions in integer bases}, Ann.\ of Math.\ \textbf{165} (2007), 547--565.

@@ -31,13 +31,14 @@
 \date{December 2026}
 
 \begin{document}
+\raggedbottom
 
 \begin{abstract}
 We prove an exponential finite-family lower bound for the $3$-division fields of the positive-sheet elliptic marks attached to dyadic first crossings of the Syracuse map, allowing arbitrarily repeated cubic point fields and requiring no hypothesis on elapsed orbit time. Fix a finite number field $F \supset \Q(\zeta_3)$ containing the $3$-torsion of the six reciprocal receivers $W_{r,\pm}$ ($r \in \{(2,2), (2,4), (4,2)\}$), let $T = F(W_{r,\pm}[3^\infty] : r)$ be their full six-receiver $3$-primary torsion tower, and for each derived depth $\ell \ge 0$ define $K_\ell := T \operatorname{Fix}(G_F^{(\ell+1)})$ (so $K_0 = B = T F^{\mathrm{ab}}$). Let $a \ge 1$ be a common $3$-adic open-image level of the three plus curves over $F$, and set $C_\ell := 2a(2^\ell - 1)$ (halving the previous derived-depth delay). Using the last mark in the largest row-and-parity class as a single common anchor for centered $0/1$ subset sums together with the Lean-4-verified open-ball height-packing theorem of~\cite{Leen2026Paper03}, we prove that any $N$ physical plus marks at distinct dyadic levels in $[\lceil J/2 \rceil, J]$ ($J \ge J_0(F)$) satisfy
 \[
   \bigl[K_\ell\bigl(3^{-n} Q_{r_j,+}(p_j) : 1 \le j \le N\bigr) : K_\ell\bigr] \ge 2^{N/12 - 1}
 \]
-at the exact logarithmic depth $n = C_\ell + c_1 + \lceil \frac{1}{2}\log_3(8 r J / c_h) \rceil$ ($r = \lceil N/6 \rceil - 1$), doubling the leading exponent over consecutive-pair differencing. Because $F^{\mathrm{ab}} F^{\mathrm{Kum}} \subseteq \operatorname{Fix}(G_F^{(2)})$, the same exponential lower bound holds over the enlarged Kummer-paid base $T F^{\mathrm{ab}} F^{\mathrm{Kum}} \subseteq K_1$ at depth delay $C_1 = 2a$. For all-depth ordinary-fibre realization on a single $g$-dimensional abelian variety with fixed finite prepayment and depth shift, the finite-level estimate yields $g \gg_F N / \log N$ under no admission hypothesis, while combining dyadic-band repulsion~\cite{Leen2026Paper06} with distinct-character lattice separation upgrades this on complete admitted bands to the \emph{optimal linear order} $g \gg_F J$.
+at the exact logarithmic depth $n = C_\ell + c_1 + \lceil \frac{1}{2}\log_3(8 \max(r,1) J / c_h) \rceil$ ($r = \lceil N/6 \rceil - 1$), doubling the leading exponent over consecutive-pair differencing. Because $F^{\mathrm{ab}} F^{\mathrm{Kum}} \subseteq \operatorname{Fix}(G_F^{(2)})$, the same exponential lower bound holds over the enlarged Kummer-paid base $T F^{\mathrm{ab}} F^{\mathrm{Kum}} \subseteq K_1$ at depth delay $C_1 = 2a$. For realization by the full ordinary division fibre of one point on a $g$-dimensional abelian variety, with a fixed shift and finite prepayment, the affine Galois action gives $g\gg_F\sqrt{N/\log(NJ+2)}$. When the receiver torsion is rational over the comparison field, the bound is $g\gg_F N/\log(NJ+2)$. On complete admitted bands, separation of distinct cubic characters strengthens the two bounds to $g\gg_F\sqrt J$ and $g\gg_F J$, respectively.
 \end{abstract}
 
 \maketitle
@@ -76,11 +77,26 @@ There exist constants $J_0 = J_0(F)$, $c_1 = c_1(F) \ge 0$, and $c_h = c_h(F) > 
 Let $F^{\mathrm{Kum}} := F(\mu_\infty, (F^\times)^{1/\infty})$ be the maximal Kummer extension of $F$. Since $F^{\mathrm{Kum}}/F(\mu_\infty)$ and $F(\mu_\infty)/F$ are abelian, $F^{\mathrm{ab}} F^{\mathrm{Kum}} \subseteq \operatorname{Fix}(G_F^{(2)})$ and hence $T F^{\mathrm{ab}} F^{\mathrm{Kum}} \subseteq K_1$. Consequently,~\eqref{eq:main-bound} holds unchanged over the base $T F^{\mathrm{ab}} F^{\mathrm{Kum}}$ at every depth $n \ge 2a + c_1 + \lceil \frac{1}{2}\log_3(8\max(r,1)J/c_h)\rceil$.
 \end{corollary}
 
-\begin{theorem}[All-depth receiver dimension: elementary and optimal linear bounds]\label{thm:receiver}
-Let $\mathcal{N} = \{p_1, \dots, p_N\}$ be physical first-crossing departures at distinct dyadic levels in $[\lceil J/2 \rceil, J]$ ($J \ge J_0$). Suppose there exist a fixed finite extension $E/K_\ell$, a fixed integer shift $\Delta \ge 0$, a $g$-dimensional abelian variety $A/E$, and a point $R_0 \in A(E)$ such that $K_\ell(3^{-h} Q_{r_j,+}(p_j) : 1 \le j \le N) \subseteq E(3^{-(h+\Delta)} R_0)$ for an unbounded sequence of depths $h \to \infty$.
+\begin{theorem}[All-depth receiver dimension]\label{thm:receiver}
+Under the hypotheses of Theorem~\ref{thm:main}, write $K_h^*$ for the
+joint source field on the left of~\eqref{eq:main-bound} at depth $h$.
+Let $E/K_\ell$ be finite, $\Delta\ge0$ fixed, $A/E$ an abelian
+variety of dimension $g\ge1$, and $R_0\in A(E)$. Suppose
+$K_h^*\subseteq E([3^{h+\Delta}]^{-1}R_0)$ for an unbounded sequence
+of $h$, where the right side is the field of the entire geometric fibre.
+Put $d_A=4g^2+2g$. If $[E(A[3^\infty]):E]<\infty$, one may instead
+take $d_A=2g$.
 \begin{enumerate}
-  \item \textbf{Elementary bound (no admission hypothesis).} Under the hypotheses of Theorem~\ref{thm:main} alone, $g \ge c_F N / \log(NJ + 2)$; on a complete band ($N = \lfloor J/2 \rfloor$), $g \gg_F J / \log J$.
-  \item \textbf{Optimal linear order on admitted bands.} If in addition every $p_j \in \mathcal{N}$ passes rank-three admission~\cite[Prop.~2.1]{Leen2026Paper06} and the distinct-character integral separation hypothesis (Section~\ref{sec:receiver}), then $g \ge \lceil N / (60 \cdot 3^{a_0}) \rceil$; on a complete admitted band, $g \gg_F J$, which matches the trivial upper bound $g \le N \le J$ up to a constant depending only on $F$.
+ \item Without an admission condition, $d_A\gg_F N/\log(NJ+2)$.
+ Thus $g\gg_F\sqrt{N/\log(NJ+2)}$ in general and
+ $g\gg_F N/\log(NJ+2)$ with the receiver torsion paid.
+ \item If every departure is rank-three admitted in the sense
+ of~\cite{Leen2026Paper06}, put
+ $a_T=\dim_{\F_3}\ker(\Q^\times/(\Q^\times)^3\to T^\times/(T^\times)^3)$
+ and $d=\lceil N/(60\cdot3^{a_T})\rceil$. Then $d_A\ge2d$.
+ On a complete admitted band ($N\asymp J$) this gives $g\gg_F\sqrt J$
+ in general and $g\ge d\gg_F J$ with the receiver torsion paid.
+ The product of the $N$ source curves realizes the latter order.
 \end{enumerate}
 \end{theorem}
 
@@ -103,7 +119,7 @@ where $c_h = c_h(F) > 0$ is Silverman's uniform canonical height gap~\cite[Theor
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1: Halved derived-depth descent from $K_\ell$ to $B = K_0$.} Let $D_j := G_F^{(j+1)}$ ($j \ge 0$), so $K_j = T \operatorname{Fix}(D_j)$ and $G_{K_j} = G_T \cap D_j$. Define $H_j := \kappa_P(G_T \cap D_j) \subseteq T_3 E_r$, where $\kappa_P : G_T \to T_3 E_r$ is the Kummer homomorphism of $P$ (which is a genuine homomorphism on $G_T$ since $E_r[3^\infty] \subset T$). By commutator calculus in $\SL_2(\Z_3)$ (since $2$ is a unit mod $3$, $[\Gamma(3^m), \Gamma(3^n)] = \Gamma(3^{m+n})$ for all $m, n \ge 1$), the hypothesis $\rho_r(D_0) \supseteq \Gamma(3^{2a})$ propagates by induction to $\rho_r(D_j) \supseteq \Gamma(3^{b_j})$ where $b_j := 2^{j+1} a$ ($j \ge 0$).
+\emph{Step 1: Halved derived-depth descent from $K_\ell$ to $B = K_0$.} Let $D_j := G_F^{(j+1)}$ ($j \ge 0$), so $K_j = T \operatorname{Fix}(D_j)$ and $G_{K_j} = G_T \cap D_j$. Define $H_j := \kappa_P(G_T \cap D_j) \subseteq T_3 E_r$, where $\kappa_P : G_T\cap G_L \to T_3 E_r$ is the Kummer homomorphism of $P$ (this subgroup fixes both $P$ and the torsion, and $D_j\subseteq G_L$). By commutator calculus in $\SL_2(\Z_3)$ (since $2$ is a unit mod $3$, $[\Gamma(3^m), \Gamma(3^n)] = \Gamma(3^{m+n})$ for all $m, n \ge 1$), the hypothesis $\rho_r(D_0) \supseteq \Gamma(3^{2a})$ propagates by induction to $\rho_r(D_j) \supseteq \Gamma(3^{b_j})$ where $b_j := 2^{j+1} a$ ($j \ge 0$).
 
 For each $0 \le j < \ell$, choose $\sigma \in D_j$ whose image under $\rho_r$ is the diagonal matrix
 \[
@@ -121,18 +137,21 @@ For every $\tau \in G_L$, the $1$-cocycle $c(\tau) := \tau(R) - R \in E_r[3^{n_0
 \[
   (\lambda - 1) c(\tau) = \gamma c(\tau) - c(\tau) = \tau(\gamma(R) - R) - (\gamma(R) - R).
 \]
-Set $Q_0 := \gamma(R) - R \in E_r[3^{n_0}]$ and observe that for every $\tau \in G_{F^{\mathrm{ab}}}$, $\tau((\lambda - 1)R - Q_0) = (\lambda - 1)R - Q_0$! Let us verify:
-\[
-  \tau\bigl((\lambda - 1)R - Q_0\bigr) - \bigl((\lambda - 1)R - Q_0\bigr)
-  = (\lambda - 1) c(\tau) - \bigl(\tau(Q_0) - Q_0\bigr) = 0.
-\]
-Hence $Z := (\lambda - 1) R - Q_0 \in E_r(F^{\mathrm{ab}})$! Because $3^{n_0} Q_0 = \gamma(P) - P = O$ and $v_3(\lambda - 1) = a_0 + 1$, multiplying by $3^{n_0 - a_0 - 1} u^{-1}$ (mod $3^{n_0}$) shows that $3^{n_0 - a_0 - 1} Z$ differs from $u P$ by an element of $E_r[3^{a_0 + 1}] \cap E_r(F^{\mathrm{ab}})$; absorbing the finite torsion exponent $M_0 := v_3(\exp E_r(F^{\mathrm{ab}})_{\mathrm{tors}})$ gives $P - 3^{n_0 - c_1} Y \in E_r(F^{\mathrm{ab}})_{\mathrm{tors}}$ for $Y \in E_r(F^{\mathrm{ab}})$. Since $P$ is nontorsion, $Y$ is nontorsion, and Silverman's height gap~\cite[Theorem~3]{Silverman2004} gives $\hhat_{E_r}(P) = 3^{2(n_0 - c_1)} \hhat_{E_r}(Y) \ge 3^{2(n - C_\ell - c_1)} c_h$.
+Here $\lambda=(1+3^{a_0})^3$ is an ordinary integer.
+Set $k=a_0+1$, $u=(\lambda-1)/3^k\in\Z$ and $Q_0=\gamma(R)-R$.
+The identity shows that $Z=(\lambda-1)R-Q_0$ is fixed by $G_L$.
+Thus $3^{n_0-k} Z=uP$ modulo torsion in $E_r(F^{\rm ab})$.
+Since $(u,3)=1$, choose integers $a',b'$ with
+$a'u+b'3^{n_0-k}=1$. Then
+$P=3^{n_0-k}(a'Z+b'P)$ modulo torsion. In particular the claimed
+divisibility holds with $Y=3^{c_1-k}(a'Z+b'P)$.
+Since $P$ is nontorsion, $Y$ is nontorsion, and Silverman's height gap~\cite[Theorem~3]{Silverman2004} gives $\hhat_{E_r}(P) = 3^{2(n_0 - c_1)} \hhat_{E_r}(Y) \ge 3^{2(n - C_\ell - c_1)} c_h$.
 \end{proof}
 
 \section{Common-Anchor Height Packing and Proof of Theorems~\ref{thm:main}--\ref{thm:receiver}}\label{sec:receiver}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Partition the $N$ departures by their row $r \in \cR$ ($3$ choices) and the parity of their dyadic level $j$ ($2$ choices, ensuring adjacent departures within the class have dyadic levels differing by at least $2$). By pigeonhole, one class contains $m \ge \lceil N/6 \rceil$ departures $p_1 < p_2 < \cdots < p_m$ on a single plus curve $E = E_{r_*}$. If $m = 1$, then $2^{N/12 - 1} \le 1$ and~\eqref{eq:main-bound} is trivial. Assume $m \ge 2$ and set $r := m - 1 \ge 1$.
+Partition the $N$ departures by their row $r \in \cR$ ($3$ choices) and the parity of their dyadic level $j$ ($2$ choices, ensuring adjacent departures within the class have dyadic levels differing by at least $2$). By pigeonhole, we can select exactly $m=\lceil N/6\rceil$ departures from one class, denoted $p_1 < p_2 < \cdots < p_m$ on a single plus curve $E = E_{r_*}$. If $m = 1$, then $2^{N/12 - 1} \le 1$ and~\eqref{eq:main-bound} is trivial. Assume $m \ge 2$ and set $r := m - 1 \ge 1$.
 
 \emph{Real logarithmic clustering and common anchor.} As $p \to \infty$ in row $r_* = (d, e)$, $s = f_{r_*}(p) \to t_\infty^3 := \frac{27}{2 d e} > 1$ (since $2de \in \{8, 16\}$), with asymptotic expansion $t = t_\infty + \beta_{r_*} p^{-1} + O(p^{-2})$ ($\beta_{r_*} \neq 0$) and nonzero limiting ordinate on the smooth identity-component chart of $E(\R)$. Under the elliptic logarithm $\log_E : U_\infty \xrightarrow{\sim} (-\delta_0, \delta_0)$ centered at $Q_\infty := Q_{r_*,+}(\infty)$, each $Q_i := Q_{r_*,+}(p_i)$ has signed displacement $z(p_i) = \gamma_{r_*} p_i^{-1} + O(p_i^{-2})$ ($\gamma_{r_*} \neq 0$). Since distinct departures in our class have dyadic levels differing by at least $2$ (and $p_i \in [2^{j_i-1}, 2^{j_i}]$ with $x_{i+1} = (3p_i+1)/2 > 2^{j_i} \implies p_i > \frac{2}{3} 2^{j_i}$), we have $p_{i+1} / p_i \ge \frac{8}{3} - o(1)$, so $u_i := |z(p_i)| > 0$ satisfies $u_{i+1}/u_i \le \frac{3}{8} + o(1) < \frac{1}{2}$ uniformly for $J \ge J_0$.
 
@@ -156,15 +175,95 @@ Since $[K_\ell(3^{-n} Q_{r_j,+}(p_j) : 1 \le j \le N) : K_\ell] \ge |G_n|$, this
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:receiver}]
-By the Smith normal form of the closed translation lattice $\mathcal{L} \le \prod_{j=1}^N T_3 E_{r_j}$, passing from $K_\ell$ to a fixed finite extension $E/K_\ell$ preserves the $\Z_3$-rank $R_{\mathrm{tot}}$ of the joint $3$-adic Kummer image. Meanwhile, on the $g$-dimensional abelian variety $A/E$, a single point $R_0 \in A(E)$ generates a $3$-adic Kummer image of $\Z_3$-rank at most $2g$, so $[E(3^{-(h+\Delta)} R_0) : E] \le 3^{2g(h+\Delta) + O(1)}$ for all $h \ge 1$.
-
-(1) Taking $h = n = \lceil \frac{1}{2}\log_3(NJ) \rceil + C_F + C_\ell$ in Theorem~\ref{thm:main} (or repeating along any unbounded sequence $h \to \infty$ using the finite-index $3$-adic lattice scaling) gives $R_{\mathrm{tot}} \cdot h \log 3 \ge (N/12 - 1)\log 2 - O(1)$ at the threshold depth, whence $2g \ge R_{\mathrm{tot}} \gg_F N / \log(NJ + 2)$.
-
-(2) Under rank-three admission, Lemma~4.1 of~\cite{Leen2026Paper06} (dyadic-band repulsion) bounds each fixed row and oriented rational cubeclass $[s]$ to at most $10$ departures in $[\lceil J/2 \rceil, J]$. Since each $T$-line has $2$ orientations and at most $3^{a_0}$ rational lifts, across the $3$ rows we may select
+Write $\Lambda=\prod_j T_3 E_{r_j}$, let $L_\ell\subseteq\Lambda$ be
+the closed joint Kummer image over $K_\ell$, and put
+$R=\operatorname{rank}_{\Z_3}L_\ell$. The base contains the source points
+and all their torsion. If $3^{e_i}$ ($1\le i\le R$) are the nonzero
+Smith factors in the ambient lattice, then
 \[
-  d \ge \left\lceil \frac{N}{60 \cdot 3^{a_0}} \right\rceil
+ \log_3[K_h^*:K_\ell]=\sum_{i=1}^R(h-e_i)_+\le hR,\qquad
+ \lim_{h\to\infty}h^{-1}\log_3[EK_h^*:E]=R .
 \]
-departures in $\mathcal{N}$ having pairwise distinct nonzero scalar lines $[s_j] \in \mathbb{P}(\operatorname{Hom}(G_T, \F_3))$. By distinct-character integral separation (using the Vandermonde determinant on distinct cubic characters of $\Gal(T(t_1, \dots, t_d)/T)$, which places $3^\kappa \bigoplus_{j=1}^d L_j$ inside the paid pair image over $B$ with $\kappa = \lceil \log_3 d \rceil$, preserved over $K_\ell$ with exponent $\kappa + C_\ell$ by the derived comparison), projecting to the plus factors yields full $\Z_3$-rank $2d$ inside $\prod_{j=1}^d T_3 E_{r_j}$. Since finite prepayment $E/K_\ell$ preserves $\Z_3$-rank, $2g \ge 2d$, i.e.\ $g \ge d \ge \lceil N/(60 \cdot 3^{a_0}) \rceil \gg_F J$ on a complete admitted band. Conversely, the product $\prod_{j=1}^N E_{r_j}$ with $R_0 = (Q_{r_j,+}(p_j))_{j=1}^N$ realizes all division fields with dimension $N \le J$.
+Indeed finite base change reduces each degree by a factor at most
+$[E:K_\ell]$. In fact the source rank is the same at every derived depth. Write
+$D_i=G_F^{(i+1)}$ and $L_i$ for the analogous image over $K_i$.
+For $\sigma\in D_i$ the marks are fixed. For
+$\tau\in D_i\cap G_T$ the commutator $[\sigma,\tau]$ lies in
+$D_{i+1}\cap G_T$. The Kummer cocycle identity gives
+\[
+ (\rho_{\rm lin}(\sigma)-I)L_i\subseteq L_{i+1}\subseteq L_i
+\]
+for the block-diagonal source torsion action. For each of the three
+curves there is a dense open subset of $D_i$ on which the corresponding
+block has no eigenvalue one. Indeed its determinant is one on $D_i$,
+so the exceptional condition is trace two. Every open subgroup of
+$D_i$ has open image in the projected compact image (its image is a
+closed subgroup of finite index), hence contains a sufficiently deep
+principal congruence subgroup there by Proposition~\ref{prop:descent}.
+In a neighborhood of a matrix $M$ of trace two we can therefore vary
+its trace as $M_{11}z+M_{22}z^{-1}$, using
+$\operatorname{diag}(z,z^{-1})$ with $z\in1+3^k\Z_3$.
+This equals two for at most two $z$. Thus the preimage of trace two
+has empty interior. Intersect the three dense open sets and choose
+one $\sigma$ therein. Its difference from the identity is invertible
+on $\Lambda\otimes\Q_3$, so the inclusions give equal ranks for
+$L_i$ and $L_{i+1}$. The same argument applies to every subfamily.
+
+Apply Theorem~\ref{thm:main} over $K_0=B$ at its threshold
+$n\ll_F 1+\log(NJ+2)$. The finite-depth Smith bound gives
+$nR\ge(N/12-1)\log_3 2$ independently of $\ell$ and of the
+depths where receiver containment holds.
+
+At level $k=h+\Delta$, choosing one lift of $R_0$ identifies its fibre
+with the torsor for $A[3^k]\simeq(\Z/3^k)^{2g}$. An automorphism acts
+by a translation followed by its linear torsion action (in affine
+coordinates $x\mapsto Mx+t$). This action is faithful on the field of
+the full fibre; differences of fibre points give all the torsion.
+Consequently
+\[
+ [E([3^k]^{-1} R_0):E]\le 3^{2gk}[E(A[3^k]):E]
+ \le 3^{(2g+4g^2)k},
+\]
+since there are $3^{4g^2k}$ matrices in total. If the full torsion
+extension has finite degree, the middle factor after $3^{2gk}$ is
+bounded independently of $k$. Taking logarithms along the stipulated
+unbounded sequence, dividing by $h$ and using $k/h\to1$ gives
+$R\le d_A$. The finite-depth inequality proves (1) for $N\ge24$;
+for the remaining $N$ reduce the implied constant using $g\ge1$.
+In particular, if $A$ descends to $F$ and its torsion field over $F$
+is abelian, that field already lies in $F^{\rm ab}\subseteq K_\ell$.
+If one adjoins an arbitrary infinite torsion field instead, the
+source rank in this comparison must be computed over the enlarged base.
+
+For (2), the departure at level $j$ lies between
+$(2\cdot2^j-1)/3$ and $2^j$. Hence the whole band is contained in
+$[P,9P^2]$ for $P=2^{\lceil J/2\rceil}/3$. The common-cubeclass
+lemma of~\cite{Leen2026Paper06} applies there. Each nonzero scalar
+line over $T$ has two orientations, each with at most $3^{a_T}$
+rational lifts. In each of three rows each lift occurs at most ten
+times, so select $d$ departures with distinct scalar lines.
+
+We give the rank separation argument over $B$ before passing to
+$K_\ell$. Take the joint \emph{pair} translation image for the selected
+departures, tensor it with $\Q_3$, and denote it by $V$. It is stable
+under conjugation by $G_T$, since $B/F$ is Galois. Its projection to
+each pair block $V_j=(T_3W_{r_j,+}\oplus T_3W_{r_j,-})\otimes\Q_3$
+is onto by the one-pair lattice theorem of~\cite{Leen2026Paper06}.
+The rotation identity there makes the action on block $j$ factor
+through the scalar character $s_j$ of the elementary abelian group
+$D=\Gal(T(t_1,\ldots,t_d)/T)$. A generator acts by $c$ with
+$c^2+c+1=0$. Thus over $\Q_3(\zeta_3)$ only the two characters
+$\zeta_3^{\pm s_j}$ occur on this block. The distinct lines give
+disjoint character pairs. Summing the two character idempotents
+$|D|^{-1}\sum_{\gamma\in D}\chi(\gamma)^{-1}\gamma$ for block $j$
+projects onto that block and preserves the extended $V$. Surjectivity
+of each projection gives the full direct sum, also over $\Q_3$ by
+dimension. Projecting to the plus factors now gives rank $2d$ over $B$.
+
+The derived-rank equality just proved applies to this selected subfamily,
+so the joint source rank at $K_\ell$ satisfies $R\ge2d$.
+For the upper construction all $Q_{r_j,+}(p_j)$ are rational over
+$K_\ell$ and the product has its full torsion there.
 \end{proof}
 
 \begin{thebibliography}{8}

@@ -26,6 +26,7 @@
 \newcommand{\rd}{\operatorname{rd}}
 \newcommand{\rad}{\operatorname{rad}}
 \newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sha}{\operatorname{Sha}}
 
 \title[Exact Ramification Capacity and Heisenberg Carrier Bills]{Exact Ramification Capacity and Heisenberg Carrier Bills for Class-Two Division Flags}
 \author{David Leen}
@@ -33,18 +34,32 @@
 \date{December 2026}
 
 \begin{document}
+\raggedbottom
 
 \begin{abstract}
-Let $p$ be an odd prime, $F \supset \mu_p$ a number field, $\Sigma$ a finite set of places of $F$ containing all $v \mid p$ and a generating set of $\Cl(F)/p$, $T/F$ a Galois extension unramified outside $\Sigma$, $B := T F^{\mathrm{ab}}$, and $\rho : G_F \twoheadrightarrow Q$ a finite quotient of nilpotency class at most $2$ with center $Z := Q'$, abelianization $A := Q/Z$, and commutator pairing $\beta : \bigwedge^2 A \to Z$. A finite extension $E/F$ (not assumed Galois) is a \emph{faithful carrier} if $\rho(G_B \cap G_E) = 1$. We prove an exact variational formula for the good-prime root-discriminant cost $b_\Sigma(E)$ over \emph{all} finite faithful carriers $E/F$:
-(1)~for any class-$2$ quotient (without assuming exponent $p$), every carrier $E/F$ has isotropic space $W_E := \bar\rho(G_{ET}) \le A$ and normalized discriminant exponent at each good prime $v \notin \Sigma$ with nonzero inertia direction $t_v \in A$ and contraction rank $b_v := \dim_{\F_p} \beta(A, t_v)$ at least $\frac{p-1}{p}(1 - \mathbf{1}_{t_v \in W_E} p^{-b_v})$;
-(2)~when $Q$ has exponent $p$, this universal lower bound is \emph{attained simultaneously at every good prime} by a $p$-Kummer central twist of a non-Galois carrier inside the $\frac{1}{2}\beta$ group model, yielding the exact conflict-graph minimum
-\[
-  \min_{E/F \text{ carrier}} b_\Sigma(E) = \frac{p-1}{p}\bigl(U - \alpha_h\bigr),
-\]
-where $\alpha_h$ is the maximum independent-set weight of the prime-conflict graph ($v \sim w \iff \beta(t_v, t_w) \neq 0$) with vertex weights $h_v = p^{-b_v} \frac{\log Nv}{[F:\Q]}$;
-(3)~for a single order-$p^3$ Heisenberg flag, degree-$p^2$ non-Galois carriers $E_\ell$ attain the exact bill $\frac{(p-1)^2}{p^2} L + \frac{p-1}{p^2}(L - L_\ell)$ (hence $\frac{(p-1)^2}{p^2}\log P + \frac{p-1}{p^2}\min(\log P_{\mathrm{in}}, \log P_{\mathrm{out}})$ for two realized lines) and admit the Artin factorization $\zeta_{E_\ell}(s) = \zeta_{F(\sqrt[p]{c_\ell})}(s)\prod_{\chi \neq 1} L(s, \rho_\chi)$; and
-(4)~the explicit global extension $M = \Q(\zeta_{p^2}, q^{1/p^2})/\Q(\zeta_p)$ ($q \equiv 1 + p \pmod{p^2}$, $\Gal(M/F) \cong C_{p^2}\rtimes C_p$) forces normalized exponent $1 - p^{-2} > (p-1)^2/p^2$ on every carrier, proving that exponent $p$ cannot be dropped from attainment.
-Specializing to $p = 3$ and the native Collatz cubic division flags of~\cite{Leen2026Paper06} establishes binary-slope exhaustion on the radical quotient $A/\rad\beta$, the band lower bound $\log\rd(E) \ge \log\rd(F) + \frac{2}{3\log 3}\log N(\log\log N - O_{F,\Sigma}(1))$ for $N$ distinct admitted departures, exact certificates at $31$ and $3455$, and an explicit non-bipartite $9$-cycle of admitted positive integer departures. Finally, we prove that changing the incoming odd Syracuse presentation of a fixed integer $y$ cannot erase the ramification of its stopped future: the field common to all sufficiently high incoming corrections is exactly the original stopped principal prefix field (attained by two explicit descending two-arrow paths), and two fixed incoming lengths eliminate all path-dependent polynomial factors, leaving only squarefree divisibility by $R(J) G_\Phi(J, 2^J)$.
+Let $F\supset\mu_p$ be a number field, let $T/F$ be Galois and
+unramified outside a finite panel $\Sigma$ containing the primes above
+$p$ and generators of $\mathrm{Cl}(F)/p$, and put $B=TF^{\rm ab}$.
+For any finite Galois quotient $Q$ whose nontrivial good inertia groups
+have order $p$, we determine the minimum outside-panel discriminant cost
+among finite extensions $E/F$ for which $EB$ contains the quotient
+field. Each ramified good prime of weight $w_v$ costs $(1-1/p)w_v$,
+with a discount $(1-1/p)w_v/|C_v|$ when its inertia conjugacy class
+$C_v$ meets a single optimizing elementary abelian subgroup of $Q$.
+A diagonal subgroup attains the minimum at every prime, for every prime
+$p$, including two. We realize prescribed order-$p$ inertia with
+arbitrary relative log-norm weights for class-two groups over a fixed
+panel, and for finite $p$-groups of any class after absorbing auxiliary
+ramification into the panel. For individual grade-one root elements in exceptional
+parabolic radicals we compute the class sizes and sharp simultaneous
+capacities for all 25 labelled deletions of $F_4,E_6,E_7,E_8$.
+The exterior-cube capacities are $10,15,21$; the $E_8/D_7$ half-spin
+capacity is $22$ of $64$. These are the same gradings studied in Paper~14.
+For odd-prime class-two flags we retain the central-twist construction,
+the Heisenberg Artin factorization and the higher-inertia obstruction.
+Applications to cubic Syracuse division flags include the two-line cost,
+a band lower bound and incoming-path invariance for positive odd
+$y$ prime to three.
 \end{abstract}
 
 \maketitle
@@ -53,12 +68,107 @@ Specializing to $p = 3$ and the native Collatz cubic division flags of~\cite{Lee
 
 When an arithmetic problem supplies nonabelian central extensions (such as the cyclic cubic first-division flags $E_\psi/B$ of elliptic curves over $B = T F^{\mathrm{ab}}$ studied in~\cite{Leen2026Paper06}), one may attempt to lower the root discriminant of a defining number field $E/F$ by passing to a smaller non-Galois subfield $E/F$ whose compositum $BE$ still captures the flag. How much ramification can clever carrier design save?
 
-We answer this question \emph{exactly} for arbitrary finite class-$2$ quotients of odd-prime exponent $p$. Fix an odd prime $p$, a number field $F \supset \mu_p$, a finite set of places $\Sigma$ of $F$, a Galois extension $T/F$ unramified outside $\Sigma$, and $B := T F^{\mathrm{ab}}$. Let $\rho : G_F \twoheadrightarrow Q$ be a surjective homomorphism onto a finite $p$-group $Q$ of nilpotency class at most $2$, with derived subgroup $Z := Q' \le Z(Q)$, abelianization $A := Q/Z$ with projection $\bar\rho : G_F \to A$, and commutator pairing $\beta : \bigwedge^2 A \to Z$. A finite extension $E/F$ (not assumed Galois) is a \emph{faithful carrier} for $\rho$ if $\rho(G_B \cap G_E) = 1$ (equivalently, the central extension cut out by $Z$ over $B$ is contained in $BE$).
-
-For a finite extension $E/F$ of degree $n$, define its outside-panel normalized root-discriminant cost by
+Fix a prime $p$, a number field $F\supset\mu_p$, a finite panel
+$\Sigma$ containing all finite primes above $p$ and primes whose ideal
+classes span $\Cl(F)/p\Cl(F)$, and a Galois extension $T/F$, possibly
+infinite, unramified at all finite places outside $\Sigma$.
+Set $B=TF^{\rm ab}$. For a continuous surjection
+$\rho:G_F\twoheadrightarrow Q$ onto any finite group, put
+$K=\operatorname{Fix}(\ker\rho)$. In a fixed separable closure, a
+finite $E/F$ is a \emph{faithful carrier} if
+$\rho(G_E\cap G_B)=1$. Since $G_E\cap G_B=G_{EB}$, this is
+equivalent to $K\subseteq EB$, or to $KB\subseteq EB$.
+For $n=[E:F]$ write
 \[
-  b_\Sigma(E) := \frac{1}{n [F:\Q]} \sum_{v \notin \Sigma} v(\mathfrak{d}_{E/F}) \log Nv.
+ w_v=\frac{\log Nv}{[F:\Q]},\qquad
+ b_\Sigma(E)=\sum_{v\notin\Sigma}w_v\,\frac{v(\mathfrak d_{E/F})}{n},
 \]
+summing over good finite places.
+
+\begin{theorem}[Diagonal-subgroup minimum]\label{thm:diagonal}
+Suppose each good inertia image has order $1$ or $p$. Let $S$ be the
+finite set where it has order $p$. For $v\in S$ choose a pro-$p$
+element $\tau_v$ of absolute inertia generating its tame pro-$p$
+quotient and put $C_v=\rho(\tau_v)^Q$. Then
+\begin{equation}\label{eq:diagonal}
+ \min_{E\ {\rm faithful}}b_\Sigma(E)=
+ (1-p^{-1})\left(\sum_{v\in S}w_v-
+ \max_{\substack{H\le Q\\ H\ {\rm elementary\ abelian}\ p\text{-group}}}
+ \ \sum_{\substack{v\in S\\C_v\cap H\ne\varnothing}}
+       \frac{w_v}{|C_v|}\right).
+\end{equation}
+The trivial subgroup is allowed. For a maximizing $H$, a single
+carrier realizes the indicated local costs simultaneously. The formula
+holds for arbitrary nilpotency class and also for nonnilpotent $Q$.
+\end{theorem}
+
+\begin{proof}
+A pro-$p$ Sylow of inertia maps onto the tame $\Z_p(1)$ factor, so
+$\tau_v$ exists. Good primes have residue characteristic different
+from $p$. Changing a place or generator conjugates the image or raises
+it to a power prime to $p$, preserving the class size and capture test.
+
+For any faithful $E$, put $D=G_E\cap G_T$. Its closed commutator lies
+in $D\cap G_{F^{\rm ab}}=G_E\cap G_B$, so $A_0=\rho(D)$ is abelian.
+Take $H=A_0[p]$. If $\tau_v$ fixes a sheet $gG_E$ of $G_F/G_E$,
+then $g^{-1}\tau_vg\in D$ because $G_T$ is normal and contains $I_v$.
+Two such conjugates have identical absolute abelianization, so their
+quotient lies in $D\cap G_{F^{\rm ab}}$ and has trivial $\rho$-image.
+All fixed-sheet representatives therefore send $\rho(\tau_v)$ by
+conjugation to a single element of $H\cap C_v$. For Haar-uniform $g$,
+its sheet is uniform and the conjugate is uniform on $C_v$.
+The fixed fraction is at most $\mathbf1_{C_v\cap H\ne\varnothing}/|C_v|$.
+
+The discriminant exponent is at least
+$\sum_{x\in G_F/G_E}(1-|I_vx|^{-1})$ by the local different formula,
+with equality in the tame case. Each sheet moved by $\tau_v$ has a
+pro-$p$ orbit of length at least $p$ and hence inertia orbit of size
+at least $p$. Summing gives the lower bound in~\eqref{eq:diagonal}
+even for wild or nonnormal competitors.
+
+Conversely, for a maximizing $H$ choose $h_v\in H\cap C_v$ where
+possible and $h_v=1$ at the other $v\in S$. We construct
+$\chi:G_F\to H$ with $\chi(\tau_v)=h_v$ and no good ramification
+outside $S$. Identify $H$ with a product of copies of $\mu_p$.
+Away from $p$ units give unramified Kummer characters, and a uniformizer
+gives a nontrivial character on $\tau_v$. In each coordinate the
+desired inertia value thus prescribes a valuation modulo $p$.
+Take the fractional ideal with these exponents at $S$ and zero
+elsewhere. Multiply it by powers of panel primes to put its class in
+$p\Cl(F)$, then divide by the $p$th power of a fractional ideal to
+make it principal. A generator gives the required Kummer character.
+Combining coordinates gives $\chi$; for $p=2$ these are quadratic
+characters and archimedean signs do not enter the cost.
+
+Take the actual joint image $\Gamma=(\rho,\chi)(G_F)\le Q\times H$,
+put $D_H=\Gamma\cap\{(h,h):h\in H\}$, and let $E$ be the fixed field
+of the inverse image of $D_H$. On $G_B$ the abelian character $\chi$
+is trivial, so diagonal membership there forces $\rho=1$, proving
+faithfulness. For $x=\rho(\tau_v)$ its joint conjugacy class is
+$C_v\times\{h_v\}$ because $\Gamma$ projects onto $Q$ and $H$ is
+abelian. Counting conjugators, the fixed fraction on $\Gamma/D_H$ is
+\[
+ \frac{|(C_v\times\{h_v\})\cap D_H|}{|C_v|}.
+\]
+At a captured place $(h_v,h_v)$ belongs to this conjugacy class and
+therefore to $\Gamma$, giving numerator one. At an uncaptured place
+$1\notin C_v$, giving zero. Joint inertia at $v\in S$ is tame cyclic
+of order $p$: both component images kill wild inertia and their joint
+image of the procyclic tame quotient has exponent $p$. All moved
+cycles have length $p$. At every other good place both maps are
+unramified. These local equalities prove attainment.
+\end{proof}
+
+For example let $Q=\langle r,s:r^4=s^2=1,\ srs=r^{-1}\rangle$
+and $H=\langle s\rangle$. With auxiliary map induced by $r\mapsto1$,
+$s\mapsto s$, the joint image is a proper graph in $Q\times H$.
+The reflection $s$ fixes two of the four sheets, in agreement with
+$|s^Q|=2$. Surjectivity onto the product is unnecessary.
+
+\subsection{Odd-prime class-two specializations}
+For the following class-two results let $p$ be odd and $Q$ a finite
+$p$-group with $Z=Q'\le Z(Q)$, $A=Q/Z$, projection $\bar\rho$, and
+commutator pairing $\beta:\bigwedge^2 A\to Z$.
 For each good prime $v \notin \Sigma$ ($v \nmid p$), let $\tau_v \in I_v$ be a pro-$p$ tame inertia generator of $G_F$ at a chosen place above $v$, let $t_v := \bar\rho(\tau_v) \in A$ be its abelian inertia image, and set $b_v := \dim_{\F_p} \beta(A, t_v)$ (counting the number of distinct $Q$-conjugates $p^{b_v}$ of $\rho(\tau_v)$ when $Z$ has exponent $p$). Call $v$ \emph{active} if $t_v \neq 0$, and let $U := \sum_{v \notin \Sigma,\, t_v \neq 0} \frac{\log Nv}{[F:\Q]}$.
 
 \begin{theorem}[Universal non-Galois permutation bound]\label{thm:perm}
@@ -105,7 +215,7 @@ Suppose $Q \cong \mathrm{Heis}_3(\F_p)$ is the order-$p^3$ exponent-$p$ Heisenbe
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Exponent $p$ is indispensable for attainment]\label{thm:sharp-exp}
+\begin{theorem}[An obstruction from inertia of order $p^2$]\label{thm:sharp-exp}
 Let $p$ be any odd prime, $F = T = \Q(\zeta_p)$, and $q \equiv 1 + p \pmod{p^2}$ a rational prime. The Galois extension $M := F(\zeta_{p^2}, q^{1/p^2})/F$ has $\Gal(M/F) \cong C_{p^2} \rtimes C_p$ ($\langle x, y \mid x^{p^2} = y^p = 1,\, yxy^{-1} = x^{1+p}\rangle$), class $2$, $Z = \langle x^p \rangle \cong \F_p$, and nondegenerate pairing $\beta$ on $A \cong \F_p^2$. All good inertia above $q$ lies on the single isotropic line $\langle \bar x \rangle$, for which~\eqref{eq:graph-min} would predict $\frac{(p-1)^2}{p^2}$. Yet \emph{every} finite faithful carrier $E/F$ (normal or not) has normalized discriminant exponent at every $v \mid q$ at least $1 - p^{-2} > \frac{(p-1)^2}{p^2}$, attained by $E = F(q^{1/p^2})$.
 \end{theorem}
 
@@ -118,7 +228,7 @@ Now let $X := G_F / G_E$ be the $n$-element set of embeddings of $E$ over $F$. B
 \[
   v(\mathfrak{d}_{E/F}) \ge \sum_{w \mid v} f_w (e_w - 1) = \sum_{x \in X} \left(1 - \frac{1}{|I_v \cdot x|}\right),
 \]
-where wild ramification can only increase the left-hand side. Let $\sigma \in I_v$ be a pro-$p$ inertia generator whose image $\bar\rho(\sigma) = t_v \neq 0$ has order $p$ in $A$. Every $x \in X$ moved by $\sigma$ lies in an $I_v$-orbit of size at least $|\langle \sigma \rangle \cdot x| \ge p$, hence contributes at least $1 - 1/p = (p-1)/p$ to the sum.
+where wild ramification can only increase the left-hand side. Let $\sigma \in I_v$ be a pro-$p$ inertia generator with $\bar\rho(\sigma)=t_v\ne0$ in $A$. Every $x \in X$ moved by $\sigma$ lies in an $I_v$-orbit of size at least $|\langle \sigma \rangle \cdot x| \ge p$, hence contributes at least $1 - 1/p = (p-1)/p$ to the sum.
 
 It remains to bound the fixed-point fraction $|\operatorname{Fix}_X(\sigma)| / n$. Suppose $\sigma$ fixes some $x_0 = g_0 G_E \in X$, i.e.\ $g_0^{-1} \sigma g_0 \in G_E$. Because $T/F$ is Galois and unramified at $v$, we have $I_v \subseteq G_T$ and thus $g_0^{-1} \sigma g_0 \in G_{ET}$. Since $Q/Z$ is abelian, $t_v = \bar\rho(g_0^{-1} \sigma g_0) \in W_E$! Thus if $t_v \notin W_E$, then $\operatorname{Fix}_X(\sigma) = \emptyset$.
 
@@ -126,7 +236,7 @@ Now suppose $t_v \in W_E$ and let $g G_E$ be any other fixed point of $\sigma$ i
 \[
   y := (g^{-1}\sigma g)(g_0^{-1}\sigma g_0)^{-1}
 \]
-lies in $G_E \cap G_T \cap G_{F^{\mathrm{ab}}} = G_B \cap G_E$ (as both factors are $G_F$-conjugate to $\sigma$ and thus have equal abelianization in $G_F^{\mathrm{ab}}$). By faithfulness, $1 = \rho(y) = \rho(g^{-1}\sigma g)\rho(g_0^{-1}\sigma g_0)^{-1} = \beta(\bar\rho(g) - \bar\rho(g_0), t_v)$! Equivalently, $\bar\rho(g)$ lies in the single coset $\bar\rho(g_0) + t_v^\perp \subset A$, where $t_v^\perp := \{a \in A : \beta(a, t_v) = 0\}$ has index $p^{b_v}$ in $A$. Because the $p^{b_v}$ distinct conjugates $\rho(h^{-1}\sigma h)$ (as $h$ ranges over coset representatives of $t_v^\perp$ in $A$) have pairwise disjoint fixed-point sets in $X$ of equal cardinality $|\operatorname{Fix}_X(\sigma)|$, we obtain $|\operatorname{Fix}_X(\sigma)| \le n p^{-b_v}$. Therefore at least $n(1 - \mathbf{1}_{t_v \in W_E} p^{-b_v})$ elements of $X$ are moved by $\sigma$, proving~\eqref{eq:local-lower}.
+lies in $G_E \cap G_T \cap G_{F^{\mathrm{ab}}} = G_B \cap G_E$ (as both factors are $G_F$-conjugate to $\sigma$ and thus have equal abelianization in $G_F^{\mathrm{ab}}$). By faithfulness, $1 = \rho(y) = \rho(g^{-1}\sigma g)\rho(g_0^{-1}\sigma g_0)^{-1} = \beta(\bar\rho(g) - \bar\rho(g_0), t_v)$! Equivalently, $\bar\rho(g)$ lies in the single coset $\bar\rho(g_0) + t_v^\perp \subset A$, where $t_v^\perp := \{a \in A : \beta(a, t_v) = 0\}$ has index $p^{b_v}$ in $A$. For Haar-uniform $g\in G_F$ the image $\bar\rho(g)$ is uniform on $A$, and $gG_E$ is uniform on $X$. The probability of this single coset is $p^{-b_v}$, so $|\operatorname{Fix}_X(\sigma)|\le np^{-b_v}$. Therefore at least $n(1 - \mathbf{1}_{t_v \in W_E} p^{-b_v})$ elements of $X$ are moved by $\sigma$, proving~\eqref{eq:local-lower}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:capacity}]
@@ -160,7 +270,556 @@ Let $E_\chi / F$ be the fixed field of $\rho_\chi^{-1}(W \times 0)$. Faithfulnes
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:sharp-exp}]
-In $F = \Q(\zeta_p)$, $q \equiv 1 + p \pmod{p^2}$ splits completely in $F$, and $F(\zeta_{p^2})/F$ is unramified at $q$ while $X^{p^2} - q$ is Eisenstein at every $v \mid q$. Thus $\Gal(M/F) \cong C_{p^2} \rtimes C_p = \langle x, y \mid x^{p^2} = y^p = 1,\, yxy^{-1} = x^{1+p} \rangle$, with inertia $I_v = \langle x \rangle$ of order $p^2$ at $v \mid q$. Since $F_v = \Q_q$ and $v_p(q - 1) = 1$, the pro-$p$ abelianization of $I_v$ in $G_F^{\mathrm{ab}}$ has order $p$, so a generator $\tau_v \in I_v$ satisfies $\tau_v^p \in G_{F^{\mathrm{ab}}} = G_B$ while $\rho(\tau_v^p) = x^p \neq 1$. For any faithful carrier $E/F$, $\rho(G_B \cap G_E) = 1$ forbids $\tau_v^p$ from fixing \emph{any} embedding of $E$ (since $g^{-1}\tau_v^p g \in G_B$ as well). Thus every $\langle \tau_v \rangle$-orbit on $G_F/G_E$ has size $p^2$, giving normalized discriminant exponent at least $1 - p^{-2}$ (attained by $E = F(q^{1/p^2})$).
+In $F = \Q(\zeta_p)$, $q \equiv 1 + p \pmod{p^2}$ splits completely in $F$, and $F(\zeta_{p^2})/F$ is unramified at $q$ while $X^{p^2} - q$ is Eisenstein at every $v \mid q$. Thus $\Gal(M/F) \cong C_{p^2} \rtimes C_p = \langle x, y \mid x^{p^2} = y^p = 1,\, yxy^{-1} = x^{1+p} \rangle$, with inertia $I_v = \langle x \rangle$ of order $p^2$ at $v \mid q$. Since $F_v = \Q_q$ and $v_p(q - 1) = 1$, the pro-$p$ abelianization of $I_v$ in $G_F^{\mathrm{ab}}$ has order $p$, so a generator $\tau_v \in I_v$ satisfies $\tau_v^p \in G_{F^{\mathrm{ab}}} = G_B$ while $\rho(\tau_v^p) = x^p \neq 1$. For any faithful carrier $E/F$, $\rho(G_B \cap G_E) = 1$ forbids $\tau_v^p$ from fixing \emph{any} embedding of $E$ (since $g^{-1}\tau_v^p g \in G_B$ as well). Thus every $\langle \tau_v \rangle$-orbit on $G_F/G_E$ has size at least $p^2$, giving normalized discriminant exponent at least $1 - p^{-2}$ (attained by $E = F(q^{1/p^2})$).
+\end{proof}
+
+\section{Global number-field realization}\label{sec:realization}
+
+Throughout this section let $F\supset\mu_p$. A panel contains the
+places above $p$, primes whose classes generate $\Cl(F)/p\Cl(F)$,
+and all archimedean places if $p=2$. For a finite set $S$ containing
+such a panel, write $G_{F,S}$ for the Galois group of the maximal
+extension unramified outside $S$, and put
+\[
+ \Sha^i_S(F,M)=\ker\!\left(H^i(G_{F,S},M)
+       \longrightarrow\prod_{v\in S}H^i(F_v,M)\right)
+ \quad (i=1,2).
+\]
+The restriction uses the absolute local Galois group. Complex places
+may always be added since their positive-degree cohomology vanishes.
+
+\begin{lemma}[Restricted Poitou--Tate obstruction]\label{lem:pt-realization}
+For every such $S$ one has $\Sha^1_S(F,\mu_p)=0$ and
+$\Sha^2_S(F,\F_p)=0$. The latter also holds for any elementary
+abelian $p$-group $V$ with trivial action. Thus a continuous
+surjection $G_{F,S}\twoheadrightarrow G$ lifts through a finite
+central extension of $G$ by $V$ if and only if its restrictions to
+$G_{F_v}$ lift for all $v\in S$.
+\end{lemma}
+\begin{proof}
+A class in $\Sha^1_S(F,\mu_p)$ cuts out an everywhere unramified
+cyclic extension of degree dividing $p$ in which $S$ splits
+completely, including the real places. Its Artin character on
+$\Cl(F)/p\Cl(F)$ vanishes on the indicated generators, so it is zero.
+Restricted Poitou--Tate duality pairs $\Sha^2_S(F,\F_p)$ perfectly
+with $\Sha^1_S(F,\mu_p)$, since $\mu_p$ is the Cartier dual of
+$\F_p$, $S$ contains the places over $p$, and the archimedean
+places can be included \cite[Theorems 8.6.7 and 8.7.9]{NSW}.
+At a real place Tate and ordinary
+cohomology agree in degrees one and two. Taking finite direct sums
+gives the assertion for $V$. The pulled-back central extension class
+in $H^2(G_{F,S},V)$ vanishes exactly when a continuous lift exists.
+Local lifts annihilate its restrictions, so the vanishing of the
+localization kernel proves sufficiency. Necessity follows by restriction.
+\end{proof}
+
+If the kernel of a finite surjection $\widetilde G\to G$ lies in
+$\Phi(\widetilde G)$, every lift of a surjection is surjective.
+Indeed, a proper image lies in a maximal subgroup containing the
+kernel and cannot project onto $G$. For a finite $p$-group $Q$
+write $Q_1=Q$ and $Q_{j+1}=[Q,Q_j]$. For $j\ge2$ the kernel of
+$Q/Q_{j+1}\to Q/Q_j$ is central and lies in the commutator subgroup of
+$Q/Q_{j+1}$, hence in its Frattini subgroup. If $Q/Q_2$ is elementary
+abelian, the groups $Q_j/Q_{j+1}$ are elementary abelian as well.
+Indeed, the lower central graded Lie ring is generated by degree one,
+with bilinear brackets, so each degree is additively generated by
+iterated brackets of elements killed by $p$.
+
+For positive target weights $r_1,\dots,r_m$, approximation of
+relative weights within $\varepsilon$ means
+\begin{equation}\label{eq:relative-weights}
+ \left|\frac{\log Nv_i}{\sum_{j=1}^m\log Nv_j}
+       -\frac{r_i}{\sum_{j=1}^m r_j}\right|<\varepsilon
+ \qquad (1\le i\le m).
+\end{equation}
+This is unchanged by replacing log norms by the weights $w_{v_i}$.
+
+\begin{lemma}[Prime generators with mutual splitting]\label{lem:weighted-primes}
+Given a fixed panel $\Sigma$, positive targets $r_1,\dots,r_m$ and
+$\varepsilon>0$, there exist distinct $v_i\notin\Sigma$ satisfying
+\eqref{eq:relative-weights} with principal generators
+$v_i=(\pi_i)$, $\pi_i\in\mathcal O_F$, such that
+$\pi_i$ is a local $p$th power at every place in $\Sigma$ and at
+every $v_j$ with $j\ne i$.
+\end{lemma}
+\begin{proof}
+Take a ray modulus $\mathfrak m_\Sigma$ supported on $\Sigma$ whose
+finite exponents $n_u$ satisfy $n_u>2\operatorname{ord}_u(p)$
+and whose infinite part imposes positivity at all real places for
+$p=2$. Hensel's lemma for $X^p-\pi$ at $1$ and this positivity ensure
+that any $\pi\equiv1\bmod\mathfrak m_\Sigma$ is a local $p$th power
+throughout $\Sigma$. For each prime ideal $\mathfrak a$ in the
+identity ray class, fix such a generator $\pi_{\mathfrak a}$.
+It has valuation one at $\mathfrak a$ and zero at all other finite
+places. The nontrivial Kummer character of
+$F(\sqrt[p]{\pi_{\mathfrak a}})/F$, viewed via Artin reciprocity as a
+complex-valued Hecke character $\theta_{\mathfrak a}$, has conductor
+exactly $\mathfrak a$. The extension splits at $\Sigma$, is unramified
+at the other primes where the generator is a unit, and is totally and
+tamely ramified of degree $p$ at $\mathfrak a$. Every nontrivial power
+of $\theta_{\mathfrak a}$ has the same conductor.
+
+For distinct such primes $\mathfrak a,\mathfrak b$, the two local
+symbols at $\mathfrak a$ and $\mathfrak b$ for
+$(\pi_{\mathfrak a},\pi_{\mathfrak b})$ have product one by Hilbert
+reciprocity. At $\Sigma$ both entries are local $p$th powers. At every
+other place both entries are units of residue characteristic prime to
+$p$, or the place is complex, so the symbol is trivial.
+At $\mathfrak a$ one entry is a uniformizer and the other is a unit.
+The tame Hilbert symbol is trivial exactly when that unit is a residue
+$p$th power, equivalently a local $p$th power. The same criterion
+holds with the entries reversed at $\mathfrak b$. Consequently
+$\theta_{\mathfrak a}(\mathfrak b)=1$ if and only if
+$\theta_{\mathfrak b}(\mathfrak a)=1$.
+
+Choose positive, pairwise distinct real $s_i$ whose normalized ratios
+are within $\varepsilon/2$ of the target ratios, and relabel so that
+$s_1<\cdots<s_m$. For a common parameter $x\to\infty$, let $P_i(x)$
+be the identity ray-class primes with norm in $[x^{s_i},2x^{s_i}]$.
+Ray-class Chebotarev in the fixed field gives
+$|P_i(x)|\asymp_{F,\mathfrak m_\Sigma,s_i} x^{s_i}/\log x$.
+The boxes are disjoint for large $x$. We count tuples in these boxes
+with $\theta_{v_i}(v_j)=1$ for all $i<j$. Expand each indicator as
+$p^{-1}\sum_{k=0}^{p-1}\theta_{v_i}(v_j)^k$. The all-zero term
+contributes $p^{-\binom m2}\prod_i|P_i(x)|$. Each other term
+contributes $o(\prod_i|P_i(x)|)$, as follows.
+
+Fix an edge $i<j$ with exponent $0<k<p$ and fix all variables except
+$v_i,v_j$. Write $X=x^{s_i}$, $Y=x^{s_j}$, $A=|P_i(x)|$ and
+$B=|P_j(x)|$. The remaining factors give separated weights
+$|a_{\mathfrak a}|,|b_{\mathfrak b}|\le1$. For
+\[
+ D=\sum_{\mathfrak a\in P_i(x),\,\mathfrak b\in P_j(x)}
+        a_{\mathfrak a} b_{\mathfrak b}\,
+        \theta_{\mathfrak a}(\mathfrak b)^k
+\]
+apply Cauchy--Schwarz in $\mathfrak b$ and enlarge the resulting
+nonnegative sum to all integral ideals using a fixed smooth
+nonnegative cutoff $W(N\mathfrak b/Y)$ with compact support in
+$(0,\infty)$ and $W\ge1$ on $[1,2]$. The diagonal terms after expanding
+the square are bounded by $O_{F,W,\delta}(Y^{1+\delta})$ each using
+the absolute convergence of $\zeta_F(1+\delta)$. For distinct
+$\mathfrak a,\mathfrak a'$ the product
+$\xi=\theta_{\mathfrak a}^k\overline{\theta_{\mathfrak a'}^k}$
+is nontrivial and has conductor $\mathfrak a\mathfrak a'$ because
+its factors ramify at disjoint places. All Hecke characters here
+are extended by zero on ideals not prime to their conductor.
+For $0<\delta<1/2$, Mellin inversion and the functional equation give
+\[
+ \sum_{\mathfrak b}\xi(\mathfrak b)W(N\mathfrak b/Y)
+ =\frac{1}{2\pi i}\int_{\Re z=-\delta}
+       L(z,\xi)\widehat W(z)Y^z\,dz
+ \ll_{F,W,\delta}
+       N(\mathfrak a\mathfrak a')^{1/2+\delta}Y^{-\delta}.
+\]
+Here the contour shifts from $\Re z>1$ across no poles. The
+nontrivial primitive finite-order Hecke $L$-function is entire and
+has polynomial vertical growth in fixed strips. On the new line,
+its functional equation, absolute convergence at $1+\delta$ and
+Stirling's formula bound it by the displayed conductor power times
+a fixed polynomial in $|\Im z|$, absorbed by the rapid decay of
+$\widehat W$ \cite[Ch.~VII, \S8]{Neukirch1999}.
+Thus
+\[
+ \frac{|D|^2}{A^2B^2}\ll_{F,W,\delta}
+   \frac{Y^{1+\delta}}{AB}
+   +\frac{X^{1+2\delta}Y^{-\delta}}{B}=o(1).
+\]
+For instance take $\delta$ with $\delta s_j<s_i$ and
+$(1+2\delta)s_i<s_j$. This estimate is uniform in the fixed
+variables and the weights. Summing over the fixed variables proves
+the claimed error estimate for the term. There are only finitely
+many terms and the resulting count is positive for large $x$.
+Mutual local splitting follows by the reciprocity calculation above,
+and $\log Nv_i=s_i\log x+O(1)$ gives \eqref{eq:relative-weights}.
+\end{proof}
+
+\begin{theorem}[A. Fixed-panel class-two realization]\label{thm:fixed-panel}
+Let $Q$ be a finite $p$-group of class at most two. Let
+$g_1,\dots,g_m$ be order-$p$ elements whose images generate $Q/[Q,Q]$.
+For every fixed panel $\Sigma$, positive targets $r_i$ and
+$\varepsilon>0$, there exist distinct primes $v_i\notin\Sigma$
+satisfying \eqref{eq:relative-weights} and a continuous surjection
+$\rho:G_{F,\Sigma\cup\{v_1,\dots,v_m\}}\twoheadrightarrow Q$ with
+$\rho(\tau_{v_i})=g_i$ at chosen local embeddings and tame pro-$p$
+inertia generators. Its inertia at $v_i$ is precisely
+$\langle g_i\rangle$, and these are its only ramified primes outside
+$\Sigma$.
+\end{theorem}
+\begin{proof}
+Put $Z=[Q,Q]$ and $A=Q/Z$. Since $Z\le\Phi(Q)$ the $g_i$ generate
+$Q$. Hence $A$ is elementary abelian and $Z$ is generated by the
+central commutators $[g_i,g_j]$. Each has order dividing $p$ by
+$[g_i,g_j]^p=[g_i^p,g_j]=1$, so $Z$ is elementary abelian.
+Take the primes of Lemma~\ref{lem:weighted-primes} and set
+$S=\Sigma\cup\{v_1,\dots,v_m\}$. Let
+$\chi_i:G_{F,S}\to\F_p$ be the Kummer character of $\pi_i$,
+normalized by $\chi_i(\tau_{v_i})=1$. The valuation vectors of the
+$\pi_i$ at the $v_j$ form the identity matrix modulo $p$. The resulting
+joint Kummer field has group $\F_p^m$, splits completely at $\Sigma$,
+and at each $v_i$ has decomposition group equal to its inertia group,
+of order $p$ along the $i$th coordinate. The last assertion uses
+total ramification of $F_{v_i}(\sqrt[p]{\pi_i})/F_{v_i}$ and the
+vanishing of every other local character there.
+
+Compose the joint character with $e_i\mapsto\bar g_i$ to get a
+surjection $\bar\rho:G_{F,S}\twoheadrightarrow A$. Its local lift to
+$Q$ can be taken trivial at $\Sigma$ and equal to
+$\sigma\mapsto g_i^{\chi_i(\sigma)}$ at $v_i$. This prescription
+also works when $\bar g_i=1$. Lemma~\ref{lem:pt-realization} gives a
+global lift $\rho_0$ and the Frattini property makes it surjective.
+
+At each $v_i$ put $z_i=g_i^{-1}\rho_0(\tau_{v_i})\in Z$. The map
+\[
+ \rho(\sigma)=\rho_0(\sigma)\prod_{i=1}^m
+                     z_i^{-\chi_i(\sigma)}
+\]
+is a homomorphism by centrality and the exponent bound on $Z$.
+It still lifts $\bar\rho$, so it is surjective. The matrix
+$(\chi_j(\tau_{v_i}))_{i,j}$ is the identity, giving the exact
+prescribed inertia element at every $v_i$ simultaneously.
+Wild inertia maps trivially to a $p$-group away from $p$, and tame
+inertia has procyclic pro-$p$ quotient generated by $\tau_{v_i}$.
+Thus the inertia images have order exactly $p$ even if $Q$ itself
+has larger exponent. The twist factors through $G_{F,S}$ and adds
+no other ramification outside the fixed panel.
+\end{proof}
+
+\begin{theorem}[B. Arbitrary-class realization with an enlarged panel]
+\label{thm:enlarged-panel}
+Let $Q$ be any finite $p$-group, $\Sigma_0$ an initial panel, and
+$g_1,\dots,g_m\in Q$ any list of order-$p$ elements. At any distinct
+finite primes $v_i\notin\Sigma_0$, and for any chosen tame pro-$p$
+inertia generators $\tau_{v_i}$, there exist a finite panel
+$\Sigma\supseteq\Sigma_0$ disjoint from $\{v_1,\dots,v_m\}$ and a
+continuous surjection $\rho:G_{F,\Sigma\cup\{v_1,\dots,v_m\}}
+\twoheadrightarrow Q$ such that at each $v_i$ the decomposition group
+equals inertia, which is cyclic of order $p$ with
+$\rho(\tau_{v_i})\in g_i^Q$. The $v_i$ are precisely the ramified
+primes outside $\Sigma$. In particular the primes may be selected
+to satisfy \eqref{eq:relative-weights}.
+\end{theorem}
+\begin{proof}
+Use the tame Grunwald theorem in its marked form. For a constant
+finite supersolvable group $Q$ over a number field, the map
+\[
+ H^1(F,Q)\longrightarrow\prod_{v\in S_*}H^1(F_v,Q)
+\]
+is surjective for any finite set $S_*$ of finite places away from
+$|Q|$. To recall the precise implication, embed $Q$ in
+$\mathrm{SL}_n$ using its regular representation and an inverse
+determinant character. On $X=\mathrm{SL}_n/Q$ the unramified
+Brauer evaluation is constant at these places by
+\cite[Theorem 6.2]{LucchiniArteche}, since a constant group is split
+over every completion. Replacing the local coordinates of the
+adelic base point at $S_*$ by arbitrary points of $X(F_v)$
+therefore preserves the Brauer--Manin condition on a smooth proper
+compactification. Harpaz--Wittenberg's Theorem B
+\cite{HarpazWittenberg} gives density of rational points in that
+Brauer--Manin set. It applies because $\mathrm{SL}_n$ is semisimple
+simply connected and the stabilizer is constant supersolvable,
+so its outer Galois action is trivial. Weak approximation on
+$X$ at $S_*$ gives precisely the displayed surjectivity by
+\cite[Proposition 2.4]{DLAN}. For constant $Q$ a class in $H^1$
+is a continuous homomorphism up to $Q$-conjugacy, which retains the
+specified local marking. This theorem has no coprimality condition
+on the roots of unity in $F$.
+
+A finite $p$-group is supersolvable by refining a central series to
+factors of order $p$. At each $v_i$ choose a uniformizer and take
+its local degree-$p$ Kummer character, normalized to take value $1$
+on $\tau_{v_i}$. Composing with $1\mapsto g_i$ gives the required
+marked local map. It is surjective onto $\langle g_i\rangle$ on
+inertia by total ramification, hence has the same decomposition
+image. Equivalently the tame relation permits sending Frobenius to
+$1$, since $Nv_i\equiv1\bmod p$ by reduction of $\mu_p$.
+
+To ensure surjectivity even for a list that does not generate $Q$,
+choose further distinct finite places away from $p$ and the $v_i$.
+At each such place prescribe an unramified homomorphism sending
+arithmetic Frobenius to one element of a generating set of $Q$.
+All marked places satisfy the tame Grunwald hypothesis.
+The resulting global image contains conjugates of the generators,
+which still span $Q/\Phi(Q)$ since this quotient is abelian.
+The image is therefore all of $Q$. The resulting number-field
+extension has finitely many ramified places. Adjoin to $\Sigma_0$
+the ramified places other than the selected $v_i$ to obtain $\Sigma$.
+For the weight claim choose disjoint norm boxes as in
+Lemma~\ref{lem:weighted-primes} and use the prime ideal theorem to
+pick a prime outside $\Sigma_0$ in each box.
+\end{proof}
+
+\begin{remark}[Neukirch over $\Q$]
+The coprimality hypothesis on the kernel exponent and the number of
+roots of unity in the quotient field in the Neukirch local
+prescription theorem \cite[Theorem 9.5.5]{NSW} fails for a nontrivial
+$p$-kernel over $F\supset\mu_p$. There is a classical route to the
+weighted existence assertion for odd $p$. Choose distinct rational
+primes $q_i$ splitting completely in the Galois closure of $F$
+with norms in the boxes used above, and choose one $v_i\mid q_i$
+for each $i$. This is possible by Chebotarev and gives
+$F_{v_i}\simeq\Q_{q_i}$ and $Nv_i=q_i$. Impose unramified marks for
+generators of $Q$ at further rational primes splitting completely in
+the same field. Apply Neukirch's local prescription theorem over
+$\Q$ to $Q\to1$ with these local maps. The kernel is finite solvable
+of odd exponent, prime to $|\mu(\Q)|=2$, and the embedding problem
+has a trivial local solution at every place before prescribing the
+finitely many marks. Restrict the resulting homomorphism to $G_F$.
+The marked completions agree with those over $\Q$, so the local
+images survive and generate modulo the Frattini subgroup.
+All other ramified places of $F$ can be put into the enlarged
+panel. This argument uses the freedom to choose the $v_i$.
+\end{remark}
+
+\begin{remark}[Local lifting in higher class]
+At a tame place $v\nmid p$, let $x$ be an order-$p$ lift of the
+inertia generator and $y$ a lift of Frobenius. The relation
+$yxy^{-1}=x^{Nv}$ requires $[y,x]=1$ since $Nv\equiv1\bmod p$.
+For a central extension, the commutator is independent of the
+choice of lifts. Theorem~\ref{thm:fixed-panel} prescribes inertia
+and does not prescribe Frobenius.
+
+Enlarging the panel can make the Frobenius evaluations of central
+characters at the $v_i$ independent. Indeed, for each $i$, choose
+by the Chinese remainder theorem an element $a_i$ congruent to
+$1$ modulo $\mathfrak m_\Sigma$, with a non-$p$th-power residue at
+$v_i$ and residue $1$ at the other $v_j$. The sign conditions can
+be imposed by adding a sufficiently large positive integer in the
+finite congruence ideal. Choose a prime $w_i$ outside the ramification
+of the current lift and the other chosen primes, in the ray class of
+$(a_i)$ modulo $\mathfrak m_\Sigma\prod_jv_j$. It has a generator $\varpi_i$
+with these residues and signs. Its Kummer character is unramified
+at all $v_j$, with a nonzero Frobenius value only at $v_i$.
+However, reciprocity as in Lemma~\ref{lem:weighted-primes} forces
+$\pi_i$ to be a non-$p$th power at $w_i$, and all other $\pi_j$
+to be local $p$th powers there. Thus $w_i$ cannot split in the
+joint Kummer field. In the quotient $Q/Q_2$ its Frobenius has image
+a nonzero multiple of $\bar g_i$ if $\bar g_i\ne1$.
+Twisting by the character of $\varpi_i$ in layer $Q_j/Q_{j+1}$
+can put inertia $z$ in that layer at $w_i$. If $Q$ has exponent $p$,
+its lift must commute with Frobenius in $Q/Q_{j+2}$, so it must satisfy
+$[g_i,z]=1$ there if $\bar g_i\ne1$. Here any changes to the
+Frobenius lift in $Q_2$ commute with $Q_j$ modulo $Q_{j+2}$.
+This condition need not hold. Theorem~\ref{thm:enlarged-panel}
+prescribes the local maps in the full group at once.
+\end{remark}
+
+\section{Exceptional parabolic radicals}\label{sec:exceptional}
+Take the split maximal parabolic of Bourbaki node $j$ in type
+$\Phi\in\{F_4,E_6,E_7,E_8\}$ and write $U$ for its unipotent radical over
+$\F_p$. These are the graded radicals whose Levi representations occur
+in Paper~14~\cite{Paper14}. Here conjugacy is inside $U(\F_p)$.
+Let $P$ be the positive-grade roots, where the grade is the coefficient
+of node $j$, and let $A_1$ be the grade-one roots.
+
+\begin{theorem}[Root-element classes and simultaneous capture]\label{thm:roots}
+For $\alpha\in A_1$ and $t\in\F_p^\times$, the $U(\F_p)$-class of
+$x_\alpha(t)$ has size $p^{D_p(\alpha)}$, where
+\begin{equation}\label{eq:class-exponent}
+ D_p(\alpha)=\#\{\beta\in P:\ \alpha+\beta\in\Phi,\quad
+              p\nmid 1+r_{\alpha\beta}\},\quad
+ r_{\alpha\beta}=\max\{k\ge0:\beta-k\alpha\in\Phi\}.
+\end{equation}
+Join distinct vertices $\alpha,\beta\in A_1$ when $\beta$ contributes
+to $D_p(\alpha)$. A collection of individual nonzero grade-one
+root-element classes meets one elementary abelian subgroup
+simultaneously exactly when its labels form an independent set.
+Thus for any quotient in Theorem~\ref{thm:diagonal} with these inertia
+classes the maximum in~\eqref{eq:diagonal} equals the maximum
+independent-set weight for vertex weights
+$\sum_{v:\alpha_v=\alpha} w_v p^{-D_p(\alpha)}$.
+Table~\ref{tab:radicals} gives the sharp unweighted capacities. The
+prescribed inertia patterns and relative weights in this formula
+occur over number fields by Corollary~\ref{cor:exceptional-realization}.
+\end{theorem}
+
+\begin{proof}
+Filter $U(\F_p)$ by the subgroups $U_{\ge k}$ generated by roots of
+grade at least $k$. Ordered root-group coordinates are unique in any
+fixed order and $[U_{\ge i},U_{\ge k}]\subseteq U_{\ge i+k}$.
+In the Chevalley commutator formula the $\alpha+\beta$ coordinate has
+coefficient $\pm(1+r_{\alpha\beta})ts$ for parameters $t,s$.
+In a simply laced system it is a unit times $ts$ whenever the sum is
+a root. In $F_4$ the rank-two systems are $A_1^2,A_2,B_2$. Without a
+root sum there are no commutator terms. For a short--long pair with a
+root sum the leading coefficient is a unit. For two orthogonal short
+roots with long sum the sole term has coefficient $\pm2ts$.
+This accounts for every disappearing bracket in characteristic two
+and gives the symmetric edge test. See the root-string and product
+formulas in~\cite{Chevalley}.
+
+Place the groups centralizing $x_\alpha(t)$ first in the product order,
+then order the other coordinates by grade. The initial product
+centralizes. If some later coordinate is nonzero, let $k$ be its
+smallest occupied grade. Modulo $U_{\ge k+2}$ the commutator of the
+remaining product with $x_\alpha(t)$ has a nonzero coordinate at
+$\alpha+\beta$ for each occupied $\beta$ of grade $k$. These are
+distinct in $U_{\ge k+1}/U_{\ge k+2}$ and all higher terms disappear.
+Thus exactly $p^{|P|-D_p(\alpha)}$ elements centralize, proving the
+class formula. Conjugating a grade-one element in $U$ leaves its
+grade-one coordinates fixed. For an edge the commutator of \emph{any}
+representatives therefore stays nonzero in grade two. For an
+independent set the coordinate representatives themselves commute
+and have order $p$, including multiple parameters at one label.
+They generate the required elementary abelian group.
+\end{proof}
+
+\begin{corollary}[Realization for the exceptional radicals]
+\label{cor:exceptional-realization}
+In each of the 25 rows of Table~\ref{tab:radicals}, at every prime
+$p$, any list of nonzero grade-one root-element conjugacy classes
+and any positive target relative weights occur as the only
+outside-panel inertia classes of a surjection onto $U(\F_p)$, to
+the accuracy in~\eqref{eq:relative-weights}. The panel may be
+enlarged as in Theorem~\ref{thm:enlarged-panel}. In the odd-prime
+rows of class at most two, a list containing a nonzero element
+from every grade-one root group can be realized over any fixed
+panel by Theorem~\ref{thm:fixed-panel}.
+\end{corollary}
+\begin{proof}
+The ordered root coordinates show that $U(\F_p)$ has order $p^{|P|}$.
+Each $x_\alpha(t)$ with $t\ne0$ has order $p$ because $x_\alpha$
+identifies its root group with the additive group of $\F_p$.
+Theorem~\ref{thm:enlarged-panel} therefore applies for every prime
+and every list, whether or not it generates $U(\F_p)$.
+
+For the fixed-panel assertion, in odd characteristic the grade-one
+root groups generate $U(\F_p)$. To see this, let $\mathfrak g_k$
+be the root-space summand of grade $k$ of the Chevalley Lie algebra
+over $\F_p$. For $k>1$ the space $[\mathfrak g_1,\mathfrak g_{k-1}]$
+is stable under $\mathfrak g_0$ by the Jacobi identity. For any
+root $\gamma$ of grade $k$, some simple root $\delta$ can be
+subtracted leaving a positive root $\gamma-\delta$. Indeed
+$(\gamma,\gamma)>0$ implies $(\gamma,\delta)>0$ for some simple
+root with positive coefficient in $\gamma$, and the root string
+then gives $\gamma-\delta$. If $\delta$ is the deleted root,
+$e_\gamma$ lies in $[\mathfrak g_1,\mathfrak g_{k-1}]$ directly
+by the Chevalley bracket. Otherwise $\delta$ has grade zero and
+$e_{\gamma-\delta}$ lies in that bracket space by induction on
+the height of $\gamma$ within grade $k$. Bracketing with $e_\delta$
+gives $e_\gamma$ up to a unit. All these root-string constants are
+$\pm1$ in the simply laced cases and $\pm1,\pm2$ in $F_4$, so
+the coefficients used are invertible at odd $p$.
+
+The leading Chevalley group commutators induce the same bracket
+on $U_{\ge k}/U_{\ge k+1}\simeq\mathfrak g_k$. The subgroup
+generated by the grade-one root groups thus surjects in each
+successive grade, using commutators and induction on $k$, and hence
+is all of $U(\F_p)$. Each selected nonzero element generates its
+entire root group over $\F_p$. The grade filtration bounds the
+nilpotency class by the highest grade, so the one- and two-grade
+rows meet the class hypothesis of Theorem~\ref{thm:fixed-panel}.
+In both cases Theorems~\ref{thm:diagonal} and~\ref{thm:roots} apply
+at the realized weights.
+\end{proof}
+
+\begin{corollary}[Simply laced orbit formula]\label{cor:orbit}
+For any irreducible simply laced root system and maximal parabolic,
+with complex Levi $L$ and grade-one root $\alpha$,
+\[
+ D_p(\alpha)=h^\vee-2-\dim\bigl(L\cdot[\mathfrak g_\alpha]\bigr)
+ \qquad\text{for every prime }p .
+\]
+\end{corollary}
+\begin{proof}
+In squared-length-two normalization $\alpha+\beta$ is a root exactly
+when $(\alpha,\beta)=-1$. The adjoint trace identity gives
+$\sum_{\beta\in\Phi}(\alpha,\beta)^2=4h^\vee$.
+Remove the contribution $8$ of $\pm\alpha$ and divide by two for
+opposite signs. There are $2(h^\vee-2)$ possible $\beta$. On them
+$\beta\mapsto-\alpha-\beta$ pairs grades $k$ and $-1-k$. Thus exactly
+$h^\vee-2$ have nonnegative grade. Of these, the grade-zero roots give
+precisely the tangent dimension of the complex projective Levi orbit:
+the torus fixes the line, and each such root operator sends it to
+a distinct nonzero root direction modulo that line. Subtracting them
+gives~\eqref{eq:class-exponent}.
+\end{proof}
+
+\begin{table}[tp]
+\centering\small
+\caption{Root-element capacities in the 25 labelled deletions.
+$e$ counts conflict edges and $a$ is the maximum independent-set
+size. The final column replaces $(D,e,a)$ at $p=2$ where indicated.
+In $F_4$ a slash in $D$ separates short and long roots.}
+\label{tab:radicals}
+\begin{tabular}{@{}lllr r r l@{}}
+\toprule
+Node & Derived Levi & Grade dimensions & $D$ & $e$ & $a$ & At $p=2$\\
+\midrule
+$F_4/1$ & $C_3$ & $14,1$ & $1$ & 7 & 7 & $(0/1,4,10)$ \\
+$F_4/2$ & $A_1+A_2$ & $12,6,2$ & $5/4$ & 21 & 6 & $(3/4,18,6)$ \\
+$F_4/3$ & $A_1+A_2$ & $6,9,2,3$ & $7$ & 12 & 2 & $(4,6,3)$ \\
+$F_4/4$ & $B_3$ & $8,7$ & $4$ & 16 & 2 & $(1,4,4)$ \\
+\midrule
+$E_6/1$ & $D_5$ & $16$ & $0$ & 0 & 16 &  \\
+$E_6/2$ & $A_5$ & $20,1$ & $1$ & 10 & 10 &  \\
+$E_6/3$ & $A_1+A_4$ & $20,5$ & $3$ & 30 & 10 &  \\
+$E_6/4$ & $A_1+2A_2$ & $18,9,2$ & $5$ & 36 & 9 &  \\
+$E_6/5$ & $A_1+A_4$ & $20,5$ & $3$ & 30 & 10 &  \\
+$E_6/6$ & $D_5$ & $16$ & $0$ & 0 & 16 &  \\
+\midrule
+$E_7/1$ & $D_6$ & $32,1$ & $1$ & 16 & 16 &  \\
+$E_7/2$ & $A_6$ & $35,7$ & $4$ & 70 & 15 &  \\
+$E_7/3$ & $A_1+A_5$ & $30,15,2$ & $7$ & 90 & 15 &  \\
+$E_7/4$ & $A_1+A_2+A_3$ & $24,18,8,3$ & $10$ & 72 & 12 &  \\
+$E_7/5$ & $A_2+A_4$ & $30,15,5$ & $8$ & 90 & 12 &  \\
+$E_7/6$ & $A_1+D_5$ & $32,10$ & $5$ & 80 & 16 &  \\
+$E_7/7$ & $E_6$ & $27$ & $0$ & 0 & 27 &  \\
+\midrule
+$E_8/1$ & $D_7$ & $64,14$ & $7$ & 224 & 22 &  \\
+$E_8/2$ & $A_7$ & $56,28,8$ & $13$ & 280 & 21 &  \\
+$E_8/3$ & $A_1+A_6$ & $42,35,14,7$ & $17$ & 210 & 21 &  \\
+$E_8/4$ & $A_1+A_2+A_4$ & $30,30,20,15,6,5$ & $21$ & 120 & 15 &  \\
+$E_8/5$ & $A_3+A_4$ & $40,30,20,10,4$ & $19$ & 180 & 16 &  \\
+$E_8/6$ & $A_2+D_5$ & $48,30,16,3$ & $16$ & 240 & 16 &  \\
+$E_8/7$ & $A_1+E_6$ & $54,27,2$ & $11$ & 270 & 27 &  \\
+$E_8/8$ & $E_7$ & $56,1$ & $1$ & 28 & 28 &  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The diagram symmetry of $E_6$ identifies $1$ with $6$ and $3$ with $5$,
+leaving 23 inequivalent deletions. The short/long grade-one
+multiplicities in the four $F_4$ rows are $6/8,6/6,6/0,8/0$.
+The finite calculation below proves the tabulated values directly;
+the following evaluations also explain the exterior-cube and half-spin
+rows without an independent-set search.
+
+\begin{corollary}[Exterior cubes and half-spin]\label{cor:classical}
+In $E_6/A_5,E_7/A_6,E_8/A_7$ the class exponents are $1,4,13$
+and the capacities are $10,15,21$, respectively. In $E_8/D_7$ the
+exponent is $7$ and the capacity is $22$.
+\end{corollary}
+\begin{proof}
+For $n=6,7,8$ the grade-one Levi weights of $\bigwedge^3$ are the
+triples $I\subseteq[n]$, with Levi projection
+$\mathbf1_I-(3/n)\mathbf1$. The orthogonal grading component of the
+corresponding root of squared length two has squared length $9/n-1$, so the
+inner product of two grade-one roots is $|I\cap J|-1$. Root addition
+therefore gives the disjointness graph $KG(n,3)$. By the
+Erd\H{o}s--Ko--Rado theorem~\cite{EKR} its independence number is
+$\binom{n-1}{2}$, attained by all triples through a point. There
+are $\binom{n-3}{3}=1,4,10$ grade-one conflicts per vertex.
+For $n=6,7$ the grading ends at two. For $n=8$ the grade-two weights
+are the six-subsets $S$ of $\bigwedge^6$ and their grading component
+is twice that of grade one. The mixed inner product is
+$|I\cap S|-18/8+2(9/8-1)=|I\cap S|-2$. Exactly three six-subsets
+meet $I$ once. Thus $D=10+3=13$. Each such $S$ is a sum of two
+disjoint triples and the ensuing nested root commutator has a unit
+coefficient. Since there is no fourth grade, the radical has class
+three at every prime.
+
+For $E_8/D_7$ the 64 half-spin weights have seven coordinates
+$\pm1/2$ of fixed sign parity and a common orthogonal component of
+squared length $1/4$. The inner product of their roots at Hamming
+distance $d$ is $2-d/2$. Conflict is exactly distance six. There are
+seven such neighbours and the grading ends at two, giving $D=7$.
+Puncturing one coordinate is a bijection to the binary six-cube;
+parity restores the omitted bit. Distances five and six there both
+lift to six, and distances at most four lift to at most four.
+Kleitman's diameter theorem~\cite{Diameter} bounds a diameter-four
+family in the six-cube by $1+6+\binom62=22$. The radius-two ball
+attains equality and lifts to a commuting family.
 \end{proof}
 
 \section{Specialization to Collatz Cubic Division Flags ($p = 3$)}
@@ -174,7 +833,9 @@ Let $F, T, B, \Sigma$ be as in~\cite{Leen2026Paper06} (with $\Sigma$ enlarged to
   \[
     \min_{E/F \text{ carrier}} b_\Sigma(E) = \frac{4}{9}\log P + \frac{2}{9}\min(\log P_{\mathrm{in}}, \log P_{\mathrm{out}}),
   \]
-  attained by the two native degree-$9$ carriers $E_{\mathrm{in}}, E_{\mathrm{out}} \subset Y_\psi$ with $\zeta_{E_\ell}(s) = \zeta_{F(\sqrt[3]{c_\ell})}(s) L(s, \rho_\psi) L(s, \bar\rho_\psi)$.
+  attained by choosing the cheaper of the two degree-$9$ carriers
+  $E_{\rm in},E_{\rm out}$ of Theorem~\ref{thm:heisenberg}.
+  Their Artin factorizations are given by~\eqref{eq:artin}.
   \item \textbf{Binary-slope exhaustion and conflict-graph minimum.} Passing to the quotient $A/\rad\beta$ (where $\rad\beta$ is the common kernel of all marked flag coordinates, so rational inertia directions are well defined above every rational prime $q \notin \Sigma$), every flag's nonzero inertia projections occupy only two lines (inner vs.\ outer). Hence any independent set in $\cG$ selects at most one of those two lines per flag, so binary-slope polarizations exhaust the optimum $\frac{2}{3}(U_I - \alpha_h(\cG))$ even in the presence of arbitrary charge relations among the flags.
   \item \textbf{Band lower bound.} If $I$ consists of $N$ distinct admitted departures, then every finite faithful carrier $E/F$ satisfies
   \[
@@ -196,28 +857,153 @@ At the $2^{10}$ release of $31$ (departure $719$), $P_{\mathrm{in}} = 83 \cdot 4
 
 \section{Presentation Invariance: Incoming Paths and Two-Length Elimination}
 
-A fixed positive odd integer $y$ admits infinitely many arithmetic presentations as the endpoint of an incoming odd Syracuse word from a high start $X > 2^J$. We show that while changing the incoming word can erase ancestral ramification, it cannot erase the stopped-future prefix field (whose flags then pay the exact carrier bill of Theorem~\ref{thm:collatz-flags}). Set $\cP := \prod_{r=1}^3 W_{r,+}$, $M := \cP(B)$, $N := \varprojlim_m M/3^m M$, and $V := N[1/3]$; $M$ is $3$-saturated modulo torsion ($3^a x \in 3^{a+b} M \implies x \in 3^b M + M[3^a] = 3^b M$), identifying the finite quotients $M/3^m M$. Along a trajectory, marked packets carry step-loss ratios $a_t/a_{t-1} = (3x_t/(3x_t+1))^2$. Write $c_W \in V$ for the normalized stopped correction attached to an incoming path $W$ ending at $y$ (within its excursion up to horizon $2^J$), and let $K_{\mathrm{pre}}(y, J)$ be the compositum over $F$ of the principal cubic radical fields $F(\sqrt[3]{s_j})$ of the admitted first crossings of $y$'s future at eligible thresholds $2^j \in (y, 2^J]$.
+A positive odd $y$ divisible by $3$ has no incoming odd arrow: $3x+1=2^b y$ is impossible modulo $3$. Every positive odd $y$ with $3\nmid y$ admits infinitely many arithmetic presentations as the endpoint of an incoming odd Syracuse word from a high start $X > 2^J$. We show that while changing the incoming word can erase ancestral ramification, it cannot erase the stopped-future prefix field (whose flags then pay the exact carrier bill of Theorem~\ref{thm:collatz-flags}). Set $\cP := \prod_{r=1}^3 W_{r,+}$, $M := \cP(B)$, $N := \varprojlim_m M/3^m M$, and $V := N[1/3]$; $M$ is $3$-saturated modulo torsion ($3^a x \in 3^{a+b} M \implies x \in 3^b M + M[3^a] = 3^b M$), identifying the finite quotients $M/3^m M$. Along a trajectory, marked packets carry step-loss ratios $a_t/a_{t-1} = (3x_t/(3x_t+1))^2$. Write $c_W \in V$ for the normalized stopped correction attached to an incoming path $W$ ending at $y$ (within its excursion up to horizon $2^J$), and let $K_{\mathrm{pre}}(y, J)$ be the compositum over $F$ of the principal cubic radical fields $F(\sqrt[3]{s_j})$ of the admitted first crossings of $y$'s future at eligible thresholds $2^j \in (y, 2^J]$.
 
 \begin{theorem}[Common prefix field and two-length elimination]\label{thm:incoming}
-Let $y$ be a positive odd integer and $J$ sufficiently large.
+Let $y$ be a positive odd integer with $3\nmid y$, and let $J$ be sufficiently large.
 \begin{enumerate}
   \item \textbf{Exact common prefix field:} For every high incoming path $W$ ending at $y$ from $X > 2^J$ (whose terminal history lies within the excursion), $\operatorname{Stab}_F(c_W) \supseteq K_{\mathrm{pre}}(y, J)$. Conversely, two explicit descending two-arrow incoming paths $W_1, W_2$ starting above $2^J$ each achieve $\operatorname{Stab}_F(c_{W_r}) = K_{\mathrm{pre}}(y, J)$ identically. Hence the intersection of stabilizer fields over all high incoming paths equals $K_{\mathrm{pre}}(y, J)$, and at every ordinary depth $h \ge 1$ the common outside-panel ramified primes coincide with the active primes of $K_{\mathrm{pre}}(y, J)$ outside $\Sigma$.
-  \item \textbf{Two-length common-factor elimination:} Let $\Phi(J, Z, W_1, W_2, W_3) \in \Z[J, Z, W_1, W_2, W_3]$ be a nonzero polynomial envelope in the horizon $J$, $Z = 2^J$, and the three composed affine incoming entries $(W_1, W_2, W_3)$, with primitive horizon content $G_\Phi(J, Z) \in \Z[J, Z]$ (taking $\Phi$ primitive in $W_1, W_2, W_3$ over $\Q[J, Z]$). There exist two fixed incoming lengths $\ell_1, \ell_2$ and an explicit nonzero B\'ezout resultant $R(J) \in \Z[J]$ such that for all large $J$, the gcd over legal carries of lengths $\ell_1, \ell_2$ divides $R(J) G_\Phi(J, 2^J)$ (squarefree part); when $\Phi$ has no $(J, Z)$ input, the common factor is uniformly bounded.
+  \item \textbf{Two-length common-factor elimination.} Let $\Phi\in\Z[J,Z,W_1,W_2,W_3]$ be a nonzero polynomial envelope in the horizon $J$, $Z = 2^J$, and the three composed affine incoming entries $(W_1, W_2, W_3)$, with primitive horizon content $G_\Phi(J, Z) \in \Z[J, Z]$ (taking $\Phi$ primitive in $W_1, W_2, W_3$ over $\Q[J, Z]$). There exist two fixed incoming lengths $\ell_1, \ell_2$ and an explicit nonzero B\'ezout resultant $R(J) \in \Z[J]$ such that for all large $J$, the gcd over legal carries of lengths $\ell_1, \ell_2$ divides $R(J) G_\Phi(J, 2^J)$ (squarefree part); when $\Phi$ has no $(J, Z)$ input, the common factor is uniformly bounded.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(1) Future packets carry distinct odd moved orders $2t - 1 \ge 5$ in $V/N$ (from the reciprocal crossed isogeny $gf = [-3]$), whereas rescaled incoming packets carry moved orders $2(t-i) - 1 \le 3$; hence the least moved order cannot cancel between lists, forcing $K_{\mathrm{pre}}(y, J) \subseteq \operatorname{Stab}_F(c_W)$. For attainment, among the three exponents $3 \le b_1 < b_2 < b_3 \le 20$ in the class mod~$6$ with $2^b y \equiv 1 \pmod 3$, $2^6 \equiv 10 \pmod{27}$ sweeps all three lifts of $0 \pmod 9$, leaving two values $b$ for which $v_b = (2^b y - 1)/3$ is a $3$-unit; choosing $a_b \ge J + 10$ produces two strictly descending two-arrow starts $X_r > v_{b_r} > y$ exceeding the first four successors of $y$, whose incoming packet list is empty, giving $\operatorname{Stab}_F(c_{W_r}) = K_{\mathrm{pre}}(y, J)$. Finite \'etaleness of $[3^h]$ outside $\Sigma$ gives the ordinary-division prime-set equality.
+(1) Future packets carry distinct odd moved orders $2t - 1 \ge 5$ in $V/N$ (from the reciprocal crossed isogeny $gf = [-3]$), whereas rescaled incoming packets carry moved orders $2(t-i) - 1 \le 3$; hence the least moved order cannot cancel between lists, forcing $K_{\mathrm{pre}}(y, J) \subseteq \operatorname{Stab}_F(c_W)$. For attainment, choose $b$ of the parity for which $2^b y\equiv1\pmod3$.
+As $b$ runs over the three such residue classes modulo six, $2^b y$
+runs over $1,4,7$ modulo nine, since $4$ has order three modulo nine.
+Use one $b$ from each of the last two classes, large enough that
+$v_b=(2^b y-1)/3$ exceeds $y$ and its first four successors. Each
+$v_b$ is a positive odd $3$-unit. Choose $a_b\ge J+10$ of the parity
+making $2^{a_b}v_b\equiv1\pmod3$. This gives distinct descending
+two-arrow paths $X_b=(2^{a_b}v_b-1)/3>v_b>y$ with $X_b>2^J$, whose incoming packet list is empty, giving $\operatorname{Stab}_F(c_{W_r}) = K_{\mathrm{pre}}(y, J)$. Finite \'etaleness of $[3^h]$ outside $\Sigma$ gives the ordinary-division prime-set equality.
 
 (2) Writing $\Phi = G_\Phi(J, Z) \widetilde{\Phi}$ primitive in $(W_1, W_2, W_3)$ and choosing two fixed lengths $\ell_1, \ell_2$ via the invertible substitution $X = \alpha V_0 H$ yields a denominator-cleared B\'ezout identity $U_1 \widetilde{\Phi}_{\ell_1} + U_2 \widetilde{\Phi}_{\ell_2} = R_{\mathrm{res}}(J, 2^J)$ whose leading coefficient is a nonzero exponential polynomial; density of $\{\ell \log_2 3\} \bmod 1$ selects $(\ell_1, \ell_2)$ avoiding its finitely many roots.
 \end{proof}
 
 Note that any finite carrier $E/F$ (normal or not, with Galois closure $N_0/F$) supplying a relative first-plus flag $E_\psi/B$ (realized via ordinary mod-$3$ $B$-point representatives) also forces the full two-dimensional support plane $T(\sqrt[3]{s}, \sqrt[3]{\alpha_-}) \subseteq N_0 T$ (since for $g \in G_{N_0 T}$ and $h \in G_T$, $[g, h] \in G_{N_0} \cap G_B$ kills $\psi([g, h])$), so every active prime (such as $q = 83$ at the $2^{10}$ release of $y = 31$) must ramify in $E/F$ — quantitatively upgraded by Theorem~\ref{thm:collatz-flags}(1) to the exact non-Galois bill $\frac{4}{9}\log P + \frac{2}{9}\min(\log P_{\mathrm{in}}, \log P_{\mathrm{out}})$.
 
-\begin{thebibliography}{6}
+\appendix
+\section{Verification of Table~\ref{tab:radicals}}
+The following standalone Python code generates all entries from the
+Cartan matrices. Reflections of the simple roots generate every root,
+preserving its length. Node coefficients give the grade filtration.
+For the independence number, work with cliques of the complement.
+Each greedy color is an independent set in the complement, so a prefix
+through color $c$ contributes at most $c$ further vertices to a clique.
+Reverse traversal either includes the current vertex (and intersects
+with its neighbors) or removes it. The bound thus discards only
+branches unable to improve the incumbent. The output gives the grade
+dimensions, (length label, exponent) pairs, edge count and capacity;
+in $F_4$ the short and long labels are $1,2$.
+{\fontsize{9.5}{11.2}\selectfont
+\begin{verbatim}
+def roots(n):
+    # c[i][j] = <alpha_i^vee, alpha_j>, with Bourbaki nodes.
+    c = [[2 * (i == j) for j in range(n)] for i in range(n)]
+    edges = ([(1,2),(2,3),(3,4)] if n == 4 else
+             [(1,3),(2,4)] + [(j,j+1) for j in range(3,n)])
+    for i,j in edges:
+        c[i-1][j-1] = c[j-1][i-1] = -1
+    if n == 4:
+        c[2][1] = -2
+    queue = [tuple(int(i == j) for j in range(n)) for i in range(n)]
+    lengths = dict(zip(queue, [2,2,1,1] if n == 4 else [1]*n))
+    for v in queue:
+        for i,row in enumerate(c):
+            w = list(v)
+            w[i] -= sum(x*y for x,y in zip(row,v))
+            w = tuple(w)
+            if w not in lengths:
+                lengths[w] = lengths[v]
+                queue.append(w)
+    return lengths
+
+def add(v,w,k=1):
+    return tuple(x+k*y for x,y in zip(v,w))
+
+def independent_number(edges):
+    full = (1 << len(edges)) - 1
+    nbr = [full & ~(e | (1 << i)) for i,e in enumerate(edges)]
+    best = 0
+    def visit(mask, size):
+        nonlocal best
+        best = max(best, size)
+        order, left, color = [], mask, 0
+        while left:
+            color += 1
+            avail = left
+            while avail:
+                bit = avail & -avail
+                i = bit.bit_length() - 1
+                order.append((bit,i,color))
+                left ^= bit
+                avail &= ~(bit | nbr[i])
+        for bit,i,bound in reversed(order):
+            if size + bound <= best:
+                return
+            visit(mask & nbr[i], size+1)
+            mask ^= bit
+    visit(full,0)
+    return best
+
+def row(lengths,j,p):
+    P = [v for v in lengths if v[j] > 0]
+    A = sorted(v for v in P if v[j] == 1)
+    def conflict(a,b):
+        if add(a,b) not in lengths:
+            return False
+        k = 1
+        while add(b,a,-k) in lengths:
+            k += 1
+        return k % p != 0
+    D = sorted({(lengths[a], sum(conflict(a,b) for b in P))
+                for a in A})
+    edges = [sum(1 << i for i,b in enumerate(A) if conflict(a,b))
+             for a in A]
+    grades = [sum(v[j] == k for v in P)
+              for k in range(1, 1 + max(v[j] for v in P))]
+    e = sum(x.bit_count() for x in edges) // 2
+    return grades, D, e, independent_number(edges)
+
+for n in (4,6,7,8):
+    lengths = roots(n)
+    for j in range(n):
+        for p in ((3,2) if n == 4 else (3,)):
+            print(n, j+1, p, row(lengths,j,p))
+\end{verbatim}
+}
+\begin{thebibliography}{99}
+\bibitem{Chevalley} R.~Steinberg, \emph{Lectures on Chevalley Groups},
+University Lecture Series 66, AMS, 2016; see also R.~O'Donnell and
+K.~Pratt, \emph{High-dimensional expanders from Chevalley groups},
+\S2.3, \url{https://www.cs.cmu.edu/~odonnell/papers/chevalley-hdx.pdf}.
+\bibitem{EKR} P.~Erd\H{o}s, C.~Ko and R.~Rado, \emph{Intersection
+theorems for systems of finite sets}, Quart.\ J.\ Math.\ Oxford
+\textbf{12} (1961), 313--320.
+\bibitem{Diameter} H.~Huang, O.~Klurman and C.~Pohoata, \emph{On
+subsets of the hypercube with prescribed Hamming distances},
+\url{https://arxiv.org/abs/1812.05989}, Theorem~1.1.
+\bibitem{Paper14} D.~Leen, \emph{Residual Spherical Unitarity and
+Satake Containment for Exceptional Langlands--Shahidi $L$-Functions},
+companion Paper~14, table of positive parabolic grades (2026).
 \bibitem{Leen2026Paper06} D.~Leen, \emph{Overlapping Kummer Data and Independent Division Towers at Collatz First Crossings}, Preprint, \url{https://github.com/dleen/math/blob/main/preprints/06-overlapping-kummer-towers/paper.pdf} (2026).
 \bibitem{Neukirch1999} J.~Neukirch, \emph{Algebraic Number Theory}, Grundlehren der mathematischen Wissenschaften \textbf{322}, Springer, 1999.
 \bibitem{SerreLF} J.-P.~Serre, \emph{Local Fields}, Graduate Texts in Mathematics \textbf{67}, Springer, 1979.
+\bibitem{NSW} J.~Neukirch, A.~Schmidt and K.~Wingberg,
+\emph{Cohomology of Number Fields}, 2nd ed., Grundlehren der
+mathematischen Wissenschaften \textbf{323}, Springer, 2008.
+\bibitem{HarpazWittenberg} Y.~Harpaz and O.~Wittenberg,
+\emph{Z\'ero-cycles sur les espaces homog\`enes et probl\`eme de
+Galois inverse}, J. Amer. Math. Soc. \textbf{33} (2020), 775--805,
+\href{https://doi.org/10.1090/jams/943}{doi:10.1090/jams/943}.
+\bibitem{LucchiniArteche} G.~Lucchini Arteche,
+\emph{The unramified Brauer group of homogeneous spaces with finite
+stabilizer}, Trans. Amer. Math. Soc. \textbf{372} (2019), 5393--5408,
+\href{https://doi.org/10.1090/tran/7796}{doi:10.1090/tran/7796}.
+\bibitem{DLAN} C.~Demarche, G.~Lucchini Arteche and D.~Neftin,
+\emph{The Grunwald problem and approximation properties for
+homogeneous spaces}, Ann. Inst. Fourier \textbf{67} (2017),
+1009--1033, \href{https://doi.org/10.5802/aif.3104}{doi:10.5802/aif.3104}.
 \end{thebibliography}
 
 \end{document}

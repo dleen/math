@@ -9,7 +9,7 @@
         "name": "Leen, David"
       }
     ],
-    "description": "We prove unconditional O(log M)-step polylogarithmic and power-saving first-passage descent directly on the literal Collatz map for every nonconstant polynomial P in Z[x] with positive leading coefficient (including squares m^2) and for prime-evaluated polynomials P(p), formally verified in Lean 4 (PassageDescentBook, zero sorry, zero custom axioms). The proof combines an abstract two-condition first-passage descent theorem (requiring no resampling across stages) with self-contained Hensel derivative-excision fiber bounds, Fejer kernels, an all-degrees denominator-window Weyl differencing theorem, and elementary Chebyshev prime counting. We also prove uniform odd-progression short-interval descent, the nominal ballot survival bound O(2^n n^{-3/2} 2^{-kappa_* n}), and conditional quadratic shift synchronization.",
+    "description": "We prove unconditional O(log M)-step polylogarithmic and power-saving first-passage descent directly on the ordinary Collatz map for every nonconstant integer polynomial with positive leading coefficient, at integer and prime parameters. The Lean 4 descent framework uses Hensel derivative-excision bounds, Fejer localization, all-degrees denominator-window Weyl differencing, and elementary Chebyshev prime counting. We also prove uniform odd-progression short-interval descent and a nominal ballot survival bound. For a fixed shift D and target interval [0,R], the ordinary first-visit records of P(m) and P(m)+D agree outside a fraction O((log M)^(-1/(2k_P))) on [M,2M), where k_P is the maximum 2-adic local degree of P. For m^2 and m^2+1 this gives exponent 1/4. Lean 4 verifies the conditional balanced-merger transport in TwoSquareSynchronization. The written proof of the unconditional rate applies Paper P07's balanced-absorption tail and a sharp critical-annulus pullback estimate.",
     "access_right": "open",
     "license": "cc-by-4.0",
     "keywords": [
@@ -18,6 +18,9 @@
       "Weyl differencing",
       "first-passage descent",
       "prime parameters",
+      "polynomial synchronization",
+      "2-adic pullbacks",
+      "balanced mergers",
       "Lean 4"
     ],
     "related_identifiers": [

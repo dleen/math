@@ -38,3 +38,21 @@ sources:
     id: ../preprints/14-exceptional-residual-unitarity/paper.pdf
     type: article
     module: DleenMath.ExceptionalUnitarityCertificate
+
+  - title: "Multi-Scale Preimage Rigidity: Forward Core and Smaller Circle Witnesses"
+    authors: ["David Leen"]
+    id: ../preprints/02-multiscale-preimage-rigidity/paper.pdf
+    type: article
+    module: DleenMath.MultiScale.ForwardCoreAndThin
+
+  - title: "Exact Ramification Capacity and Heisenberg Carrier Bills for Class-Two Division Flags"
+    authors: ["David Leen"]
+    id: ../preprints/08-heisenberg-carrier-capacity/paper.pdf
+    type: article
+    module: DleenMath.CarrierCapacity
+
+  - title: "Exceptional Cylinders, Multifractal Spectrum, and Clock-Resolved Moments of the 3-Adic Syracuse Law"
+    authors: ["David Leen"]
+    id: ../preprints/11-syracuse-measure-exceptional-moments/paper.pdf
+    type: article
+    module: DleenMath.SyracuseSpectrumBridge

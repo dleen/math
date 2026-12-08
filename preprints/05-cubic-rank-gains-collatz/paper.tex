@@ -29,6 +29,7 @@
 \date{December 2026}
 
 \begin{document}
+\raggedbottom
 
 \begin{abstract}
 For the odd Syracuse map $S(x) = (3x+1)/2^{v_2(3x+1)}$, a dyadic \emph{first crossing} of $2^j$ occurs at departure $p = x_i$ when $x_0, \dots, x_i \le 2^j < x_{i+1}$. We first observe that consecutive dyadic first crossings occur at most in pairs: three consecutive odd arrows cannot cross $2^j, 2^{j+1}, 2^{j+2}$ on any positive trajectory. We then prove that for every $0 < \varepsilon < 1$ and all sufficiently large $X$, at least $X^{1-\varepsilon}$ odd starting values in $[X/2, X]$ produce $m \gg_\varepsilon \log X$ disjoint pairs of adjacent dyadic levels below $X^{1+\varepsilon}$ first crossed on consecutive odd steps, such that: (1)~the $2m$ attached calibrated four-state ratios $s = f(p)$ generate jointly independent pure cubic fields $\Q(\sqrt[3]{s})$ of signature $(1,1)$ over $k = \Q(\zeta_3)$ (compositum degree $3^{2m}$ over $k$); (2)~the fixed non-CM elliptic curve $E : y^2 - 18xy + 1950y = x^3$ acquires an explicit trace-zero nontorsion point over every associated pure cubic field, giving Mordell--Weil rank gain at least $4m$ over $k$ in their normal closure $L$ and at least $2m$ over $\Q$ in the real cubic compositum; (3)~determining all local root numbers (including at $p = 2, 3$) shows that every nonzero line $[a]$ in the $\F_3$-span $V$ of the $2m$ radicals has global root number $w(E, \tau_a) = +1$ if $3 \nmid v_5(a)$ and $-1$ if $3 \mid v_5(a)$, so in every scheduled pair the first ($5$-ramified) record has global sign $+1$ and analytic rank at least $2$, while the second has global sign $-1$ and odd analytic rank; and (4)~applying $3$-isogeny parity and rationalized Selmer control across all nonzero lines of $V$ yields an \emph{exponential} $3$-Selmer corank gain $\rk_3(E/L) - \rk_3(E/k) \ge 3^{2m-1} - 1 + 4m$. The explicit start $3455$ exhibits all phenomena at levels $8192$ and $16384$ with a compact mod-$11$/mod-$17$ nontorsion certificate showing that the record at $11663$ has global sign $+1$, analytic rank $\ge 2$, and $3$-Selmer corank gain $\ge 2$.
@@ -71,7 +72,7 @@ Write $k := \Q(\zeta_3)$. For any rational noncube $s > 0$, $K_s := \Q(\sqrt[3]{
 which has invariants $c_4 = 947376$, $c_6 = -1264758624$, $\Delta = -433636719750000 = -2^4 \cdot 3^7 \cdot 5^6 \cdot 13^3 \cdot 19^2$, nonintegral $j$-invariant at $5, 13, 19$ (hence non-CM), and a rational $3$-torsion point $(0,0)$.
 
 \begin{theorem}[Independent cubic rank gains and exponential $3$-Selmer growth]\label{thm:main}
-Let $0 < \varepsilon < 1$ and set $g := \log_2(3/2) \approx 0.58496$. Let $\delta > 0$ satisfy $\delta g < \varepsilon$ and $\delta(1 + \log_2 3) < 1$ (for instance $\delta = \varepsilon/4$). Then for all sufficiently large $X$, at least $X^{1-\delta}$ odd starting values $y \in [X/2, X]$ (in particular, at least $X^{1-\varepsilon}$ starts) produce
+Let $0 < \varepsilon < 1$ and set $g := \log_2(3/2) \approx 0.58496$. Let $\delta > 0$ satisfy $\delta g < \varepsilon$ and $\delta(1 + \log_2 3) < 1$ (for instance $\delta = \varepsilon/4$). Then for all sufficiently large $X$, at least $X^{1-\delta}$ odd starting values $y \in [X/2, X]$ (in particular, at least $X^{1-\varepsilon}$ with $\delta=\varepsilon/4$) produce
 \[
   m \ge \left(\frac{2g - 1}{50} - o(1)\right) \delta \log_2 X \gg_\varepsilon \log X
 \]
@@ -91,7 +92,8 @@ disjoint pairs of adjacent dyadic levels $(2^{j_r}, 2^{j_r+1})$ with $2^{j_r+1} 
     \end{cases}
   \end{equation}
   In every pair $(p_r, p'_r)$, one has $v_5(s_r) = 1$ and $v_5(s'_r) = 0$. Both completed primitive $L$-functions $L(E, \tau_{s_r}, s)$ and $L(E, \tau_{s'_r}, s)$ vanish at $s = 1$; hence the first ($5$-ramified) record has global sign $+1$ and analytic rank at least $2$, while the second has global sign $-1$ and odd analytic rank.
-  \item \textbf{Exponential $3$-Selmer corank gain.} Let $\rk_3(E/F) := \dim_{\Q_3} \operatorname{Hom}_{\Z_3}(\operatorname{Sel}_{3^\infty}(E/F), \Q_3/\Z_3)$ denote the $3$-primary Selmer corank. At each positive-sign record $s_r$, $\rk_3(E/K_{s_r}) - \rk_3(E/\Q) \ge 2$ (yielding either a second independent Mordell--Weil direction or infinite $3$-primary $\Sha$). Across the full compositum $L$, summing over all nonzero lines of $V$ gives the unconditional exponential lower bound
+  \item \textbf{Exponential $3$-Selmer corank gain.} Write $\rk_3(E/F)$ for the $\Z_3$-corank of
+  $\operatorname{Sel}_{3^\infty}(E/F)$. At each positive-sign record $s_r$, $\rk_3(E/K_{s_r}) - \rk_3(E/\Q) \ge 2$ (yielding either a second independent Mordell--Weil direction or infinite $3$-primary $\Sha$). Across the full compositum $L$, summing over all nonzero lines of $V$ gives the unconditional exponential lower bound
   \begin{equation}\label{eq:exp-selmer}
     \rk_3(E/L) - \rk_3(E/k) \ge 3^{2m-1} - 1 + 4m.
   \end{equation}
@@ -182,13 +184,67 @@ Distinct lines $[a] \in \mathbb{P}(V)$ produce pairwise non-isomorphic $2$-dimen
 \section{Synchronization, Triangular Prime Independence, and the Explicit Witness $3455$}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Let $h := \lfloor \delta \log_2 X \rfloor$ with $\delta g < \varepsilon$ and $\delta(1 + \log_2 3) < 1$. Consider odd starts of the form $y = 2^{h+2} u - 1 \in [X/2, X]$ ($U \asymp X / 2^h$ integers $u$). For $0 \le r \le h + 2$, $x_r = S^r(y) = 3^r 2^{h+2-r} u - 1$ is strictly increasing and every arrow divides $3x+1$ by exactly $2$, while $x_{h+2} = 3^{h+2} u - 1 \le (3/2)^{h+2} X \ll X^{1 + \delta g} < X^{1 + \varepsilon}$ for large $X$. Thus every crossing of a dyadic threshold $2^j$ during $2 \le r \le h$ is automatically a \emph{first} crossing.
+Let $h := \lfloor \delta \log_2 X \rfloor-12$ with $\delta g < \varepsilon$ and $\delta(1 + \log_2 3) < 1$. Consider odd starts of the form $y = 2^{h+2} u - 1 \in [X/2, X]$ ($U \asymp X / 2^h$ integers $u$). We take $u$ even so the final state is odd as well. For $0 \le r \le h + 2$, $x_r = S^r(y) = 3^r 2^{h+2-r} u - 1$ is strictly increasing and every arrow divides $3x+1$ by exactly $2$, while $x_{h+2} = 3^{h+2} u - 1 \le (3/2)^{h+2} (X+1) \ll X^{1 + \delta g} < X^{1 + \varepsilon}$ for large $X$. Thus every crossing of a dyadic threshold $2^j$ during $2 \le r \le h$ is automatically a \emph{first} crossing.
 
-To synchronize the local $2, 3, 5$-adic conditions at a pair $(x_i, x_{i+1})$: the ratio $f(p)$ is locally a cube in $\Q_2$ whenever $v_2(p + 1) \ge 4$ (automatically satisfied for $r \le h - 2$, since $3p+1$ and $9p+5$ have exact $2$-valuations $1, 2$ and denominators are odd, where every odd $2$-adic unit is a cube), and locally a cube in $\Q_3$ whenever $p \equiv -1 \pmod{81}$ (giving $(8/27) f(p) \equiv 1 \pmod 9$, hence a cube in $\Q_3^\times$, automatically satisfied for $r \ge 4$). Modulo $125$, the multiplier $3/2 \equiv 64 \pmod{125}$ has order $50$ ($64^{25} \equiv -1$). Imposing the single congruence $u \equiv u_0 \pmod{125}$ so that $x_{i} \equiv 108 \pmod{125}$ whenever $i \equiv 0 \pmod{50}$ forces $v_5(3x_i + 1) = 2$, $v_5(2x_i - 1) = 1$, and $5 \nmid (9x_i+5)(4x_i-5)$ (hence $v_5(f(x_i)) = 1$), while at $x_{i+1} \equiv 100 \pmod{125}$ every factor is prime to $5$ (hence $v_5(f(x_{i+1})) = 0$). Notice that no congruence modulo $13$ or $19$ is needed because Proposition~\ref{prop:root-numbers} gives $w_{13} = w_{19} = +1$ unconditionally.
+To synchronize the local $2, 3, 5$-adic conditions at a pair $(x_i, x_{i+1})$: the ratio $f(p)$ is locally a cube in $\Q_2$ whenever $v_2(p + 1) \ge 4$ (automatically satisfied for $r \le h - 2$, since $3p+1$ and $9p+5$ have exact $2$-valuations $1, 2$ and denominators are odd, where every odd $2$-adic unit is a cube), and locally a cube in $\Q_3$ whenever $p \equiv -1 \pmod{81}$ (giving $(27/8) f(p) \equiv 1 \pmod 9$, hence a cube in $\Q_3^\times$, automatically satisfied for $r \ge 4$). Modulo $125$, the multiplier $3/2 \equiv 64 \pmod{125}$ has order $50$ ($64^{25} \equiv -1$). Imposing the single congruence $u \equiv u_0 \pmod{125}$ so that $x_{i} \equiv 108 \pmod{125}$ whenever $i \equiv 0 \pmod{50}$ forces $v_5(3x_i + 1) = 2$, $v_5(2x_i - 1) = 1$, and $5 \nmid (9x_i+5)(4x_i-5)$ (hence $v_5(f(x_i)) = 1$), while at $x_{i+1} \equiv 100 \pmod{125}$ every factor is prime to $5$ (hence $v_5(f(x_{i+1})) = 0$). Notice that no congruence modulo $13$ or $19$ is needed because Proposition~\ref{prop:root-numbers} gives $w_{13} = w_{19} = +1$ unconditionally.
 
 Next, a pair $(x_i, x_{i+1})$ first crosses two consecutive dyadic levels $(2^j, 2^{j+1})$ precisely when $\{ \log_2(x_i + 1) \} \in (2 - 2g, 1)$ (since $\log_2(x_{i+1}+1) = \log_2(x_i+1) + g$ and $\log_2(x_{i+2}+1) = \log_2(x_i+1) + 2g$, and evenness of $x_r + 1$ and $2^j$ transfers strict inequalities between $x_r + 1$ and $x_r$). Since $50 g$ is irrational, Weyl equidistribution of $\{i g + \alpha\}$ along $i \equiv 0 \pmod{50}$ ($6 \le i \le h - 4$) produces $M_0 = \bigl(\frac{2g - 1}{50} - o(1)\bigr) h$ disjoint pairs $(x_i, x_{i+1})$ uniformly in the seed phase $\alpha = \{\log_2 u\}$.
 
-Finally, we ensure joint cubic independence by triangular private primes. For any prime $q \nmid 2 \cdot 3 \cdot 5$, if $q$ divides two distinct states $x_a, x_b$ ($0 \le a < b \le h + 2$), then $q \mid (3^{b-a} - 2^{b-a})$ (since $x_r + 1 = 3^r 2^{h+2-r} u$); hence any prime $q > 3^{h+2}$ divides at most one state along the entire prefix. Moreover, on the interval $U \asymp X / 2^h$ (restricted to $u \equiv u_0 \pmod{125}$), the total number of integers $u$ for which one of the $6$ states $\{x_{i-2}, \dots, x_{i+3}\}$ of a sampled pair has its radical outside $P_0 := \{q \le 3^{h+2}\}$ divisible only by cubes (or lacks a prime $q > 3^{h+2}$ of valuation $1 \bmod 3$) is bounded by summing over the $O(h)$ positions: the cube-full / $3^h$-smooth share of a linear progression $A u - 1$ of length $U \asymp X/2^h$ with $3^{h+2} = o(U)$ (guaranteed by $\delta(1 + \log_2 3) < 1$) is $o(U)$ by elementary averaging over divisors $d \mid (Au - 1)$. Discarding the $o(U)$ starts that fail at more than $o(M_0)$ pairs leaves $(1 - o(1)) U / 125 \gg X^{1-\delta}$ starts (exceeding $X^{1-\varepsilon}$ for large $X$) each retaining $m = (1 - o(1)) M_0$ pairs $(p_r, p'_r)$ for which both earliest owners $x_{i_r - 2}$ and $x_{i_r - 1}$ carry a private prime $q_r, q'_r > 3^{h+2}$ with $3 \nmid v_q$. Ordering the $2m$ columns by departure index and taking the $2m$ private primes $(q_r, q'_r)$ as rows yields a triangular matrix modulo $3$ with diagonal entries $-1 \pmod 3$, proving joint independence of the $2m$ radicals over $k$ (since primes $q > 3$ are unramified in $k$). Combining Lemmas~\ref{lem:geom} and Propositions~\ref{prop:root-numbers}--\ref{prop:analytic-selmer} completes Theorem~\ref{thm:main}.
+Put $M_h=\prod_{d=1}^{h+2}(3^d-2^d)$ and $Y=\max_{r,u}x_r\ll X^{1+\delta g}$,
+where the maximum is over the whole start interval and $0\le r\le h+2$.
+If a prime $q\nmid 6$ divides $x_a$ and $x_b$ with $a<b$, the identity
+$2^{b-a}(x_b+1)=3^{b-a}(x_a+1)$ gives $q\mid M_h$.
+We only need to exclude prime divisors of this one integer.
+Indeed $\log M_h\le\log(3)\sum_{d=1}^{h+2}d=O(h^2)$; in particular
+$\omega(M_h)=O(h^2)$.
+
+Fix a position $r$ and write $x_r=Au-1$. Average first over \emph{all}
+$U$ consecutive integers $u$ of the interval. For $q\mid M_h$ with
+$q\nmid A$, at most $U/q^k+1$ of them satisfy $q^k\mid Au-1$, and
+$k\le\log Y/\log q$. A prime dividing $A$ contributes nothing. Thus for
+$d_r(u)=\prod_{q\mid M_h}q^{v_q(x_r)}$,
+\[
+ \frac1U\sum_u\log d_r(u)
+ \le \sum_{q\mid M_h}\frac{\log q}{q-1}
+       +\frac{\omega(M_h)\log Y}{U}
+ \ll (\log h)^2+\frac{h^2\log X}{U}.
+\]
+For the last bound, sum $\log n/(n-1)$ over all $2\le n\le h^2$;
+the remaining terms total at most $\log M_h/(h^2-1)$.
+Markov's inequality gives $d_r(u)>X^{1/8}$ for only $o(U)$ choices,
+uniformly in $r$. If $d_r(u)\le X^{1/8}$ and every valuation away from
+$M_h$ is a multiple of three, then $x_r=d_r(u)b^3$. Since $u\mapsto x_r$
+is injective, the number of these choices is at most
+\[
+ \sum_{d\le X^{1/8}}(Y/d)^{1/3}
+ \ll Y^{1/3}X^{1/12}\ll X^{5/12+\delta g/3}=o(U).
+\]
+In fact $\delta(1+g/3)<(1+g/3)/(2+g)<7/12$, using
+$1+\log_2 3=2+g$ and $g>0$. This proves a uniform $o(U)$ exceptional
+count at each position. At the earliest owners used below $r\ge4$,
+and $r\le h$, so $x_r$ is prime to $6$; also $5\mid 3^4-2^4$.
+
+Summing these counts gives $o(hU)$ bad position--start incidences.
+If their number is $\eta_X hU$ with $\eta_X=o(1)$, at most
+$\sqrt{\eta_X}U$ starts have more than $\sqrt{\eta_X}h$ bad positions
+(with the zero-incidence case immediate). The even parameters in the
+prescribed class modulo $125$ comprise $U/250+O(1)$ choices of $u$.
+Here $U=X/2^{h+3}+O(1)$, so the fixed subtraction of $12$ in $h$ leaves
+at least $X^{1-\delta}$ such choices after discarding $o(U)$.
+For each survivor discard a scheduled pair if either of its two earliest
+owners is bad. The windows are disjoint, so $m=M_0-o(h)$ pairs remain.
+
+For a retained departure $x_i$, choose $q\nmid M_h$ with
+$3\nmid v_q(x_{i-2})$. This prime divides no other state in the prefix.
+By~\eqref{eq:calibrated}, its valuation on $f(x_i)$ is
+$-v_q(x_{i-2})\not\equiv0\pmod3$, and on every later departure's ratio
+it is zero. The same argument applies to $x_{i+1}$ using $x_{i-1}$.
+In chronological order the resulting valuation matrix is triangular with
+nonzero diagonal over $\mathbb F_3$. Every selected prime is unramified
+in $k$, so its valuation row is unchanged at any prime of $k$ above it.
+The $2m$ classes are independent over $k$. Lemma~\ref{lem:geom} and
+Propositions~\ref{prop:root-numbers}--\ref{prop:analytic-selmer}
+now give the remaining conclusions.
 \end{proof}
 
 \begin{corollary}[Fixed multiplicity on an arithmetic progression]\label{cor:progression}

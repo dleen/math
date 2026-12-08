@@ -104,3 +104,41 @@ standard axioms `{propext, Classical.choice, Quot.sound}` (or a subset thereof).
 #print axioms DleenMath.ExceptionalUnitarity.e6_e7_alcove_bounds
 #print axioms DleenMath.ExceptionalUnitarity.e8_e7_contact_and_controls
 #print axioms DleenMath.ExceptionalUnitarity.e8_d7_halfspin_control
+
+-- Paper 2 upgrade: forward core, closure, and B144/B288 circle witnesses
+#print axioms DleenMath.MultiScale.ForwardCoreAndThin.survivor_closure
+#print axioms DleenMath.MultiScale.ForwardCoreAndThin.survivor_iff_image_compl
+#print axioms DleenMath.MultiScale.ForwardCoreAndThin.forwardCore_survivor
+#print axioms DleenMath.MultiScale.ForwardCoreAndThin.forwardCore_nonempty
+#print axioms DleenMath.MultiScale.ForwardCoreAndThin.forwardCore_intersection
+#print axioms DleenMath.MultiScale.ForwardCoreAndThin.b144_twoScale_survivor
+#print axioms DleenMath.MultiScale.ForwardCoreAndThin.b288_twoScale_survivor
+#print axioms DleenMath.MultiScale.ForwardCoreAndThin.volume_B144
+#print axioms DleenMath.MultiScale.ForwardCoreAndThin.volume_B288
+#print axioms DleenMath.MultiScale.ForwardCoreAndThin.circle_witness_measure_order
+
+-- Paper 8 upgrade: arbitrary-class diagonal-subgroup carrier capacity
+#print axioms DleenMath.CarrierCapacity.fixedFrac_eq_zero_of_no_capture
+#print axioms DleenMath.CarrierCapacity.fixedFrac_eq_inv_classCard_of_unique_capture
+#print axioms DleenMath.CarrierCapacity.fixedFrac_le_inv_classCard
+#print axioms DleenMath.CarrierCapacity.exists_max_carrier_capacity
+#print axioms DleenMath.CarrierCapacity.exists_max_carrier_capacity_of_unique_capture
+#print axioms DleenMath.CarrierCapacity.diagonal_fixed_card_of_mem
+#print axioms DleenMath.CarrierCapacity.diagonal_fixed_card_of_not_mem
+#print axioms DleenMath.CarrierCapacity.simply_laced_exponents
+#print axioms DleenMath.CarrierCapacity.kneser_three_capacity
+#print axioms DleenMath.CarrierCapacity.kneser_three_capacity_values
+
+-- Paper 11 upgrade: non-concave spectrum disproof & peak-scaling scalar checks
+#print axioms DleenMath.SyracuseSpectrumBridge.peak_scaling_short_clock
+#print axioms DleenMath.SyracuseSpectrumBridge.peak_scaling_long_clock
+#print axioms DleenMath.SyracuseSpectrumBridge.peak_scaling_parameter_range
+#print axioms DleenMath.SyracuseSpectrumBridge.depth_eight_short_clock
+#print axioms DleenMath.SyracuseSpectrumBridge.depth_eight_long_clock
+#print axioms DleenMath.SyracuseSpectrumBridge.spectrum_alphaC
+#print axioms DleenMath.SyracuseSpectrumBridge.deriv_spectrum_alphaC
+#print axioms DleenMath.SyracuseSpectrumBridge.strictConcaveOn_spectrum
+#print axioms DleenMath.SyracuseSpectrumBridge.spectrum_lt_tangent
+#print axioms DleenMath.SyracuseSpectrumBridge.spectrum_tendsto_from_below
+#print axioms DleenMath.SyracuseSpectrumBridge.spectrum_one_lt
+#print axioms DleenMath.SyracuseSpectrumBridge.spectrum_endpoint_gap

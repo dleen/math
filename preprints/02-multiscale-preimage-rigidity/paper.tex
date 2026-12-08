@@ -1,6 +1,7 @@
 \documentclass[11pt]{amsart}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xurl,hyperref}
+\hypersetup{hidelinks}
 \emergencystretch=2.5em
 
 \newtheorem{theorem}{Theorem}[section]
@@ -18,6 +19,7 @@
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
+\newcommand{\FF}{\mathbb{F}_2}
 \newcommand{\D}{\mathbb{D}}
 \newcommand{\dimH}{\dim_{\mathrm{H}}}
 \newcommand{\Caplog}{\operatorname{Cap}_{\log}}
@@ -30,7 +32,9 @@
 \begin{document}
 
 \begin{abstract}
-Let $(G, d_G)$ be a compact metric abelian group with translation-invariant metric, $D : G \to G$ a surjective continuous endomorphism with finite kernel $|\ker D| = N \ge 2$ and separation $\delta_m := \min_{0 \ne z \in \ker(D^m)} d_G(0,z) > 0$, and $A$ a nonempty finite set of pairwise commuting endomorphisms commuting with $D$ and acting injectively on $\ker(D^m)$ ($k := |A| - 1$). We prove via a five-line ancestor-factorization injection that every nonempty closed set $B \subseteq G$ satisfying the one-sided preimage branching law $D^{-1} B \subseteq \bigcup_{a \in A} a^{-1} B$ obeys the covering inequality $\sum_{i \in S} \binom{m_i + k}{k} N^{-m_i} \ge 1$ for every finite cover of $B$ by sets of diameter $< \delta_{m_i}$. On the $r$-torus $\T^r$ ($D = d I_r$, $d \ge 2$, coprime $A$), this forces full ambient Hausdorff dimension $\dimH(B) = r$. On the circle $\T$, it proves non-nullity in the polynomial-logarithmic gauge $h_k(t) = t(1 + \log_+(1/t))^k$ and yields a universal $h_k$-null transfer principle: without constructing any invariant or Rajchman measure, $B$ intersects the set $\mathcal{G}_k$ of numbers that are simultaneously transcendental, quantitatively absolutely normal with discrepancy $O(\sqrt{(\log n)/n})$ in every base $b \ge 2$, and of exact irrationality exponent $\mu(x) = 2$ (satisfying Khintchine convergence for every $\psi$ with $\sum q h_k(2\psi(q)) < \infty$) in a non-$h_k$-null subset of Hausdorff dimension $1$, resisting countable unions of Beurling--Carleson sets at $k = 1$. By Frostman's lemma, $B$ carries a probability measure $\mu$ with $\mu(I) \ll |I|(1+\log_+(1/|I|))^k$, giving strictly positive logarithmic capacity $\Caplog(B) > 0$, boundary-singularity obstructions for coprime multi-scale Mahler functional equations on $\D$, and full lower and upper Shannon entropy dimension $\lim_{n \to \infty} \mathbf{H}(\mu,n)/\log n = 1$. Combining this entropy dimension with Burton--Juschenko's non-invariant endomorphic rigidity theorem forces weak-star Lebesgue equidistribution $(m_j)_*\mu \to \lambda$ and Hausdorff-metric filling $m_j B \to \T$ along every sublacunary multiplier set. Finally, we establish a sharp pure-versus-mixed dichotomy for five-slot survivors ($\dimH(K \cap \mathcal{G}_1) = 1$ vs.\ compact survivors $K_N^\sharp$ of exact dimension $1/N$), prove the antipodal-free law $e^n B \subseteq 2^n B$ and the general backward chain $D^{-n} B \subseteq \bigcup_{j \le n} E^{-j} B$, exhibit the rigid measure-$5/12$ survivor $B_{24}$ and the sharp semicircle $[1/4, 3/4]$, and sharpen the open Two-Scale Measure-Rigidity Conjecture ($\lambda(B) > 0$?). The compact-group covering law, $\T^r$ dimension theorem, universal $h_k$-null transfer, Shannon entropy-dimension theorem, backward preimage chain, five-slot dichotomy, and geometric controls are formally verified in Lean~4 (\texttt{DleenMath.MultiScale.MultiScaleRigidityBook} and \texttt{DleenMath.MultiScale.MultiScaleDeepBook}).
+Let $D$ be a surjective endomorphism with finite kernel of a compact metric abelian group, and let $A$ be a finite set of commuting repairs that commute with $D$ and act injectively on the iterated kernels. Every nonempty set $B$ satisfying $D^{-1}B\subseteq\bigcup_{a\in A}a^{-1}B$ obeys an ancestor-factorization covering inequality. This forces full Hausdorff dimension for closed survivors on tori and, on the circle, a full-dimensional intersection with the transcendental, quantitatively absolutely normal numbers of irrationality exponent $2$. It also yields positive logarithmic capacity, obstructions for Mahler boundary singularities, and full Shannon entropy dimension with sublacunary Hausdorff filling. The main covering, null-transfer, entropy-dimension, five-slot, and geometric results are formalized in Lean~4.
+
+For $k=|A|-1\ge1$, a stationary fair backward path law strengthens the critical gauge to infinite Hausdorff measure in the circle and function-field metrics, with $n^k N^{-n}N_n(B)\to\infty$ at degree $N$. In the two-scale models, countable overlap with the kernel translate gives a central binomial lower bound and an atomless stationary law with $D_*\mu=(\mu+E_*\mu)/2$. Lean~4 verifies closure, complement duality, the decreasing forward core, and circle witnesses of measures $7/18$ and $3/8$, both smaller than the earlier $5/12$ example. Exact Python checks give a shared core of measure $53/144$, a circle survivor of measure $23873/73728<1/3$, and a function-field survivor of measure $3621/16384$. Forced return loops certify $35$ full cylinders inside every closed sub-survivor of a particular depth-$7$ witness.
 \end{abstract}
 
 \maketitle
@@ -83,7 +87,7 @@ Both $\T \setminus \mathcal{N}_{\mathrm{abs}}$ and the set of Liouville-like wel
 \begin{theorem}[Frostman measure, positive logarithmic capacity, and Mahler boundaries]\label{thm:capacity}
 Under the hypotheses of Theorem~\ref{thm:transfer}:
 \begin{enumerate}
-  \item \textbf{Frostman measure and capacity.} $B$ supports a Borel probability measure $\mu$ obeying $\mu(I) \le C_{d,k} |I|(1 + \log_+(1/|I|))^k$ for every arc $I \subseteq \T$. Consequently, $\mu$ has uniformly bounded $\alpha$-logarithmic potential $\int_\T (\log_+(1/|x-y|))^\alpha\,d\mu(y) < \infty$ for every $\alpha > 0$, so $B$ has strictly positive logarithmic capacity $\Caplog(B) > 0$ (is non-polar) and positive $s$-Riesz capacity for every $s < 1$.
+  \item \textbf{Frostman measure and capacity.} $B$ supports a Borel probability measure $\mu$ obeying $\mu(I) \le C_{d,k} |I|(1 + \log_+(1/|I|))^k$ for every arc $I \subseteq \T$. Consequently, $\mu$ has uniformly bounded $\alpha$-logarithmic potential $\int_\T (\log_+(1/|x-y|))^\alpha\,d\mu(y) < \infty$ for every $\alpha > 0$, so $B$ has strictly positive logarithmic capacity $\Caplog(B) > 0$ (is non-polar) and positive $s$-Riesz capacity for every $0 < s < 1$.
   \item \textbf{Mahler functional equations.} Let $f \in \mathcal{O}(\D)$ solve a coprime multi-scale functional equation
   \[
     f(z^d) = \sum_{a \in A} c_a(z)\, f(z^a) + h(z) \qquad (\gcd(d,a) = 1 \;\forall a \in A),
@@ -131,10 +135,11 @@ Countable stability of $h_k$-nullity concludes Theorem~\ref{thm:transfer}. \qed
 Since $B \subseteq \T$ is compact with positive $h_k$-Hausdorff measure (Theorem~\ref{thm:transfer}(1)) and $h_k$ is continuous, increasing, and doubling near $0$, Frostman's lemma for general gauge functions~\cite{Mattila1995} supplies a Borel probability measure $\mu$ supported on $B$ with $\mu(I) \le C_{d,k} h_k(|I|)$ for every arc $I \subseteq \T$. For any $x \in \T$ and $\alpha > 0$, Fubini's theorem gives
 \begin{align*}
   \int_\T \bigl(\log_+(1/d_\T(x,y))\bigr)^\alpha\, d\mu(y)
-  &= \alpha \int_0^{1/2} \frac{(\log(1/r))^{\alpha-1}}{r}\,\mu(B(x,r))\,dr \\
-  &\le 2\alpha C_{d,k} \int_0^{1/2} \bigl(1 + \log(1/r)\bigr)^{\alpha + k - 1}\,dr < \infty.
+  &= (\log 2)^\alpha
+     + \alpha \int_0^{1/2} \frac{(\log(1/r))^{\alpha-1}}{r}\,\mu(B(x,r))\,dr \\
+  &\le (\log 2)^\alpha + 2\alpha C_{d,k} \int_0^{1/2} \bigl(\log(1/r)\bigr)^{\alpha-1}\bigl(1+\log(1/r)\bigr)^k\,dr < \infty.
 \end{align*}
-Hence $\mu$ has finite logarithmic energy (and finite $s$-Riesz energy for every $s < 1$), so $\Caplog(B) > 0$. For Theorem~\ref{thm:capacity}(2), if $z \in \T$ has $z^d \in \operatorname{Sing}(f)$ while every $z^a \notin \operatorname{Sing}(f)$ ($a \in A$), then the right-hand side of $f(z^d) = \sum_{a \in A} c_a(z) f(z^a) + h(z)$ extends holomorphically across $z$, forcing $f$ to extend across $z^d$ (since $z \mapsto z^d$ is a local biholomorphism on $\T$), contradiction. Thus $d^{-1}\operatorname{Sing}(f) \subseteq \bigcup_{a \in A} a^{-1}\operatorname{Sing}(f)$, and Theorem~\ref{thm:transfer} plus Carleson's characterization of $A^\infty(\D)$ boundary zero sets~\cite{Carleson1952} apply.
+Hence $\mu$ has finite logarithmic energy (and finite $s$-Riesz energy for every $0 < s < 1$), so $\Caplog(B) > 0$. For Theorem~\ref{thm:capacity}(2), if $z \in \T$ has $z^d \in \operatorname{Sing}(f)$ while every $z^a \notin \operatorname{Sing}(f)$ ($a \in A$), then the right-hand side of $f(z^d) = \sum_{a \in A} c_a(z) f(z^a) + h(z)$ extends holomorphically across $z$, forcing $f$ to extend across $z^d$ (since $z \mapsto z^d$ is a local biholomorphism on $\T$), contradiction. Thus $d^{-1}\operatorname{Sing}(f) \subseteq \bigcup_{a \in A} a^{-1}\operatorname{Sing}(f)$, and Theorem~\ref{thm:transfer} plus Carleson's characterization of $A^\infty(\D)$ boundary zero sets~\cite{Carleson1952} apply.
 
 For Theorem~\ref{thm:entropy}(1), write $p_j := \mu(I_j)$ for the $n$ equal arcs of length $1/n$ ($n \ge 2$). Whenever $p_j > 0$, the Frostman cap $p_j \le C_{d,k}(1 + \log n)^k / n$ gives $-\log p_j \ge \log n - k \log(1 + \log n) - \log C_{d,k}$; multiplying by $p_j$ and summing over $j$ yields the lower bound, while $\log(1/(np_j)) \le 1/(np_j) - 1$ gives $\mathbf{H}(\mu,n) \le \log n$. Dividing by $\log n$ and letting $n \to \infty$ proves $\mathbf{H}(\mu,n)/\log n \to 1$. For~(2), Burton and Juschenko~\cite[Theorem~0.1]{BurtonJuschenko2026} produce $(m_j) \subset \mathcal{M}$ and a weak-star limit $\nu = \lim_j (m_j)_*\mu$ obeying $\nu \succeq \mathbf{H}_*^\uparrow(\mu)\lambda = \lambda$; since both $\nu$ and $\lambda$ are probability measures, $\nu = \lambda$. For any nonempty open arc $U \subseteq \T$, Portmanteau gives $\liminf_j \mu(m_j^{-1} U) \ge \lambda(U) > 0$, so $\mu(m_j^{-1} U) > 0$ eventually; since $\mu(B^c) = 0$, $m_j^{-1} U$ cannot lie inside $B^c$, hence $m_j B \cap U \neq \emptyset$. Part~(3) is immediate from Portmanteau for the closed set $B$: $\limsup_j \mu(B \cap m_j^{-1} B) \le \limsup_j ((m_j)_*\mu)(B) \le \lambda(B) = 0$. \qed
 
@@ -161,6 +166,113 @@ Define the five circle slots $\sigma_0(w) = 2w$, $\sigma_1(w) = w$, $\sigma_2(w)
 (3) If $B = \{a\}$, $2x = a$ gives antipodal points $x_0, x_1$; at most one equals $a$, and $3(x_1 - x_0) = 3/2 \not\equiv 0 \bmod 1$ prevents both from lying in $3^{-1}\{a\}$. Direct interval checks verify $[1/4, 3/4]$ and $B_{24}$.
 \end{proof}
 
+\section{Stationary Backward Paths and Critical Gauges}\label{sec:stationary}
+
+On the circle with $D(x)=d x$, the kernel separation is $d^{-n}$ and depth-$n$ cells are the half-open arcs of length $d^{-n}$. Our second model is the additive group $\FF^{\N}$, identified with $\FF[[z]]$, in which $D$ is the left shift and $E=1+D$. The distance is $2^{-i}$ when the first disagreement is at index $i$, starting at zero, and the depth-$n$ cells are the prefix cylinders. In this model $N=2$ and $\ker D^n$ consists of the series of degree $<n$. The kernel separation there is $2^{-(n-1)}$. The map $E$ commutes with $D$ and is invertible on $\ker D^n$ with inverse $1+D+\cdots+D^{n-1}$. Write $N_n(B)$ for the number of depth-$n$ cells meeting $B$.
+
+\begin{theorem}[Infinite critical Hausdorff measure]\label{thm:infinite}
+Use the data of Theorem~\ref{thm:group}, with $G$ compact, $D$ and all repairs continuous, and $k=|A|-1\ge1$. Assume $\delta_n\ge cN^{-n/\alpha}$ for some $c,\alpha>0$. Every nonempty closed survivor $B$ satisfies
+\[
+  \mathcal H^{h_{\alpha,k}}(B)=\infty,
+  \qquad h_{\alpha,k}(t)=t^\alpha(1+\log_+(1/t))^k\ (t>0),\quad h_{\alpha,k}(0)=0.
+\]
+If depth-$n$ partitions have cells of diameter at most $C N^{-n/\alpha}$ for a fixed $C$, then $n^kN^{-n}N_n(B)\to\infty$. In particular $h_{1,k}=h_k$ in the circle and function-field models above. The theorem also applies on the scalar $r$-torus with $\alpha=r$ and the depth-$n$ grid of side $d^{-n}$.
+\end{theorem}
+
+\begin{proof}
+Enumerate the repairs as $a_0,\ldots,a_k$. A chronological path consists of states $y_i\in B$, raw lifts $x_i\in G$ with $D x_i=y_i$, and flags $r_i\in\{0,\ldots,k\}$ with $y_{i+1}=a_{r_i}x_i\in B$. A path law is fair if, given the past through $y_i$ (before choosing $x_i$ and $r_i$), the raw lift is uniform on $D^{-1}\{y_i\}$. For $g$ continuous on $G$, the fibre average
+\[
+  Lg(y)=N^{-1}\sum_{Dx=y}g(x)
+\]
+is continuous: its pullback by $D$ is a finite average of translates of $g$, and the continuous surjection $D$ from a compact space to a Hausdorff space is a quotient map. These fibre averages define a Borel probability kernel, by extending from continuous to bounded Borel tests. Starting from any $y_0\in B$, sample successive raw lifts from this kernel and take the first repair sending the lift into $B$. The repair rule is Borel and the survivor condition ensures it is defined.
+
+The one-sided allowed path space is compact because the state constraints and transition equations are closed. Fairness is equivalent to
+\begin{equation}\label{eq:fair-tests}
+  \mathbb E[\phi\,g(x_i)]=\mathbb E[\phi\,Lg(y_i)]
+\end{equation}
+for continuous finite-past tests $\phi$ through $y_i$ and continuous $g$. A monotone-class argument extends the identities to bounded Borel tests. Their continuous form shows that fair laws are weakly closed. The shift preserves fairness, since a test of the shortened past is a test of the original past. A weak cluster point of the Ces\'{a}ro averages of shifted fair laws is therefore stationary and fair. Extend it to a stationary two-sided law by its consistent finite-dimensional distributions. The identities hold for every finite past in this extension, hence for the full past by the monotone-class argument.
+
+Let $J_{n,j}$ count flags of type $j$ in steps $-n$ through $-1$. The pointwise ergodic theorem for the inverse shift gives a limit vector $p=\lim_n (J_{n,j}/n)_{j=0}^k$ almost surely. This vector is measurable with respect to the full past at each fixed time: changing the right endpoint of the backward averages by any fixed number of terms leaves their limits unchanged. Condition on $p$ using regular conditional laws on the compact metrizable path space. Multiplying~\eqref{eq:fair-tests} by bounded functions of $p$ and disintegrating shows that the conditional laws still satisfy the fairness identities almost surely. To obtain a common full-measure set of vectors, first use countable dense families of continuous tests on each finite block and on $G$, and all integer times. Uniform approximation and the monotone-class argument then give fairness for the full past. Fix one such conditional law under which the frequencies converge almost surely to a deterministic vector $p$.
+
+Conditional on the past at time $-n$, set $u_0=y_{-n}$ and let $q_m$ be the product of the first $m$ repairs of this block, so $y_{-n+m}=q_m u_m$. For the next step, $q_m$ sends the $D$-fibre of $u_m$ bijectively onto the $D$-fibre of $y_{-n+m}$: it commutes with $D$ and is injective on $\ker D$. Undo $q_m$ on the next raw lift to obtain $u_{m+1}$, a uniform lift of $u_m$ given the past. Inductively $u_n$ is uniform on the $N^n$ points of $D^{-n}\{y_{-n}\}$ given the initial past, and $y_0=\bigl(\prod_j a_j^{J_{n,j}}\bigr)u_n$. For any fixed count vector, commutativity makes this product fixed. Its outputs from distinct $u_n$ differ by nonzero elements of $\ker D^n$. Thus a set of diameter $<\delta_n$ receives at most $N^{-n}$ of the probability with that count vector. The same argument without frequency restrictions bounds the mass of a point under any stationary fair law by $\binom{n+k}{k}N^{-n}$.
+
+For $0<\varepsilon<1$, choose $n_0$ so the event that all frequencies are within $\varepsilon$ of their limits for every $n\ge n_0$ has probability at least $1/2$. Restrict to that event and take the normalized time-zero marginal $\nu_\varepsilon$ on $B$. At depth $n\ge\max(n_0,1/\varepsilon)$, at most $(2\varepsilon n+1)^k$ count vectors occur because the last coordinate is determined by the sum $n$. The preceding estimate bounds $\nu_\varepsilon(U)$ by $2(2\varepsilon n+1)^k N^{-n}$ when $\operatorname{diam} U<\delta_n$. For $t=\operatorname{diam} U>0$ small, take
+\[
+ n=\lfloor\alpha\log_N(c/t)\rfloor-1
+\]
+so that $t<cN^{-n/\alpha}$ and $N^{-n}\ll t^\alpha$. For all sufficiently small $t$ this gives $\nu_\varepsilon(U)\ll\varepsilon^k h_{\alpha,k}(t)$, with a constant independent of $\varepsilon$. Singletons have zero mass by the depth estimates, and taking closures handles arbitrary covering sets. The mass distribution bound gives $\mathcal H^{h_{\alpha,k}}(B)\gg\varepsilon^{-k}$ for every $\varepsilon$. The depth-$n$ grid cover has cost $O(n^kN^{-n}N_n(B))$ and diameter tending to zero, which proves the divergence.
+\end{proof}
+
+\begin{theorem}[Binomial thin-survivor bound]\label{thm:thin}
+Take $(D,E)=(2,3)$ on the circle or $(D,E)=(\mathrm{shift},1+\mathrm{shift})$ on $\FF^{\N}$. Let $\kappa$ be the nonzero element of $\ker D$. If $B$ is a nonempty closed survivor for the repairs $\{1,E\}$ and $B\cap(B+\kappa)$ is countable, then
+\[
+ N_n(B)\ge\binom{n}{\lfloor n/2\rfloor}.
+\]
+There is a stationary fair path law whose state marginal $\mu$ is atomless, is supported on $B$, and satisfies $D_*\mu=\tfrac12(\mu+E_*\mu)$.
+\end{theorem}
+
+\begin{proof}
+Put $A_0=D(B\cap(B+\kappa))$ and $Z=A_0\cup E^{-1}A_0$. If $y\notin Z$, at most one raw lift of $y$ lies in $B$, and at most one can be repaired into $B$ because $E$ maps the two lifts bijectively onto the fibre above $Ey$. Both lifts need a legal choice, so exactly one lift has the direct choice and the other has the repair choice. The set $Z$ is countable since $E$ has finite fibres in each model. So is $\bigcup_{i\ge0}\bigcup_{j=0}^i E^{-j}D^i Z$. By Theorem~\ref{thm:infinite}, $B$ is uncountable. Start outside that union. Every corrected descendant $y_i$ avoids $Z$, since $D^i y_i=E^j y_0$ for its repair count $j$.
+
+There are then $\binom{n}{j}$ paths with repair count $j$, one for each ordering of the direct and repaired choices. Undoing the preceding repairs as in Theorem~\ref{thm:infinite} gives distinct uncorrected ancestors for distinct paths. Upon fixing the count $j$, the endpoints are distinct points of the same $D^n$-fibre because $E^j$ is injective on $\ker D^n$. Each depth-$n$ cell in either model contains at most one point of a given fibre. Taking $j=\lfloor n/2\rfloor$ proves the count.
+
+For the measure statement use the stationary fair law before conditioning on frequencies. Its state marginal is atomless by the point-mass bound $(n+1)2^{-n}$, so the path avoids the countable $Z$ almost surely. Given $y_i$, the uniform lift then gives each of the two choices with probability $1/2$. The image $D y_{i+1}$ equals $y_i$ in the direct case and $E y_i$ in the repaired case. Stationarity of the state marginal proves the asserted identity.
+\end{proof}
+
+\section{Forward Cores and Exact Witnesses}\label{sec:cores}
+
+\begin{proposition}[Closure, complement, and forward core]\label{prop:core}
+For a two-scale survivor $K$ with continuous $E$ and open $D$, $\overline K$ is a survivor. For any $K$, the survivor rule is equivalent to $D(U\cap E^{-1}U)\subseteq U$ for $U=K^c$.
+
+Suppose now that $D,E$ are continuous commuting maps of a compact Hausdorff space and $D$ is surjective. Define $F(K)=K\cap D^{-1}(K\cup E K)$. This operator is monotone under inclusion. For a nonempty closed survivor $K$, its iterates form a decreasing sequence of nonempty compact survivors, and $\bigcap_{j\ge0} F^j(K)$ is a nonempty compact survivor. When $E$ maps each fibre above $y$ onto the fibre above $Ey$, $F(K)$ is exactly the set of legal direct or repaired children of states in $K$.
+\end{proposition}
+
+\begin{proof}
+Openness gives $D^{-1}\overline K\subseteq\overline{D^{-1}K}$. The latter lies in the closed set $\overline K\cup E^{-1}\overline K$. The complement rule is the contrapositive. Inclusion monotonicity follows from the formula for $F$. For a raw lift $x$ of $y\in K$, a legal $x\in K$ belongs to $F(K)$ since $Dx=y$. A legal $Ex\in K$ also belongs because $DEx=Ey$. This gives nonemptiness and, applied to $y\in F(K)$, the survivor property. Compactness follows from continuity and compactness of $K$. For a lift of a state in the intersection, at least one of the two choices belongs to every iterate: if each were excluded at some stage, neither could belong to the later of those stages. Nonemptiness of the intersection follows by compactness. Finally the fibre assumption gives $E D^{-1}K=D^{-1}EK$, proving the child description.
+\end{proof}
+
+\subsection{Circle witnesses}
+
+For a list of pairs $L$, write $[L]_q=\bigcup_{(a,b)\in L}[a/q,b/q]\pmod 1$. The closed grid witnesses at denominators $144$ and $288$ are
+\begin{align*}
+ B_{144}={}&[L_{144}]_{144},\\
+ L_{144}={}&\{(4,12),(20,22),(26,28),(37,38),(39,44),(52,60),(68,70),\\
+           &\phantom{\{}(74,76),(84,92),(100,105),(106,107),(116,118),\\
+           &\phantom{\{}(122,124),(132,140)\},\\
+ B_{288}={}&[L_{288}]_{288},\\
+ L_{288}={}&\{(8,24),(40,44),(52,56),(74,76),(78,88),(104,105),(106,107),\\
+           &\phantom{\{}(108,120),(136,140),(148,152),(168,180),(181,182),(183,184),\\
+           &\phantom{\{}(200,210),(212,214),(232,236),(244,248),(264,280)\}.
+\end{align*}
+Their measures are $56/144=7/18$ and $108/288=3/8$. Both are strictly smaller than $\lambda(B_{24})=5/12$. For a grid witness, subdividing at every point of the $6q$-grid makes membership of $x,2x,3x$ constant on each open subarc. Testing its midpoint and the grid endpoints checks the rule everywhere, with the closed endpoints retained. Both witnesses have finite overlap with their antipodal translates, so Theorem~\ref{thm:thin} applies.
+
+Exact rational arithmetic gives $F(B_{144})=B_{288}$ and $F(B_{288})=F^2(B_{288})$, with that common fixed core of measure $53/144$. These identities can be checked by testing membership of $x$, $2x$, and each of the three inverse lifts of $2x$ under $\times3$ on a common endpoint subdivision. A smaller witness comes from $755$ closed grid cells at denominator $2304$. Its successive core measures through stabilization are
+\[
+ \frac{755}{2304},\quad \frac{125}{384},\quad \frac{1495}{4608},\quad
+ \frac{5971}{18432},\quad \frac{3979}{12288},\quad \frac{23873}{73728}.
+\]
+The final core consists of $117$ closed intervals and one isolated point. The union of just the $117$ intervals still satisfies the survivor rule, as checked independently on endpoints and open subarcs. Appendix~\ref{app:certificates} gives the interval endpoints and the exact check. Its measure is $23873/73728=0.32379828559\ldots<1/3$.
+
+\subsection{The function-field model}
+
+In $\FF[[z]]$, a raw lift of $y$ with first bit $a\in\FF$ is $a+zy$, and applying $E=1+D$ to it gives $a+(1+z)y$. Both choices modulo $z^n$ depend only on the prefix of $y$ modulo $z^n$. Consequently the depth-$n$ prefix hull of any survivor is a survivor. The hulls of a closed survivor decrease to it, and their measures are $2^{-n}N_n(B)$. If $m_n$ denotes the minimum measure of a depth-$n$ survivor, then $m_n$ decreases to the infimum of measures of nonempty closed survivors. Each depth-$n$ minimizer is closed, while the prefix hulls of any given survivor bound $m_n$ from above. A nested family of nonempty clopen survivors with measures tending to zero gives a null survivor by compactness and the finite-choice intersection argument. Conversely a null closed survivor supplies such a family by taking its prefix hulls.
+
+The exact computation starts with a depth-$12$ survivor on $925$ cylinders. A legal direct move sends a whole depth-$n$ cylinder onto a depth-$(n+1)$ cylinder. A legal repair sends it onto a depth-$n$ cylinder because $1+z$ is a unit. Their union yields the next forward core. At depths $13,14,15,16,17$ the resulting cylinder counts are $1826,3627,7246,14486,28968$. The next step retains the whole depth-$17$ set, whose measure is $28968/2^{17}=3621/16384=0.22100830078\ldots$. Appendix~\ref{app:certificates} gives the input and the recurrence for the exact check.
+
+\begin{theorem}[Forced-loop nesting obstruction]\label{thm:loops}
+In the function-field model, let a clopen survivor have depth-$n$ prefix set $S$. Draw a directed edge for each raw bit for which exactly one of the two choices has prefix in $S$, using that choice as the edge. If the resulting graph is strongly connected, every nonempty closed sub-survivor meets every prefix in $S$.
+
+At a vertex $v$, suppose that for some $h\ge1$ the forced return loops having exactly $h$ direct moves realize every offset modulo $z^h$ in the induced tail maps. Then every closed sub-survivor meeting $v$ contains the full cylinder at $v$. In the depth-$7$ witness of Appendix~\ref{app:certificates}, this certifies $35$ full cylinders, so every nonempty closed sub-survivor has measure at least $35/128$.
+\end{theorem}
+
+\begin{proof}
+Each forced edge must be followed from any point of a sub-survivor in its source cylinder, because the other choice leaves the ambient survivor. This proves the reachability statement. Write a point in the cylinder at $v$ as $v(z)+z^n u$. On its tail, a return loop with $h$ direct moves and $r$ repairs acts by
+\[
+ u\longmapsto z^h(1+z)^r u+b
+\]
+for a fixed $b\in\FF[[z]]$, because each step multiplies differences by $z$ or $1+z$. This map is a bijection onto the residue class of $b$ modulo $z^h$. Given a target tail, choose a loop whose image contains it, invert within that image, and repeat from the preimage. After $j$ choices the composition of these loops maps any fixed tail from the sub-survivor to within $2^{-jh}$ of the target. All these images still belong to the sub-survivor, so closedness supplies the target. The finite check in the appendix verifies strong connectivity and the offset condition at $35$ depth-$7$ prefixes.
+\end{proof}
+
 \begin{conjecture}[Two-scale measure rigidity]\label{conj:measure}
 Let $d, e \ge 2$ be coprime integers. Does every nonempty closed set $B \subseteq \T$ satisfying $d^{-1} B \subseteq B \cup e^{-1} B$ have strictly positive Lebesgue measure $\lambda(B) > 0$?
 \end{conjecture}
@@ -178,7 +290,163 @@ The results below are formally verified in Lean~4 (zero \texttt{sorry}, zero \te
   \item Theorem~\ref{thm:entropy}(1) and the support-to-filling step of~(2) (\nolinkurl{shannonEntropy_le_log}, \nolinkurl{shannonEntropy_ge_of_polyLog_frostman}, \nolinkurl{shannonEntropy_ge_of_cap}, \nolinkurl{entropyDimension_tendsto_one_of_subpoly_cap}, \nolinkurl{entropyDimension_tendsto_one_of_polyLog_frostman}, \nolinkurl{dilates_eventually_meet_of_pushforward_pos});
   \item Theorem~\ref{thm:geometry} (all three parts, including \nolinkurl{twoScale_iterated_preimage_chain}, \nolinkurl{twoScale_compl_iterated_inclusion}, \nolinkurl{cosetFree_twoScale_iterated_inclusion}, $B_{24}$, and $[1/4, 3/4]$).
 \end{itemize}
+The module \nolinkurl{DleenMath.MultiScale.ForwardCoreAndThin} verifies closure and complement duality, the forward-core child formula, nonemptiness and compactness, the decreasing sequence of survivor iterates and its survivor intersection, and the closed circle witnesses $B_{144}$ and $B_{288}$ with their exact measures and strict inequalities against $5/12$. The stationary-law results (Theorems~\ref{thm:infinite} and~\ref{thm:thin}) and the forced-loop criterion (Theorem~\ref{thm:loops}) are written proofs. The shared core, the smaller circle and function-field witnesses, and the depth-$7$ finite loop check use exact Python arithmetic.
+
 Theorem~\ref{thm:capacity} and Theorem~\ref{thm:entropy}(2)--(3) combine those verified bounds with Frostman's lemma~\cite{Mattila1995}, Carleson's $A^\infty$ theorem~\cite{Carleson1952}, and Burton--Juschenko's endomorphic rigidity theorem~\cite{BurtonJuschenko2026}.
+
+\appendix
+\section{Exact Witness Certificates}\label{app:certificates}
+
+\subsection{Circle interval union}
+The following are the endpoint numerators at denominator $73728$. The separately pruned fixed core also has the isolated numerator 44352.
+\begingroup\small
+\begin{verbatim}
+(960,992) (1248,1600) (1632,1792) (1856,2880) (2976,3744) (4736,4896)
+(4928,4992) (5376,5632) (6496,6528) (6656,6912) (9024,9056) (9472,9632)
+(9680,9984) (10848,11200) (11232,11264) (11584,11624) (11636,11648)
+(12960,13056) (13312,13408) (13440,13512) (13520,13688) (13692,13696)
+(14656,14784) (15008,15028) (15034,15088) (15096,15104) (17216,17472)
+(17600,17856) (18048,18112) (18944,19264) (19360,19488) (19584,19648)
+(19680,19968) (20896,20928) (20960,21216) (21760,21856) (21984,23040)
+(23168,23248) (23272,23296) (25536,25568) (25824,26816) (26880,27024)
+(27040,27072) (27232,27376) (27384,27392) (27904,28064) (28112,28192)
+(29312,29376) (29504,29536) (30016,30056) (30068,30176) (30192,30208)
+(31104,31904) (33600,33696) (33792,34560) (35200,35776) (35808,35840)
+(36096,36224) (37536,37632) (37888,38528) (38720,38880) (39168,39936)
+(41792,42432) (42656,42676) (42682,42688) (43520,43712) (44192,44224)
+(44368,44378) (44381,44408) (44412,44416) (45472,45504) (45536,45600)
+(45664,45792) (46336,46496) (46544,47872) (50112,50144) (50400,50552)
+(50556,50560) (50688,51648) (51872,51892) (51898,51952) (51960,51968)
+(52480,52768) (53568,53664) (53696,54048) (54080,54144) (54464,54752)
+(54768,54784) (55648,55680) (55808,56128) (56224,56480) (58176,58208)
+(58624,58720) (58944,59072) (60032,60112) (60136,60352) (60384,60416)
+(60672,60800) (62112,62140) (62142,62144) (62464,62688) (62784,62880)
+(63648,63680) (63712,63888) (63904,64032) (64096,64240) (64248,64256)
+(66368,66400) (66880,66920) (66932,67008) (67200,67264) (68096,68224)
+(68256,68320) (68672,68800) (68832,68992) (69888,72096) (72128,72448)
+\end{verbatim}
+\endgroup
+
+Call these pairs \texttt{arcs}. The following Python check represents the endpoints of the common $6q$-grid by even integers and its midpoints by odd integers, all with denominator $12q$. In addition to the survivor check, it verifies the measure by counting occupied cells of the original $q$-grid.
+\begingroup\small
+\begin{verbatim}
+q = 73728
+cells = {i for a, b in arcs for i in range(a, b)}
+assert len(arcs) == 117 and len(cells) == 23873
+
+def hit(t):
+    i, r = divmod(t % (12*q), 12)
+    return i in cells or (r == 0 and (i - 1) % q in cells)
+
+assert all(not hit(2*t) or hit(t) or hit(3*t)
+           for t in range(12*q))
+\end{verbatim}
+\endgroup
+
+\subsection{Function-field forward core}
+Encode the first coefficient as the most significant bit of a prefix integer. The depth-$12$ input is given by a hexadecimal integer, with bit $v$ set precisely when prefix $v$ belongs to the input. Concatenate these lines in order.
+\begingroup\small
+\begin{verbatim}
+00000000f0f0f00000ff00ff00ff97000000030000003f300000306c803f8000
+00000000000e00000428000000cf0f00000000000f00cff0f00000fc81310000
+0000c0000000000000f000fc0000170000f003f0000000000c00f0fc87fe8000
+0000f0c0000000000ef2000000f7ff0000ffff00ff008ff0f6ff038c80000000
+0000004000f0f0100000000000030700000003000000ff7000000040833f8000
+008000e0ff0e0020000000000ff00f0000ff0000ff00fff0383cf0fc83030000
+000084c0000000000f0000f000000000000cf30400000c000000f07c17fe0000
+00200000000c000000f000000003ff0000cfff00ff00fff0300f1f0f00200000
+00000400f0f8f00000ff00ff00f317000000000000000f300000304c833e8400
+000000000c0e00000030000020cf3f00000000000f00f0f0f0000ffc83210000
+0000c0c000000010003000fc0000170000f00ff000000000f400f07f87ff0100
+000000000000000002f2000000c3ff0000fffc000000b3f0fc0f0f0c82000000
+0000000031c03d40000000f400f317000000ff000000ff7000000000030f0000
+000000e00c0e0030000000000ff00f0000ff0000ff00fff0033cfcfc80030000
+00008c800000000000b000f00000000000003300000014200000f00cd7fe0000
+00000000040c00000050000000c2ff0000ffff00ff00fff0f00f0f0f00000000
+\end{verbatim}
+\endgroup
+
+Let \texttt{mask} be that integer, parsed in base $16$. The direct and repaired prefixes are computed by a right shift and exclusive-or. The following check computes the five strict core steps and verifies stability while checking feasibility at each depth.
+\begingroup\small
+\begin{verbatim}
+def choices(y, n, a):
+    x = (a << (n - 1)) | (y >> 1)
+    return x, x ^ y
+
+def feasible(S, n):
+    return S and all(S.intersection(choices(y, n, a))
+                     for y in S for a in (0, 1))
+
+def core_step(S, n):
+    result = set()
+    for y in S:
+        for a in (0, 1):
+            x, e = choices(y, n, a)
+            if x in S:
+                result.add((a << n) | y)
+            if e in S:
+                result.update((e << 1, (e << 1) | 1))
+    return result
+
+S = {v for v in range(2**12) if (mask >> v) & 1}
+assert len(S) == 925 and feasible(S, 12)
+for n, size in enumerate((1826, 3627, 7246, 14486, 28968), 12):
+    S = core_step(S, n)
+    assert len(S) == size and feasible(S, n + 1)
+assert core_step(S, 17) == {(y << 1) | b for y in S for b in (0, 1)}
+\end{verbatim}
+\endgroup
+
+\subsection{Forced-loop certificate}
+The depth-$7$ witness has the following set \texttt{S7} of prefixes in the same bit order.
+\begingroup\small
+\begin{verbatim}
+8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 34, 35, 36, 37, 38, 39, 57,
+58, 59, 68, 69, 70, 71, 89, 90, 91, 92, 93, 108, 109, 110, 114, 115,
+116, 117, 118, 119
+\end{verbatim}
+\endgroup
+
+For each vertex $v$ and each $1\le h\le6$, run a finite reachability test starting at $(v2^h,0)$. The first coordinate tracks the prefix extended by the first $h$ tail bits. The second counts direct steps. A forced return with exactly $h$ direct steps reaches $(v2^h+b,h)$ with tail offset $b$ in this bit order. Thus reachability of all those states proves the offset condition of Theorem~\ref{thm:loops}.
+\begingroup\small
+\begin{verbatim}
+from collections import Counter
+
+def reachable(start, successors):
+    seen, pending = {start}, [start]
+    while pending:
+        for state in successors(pending.pop()):
+            if state not in seen:
+                seen.add(state)
+                pending.append(state)
+    return seen
+
+def forced(y):
+    for a in (0, 1):
+        legal = [(a, r, w) for r, w in enumerate(choices(y, 7, a))
+                 if w in S7]
+        if len(legal) == 1:
+            yield legal[0]
+
+def covers(v, h):
+    def successors(state):
+        y, count = state
+        for a, r, _ in forced(y >> h):
+            cost = count + (r == 0)
+            if cost <= h:
+                yield choices(y, 7 + h, a)[r], cost
+
+    seen = reachable((v << h, 0), successors)
+    return all(((v << h) | b, h) in seen for b in range(2**h))
+
+assert len(S7) == 38 and feasible(S7, 7)
+assert all(reachable(v, lambda y: (w for _, _, w in forced(y)))
+           == S7 for v in S7)
+assert Counter(next((h for h in range(1, 7) if covers(v, h)), 0)
+               for v in S7) == {0: 3, 1: 8, 2: 12, 3: 10, 4: 5}
+\end{verbatim}
+\endgroup
+Here $0$ records that the finite test found no covering family for the tested horizons. The positive counts certify $8+12+10+5=35$ full cylinders.
 
 \begin{thebibliography}{9}
 \bibitem{AdamczewskiFaverjon2026} B.~Adamczewski and C.~Faverjon, \emph{A Liouville-type inequality for values of Mahler $M$-functions}, arXiv:2604.08208 (2026).

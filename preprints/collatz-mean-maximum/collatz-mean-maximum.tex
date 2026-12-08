@@ -1,6 +1,6 @@
 \documentclass[11pt]{amsart}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[margin=1in]{geometry}
 \usepackage{xurl}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
@@ -20,13 +20,7 @@
 \keywords{Collatz problem, maximum excursion, expansion factor, martingale, entropy}
 \begin{document}
 \begin{abstract}
-Let $C(n)=n/2$ for even $n$ and $C(n)=3n+1$ for odd $n$, and put
-$H(n)=\sup_{j\ge0}C^j(n)$. We prove that
-\[
- \liminf_{N\to\infty}\frac1{N\log N}\sum_{n=1}^N\frac{H(n)}n
- \ge \frac{\log(27/16)}{6\log2\log(3/2)}>0.
-\]
-The same lower bound is already witnessed by maxima over an explicitly logarithmic number of iterations, so it does not rely on an infinite summand or on the Collatz conjecture. In particular, the mean relative maximum tends to infinity, giving a quantitative answer to a question of Jarvis. The proof combines exact finite parity coding with a short entropy estimate that charges logarithmic growth to increases of the running maximum.
+We determine the mean relative maximum of Collatz trajectories over three finite horizons. With $K=\lfloor\log_2N-2\log_2\log N\rfloor$, the averages over $1\le n\le N$ are $C_*K+O(1)$ through $K$ shortcut steps, $2C_*K+O(1)$ through the ordinary steps of those same blocks, and $\frac87 C_*K+o(K)$ through $K$ literal ordinary steps. The constant $C_*=0.1088143659107095891994442509010271\ldots$ is given by an exponentially convergent sum of two binomial tails. The proof transfers finite parity words to integer trajectories with bounded mean error, then evaluates record increments by a tilted ballot walk and Spitzer's identity. The ordinary result yields a logarithmic lower bound for the all-time mean relative maximum, which tends to infinity and answers a question of Jarvis.
 \end{abstract}
 \maketitle
 
@@ -51,7 +45,7 @@ Jarvis \cite[Question~1, p.~25]{Jarvis1989} asks whether the mean
 \end{equation}
 has a limit. His height is the highest member of the ordinary trajectory. When the trajectory is bounded, our supremum is that maximum; otherwise we use the explicit extended-value convention above. Relative maxima for the shortcut map are also called expansion factors; see \cite[\S2]{Lagarias1985}.
 
-The following finite inequality is the main result. Put
+The exact asymptotics are stated in Theorem~\ref{thm:exact}. We first give a finite inequality valid at arbitrary horizons. Put
 \begin{equation}\label{eq:constants}
  d=\frac34\log3-\log2=\frac14\log\frac{27}{16},\qquad
  \gamma=\frac{d}{3\log(3/2)},\qquad
@@ -211,19 +205,174 @@ Split $1,\ldots,N$ into $\lfloor N/2^K\rfloor$ complete blocks of length $2^K$ a
 Lemma~\ref{lem:product} completes both bounds.
 \end{proof}
 
-\begin{remark}[The law being averaged]
-The probability space in the proof consists of finitely many binary words. It is an exact device for averaging over residue blocks, not an independent-bit assumption about a prescribed integer's infinite orbit. The passage to a growing horizon is paid explicitly by $b_{N,K}\to1$. We do not interchange an all-time excursion event with a natural-density limit.
-\end{remark}
+\section{Exact asymptotics at logarithmic horizons}
 
-\begin{remark}[Contraction and growing maxima]
-For the fair multiplier, $\E\log Y=\tfrac12\log(3/4)<0$, while $\E Y=1$ and $\E[Y\log Y]=d>0$. The conserved mean is carried by rare large prefixes. The entropy telescope quantifies the expected record growth forced by those prefixes. This explains why contraction of typical finite-word paths is compatible with divergence of the arithmetic mean of relative maxima.
-\end{remark}
+Write $I_i(n)$ for the parity bit of $T^{i-1}(n)$ and
+\[
+ D_j(n)=j+\sum_{i=1}^j I_i(n).
+\]
+An even shortcut block takes one ordinary step, and an odd block takes two. Thus $C^{D_j(n)}(n)=T^j(n)$, and in an odd block the intermediate value is $2T^j(n)$ at time $D_j(n)-1$.
 
-Nothing here gives an upper bound for individual excursions, a matching mean asymptotic, an optimal Collatz coefficient, convergence to $1$, or exclusion of nontrivial cycles. The conclusion concerns the mean of maxima, not the mean total stopping time in Jarvis's separate Question~4.
+For $0<p<1$, let $\mathbb P_p$ and $\E_p$ denote the law and expectation for independent bits $I_i$ with $\mathbb P_p(I_i=1)=p$. Set $S_0=0$ and $S_j=\sum_{i=1}^j (I_i\log3-\log2)$.
+
+\begin{theorem}[Exact finite-horizon mean relative maximum asymptotic]\label{thm:exact}
+For $K=\lfloor\log_2N-2\log_2\log N\rfloor$ and $N\to\infty$,
+\begin{align}
+ \frac1N\sum_{n=1}^N\frac{\HH_K(n)}n &= C_*K+O(1),\label{eq:exact-shortcut}\\
+ \frac1N\sum_{n=1}^N\frac{H_{D_K(n)}(n)}n &= 2C_*K+O(1),\label{eq:exact-matched}\\
+ \frac1N\sum_{n=1}^N\frac{H_K(n)}n &= \frac87 C_*K+o(K).\label{eq:exact-literal}
+\end{align}
+The constant is
+\begin{equation}\label{eq:cstar}
+ C_*=\exp\left[-\sum_{j\ge1}
+       \frac{\mathbb P_{1/2}(S_j>0)+\mathbb P_{3/4}(S_j<0)}{j}\right],
+\end{equation}
+with the rational enclosure
+\begin{gather*}
+ 0.108814365910709589199444250901027125<C_*\\[-2pt]
+ <0.108814365910709589199444250901027178.
+\end{gather*}
+\end{theorem}
+
+\subsection{Transfer from parity words}
+
+On a word of length $K$, write $Y_i=3^{I_i}/2$, $b_i=I_i/2$,
+$A_j=\prod_{i=1}^jY_i=e^{S_j}$, and
+\[
+ B_j=\sum_{i=1}^j b_i\prod_{i<r\le j}Y_r .
+\]
+By \eqref{eq:affine}, $T^j(n)/n=A_j+B_j/n$. For an ordinary trajectory the corresponding relative intermediate value in an odd block is $2A_j+2B_j/n$. Call the maxima formed using $A_j$ at the shortcut endpoints and $2A_j$ at the odd intermediate times \emph{nominal maxima}. Each of the three horizons in Theorem~\ref{thm:exact} uses only the first $K$ bits, since the first $K$ shortcut blocks take at least $K$ ordinary steps. The difference between the actual and nominal maximum is nonnegative and at most $2\sum_{j=1}^K B_j/n$.
+
+Under the fair law $\E_{1/2}Y_i=1$ and $\E_{1/2}b_i=1/4$, so independence of $b_i$ from later multipliers gives $\E_{1/2}B_j=j/4$ and
+\[
+ \E_{1/2}\sum_{j=1}^K B_j=K(K+1)/8.
+\]
+Let $Q=2^K$. In each complete block of $Q$ consecutive starts the bits are exactly uniform by Lemma~\ref{lem:cylinders}. Use $1/n\le1$ in the first block and $1/n\le 1/(rQ)$ on $rQ<n\le (r+1)Q$ for $r\ge1$. The partial final block contributes at most the sum of the nonnegative numerators over a full block with the same weight bound. Summing the harmonic weights, the total error after division by $N$ is
+\[
+ O\bigl(K^2(Q+\log N)/N\bigr).
+\]
+Each nominal maximum is bounded by $2\sum_{j=0}^K A_j$, whose fair-law expectation is $2(K+1)$. Accordingly the difference between its average over $n\le N$ and its full-block expectation is $O((K+1)Q/N)$. Since $K=O(\log N)$ and $Q/N\le(\log N)^{-2}$, the actual mean differs from the nominal expectation by $O(1)$ for each horizon.
+
+\subsection{Tilted records and Spitzer's identity}
+
+Put $V_j=\max_{0\le i\le j}e^{S_i}$, and write $x_+=\max(x,0)$. The increment of the running maximum is
+\begin{equation}\label{eq:record-increment}
+ V_j-V_{j-1}
+ =e^{S_j}\left(1-e^{-\min_{0\le i<j}(S_j-S_i)}\right)_+ .
+\end{equation}
+On the first $j$ bits the density $e^{S_j}=\prod_{i=1}^jY_i$ changes the fair law to $\mathbb P_{3/4}$. Under this law the reversed prefix has the same distribution as the original prefix, and the differences $S_j-S_i$ become its partial sums. Thus
+\[
+ \E_{1/2}(V_j-V_{j-1})=\E_{3/4}g_j,\qquad
+ g_j=\bigl(1-e^{-\min_{1\le i\le j}S_i}\bigr)_+ .
+\]
+The factor $g_j$ is positive exactly when every partial sum of the tilted prefix is positive. Set
+$g_\infty=(1-e^{-\inf_{i\ge1}S_i})_+$, the decreasing limit of $g_j$.
+Under the tilted law the drift is $d>0$, so the strong law gives $S_i\to+\infty$ almost surely and the infimum is attained at a finite positive time.
+With $\rho=(1+\sqrt3)/(2\sqrt2)<97/100$, one has
+\[
+ \E_{3/4}e^{-S_i/2}=\E_{1/2}e^{S_i/2}=\rho^i .
+\]
+If $g_j>g_\infty$, then some $S_i$ with $i>j$ is at most $\log(3/2)$, since the minimum up to time $j$ is at most $S_1\le\log(3/2)$. Markov's inequality and summation over $i>j$ give $\E_{3/4}(g_j-g_\infty)=O(\rho^j)$, using $0\le g_j\le1$. Therefore
+\begin{equation}\label{eq:nominal-shortcut}
+ \E_{1/2}V_K=K\,\E_{3/4}g_\infty+O(1).
+\end{equation}
+
+Spitzer's maximum identity \cite{Spitzer1956,JanssenVanLeeuwaarden2017} gives
+\begin{equation}\label{eq:spitzer}
+ \sum_{j\ge0} z^j\E_{1/2}V_j
+ =\exp\left(\sum_{j\ge1}\frac{z^j}{j}\E_{1/2}e^{(S_j)_+}\right)
+ \qquad (0<z<1).
+\end{equation}
+For the exponential weight used here, one can start from the integer-step version \cite[Proposition~2]{JanssenVanLeeuwaarden2017}. At each degree in $z$, that identity is polynomial in the variable weighting the integer maximum, so the weight can be any positive real. Approximate the two increments by rational steps with a common denominator $q$, apply the integer identity after multiplying the steps by $q$, and use weight $e^{1/q}$. At each fixed degree the coefficients involve finitely many words and depend continuously on the two unscaled steps. This gives the required coefficient identity for our increments. Both series in \eqref{eq:spitzer} converge for $0<z<1$, since $\E_{1/2}V_j\le j+1$ and $\E_{1/2}e^{(S_j)_+}\le2$.
+
+For $j\ge1$ there is no tie $S_j=0$, since $3^{\sum_{i=1}^j I_i}\ne 2^j$. The same density change as in \eqref{eq:record-increment} gives
+\[
+ \E_{1/2}e^{(S_j)_+}
+ =2-\mathbb P_{1/2}(S_j>0)-\mathbb P_{3/4}(S_j<0).
+\]
+Each of the two probabilities is at most $\rho^j$ by the exponential moment bounds. Multiply \eqref{eq:spitzer} by $(1-z)^2$ and let $z\uparrow1$. By \eqref{eq:nominal-shortcut}, the left side tends to $\E_{3/4}g_\infty$. On the right, $2\sum z^j/j=-2\log(1-z)$ cancels the factor, and the remaining series converges at $z=1$. This proves $\E_{3/4}g_\infty=C_*>0$ with \eqref{eq:cstar}. The transfer then gives \eqref{eq:exact-shortcut}.
+
+\subsection{The two ordinary horizons}
+
+If $\HH_K(n)>n$, its first maximizing shortcut endpoint comes from an odd step, since an even step strictly decreases the state. The ordinary trajectory through $D_K(n)$ visits twice that endpoint and all its values are at most $2\HH_K(n)$. If $\HH_K(n)=n$, its ordinary maximum is between $n$ and $2n$. Consequently $H_{D_K(n)}(n)/n$ differs from $2\HH_K(n)/n$ by at most one. This gives \eqref{eq:exact-matched}.
+
+For a literal ordinary horizon $\ell\le K$, let $U_\ell$ be the nominal maximum and write $D_j=j+\sum_{i=1}^j I_i$ on the bit sequence. A strict shortcut record at $j\ge1$ must come from a positive increment, so its doubled value appears at time $D_j-1$. These times are strictly increasing in $j$. Every ordinary observation in a nonrecord block is bounded by twice the preceding shortcut maximum, which has either appeared doubled at an earlier record or is the initial value $1$. Thus
+\begin{equation}\label{eq:literal-records}
+ U_\ell=
+ 2\left(1+\sum_{j\ge1}(V_j-V_{j-1})\mathbf1_{\{D_j\le\ell+1\}}\right)
+ +O(1),
+\end{equation}
+where the error has absolute value at most one. The expression is exact if a strict record has appeared by time $\ell$. Otherwise $U_\ell\in[1,2]$. Any nonzero summand has $j\le\ell$ because a strict record requires at least one odd bit. This also shows that the sum in \eqref{eq:literal-records} only needs bits through the specified horizon.
+
+Tilting and reversing a prefix preserve its odd count in the indicator, so the expectation of each record term in \eqref{eq:literal-records} is $\E_{3/4}[g_j\mathbf1_{\{D_j\le\ell+1\}}]$. Replacing $g_j$ by $g_\infty$ costs $O(1)$ in the entire sum by the geometric bound above. With $L(t)=\#\{j\ge1:D_j\le t\}$,
+\[
+ \E_{1/2}U_\ell=2\E_{3/4}\bigl[g_\infty L(\ell+1)\bigr]+O(1).
+\]
+Under the tilted law $D_j/j\to 7/4$ almost surely by the strong law, so $L(\ell+1)/\ell\to4/7$. Also $L(\ell+1)\le\ell+1$ and $0\le g_\infty\le1$. Dominated convergence yields $\E_{1/2}U_\ell=\frac87C_*\ell+o(\ell)$. Taking $\ell=K$ and using the transfer proves \eqref{eq:exact-literal}.
+
+\subsection{Rational enclosure of the constant}
+
+For $j\ge1$, let $b_j^*$ be the least $b$ with $3^b>2^j$. To compute the sum in \eqref{eq:cstar}, its $j$-th summand is exactly
+\[
+ \frac{1}{j4^j}
+ \left[2^j\left(2^j-\sum_{b<b_j^*}\binom jb\right)
+        +\sum_{b<b_j^*}\binom jb3^b\right],
+\]
+with both sums starting at $b=0$. Write $s_m$ for the sum of these rationals through $j=m$, and let $q=97/100$. The omitted part is positive and at most
+\[
+ t_m=\frac{2q^{m+1}}{(m+1)(1-q)}.
+\]
+For reproducibility, take $m=2400$. With $P_k(x)=\sum_{i=0}^k(-x)^i/i!$, set
+\[
+ a=10^{-42}\left\lfloor\frac{10^{42}s_m}{4}\right\rfloor,\qquad
+ b=10^{-42}\left\lceil\frac{10^{42}(s_m+t_m)}4\right\rceil .
+\]
+The exponent divided by four lies in $[a,b]\subset(0,1)$. Alternating Taylor bounds and monotonicity give $P_{85}(b)^4\le C_*\le P_{84}(a)^4$. In the rational calculation, $b_j^*$ is obtained by comparing integer powers and the binomial coefficients are accumulated from $\binom{j}{0}=1$ by $\binom{j}{b+1}=\binom{j}{b}(j-b)/(b+1)$. Comparing $P_{85}(b)^4$ and $P_{84}(a)^4$ by cross multiplication with the lower and upper decimals in Theorem~\ref{thm:exact} gives the stated strict enclosure.
+
+\newpage
+\section{Numerical illustration and scope}
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrccccc@{}}
+\toprule
+ & & Shortcut & \multicolumn{3}{c}{Ordinary} & Nominal shortcut\\
+\cmidrule(lr){4-6}
+ $N$ & $K$ & $K$ & $K$ & $D_K(n)$ & $2K$ & $K$\\
+\midrule
+ $2^{14}$ &  7 & 0.3080688692 & 0.4588979992 & 0.5781372538 & 0.6091249667 & 0.3079398018\\
+ $2^{16}$ &  9 & 0.2676970521 & 0.3914906605 & 0.5073271634 & 0.5372932763 & 0.2676603529\\
+ $2^{18}$ & 10 & 0.2533411395 & 0.3660180914 & 0.4818119774 & 0.5111980587 & 0.2533306121\\
+ $2^{20}$ & 12 & 0.2313148302 & 0.3306797941 & 0.4424480066 & 0.4713073733 & 0.2313117484\\
+\bottomrule
+\end{tabular}
+\caption{Mean relative maxima divided by $K$, with the horizon shown under each clock. The last column is $\E_{1/2}V_K/K$. Integer iterates and maxima are computed exactly. The relative maxima are accumulated after rounding down to a mesh of $10^{-18}$, and the displayed entries are truncated to ten decimal places.}
+\label{tab:maxima}
+\end{table}
+
+In Table~\ref{tab:maxima} the observed shortcut means track the finite nominal means closely. At these short horizons the normalized means still lie well above their limiting coefficients.
+
+\begin{remark}[Finite and all-time means]
+The fair bit law averages complete dyadic residue blocks, and the tilt weights their running records. For the literal ordinary horizon the relevant block length is $7/4$ under the tilt. The matched ordinary horizon $D_K(n)$ varies with the start. A fixed ordinary horizon $2K$ contains it and hence has mean at least $2C_*K-O(1)$.
+By $H(n)\ge H_{D_K(n)}(n)$ and $K/\log N\to1/\log2$, the all-time mean satisfies
+\[
+ \liminf_{N\to\infty}\frac1{N\log N}\sum_{n=1}^N\frac{H(n)}n
+ \ge \frac{2C_*}{\log2}.
+\]
+The all-time upper bound and an all-time asymptotic remain open here. The finite-horizon proof applies to every start and requires no convergence assumption. Jarvis's Question~4 concerns mean total stopping time.
+\end{remark}
 
 \begin{thebibliography}{9}
 \bibitem{Gundy1969}
 R.~F. Gundy, \emph{On the class $L\log L$, martingales, and singular integrals}, Studia Math. \textbf{33} (1969), 109--118. \url{https://doi.org/10.4064/sm-33-1-109-118}.
+
+\bibitem{JanssenVanLeeuwaarden2017}
+A.~J.~E.~M. Janssen and J.~S.~H. van Leeuwaarden,
+\emph{Spitzer's identity for discrete random walks},
+Oper. Res. Lett. \textbf{46} (2018), no.~2, 168--172.
+\href{https://arxiv.org/abs/1710.09670}{arXiv:1710.09670}.
 
 \bibitem{Jarvis1989}
 F.~Jarvis, \emph{13, 31 and the $3x+1$ problem}, Eureka \textbf{49} (1989), 22--25. Author's reprint with a 2005 note: \url{https://www.afjarvis.org.uk/maths/jarvis_eureka49.pdf}.
@@ -233,6 +382,11 @@ J.~C. Lagarias, \emph{The $3x+1$ problem and its generalizations}, Amer. Math. M
 
 \bibitem{SasonVerdu2016}
 I.~Sason and S.~Verd\'u, \emph{$f$-Divergence inequalities}, IEEE Trans. Inform. Theory \textbf{62} (2016), no.~11, 5973--6006. \url{https://doi.org/10.1109/TIT.2016.2603151}. Expanded author version: \url{https://arxiv.org/abs/1508.00335v7}.
+
+\bibitem{Spitzer1956}
+F.~Spitzer, \emph{A combinatorial lemma and its application to probability theory},
+Trans. Amer. Math. Soc. \textbf{82} (1956), no.~2, 323--339.
+\url{https://doi.org/10.1090/S0002-9947-1956-0079851-X}.
 
 \bibitem{Terras1976}
 R.~Terras, \emph{A stopping time problem on the positive integers}, Acta Arith. \textbf{30} (1976), 241--252.

@@ -2,6 +2,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
 \emergencystretch=2.5em
+\raggedbottom
 \hypersetup{hidelinks,pdftitle={Residual Spherical Unitarity and Satake Containment for Exceptional Langlands--Shahidi L-Functions},pdfauthor={David Leen}}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -16,6 +17,7 @@
 \newtheorem*{theoremb}{Theorem B}
 \newtheorem*{theoremc}{Theorem C}
 \newtheorem*{theoremd}{Theorem D}
+\newtheorem*{theoreme}{Theorem E}
 
 \newcommand{\A}{\mathbb A}
 \newcommand{\C}{\mathbb C}
@@ -40,7 +42,7 @@
 \begin{document}
 
 \begin{abstract}
-A pole in the positive chamber of a maximal-parabolic Eisenstein series imposes a unitary spherical condition on its unramified Satake parameters. For the $A_7$ Levi in $E_8$ at parameter $1$, we determine the exact spherical unitary locus on the reciprocal generic unitary $\GL_8$ slice of determinant $\pm1$. Reflection signatures exclude 94 compact and 2,135 noncompact off-target representatives in determinant one, and the permutation representation on unoriented active root lines excludes the remaining 27. A pole of the exterior cube forces precisely the resulting inner or outer adjoint spectral condition after cubic normalization. Clozel rationality, a sign identity and quadratic base change then imply holomorphy at $1$ for every unitary regular $C$-algebraic cusp form on $\GL_8$ over any number field. At singular integral weights over a totally real field we give a weak adjoint-preimage obstruction and an orthogonal Galois attachment at good coefficient primes. The degree-$27$ and degree-$56$ cases give $F_4$ and $E_6$ containment with distinct quadratic branches. A table of the 23 exceptional maximal parabolics places these results alongside compact containment theorems and an explicit non-tempered half-spin control.
+A pole in the positive chamber of a maximal-parabolic Eisenstein series imposes a unitary spherical condition on its unramified Satake parameters. For the $A_7$ Levi in $E_8$ at parameter $1$, we determine the exact spherical unitary locus on the reciprocal generic unitary $\GL_8$ slice of determinant $\pm1$. Reflection signatures exclude 94 compact and 2,135 noncompact off-target representatives in determinant one, and the permutation representation on unoriented active root lines excludes the remaining 27. The symmetric square excludes 24 of these and Frame's $15_q$ of $W(E_6)$ excludes the last three, giving a minimal three-test criterion. A pole of the exterior cube forces precisely the resulting inner or outer adjoint spectral condition after cubic normalization. Clozel rationality, a sign identity and quadratic base change then imply holomorphy at $1$ for every unitary regular $C$-algebraic cusp form on $\GL_8$ over any number field. At singular integral weights over a totally real field we give a weak adjoint-preimage obstruction and an orthogonal Galois attachment at good coefficient primes. The degree-$27$ and degree-$56$ cases give $F_4$ and $E_6$ containment with distinct quadratic branches. For $E_8/D_7$ we classify the full generic unitary derived-$\mathrm{Spin}_{14}$ slice. Writing $t=u q^x$, unitarity at $1$ is equivalent to Levi conjugacy into $H=G_2\times G_2$ with $x$ in the generic spherical unitary region of $Z_H(u)^\circ$, including the zero condition on its central torus. Among $126$ marked diagrams from $35{,}711$ alcove orbits, reflection and its symmetric square exclude all $9{,}022$ Hermitian non-tempered off-target faces. The quartet triple and complementary-series classification prove unitarity on all $498$ surviving non-tempered faces. We exhibit one such series explicitly. A pole of the unramified constant-term scalar forces this containment at derived-spin good places without Ramanujan. The grading table lists all $25$ labelled deletions of $F_4,E_6,E_7,E_8$, giving $23$ classes under diagram symmetry. Separate exact Python checks certify the new finite calculations.
 \end{abstract}
 
 \maketitle
@@ -84,6 +86,26 @@ For the split simply connected $E_7$ parabolic with physical Levi $\mathrm{GE}_6
 \begin{theoremd}
 For $E_8/E_7$, let $t=u q^x$ be the Satake class of unitary generic spherical $\mathrm{GE}_7$ data, with primitive multiplier $m(t)=\pm1$. If the ambient spherical constituent at $1$ is unitary, then $t$ lies up to Levi conjugacy in the connected $E_6(\C)$ for $m(t)=1$, and in $E_6(\C)n$ for $m(t)=-1$, where $n$ induces the pinned diagram involution and $n^2=1$ in the full similitude Levi. The quadratic alternative occurs with $x\ne0$. A pole at $1$ for the partial standard function of a unitary globally generic cuspidal $\mathrm{GE}_7$ datum gives this conclusion at good places.
 \end{theoremd}
+
+\begin{theoreme}
+Let $t=u q^x$ be the parameter of generic unitary spherical Levi data for
+$E_8/D_7$, lying in the derived $\mathrm{Spin}_{14}(\C)$ of the dual
+Levi. Put $H=G_2(\C)\times G_2(\C)$ in its half-spin stabilizer embedding.
+The spherical simple at $u q^{d+x}$ is unitary if and only if one can
+Levi-conjugate $t$ into $H$ so that $x$ belongs to the generic spherical
+unitary region of $Z_H(u)^\circ$. Here both factors in the polar
+decomposition are taken after the same conjugation, and the projection
+of $x$ to the central torus of this centralizer must vanish.
+\end{theoreme}
+
+Section~\ref{sec:spin-full} proves Theorem E. The case $x=0$ recovers
+the compact quartet criterion. For $x\ne0$, membership in $H$ alone
+leaves $97$ nonunitary faces. For globally generic unitary cuspidal
+data the order inequality for the partial half-spin function in
+Corollary~\ref{cor:spin-global} yields a square-integrable residue.
+It forces the local criterion at every unramified place outside $S$
+whose Levi parameter lies in the derived group, including
+non-tempered places.
 
 The companion Paper~13 treats the $E_7/A_6$ exterior cube on $\GL_7$ and its $G_2$ locus \cite{Companion}. The comparisons below distinguish local unitarity, elementwise Satake conjugacy and recovery of a single global automorphic preimage.
 
@@ -184,6 +206,96 @@ Set $D=Z_{E_8}(u)$ and $v_t=d+tB_0$ for $0\le t\le1$. For the inner family every
 Let $K=Z_{\Aut(\fraksl_3)}(u)$, the triple centralizer in $D$. The centralizer of $v_t$ in $D$ is the connected Levi given by its zero roots. Hence the relevant isotropy is $K$ at $t=0$ and $Z_K(B_0)$ at $t>0$. Each component of $K$ meets $Z_K(B_0)$. Indeed, in the non-tempered inner case take $u$ represented by $\operatorname{diag}(v,v,w)$ on the three-dimensional space and $B_0$ by $\operatorname{diag}(h,-h,0)$. The inner centralizer is a connected projective block Levi. An outer component can occur only for $(v/w)^2=1$, and negative transpose composed with the first-two-coordinate swap commutes with both parameters then. In the non-tempered outer case the inner centralizer is the projective isometry group of $\operatorname{diag}(z,1,z^{-1})J$. For $z=\pm1$ the form is symmetric and $\mathrm{PO}_3$ is connected. For $z=\pm i$ the symmetric and alternating parts identify a symmetric line and an alternating plane, giving the connected $(\mathrm{Sp}_2\times\mathrm O_1)/\{\pm I\}$. The outer component is represented by $u$, which commutes with $B_0$.
 
 The image of the isotropy component group in the Springer component group is consequently constant, including at $t=0$. The Springer description of the Iwahori--Matsumoto dual of the spherical simple then gives constant multiplicities on every Weyl type \cite[\S\S2.2--2.4]{BC05}. At $0$ the representation is the Iwahori--Matsumoto dual of the unitary tempered module at half the triple characteristic and is unitary \cite[Prop.~2.12]{BC05}. The continuous forms \eqref{eq:long}, with positive normalization, keep constant rank along the Hermitian segment and retain positive inertia on their images. To use a continuous dominant representative one may subdivide the segment at its chamber crossings. This proves sufficiency for all the displayed families, including compact $B_0=0$, and completes Theorem A.
+
+\subsection{Three Weyl tests on singular spherical simples}
+\begin{theorem}\label{thm:three}
+On the reciprocal generic unitary $\GL_8$ slice of Theorem A, for either
+determinant, the ambient spherical simple at $1$ is unitary if and only
+if its normalized long forms are positive semidefinite on
+\[
+ V_R,\qquad \operatorname{Sym}^2 V_R,\qquad
+ \phi_{15,4}=15_q\quad\text{on each active $E_6$ factor}.
+\]
+Here $V_R$ is the reflection representation of the active root system.
+The last representation is trivial on the remaining factors. These
+three tests are inclusion-minimal on this slice.
+\end{theorem}
+
+\begin{proof}
+Section~\ref{sec:framework} gives necessity. Hermitianity holds on this
+slice as shown above, and the constant-rank argument applies on the
+relative interior of every face, including reducibility walls. For
+sufficiency it remains to resolve the $27$ off-target representatives
+passing reflection, since Theorem A proves all-type unitarity on the
+surviving families. All $27$ have determinant $+1$ and nonzero shift.
+
+For each irreducible component $S$ of $R$ let
+$C(Q)_{\{\pm r\}}=Q(r)$ evaluate quadrics on positive root
+representatives of fixed length. This intertwines Weyl actions.
+If $M$ is the root-line matrix of \eqref{eq:long}, the restriction to
+evaluated quadrics is computed by $C^{\mathsf T}MC$, using the
+monomials $r_i r_j$ as columns. Remove $\ker C$ when reporting its
+inertia. To compute \eqref{eq:long} on the symmetric square one applies
+each simple reflection in that representation before multiplying its
+normalized factors. For distinct components the cross terms have the
+tensor products of their reflection forms and therefore pass whenever
+both reflection forms pass.
+
+Exact symmetric elimination on the component blocks gives a negative
+quadratic direction in $24$ of the $27$ representatives. On the three
+remaining faces the active system is $E_6+A_2$ and, in the reciprocal
+charts up to relabelling, the full ray is
+\[
+ a=(0,1/3,1/3,1/3),\qquad b=(h,h,0,-h),\qquad 0<h<1/2 .
+\]
+The equal nonreal angles, their triple relation and the zero real
+angle fix $a$. The two shift magnitudes agree on this chart wall.
+Computing the active root evaluations at $0,\pm1$ gives exactly one
+interior cut $h=1/3$. Samples $h=1/4,1/3,2/5$ represent the two open
+faces and the intervening point. In each case the evaluation ranks
+are $21$ and $3$, the full component symmetric-square dimensions.
+In the order (positive, negative, zero) the inertias are
+\[
+\begin{array}{c|cc}
+ & \text{all root lines} & \text{evaluated quadrics}\\ \hline
+ E_6 &(7,1,28)&(5,0,16)\\
+ A_2 &(1,0,2)&(1,0,2).
+\end{array}
+\]
+Consequently the orthogonal complement in the $36$ root lines of
+$E_6$ has inertia $(2,1,12)$ on the entire ray.
+
+To identify that complement, the six simple reflections have three
+orbits on ordered pairs of lines, of sizes $36,540,720$. The permutation
+commutant has dimension three. Constants, their orthogonal complement
+inside the evaluated quadrics, and the orthogonal complement of the
+quadrics therefore give three distinct irreducibles. The last has
+dimension $15$. For unit root representatives the squared and fourth
+tensor-power Gram matrices satisfy $G_4=G_2/4+3I/4$, since the
+off-diagonal inner products have magnitude $0$ or $1/2$. Thus the
+last constituent occurs in degree four. The first occurrence degrees
+of the four degree-$15$ entries of the $E_6$ character table are
+$4,5,16,17$, identifying it as Frame's $\phi_{15,4}=15_q$
+\cite{Chevie}. Its one negative direction completes the exclusion.
+The complementary cases are precisely the survivors of Theorem A.
+
+Each test has its own witness. The ray requires $15_q$.
+Example~\ref{ex:a-bypass} has active $E_8$, positive semidefinite
+reflection form and quadratic inertia $(10,2,24)$, so requires the
+second test. For the first, take compact angles $(1,3,9,27)/101$ in
+determinant one. In the nine-coordinate root list the only positive
+active roots are the four negative projected triples comprising one
+reciprocal pair and coordinate nine. They are orthogonal of grade two.
+The four reflection eigenvalues are $-1/3$, whereas the diagonal
+quadrics have eigenvalue $1$ and the mixed quadrics have eigenvalue
+$1/9$. This proves inclusion-minimality within the stated family.
+\end{proof}
+
+Ciubotaru's two-test criterion concerns generic spherical parameters
+of the equal-parameter graded affine Hecke algebra \cite{CiubotaruGeneric}.
+On the residual ray the inducing $\GL_8$ datum is generic, while the
+ambient spherical simple has singular long forms. The table computes
+their signs on the images and locates the additional obstruction.
 
 \subsection{Cuspidal poles and the determinant boundary}
 Let $N^\vee$ be the additive $\mathbb F_3^2$, and take $H=Q_8$ or $C_8$ acting regularly on its eight nonzero vectors. For $C_8$ use multiplication in $\mathbb F_9^\times$. For $Q_8$ one may use matrices generated by
@@ -343,7 +455,7 @@ For the global statement Kim identifies the two factors as the $56$ and the mult
 \section{The exceptional landscape and separating examples}\label{sec:landscape}
 
 \subsection{All maximal gradings}
-Table~\ref{tab:gradings} gives the dimensions of all positive grades for the $23$ deleted nodes and whether the parabolic is self-associate. It concerns the dual root datum. A dimension does not determine the central-character twist on an automorphic realization. Those twists follow from the actual Levi maps of \cite{Kim05}.
+Table~\ref{tab:gradings} gives the dimensions of all positive grades for the $4+6+7+8=25$ labelled deleted nodes and whether the parabolic is self-associate. The $E_6$ involution identifies deletions $1,6$ and $3,5$, leaving $23$ classes up to diagram symmetry in these four types. The table retains both labels in each pair and concerns the dual root datum. A dimension does not determine the central-character twist on an automorphic realization. Those twists follow from the actual Levi maps of \cite{Kim05}.
 
 \begin{table}[tbp]
 \centering
@@ -406,6 +518,140 @@ For $D_6$ the contact grading has one active highest root $\gamma$ of degree two
 
 The saturated rank-two subsystems used here are Levi subsystems of their active data: choose a generic element of the orthogonal complement of the plane so its zero roots are exactly those in the plane. In the $B_3$ case the compact result is consistent with the global generic $\mathrm{PGSp}_6$ transfer characterization of Ginzburg--Jiang \cite{GJ}. The $C_3$ and $D_6$ statements above concern the derived norm-one torus. The quadratic branch of a physical similitude group requires its own comparison with the relevant dual multiplier.
 
+\subsection{The compact half-spin classification}\label{sec:spin}
+Use ordinary Euclidean $E_8$ coordinates with roots of squared length
+two. For node $1$, $d=2e_8$ has perpendicular roots $D_7$. It is
+primitive in the self-dual $E_8$ lattice, so the character $d$ has
+connected kernel, the maximal torus of the derived $\mathrm{Spin}_{14}$.
+
+\begin{theorem}\label{thm:spin}
+Let $u$ be compact semisimple in the derived $\mathrm{Spin}_{14}(\C)$
+Levi, with real shift zero, at parameter $1$. Write
+$R=\{\alpha:\alpha(u)=1\}$. The following are equivalent.
+\begin{enumerate}
+\item The ambient spherical simple at $u q^d$ is unitary.
+\item Its active parameter is Hermitian and its long form on $V_R$ is
+positive semidefinite.
+\item There are two orthogonal active $A_2$ systems with grade-one
+simple roots whose four-root sum is $d$.
+\item The derived-Levi class of $u$ meets $G_2(\C)\times G_2(\C)$,
+the stabilizer of a generic half-spin vector.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Unitary implies (2) by the connected-centralizer reduction and
+\eqref{eq:long}. To prove (2) implies (3) we enumerate marked faces of
+the closed affine $E_8$ alcove. Move the compact logarithm into this
+alcove, moving $d$ by the same finite Weyl action. Coroot translations
+do not change character values on the torus. Write $\alpha_0=-\theta$
+for the negative highest root. On the relative interior with vanishing
+affine nodes $J\subsetneq\{0,\ldots,8\}$ the linear roots indexed by
+$J$ are simple for the active system, by the affine stabilizer theorem.
+The marking is $v\in W(E_8)d$ modulo $W_J$. Closure under simple
+reflections gives $2160$ vectors, also $|W(E_8)|/|W(D_7)|$.
+
+If $v=\sum n_i\alpha_i$ and $\theta=\sum m_i\alpha_i$, the values
+of $v$ on the alcove vertices are $0,n_1/m_1,\ldots,n_8/m_8$.
+Keep only the vertices indexed by the complement of $J$. On their
+relative interior the functional takes the open interval between
+extremes, or the common value for a constant functional. Keep the
+marked orbit exactly when this set contains an integer. This imposes
+$d(u)=1$ on the original torus. It includes vertices, singular
+intersections and both central lifts whenever present.
+
+Take the unique $J$-dominant $v$ in each feasible orbit. Hermitianity
+requires $-v$ to have the same dominant representative, including its
+central component. Store $t=2v$, doubled roots $r=2\alpha$, and start
+with $M=I_8$. For any simple root with $c=(t,r)/4>0$, apply
+\[
+ M\longleftarrow 4(1+c)M-c\,r(r^{\mathsf T}M),\qquad
+ t\longleftarrow t-cr .
+\]
+Positive scalar content may be removed at each step. This is
+\eqref{eq:long} in integral coordinates. The strict steps take the
+dominant point to its antidominant representative along a reduced
+coset word. Completing to the longest word adds only zero-argument
+identity factors. The orthogonal complement to $R$ contributes
+positive identity directions. On a Hermitian orbit $t$ ends at $-2v$
+and $M$ is symmetric. All coefficients of $\det(ZI+M)$ are
+nonnegative exactly when $M$ is positive semidefinite.
+
+Independently generate the positive roots of $J$ by adding simple
+roots whenever the sum is a root. Among the grade-one roots seek two
+pairs with root sums, zero pairings across the pairs, and total sum
+$v$. The integer recurrence, Newton identities for the coefficients,
+and direct quartet search give the census
+\[
+\begin{array}{lr}
+\text{non-Hermitian}&34{,}272\\
+\text{Hermitian, negative reflection direction}&1{,}268\\
+\text{Hermitian, reflection PSD, with a quartet}&171\\ \hline
+\text{feasible marked face orbits}&35{,}711 .
+\end{array}
+\]
+The source replays each of the $1439$ Hermitian orbits individually.
+The counts refer to marked face orbits of continuous parameters. In
+particular all $171$ survivors satisfy (3).
+
+The quartet spans a saturated $A_2\oplus A_2$. Its root lattice has
+discriminant group $(\Z/3)^2$ with nonzero norms $2/3$ or $4/3$
+modulo $2$, hence has no proper even overlattice. Its norm-two
+vectors give precisely these roots. A generic vector perpendicular
+to their span cuts out this subsystem as a Levi in $R$. On it $v$ is
+the sum of the two highest roots, the two half-sums of positives, and
+has zero central part. Normalized unitary induction from the two
+trivial spherical simples gives the unitary spherical constituent.
+This proves (3) implies (1).
+
+Adding principal triples on the two factors gives characteristic $2d$
+and raising vector $e_0$ in grade one. Weight-zero to weight-two
+surjectivity in finite-dimensional $\mathfrak{sl}_2$ modules implies
+$[\mathfrak g_0,e_0]=\mathfrak g_1$. Thus $e_0$ is in the open Levi
+orbit of half-spin vectors. The quartet being active, $u$ fixes $e_0$.
+The generic vector stabilizer in the derived group is the connected
+$G_2\times G_2$ \cite[\S8]{GaribaldiGuralnick}. All such stabilizers
+are derived-Levi conjugate since the full Levi adds only central
+scalars. This gives (4).
+
+Conversely, take highest roots $\gamma_\pm=e_8\pm e_7$. Use
+$a=(1,1,1,1,1,1,1,1)/2$ and $c=(1,1,1,-1,-1,-1,-1,1)/2$.
+The pairs $(a,\gamma_+-a)$ and $(c,\gamma_--c)$ give a reference
+quartet. Their common kernel on the derived torus has identity
+component of rank four, since their span has dimension four and
+contains $d$. It fixes the raising vector and is maximal in its
+rank-four stabilizer. Every semisimple element of that stabilizer
+is conjugate into this torus. Conjugacy of two torus elements in the
+derived Levi is Weyl conjugacy, which transports the quartet to $u$.
+\end{proof}
+
+The projection to $\SO_{14}$ has a $7+7$ spectrum, each seven
+consisting of one fixed entry and a short-root hexagon. A specified
+spin lift matters. The lifts $1$ and $-1$ of the orthogonal identity
+have active systems $E_8$ and $D_8$, respectively. Their reflection
+inertias are $(3,0,5)$ and $(6,2,0)$.
+
+\begin{proposition}[A non-tempered complementary series]\label{prop:spinseries}
+Take ordinary angular coordinates
+$\arg(u)/(2\pi)=(a,a,-2a,b,c,-b-c,0,0)$ with $1,a,b,c$ rationally
+independent. Set $x=\frac{s}{2}(e_1-e_2)$. For $0<|s|<1$ the inducing
+datum is generic unitary and non-tempered, and the ambient spherical
+simple at $u q^{d+x}$ is unitary.
+\end{proposition}
+\begin{proof}
+Up to sign the active integer roots are $e_1-e_2$ and $e_8\pm e_7$.
+An active half-root has constant sign on each of the first two
+triples. For positive eighth sign the first two signs of triples
+determine the seventh sign by parity. The four possibilities are
+the grade-one quartet above. Thus $R=A_2^2+A_1$, with just the $A_1$
+active in the Levi. Direct evaluation gives the same roots at
+$(1,1,-2,8,32,-40,0,0)/257$. Levi Hermitianity forces the real shift
+to lie on the sole active root line. Its root value is $s$ and its
+generic complementary series has $|s|<1$. The two $A_2$ factors
+retain their trivial spherical parameters, so the product with this
+$A_1$ series is unitary. The endpoints are Levi reducibility points.
+\end{proof}
+
 \subsection{The non-tempered half-spin control for $E_8/D_7$}
 Use the ordinary Euclidean root model and $d=2e_8$. Take $u=1$ and
 \[
@@ -414,6 +660,214 @@ Use the ordinary Euclidean root model and $d=2e_8$. Take $u=1$ and
 The $D_7$ exponent is Hermitian and its root absolute values are at most $7/16$, so it is in the generic complementary series. For the ambient $d+x$ the reflection inertia is $(6,0,2)$ and that on $\wedge^2 V_{\rm refl}$ is $(15,0,13)$ by \eqref{eq:long}. Both are exact rational calculations. The proposed connected half-spin stabilizer in $\mathrm{Spin}_{14}$ is $G_2\times G_2$ \cite{GaribaldiGuralnick}. After projection to $\SO_{14}$ it acts on $7+7$. Remove one trivial reciprocal pair from the seven pairs. Each remaining triple of magnitudes must admit a signed sum of zero by the short-hexagon spectra of the two $7$'s. The scaled list is $0,1,2,3,5,9$. A balanced triple containing $0$ needs two equal magnitudes, so this parameter is outside the proposed image. Its positive real eigenvalues place it in a connected torus generated by its powers, which rules out explaining the discrepancy by a nonidentity component of a finite stabilizer quotient.
 
 The full exceptional unitary classification excludes the witness. There are four root lines at absolute value $1$. Signed to have mutual pairing $1$, they span a saturated $A_4$. In its five-dimensional model the four root spaces at value $1$ consist of two arrows into and two out of a common vertex. A generic element has rank two and its square rank one, giving type $(3,1,1)$ and orbit $A_2$. A pair of composable arrows gives half characteristic $-e_1+e_8$. The real remainder in the $E_6$ triple centralizer has no level-one roots and is not Weyl-conjugate to its negative. The exact test for this remainder is included in the source verifier. The $A_2$ row of the $E_8$ classification uses the $E_6$ centralizer and excludes this non-Hermitian remainder, including in the extended algebra \cite[Cor.~4.3 and Thm.~5.1]{BC09}. Thus the two smaller Weyl tests alone are insufficient even together.
+
+The symmetric square gives a separate exclusion along the entire
+line segment with this direction. Write $x_0=(0,1,2,3,5,9,0,0)/32$
+and take $d+t x_0$. Intersecting all root evaluations with $0,\pm1$
+gives the first strictly positive wall at $t=16/7$. Thus $t=1$
+represents $0<t<16/7$, and the same face argument applies throughout.
+Applying \eqref{eq:long} on the $120$ root lines and pulling back
+along quadratic evaluation gives
+\[
+\begin{array}{c|cccc}
+ & V & \wedge^2V & \operatorname{Sym}^2 V & \text{root lines}\\ \hline
+\text{inertia} &(6,0,2)&(15,0,13)&(19,3,14)&(54,10,56).
+\end{array}
+\]
+In particular three negative quadratic directions persist throughout
+this interval. Proposition~\ref{prop:spinseries} supplies positive
+shifted families with a different compact part.
+
+\subsection{The full generic unitary half-spin slice}\label{sec:spin-full}
+
+\begin{proof}[Proof of Theorem E]
+Write $R=\{\alpha:\alpha(u)=1\}$ and $L=R\cap d^\perp$. Levi
+Hermitianity puts $x$ in $\operatorname{span} L$. Ambient Hermitianity
+therefore requires $d\in\operatorname{span}R$. In the affine alcove
+calculation of Theorem~\ref{thm:spin}, this last test is especially
+short. For a dominant marking $v$, form the Gram matrix $G$ of the
+active simple roots and the column $b$ of their pairings with $v$.
+Keep the marking if $b^{\mathsf T}G^{-1}b=(v,v)=4$, the squared
+length test for its orthogonal projection. Exactly $1{,}439$ of the
+$35{,}711$ markings pass, precisely the compact Hermitian markings.
+An isomorphism of the active Dynkin diagrams carrying the labels $b$
+preserves the grading, the grade-zero Levi, the quartet equations and
+the graded Hecke problem. It is thus enough to use the $126$ distinct
+labelled diagrams once each.
+
+\smallskip\noindent\emph{Real faces.}
+Transport the marking back to $d=2e_8$. The roots of $L$ are signed
+differences on coordinate blocks of type $A$ or $D$. In an $A$ block
+of size $m$, pair opposite real exponents after the block sign change,
+leaving a zero if $m$ is odd. Their ordered magnitudes are $<1/2$.
+For a $D_m$ block write $0\le a_1\le\cdots\le a_m<1$ for the ordered
+absolute values. For odd $m$ require $a_1=0$. For even $m$ keep both
+signs of the smallest coordinate, identifying them at zero. Discard
+$a_i+a_j=1$ for $i<j$. Among the magnitudes $>1/2$, write
+$h_1\le\cdots\le h_k$. If $k>0$, an even number of magnitudes
+$\le1/2$ must exceed $1-h_1$. Between $1-h_{j+1}$ and $1-h_j$
+there must be an odd number for each $j<k$. All central real
+coordinates vanish. These are the full classical generic unitary
+conditions \cite[\S3.1]{Barbasch}, \cite[\S3.3]{BC09}. In particular
+every original coordinate satisfies $|x_i|<1$.
+
+Start with the faces of the product of the closed ordered simplices
+for these blocks. Cut by $\alpha(d+x)=-1,0,1$ for $\alpha\in R$.
+On each chamber transport $d+x$ to dominance and pull back the
+linear equations $(1+w_{0,R})(d+x)_{\rm dom}=0$. Include these
+opposition hyperplanes before choosing relative-interior points.
+The chamber faces and the active Levi level-one walls determine
+the generic unitary blocks above. In particular the parity rule can
+change unitary status only on a reducibility wall in the Hermitian
+chamber. The quartet membership test is simultaneous:
+for four active grade-one roots forming the quartet of
+Theorem~\ref{thm:spin}, require $\alpha(x)=0$ for each root.
+These are already level-one walls of $d+x$. Such a quartet exists
+exactly when $t$ is Levi-conjugate into $H$. Indeed, the quartet
+fixes the raising vector as in the compact proof, and conversely a
+maximal torus of $H$ fixes the reference quartet root spaces.
+Conjugating $t$ transports its compact and real parts together.
+
+The face-cut procedure in Appendix~\ref{app:algorithm} now applies
+to each product. At one rational point in each relative interior
+use \eqref{eq:long} first on $V_R$. For the quadratic test evaluate
+quadratic forms on the active root lines. In doubled coordinates the
+evaluation matrix has entries $C_{r,ij}=r_i r_j$ for $i\le j$.
+If $P$ is the root-line long operator, a negative direction of
+$C^{\mathsf T}PC$ certifies a negative direction in
+$\operatorname{Sym}^2 V_R$ by equivariance and orthogonal
+decomposition. All signs are decided by integer arithmetic after
+clearing positive denominators. The resulting unweighted counts are
+\[
+\begin{array}{lrr}
+\toprule
+ x\ne0 & t\text{ off }H & t\text{ in }H\\
+\midrule
+ \text{non-Hermitian} & 2{,}534 & 0\\
+ \text{negative on }V_R & 8{,}320 & 97\\
+ \text{negative on }\operatorname{Sym}^2 V_R\text{ after reflection passes}
+     & 702 & 0\\
+ \text{pass both tests} & 0 & 498\\
+\bottomrule
+\end{array}
+\]
+Thus the two Weyl tests exclude all $9{,}022$ Hermitian off-target
+non-tempered representatives. Section~\ref{sec:a} gives the three
+$E_8/A_7$ faces that require the additional $15_q$ test.
+
+\smallskip\noindent\emph{The positive cases.}
+For a simultaneous quartet let $(e,2d,f)$ be the sum of its two
+principal triples. Both $u$ and $x$ centralize the triple. Its
+connected centralizer in $Z_{E_8}(u)$ is $Z_H(u)^\circ$: its Lie
+algebra is the $u$-fixed part of the triple centralizer, and the
+identity component of the full triple centralizer in $E_8$ is $H$
+\cite[\S7, orbit $2A_2$]{BC09}.
+
+We check that $e$ represents the open orbit required in the
+complementary-series classification, also for singular $d+x$.
+Decompose $\operatorname{Lie}Z_{E_8}(u)$ into triple strings on
+which $x$ has a fixed eigenvalue $\lambda$. The $d$-weights of each
+string are the integers $-m,\ldots,m$, since all grades are integral.
+Each string meets grade zero. Thus $\lambda$ is zero or the value of
+an active Levi root on $x$. In particular $|\lambda|<2$, and
+$\lambda\ne1$ by Levi genericity. The raising map from $(d+x)$-weight
+zero to weight one can miss only a lowest weight vector at weight
+one, which would give $\lambda=1+m$. Both bounds rule this out.
+Consequently the orbit of $e$ under the centralizer of $d+x$ is open
+in the weight-one space.
+
+In an active simple factor the quartet supplies zero, one or two
+principal $A_2$ triples in a Levi subsystem (saturation was proved
+in Theorem~\ref{thm:spin}). None of their Bala--Carter labels is an
+exception to the complementary-series theorem. Barbasch's classical
+classification and the Barbasch--Ciubotaru reduction, including the
+component-group statement, identify unitarity of the spherical
+simple with the zero-orbit complementary series for the connected
+triple centralizer \cite[\S3.1]{Barbasch},
+\cite[Cor.~4.3, Thm.~5.1]{BC09}. This imposes the generic spherical
+unitary conditions on each semisimple factor of $Z_H(u)^\circ$ and
+zero exponent on its central torus.
+
+For a numerical check independent of the ambient signatures, the
+reference quartet splits six signed coordinates into two triples
+$w=(w_1,w_2,w_3)$ of sum zero, with the seventh coordinate zero.
+In each $G_2$ the short and long root evaluations are $\pm w_i$ and
+$w_i-w_j$ for $i\ne j$. Keep the roots trivial on the compact part.
+A torus requires $w=0$. For $A_1$ or $A_1^2$ require $w$ in the
+active coroot span and absolute active root values $<1$. For long
+$A_2$ require one zero entry and $\max w-\min w<1$.
+For full $G_2$ let $a\le b\le c=a+b$ be the absolute values. The two
+alcoves are $a+2b<1$ or $c<1<2a+b$ \cite[Prop.~3.4]{BC09}.
+These exhaust the connected centralizers of torus elements in $G_2$.
+All eligible quartets give the same decision at each representative.
+Of the $636$ on-target representatives, $539=41+498$ lie in the
+indicated region and all $97$ others have negative reflection form.
+The $41$ compact representatives account for the $171$ compact
+marked survivors before diagram identifications. The theorem on
+complementary series proves positivity on the surviving faces, and
+the constant-rank argument of Section~\ref{sec:framework} extends
+representative signatures across their relative interiors. This
+decides every local face on the stated slice.
+\end{proof}
+
+For $u=1$ there are two useful counts. The seven-dimensional dominant
+polytope $x_1\ge\cdots\ge x_6\ge|x_7|$, $x_1+x_2<1$, has $17{,}148$
+relatively open faces after the ambient root cuts, counting all
+dimensions. Levi Hermitianity requires $x_7=0$. Cutting that section
+gives $864$ faces, with $804$ off-target exclusions and $60$ unitary
+faces. Extending the section to $x_1<1$ and imposing all the
+$D_7$ parity and genericity conditions gives $1{,}872$ faces.
+Of these, $1{,}743$ are off target ($1{,}509$ reflection and $234$
+quadratic exclusions), $29$ are excluded on target by reflection,
+and $100$ are unitary, including the origin.
+
+\subsection{The global half-spin residue}\label{sec:spin-global}
+
+\begin{corollary}\label{cor:spin-global}
+For unitary globally generic cuspidal data on the split $E_8/D_7$
+Levi, write $L^S_{64}$ and $L^S_{14}$ for the half-spin and vector
+factors in the grading normalization. If
+\[
+       \operatorname{ord}_{s=1} L^S_{64}(s)
+             < \operatorname{ord}_{s=2} L^S_{64}(s),
+\]
+there is a nonzero square-integrable $E_8$ Eisenstein residue at
+$s=1$. At each $v\notin S$ with derived-spin Satake parameter
+$t_v=u_v q_v^{x_v}$, the class of $t_v$ meets $H$ and $x_v$ satisfies
+the centralizer criterion of Theorem E. No Ramanujan hypothesis is
+required at any place.
+\end{corollary}
+\begin{proof}
+The grades have dimensions $64,14$ in degrees $1,2$. Thus
+\begin{equation}\label{eq:spin-scalar}
+ \mathcal R^S(s)=
+ \frac{L^S_{64}(s)\,L^S_{14}(2s)}
+      {L^S_{64}(1+s)\,L^S_{14}(1+2s)} .
+\end{equation}
+In particular $L^S_{14}(2)$ occurs in the numerator at $s=1$.
+The grade-two vector representation maps the dual Levi to
+$\mathrm{GSO}_{14}(\C)$, acting on the derived group by
+$\mathrm{Spin}_{14}\to\SO_{14}$ and on the grading torus by the
+square character. Dually one pulls the cuspidal datum back along
+the central isogeny from $\mathrm{GSpin}_{14}$ and takes a globally
+generic constituent. At good places its standard factor is just
+the displayed vector factor. By the Asgari--Shahidi transfer to
+$\GL_{14}$ it is the partial standard function of an isobaric sum of
+unitary cuspidal representations \cite{AS}, hence finite and nonzero
+at $2$ and $3$ \cite{JS}. With order positive for a zero, the order
+of \eqref{eq:spin-scalar} at $1$ is therefore
+$\operatorname{ord}_1 L^S_{64}-\operatorname{ord}_2 L^S_{64}$.
+The positive-chamber residue argument of Section~\ref{sec:framework}
+gives a nonzero square-integrable residue and a unitary spherical
+simple at each good place. Apply Theorem E wherever the inducing
+parameter is derived-spin.
+\end{proof}
+
+A half-spin pole at $1$ together with holomorphy at $2$ suffices,
+including the case of a zero at $2$. For a bare pole the required
+noncancellation with $L^S_{64}(1+s)$ remains a hypothesis.
+Derived-spin membership of the good parameters is also an explicit
+restriction. The conclusion gives place-by-place Levi conjugacy.
 
 \subsection{A global central-character control for $E_6/A_5$}
 For the exterior cube of a cuspidal $\GL_6$ representation with character twist $\chi$, Ginzburg--Rallis require $\mu=\omega\chi^2$ to be nontrivial quadratic for a pole \cite[Thm.~3.2]{GR}. In particular trivial $\omega$ and $\chi$ give an entire partial exterior cube. The separate grade-two factor is $L(2s,\mu)$, whose trivial-character pole occurs at $1/2$. On the determinant-one local slice the sum of the two volume trivectors for a $3+3$ decomposition has stabilizer $\SL_3\times\SL_3$ inside $\SL_6$: exchanging the two oriented three-planes has determinant $-1$. The existence of a local stabilizer locus therefore has a separate analytic gate in this grading. Yamana's classification of the cuspidal pole cases uses quadratic induction \cite{Yamana}.
@@ -439,24 +893,36 @@ Start the cuts with every face of the closed simplex. For a hyperplane crossing 
 \subsection{Evaluating a representative}
 A positive active root is simple if it is not a sum of two positive active roots. Move the real parameter to dominance by applying a negative simple evaluation until all are nonnegative. Obtain a word for the longest element by applying first available positive simple evaluations to the sum of the positive active roots until every evaluation is nonpositive. The number of steps is the number of positive active roots. Apply \eqref{eq:long} in this order, keeping integer numerators and dividing by common positive factors if needed. On root lines the reflection acts by the permutation $\{\pm\beta\}\mapsto\{\pm s_i\beta\}$. To compute inertia congruence-eliminate a nonzero diagonal entry by its Schur complement. If the matrix has zero diagonal but has nonzero $M_{ij}$, replace the $i$th basis vector by its sum with the $j$th to obtain a nonzero diagonal entry. A zero matrix supplies the remaining radical dimension. The verifier asserts symmetry, reports the representative counts and verifies the $27$ root-line exclusions individually.
 
-The same source computes the contact-root and weight checks for Theorem D, both inertias and the real remainder for the $D_7$ witness, and the $23$ rows of the grading table. For calculations in the ordinary Euclidean $E_8$ model the verifier stores doubled roots and half logarithms. In particular the $D_7$ input to the code has denominator $64$ and the quadratic input shift has denominator $40$.
+The same source computes the contact-root and weight checks for Theorem D, both inertias and the real remainder for the $D_7$ witness, and the $25$ labelled rows of the grading table. For calculations in the ordinary Euclidean $E_8$ model the verifier stores doubled roots and half logarithms. In particular the $D_7$ input to the code has denominator $64$ and the quadratic input shift has denominator $40$.
 
 \subsection{Lean 4 kernel verification}
 The accompanying Mathlib-only Lean~4 certificate (Lean \texttt{v4.33.1}, zero \texttt{sorry}, zero \texttt{native\_decide}, audited in \texttt{Audit.lean} using only standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}) lives in the umbrella module and seven submodules
 \begin{quote}\nolinkurl{DleenMath/ExceptionalUnitarityCertificate.lean},\\ \nolinkurl{DleenMath/ExceptionalUnitarity/*.lean}\end{quote}
-and independently kernel-verifies every finite certificate in this paper:
+and independently kernel-verifies the following original finite certificates.
 \begin{itemize}
 \item all $120$ positive $E_8$ roots in the $\SL_9/\mu_3$ realization and all $141$ unique active compact centralizer root systems with reduced longest words (\nolinkurl{positive_e8_sl9_certificate}, \nolinkurl{all_active_systems_valid});
 \item all $2{,}269$ inner ($\delta=+1$) $E_8/A_7$ exclusions ($94$ compact off-target, $2{,}135$ noncompact off-target, and $13$ non-unitary adjoint reflection-space witnesses certified via exact integer replay, plus all $27$ active root-line permutation exclusions; \nolinkurl{e8_a7_inner_all_2269_exclusions}) and all $531$ outer ($\delta=-1$) exclusions ($111$ compact and $420$ noncompact; \nolinkurl{e8_a7_outer_all_531_exclusions});
 \item the flagship reflection-bypass witness $\operatorname{diag}(1^6,q^{1/3},q^{-1/3})$ (\nolinkurl{e8_a7_bypass_showcase});
-\item all four exceptional root systems and all $23$ maximal parabolic gradings of Table~\ref{tab:gradings} (\nolinkurl{exceptional_root_systems_valid}, \nolinkurl{all_23_maximal_gradings});
+\item all four exceptional root systems and all $25$ labelled maximal parabolic gradings of Table~\ref{tab:gradings} ($23$ up to diagram symmetry, as reflected in the historical theorem name) (\nolinkurl{exceptional_root_systems_valid}, \nolinkurl{all_23_maximal_gradings});
 \item all $E_6/E_7$ Barbasch--Ciubotaru alcove inequalities, center parities, lattice determinant exclusions, $E_8/E_7$ contact roots, Example~\ref{ex:quadratic}, and the $E_6$/off-$E_6$ controls (\nolinkurl{e6_e7_alcove_bounds}, \nolinkurl{e8_e7_contact_and_controls}); and
 \item the complete $E_8/D_7$ degree-$64$ half-spin control (\nolinkurl{e8_d7_halfspin_control}).
 \end{itemize}
-The simplex hyperplane-cut enumeration showing every compact and real parameter lies in one of these faces is supplied by the manuscript and the embedded rational verifier; the automorphic, constant-rank deformation, and arithmetic deductions are proved in the text.
+The compact half-spin census, the shifted half-spin controls and the
+symmetric-square and $15_q$ refinement have a separate embedded
+Python supplement. A third source block, \texttt{PAPER 14 SPIN CENSUS},
+recomputes the $126$-diagram non-tempered census and its independent
+rank-two checks using integer matrices with NumPy and Python-FLINT.
+It accepts diagram indices for a partial replay. Theorem E uses this
+Python calculation and the complementary-series argument in
+Section~\ref{sec:spin-full}. The Lean certificate covers the original
+degree-$64$ witness listed above. The manuscript and the embedded
+enumerators give the face coverage. The automorphic, constant-rank
+deformation and arithmetic deductions are proved in the text.
 
 \begin{thebibliography}{99}
 \bibitem{AC} J.~Arthur and L.~Clozel, \emph{Simple Algebras, Base Change, and the Advanced Theory of the Trace Formula}, Annals of Mathematics Studies \textbf{120}, Princeton Univ. Press, 1989.
+\bibitem{AS} M.~Asgari and F.~Shahidi, \emph{Image of functoriality for general spin groups}, Manuscripta Math. \textbf{144} (2014), 609--638. \href{https://arxiv.org/abs/1101.3467}{Preprint}.
+\bibitem{Barbasch} D.~Barbasch, \emph{Unitary spherical spectrum for split classical groups}, \href{https://arxiv.org/abs/math/0609828}{arXiv:math/0609828}.
 \bibitem{BR} A.~I. Badulescu and D.~Renard, \emph{Unitary dual of $\GL(n)$ at archimedean places and global Jacquet--Langlands correspondence}, Compos. Math. \textbf{146} (2010), 1115--1164.
 \bibitem{BC05} D.~Barbasch and D.~Ciubotaru, \emph{Spherical unitary principal series}, Pure Appl. Math. Q. \textbf{1} (2005), 755--789.
 \bibitem{BC09} D.~Barbasch and D.~Ciubotaru, \emph{Whittaker unitary dual of affine graded Hecke algebras of type $E$}, Compos. Math. \textbf{145} (2009), 1563--1616.
@@ -465,6 +931,8 @@ The simplex hyperplane-cut enumeration showing every compact and real parameter 
 \bibitem{BM} D.~Barbasch and A.~Moy, \emph{Reduction to real infinitesimal character in affine Hecke algebras}, J. Amer. Math. Soc. \textbf{6} (1993), 611--635.
 \bibitem{BellaicheChenevier} J.~Bella\"iche and G.~Chenevier, \emph{Families of Galois representations and Selmer groups}, Ast\'erisque \textbf{324} (2009).
 \bibitem{Bogomolov} F.~A. Bogomolov, \emph{\href{https://www.mathnet.ru/eng/sm1847}{The stable rationality of quotient spaces for simply connected groups}}, Math. USSR-Sb. \textbf{58} (1987), 1--14.
+\bibitem{Chevie} M.~Geck and J.~Michel, \emph{CHEVIE, character parameters and Frame labels for $W(E_6)$}, \href{https://github.com/jmichel7/Chevie.jl/blob/master/src/tbl/weyle6.jl}{type $E_6$ tables}.
+\bibitem{CiubotaruGeneric} D.~Ciubotaru, \emph{Generic spherical unitary dual for Chevalley groups over local fields}, \href{https://arxiv.org/abs/2608.05767}{arXiv:2608.05767} (2026).
 \bibitem{CH} D.~Ciubotaru and M.~Harris, \emph{On the generalized Ramanujan and Arthur conjectures over function fields}, \href{https://arxiv.org/abs/2311.15300v1}{arXiv:2311.15300v1}.
 \bibitem{Clozel} L.~Clozel, \emph{Motifs et formes automorphes: applications du principe de fonctorialit\'e}, in \emph{Automorphic Forms, Shimura Varieties, and $L$-functions}, Vol.~I, Perspect. Math. \textbf{10}, Academic Press, 1990, pp.~77--159.
 \bibitem{deGraaf} W.~A. de Graaf and A.~Elashvili, \emph{Induced nilpotent orbits of the simple Lie algebras of exceptional type}, Georgian Math. J. \textbf{16} (2009), 257--278.
@@ -496,6 +964,865 @@ The simplex hyperplane-cut enumeration showing every compact and real parameter 
 \end{thebibliography}
 
 \end{document}
+
+# BEGIN PAPER 14 SUPPLEMENT
+"""Extended finite certificates. Run from the directory containing paper.tex."""
+from pathlib import Path
+from types import SimpleNamespace
+
+def engines():
+    marker = "# BEGIN PAPER " + "14 VERIFIER"
+    source = Path("paper.tex").read_text().split("\n"+marker+"\n",1)[1]
+    a7_source, rest = source.split("\ncheck_a7()\n",1)
+    a7 = {}
+    exec(a7_source,a7)
+    eu = dict(inertia=a7["inertia"], gcd=a7["gcd"])
+    exec(rest.split("\nrows()\n",1)[0],eu)
+    return SimpleNamespace(**a7), SimpleNamespace(**eu), a7_source
+
+def check_alcove(eu):
+    from itertools import combinations
+    from collections import Counter
+    from fractions import Fraction as F
+    from functools import cache
+
+    def dot(a,b):return sum(x*y for x,y in zip(a,b))
+    def neg(a):return tuple(-x for x in a)
+    def add(a,b,k=1):return tuple(x+k*y for x,y in zip(a,b))
+    def reflect(v,a):
+        h=dot(v,a); assert h%4==0
+        return add(v,a,-h//4)
+
+    sys=eu.system('E8')
+    allroots=set(sys.by_root)
+    highest=max(sys.positive,key=lambda r:sum(sys.by_root[r]))
+    marks=(1,)+sys.by_root[highest]
+    basis=(neg(highest),)+sys.simple
+    start=(0,)*7+(4,)
+    orbit=[start];index={start:0}
+    for v in orbit:
+        for a in sys.simple:
+            n=reflect(v,a)
+            if n not in index:index[n]=len(orbit);orbit.append(n)
+    assert len(orbit)==2160
+    labels=[[dot(v,a)//4 for a in basis] for v in orbit]
+    # Dual vectors solve <dual_i, simple_j>=delta_ij in doubled coordinates.
+    dual=[eu.solve(sys.simple,[int(i==j) for j in range(8)]) for i in range(8)]
+    vertex_values=[(F(0),)+tuple(dot(u,v)/m for u,m in zip(dual,marks[1:])) for v in orbit]
+    @cache
+    def positive(J):
+        todo=[basis[i] for i in J];seen=set(todo)
+        for r in todo:
+            for j in J:
+                t=add(r,basis[j])
+                if t in allroots and t not in seen:seen.add(t);todo.append(t)
+        return tuple(todo)
+    def triple(rs,v):
+        one={r for r in rs if dot(r,v)==4}
+        two={r for r in rs if dot(r,v)==8}
+        for g in two:
+            k=add(v,g,-1)
+            if k not in two or dot(g,k):continue
+            for a in one:
+                b=add(g,a,-1)
+                if b not in one:continue
+                for c in one:
+                    e=add(k,c,-1)
+                    if e in one and all(not dot(i,j) for i in (a,b) for j in (c,e)):
+                        return (a,b,c,e)
+        return None
+
+
+    from math import gcd
+    from functools import reduce
+    from fractions import Fraction as F
+
+    def dominant_negative(v,J):
+        u=neg(v)
+        while True:
+            r=next((basis[j] for j in reversed(J) if dot(basis[j],u)<0),None)
+            if r is None:return u
+            u=reflect(u,r)
+    def reflection_matrix(v,J):
+        m=[[int(i==j) for j in range(8)] for i in range(8)]
+        t=v
+        while True:
+            r=next((basis[j] for j in reversed(J) if dot(t,basis[j])>0),None)
+            if r is None:break
+            c=dot(t,r)//4
+            t=reflect(t,r)
+            rm=[dot(r,col) for col in zip(*m)]
+            m=[[4*(1+c)*a-c*x*y for a,y in zip(row,rm)] for x,row in zip(r,m)]
+            k=reduce(gcd,(x for row in m for x in row))
+            m=[[x//k for x in row] for row in m]
+        assert t==neg(v) and m==list(map(list,zip(*m)))
+        return m
+    def char_plus(A):
+        # Newton identities for elementary symmetric polynomials.
+        powers=A;traces=[];es=[1]
+        for k in range(1,9):
+            traces.append(sum(powers[i][i] for i in range(8)))
+            t=sum((-1)**i*es[k-i-1]*traces[i] for i in range(k))
+            assert t%k==0
+            es.append(t//k)
+            powers=[[dot(r,c) for c in zip(*A)] for r in powers]
+        return es
+    def run():
+        counts=Counter()
+        for size in range(9):
+            for J in combinations(range(9),size):
+                missing=set(range(9))-set(J)
+                for k,v in enumerate(orbit):
+                    if any(labels[k][j]<0 for j in J):continue
+                    vals=[vertex_values[k][i] for i in missing]
+                    a,b=min(vals),max(vals)
+                    assert -8<=a<=b<=8
+                    if not any((a==b==n or a<n<b) for n in range(-8,9)):continue
+                    counts['total']+=1
+                    if dominant_negative(v,J)!=v:counts['nonHermitian']+=1;continue
+                    m=reflection_matrix(v,J);coeff=char_plus(m)
+                    wt=triple(positive(J),v)
+                    assert (min(coeff)>=0)==bool(wt),(J,v,coeff)
+                    counts['quartet' if wt else 'negative']+=1
+        assert counts==dict(total=35711,nonHermitian=34272,quartet=171,negative=1268)
+        print("Compact half-spin",dict(counts),flush=True)
+    run()
+
+def check_types(P,eu,a7_source):
+    from fractions import Fraction as Q
+    from itertools import combinations_with_replacement,product
+    from collections import Counter
+    import os
+    # Expose the matrix immediately preceding the printed exact inertia call.
+    fragment=a7_source[a7_source.index('def root_line_inertia'):a7_source.index('\ndef spectrum')]
+    assert fragment.count('return inertia(m)')==1
+    context=dict(vars(P));exec(fragment.replace('def root_line_inertia','def matrix').replace('return inertia(m)','return m'),context)
+    matrix=context['matrix']
+
+    def components(rs):
+        left=set(rs);parts=[]
+        while left:
+            part=[left.pop()]
+            for r in part:
+                near={t for t in left if P.dot(t,r)}
+                part.extend(near);left-=near
+            parts.append(sorted(part))
+        return sorted(parts,key=len,reverse=True)
+    def inertia(M):
+        s=P.inertia(M);return (s[1],s[-1],s[0])
+    def dot_mat(A,B):
+        columns=list(zip(*B));return [[P.dot(row,col) for col in columns] for row in A]
+    def ray(a,b):
+        return (a==(0,Q(1,3),Q(1,3),Q(1,3)) and
+                tuple(b)==(b[0],b[0],0,-b[0]) and 0<b[0]<Q(1,2))
+    def verify(reverse):
+        os.environ['FRONTIER_REVERSE_WORD']=str(int(reverse))
+        P.structure.cache_clear()
+        counts,extra=P.run_inner()
+        assert counts=={(False,False,'negative'):94,(False,True,'PSD'):11,
+            (True,False,'negative'):2135,(True,False,'PSD'):27,
+            (True,True,'negative'):13,(True,True,'PSD'):3}
+        outer=P.run_outer()
+        assert outer=={(False,False,'negative'):111,(False,True,'PSD'):7,
+                       (True,False,'negative'):420,(True,True,'PSD'):2}
+        results=[];exceptional=set()
+        for a,b,_ in extra:
+            rs=tuple(r for r,_ in P.roots if P.dot(P.forms[r],a)%1==0)
+            M=matrix(rs,P.bm(rs,b,steps_only=True));parts=[]
+            for S in components(rs):
+                ix=[rs.index(r) for r in S]; B=[[M[i][j] for j in ix] for i in ix]
+                C=[[r[i]*r[j] for i,j in combinations_with_replacement(range(8),2)] for r in S]
+                H=dot_mat(list(zip(*C)),dot_mat(B,C))
+                rankC=sum(inertia(dot_mat(list(zip(*C)),C))[:2])
+                quad=inertia(H); quad=(quad[0],quad[1],rankC-quad[0]-quad[1])
+                L=inertia(B);parts.append((len(S),rankC,quad,L))
+            assert sum(x[3][1] for x in parts)>0
+            survives=not any(x[2][1] for x in parts)
+            assert survives==ray(a,b)
+            if survives:
+                assert parts==[(36,21,(5,0,16),(7,1,28)),(3,3,(1,0,2),(1,0,2))]
+                exceptional.add(b[0]);S=components(rs)[0]
+                # Rank of permutation action from stabilizer orbits on ordered pairs.
+                perms=[]
+                for al in P.structure(tuple(S))[0]:
+                    perm=[]
+                    for r in S:
+                        z=tuple(x-P.dot(r,al)//9*y for x,y in zip(r,al))
+                        perm.append(S.index(z if z in S else tuple(-x for x in z)))
+                    perms.append(perm)
+                left=set(product(range(36),repeat=2));sizes=[]
+                while left:
+                    cycle=[left.pop()]
+                    for i,j in cycle:
+                        near={(p[i],p[j]) for p in perms}&left;cycle.extend(near);left-=near
+                    sizes.append(len(cycle))
+                assert sorted(sizes)==[36,540,720]
+                v=(1,1,0,-1)
+                walls={Q(k-g,P.dot(P.forms[r],v)) for r,g in P.roots if r in rs
+                       and P.dot(P.forms[r],v) for k in [-1,0,1]}
+                assert {h for h in walls if 0<h<Q(1,2)}=={Q(1,3)}
+            results.append(dict(angles=list(map(str,a)),shifts=list(map(str,b)),parts=parts))
+        assert exceptional=={Q(1,4),Q(1,3),Q(2,5)} and len(extra)==27
+        return results
+
+    from fractions import Fraction as Q
+    from itertools import combinations,combinations_with_replacement
+    from math import gcd
+
+    def check():
+        for n,phase in [('identity',(0,)*8),('Spin central minus one',(Q(1,2),)+(0,)*7)]:
+            result=eu.test('E8',1,phase)[1]
+            assert result == (('E8',(3,0,5)) if n=='identity' else ('D8',(6,2,0)))
+            print(n,result)
+        phase=tuple(Q(x,514) for x in (0,1,2,4,8,16,32,0))
+        out=eu.test('E8',1,phase)
+        assert out[:2]==({2:2},('A1+A1',(0,2,0)))
+        assert eu.contact_root_line_form(eu.active('E8',phase),eu.grading_vector('E8',1))==(2,0,0)
+        print('compact isolated A1+A1: reflection (0,2,0), root lines (2,0,0)')
+        inducing_phase=tuple(Q(x,514) for x in (1,1,-2,8,32,-40,0,0))
+        inducing_shift=tuple(Q(x,12) for x in (1,-1,0,0,0,0,0,0))
+        assert eu.test('E8',1,inducing_phase,inducing_shift)==({0:1,1:4,2:2},('A1+A2+A2',(1,0,4)),('A1',(1,0,0)))
+        print('positive noncompact family, the s=1/3 sample: A2+A2+A1')
+        rs=eu.E8.positive;d=eu.grading_vector('E8',1);dx=tuple(Q(i,64) for i in eu.SHIFT)
+        v=eu.add(d,dx);eu.check_d7()
+        walls=sorted({(k-eu.dot(r,d))/eu.dot(r,dx) for r in rs if eu.dot(r,dx) for k in [-1,0,1]
+                      if (k-eu.dot(r,d))/eu.dot(r,dx)>0})
+        assert walls[0]==Q(16,7)
+        print('first D7 ray wall',walls[0])
+        # Permutation action on root lines, with squared projections for Sym2.
+        simple,word=eu.root_data(rs);t=eu.make_dominant(v,simple);xs={r:i for i,r in enumerate(rs)}
+        M=[[int(i==j) for j in range(len(rs))] for i in range(len(rs))]
+        perms={}
+        for r in word:
+            c=eu.dot(t,r);t=eu.reflect(t,r)
+            if not c:continue
+            if r not in perms:
+                ys=[eu.reflect(s,r) for s in rs]
+                perms[r]=[xs[y if y in xs else tuple(-x for x in y)] for y in ys]
+            M=[[c.denominator*x+c.numerator*y for x,y in zip(row,M[j])] for row,j in zip(M,perms[r])]
+            g=gcd(*(x for row in M for x in row));M=[[x//g for x in row] for row in M]
+        assert M==list(map(list,zip(*M)))
+        C=[[r[i]*r[j] for i,j in combinations_with_replacement(range(8),2)] for r in rs]
+        assert inertia(M)==(54,10,56)
+        assert inertia(dot_mat(list(zip(*C)),dot_mat(M,C)))==(19,3,14)
+        print('D7 lines (54,10,56), quadrics (19,3,14)')
+
+    first=verify(False)
+    assert first==verify(True)
+    example=next(row for row in first if row["angles"]==["0"]*4 and row["shifts"]==["0","0","0","1/3"])
+    assert example["parts"][0][2]==(10,2,24)
+    angles=tuple(Q(i,101) for i in (1,3,9,27))
+    active=[(r,g) for r,g in P.roots if P.dot(P.forms[r],angles)%1==0]
+    assert len(active)==4 and all(g==2 for r,g in active)
+    assert all(P.dot(r,t)==0 for (r,_),(t,_) in combinations(active,2))
+    print("24 quadratic exclusions and three 15q exclusions, both word orders.",flush=True)
+    check()
+
+if __name__ == "__main__":
+    P,eu,source=engines()
+    check_alcove(eu)
+    check_types(P,eu,source)
+# END PAPER 14 SUPPLEMENT
+
+# BEGIN PAPER 14 SPIN CENSUS
+"""Recompute the marked half-spin census serially. Run beside paper.tex."""
+
+from collections import Counter, defaultdict
+from fractions import Fraction as F
+from functools import cache, reduce
+from itertools import combinations, combinations_with_replacement, product
+from math import gcd, lcm
+from pathlib import Path
+import sys
+import numpy as np
+from flint import fmpz_mat
+
+# Use precisely the root coordinates of the original embedded verifier.
+paper = Path("paper.tex").read_text()
+supplement = paper.split("\n# BEGIN PAPER 14 SUPPLEMENT\n", 1)[1]
+helpers = {"__name__": "paper14_supplement"}
+exec(supplement.split("\n# END PAPER 14 SUPPLEMENT\n", 1)[0], helpers)
+_, eu, _ = helpers["engines"]()
+
+
+def dot(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+
+def neg(a):
+    return tuple(-x for x in a)
+
+
+def add(a, b, k=1):
+    return tuple(x + k * y for x, y in zip(a, b))
+
+
+def reflect(v, a):
+    h = dot(v, a)
+    assert h % 4 == 0
+    return add(v, a, -h // 4)
+
+
+E8 = eu.system("E8")
+allroots = set(E8.by_root)
+highest = max(E8.positive, key=lambda r: sum(E8.by_root[r]))
+marks = (1,) + E8.by_root[highest]
+basis = (neg(highest),) + E8.simple
+start = (0,) * 7 + (4,)
+orbit = [start]
+index = {start: 0}
+for v in orbit:
+    for a in E8.simple:
+        n = reflect(v, a)
+        if n not in index:
+            index[n] = len(orbit)
+            orbit.append(n)
+assert len(orbit) == 2160
+labels = [[dot(v, a) // 4 for a in basis] for v in orbit]
+# Dual vectors solve <dual_i, simple_j>=delta_ij in doubled coordinates.
+dual = [eu.solve(E8.simple, [int(i == j) for j in range(8)]) for i in range(8)]
+vertex_values = [
+    (F(0),) + tuple(dot(u, v) / m for u, m in zip(dual, marks[1:])) for v in orbit
+]
+
+
+def compatible(idx, missing):
+    vals = [vertex_values[idx][j] for j in missing]
+    lo, hi = min(vals), max(vals)
+    return lo.denominator == 1 if lo == hi else lo.numerator // lo.denominator + 1 < hi
+
+
+def components(J, lab):
+    edges = {i: {j for j in J if j != i and dot(basis[i], basis[j])} for i in J}
+    todo = set(J)
+    res = []
+
+    def tree(i, prev):
+        return (lab[i], tuple(sorted(tree(j, i) for j in edges[i] if j != prev)))
+
+    while todo:
+        pending = [todo.pop()]
+        group = []
+        while pending:
+            i = pending.pop()
+            group.append(i)
+            for j in edges[i] & todo:
+                todo.remove(j)
+                pending.append(j)
+        res.append(min(tree(i, -1) for i in group))
+    return tuple(sorted(res))
+
+
+@cache
+def positive(J):
+    todo = [basis[i] for i in J]
+    seen = set(todo)
+    for r in todo:
+        for j in J:
+            t = add(r, basis[j])
+            if t in allroots and t not in seen:
+                seen.add(t)
+                todo.append(t)
+    return tuple(todo)
+
+
+@cache
+def in_root_span(nodes, labels_on_nodes):
+    gram = [[dot(basis[i], basis[j]) for j in nodes] for i in nodes]
+    coeff = eu.solve(gram, [4 * b for b in labels_on_nodes])
+    return dot(coeff, labels_on_nodes) == 4
+
+
+def catalog():
+    feasible = retained = 0
+    diagrams = {}
+    for mask in range(511):
+        nodes = tuple(i for i in range(9) if mask >> i & 1)
+        missing = set(range(9)).difference(nodes)
+        for i, v in enumerate(orbit):
+            label = tuple(labels[i][j] for j in nodes)
+            if min(label, default=0) < 0 or not compatible(i, missing):
+                continue
+            feasible += 1
+            if not in_root_span(nodes, label):
+                continue
+            retained += 1
+            diagrams.setdefault(components(nodes, labels[i]), (nodes, v))
+    assert (feasible, retained, len(diagrams)) == (35711, 1439, 126)
+    return list(diagrams.values())
+
+
+def prim(p):
+    g = reduce(gcd, p) or 1
+    return tuple(x // g for x in p)
+
+
+def enumerate_faces(vertices, raw_planes, initial=None):
+    n = len(vertices) - 1
+    faces = (
+        initial
+        if initial is not None
+        else {
+            frozenset(k): len(k) - 1
+            for j in range(1, n + 2)
+            for k in combinations(range(n + 1), j)
+        }
+    )
+    planes = set()
+    vertices = list(vertices)
+    index = {p: i for i, p in enumerate(vertices)}
+    for p in raw_planes:
+        h = prim(p)
+        if not any(h):
+            continue
+        if next(x for x in h if x) < 0:
+            h = tuple(-x for x in h)
+        vals = [dot(h, v) for v in vertices]
+        if min(vals) < 0 < max(vals):
+            planes.add(h)
+    # near-boundary cuts first
+    for h in sorted(planes):
+        sides = [dot(h, v) for v in vertices]
+        plus = {i for i, v in enumerate(sides) if v > 0}
+        minus = {i for i, v in enumerate(sides) if v < 0}
+        new = {}
+        cross = defaultdict(dict)
+        for f, k in faces.items():
+            if k != 1:
+                continue
+            i, j = f
+            a, b = sides[i], sides[j]
+            if a * b >= 0:
+                continue
+            p = prim(
+                [abs(b) * x + abs(a) * y for x, y in zip(vertices[i], vertices[j])]
+            )
+            if p not in index:
+                index[p] = len(vertices)
+                vertices.append(p)
+            cross[i][j] = cross[j][i] = index[p]
+        for f, k in faces.items():
+            fp = f & plus
+            fm = f & minus
+            if fp and fm:
+                cut = frozenset(
+                    (f - fp - fm)
+                    | {v for i in fp for j, v in cross[i].items() if j in fm}
+                )
+                new[cut] = k - 1
+                new[cut | fp] = new[cut | fm] = k
+            else:
+                new[f] = k
+        faces = new
+
+    assert sum((-1) ** k for k in faces.values()) == 1
+    for f, k in faces.items():
+        yield k, prim([sum(row) for row in zip(*(vertices[i] for i in sorted(f)))])
+
+
+def rs_vec(s, v):
+    k = dot(s, v)
+    assert k % 4 == 0
+    return [a - k // 4 * b for a, b in zip(v, s)]
+
+
+def steps(p, simples):
+    D = p[-1]
+    v = [4 * x for x in p[:-1]]
+    while (s := next((a for a in simples if dot(a, v) < 0), None)) is not None:
+        v = rs_vec(s, v)
+    initial = v
+    word = []
+    while (s := next((a for a in simples if dot(a, v) > 0), None)) is not None:
+        k = dot(s, v)
+        g = gcd(k, 8 * D)
+        word.append((simples.index(s), k // g, 8 * D // g))
+        v = rs_vec(s, v)
+    if any(a != -b for a, b in zip(v, initial)):
+        return None
+    return word
+
+
+def dunit(xs, D):
+    t = sorted(abs(x) for x in xs)
+    if len(t) % 2 and t[0]:
+        return False
+    if t[-1] >= D or any(a + b == D for a, b in combinations(t, 2)):
+        return False
+    hi = [x for x in t if 2 * x > D]
+    lo = [x for x in t if 2 * x <= D]
+    return (not hi or sum(x > D - hi[0] for x in lo) % 2 == 0) and all(
+        sum(D - b < x < D - a for x in lo) % 2 for a, b in zip(hi, hi[1:])
+    )
+
+
+@cache
+def move_to_d(v):
+    if v == start:
+        return ()
+    # start is E8-dominant
+    r = next(r for r in E8.simple if dot(v, r) < 0)
+    return (r,) + move_to_d(reflect(v, r))
+
+
+def transport(r, word):
+    for a in word:
+        r = reflect(r, a)
+    return r
+
+
+def data(mark):
+    nodes, v = mark
+    word = move_to_d(v)
+    return (
+        [transport(basis[j], word) for j in nodes],
+        [transport(r, word) for r in positive(nodes)],
+    )
+
+
+def blocks(rs):
+    adjacent = [[] for _ in range(7)]
+    for r in rs:
+        if r[-1]:
+            continue
+        i, j = [i for i, x in enumerate(r) if x]
+        s = -(r[i] * r[j] // 4)
+        adjacent[i].append((j, s))
+        adjacent[j].append((i, s))
+    seen = set()
+    out = []
+    for i in range(7):
+        if i in seen:
+            continue
+        signs = {i: 1}
+        order = [i]
+        typ = "A"
+        for j in order:
+            for k, s in adjacent[j]:
+                val = signs[j] * s
+                if k in signs:
+                    if signs[k] != val:
+                        typ = "D"
+                else:
+                    signs[k] = val
+                    order.append(k)
+        seen.update(order)
+        if len(order) > 1:
+            out.append((typ, sorted(signs.items())))
+    return out
+
+
+def charts(block):
+    choices = []
+    for typ, items in block:
+        m = len(items)
+        if typ == "A":
+            cols = []
+            for (i, a), (j, b) in zip(items[: m // 2], items[::-1]):
+                v = [0] * 7
+                v[i] = a
+                v[j] = -b
+                cols.append(v)
+            choices.append([(cols, 2)])
+        else:
+            cc = []
+            for s in [1] if m % 2 else [1, -1]:
+                cols = []
+                for i, _ in items[: m - m % 2]:
+                    v = [0] * 7
+                    v[i] = 1
+                    cols.append(v)
+                cols[-1][items[m - 1][0]] = s if m % 2 == 0 else 0
+                cc.append((cols, 1))
+            choices.append(cc)
+    yield from product(*choices)
+
+
+def prod_simplex(ch):
+    ns = [len(cols) for cols, b in ch]
+    V = list(product(*(range(n + 1) for n in ns)))
+    faces = {}
+    for f in product(
+        *[
+            [c for j in range(n + 1) for c in combinations(range(n + 1), j + 1)]
+            for n in ns
+        ]
+    ):
+        face = frozenset(
+            i for i, t in enumerate(V) if all(j in s for j, s in zip(t, f))
+        )
+        faces[face] = sum(len(s) - 1 for s in f)
+    den = lcm(*(b for _, b in ch))
+    vs = [
+        prim(
+            [
+                w
+                for k, (cols, b) in zip(t, ch)
+                for w in [den // b] * k + [0] * (len(cols) - k)
+            ]
+            + [den]
+        )
+        for t in V
+    ]
+    return vs, faces
+
+
+def quartets(rs):
+    g1 = [r for r in rs if r[-1] == 1]
+    g2 = [r for r in rs if r[-1] == 2]
+    roots = set(rs)
+    out = []
+    for g in g2:
+        k = tuple(a - b for a, b in zip(start, g))
+        if k not in roots or k < g:
+            continue
+        for a in g1:
+            b = tuple(j - i for j, i in zip(g, a))
+            if b not in roots or b < a:
+                continue
+            for c in g1:
+                e = tuple(j - i for j, i in zip(k, c))
+                if (
+                    e in roots
+                    and e >= c
+                    and all(not dot(r, s) for r in (a, b) for s in (c, e))
+                ):
+                    out.append((a, b, c, e))
+    return out
+
+
+def reflection_psd(w, ss):
+    m = np.eye(8, dtype=object)
+    for i, a, b in w:
+        r = np.array(ss[i], dtype=object)
+        m = 4 * (a + b) * m - a * np.outer(r, r @ m)
+        g = reduce(gcd, m.flat, 0) or 1
+        m //= g
+    assert np.array_equal(m, m.T)
+    return min((-fmpz_mat(m.tolist())).charpoly().coeffs()) >= 0
+
+
+def opposition(ss, rs):
+    # Pullback of -w0 on the simple roots, by moving a strict dominant vector to antidominance.
+    wt = tuple(map(sum, zip(*rs)))
+    W = []
+    while (r := next((r for r in ss if dot(r, wt) > 0), None)) is not None:
+        W.append(r)
+        wt = reflect(wt, r)
+    return [
+        tuple(x + y for x, y in zip(s, transport(s, W)))
+        for s in ss
+        if any(x + y for x, y in zip(s, transport(s, W)))
+    ]
+
+
+def chart_planes(ss, rs, cols, vs, initial, planes):
+    diffs = opposition(ss, rs)
+    if not diffs:
+        return planes
+    # Only the signs of root evaluations at zero matter for chamber transport.
+    chamber_planes = [tuple(dot(r, c) for c in cols) + (2 * r[-1],) for r in rs]
+    extra = set()
+    for _, p in enumerate_faces(vs, chamber_planes, initial=initial):
+        D = p[-1]
+        v = tuple(4 * sum(a * c[j] for a, c in zip(p, cols)) for j in range(7)) + (
+            8 * D,
+        )
+        W = []
+        while (r := next((s for s in ss if dot(s, v) < 0), None)) is not None:
+            W.append(r)
+            v = reflect(v, r)
+        for h in diffs:
+            r = transport(h, reversed(W))
+            extra.add(tuple(dot(r, c) for c in cols) + (2 * r[-1],))
+    return list(extra) + planes
+
+
+def minus(v):
+    return tuple(-x for x in v)
+
+
+def half(active, items, sign, t, D):
+    # columns in the three-dimensional sum-zero coordinate model.
+    w = [t[i] * sign[i] for i in items]
+    assert sum(w) == 0
+    short = []
+    long = []
+    for k, i in enumerate(items):
+        r = [0] * 8
+        r[-1] = 2
+        r[i] = 2 * sign[i]
+        if tuple(r) in active:
+            short.append(k)
+    for k, l in combinations(range(3), 2):
+        r = [0] * 8
+        r[items[k]] = 2 * sign[items[k]]
+        r[items[l]] = -2 * sign[items[l]]
+        if tuple(r) in active:
+            long.append((k, l))
+    n = len(short) + len(long)
+    if n == 0:
+        return not any(w)
+    if n == 1 and short:
+        k = short[0]
+        return len(set(x for i, x in enumerate(w) if i != k)) == 1 and abs(w[k]) < D
+    if n == 1 and long:
+        k, l = long[0]
+        return w[3 - k - l] == 0 and abs(w[k] - w[l]) < D
+    if n == 2:
+        assert len(short) == len(long) == 1 and short[0] not in long[0]
+        i, j = long[0]
+        return abs(w[short[0]]) < D and abs(w[i] - w[j]) < D
+    if n == 3:
+        assert len(long) == 3
+        return 0 in w and max(w) - min(w) < D
+    assert n == 6
+    a, b, c = sorted(map(abs, w))
+    assert a + b == c
+    return a + 2 * b < D or (c < D and D < 2 * a + b)
+
+
+def group_test(rs, qu, t, D):
+    active = set(rs) | set(map(minus, rs))
+    a, b, c, e = qu
+    z = next(i for i in range(7) if a[i] + b[i])
+    assert t[z] == 0
+    groups = [[i for i in range(7) if i != z and a[i] * c[i] == s] for s in (1, -1)]
+    assert all(len(l) == 3 for l in groups)
+    return all(half(active, part, a, t, D) for part in groups)
+
+
+def quadratic_psd(word, evaluations, permutations):
+    # Pull back the root-line form, clearing only positive scalars.
+    matrix = evaluations.astype(object)
+    for i, numerator, denominator in word:
+        matrix = denominator * matrix + numerator * matrix[permutations[i]]
+        content = reduce(gcd, matrix.flat, 0) or 1
+        matrix //= content
+    gram = fmpz_mat((evaluations.T @ matrix).tolist())
+    assert gram == gram.transpose()
+    return min((-gram).charpoly().coeffs()) >= 0
+
+
+def chart_points(simple, roots, block):
+    for chart in charts(block):
+        vertices, initial = prod_simplex(chart)
+        columns = [col for cols, bound in chart for col in cols]
+        planes = [
+            tuple(dot(root, col) for col in columns) + (2 * root[-1] - 2 * level,)
+            for root in roots
+            for level in (-1, 0, 1)
+        ]
+        planes = chart_planes(simple, roots, columns, vertices, initial, planes)
+        for _, point in enumerate_faces(vertices, planes, initial=initial):
+            den = point[-1]
+            t = [sum(a * c[j] for a, c in zip(point, columns)) for j in range(7)]
+            for (kind, items), (cols, bound) in zip(block, chart):
+                values = [t[i] for i, sign in items]
+                if kind == "D":
+                    last = items[-1][0]
+                    if cols[-1][last] < 0 and t[last] == 0:
+                        break  # Both sign charts have this boundary.
+                    if not dunit(values, den):
+                        break
+                elif 2 * max(map(abs, values)) >= den:
+                    break
+            else:
+                yield t, den
+
+
+def classify(mark):
+    simple, roots = data(mark)
+    block = blocks(roots)
+    candidates = quartets(roots)
+    index = {r: i for i, r in enumerate(roots)}
+    permutations = []
+    for s in simple:
+        reflected = [reflect(r, s) for r in roots]
+        permutations.append([index[r if r in index else minus(r)] for r in reflected])
+    evaluations = np.array(
+        [
+            [r[i] * r[j] for i, j in combinations_with_replacement(range(8), 2)]
+            for r in roots
+        ]
+    )
+    for t, den in chart_points(simple, roots, block):
+        witnesses = [q for q in candidates if all(dot(root, t) == 0 for root in q)]
+        word = steps(t + [2 * den, den], simple)
+        if word is None:
+            result = "non-Hermitian"
+        elif not reflection_psd(word, simple):
+            result = "reflection"
+        elif not quadratic_psd(word, evaluations, permutations):
+            result = "quadratic"
+        else:
+            result = "pass"
+        if witnesses:
+            rank_two = {group_test(roots, q, t, den) for q in witnesses}
+            assert rank_two == {result == "pass"}
+        else:
+            assert result != "pass"
+        yield t, den, bool(witnesses), result
+
+
+def real_polytope():
+    # Vertices of the D7 chamber capped by x1+x2 <= 1, without a sign cut at x7.
+    vertices = [(0,) * 7 + (1,), (1,) + (0,) * 6 + (1,)]
+    vertices.extend((1,) * i + (0,) * (7 - i) + (2,) for i in range(2, 6))
+    vertices.extend((1,) * 6 + (sign, 2) for sign in (-1, 1))
+    planes = [
+        r[:7] + (2 * r[-1] - 2 * level,) for r in E8.positive for level in (-1, 0, 1)
+    ]
+    count = sum(
+        1 for dim, p in enumerate_faces(vertices, planes) if p[0] + p[1] < p[-1]
+    )
+    assert count == 17148
+    return count
+
+
+def main():
+    markings = catalog()
+    selected = [int(s) for s in sys.argv[1:]] or range(len(markings))
+    total, real, small = Counter(), Counter(), Counter()
+    for i in selected:
+        local = Counter()
+        is_identity = len(markings[i][0]) == 8 and len(positive(markings[i][0])) == 120
+        for t, den, target, result in classify(markings[i]):
+            local[any(t), target, result] += 1
+            if is_identity:
+                real[target, result] += 1
+                if sum(sorted(map(abs, t))[-2:]) < den:
+                    small[target, result] += 1
+        print("diagram", i, dict(local), flush=True)
+        total.update(local)
+    if sys.argv[1:]:
+        return
+    assert total == {
+        (False, False, "reflection"): 85,
+        (False, True, "pass"): 41,
+        (True, False, "non-Hermitian"): 2534,
+        (True, False, "reflection"): 8320,
+        (True, False, "quadratic"): 702,
+        (True, True, "reflection"): 97,
+        (True, True, "pass"): 498,
+    }
+    assert real == {
+        (False, "reflection"): 1509,
+        (False, "quadratic"): 234,
+        (True, "reflection"): 29,
+        (True, "pass"): 100,
+    }
+    assert small == {
+        (False, "reflection"): 656,
+        (False, "quadratic"): 148,
+        (True, "pass"): 60,
+    }
+    print("Full census", dict(total), "real polytope", real_polytope())
+
+
+if __name__ == "__main__":
+    main()
+# END PAPER 14 SPIN CENSUS
 
 # BEGIN PAPER 14 VERIFIER
 """Exact E8/A7 BM reflection test on the determinant-one reciprocal torus.

@@ -4,9 +4,15 @@ David Leen
 
 December 7, 2026 · Preprint · License: CC BY 4.0
 
+## Summary
+
+For greedy expansions of algebraic seeds in every real algebraic base $\beta>1$, the digit word is eventually periodic or its factor complexity satisfies $p(n)/n\to\infty$. The underlying tail-height theorem shows that an algebraic value at one contracting place of a word with finite lower linear complexity is a common number-field value at all contracting places.
+
+For every archimedean-hyperbolic algebraic $t$ and finite alphabet in $\mathcal O_K$, a finite carry graph decides the exact-overlap dichotomy. Closed carries are integral even when $t$ has denominators. Without an overlap, every aperiodic word of finite lower linear complexity has transcendental sums at all contracting places. An overlap gives an aperiodic word of linear complexity with a common value in $K$. The paper includes eight exact examples and proves that a unit-modulus conjugate can force a nonregular overlap language for a bounded integer alphabet.
+
 ## Lean 4 Verification
 
-Formalized in [`lean/DleenMath/AlgebraicBaseComplexity.lean`](../../lean/DleenMath/AlgebraicBaseComplexity.lean) (Mathlib-only, Lean `v4.33.1`, zero `sorry`, zero custom axioms).
+[`lean/DleenMath/AlgebraicBaseComplexity.lean`](../../lean/DleenMath/AlgebraicBaseComplexity.lean) verifies the rational carry criterion, both rational residue tests, periodicity from finite tails in the absence of overlap, the overlap witness construction, rational-base nonperiodicity, and the complexity bound under polynomial state separation (Mathlib-only, Lean `v4.33.1`, zero `sorry`, zero custom axioms). The number-field coherence theorem, hyperbolic carry graph, and neutral-place nonregularity are proved in the text.
 
 ## Build
 

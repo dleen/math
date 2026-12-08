@@ -9,7 +9,7 @@
         "name": "Leen, David"
       }
     ],
-    "description": "Let $\\beta > 1$ and $x \\in \\mathbb{R}$ be real algebraic numbers, and define the floor $\\beta$-expansion of $x$ by $x_0 = x$, $d_{n+1} = \\lfloor \\beta x_n \\rfloor$, and $x_{n+1} = \\beta x_n - d_{n+1}$ (the greedy $\\beta$-expansion on $[0,1]$). We prove that either the digit word $d = (d_n)_{n \\ge 1}$ is eventually periodic, or its factor complexity satisfies $p_d(n)/n \\to \\infty$. This removes the Pisot and Salem restriction $M(\\beta) = \\beta$ from Adamczewski and Bugeaud's qualitative complexity dichotomy. The proof rests on a three-way tail-height equivalence for words over a finite subset of a number field $K$: if $\\liminf p_a(n)/n < \\infty$ and $\\sum_{j \\ge 0} a_j t^j$ is algebraic over $K$ at a single contracting place $v_0$ ($|t|_{v_0} < 1$), then the tails $X_n = t^{-n}(\\alpha - \\sum_{j<n} a_j t^j)$ satisfy $\\liminf h(X_n)/n = 0$, equivalently $\\alpha \\in K$ agrees with $\\sum_{j \\ge 0} a_j t^j$ at every contracting place of $K$, equivalently $h(X_n) = O(\\log(n+2))$. As a two-line local consequence, every rational seed $x$ with $v_\\ell(x) < v_\\ell(Q)$ at some prime $\\ell \\mid Q$ (in particular $x = 1$) has $p_d(n)/n \\to \\infty$ in every reduced rational base $P/Q > 1$. For arbitrary integer alphabets $\\mathcal{A} \\subset \\mathbb{Z}$ at $t = Q/P$ ($1 \\le Q < P$, $\\gcd(P,Q)=1$), we prove an exact-overlap dichotomy decided by a finite directed graph on $\\{-H,\\dots,H\\}$ with $H = \\lfloor (\\max \\mathcal{A} - \\min \\mathcal{A})/(P-Q) \\rfloor$. Lean 4 (`DleenMath.AlgebraicBaseComplexity`) verifies the finite carry-graph equivalence, both residue criteria, the infinite-word overlap converse, periodicity from finite tails without overlap, rational-base non-periodicity, and the complexity limit (indeed an exponential lower bound) under polynomial state separation; the powered-block decomposition, Subspace Theorem argument, and arithmetic derivation of separation are proved in the text.",
+    "description": "For greedy expansions of algebraic seeds in every real algebraic base $\\beta>1$, we prove that the digit word is eventually periodic or its factor complexity satisfies $p(n)/n\\to\\infty$. For words of finite lower linear complexity over a number field $K$, algebraicity of a power-series value at one contracting place forces a common value in $K$ at all contracting places. The equivalent tail-height conditions are sublinear height along a subsequence and logarithmic height. In reduced rational bases $P/Q>1$, the local inequality $v_\\ell(x)<v_\\ell(Q)$ at some prime $\\ell\\mid Q$ forces the full complexity limit, in particular for $x=1$. For every archimedean-hyperbolic algebraic $t$ and finite alphabet in $\\mathcal O_K$, we prove that a finite carry graph decides the exact-overlap dichotomy. Closed carries are integral even when $t$ has denominators. In the absence of overlap, every aperiodic word of finite lower linear complexity has transcendental values at all contracting places. An overlap gives an aperiodic linear-complexity word with a common value in $K$. The paper includes eight exact examples and proves that a unit-modulus conjugate can force a nonregular overlap language for a bounded integer alphabet. Lean 4 verifies the rational carry-graph equivalence, both rational residue criteria, periodicity from finite tails without overlap, the infinite-word overlap converse, rational-base nonperiodicity, and the complexity bound under polynomial state separation. The number-field carry graph, neutral-place construction, and Subspace Theorem argument are proved in the text.",
     "access_right": "open",
     "license": "cc-by-4.0",
     "keywords": [
@@ -18,7 +18,10 @@
       "Subspace Theorem",
       "transcendence",
       "rational bases",
-      "Lean 4"
+      "Lean 4",
+      "exact overlaps",
+      "hyperbolic algebraic bases",
+      "carry automata"
     ],
     "related_identifiers": [
       {

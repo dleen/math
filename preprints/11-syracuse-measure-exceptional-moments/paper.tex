@@ -2,6 +2,8 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
 \emergencystretch=2.5em
+\raggedbottom
+\hypersetup{hidelinks,pdftitle={Exceptional Cylinders, Multifractal Spectrum, and Clock-Resolved Moments of the 3-Adic Syracuse Law},pdfauthor={David Leen}}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -27,11 +29,18 @@
 \begin{document}
 
 \begin{abstract}
-We investigate the fine local scaling, exceptional sets, multifractal spectrum, lower-tail structure, and clock-resolved second moments of Tao's $3$-adic Syracuse measure $\mu_{1/2}$ and its one-parameter tilted geometric family $\mu_r$ ($0 < r < 1$, gap weights $w_r(e) = (1-r)r^{e-1}$ for $e \ge 1$) on $\Z_3^\times$, extending~\cite{Tao2022,Leen2026P12} with a 19-module Lean~4 formalization (\texttt{SyracuseMeasureBook}, zero \texttt{sorry}, zero custom axioms).
-(1)~\emph{Sharp peak scaling and thick-endpoint loci:} uniformly for $r \in [1/2, 8/15]$ (Lean~4 verified) and downward across the entire range $0 < r \le 8/15$ (proved here by monotonicity), $\max_{x \in \Z_3} \mu_r([x]_m) \asymp (1-r)^m$ (attained up to a constant at $x = -1$); the locus where $\limsup_m \mu_r([x]_m)/(1-r)^m > 0$ is \emph{precisely} the countable dense-in-units semigroup orbit of $-1$, whereas the minimum-lower-local-dimension locus $\{x : \underline{\alpha}_{\mu_r}(x) = -\log_3(1-r)\}$ is a strictly larger dense-in-units $G_\delta$ set of exact Hausdorff dimension $0$.
-(2)~\emph{Multifractal spectrum and pressure corner:} for the fair law $\mu_{1/2}$, $\dimH\{x : \alpha_{\mu_{1/2}}(x) = \alpha\} = q \alpha - \log_3(2^q - 1)$ across the full high-moment range $\alpha \in (\log_3 2, \frac{4}{3}\log_3 2)$ (Lean~4 verified), extending to the pressure-transition corner $\alpha_c = \frac{4}{3}\log_3 2$ ($\dimH E_{\alpha_c} = 2\alpha_c - 1$, where $\tau(q) = \min(q-1, \log_3(2^q-1))$ changes slope), and holding for tilted $\mu_r$ for all $0 < r \le 1/2$, $q > 2$ (and under explicit carry tests for $r \in [1/2, 8/15]$).
-(3)~\emph{Two-sided clock-resolved second-moment brackets:} combining our Lean-verified upper bounds $\E_U[H_m^2] = O(m)$ and $\E_U[f_m^2] = O(m^{3/2})$ (via two-geometric stochastic ordering and Gaussian short-clock overlap decay) with the linear lower bound of~\cite{Leen2026P12} and a six-line conditional-Jensen projection proof establishes the two-sided brackets $m \ll \E_U[f_m^2] \ll m^{3/2}$ and $\sqrt{m} \ll \E_U[H_m^2] \ll m$ (together with the exact $A_d$-shift $L^2$ increment identity).
-(4)~\emph{Lower tails, sharp child floor, and renewal exclusion:} we prove the all-geometric sharp child density floor $b(r) = 3 r^3 / (1 + r^2 + r^4)$ for all $0 < r < 1$ (recovering $2/7$ at $r = 1/2$ and $324/481 = 2268/3367$ at $r = 3/4$), derive the unconditional fair stopping-time negative-moment seed from~\cite{Leen2026P12}, establish exact short-path lower-tail collapse below $\frac{4}{3}(3/4)^m$, the equal-clock shell-breaker ($T \ge 14$), and the depth-invariant failure $\rho(M_{d,\eta}) > 1$ of $1$-step classwise AM--GM, and prove via a kernel-checked mod-$81$ certificate that no slow-periodic unit (mean gap $\le 51/50$) can be a record root for $L_H = 1$.
+For the fair $3$-adic Syracuse law let $E_\alpha$ denote the exact local-dimension level and $F_\alpha$ the set with lower local dimension at most $\alpha$. Put $\ell=\log_3 2$ and $h(s)=s\log s-(s-1)\log(s-1)$. For every $\ell\le\alpha<1$, both sets have Hausdorff dimension $h(\alpha/\ell)/\log 3$. A heavy cylinder has a short-clock ancestor, and a homogeneous geometric tilt attains the bound despite overlaps. The spectrum lies strictly below the pressure tangent $2\alpha-1$ for $4\ell/3<\alpha<1$ and jumps from a left limit of $0.949955527188\ldots$ to $1$ at $\alpha=1$.
+
+For geometric gaps of weights $(1-r)r^{e-1}$, the largest depth-$m$ mass is comparable to $(1-r)^m$ uniformly for $0<r\le0.6548$. A clock split and depth-$14$ integer certificates checked on $9{,}565{,}938$ lifts give this extension and the bound $0\le p(2/3)\le\log(5163/5000)<0.032080$ on the limiting endpoint peak growth rate. Scaling for each $r<2/3$ is equivalent to the open condition $p(2/3)=0$. We determine every maximizing residue through depth $12$ on $[8/15,2/3]$. At the endpoint the depth-$14$ peak is approximately $6.825270$ at $1/8\bmod 3^{14}$.
+
+At $r=2/3$ the law has a finite-entropy Haar density, with refinement information $O(n^{-5/4})$ and cylinder densities converging in $L^1$ at rate $O(n^{-1/8})$. A fixed-point identity excludes a continuous density and absolute Fourier summability. The density transfer operator on continuous Haar-mean-zero functions has spectral radius $e^{p(2/3)}$. Every finite projected chain is nilpotent on its mean-zero subspace. Fine H\"older oscillations expand, and no positive finite-depth Lyapunov witness has factor one.
+
+On $0<r\le8/15$ the positive normalized limsup locus is the countable orbit of $-1$, and the minimum lower dimension is attained on a dense $G_\delta$ of dimension zero. The original Lean~4 suite covers peak scaling and these loci on $[1/2,8/15]$, the open fair high-moment branch, and the stated moment and renewal estimates.
+
+For the clock-resolved second moments we obtain
+$m\ll\E_U[f_m^2]\ll m^{3/2}$ and $\sqrt m\ll\E_U[H_m^2]\ll m$.
+We also determine the sharp child density floor for every geometric
+law and give lower-tail and slow-periodic renewal exclusions.
 \end{abstract}
 
 \maketitle
@@ -55,7 +64,7 @@ Let $\mathcal{O}_{-1}$ be the countable semigroup orbit of $-1$ under the invers
 
 \begin{theorem}[Sharp peak scaling and thick-endpoint dichotomy]\label{thm:peak}
 \begin{enumerate}
-  \item \textbf{Uniform peak scaling (Lean 4 verified on $[1/2, 8/15]$, extended here to $0 < r \le 8/15$):} There exists an absolute constant $C > 0$ such that for all $0 < r \le 8/15$ and every $m \ge 0$,
+  \item \textbf{Uniform peak scaling (Lean 4 verified on $[1/2, 8/15]$, extended in Section~\ref{sec:peaks}):} There exists an absolute constant $C > 0$ such that for all $0 < r \le 1637/2500=0.6548$ and every $m \ge 0$,
   \[
     (1 - r)^m \le M_r(m, -1) \le \max_{x \in \Z_3} M_r(m, x) \le C (1 - r)^m.
   \]
@@ -69,15 +78,16 @@ Let $\mathcal{O}_{-1}$ be the countable semigroup orbit of $-1$ under the invers
 \end{theorem}
 
 \begin{proof}
-For $r \in [1/2, 8/15]$, peak-splitting a word at a maximum of its numerator bound gives a summable majorant $C(19/20)^n (1 + v) r^v$ across all cut depths, establishing~(1) and both parts of~(2) in \texttt{Peak}, \texttt{Endpoint}, \texttt{LocalDimension}, and \texttt{Hausdorff}. For $0 < r < 1/2$, because every compatible word has total clock $t \ge m$, the normalized mass $M_r(m, x)/(1-r)^m = \sum_{t \ge m} N_{m,t}(x) r^{t-m}$ is \emph{nondecreasing} in $r$! Hence $M_r(m, x)/(1-r)^m \le M_{1/2}(m, x)/(1/2)^m \le C$ immediately yields~(1) and forces $M_r(m, x)/(1-r)^m \to 0$ off $\mathcal{O}_{-1}$ (while on $\mathcal{O}_{-1}$ the single all-ones-tail word gives eventual lower bound $r^{\mathrm{clock}(w) - |w|} > 0$). Similarly, monotonicity gives $\mathrm{MinEnd}(r) \subseteq \mathrm{MinEnd}(1/2)$; conversely, every $x \in \mathrm{MinEnd}(1/2)$ admits compatible words of arbitrarily large depths $m$ with relative excess $(t - m)/m \to 0$ along a subsequence (\texttt{endpoint\_low\_excess}), whose single-word contribution gives $M_r(m, x)/(1-r)^m \ge r^{o(m)}$, proving the reverse inclusion $\mathrm{MinEnd}(1/2) \subseteq \mathrm{MinEnd}(r)$ and transferring both dense-$G_\delta$ and $\dimH = 0$ down to all $0 < r < 1/2$!
+For (1) up to $0.6548$ see Section~\ref{sec:peaks}. For $r \in [1/2, 8/15]$, peak-splitting a word at a maximum of its numerator bound gives a summable majorant $C(19/20)^n (1 + v) r^v$ across all cut depths, establishing~(1) and both parts of~(2) in \texttt{Peak}, \texttt{Endpoint}, \texttt{LocalDimension}, and \texttt{Hausdorff}. For $0 < r < 1/2$, because every compatible word has total clock $t \ge m$, the normalized mass $M_r(m, x)/(1-r)^m = \sum_{t \ge m} N_{m,t}(x) r^{t-m}$ is \emph{nondecreasing} in $r$! Hence $M_r(m, x)/(1-r)^m \le M_{1/2}(m, x)/(1/2)^m \le C$ immediately yields~(1) and forces $M_r(m, x)/(1-r)^m \to 0$ off $\mathcal{O}_{-1}$ (while on $\mathcal{O}_{-1}$ the single all-ones-tail word gives eventual lower bound $r^{\mathrm{clock}(w) - |w|} > 0$). Similarly, monotonicity gives $\mathrm{MinEnd}(r) \subseteq \mathrm{MinEnd}(1/2)$; conversely, every $x \in \mathrm{MinEnd}(1/2)$ admits compatible words of arbitrarily large depths $m$ with relative excess $(t - m)/m \to 0$ along a subsequence (\texttt{endpoint\_low\_excess}), whose single-word contribution gives $M_r(m, x)/(1-r)^m \ge r^{o(m)}$, proving the reverse inclusion $\mathrm{MinEnd}(1/2) \subseteq \mathrm{MinEnd}(r)$ and transferring both dense-$G_\delta$ and $\dimH = 0$ down to all $0 < r < 1/2$!
 \end{proof}
 
 \begin{theorem}[Multifractal spectrum and pressure-transition corner]\label{thm:multifractal}
-Write $\alpha_{\mu}(x) := \lim_{m \to \infty} (-\log_3 \mu([x]_m))/m$ when the limit exists, and set $\alpha_c := \frac{4}{3}\log_3 2$.
+Let $\alpha_\mu$ denote the local dimension when it exists. Set $\alpha_c=\frac43\log_3 2$.
 \begin{enumerate}
-  \item \textbf{Fair multifractal spectrum (Lean 4 verified on $(\log_3 2, \alpha_c)$):} For every $q > 2$, letting $\alpha(q) := \frac{q 2^q}{2^q - 1}\log_3 2 \in (\log_3 2, \alpha_c)$, the exact local-dimension level set $E_\alpha := \{x \in U : \alpha_{\mu_{1/2}}(x) = \alpha\}$ satisfies
+  \item \textbf{Fair multifractal spectrum (Lean 4 verified on $(\log_3 2, \alpha_c)$):} For every $q > 2$, the exact local-dimension level set $E_\alpha := \{x \in U : \alpha_{\mu_{1/2}}(x) = \alpha\}$ satisfies
   \[
-    \dimH(E_{\alpha(q)}) = q \alpha(q) - \log_3(2^q - 1).
+    \alpha(q)=\tau'(q)=\frac{\log_3 2}{1-2^{-q}},\qquad
+    \dimH E_{\alpha(q)}=q\alpha(q)-\log_3(2^q-1).
   \]
   \item \textbf{Upper corner $\alpha_c = \frac{4}{3}\log_3 2$:} Using cylinder domination at $q = 2$ and upper-deviation comparison at $t > 2$, the fair pressure function exhibits a genuine phase-transition corner at $q = 2$,
   \[
@@ -87,10 +97,340 @@ Write $\alpha_{\mu}(x) := \lim_{m \to \infty} (-\log_3 \mu([x]_m))/m$ when the l
       \log_3(2^q - 1) & (q > 2),
     \end{cases}
   \]
-  and at the corner $\alpha_c = \frac{4}{3}\log_3 2$ we have $\dimH(E_{\alpha_c}) = 2 \alpha_c - 1$. (Determining whether intermediate levels $\alpha \in (\alpha_c, 1)$ attain the linear Legendre upper bound $2\alpha - 1$ remains open.)
+  and at the corner $\alpha_c = \frac{4}{3}\log_3 2$ we have $\dimH(E_{\alpha_c}) = 2 \alpha_c - 1$. Theorem~\ref{thm:exact} resolves the intermediate-level question.
   \item \textbf{Tilted spectrum:} Under the two strict carry inequalities of \texttt{SyracuseMeasureBook/\allowbreak Multifractal.lean} (which hold automatically for every $0 < r \le 1/2$ and every $q > 2$, and for $r \in [1/2, 8/15]$ at $q = 3$), the exact tilted spectrum formula $\dimH\{x : \alpha_{\mu_r}(x) = \alpha\} = q \alpha - \tau_r(q)$ holds for $\mu_r$.
 \end{enumerate}
 \end{theorem}
+
+\section{The exact fair spectrum below one}\label{sec:spectrum}
+
+Write $M(m,x)=M_{1/2}(m,x)$, $d_m(x)=-m^{-1}\log_3 M(m,x)$,
+$\ell=\log_3 2$ and $L=1/\ell$. All dimensions use the ternary metric.
+Let $F_\alpha=\{x\in U:\liminf_m d_m(x)\le\alpha\}$ and
+$E_\alpha=\{x\in U:d_m(x)\to\alpha\}$. Use natural logarithms in
+$h(s)=s\log s-(s-1)\log(s-1)$ and set $h(1)=0$.
+
+\begin{theorem}\label{thm:exact}
+For $\ell\le\alpha<1$,
+\[
+ \dimH E_\alpha=\dimH F_\alpha=D(\alpha):=\frac{h(\alpha/\ell)}{\log 3}.
+\]
+The linear pressure bound is strict on $(\alpha_c,1)$. At $1$ there is a jump:
+\[
+ \lim_{\alpha\uparrow1}D(\alpha)=h(L)/\log3\simeq0.9499555272
+ \quad<\quad \dimH E_1=1 .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{The pressure bound.}
+For $K_m=2\cdot3^{m-1}$ unit cylinders,
+$\sum_C M(C)^2=K_m^{-1}\E_U[f_m^2]$. By Theorem~\ref{thm:second-moment},
+at most $O(m^{3/2}3^{(2b-1)m})$ cylinders have mass at least $3^{-bm}$.
+If $b>\alpha$, these cylinders cover $F_\alpha$ infinitely often.
+Summing their $d$-dimensional costs over $m\ge m_0$ gives a vanishing tail
+for $d>2b-1$. Letting $b\downarrow\alpha$ gives the tangent upper bound.
+
+\emph{A short-clock ancestor.}
+For a word of length $m$, put $t_i=e_1+\cdots+e_i$, $t=t_m$,
+$t_0=0$, and $B=\sum_{i=1}^m3^{i-1}2^{t-t_i}$. The word reaches the
+cylinder of $x$ exactly when $B\equiv 2^t x\bmod 3^m$. At fixed $m,t$,
+$B$ determines the word. Indeed $B-3^{m-1}=2^{e_m}B'$ for $m\ge2$,
+where the preceding numerator $B'$ is odd. The $2$-adic valuation of $B-3^{m-1}$
+recovers $e_m$ and recursion leaves $e_1$ determined by $t$. Thus a
+numerator bound $B\le H$ allows at most $1+H/3^m$ words at a fixed clock
+in any one cylinder.
+
+Cut at a maximum $j$ of $3^i2^{-t_i}$ for $0\le i\le m$. In the
+prefix the terminal height is maximal, so each term of its numerator
+is at most $3^{j-1}$. At fixed $j,t_j$ there are at most $1+j$
+compatible prefixes. Each fixes one residue for the suffix by the affine
+coding map of the prefix. In that suffix of length $n=m-j$ and clock
+$u=t-t_j$ the initial height is maximal, so $2^u\ge3^n$ and its numerator
+is at most $n2^u/3$. At fixed $u$ the total compatible fair suffix mass
+is bounded by
+\[
+ 2^{-u}(1+n2^u/3^n)\le(1+n)3^{-n}.
+\]
+The empty word has mass one. The total mass of words of clock $>10m$ is
+at most $\eta^m$ with $\eta=3/(3/2)^{10}<1/3$, since
+$\E[(3/2)^{e_1}]=3$. Summing first over the clocks $t_j,u\le10m$ and
+then over $j$ proves, uniformly in $x$,
+\[
+ M(m,x)\le \eta^m+O((m+1)^5)\max_{j,w}2^{-t(w)}3^{-(m-j)} .
+\]
+Here $w$ ranges over compatible terminal-peak prefixes of length $j$.
+A cylinder of mass at least $3^{-bm}$, $b<1$, therefore has a prefix with
+$\ell t(w)\le j-(1-b)m+O(\log(m+1))$. In particular $j$ grows at
+least linearly with $m$, and $j\le m$ gives $\ell t(w)/j\le b+o(1)$.
+
+For $\alpha<b<1$ and $s>b/\ell$, every $x\in F_\alpha$ has such
+ancestors with $t(w)\le sj$ at arbitrarily large depths $j$. There
+are $\binom{\lfloor sj\rfloor}{j}$ positive words of length $j$ and
+clock at most $sj$, each specifying one cylinder. Stirling's formula
+gives rate $h(s)$ per gap. The limsup cover consequently has vanishing
+$d$-cost for $d>h(s)/\log3$. Taking $s\downarrow b/\ell$ and then
+$b\downarrow\alpha$ gives $\dimH F_\alpha\le D(\alpha)$.
+
+\emph{Homogeneous tilting and collisions.}
+Fix $1<s<L$ and $z=1-1/s$. Let $\nu_s$ be the projection of independent
+gaps of law $(1-z)z^{e-1}$. Their mean is $s$. The strong law and the
+single fair word of mass $2^{-t_m}$ imply $\limsup d_m(x)\le\ell s$
+for $\nu_s$-almost every $x$. To control possible collisions, restrict
+the symbolic product to
+\[
+ G_{\varepsilon,K}=\{|t_i-si|\le\varepsilon i+K\text{ for all }i\ge1\}.
+\]
+For fixed $\varepsilon>0$ these events exhaust a full-measure set as
+$K\to\infty$. On this event $t_m-t_i\le s(m-i)+2\varepsilon m+2K$ and
+\[
+ \frac B{3^m}\le \frac{2^{2\varepsilon m+2K}}3
+              \sum_{k=0}^{m-1}(2^s/3)^k\le C_{s,K}2^{2\varepsilon m}.
+\]
+There are $O_{s,\varepsilon,K}(m+1)$ possible clocks. At each, the
+numerator count bounds the multiplicity in a specified cylinder by
+$1+C_{s,K}2^{2\varepsilon m}$. Each tilted word has mass
+$(1-z)^mz^{t_m-m}\le z^{-K}\exp[-mh(s)+\varepsilon m|\log z|]$.
+Thus for any $d<h(s)/\log3$, choosing $\varepsilon$ small gives a
+uniform bound $O_{s,\varepsilon,K,d}(3^{-dm})$ for the restricted
+projection of each cylinder. Ternary balls are cylinders. Mass
+distribution and exhaustion by $K$ imply that $\nu_s$ charges no set of
+dimension less than $h(s)/\log3$.
+
+For rational $b<\ell s$, $F_b$ is empty below $\ell$ by fair peak scaling,
+and otherwise has dimension at most $D(b)<D(\ell s)$ since $h$ is
+strictly increasing. Removing these countably many null sets gives
+$\liminf d_m(x)\ge\ell s$ almost surely. Hence $\nu_s(E_{\ell s})=1$,
+which proves the matching lower bound for $E_{\ell s}\subset F_{\ell s}$.
+At $s=1$ the all-ones fixed point $-1$ realizes $\ell$.
+
+Finally $D'(\alpha)=\log_2(s/(s-1))$ for $s=\alpha/\ell$, with strict
+negative second derivative. At $s=4/3$ the slope is $2$ and
+$D(\alpha_c)=2\alpha_c-1$. Strict concavity answers the linear-chord
+question negatively. At $\alpha=1$, absolute continuity of the fair law
+\cite{Leen2026P12} and ternary martingale differentiation give finite
+positive density at $\mu_{1/2}$-almost every point, hence local dimension
+one there. This set has positive Haar measure and dimension one.
+The jump violates concavity of the spectrum on $[\ell,1]$. Chords
+joining a fixed spectrum point below $1$ to $(1,1)$ tend to $1$,
+while the spectrum tends to $h(L)/\log3<1$.
+\end{proof}
+
+\section{Peak scaling through \texorpdfstring{$0.6548$}{0.6548}}\label{sec:peaks}
+
+Put $A_m(r,x)=M_r(m,x)/(1-r)^m$ and $P_m(r)=\max_x A_m(r,x)$.
+The all-ones word shows $A_m(r,-1)\ge1$. The normalized clock series
+has nonnegative coefficients, so it suffices to bound $P_m$ at the
+largest $r$ of an interval.
+
+\subsection{A clock split and an integer majorant}
+Let $I_n(r,x)$ retain in $A_n(r,x)$ only words whose initial height
+is maximal. In a terminal-peak prefix of length $j$ and excess
+$v=t_j-j$, a term $k$ places from the end contributes at most
+$\frac13\min\{1,2^v(2/3)^k\}$ to $B/3^j$. Summing the geometric
+tail after $k=\lceil v\log 2/\log(3/2)\rceil$ gives $B/3^j=O(1+v)$.
+Thus at most $O(1+v)$ such prefixes per clock reach a given cylinder.
+Each specifies one suffix residue. The peak cut gives
+\begin{equation}\label{eq:peaksum}
+ P_m(r)\ll\sum_{v\ge0}(1+v)r^v\sum_{n=0}^m\sup_x I_n(r,x).
+\end{equation}
+
+\begin{lemma}[Depth-$12$ integer certificate]\label{lem:lift}
+For $z=67/100$ there is a positive integer profile $H$ on units modulo
+$3^{12}$, zero on nonunits, such that $T_z H\le(523/500)H$ on all
+$2\cdot3^{12}=1{,}062{,}882$ unit lifts modulo $3^{13}$, where
+\[
+ (T_zg)(x)=\sum_{\substack{e\ge1\\2^ex\equiv1\ (3)}}
+                   z^{e-1}g((2^ex-1)/3).
+\]
+\end{lemma}
+\begin{proof}
+Along the doubling cycle modulo $3^{13}$ the function $u=T_z H$
+satisfies $u(x)=zu(2x)+c(x)$, where $c(x)=H((2x-1)/3)$ for
+$x\equiv2\bmod3$ and is zero otherwise. Start with
+$\lceil100\max H/33\rceil$ at $1$ and traverse the cycle backwards
+twice. The update $U(x)=c(x)+\lceil67U(2x)/100\rceil$ preserves
+upper bounds since $\|u\|_\infty\le100\max H/33$. On the second
+pass keep the maximum $H'(y)$ over the three lifts of each unit $y$.
+Starting with $10^{14}$ on the units, iterate $H\gets H'$ until
+$500H'\le523H$ coordinatewise. The first success is iteration $140$. The integer replay in the
+source checks this inequality, so the preceding profile is a witness.
+An independent check of a search-generated integer profile with
+$2^{-24}$ rounding units gives the upper ratio
+$1157340789621346714233/1107147939839148556288<523/500$.
+\end{proof}
+
+Since $A_1(z,\cdot)$ vanishes on nonunits, $A_1(z,\cdot)\ll H$.
+Peeling off one gap gives $A_{n+1}=T_z A_n$ at this parameter.
+Positivity gives $P_n(z)\ll(523/500)^n$. Take $R=13/20$ and split
+the initial-peak suffix clock $t$ at $5n/2$. For $t\le5n/2$ the
+fixed-clock count is at most $1+n2^t/3^n\le(n+1)2^t/3^n$ because
+$2^t\ge3^n$. Multiplying by $R^{t-n}$ and summing gives
+$O((n+1)^2)[(2/3)(2R)^{3/2}]^n$. For $t>5n/2$ the mass is bounded
+by $(R/z)^{3n/2}P_n(z)$. Both bases are strictly less than one, since
+\[
+ (4/9)(13/10)^3<1,\qquad (523/500)^2(65/67)^3<1 .
+\]
+Equation~\eqref{eq:peaksum} proves the bound through $13/20$.
+A smaller certificate uses $P_8(2/3)<5$ (the cyclic recurrence below
+gives an upper bound $4.598$). Splitting at length-eight prefixes gives
+$P_n(2/3)\ll5^{n/8}$. At $R=3/5$ the clock split $t=3n$ has bases
+$(2/3)(6/5)^2$ and $5^{1/8}(9/10)^2$, both less than one.
+
+\begin{lemma}[Depth-$14$ integer certificates]\label{lem:lift14}
+For each pair $(z,\lambda)=(2/3,5163/5000)$ and
+$(17/25,13227/12500)$ there is an integer profile $H$, positive on
+units modulo $3^{14}$ and zero on nonunits, with $T_zH\le\lambda H$.
+Each certificate is checked on all $2\cdot3^{14}=9{,}565{,}938$ unit
+lifts modulo $3^{15}$.
+\end{lemma}
+\begin{proof}
+Write $z=a/b$, $N=3^{14}$ and $q=3N$. Let $x_0=1$ and
+$x_i=(x_{i-1}+q(x_{i-1}\bmod2))/2$, the reverse doubling cycle
+modulo $q$. Write $J=2N$. Its first return to $1$ is at $J$.
+For any profile $H$ define $c_H(x)=H(((2x-1)/3)\bmod N)$ on
+$x\equiv2\bmod3$ and zero elsewhere. Start with
+$V=\lceil b\max H/(b-a)\rceil$ and at each visited lift replace $V$ by
+\[
+ V\ \longleftarrow\ c_H(x_i)+\lceil aV/b\rceil .
+\]
+The starting value bounds $T_zH$ at every lift by the geometric
+series, and the cyclic recurrence preserves this bound at each step.
+
+To specify the two profiles, start with $H=2^{45}$ on the units and
+zero elsewhere. In each round visit $x_{J-319},\ldots,x_J$ with the
+update above, then visit $x_1,\ldots,x_J$ and record the maximum $V$
+over the three lifts of each unit. These maxima give the next
+profile, with all entries halved and rounded down if their maximum
+exceeds $2^{49}$. Take the profiles after $550$ rounds at $2/3$ and
+$380$ at $17/25$.
+
+The independent check starts anew at $x_0$ with the geometric-series
+upper bound, advances $512$ steps, and compares the next $J$ values
+with the corresponding $\lambda H(x_i\bmod N)$ by integer
+cross-multiplication. It checks positivity on units, zero values on
+nonunits, and the first return at $J$. All comparisons pass for
+both profiles. The first-return check ensures coverage of every lift,
+and $T_zH$ depends only on the residue modulo $q$.
+\end{proof}
+
+As for the depth-$12$ certificate, Lemma~\ref{lem:lift14} gives
+$P_n(z)\ll\lambda^n$. Apply the same clock split at $5n/2$ with
+$R=1637/2500$ and $z=17/25$. The squares of the two exponential
+bases are
+\[
+ \frac49(2R)^3=\frac{4386781853}{4394531250}<1,\qquad
+ \left(\frac{13227}{12500}\right)^2(R/z)^3
+ =\frac{767482966135509237}{767656250000000000}<1.
+\]
+Thus the initial-peak sum in~\eqref{eq:peaksum} is bounded at $R$,
+and monotonicity extends the bound to all $0<r\le R$. This proves
+Theorem~\ref{thm:peak}(1).
+
+\subsection{Reduction to one endpoint growth rate}
+\begin{proposition}\label{prop:pzero}
+Write $p(r)=\lim_m m^{-1}\log P_m(r)$. Uniform-in-depth peak scaling
+for each $0<r<2/3$ is equivalent to $p(2/3)=0$.
+\end{proposition}
+\begin{proof}
+Conditioning on a symbolic prefix gives $P_{m+n}\le P_mP_n$.
+Fekete's lemma gives the limit, with $0\le p(r)\le-\log(1-r)$.
+H\"older's inequality for the nonnegative clock series and then the
+maximum over cylinders make $m^{-1}\log P_m(e^u)$ convex in $u<0$.
+Its finite limit is convex and continuous. If $p(s)=0$ and $0<r<s$,
+initial-peak words have $t\ge Ln$. Thus
+$\sup_x I_n(r,x)\le(r/s)^{(L-1)n}P_n(s)$ is summable.
+Apply~\eqref{eq:peaksum} with $s=2/3$. Conversely, boundedness in $m$
+for each $r<2/3$ gives $p(r)=0$ there, hence $p(2/3)=0$ by continuity.
+\end{proof}
+The cylinder average gives $p(r)\ge-\log(3(1-r))$, excluding scaling
+above $2/3$. At $2/3$ itself, $A_m=3^mM_{2/3}$ is the full-Haar
+density martingale, so bounded peaks there are equivalent to an
+essentially bounded Haar density. Lemma~\ref{lem:lift14} gives the
+endpoint growth cap
+\[
+ 0\le p(2/3)\le\log(5163/5000)<0.032080.
+\]
+For the last inequality, put $v=163/10163$. Then
+$\log(5163/5000)\le 2(v+v^3/3+v^5/(5(1-v^2)))<0.032080$.
+The equality $p(2/3)=0$ is the sharp remaining scalar condition for
+the subcritical range. Boundedness of the endpoint peaks also
+remains open.
+
+\subsection{Exact finite-depth maximizing residues}
+\begin{theorem}\label{thm:phase}
+On $[8/15,2/3]$ the unique maximizing residue at depths $1,2$ is
+$-1$. At each depth $3\le m\le12$ it changes once, from $-1$ to $x_m$
+in Table~\ref{tab:phase}. Both residues and only those two maximize at
+the crossover. Here $x_3=-1/4$ and $x_m=1/8$ for $4\le m\le12$,
+as residues modulo $3^m$.
+\end{theorem}
+
+\begin{table}[htbp]\centering
+\caption{Second maximizers and algebraic crossovers. The integer $k$
+isolates the crossover in $(k/10^8,(k+1)/10^8)$.}\label{tab:phase}
+\begin{tabular}{rrrr}\toprule
+$m$ & $x_m\bmod 3^m$ & $k$ & Approximate crossover\\\midrule
+3 & 20 & 65219145 & $0.6521914503$\\
+4 & 71 & 63534000 & $0.6353400034$\\
+5 & 152 & 62862500 & $0.6286250007$\\
+6 & 638 & 62467547 & $0.6246754751$\\
+7 & 1367 & 62350004 & $0.6235000401$\\
+8 & 5741 & 62347359 & $0.6234735919$\\
+9 & 12302 & 62369955 & $0.6236995527$\\
+10 & 51668 & 62305150 & $0.6230515090$\\
+11 & 110717 & 62264228 & $0.6226422894$\\
+12 & 465011 & 62264009 & $0.6226400930$\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{proof}
+Set $D_0=U_0(0)=1$ and $L_k=2\cdot3^{k-1}$. Unroll
+\eqref{eq:stationarity} along the doubling cycle to get
+$A_k(r,x)=U_k(x)/D_k$ on the units, with $D_k=D_{k-1}(1-r^{L_k})$ and
+\[
+ U_k(x)=\sum_{\substack{0\le j<L_k\\2^jx\equiv2\ (3)}} r^j
+ U_{k-1}\bigl((2^{j+1}x-1)/3\bmod 3^{k-1}\bigr).
+\]
+Use zero on nonunits at positive depth. The crossover is the unique
+zero of $U_m(x_m)-U_m(-1)$ in the indicated rational bracket.
+
+Divide the parameter interval into $30$ equal pieces. Bound the cyclic
+recurrence at both endpoints by integer lower and upper rounding on a
+$2^{-66}$ grid. Monotonicity discards a residue on a whole piece when
+its right upper bound falls below the largest left lower bound.
+For remaining rivals compare signed differences of the clock series
+through excess $v=200$. The coefficients are bounded by
+$\binom{v+11}{11}$. At $b=2/3$ let $N=201$ and
+$\rho=b(N+12)/N<1$. For each difference the omitted tail and its
+derivative on the full interval are bounded respectively by
+\[
+ T=\frac{2\binom{N+11}{11}b^N}{1-\rho},
+ \qquad T'=NT/b .
+\]
+Indeed the successive term ratios for both majorants are at most
+$\rho$. On a subinterval bound each retained monomial at the endpoint
+appropriate to its sign. Subdivide until strict sign eliminates every
+rival or a strict derivative bound settles the sole remaining difference.
+Opposite endpoint signs then certify exactly one switch, isolated by
+rational bisection. The source replays the eliminations, including
+ties and all ten isolating brackets.
+\end{proof}
+
+\paragraph{Endpoint peaks through depth $14$.}
+At $r=2/3$, initialize the cyclic recurrence with $A_0=1$ and
+round down and up on a $2^{-52}$ grid. At each depth start with
+lower bound zero and upper bound three times the previous upper
+maximum. Advance $256$ steps from $1$ in reverse doubling order,
+then enclose every unit in a full cycle. At depth $14$ the
+residue $1/8\bmod 3^{14}=4{,}185{,}098$ has lower and upper
+numerators $30738281673387495$ and $30738281673387576$ over $2^{52}$.
+The largest upper numerator among all other residues is smaller
+than the winning lower numerator by $106292710498070$.
+The peak values at depths $9$ through $14$ are approximately
+$4.963892$, $5.334327$, $5.704460$, $6.073659$, $6.448194$ and
+$6.825270$. The successive increases range from $0.3692$ to
+$0.3771$, consistent with linear growth.
 
 \section{Clock-Resolved Second-Moment Brackets, Lower Tails, and Renewal}
 
@@ -117,9 +457,9 @@ Set $k := \lfloor \sqrt{m} \rfloor$, and let $P_k$ be conditional expectation un
 \]
 \end{proof}
 
-\begin{theorem}[All-geometric sharp child floor, lower-tail structure, and renewal exclusion]\label{thm:lowertail}
+\begin{theorem}[Child floor, lower tails, and renewal]\label{thm:lowertail}
 \begin{enumerate}
-  \item \textbf{All-geometric sharp child floor:} For every $0 < r < 1$, every positive depth $m \ge 1$, and every $x \in U$,
+  \item For $0<r<1$, $m\ge1$, and $x\in U$, the sharp child floor is
   \[
     3 \, \frac{M_r(m + 1, x)}{M_r(m, x)} \ge b(r) := \frac{3 r^3}{1 + r^2 + r^4},
   \]
@@ -132,18 +472,341 @@ Set $k := \lfloor \sqrt{m} \rfloor$, and let $P_k$ be conditional expectation un
 \begin{proof}[Proof of the all-geometric child floor~(1)]
 At depth $m = 1$, $y = 2^{-e_1}(1 + 3 \cdot 2^{-e_2}) \bmod 9$ with $e_1, e_2$ i.i.d.\ $\mathrm{Geom}(1-r)$ and $2^{-1} \equiv 5 \pmod 9$ of order $6$. Computing the exact mod-$9$ cylinder probabilities $M_r(2, y)$ divided by $M_r(1, y)$ ($r/(1+r)$ for $y \equiv 1 \bmod 3$, $1/(1+r)$ for $y \equiv 2 \bmod 3$) yields the \emph{exact same} three child density ratios $3 M_r(2, y) / M_r(1, y)$ in both parity classes:
 \[
-  \frac{3 r^3}{1 + r^2 + r^4} \quad (y \equiv 5, 7 \bmod 9), \qquad
-  \frac{3 r}{1 + r^2 + r^4} \quad (y \equiv 1, 2 \bmod 9), \qquad
-  \frac{3(1 + r^5)}{(1 + r)(1 + r^2 + r^4)} \quad (y \equiv 4, 8 \bmod 9).
+  \begin{array}{c|ccc}
+  y\bmod9 & 5,7 & 1,2 & 4,8\\ \hline
+  3M_r(2,y)/M_r(1,y) &
+  \dfrac{3r^3}{1+r^2+r^4} &
+  \dfrac{3r}{1+r^2+r^4} &
+  \dfrac{3(1+r^5)}{(1+r)(1+r^2+r^4)}\end{array} .
 \]
 Since $1 + r^5 - r^3 - r^4 = (1-r)(1+r+r^2-r^4) > 0$ and $r > r^3$ for $0 < r < 1$, the minimum is $b(r) = 3 r^3 / (1 + r^2 + r^4)$. By induction on $m \ge 1$, the stationarity recurrence~\eqref{eq:stationarity} expresses $M_r(m+1, x)$ as a convex-positive linear combination of previous-depth and doubled-argument masses, preserving the floor $b(r)$ at every positive depth $m \ge 1$.
 \end{proof}
 
+\section{Haar density and transfer at the endpoint}\label{sec:endpoint}
+
+Throughout this section let $r=2/3$, let $\mathfrak m$ be full Haar
+probability on $\Z_3$, and write $W_n(x)=3^n M_{2/3}(n,x)$.
+
+\begin{theorem}[Endpoint density and Fourier summability]\label{thm:enddensity}
+The law $\mu_{2/3}=f\,\mathfrak m$ has finite relative entropy
+$\int f\log f\,d\mathfrak m<\infty$. Its refinement information
+satisfies $I_n=O(n^{-5/4})$ and
+$\|W_n-f\|_{L^1(\mathfrak m)}=O(n^{-1/8})$.
+It has no continuous Haar density, and
+$\widehat{\mu_{2/3}}\notin\ell^1(\widehat{\Z_3})$.
+\end{theorem}
+
+\begin{proof}
+Here $I_n$ is the mean, weighted by the depth-$n$ cylinder masses,
+of the chi-square distances of the three conditional child
+probabilities from the uniform ternary vector. Paper P12's
+criterion~\cite[Theorem~B]{Leen2026P12} gives
+$I_n=O(n^{-\kappa})$ when $c$ is greater than the mean gap times
+$\log_3 2$ and $\Phi_c(\kappa)$ is less than the gap entropy minus
+$\log3$. At geometric parameter $\theta=1/3$ the mean is $3$ and
+the entropy surplus is $2\log(3/2)$. Take $c=947/500$ and
+$\kappa=5/4$. The mean condition is the integer inequality
+$2^{1500}<3^{947}$. By concavity, P12's entropy envelope lies
+below the continuation of its initial linear segment, so
+\[
+ \Phi_c(5/4)\le(c-1)\log3-\frac43\log2
+                       \int_1^c\left(\frac{t-1}{t}\right)^{5/4}dt .
+\]
+For an exact bound, set $b=(c-1)/1024$, $S=2^{24}$, and
+let $d_j$ be the largest integer $0\le d\le S$ with
+$d^4(1+jb)^5\le S^4(jb)^5$. The integral is bounded below by
+$(b/S)\sum_{j=0}^{1023}d_j$, using left rectangles of the
+increasing integrand. For rational $x>1$ put $v=(x-1)/(x+1)$.
+Bound $\log x$ below by $2\sum_{j=0}^{63}v^{2j+1}/(2j+1)$
+and above by adding $2v^{129}/(129(1-v^2))$. Substituting the
+upper bound for $\log3$ and the lower bound for $\log2$ gives
+$\Phi_c(5/4)<0.803203$, while the lower bound for
+$2\log(3/2)$ exceeds $0.810930$. P12 then gives a finite-entropy
+density and the $L^1$ rate from the square root of
+$2\sum_{s\ge n}I_s=O(n^{-1/4})$.
+
+Write $T=T_{2/3}$, with $Tg=0$ on nonunits. Since
+$\phi_e(y)=2^{-e}(1+3y)$ has Haar Jacobian $1/3$, $T$ pushes
+densities forward under the random maps $\phi_e$ with gap weights
+$\frac13(2/3)^{e-1}$. The series defining $T$ converges uniformly on
+continuous inputs. A continuous density would be nonnegative and
+satisfy $Tf=f$ everywhere by stationarity and full support of Haar.
+At $x=-1$ the $e=1$ term is $f(-1)$ itself. Positivity therefore
+forces $f((-2^e-1)/3)=0$ for every odd $e\ge3$.
+The identity $v_3(4^{3^j}-1)=j+1$, obtained by cubing
+$1+3^{j+1}u$ with $3\nmid u$, shows that the positive powers of
+$4$ are dense in $1+3\Z_3$. The map $u\mapsto(-2u-1)/3$ takes that coset
+onto $\Z_3$. Continuity would give $f=0$, contrary to unit mass.
+An absolutely summable Fourier series would converge uniformly
+to a continuous density, by uniqueness of Fourier coefficients
+for finite measures.
+\end{proof}
+
+\begin{theorem}[Endpoint operator and Lyapunov factors]\label{thm:endoperator}
+The operator $T$ on $C(U)$ preserves the Haar integral. On $C(U)$
+and on its Haar-mean-zero subspace it has spectral radius
+$e^{p(2/3)}$. The projected chain on units modulo $3^K$ is
+nilpotent on the subspace of mean-zero densities, for every $K\ge1$.
+
+For $\alpha>0$, the spectral radius on $C^\alpha(U)$ is
+$3^\alpha e^{p(2/3)}$. No fixed iterate satisfies a contracting
+Lasota--Yorke inequality for the H\"older seminorm with an
+$L^1$ remainder. The infimum of factors $\lambda$ for
+positive finite-depth witnesses $H$ with $TH\le\lambda H$ is
+$e^{p(2/3)}$, and factor $1$ is impossible.
+\end{theorem}
+
+\begin{proof}
+Extend functions on $U$ by zero to $\Z_3$. Change of variables for
+each $\phi_e$ gives $\int_U Tg\,d\mathfrak m=\int_U g\,d\mathfrak m$.
+The adjoint on observables is
+$Qg(y)=\sum_e \frac13(2/3)^{e-1}g(\phi_e(y))$, and
+$[Qg]_\alpha\le3^{-\alpha}[g]_\alpha$ by contraction of the maps.
+
+A composition of $n$ forward maps sends $\Z_3$ into a depth-$n$
+cylinder, and sends Haar conditioned on an input cylinder to
+Haar conditioned on its image cylinder. In particular
+$T^n W_1=W_{n+1}$ by applying the prefix maps to the stationary
+first-digit distribution with uniform lifts inside each first-digit
+cylinder. On $U$, $W_1$ equals $6/5$ on $1\bmod3$ and $9/5$ on
+$-1\bmod3$, whence
+\[
+ \frac65 T^n1_U\le W_{n+1}\le\frac95 T^n1_U.
+\]
+Positivity gives $\|T^n\|_{C(U)\to C(U)}=B_n$ for
+$B_n=\|T^n1_U\|_\infty$. The comparison shows that
+$B_n^{1/n}\to e^{p(2/3)}$. The norm on the invariant mean-zero
+subspace is also $B_n$. At a point of maximum row sum, retain
+finitely many inverse branches of total weight at least
+$B_n-\varepsilon$. Take a union $D$ of arbitrarily small clopen
+balls around their preimages. The indicator of $D$ minus its
+Haar mean on $U$ has sup norm at most one and output at that point
+at least $B_n-\varepsilon-B_n\mathfrak m(D)/\mathfrak m(U)$.
+Letting the mass of $D$ and $\varepsilon$ tend to zero proves the
+norm identity. The spectral radius formula gives both claims.
+
+The maps $\phi_e$ induce the finite chain modulo $3^K$.
+For each fixed length-$K$ sequence of maps the composed output
+modulo $3^K$ is independent of the input, because its affine
+slope is divisible by $3^K$. Thus the $K$-th power of the
+projected operator kills all signed densities of total mass zero.
+This argument at every $K$ also proves uniqueness of the stationary
+probability on $\Z_3$, since the cylinders determine the law.
+
+Write $[g]_\alpha=\sup_{x\ne y}|g(x)-g(y)|/|x-y|_3^\alpha$ on
+$U$. On one depth-$(n+1)$ cylinder the active branches of $T^n$
+have constant weights and expand distances by $3^n$. On distinct
+depth-$(n+1)$ cylinders, $|x-y|_3\ge3^{-n}$ and the sup norm controls
+the difference. Thus for $n\ge1$,
+\[
+ [T^n g]_\alpha\le3^{\alpha n}B_n
+                                  \max([g]_\alpha,2\|g\|_\infty).
+\]
+For the lower bound fix $n$ and retain finitely many branches of
+weight at least $B_n-\varepsilon$ at a point $x$ attaining $B_n$.
+Choose $y$ with $|x-y|_3=3^{-n-k}$. Corresponding preimages
+are at distance $3^{-k}$. Put $g_k=3^{-\alpha k}$ on the union
+of depth-$(k+1)$ balls around the retained preimages of $x$, and
+zero elsewhere. For large $k$, distinct centers are more than
+$3^{-k}$ apart, so every retained preimage of $y$ misses this
+union, including when several branches have the same center at
+$x$. The ultrametric gives $[g_k]_\alpha\le1$, and both
+$\|g_k\|_\infty$ and $\|g_k\|_1$ tend to zero. The row sum at
+$y$ is the same as at $x$. The retained branches contribute
+at $x$ and the discarded weight at $y$ is at most $\varepsilon$,
+giving
+\[
+ [T^n g_k]_\alpha\ge 3^{\alpha n}(B_n-2\varepsilon).
+\]
+Together the bounds give the H\"older spectral radius by taking
+$n$-th roots of operator norms for $\|g\|_\infty+[g]_\alpha$.
+Also $B_n\ge1$ by integral preservation. Taking $k\to\infty$
+and then $\varepsilon\downarrow0$ contradicts any bound
+$[T^n g]_\alpha\le a[g]_\alpha+C\|g\|_1$ with $a<1$.
+
+Finally, $TH\le\lambda H$ for a positive finite-depth witness
+bounds $B_n$ by $\lambda^n\max H/\min H$, so
+$\lambda\ge e^{p(2/3)}$. Conversely, for
+$\lambda>e^{p(2/3)}$, choose $N$ with $B_N\le\lambda^N$.
+The function $H_N=\sum_{j=0}^{N-1}\lambda^{-j}T^j1_U$ is
+positive and of finite depth. The inequality $TH_N\le\lambda H_N$
+follows by subtracting the sums and using $T^N1_U\le\lambda^N1_U$.
+If a positive continuous $H$ satisfied $TH\le H$, integral
+preservation and continuity would give equality. Normalization
+would then give a continuous density for the unique stationary
+law, contradicting Theorem~\ref{thm:enddensity}.
+\end{proof}
+
 \begin{thebibliography}{6}
 \bibitem{HareVavra2024} K.~G.~Hare and T.~V\'avra, \emph{Self-similar sets and self-similar measures in the $p$-adics}, J.\ Fractal Geom.\ \textbf{11} (2024), 247--287.
-\bibitem{Leen2026P12} D.~Leen, \emph{Tilted $3$-adic Syracuse laws: absolute continuity, dimension and the limits of $L^2$}, Zenodo, \texttt{doi:10.5281/zenodo.23268832} (2026).
-\bibitem{Leen2026Paper10} D.~Leen, \emph{Range, Basin Distance, and Periodic Obstructions for the Collatz Transfer Operator on Weighted Dirichlet Spaces}, Preprint, \url{https://github.com/dleen/math/blob/main/preprints/09-dirichlet-cartier-basin-distance/paper.pdf} (2026).
+\bibitem{Leen2026P12} D.~Leen, \emph{Tilted $3$-adic Syracuse laws: absolute continuity, dimension and the limits of $L^2$}, Zenodo, \href{https://doi.org/10.5281/zenodo.23268832}{record 23268832} (2026).
+\bibitem{Leen2026Paper10} D.~Leen, \emph{Range, Basin Distance, and Periodic Obstructions for the Collatz Transfer Operator on Weighted Dirichlet Spaces}, Preprint, \href{https://github.com/dleen/math/blob/main/preprints/09-dirichlet-cartier-basin-distance/paper.pdf}{Paper~9} (2026).
 \bibitem{Tao2022} T.~Tao, \emph{Almost all orbits of the Collatz map attain almost bounded values}, Forum Math.\ Pi \textbf{10} (2022), e12.
 \end{thebibliography}
 
 \end{document}
+
+# BEGIN PAPER 11 VERIFIER
+from fractions import Fraction as Q
+def enclose(r,depth=12,bits=66):
+    a,b=r.numerator,r.denominator;scale=1<<bits
+    lo=hi=[scale]
+    for m in range(1,depth+1):
+        q=3**m;h=q//3;L=2*h
+        inds=[];i=1;ch=[];CH=[]
+        for j in range(L):
+            inds.append(i);idx=((2*i-1)//3)%h
+            ch.append(lo[idx] if i%3==2 else 0);CH.append(hi[idx] if i%3==2 else 0)
+            i=2*i%q
+        l=0;u=scale*b**m//(b-a)**m+1
+        for _ in range(max(1,(4*bits+L-1)//L)):
+            for A,B in zip(reversed(ch),reversed(CH)):
+                l=A+a*l//b;u=B+(a*u+b-1)//b
+        lo=[0]*q;hi=[0]*q
+        for i,A,B in zip(reversed(inds),reversed(ch),reversed(CH)):
+            l=A+a*l//b;u=B+(a*u+b-1)//b
+            lo[i]=l;hi[i]=u
+        yield max(lo),hi
+def shortlists(steps=30):
+    grid=[Q(8,15)+Q(2*j,15*steps) for j in range(steps+1)]
+    last=[];out={m:[] for m in range(1,13)}
+    for r in grid:
+        vals=[]
+        for m,(mx,hi) in enumerate(enclose(r),1):
+            if last:
+                out[m].append([i for i,v in enumerate(hi) if v>=last[m-1]])
+            vals.append(mx)
+        last=vals
+    result=dict(grid=list(map(str,grid)),sets={str(m):v for m,v in out.items()})
+    return result
+
+def coefficients(sets, V=200):
+    out={str(m):{x:[] for x in sorted(set().union(*S))} for m,S in sets.items()}
+    old=[[0]*(3**k) for k in range(13)]
+    for v in range(V+1):
+        new=[[int(v==0)]]
+        for k in range(1,13):
+            n=3**k;h=n//3
+            # Splitting the doubling permutation avoids modular arithmetic in the hot loop.
+            p=old[k]; row=p[::2]+p[1::2]
+            prev=new[k-1]
+            for j in range(2,n,3):row[j]+=prev[((2*j-1)//3)%h]
+            new.append(row)
+            for x,seq in out[str(k)].items():seq.append(row[x])
+        old=new
+    return out
+
+from math import comb
+from fractions import Fraction as Q
+from functools import cache
+S=1<<210;V=200;top=Q(2,3)
+# First omitted binomial coefficient and all further ratios (including derivative).
+n=V+1
+ratio=top*Q(n+12,n+1)*Q(n+1,n)
+assert ratio<1
+tail=2*comb(n+11,11)*top**n/(1-ratio)
+tail1=tail*n/top
+def ceiling(x):return -(-x.numerator//x.denominator)
+T=ceiling(tail*S);T1=ceiling(tail1*S)
+@cache
+def powers(a):
+    lo=[S];hi=[S];p,q=a.numerator,a.denominator
+    for _ in range(V):
+        lo.append(lo[-1]*p//q);hi.append((hi[-1]*p+q-1)//q)
+    return lo,hi
+def lower(diff,l,r,deriv=False):
+    lo=powers(l)[0];hi=powers(r)[1]
+    if deriv:return sum(j*v*(lo[j-1] if v>=0 else hi[j-1]) for j,v in enumerate(diff) if j)-T1
+    return sum(v*(lo[j] if v>=0 else hi[j]) for j,v in enumerate(diff))-T
+def phase_diagram(data, coeff):
+    grid=list(map(Q,data['grid'])); out={}
+    for m in range(1,13):
+        C={int(x):seq for x,seq in coeff[str(m)].items()}
+        @cache
+        def diff(i,j):return [u-v for u,v in zip(C[i],C[j])]
+        def winner(a,idx):
+            lo=powers(a)[0]
+            i=max(idx,key=lambda j:sum(x*y for x,y in zip(C[j],lo)))
+            assert all(lower(diff(i,j),a,a)>0 for j in idx if i!=j)
+            return i
+        cuts=[]
+        def certify(l,r,idx):
+            mid=(l+r)/2;i=winner(mid,idx)
+            rivals=[j for j in idx if i!=j and lower(diff(i,j),l,r)<=0]
+            if not rivals:return
+            if len(rivals)==1:
+                j=rivals[0];left=winner(l,[i,j]);right=winner(r,[i,j])
+                direction=diff(right,left) if left!=right else diff(i,j)
+                incr=lower(direction,l,r,True)>0
+                decr=lower([-v for v in direction],l,r,True)>0
+                if incr or decr:
+                    if left!=right:
+                        assert incr
+                        a,b=l,r
+                        while b-a>Q(1,10**10):
+                            p=(a+b)/2
+                            if winner(p,[i,j])==right:b=p
+                            else:a=p
+                        cuts.append(dict(left=left,right=right,lower=str(a),upper=str(b),approx=float((a+b)/2)))
+                    return
+            assert r-l>Q(1,10**12)
+            # i dominates discarded candidates on the whole parent interval.
+            certify(l,mid,[i]+rivals);certify(mid,r,[i]+rivals)
+        for l,r,idx in zip(grid,grid[1:],data['sets'][str(m)]):certify(l,r,idx)
+        cuts.sort(key=lambda a:a['approx'])
+        initial=winner(grid[0],data['sets'][str(m)][0])
+        prev=initial
+        for cut in cuts:assert cut['left']==prev;prev=cut['right']
+        out[m]=dict(initial=initial,changes=cuts)
+        print(m,initial,[(c['right'],round(c['approx'],10)) for c in cuts],flush=True)
+    return out
+
+
+def check_profile():
+    from array import array
+    n = 3**12
+    modulus, period = 3*n, 2*n
+    dest, src = array('i'), array('i')
+    x = (modulus+1)//2  # predecessor of 1 in doubling order
+    for _ in range(period):
+        dest.append(x % n)
+        src.append(((2*x-1)//3) % n if x % 3 == 2 else n)
+        x = (x + modulus*(x % 2))//2
+    assert len(set(dest)) == 2*n//3 and x == (modulus+1)//2
+    h = [10**14 if x % 3 else 0 for x in range(n)] + [0]
+    for iteration in range(1, 141):
+        u = (100*max(h)+32)//33
+        for i in src:
+            u = h[i]+(67*u+99)//100
+        upper = [0]*(n+1)
+        for i, y in zip(src, dest):
+            u = h[i]+(67*u+99)//100
+            if u > upper[y]:
+                upper[y] = u
+        if all(500*v <= 523*w for w,v in zip(h,upper)):
+            assert iteration == 140 and all(h[x]>0 for x in dest)
+            print("Certified 13/20 on all",period,"lifts.",flush=True)
+            return
+        h = upper
+    raise AssertionError("No certified profile")
+
+if __name__ == '__main__':
+    check_profile()
+    assert Q(4,9)*Q(13,10)**3 < 1 and Q(523,500)**2*Q(65,67)**3 < 1
+    _, hi = list(enclose(Q(2,3), depth=8))[-1]
+    assert max(hi)*1000 < 4598*(1<<66)
+    assert Q(2,3)*Q(6,5)**2 < 1 and 5*Q(9,10)**16 < 1
+    data = shortlists()
+    results = phase_diagram(data, coefficients(data['sets']))
+    for m, row in results.items():
+        n = 3**m
+        assert row['initial'] == n-1
+        if m < 3:
+            assert not row['changes']
+            continue
+        change, = row['changes']
+        x = -pow(4,-1,n) if m == 3 else pow(8,-1,n)
+        assert change['left'] == n-1 and change['right'] == x % n
+        k = [65219145, 63534000, 62862500, 62467547, 62350004, 62347359, 62369955, 62305150, 62264228, 62264009][m-3]
+        assert Q(k,10**8) < Q(change['lower']) < Q(change['upper']) < Q(k+1,10**8)
+    print("Certified all maximizing residues, crossovers and brackets.",flush=True)

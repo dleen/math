@@ -6,11 +6,29 @@ December 7, 2026 · Preprint · License: CC BY 4.0
 
 ## Summary
 
-Sequel to Tao (2022) and Paper P12 (`tilted-syracuse-laws`), backed by the 19-module Lean 4 suite `SyracuseMeasureBook` (zero `sorry`, zero custom axioms): proves sharp peak scaling $\max \mu_r([x]_m) \asymp (1-r)^m$ across $0 < r \le 8/15$, identifies the positive-limsup locus with the countable dense-in-units orbit of $-1$ and the minimum-lower-dimension locus as a dense $G_\delta$ set of Hausdorff dimension $0$, establishes the exact fair multifractal spectrum $\dim_{\mathrm{H}} E_\alpha = q\alpha - \log_3(2^q-1)$ on $(\log_3 2, \frac{4}{3}\log_3 2]$ (including the pressure-transition corner $\alpha_c = \frac{4}{3}\log_3 2$), proves two-sided second-moment brackets $m \ll \mathbb{E}_U[f_m^2] \ll m^{3/2}$ and $\sqrt{m} \ll \mathbb{E}_U[H_m^2] \ll m$, derives the all-geometric sharp child floor $b(r) = \frac{3r^3}{1+r^2+r^4}$, and proves via a kernel-checked mod-$81$ certificate that no slow-periodic unit (mean gap $\le 51/50$) can be a record root.
+For the fair Syracuse law, the exact level $E_\alpha$ and the lower-local-dimension sublevel $F_\alpha$ have the same Hausdorff dimension $h(\alpha/\ell)/\log 3$ for $\ell=\log_3 2\le\alpha<1$, where $h(s)=s\log s-(s-1)\log(s-1)$ and $h(1)=0$. A peak cut forces short-clock ancestors of every heavy cylinder. A geometric tilt of mean $\alpha/\ell$ attains the bound after accounting for coding collisions. The spectrum lies strictly below $2\alpha-1$ for $4\ell/3<\alpha<1$. Its jump from a left limit of about $0.9499555272$ to dimension one at $\alpha=1$ rules out concavity. The corrected high-moment parameter is $\alpha(q)=\ell/(1-2^{-q})$.
+
+Peak masses are comparable to $(1-r)^m$ uniformly for $0<r\le0.6548$. Depth-14 integer certificates check 9,565,938 unit lifts per profile. The profile at $z=17/25$ gives the extension by a clock split, and the endpoint profile gives $0\le p(2/3)\le\log(5163/5000)<0.032080$. Scaling at each $r<2/3$ is equivalent to the open equality $p(2/3)=0$, where $p(r)$ is the limiting normalized-peak log growth per depth. The manuscript also gives the depth-12 proof through $13/20$ and the depth-eight proof through $3/5$.
+
+On $[8/15,2/3]$ the maximizing residue is $-1$ at depths one and two. It switches once to $-1/4$ at depth three and to $1/8$ at each depth four through twelve. The depth-12 crossover is approximately $0.6226400930$. At $r=2/3$, the depth-14 peak is approximately $6.825270$ at $1/8\bmod 3^{14}$, with recent increases of about $0.37$ per level.
+
+At $r=2/3$, the Haar density has finite relative entropy, with refinement information $I_n=O(n^{-5/4})$ and $\|W_n-f\|_1=O(n^{-1/8})$. The fixed point $-1$ rules out a continuous density and absolutely summable Fourier coefficients. The transfer operator preserves Haar integral and has spectral radius $e^{p(2/3)}$ on continuous mean-zero functions, while every finite projected chain is nilpotent on mean-zero densities. Fine Hölder oscillations rule out a contracting Lasota–Yorke inequality with an $L^1$ remainder, and factor one is impossible for a positive finite-depth Lyapunov witness.
+
+The positive normalized limsup locus and the zero-dimensional minimum-lower-dimension locus are classified on $0<r\le8/15$. The paper also gives two-sided fair second-moment brackets, the all-geometric sharp child floor and the mod-81 slow-periodic exclusion.
 
 ## Lean 4 Verification
 
-Formalized across the 19-module suite rooted at [`lean/Langlands/SyracuseMeasureBook.lean`](../../lean/Langlands/SyracuseMeasureBook.lean) (`Peak`, `Endpoint`, `LocalDimension`, `Hausdorff`, `Multifractal`, `LowerTail`, `ClockIndependence`, `SecondMoment`, `Renewal`, `Certificate`, `Blocks`, `Surplus`; Lean `v4.33.1`, zero `sorry`, zero custom axioms; audited in [`lean/AuditCollatzSuites.lean`](../../lean/AuditCollatzSuites.lean)).
+The peak bound and endpoint loci on $[1/2,8/15]$, the open high-moment fair formula, and the stated clock, moment and renewal certificates are formalized in the 19-module suite rooted at [`lean/Langlands/SyracuseMeasureBook.lean`](../../lean/Langlands/SyracuseMeasureBook.lean) (`Peak`, `Endpoint`, `LocalDimension`, `Hausdorff`, `Multifractal`, `LowerTail`, `ClockIndependence`, `SecondMoment`, `Renewal`, `Certificate`, `Blocks`, `Surplus`; Lean `v4.33.1`, zero `sorry`, zero custom axioms; audited in [`lean/AuditCollatzSuites.lean`](../../lean/AuditCollatzSuites.lean)).
+
+## Exact Python replay
+
+From this directory the following command generates the depth-12 integer witness for $13/20$, checks all 1,062,882 lifts, and certifies the depth-eight bound and the full phase diagram through depth 12. It uses the Python standard library and keeps its data in memory.
+
+```sh
+awk '/^# BEGIN PAPER 11 VERIFIER$/ { code=1; next } code' paper.tex | python3 -B -
+```
+
+The manuscript specifies the integer recurrences for generating and independently checking the two depth-14 profiles, the rounding procedure for the endpoint peak, and the rational bounds used in the entropy criterion.
 
 ## Build
 

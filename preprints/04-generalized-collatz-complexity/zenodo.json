@@ -9,7 +9,7 @@
         "name": "Leen, David"
       }
     ],
-    "description": "For any generalized Collatz map T(x) = (a_r x + b_r)/d on residue classes modulo d >= 2 satisfying uniform p-adic block expansion at some prime p | d, we prove that for every diagonal algebraic seed the residue word is eventually periodic if and only if the orbit is eventually periodic, if and only if liminf p(n)/n < infinity; otherwise lim p(n)/n = infinity with no speed, recurrence, or frequency hypothesis. In particular, every non-eventually-periodic shortcut Collatz itinerary of an algebraic 2-adic seed satisfies p(n)/n -> infinity. The proof stops at coefficientwise formal character vanishing via the translated p-adic Subspace Theorem, eliminating irrational seeds by rational coordinate projection and rational seeds by a single-monomial real valuation comparison at a last-exit reset. We also classify componentwise algebraic seeds and exact coding fibers, prove p(n)/n -> infinity unconditionally for every unbounded bounded-carry integer sequence in any rational base P/Q > 1 (answering Stephan's automaticity question for g_{3/2} negatively in every integer base and resolving the first horn of his Theorem C unconditionally), characterize bounded-lift linear-complexity carry words by a finite graph criterion, and construct sharp counterexamples modulo 30 and modulo 330.",
+    "description": "The adelic affine-IFS coherence theorem unifies the common-base tail-height theorem for algebraic expansions with the generalized Collatz complexity theorem. For finite affine inverse branches over a number field $K$, finite lower linear factor complexity and an algebraic coding value at one uniformly contracting place imply sublinear tail height along a subsequence and a common coding value in $K$ at every uniformly contracting place. The framework gives deterministic periodicity under a place-by-place slope condition or escape and height control at a fixed archimedean embedding. The latter proof uses a weighted determinant in Cramer's rule and covers fractional-ideal trajectories over fields with one archimedean place. An explicit linear-complexity trajectory in $\\mathbb Z[\\sqrt2]$ has maximum archimedean modulus tending to infinity while each embedding has a subsequence tending to zero. For generalized Collatz maps under uniform $p$-adic block expansion, every non-eventually-periodic diagonal algebraic orbit has $p_w(n)/n\\to\\infty$. We describe componentwise algebraic seeds and exact coding fibers, and give counterexamples modulo 30 and 330. We also prove the full complexity limit for every unbounded bounded-carry integer lift, answering Stephan's automaticity question for $g_{3/2}$ negatively in every integer base, and give a finite graph criterion for aperiodic linear-complexity words with bounded lifts.",
     "access_right": "open",
     "license": "cc-by-4.0",
     "keywords": [
@@ -19,7 +19,9 @@
       "Subspace Theorem",
       "rational-base representations",
       "automatic sequences",
-      "transcendence"
+      "transcendence",
+      "adelic affine coding",
+      "number fields"
     ],
     "related_identifiers": [
       {
