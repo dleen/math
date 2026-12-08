@@ -1,0 +1,1839 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Leb}{Leb}
+\DeclareMathOperator{\dens}{dens}
+\DeclareMathOperator{\SafePred}{SafePred}
+\DeclareMathOperator{\Pred}{Pred}
+\DeclareMathOperator{\Pass}{Pass}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\TV}{TV}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\one}{\mathbf 1}
+\title[The Collatz terminal residue law]{Closed-Support Nullity, Critical Gauge, and Cantor Geometry of the Collatz Terminal Residue Law}
+\author{David Leen}
+\hypersetup{pdftitle={Closed-Support Nullity, Critical Gauge, and Cantor Geometry of the Collatz Terminal Residue Law},pdfauthor={David Leen}}
+\date{December 7, 2026}
+\subjclass[2020]{11B83, 28A78, 37P99}
+\keywords{Collatz map, terminal residue, Cantor set, Hausdorff gauge, predecessor density}
+\begin{document}
+\begin{abstract}
+The closed support of the Collatz terminal residue law at \(1\) is a
+Lebesgue-null Cantor set of Hausdorff dimension one. Each residue
+increment on an inverse path is bounded by a constant times the
+predecessor density of an unused sibling. Summing these inequalities
+gives a comparison of Lebesgue measure on the closed support with the
+terminal law. On every positive-mass minimum cell the law is singular
+continuous and the number of bins of width \(t\) needed to carry a fixed
+mass is of order \(1/(t\sqrt{\log(1/t)})\). We obtain a sigma-finite carrier
+at this gauge, a power modulus for interval mass and a power tail for
+the orbit minimum. The shortcut modulation has total variation
+\(2\log 3\), and the limiting fraction of empty central clocks tends to
+one as the sampling window narrows. We give the harmonic source charge
+behind the reciprocal safe-predecessor floor and the resulting boundary
+measure on the predecessor tree. Every bounded gap ends at a finite residue
+and has length below \(0.0785525\). A located interval ending at
+\(\log_2(16/15)\) uses a separately stated delay-record premise.
+\end{abstract}
+\maketitle
+
+\section{Results and inputs}
+
+Write \(C(n)=n/2\) at even \(n\), \(C(n)=3n+1\) at odd \(n\), and
+\(T(n)=n/2\) or \((3n+1)/2\), respectively. On odd integers write
+\(S(u)=(3u+1)/2^{v_2(3u+1)}\).
+The minimum \(m(n)=\min_{i\ge0}C^i(n)\) is odd and is attained. Write
+\(J_*(n)\) for the number of odd inputs before this first attainment and
+\(R_*(n)\) for the sum of \(c(u)=\log_2(1+1/(3u))\) over those inputs.
+They are unchanged by replacing \(n\) by its odd part. Put \(B=\{m=1\}\)
+and write \(R=R_*\) on \(B\). The limit law of \((m(n),R_*(n))\) for
+uniform \(n<X\) is denoted by \((\mathsf M,\varrho)\). Let
+\(\nu_r=\PP(\mathsf M=r,\varrho\in\cdot)\), \(p_r=\nu_r(\R)\),
+\(\nu=\nu_1\), and \(h=p_1\). All logarithms without a subscript are natural.
+Define
+\[
+ d=\log(4/3),\quad \lambda=\log_2 3,\quad
+ \sigma=1-H_2(1/\lambda),\qquad
+ H_2(u)=-u\log_2u-(1-u)\log_2(1-u).
+\]
+
+\begin{theorem}[Closed support and gaps]\label{thm:headline}
+The set \(\Sc=\supp\nu\) is a nonempty compact perfect totally disconnected
+set with \(\Leb(\Sc)=0\) and \(\dim_H\Sc=1\). There is an absolute \(A>0\)
+such that \(\Leb(\Sc\cap E)\le A\nu(E)\) for every Borel \(E\).
+Every bounded gap has a unique right endpoint of the form \(R(u)\) for an
+odd \(u\in B\) prime to \(3\), and its length is less than \(0.0785525\).
+\end{theorem}
+
+\begin{theorem}[Cell laws and logarithmic gauge]\label{thm:gauge}
+For \(p_r>0\), \(\nu_r\) is singular continuous. Put
+\[
+ L(t)=\log(1/t),\qquad g(t)=t\sqrt{L(t)},\qquad
+ g_+(t)=t\sqrt{L(t)\log(2+\log L(t))}.
+\]
+For every \(0<\theta<p_r\), the least number \(N_\theta(t)\) of bins in
+a grid of width \(t\) carrying \(\nu_r\)-mass at least \(\theta\)
+satisfies \(N_\theta(t)\asymp_{\theta,r}1/g(t)\) at every sufficiently
+small \(t\), uniformly in the grid origin. There is a Borel carrier
+that is sigma-finite for \(\cH^g\) and null for all
+\(\cH^{t L(t)^s}\), \(s<1/2\). On Borel sets
+\(\nu_r\ll \cH^{g_+}\) with a bounded domination constant.
+For \(s>1/2\), every carrier has infinite \(\cH^{t L(t)^s}\)-measure
+and is not sigma-finite for that measure. In this sense the critical
+logarithmic exponent is \(s_*=1/2\).
+Whether a full carrier can have strictly positive finite \(\cH^g\)-measure
+remains open.
+\end{theorem}
+
+\begin{theorem}[Power bounds]\label{thm:power}
+Uniformly over \(f:\N\to\R\), the law \(\xi_f\) of
+\(\varrho+f(\mathsf M)\) satisfies
+\[
+ \sup_x \xi_f([x,x+a])\ll_\gamma a^\gamma
+ \qquad(0<\gamma<\sigma/(1+\sigma)=0.0476\ldots).
+\]
+For every \(\epsilon>0\), the ordinary safe-predecessor density \(d_p\)
+of an odd target \(p\) is \(\ll_\epsilon p^{-\sigma+\epsilon}\), and
+\(\sum_{r>z}p_r\ll_\epsilon z^{-\sigma+\epsilon}\).
+For every \(q>1/\sigma\), uniformly on \(x\in\Sc\) and all sufficiently
+small \(a>0\), \(\nu([x-a,x+a])\gg_q a^q\).
+\end{theorem}
+
+\begin{theorem}[Shortcut clocks]\label{thm:clocks}
+The shortcut modulation \(\Omega\) of \cite{Teeth} is continuous,
+\(\Omega'=(\log 2)\Omega\) almost everywhere, and
+\(\TV(\Omega)=2\log 3\) over a period. Both
+\(\TV_1(\Omega)\) and \(D(\Omega)\), in the normalization of \cite{Teeth},
+are positive without an orbit census. The empty-bin proportion
+\(E(\delta)\) in the central shortcut clocks of the basin in
+\([X,(1+\delta)X)\), taken first as \(X\to\infty\) for fixed \(\delta\),
+satisfies \(E(\delta)\to1\) as \(\delta\downarrow0\).
+\end{theorem}
+
+The public paper \cite[Section 6]{Weaver175} proves singular
+continuity, exact dimension one, subcritical null carriers, and the
+periodic variation formula under its stated inputs. It leaves nullity
+of the closed support open. Here the closed-support comparison comes from the
+integer predecessor tree. The gauge proof uses a source restricted by
+a short rotation window. Its rare event has probability of order
+\(L^{-1/2}\), so a passage estimate with only an additive error of order
+\(L^{-5/143}\) cannot by itself control the restricted source.
+
+\subsection*{Inherited results}
+Here and below \(W_y\) is uniform on the odd integers in \([y,2y)\).
+For \(x\ge1\) let \(J_x(v)=\inf\{j\ge0:S^j(v)\le x\}\) and
+\(\Pass_x(v)=S^{J_x(v)}(v)\) on finite passage. Put
+\(\Lambda_{y,x}(G)=\E[G(\Pass_x(W_y));J_x(W_y)<\infty]\).
+The positive linear functional \(H_x\) is defined in Appendix~\ref{app:passage}.
+With \(\alpha=1001/1000\), the input at zero frequency is, for every
+\(D>0\) and some fixed \(c>0\),
+\begin{equation}\label{eq:transfer}
+ \Lambda_{y,x}(G)=H_x(G)(1+O((\log x)^{-c}))+O_D((\log x)^{-D})
+ \quad (y\ge x^\alpha,\ 0\le G\le1).
+\end{equation}
+In particular \(H_x(1)=1+O((\log x)^{-c})\), and the difference of the
+landing expectations at \(y\) and \(x^\alpha\) is \(O((\log x)^{-c})\).
+For nonnegative tests one also has
+\(\Lambda_{y,x}(G)\le3\Lambda_{x^\alpha,x}(G)+O_D((\log x)^{-D})\),
+by using the upper and lower bounds in \eqref{eq:transfer}.
+We use the following sources at their stated preprint assurance.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.23\textwidth}p{.69\textwidth}@{}}
+\toprule
+Source & Input and where it enters\\
+\midrule
+P01 \cite{L} & Relative timed passage, residue mixing, harmonic fibres and the
+rotation kernel. The extension of the source range used by P02 is
+reproved in Appendix~\ref{app:passage}.\\
+P02 \cite{BM} & Transport and minimum law, including
+\(\PP(m(W_y)>x)\ll_D(\log x)^{-D}\) for \(y\ge x\);
+terminal-data theorem and octave clock CLT on each cell. The
+terminal-data theorem inherits its Appendix A. The relative transport
+in \eqref{eq:transfer} is the chained zero-frequency relative estimate.\\
+P03 \cite{Teeth} & The orbit-sparsity tail lemma and clock results
+(Theorems E and F, empty bins and the full basin). The tail bound is
+\(\mathcal T(x)\ll_\chi x^{-\chi}\) for \(0<\chi<\sigma\), where
+\(\mathcal T(x)=\sup_O\sum_{u\in O,\ u>x,\ u\ {\rm odd}}c(u)\)
+over orbit sets, with each value counted once. We use the
+qualitative clock formulas and identify the support here.\\
+P05 \cite{Pair} & Uniform pair absorption with equal odd-input counts,
+used to cluster adjacent sources in the gauge upper bound and to
+obtain fixed-residue densities in the safe-predecessor argument.\\
+Mazur \cite{MazurPos,MazurPred} & Target-one positivity \(h>0\) in
+P01 and P03. The marked inverse construction and its buffered form
+are the separate finite inputs to the reciprocal floor below.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the octave CLT, restricted to \(m=r\), the law of
+\((J_*-\log y/d)/\sqrt{\log y}\) tends to \(p_r N(0,\sigma_J^2)\),
+where \(\sigma_J^2=2(\log2)^2/d^3\). The P05 input in the form used below
+is this. For offset \(e\in\Z\) and integer \(k\ge1\), the exceptions to
+\(T^k(v)=T^k(v+e)\) with equal odd counts are contained in a set of at
+most \(2^k B_0\sqrt{(1+\log(1+|e|))/k}\) residue classes modulo \(2^k\),
+for positive \(v,v+e\) and one absolute \(B_0\).
+
+Here are two elementary conventions for using these inputs. For an open
+set \(U\subseteq\N\times\R\), the limiting terminal mass of \(U\) is at
+most \(\limsup_{y\to\infty}\PP((m(W_y),R_*(W_y))\in U)\).
+Indeed, after separating an integer into its odd part and a power of
+two, cut each odd-part interval into dyadic octaves and discard starts
+of relative height at most \(2^{-k}\) or with more than \(k\) initial
+halvings. Their proportion is \(O(2^{-k})\). The remaining finite
+weighted average is bounded by the supremum of the octave probabilities
+at sources tending to infinity. Apply Portmanteau and then let \(k\to\infty\).
+The same density bound applies to any halving-invariant integer event.
+Also, for \(m(v)\le x\) with \(v\) odd, the landing \(P=\Pass_x(v)\)
+retains \(m(v)\), and
+\begin{equation}\label{eq:split}
+ J_*(v)=J_x(v)+J_*(P),\qquad
+ R_*(v)-R_*(P)=\sum_{i<J_x(v)}c(S^i(v))\in[0,\mathcal T(x)] .
+\end{equation}
+The right side uses distinct inputs before the first minimum. Passage
+composes at decreasing thresholds, with zero further time when a
+landing has already overshot a threshold.
+
+\section{The reciprocal safe-predecessor floor}\label{sec:floor}
+
+For each positive target \(a\), put
+\[
+ \SafePred_C(a)=\{x\in\N:\ \exists t\ge0, C^t(x)=a\text{ and }C^j(x)\ge a\ (0\le j\le t)\}.
+\]
+This is exactly the cell whose first ordinary value at or below \(a\) is
+\(a\). The orbit after arrival is unrestricted. For example, \(5\) is a
+safe predecessor of \(2\), even though its next state after reaching \(2\)
+is \(1\). For a set \(A\subset\N\) we use
+\[
+ d(A)=\lim_{Y\to\infty}\frac{1}{Y}\#(A\cap[1,Y))
+\]
+when the limit exists, with \(\underline d(A)\) denoting the corresponding
+liminf. Unless indicated otherwise logarithms are natural.
+
+\begin{theorem}\label{thm:floor}
+The set \(\SafePred_C(a)\) has natural density \(d_a\) for every \(a\in\N\).
+There is an absolute constant \(c_h>0\) such that
+\[
+                  d_a>\frac{c_h}{a}\qquad(3\nmid a).
+\]
+More precisely, let \(b_0=\textup{baseFloor}\), \(B=\textup{seedBoundConst}\)
+be the absolute constants of the marked inverse construction
+and set \(L=8\cdot16^{b_0}\). For each eligible target there is a fixed
+positive odd seed \(r<BLa\) with
+\begin{equation}\label{eq:harmonic}
+       d_a\ge \frac{3}{4r\log 32}>\frac{c_h}{a},
+       \qquad c_h=\frac{3}{4BL\log 32}.
+\end{equation}
+If \(3\mid a\), then \(\SafePred_C(a)=\{2^j a:j\ge0\}\) and \(d_a=0\).
+\end{theorem}
+
+In particular, for each fixed eligible \(a\) the count below every
+sufficiently large \(Y\) is at least \(c_hY/a\). This follows from the
+strict inequality and convergence; the proof gives no common finite-count
+onset for this coefficient. The seed bound \(B\) is fixed before the target,
+and we do not evaluate it numerically.
+
+\subsection{Density and the marked reserve}\label{sec:inputs}
+
+\paragraph{Fixed-residue densities.}
+For \(n>a\), removing the first step of a safe path from \(n\), or
+prepending \(n\) to a safe path from \(C(n)\), proves
+\begin{equation}\label{eq:invariance}
+  n\in\SafePred_C(a)\quad\Longleftrightarrow\quad C(n)\in\SafePred_C(a).
+\end{equation}
+The removal is valid because the path has positive length when \(n>a\).
+Thus we can apply the threshold invariance theorem: if membership in a set
+\(A\subset\N\) is invariant under the ordinary step above a fixed threshold,
+then \(d(A)\) exists and the number of adjacent membership changes below
+\(Y\) is \(o(Y)\). We use the flux density theorem for the first conclusion
+and the coalescence boundary theorem for the second
+\cite{BM,Pair,Reciprocal}. The latter uses density-one adjacent
+coalescence, the assertion of Gao's conjecture. In the boundary argument, adjacent orbits
+merge within any clock tending to infinity for a density-one set of pairs.
+Choose the clock to be at most \(\log_2(n/(R+1))\) at threshold \(R\):
+neither path can reach \([1,R]\) before the merger, since each ordinary
+step decreases its input by at most a factor of two.
+
+For a fixed positive integer \(q\), shifting by one compares the counts of
+\(A\) in neighboring residue classes modulo \(q\). Their difference is
+bounded by the number of adjacent membership changes plus a bounded endpoint
+error. Chaining at most \(q-1\) such comparisons and summing the classes
+shows that each class has density \(d(A)/q\). Thus if \(F\) is any fixed
+bounded \(q\)-periodic function, with residue mean \(\langle F\rangle_q\), then
+\begin{equation}\label{eq:prefix}
+ \sum_{\substack{x<Y\\x\in A}} F(x)
+      =d(A)\langle F\rangle_q\,Y+o(Y).
+\end{equation}
+In particular this holds with \(A=\SafePred_C(a)\). We will use it only
+with the modulus fixed before the physical cutoff tends to infinity.
+
+\paragraph{A marked reserve with a fixed safe seed.}\label{sec:packet}
+A seed \(r\) has no return if \(S^j(r)\ne r\) for every \(j>0\).
+We use the marked inverse construction adapted from Mazur's weighted
+histories \cite[Proposition~3.1 and Appendix~A]{MazurPred}, with its buffered safety argument
+\cite{Buffered}. Here are the precise inputs and their use.
+
+For the target \(La\), the uniform reserve theorem fixes an odd
+nonreturning \(r\) and an integer \(e\ge0\) such that
+\begin{equation}\label{eq:seed}
+  16^{b_0}\le r<BLa,\qquad 3r+1=2^e La.
+\end{equation}
+It applies because \(L\) is a power of two. The initial state consists
+of \(r\) with weight one, so its original source potential is \(r\).
+At generation \(n\) the construction has a finite set of labels with
+common floor \(b_n\). The cap is \(c(n)=16+\lfloor n/100\rfloor\).
+The physical scale \(X\) is admissible at that generation when it belongs
+to every label interval, open at its lower endpoint and closed at its upper
+endpoint. At each sufficiently late generation and every admissible \(X\),
+the reserve of the original marked good core is at least \(2/3\).
+
+The full terminal family at that window, using the construction's native
+terminal shift and terminal carrier cap one, has incidences \(z\) with
+positive integer sources \(x_z\in[X,32X)\), original inherited weights
+\(W_z\ge0\), and subweights \(0\le v_z\le W_z\) from the core and depth
+restrictions. The finite fan comparison for the reserve yields
+\begin{equation}\label{eq:marked}
+ \frac23\le\sum_z v_z\sum_{0\le j<J}4^{-j}g_k(H^j(x_z)),
+ \quad H(x)=4x+1,\quad
+ k=\lfloor b_n/4\rfloor,\quad J=1+\lfloor c(n)/2\rfloor .
+\end{equation}
+Here \(g_k\) is the finite Syracuse reference mark of
+Section~\ref{sec:coarsen}, evaluated at the residue of the displayed
+argument. The positive original reserve gives \(3^k<X\) by the
+conductor-room theorem; the argument does not require pointwise lower
+bounds for the marks. The integers being counted are the original \(x_z\),
+not the fan arguments \(H^j(x_z)\).
+
+For every fixed \(m\ge1\), such families exist with \(k\ge m\) at every
+sufficiently large integer \(X\). To see the quantifier order, start at a
+generation \(n_m\) after the reserve and synchronization thresholds, large
+enough that the floor bound gives \(b_n\ge4m\) for every \(n\ge n_m\).
+The checked floor bound permits this once
+\(n_m\ge 200(1+\lfloor\log_2(4m)\rfloor)\). At \(n_m\) there
+are finitely many label intervals. For \(X\) larger than all their upper
+endpoints, physical interval synchronization produces a generation
+\(n\ge n_m\) whose intervals all contain \(X\). Its hypotheses are the
+initial root span zero, the cap bound \(c(j)\le17(j+1)\), and the
+large-generation bound, here met by taking \(n_m\ge 10^9(17+3)\).
+The reserve is then used at this very generation and native shift.
+The seed and \(m\) stay fixed while \(n,k,J\) and the family vary with \(X\).
+
+For clarity, we explain why \emph{all} these terminal sources are safe.
+With initial floor \(b_0 = 2^{80} \ge 200\) and generational recursion \(b_{n+1} = b_n + \lfloor b_n/100 \rfloor\), at every floor \(b\ge200\) the physical block estimates of the buffered
+construction give the following two facts. If a block ends at parent
+\(u\) with \(u\ge P16^b\), then its source is at least
+\(P16^{b+\lfloor b/100\rfloor}\). The selected chronological path
+from source to parent has Syracuse depth at most \(2(b+1)\).
+The source estimate follows from the two block inequalities
+\[
+  D_b16^{b+\lfloor b/100\rfloor}\le 4^b16^b,
+  \qquad 2^\sigma4^b u\le D_b x,
+\]
+where \(x\) is the physical source, \(\sigma\ge0\) is the block shift and
+\(D_b=4\cdot 2^{\rho_b}3^b\) for the construction's shift radius \(\rho_b\).
+In particular it holds at an arbitrary native terminal shift.
+
+By \eqref{eq:seed}, \(3r+1\ge 8a16^{b_0}\), so
+\(r>2a16^{b_0}\). With \(P=2a\) the source estimate propagates this
+relative root floor, with weak inequality, through all generations because a
+child root is the literal source of a central block. In any block ending at
+\(u\ge2a16^b\), a state \(y\) on the chronological odd path is at
+most \(2(b+1)\) odd steps away from \(u\). Since \(S(y)\le2y\)
+for positive odd \(y\), it follows that
+\[
+            y\ge 2^{-2(b+1)}u\ge a\,2^{2b-1}>a.
+\]
+This applies also to the final terminal block, without changing its shift.
+The full chronological path concatenates these blocks to reach \(r\);
+the ordinary states inserted between odd states on this path are at least
+as large as the corresponding next odd endpoint. Finally
+\(3r+1=2^{e+4b_0+3}a\), so the ordinary path from \(r\) runs down a
+dyadic chain to \(a\), with all earlier states exceeding \(a\).
+For even \(a\) we stop at \(a\), before taking the remaining halvings
+toward the odd part. Thus
+\begin{equation}\label{eq:safety}
+              x_z\in\SafePred_C(a)\cap[X,32X)
+              \qquad\text{for every full terminal incidence }z .
+\end{equation}
+Safety is established before the mask restrictions; in particular it
+survives when a sum with subweights \(v_z\) is enlarged to one with
+weights \(W_z\).
+
+\subsection{Charge at the actual height}\label{sec:charge}
+
+The finite family must be counted as integers, even though it was built from
+decorated histories. The appropriate estimate is the following.
+
+\begin{lemma}[Harmonic source charge]\label{lem:charge}
+Let \(z\) range over finitely many incidences with owners \(i(z)\) from a
+finite set, positive integer sources \(x_z\), and weights \(W_z\). Suppose
+\(z\mapsto(i(z),x_z)\) is injective and \(x_z W_z\le P_{i(z)}\),
+where the owner potentials \(P_i\) are nonnegative. If \(\psi\ge0\)
+and \(S\) is the set of distinct sources, then
+\[
+  \sum_z W_z\psi(x_z)
+   \le \left(\sum_i P_i\right)\sum_{x\in S}\frac{\psi(x)}{x}.
+\]
+\end{lemma}
+\begin{proof}
+Multiply the pointwise bound by \(\psi(x_z)/x_z\) and sum. Each pair
+\((i,x)\) occurs at most once, so the resulting nonnegative sum is at most
+the sum of \(P_i\psi(x)/x\) over all pairs of owners and distinct sources.
+\end{proof}
+
+In the terminal family the owner is the initial root label. The
+source-times-weight inequality \(x_z W_z\le P_{i(z)}\) is the
+whole-history bound obtained by composing the physical block potential
+inequality: each step bounds the child height times its inherited weight
+by the corresponding parent quantity, including the final terminal block.
+Thus no weight is reset at an intermediate generation. To see the role of
+nonreturn in the injection, if two paths from the same source reach the same
+seed at different odd depths, their depth difference is a positive return
+of the seed. At equal depths, the actual chronological valuation words
+agree by determinism. The full terminal decoder then recovers the labels
+and the terminal incidence from the owner and this word. These are the
+frozen-owner and nonreturn collision estimates of \cite{Reciprocal,Harmonic}.
+In our singleton application \(\sum_iP_i=r\); more generally, multiple
+owners may share a source and their potentials are added in the lemma.
+
+For later use, with \(Q=3^k\le X\) and \(\psi\) a nonnegative test on
+\(\Z/Q\Z\), the corresponding residue census is
+\begin{equation}\label{eq:census}
+    \sum_z W_z\psi(x_z\bmod Q)\le 33r\,\langle\psi\rangle_Q .
+\end{equation}
+Indeed, using \(1/x_z\le1/X\) in Lemma~\ref{lem:charge} and then enlarging
+the distinct source set to the whole shell bounds the contribution per
+residue by \((r/X)(31X/Q+2)\) times its test value, which is at most
+\(33r/Q\) times that value. This is a census bound on the original
+weighted carrier. It makes no claim that the carrier is flat in
+arithmetic progressions.
+
+\subsection{Keep the safe set in the limit}\label{sec:coarsen}
+
+On \(\Z/3^k\Z\), let \(D_k\) be the full uniform-measure density of
+Tao's finite Syracuse distribution and \(g_k=(2/3)D_k\) its unit
+reference mark. This is the law obtained by iterating
+\(y\mapsto 2^{-A}(3y+1)\) on successive ternary quotients starting at
+zero, drawing a fresh independent \(A\) of law \(\Pr(A=j)=2^{-j}\) at each step.
+In particular \(g_k\ge0\) and its mean over \emph{all} residues is \(2/3\).
+The projective marginal at \(3^m\) is the finite law at that conductor.
+The finite fine-scale estimate \cite[Proposition~1.14]{Tao}, in this
+normalization, gives
+\begin{equation}\label{eq:l1}
+   \E_k\big|g_k-g_m\circ\pi_{k,m}\big|\le\epsilon_m
+   \qquad(k\ge m\ge1),\qquad \epsilon_m\longrightarrow0,
+\end{equation}
+where \(\pi_{k,m}\) is reduction modulo \(3^m\) and \(\E_k\) is the
+uniform mean on \(\Z/3^k\Z\). A rate of order \(1/m\) is available;
+only convergence is needed.
+
+For fixed \(m\) set
+\[
+  F_m(x)=\sum_{j\ge0}4^{-j}g_m(H^j(x)).
+\]
+This is bounded, nonnegative and periodic of period \(3^m\), since
+\(g_m\) is bounded on a finite set and the series converges uniformly.
+Each \(H^j\) permutes the residues modulo any power of three, hence
+\begin{equation}\label{eq:mean}
+                   \E_m F_m=\frac23\sum_{j\ge0}4^{-j}=\frac89.
+\end{equation}
+The series serves as an upper envelope of every finite coarse fan.
+It does not ask for a value of an infinite density at any integer.
+
+Take an admissible family with \(k\ge m\). For each \(j<J\), apply
+\eqref{eq:census} to
+\[
+ \psi_j(y)=\big|g_k(H^j(y))-g_m(\pi_{k,m}(H^j(y)))\big|.
+\]
+Because \(H^j\) permutes the fine residues and commutes with projection,
+\(\E_k\psi_j\le\epsilon_m\). Using \(v_z\le W_z\) bounds the
+weighted fine-to-coarse error in \eqref{eq:marked} by
+\(33r\epsilon_m\sum_{j<J}4^{-j}\le44r\epsilon_m\). The finite coarse
+fan is dominated by \(F_m\) by positivity. Lemma~\ref{lem:charge},
+now used without the relaxation \(1/x\le1/X\), and
+\eqref{eq:safety} give
+\begin{equation}\label{eq:lower}
+  \frac23\le \sum_z v_z F_m(x_z)+44r\epsilon_m
+  \le r\sum_{\substack{X\le x<32X\\x\in\SafePred_C(a)}}
+                      \frac{F_m(x)}x+44r\epsilon_m .
+\end{equation}
+The enlargement in the last step keeps the actual safe set. Enlarging to
+all integers at this step would lose the density we wish to estimate.
+
+At fixed \(m\), apply \eqref{eq:prefix} and \eqref{eq:mean} with
+\(A=\SafePred_C(a)\). Put \(M(t)=\sum_{x\le t,\ x\in A}F_m(x)\).
+Then \(M(t)=(8/9)d_a t+o(t)\). By partial summation,
+\begin{align*}
+ \sum_{\substack{X<x\le32X\\x\in A}}\frac{F_m(x)}x
+     &=\frac{M(32X)}{32X}-\frac{M(X)}X+\int_X^{32X}\frac{M(t)}{t^2}\,dt \\
+     &\longrightarrow \frac89d_a\log 32.
+\end{align*}
+The endpoint terms cancel in the limit. The error in the integral is at
+most \(\log 32\) times the supremum of \(|M(t)/t-(8/9)d_a|\) over
+\(t\ge X\), which tends to zero. Changing the two endpoint conventions
+costs \(O_m(1/X)\), so this is the limit of the shell sum in \eqref{eq:lower}.
+
+Now let \(X\to\infty\) in \eqref{eq:lower}, holding \(a,r,m\)
+fixed. Then let \(m\to\infty\), keeping the same seed \(r\). We obtain
+\(2/3\le r(8/9)d_a\log32\), which proves \eqref{eq:harmonic}.
+If we had used \(1/x\le1/X\) in \eqref{eq:lower}, the limit of the
+resulting ordinary shell average would be \(31(8/9)d_a\); this gives
+\(d_a\ge 3/(124r)\), the earlier coefficient \cite{Reciprocal}.
+The improvement follows from retaining the exact physical height:
+\(\log32<31\). Neither limit uses flatness of a selected carrier or
+uniform flatness at a growing modulus.
+
+To complete Theorem~\ref{thm:floor}, if \(3\mid a\), every inverse step
+ending at a multiple of three must be doubling, since \(3x+1\equiv1\pmod3\).
+It again lands in a multiple of three, so the only predecessors are the
+dyadic multiples of \(a\). They are all safe and have zero density.
+
+\begin{corollary}[Safe-sibling cycle budget]\label{cor:cycle}
+For a primitive positive odd cycle \(\Gamma\) with minimum \(m_\Gamma\),
+\[
+ p_{m_\Gamma}\ \ge\ \sum_{a\in\Gamma}d_{6a+2}
+ \ >\ c_h\sum_{a\in\Gamma}\frac1{6a+2}.
+\]
+\end{corollary}
+\begin{proof}
+Each even unit \(6a+2\) maps in one ordinary step to \(3a+1=C(a)\).
+It lies outside the ordinary cycle, since the restriction of \(C\) to
+that cycle is injective. Thus the predecessor sets of these distinct
+entrances are disjoint. A safe path to \(6a+2\) stays above the cycle
+minimum before entering the cycle and attains the minimum afterwards.
+Apply Theorem~\ref{thm:floor} and add over the distinct vertices.
+\end{proof}
+
+\section{The predecessor tree and the closed support}\label{sec:tree}
+
+The nodes are the odd units in \(B\). The root is \(1\); the parent
+of \(w\ne1\) is \(S(w)\). Children of \(v\) are the integers
+\(w=(2^s v-1)/3\ne1\) with \(s\ge1\) and \(2^s v\equiv4,7\bmod9\).
+The order of \(2\bmod9\) is six, so each six consecutive exponents
+give two such children before excluding the root loop.
+Write \(v\preceq u\) for ancestry and \(j(v)\) for depth. Set
+\[
+ D=\{R(v):v\text{ a node}\},\qquad
+ K_v=\overline{\{R(u):v\preceq u\}},\qquad
+ m_v=\dens\Pred_C(v).
+\]
+Here \(\Pred_C(v)\) is the set of all starts visiting \(v\).
+Its threshold invariance above \(v\) gives density as in
+Section~\ref{sec:inputs}, and \(m_v\ge d_v>c_h/v\).
+Incomparable nodes have disjoint predecessor sets. For an integer
+start \(n\in B\), let \(b\) be its odd part and let \(b^*=b\) if \(3\nmid b\),
+\(b^*=S(b)\) otherwise. The first-hit chain of \(b^*\) is a path of
+the tree and visits exactly the tree nodes on the orbit up to the
+first \(1\). Moreover \(0\le R(n)-R(b^*)\le c(b)\). For any fixed
+\(\eta>0\), the starts with \(c(b)>\eta\) have density zero, since
+their odd parts are bounded and each contributes \(O(\log X)\)
+starts below \(X\).
+
+The tail bound gives two uniform shrinking facts. The subtree of
+every sufficiently large child of a \emph{fixed} parent contains only
+nodes greater than \(N\). Indeed, only finitely many nodes can lie
+on the paths from the finitely many nodes at most \(N\) to \(1\).
+For the same reason, above a sufficiently large depth no node is
+at most \(N\). It follows that \(K_w\) lies in
+\([R(v),R(v)+\mathcal T(N)]\) for all but finitely many children \(w\)
+of any fixed \(v\), and that
+\(\delta_k=\sup_{j(u)=k}\diam K_u\to0\).
+
+\begin{lemma}[Compactification by finite residues]\label{lem:compact}
+Let \(\operatorname{Ch}(v)\) be the children of \(v\). Then
+\[
+ K_v=\{R(v)\}\cup\bigcup_{w\in\operatorname{Ch}(v)}K_w.
+\]
+For the space \(\mathcal P\) of infinite paths from \(1\), use the
+path sum \(\Pi(y)=\sum_{i\ge1}c(y_i)\). It satisfies
+\[
+ K_1=D\cup \Pi(\mathcal P).
+\]
+\end{lemma}
+\begin{proof}
+A convergent sequence of descendant residues either has a subsequence
+in a fixed child subtree, or goes through distinct children, in which
+case the shrinking fact forces its limit to be \(R(v)\). Terms equal
+to \(R(v)\) give the other immediate case. Iterate this identity
+unless a finite residue is reached. Along the resulting path the
+diameters tend to zero, so the given point equals the path sum.
+Conversely, each partial path sum is a finite residue, and its limit
+lies in \(K_1\). The tail estimate bounds all path sums.
+\end{proof}
+
+\begin{lemma}[The unused sibling]\label{lem:sibling}
+For \(A=64/(9c_h\log2)\), every child \(w\) of \(v\ne1\) satisfies
+\[
+ c(v)<A(m_v-m_w).
+\]
+Consequently \(K_v\subseteq [R(v),R(v)+A m_v]\) for every \(v\).
+\end{lemma}
+\begin{proof}
+At least one of the two children obtained from exponents \(1,\ldots,6\)
+is different from \(w\). It is less than \(64v/3\), so its density
+is greater than \(3c_h/(64v)\). Disjointness bounds this density by
+\(m_v-m_w\), and \(c(v)<1/(3v\log2)\).
+Along a path \(v=v_0,v_1,\ldots,v_n=u\), extend once more to \(v_{n+1}\).
+Summing the inequalities at \(v_1,\ldots,v_n\) gives
+\(R(u)-R(v)\le A(m_{v_1}-m_{v_{n+1}})\le A m_v\).
+The extra edge pays for the last term, and none of the charged
+vertices is the root. Take closures.
+\end{proof}
+
+\begin{theorem}[Boundary measure and harmonic transform]\label{thm:boundary}
+For every node \(v\), its child densities sum to \(m_v\).
+There is a unique finite Borel measure \(M\) on \(\mathcal P\)
+with \(M([v])=m_v\) on cylinders. For each \(v\), the terminal law of
+starts through \(v\), with denominator \(X\) for starts below \(X\),
+is \(\Pi_*(M|_{[v]})\). In particular \(\nu=\Pi_*M\).
+With \(A(v)\) the sum of the edge exponents on the path to \(v\),
+\[
+ H(v)=m_v v\,2^{R(v)}=m_v 2^{A(v)}3^{-j(v)},\qquad
+ H(v)=\sum_{w}3\,2^{-s(w)}H(w).
+\]
+Under \(M/h\) the child transition probabilities are
+\(3\,2^{-s(w)}H(w)/H(v)\).
+\end{theorem}
+\begin{proof}
+All finite sums of child densities are bounded by \(m_v\).
+Remove the finitely many children whose subtree can meet \([1,N]\).
+For a start through \(v\) outside their predecessor sets, either
+\(b^*=v\) or all the nodes strictly above \(v\) on the start's path
+exceed \(N\). Thus
+\(R(n)\in[R(v),R(v)+\mathcal T(N)+c(b)]\).
+The starts with \(c(b)>\eta\) have density zero. The bounded Lipschitz
+cutoffs of the closed interval then bound the remaining density by
+\(\nu([R(v),R(v)+\mathcal T(N)+\eta])\). Let \(\eta\downarrow0\),
+then \(N\to\infty\), and use atomlessness from Theorem~\ref{thm:power},
+proved in Section~\ref{sec:power}. This proves conservation using
+finite subtraction and continuity of a measure.
+
+The cylinder weights now define consistent finite-dimensional
+distributions on the countable discrete node space. The extension
+theorem, after normalization by \(h\), gives \(M\). Cylinders generate
+the Borel sigma field, giving uniqueness. The path sum is a uniform
+limit of the finite sums by \(\delta_k\to0\).
+For a fixed finite family of level-\(k\) descendants of \(v\), compare
+the terminal residue to \(R(u)\) on the starts through each member
+\(u\). A Lipschitz test incurs at most its Lipschitz constant times
+\(\delta_k+c(b)\). The mean of \(c(b)\) tends to zero by the preceding
+bounded-odd-part count. Exhaust the level at fixed \(k\), using
+conservation to make the missed density tend to zero, and then let
+\(k\to\infty\). The resulting sums are exactly the limits of the
+cylinder integrals. Finally, \(2^{R(w)-R(v)}=2^{s(w)}v/(3w)\).
+This gives \(m_w/m_v=3\,2^{-s(w)}H(w)/H(v)\) and hence the stated
+harmonicity and transition law.
+\end{proof}
+
+The infinite path image is Borel: by Lemma~\ref{lem:compact} it is
+the union of \(K_1\setminus D\) and a subset of the countable set
+\(D\). The pushforward identity and atomlessness show that it
+carries \(\nu\) even after removing the countable set
+\(\{R(n):n\in B\}\).
+
+\begin{proposition}[Support, comparison and lower mass]\label{prop:comparison}
+One has \(\supp\nu=K_1\),
+\(\Leb(K_1\cap E)\le A\nu(E)\) for every Borel set \(E\), and
+\[
+ \nu([x-\mathcal T(N),x+\mathcal T(N)])>c_h/(128N)
+ \quad(x\in K_1,\ N\ge2,\ N\text{ integral}).
+\]
+\end{proposition}
+\begin{proof}
+For starts in \(B\), \(R(b^*)\in K_1\) and the discrepancy
+\(R(n)-R(b^*)\le c(b)\) exceeds any fixed positive \(\eta\) only on
+a density-zero set. A Lipschitz test supported a positive distance
+from \(K_1\) therefore integrates to zero against \(\nu\). This proves
+\(\supp\nu\subseteq K_1\).
+For the lower estimate, cut every forward chain at its first node
+\(v\le N\). This covers \(K_1\) by the finitely many intervals
+\(F_v=[R(v),R(v)+\mathcal T(N)]\). Let \(s_0\) be the first exponent
+with \(2^{s_0}v\ge 3N+4\). One of the next six exponents starting at
+\(s_0\) gives a unit child \(w\) with
+\(N<w<64N+85\), since \(2^{s_0}v<2(3N+4)\) and \(s\le s_0+5\).
+Integrality and \(N\ge2\) give \(w\le128N\).
+Every safe start to \(w\) adds to \(R(v)\) only distinct odd states
+above \(N\). Its residue therefore lies in \(F_v\).
+Closed-set cutoffs bound \(\nu(F_v)\) below by \(d_w>c_h/(128N)\).
+For \(x\in F_v\) the interval \(F_v\) lies in the stated ball.
+This gives \(K_1\subseteq\supp\nu\). If \(q>1/\sigma\), choose
+\(N=\lceil(D_q/a)^q\rceil\) with
+\(\mathcal T(N)\le D_q N^{-1/q}\). The same estimate gives the lower
+bound of Theorem~\ref{thm:power}.
+
+For the comparison, fix a compact \(F\subset K_1\cap U\) for open
+\(U\). At a sufficiently large level \(k\), every \(K_u\) at that
+level meeting \(F\) is contained in \(U\), since \(\delta_k\to0\).
+These subtrees cover \(F\) except for a subset of the countable set
+\(D\) by Lemma~\ref{lem:compact}. Lemma~\ref{lem:sibling} bounds
+the sum of their lengths by \(A\sum_u m_u\). Their disjoint cylinders
+map into \(U\), so the sum of their masses is at most \(\nu(U)\).
+Take the supremum over \(F\), then use outer regularity of \(\nu\)
+for arbitrary Borel \(E\).
+\end{proof}
+
+\begin{proof}[Proof of the nullity, topology and dimension in Theorem~\ref{thm:headline}]
+Theorem~\ref{thm:gauge}, proved below, gives a Lebesgue-null carrier
+\(N\) of \(\nu\). Its complement has zero \(\nu\)-mass, hence zero
+Lebesgue measure on \(K_1\) by Proposition~\ref{prop:comparison}.
+This gives \(\Leb(K_1)=0\). Every finite residue is approached
+strictly from above along children with exponents tending to infinity.
+The closure is thus perfect. It is nonempty and compact, and no
+nondegenerate interval lies in it. The compact perfect totally
+disconnected subset \(K_1\) of the line is homeomorphic to the Cantor
+set. Domination by \(\cH^{g_+}\) and \(g_+(t)=o(t^s)\) for every
+\(s<1\) imply that every set of dimension less than one has zero
+\(\nu\)-mass. Since \(h>0\), the dimension of \(K_1\) is one.
+\end{proof}
+
+\section{Power bounds from first failed descent}\label{sec:power}
+
+For any \(n\) let \(o_k(n)\) be the number of odd inputs in the
+first \(k\) shortcut steps. Multiplying the step factors gives
+\begin{equation}\label{eq:product}
+ T^k(n)=n\,3^{o_k(n)}2^{-k}
+       \prod_{i<k,\,T^i(n)\ {\rm odd}}(1+1/(3T^i(n))).
+\end{equation}
+The initial \(k\) parities are in bijection with residues modulo
+\(2^k\). In fact, replacing \(n\) by \(n+b2^k\) preserves these
+parities and shifts \(T^k(n)\) by \(b3^{o_k(n)}\), by induction on \(k\).
+Two starts first differing in bit \(i\) have opposite parities at
+step \(i\), since the induced difference at that step is odd.
+
+\begin{lemma}[Counting from one octave]\label{lem:fresh}
+For \(b\ge4,\ z\ge2,\ 0\le K\le z\) with \(K\) integral and every odd \(u\),
+\[
+ \PP(J_z(W_b)\le K,\ \Pass_z(W_b)=u)
+ \ll (K+1)^2/z+(K+1)/b.
+\]
+For every \(0<\chi<\sigma\) there is \(0<\beta<1\) such that, if
+\(2\le w\le2b\) and \(K=\lfloor\log_2(2b)/\beta\rfloor\le w\),
+\[
+ \PP(J_w(W_b)>K)\ll_\chi (K+1)^2 w^{-\chi}.
+\]
+\end{lemma}
+\begin{proof}
+Suppose \(J_z(n)=j\le K\), with landing \(u\), and let \(s\) be
+the total valuation up to \(u\). The product formula gives
+\[
+ \log_2 n=\log_2 u-j\lambda+s-e,\quad
+ 0\le e\le j/(3z\log2).
+\]
+At \(j=0\) there is at most one start. For \(j>0\) the octave
+permits at most two integers \(s\), because the interval of allowed
+totals has length less than \(2\). At each \((j,s)\) the formula
+confines \(n\) to an interval of length \(O(bj/z)\).
+Summation over \(j\) and division by the number of odd starts
+gives the first assertion.
+
+Choose \(\beta>0\) and \(1/2<q_0<(1-\beta)/\lambda\) with
+\(H_2(q_0)<1-\chi\). For \(v\le z\), put \(k=\lfloor\log_2 z\rfloor\).
+If \(J_{z^{1-\beta}}(v)>k\) for odd \(v\), then none of
+\(T^0(v),\ldots,T^k(v)\) can be at most \(z^{1-\beta}\).
+An even visit there would give the next odd value there, reached in
+at most \(k\) Syracuse steps. By \eqref{eq:product},
+\[
+ o_k(v)\big(\log3+1/(3z^{1-\beta})\big)
+ > k\log2-\beta\log z .
+\]
+For large \(z\) this requires \(o_k(v)>q_0 k\).
+At most \(2^{kH_2(q_0)}\) binary words meet this requirement, by the
+binomial bound obtained by weighting words with Bernoulli parameter
+\(q_0\). Each residue modulo \(2^k\) has at most two representatives
+at most \(z\). Thus \(O_\chi(z^{1-\chi})\) landings are bad at this stage,
+with a larger constant covering small \(z\).
+
+Starting from \(z_0=2b\), decrease thresholds by
+\(z_{i+1}=\max(w,z_i^{1-\beta})\) until \(w\) is reached. A stage
+from \(z_i\) fails if its continuation takes more than
+\(\lfloor\log_2 z_i\rfloor\) odd steps, including infinite time.
+Before the first failure the total time spent is at most \(K\),
+by the geometric series for \(\log z_i\). There are
+\(O_\chi(z_i^{1-\chi})\) bad points at \(z_i\).
+Count each point from the original octave using the first assertion.
+The probability that \(i\) is the first failure is
+\(O_\chi((K+1)^2z_i^{-\chi})\), since \(z_i\le2b\).
+The inverse sequence of thresholds has
+\(z_{I-1-j}>w^{(1-\beta)^{-j}}\ge w^{1+j\beta}\), where \(z_I=w\).
+Summing over stages gives the second assertion.
+\end{proof}
+
+\begin{proof}[Proof of the upper bounds in Theorem~\ref{thm:power}]
+At a desired cutoff \(z\), take \(b=\exp(z^\eta)\),
+\(Q=b^{1/\alpha}\), and \(K=\lfloor\log_2(2b)/\beta\rfloor\).
+For \(0<\eta<1\) and large \(z\), \(Q>z\) and \(K\le z\).
+A test of the eventual \(z\)-landing can be applied to the
+\(Q\)-landing, since the passages compose. For any set \(A_0\)
+of odd landings at most \(z\), \eqref{eq:transfer} and
+Lemma~\ref{lem:fresh} give, uniformly for \(y\ge b\),
+\[
+ \PP(\Pass_z(W_y)\in A_0,\ J_z(W_y)<\infty)
+ \ll_\chi (K+1)^2(z^{-\chi}+\#A_0/z)
+          +(K+1)\#A_0/b+O_D((\log Q)^{-D}).
+\]
+For an odd target \(p\), safety is precisely first Syracuse landing
+at \(p\) below threshold \(p\) on the odd part. All intermediate
+ordinary even states exceed the subsequent odd state. Passing to the
+natural density by the octave bound, use \(z=p,\ A_0=\{p\}\).
+For the minimum tail, apply the \(Q\)-landing test of failed
+\(z\)-passage. The fresh probability is bounded by
+\(O_\chi((K+1)^2z^{-\chi})\). The remote probability includes in
+addition \(\PP(m(W_y)>Q)\ll_D(\log Q)^{-D}\).
+Choose \(\chi\) close to \(\sigma\), then \(2\eta\) small compared
+with \(\epsilon-(\sigma-\chi)\), and finally \(\eta D\ge1\).
+The bounds follow as \(y\to\infty\), using the minimum law for the
+tail.
+
+For the modulus, let \(a\) be small and let \(I\) have length \(a\)
+(or use a union of \(N_0\) such intervals).
+Write \(F_f(n)=R_*(n)+f(m(n))\). Take a small \(\eta>0\), and now set
+\[
+ b=\exp(a^{-\eta}),\qquad Q=b^{1/\alpha},\qquad
+ w=a^{-1/(1+\sigma)},\qquad K=\lfloor\log_2(2b)/\beta\rfloor .
+\]
+Then \(K\le w\), and \(\mathcal T(Q)\le a\).
+Enlarge \(I\) to open intervals with total enlargement \(O(a)\)
+per component. Apply the octave bound, discard the remote failures
+at \(Q\), transport the landing test at \(Q\), and undo the split
+\eqref{eq:split} at the fresh octave. The resulting upper bound
+is a constant times the probability that \(F_f(W_b)\) is in intervals
+of length \(O(a)\), plus \(O_D((\log Q)^{-D})\). This uses
+\(F_f(W_y)-F_f(\Pass_Q(W_y))\in[0,a]\) whenever \(Q\)-passage succeeds.
+
+Discard \(J_w(W_b)>K\) at a cost \(O_\chi((K+1)^2w^{-\chi})\).
+For each remaining landing \(u\le w\) and \(j=J_w\le K\), the product
+formula modulo \(1\) gives
+\[
+ F_f(W_b)\equiv \log_2 u-j\lambda-\log_2 W_b+F_f(u)\pmod1 .
+\]
+For fixed \(u,j\), the event thus restricts \(\log_2 W_b\bmod1\)
+to arcs of length \(O(a)\). The probability of an arc of length
+\(l\) is \(O(l+1/b)\), by splitting its inverse image in the
+octave into at most two intervals and counting odds.
+Drop the landing and clock constraints after imposing the arc.
+The resulting cost is \(O(N_0 w(K+1)a)\). With \(N_0=1\), both
+\(w(K+1)a\) and \((K+1)^2 w^{-\chi}\) are \(O(a^\gamma)\)
+for \(\chi\) sufficiently close to \(\sigma\) and \(\eta\) sufficiently
+small. Take \(\eta D>\gamma\). All constants are independent of
+\(f\) and the interval positions.
+\end{proof}
+
+\section{Gauges of the cell laws}\label{sec:gauges}
+
+\subsection{The lower count at one scale}
+Fix \(r\). Let \(E\) be a union of \(n\) intervals of length at most
+\(t\), take \(x=(D/t)^{40}\) with \(D\) large so that \(\mathcal T(x)\le t\),
+and take \(b=x^\alpha\). Enlarge each interval to an open one and transport
+its landing test as above, using the additive difference in
+\eqref{eq:transfer}. By \eqref{eq:split}, the fresh source is on the
+same cell with residue in \(n\) intervals of length at most \(4t\).
+The error \(o(1)\) is independent of \(n\) and of the interval locations.
+For fixed \(K\), discard
+\(|J_*(W_b)-\log b/d|>K\sqrt{\log b}\) using the octave CLT on the cell.
+For each of the remaining \(O(K\sqrt{\log b})\) possible clocks \(j\)
+and each enlarged interval \(I\), \eqref{eq:product} imposes
+\[
+ \log_2 W_b\bmod 1\in \log_2r-j\lambda-I\bmod1 .
+\]
+Dropping the clock condition after this restriction gives the bound
+\begin{equation}\label{eq:one-width}
+ \nu_r(E)\le C K n\,g(t)+2p_r\overline\Phi(K/\sigma_J)+o(1).
+\end{equation}
+Here \(\overline\Phi\) is the standard normal upper tail and \(K\ge1\).
+For \(\nu_r(E)\ge\theta>0\), take \(K\) with the normal term below
+\(\theta/3\), then take \(t\) small. This proves \(N_\theta(t)\gg1/g(t)\).
+
+\subsection{Domination for covers of many diameters}\label{sec:many-widths}
+We control all passage clocks of one remote orbit at once. Let
+\(L_i=\alpha^i,\ Z_i=e^{100L_i},\ b_i=Z_i^\alpha\).
+At the fresh octave \(b_i\), use the prefix estimate of
+Lemma~\ref{lem:good} with thresholds \(Z_i\) and \(Z_{i-1}\).
+The source exponents are \(\alpha\) and \(\alpha^2\), respectively.
+The same proof gives, for \(w_i=C_0\sqrt{L_i\log(i+2)}\) with
+absolute \(C_0\) sufficiently large,
+\begin{equation}\label{eq:clock-tube}
+ \PP\left(\left|J_x(W_{b_i})-\log(b_i/x)/d\right|>w_i\right)
+ \ll (i+2)^{-2},\qquad x\in\{Z_i,Z_{i-1}\}.
+\end{equation}
+Indeed the maximal-deviation bound for the geometric valuation sums,
+with cutoff a small constant times \(w_i\), is
+\(2\exp(-c_0 w_i^2/L_i)+O(x^{-7/10})\).
+On its complement the affine formula ensures crossing by \(n_0\).
+The product bounds at the crossing and at the preceding state put
+the clock within \((\log2/d)\) times the deviation cutoff plus \(O(1)\)
+of \(\log(b_i/x)/d\). This also counts failed passage in the error.
+
+Fix a base index \(i_*\) with \(Z_{i_*}\ge r\). Let \(P_i=\Pass_{Z_i}(W_y)\)
+on the cell \(r\), for \(i_*\le i\le I\) and \(y\ge b_I\).
+For \(i>i_*\), test on \(P_i\) whether its time to \(Z_{i-1}\)
+deviates by more than \(2w_i\) from \(\log(Z_i/Z_{i-1})/d\),
+restricting the test to the cell \(r\). Transport this one test
+to \(b_i\). There the passage composition and
+\eqref{eq:clock-tube} bound the probability by \(O((i+2)^{-2})\).
+The remote error is at most
+\(\epsilon_i=O((i+2)^{-2}+L_i^{-c})\), a summable sequence.
+Except for one event of probability at most \(\sum_{i>i_*}\epsilon_i\),
+on cell \(r\) the clocks telescope to
+\begin{equation}\label{eq:landing-tube}
+ |J_*(P_i)-\log Z_i/d|\le B_{i_*}+C_1\sqrt{L_i\log(i+2)}.
+\end{equation}
+Here \(B_{i_*}<\infty\) bounds the base clock error on the finitely
+many odd integers up to \(Z_{i_*}\); the other terms sum as a geometric
+series.
+
+Cover a compact set by finitely many open intervals \(I_j\).
+Assign each interval to \(i\) by
+\(L_i\le\log(1/|I_j|)<L_{i+1}\), and take all widths small enough
+that every occupied index satisfies \(\sqrt{L_i}>B_{i_*}\) and
+\(\mathcal T(Z_i)\le e^{-L_{i+1}}\). On the good event of
+\eqref{eq:landing-tube}, each hit of an interval assigned to \(i\)
+is included in the landing test at \(Z_i\) specifying the tube
+and the expanded intervals on cell \(r\).
+Transport the union test at index \(i\) once to \(b_i\).
+Undo the passage split and use \eqref{eq:clock-tube}. Outside
+its failure event \(J_*(W_{b_i})\) has \(O(\sqrt{L_i\log(i+2)})\)
+possible values, uniformly in \(i_*\). Each value costs \(O(|I_j|)\)
+per interval by the same arc count as in \eqref{eq:one-width},
+since \(1/b_i\le |I_j|\). The resulting bound for the compact set,
+after \(y\to\infty\) in the open-cover octave bound, is
+\[
+ \sum_{i>i_*}\epsilon_i+\sum_{i\ge i_{\min}}\epsilon_i
+ +C_2\sum_j |I_j|\sqrt{L_{i(j)}\log(i(j)+2)} .
+\]
+Here \(i_{\min}\) is the smallest possible index for the widths under
+consideration. Since \(i\asymp\log L_i\), the summands are
+\(O(g_+(|I_j|))\). For a countable Hausdorff cover, enlarge each
+set to an open interval at an arbitrarily small total extra gauge
+cost, by continuity of \(g_+\) including at zero, and use a finite
+subcover. Take the diameter cutoff to zero first and then
+\(i_*\to\infty\). Inner regularity of \(\nu_r\) gives
+\begin{equation}\label{eq:domination}
+ \nu_r(E)\le C\,\cH^{g_+}(E)\qquad(E\text{ Borel}).
+\end{equation}
+The single event in \eqref{eq:landing-tube} permits this limit even
+when the cover contains intervals of arbitrarily different widths.
+
+\subsection{A marked source of size \(b/\sqrt{\log b}\)}
+
+Fix \(1<e<1+0.02d\), put \(\upsilon=(e-1)/d\), \(b=x^e\),
+\(L=\log x\), and \(m_0=\lfloor\sqrt{\upsilon L}/4\rfloor\).
+All onsets here may depend on \(e\). Let \(p/q\) be the convergent of
+\(\lambda\) of least denominator \(q\ge10m_0\). If \(p'/q'\)
+is its predecessor, then \(q'<10m_0,\ \|q'\lambda\|<1/q\).
+The distinct integers \(3^{q'}\) and \(2^w\), with \(w\) nearest
+to \(q'\lambda\), differ by at least one. The mean-value theorem
+applied to their logarithms gives
+\(\|q'\lambda\|\ge1/(\sqrt2\,3^{q'}\log2)\).
+Thus \(q<3^{10m_0}=b^{o(1)}\).
+
+In \(\Z/q\Z\), mark \(0,m_0,2m_0,\ldots,
+m_0\lfloor(q-1)/m_0\rfloor\). The cyclic gaps are at most \(m_0\).
+Multiply by \(p\) and translate so all marked residues \(a\)
+have representatives between \(5\) and \(q-5\). Such a translate
+exists since \(9\lceil q/m_0\rceil<q\) for \(m_0\ge10\)
+and \(q\ge10m_0\). Any sequence of \(m_0\) iterates of the rotation
+by \(\lambda\) comes within \(0.6/q\) of a marked \(a/q\).
+To see this, round its initial point to a grid point, incurring
+\(1/(2q)\) error. The rotated grid path with step \(p/q\) hits
+a mark, by the original spacing, and the rotation error is at most
+\(m_0/q^2\le1/(10q)\).
+
+Restrict \(W_b\) to those \(v\) with \(\log_2(v/b)\) within \(2/q\)
+of a marked \(1-a/q\), and denote the conditional source by \(V_b\).
+The arcs are away from the ends of \([0,1]\); their union has
+length between \(2/(3m_0)\) and \(4.4/m_0\), using the disjoint
+subarcs of radius \(1/(3q)\) for the lower bound.
+The resulting physical source is a union of \(O(q/m_0)\)
+intervals of total length \(\asymp b/m_0\) with absolute constants.
+Counting odds in these intervals shows
+\begin{equation}\label{eq:marked-source}
+ 0.45/m_0\le\PP(W_b\text{ is marked})\le 6.3/m_0
+\end{equation}
+eventually. In fact, the change of variable \(v=b\,2^t\) has
+derivative between \(b\log2\) and \(2b\log2\), and the error in
+counting odds is at most one per interval. The upper bound on
+the physical length also gives \(n_b\le 3.1b/m_0\) for the
+number \(n_b\) of marked odd starts, since \(4.4\log2<3.1\).
+
+\begin{lemma}[Landing minorant]\label{lem:minorant}
+With the marked source above, uniformly over \(0\le G\le1\),
+\[
+ \E[G(\Pass_x(V_b));J_x(V_b)<\infty]\ge (d/260)H_x(G)-O_e(L^{-1}).
+\]
+\end{lemma}
+\begin{proof}
+Use the shell \(\mathcal M_x\), weight \(\phi_x(M)\), and fibre
+notation of Appendix~\ref{app:passage}. For \(M\in\mathcal M_x\),
+put \(N_M=\log(2b/M)/d\) and choose one \(k\) from
+\(\lfloor N_M\rfloor,\ldots,\lfloor N_M\rfloor+m_0-1\)
+such that the fractional part of \(u=\log_2(2b3^k/M)\) is within
+\(0.6/q\) of a marked point \(a/q\). This is possible by the rotation
+argument. The shell gives \(N_M=\upsilon L-\ell+O(L^{7/10})\).
+For sufficiently large \(L\), \(15m_0^2\le k\le17m_0^2\),
+\(\upsilon L/2\le k\le0.02L\), and the range of all selected \(k\)
+has \(O(L^{4/5})\) integers. For \(s=\lfloor u\rfloor\),
+\[
+ |s-2k|=|(2-\lambda)(N_M-k)-\{u\}|\le m_0 .
+\]
+The fibre error \(O(3^k/M)=O(x^{-0.978})\) is \(o(1/q)\).
+Hence the octave forces \(s=\lfloor u\rfloor\), and every source in
+the selected fibre is marked by its mantissa. Keep the sources
+whose first \(k\) valuations satisfy the good-prefix condition.
+By Lemma~\ref{lem:reduction}, each kept source hits \(x\) at
+\(k+\ell\), with landing \(\Pass_x(M)\). The kept fibres over
+distinct \(M\) are disjoint: distinct \(k\) give different first
+passage times, and equal \(k\) determine a unique iterate \(M\).
+
+Using the exact fibre count \eqref{eq:fibre} and the uniform
+coarse comparison \eqref{eq:coarse-paper} gives the fibre's
+main probability
+\[
+ 2d\,\phi_x(M)2^{-\{u\}}p_k(s).
+\]
+The relative error is \(O_e(L^{-1/10}\log L)\).
+The sum over \(M\) of absolute remainders is \(O_{e,D}(L^{-D})\)
+for any prescribed \(D\). Indeed, for fixed \(k\) the cost
+of dropping the good-prefix condition sums to at most the
+bad-prefix probability. For the mixing remainder group the selected
+points by \((k,s)\). There are \(O(L^{4/5}(2m_0+1))\) groups.
+The harmonic fibre bound \eqref{eq:harmonic-paper} gives the
+\(\ell^1\) error in each group without a factor \(3^k\); choose
+its exponent larger than \(D+2\).
+
+Stirling's formula gives
+\(p_k(s)=(4\pi k)^{-1/2}\exp(-(s-2k)^2/(4k))(1+o(1))\)
+uniformly here. The bounds on \(k\) and \(s-2k\) give
+\(p_k(s)\ge1/(20m_0)\), using
+\(e^{-1/60}/\sqrt{68\pi}>1/20\).
+Thus the main term is at least \(d\,\phi_x(M)/(20m_0)\).
+Absorb the relative error by a factor \(1/2\), sum against the
+test \(G(\Pass_x(M))\), and divide by the marked probability.
+Since \(40\cdot6.3<260\), the coefficient is at least \(d/260\).
+Take \(D=2\) to obtain the stated additive error after division.
+\end{proof}
+
+\subsection{Clustering, transport and the upper count}
+
+Fix \(0<\beta<1/4\) and choose \(e\) as above with \(1/e>1-\beta\).
+Let \(H_0=\lfloor b^\beta\rfloor\) and \(a_0=H_0/b\).
+On each marked component, partition its odd starts into blocks of
+\(H_0\) consecutive odd starts and a possible remainder. Choose a
+uniform random anchor in each full block. Put
+\(k_0=\lfloor(\log_2 b)/2\rfloor\).
+
+Write \(n_b\) for the number of marked starts, \(l_b\) for the total
+physical length and \(c_b\) for the number of components.
+For each nonzero even offset of absolute value below \(2H_0\),
+a pair with that offset has anchor probability \(1/H_0\).
+The number of possible bad starts for that offset is at most
+\[
+ (l_b+c_b2^{k_0}) B_0
+       \sqrt{(1+\log(2H_0))/k_0}
+\]
+by the residue count of P05. Summing the offsets and dividing
+by \(H_0 n_b\) gives a proportion bounded by
+\((4+o(1))B_0\sqrt{2\beta\log2}\), since
+\(n_b=l_b/2+O(c_b)\),
+\(l_b\asymp b/m_0\), and \(c_b=O(q/m_0)\).
+Some choice of anchors attains this bound. Remainder blocks
+cost \(O(c_bH_0/n_b)=o(1)\). Thus the missed proportion is at most
+\(6B_0\sqrt\beta+o(1)\), with no \(e\)-dependence in the coefficient.
+
+Every successful pair on cell \(r\) coalesces by time \(k_0\) with the
+same odd count. Neither path can reach \(r\) in that time since each
+state is at least its start divided by \(2^{k_0}\), which exceeds
+\(r\) for large \(b\). Consequently both are on the same cell with
+equal shortcut and odd clocks to the minimum. The exact product
+identity gives \(R_*(v)-R_*(w)=\log_2(w/v)\) for anchor \(w\)
+and start \(v\). Its absolute value is less than \(3a_0\).
+This includes the trivial pair \(w=v\).
+Let \(E_0\) be the union of the closed \(3a_0\)-neighborhoods of
+the residues of cell-\(r\) anchors, and \(F\) its closed
+\(2a_0\)-enlargement. Thus \(F\) uses at most \(3.1b/(m_0H_0)\)
+intervals of length \(10a_0\).
+
+Test a landing below \(x\) for cell \(r\) and distance greater
+than \(a_0\) from \(E_0\). On good prefixes of the fresh source the
+residue lost before \(x\) is \(O(L/x)=o(a_0)\), since \(1/e>1-\beta\).
+Bad prefixes have probability \(o(1)\) even upon conditioning on
+the marked set of probability \(\asymp 1/m_0\).
+Hence the landing test on \(V_b\) is at most
+\(6B_0\sqrt\beta+o(1)\). Lemma~\ref{lem:minorant} and
+\eqref{eq:transfer} give the upper bound
+\((1560/d)B_0\sqrt\beta+o(1)\) for the same test on remote sources.
+
+To recover the remote residue, first land at \(Q=x^{80}\).
+The prefix through this first landing loses at most
+\(\mathcal T(Q)=O(x^{-2})\). On cell \(r\), bound the time to the
+minimum of the \(Q\)-landing by \(2\log(Q^\alpha)/d\)
+except for \(o(1)\) probability, uniformly for sources \(y\ge Q^\alpha\).
+This follows by transporting the test of a large remaining clock
+to \(Q^\alpha\), where the remaining clock is bounded above by
+the full clock and the octave CLT gives the required tail.
+From \(Q\) to \(x\) the residue loss is then \(O((\log x)/x)\),
+as all odd inputs of that portion exceed \(x\).
+The full loss through first landing at \(x\) is at most \(a_0\)
+outside this exceptional event. A cell-\(r\) residue outside
+\(F\) therefore passes the landing test. The complement of \(F\)
+is open, so the octave bound gives
+\begin{equation}\label{eq:cover}
+ \nu_r(\R\setminus F)\le(1560/d)B_0\sqrt\beta+o(1).
+\end{equation}
+The parameters \(\beta,e,b\) are chosen in this order.
+
+For fixed \(\theta<p_r\), choose \(\beta\) with the leading
+term in \eqref{eq:cover} less than \((p_r-\theta)/2\), then fix \(e\).
+For each small \(t\) take \(b=(10/t)^{1/(1-\beta)}\).
+Then \(t/2\le10a_0\le t\), and \(m_0\asymp_e\sqrt{\log(1/t)}\).
+Each interval of \(F\) meets at most two half-open grid bins of
+width \(t\). Thus \(N_\theta(t)\le124/(m_0t)\). For small \(t\)
+one has \(m_0\ge\sqrt{\upsilon L}/5\) and
+\(L=\log(10/t)/(e(1-\beta))\ge\log(1/t)\).
+In particular the upper constant in Theorem~\ref{thm:gauge}
+can be taken as \(350/\sqrt{e-1}\), because \(620\sqrt d<350\).
+This proves the upper bound at every small \(t\). The addends before conditioning in
+Lemma~\ref{lem:minorant} are summable fibre errors of
+arbitrarily high logarithmic order. A whole-octave total-variation
+error divided by the marked-source probability would grow.
+
+\subsection{The carrier at the critical gauge}
+
+Write \(\mu=\nu_r\). For \(\epsilon>0\), cover mass at least
+\(p_r-\epsilon\) with at most \(C_\epsilon/g(t)\) bins at each
+small \(t\). A covered bin containing a point \(x\) with
+\(\mu(B(x,2t))<u g(2t)\) has mass below \(2u g(t)\).
+Thus the mass where this inequality holds is at most
+\(\epsilon+2uC_\epsilon\). Along a sequence \(t_j\downarrow0\),
+every point with \(\limsup_{a\downarrow0}\mu(B(x,a))/g(a)=0\)
+eventually satisfies the inequality. Fatou's lemma, then
+\(u\downarrow0\) and \(\epsilon\downarrow0\), gives zero mass to
+these points.
+
+For \(j\ge1\) consider points admitting arbitrarily small
+balls with \(\mu(B(x,t))>g(t)/j\). These sets are Borel, since open
+ball mass is lower semicontinuous in \(x\) and the tests may be
+made at rational radii by continuity of \(g\).
+A disjoint selection of such balls covers the set after fivefold
+enlargement. Its total \(\cH^g\) cover cost is at most
+\(10j\,p_r\), since \(g(10t)\le10g(t)\); take radii arbitrarily small.
+The countable union of these finite-gauge sets has full mass.
+Every gauge \(t L(t)^s\) with \(s<1/2\) is \(o(g)\), so its
+Hausdorff measure of this union is zero.
+For \(s>1/2\) one has \(g_+(t)=o(t L(t)^s)\).
+By \eqref{eq:domination}, any set of finite \(t L(t)^s\)-measure
+has zero \(\mu\)-mass, and the same holds for a countable union
+of such sets. These claims use gauges only at small diameters,
+where each is increasing. This proves Theorem~\ref{thm:gauge},
+including singular continuity by Theorem~\ref{thm:power}.
+The zero-mass cells have zero laws, and all translates and
+countable mixtures of the cell laws are carried by Lebesgue-null
+sets. Folding on any circle preserves singularity and atomlessness
+by countably many translates of fundamental intervals.
+
+\section{The shortcut modulation}\label{sec:clocks}
+
+Let \(\bar\nu\) be the image on the circle of period \(\lambda\).
+For \([x]_\lambda\in[0,\lambda)\), put
+\(q_\lambda(x)=(\log2)2^{[x]_\lambda}/(2^\lambda-1)\).
+P03's modulation is
+\(\Omega(z)=(\lambda/h)\int q_\lambda(z-r)\,d\bar\nu(r)\).
+This is continuous by dominated convergence, since the jump of
+\(q_\lambda\) meets a \(\bar\nu\)-null singleton for each \(z\).
+The kernel has circle integral \(1\) and derivative
+\((\log2) q_\lambda\,dz-(\log2)\delta_0\) as a signed measure.
+Therefore
+\[
+ d\Omega=(\log2)\Omega\,dz-(\lambda\log2/h)\,d\bar\nu .
+\]
+The positive density and singular negative measure are mutually
+singular. The first gives the almost-everywhere classical derivative
+and, since \(\int_0^\lambda\Omega\,dz=\lambda\), the two variation
+masses are \(\lambda\log2\) each. In particular
+\(\TV(\Omega)=2\log3\).
+
+In the P03 normalization,
+\[
+ \TV_1(\Omega)=\lambda^{-1}\int_0^\lambda|\Omega(z+1)-\Omega(z)|\,dz,
+ \qquad
+ D(\Omega)=\min_c\lambda^{-1}\int_0^\lambda|\Omega(z)-c|\,dz .
+\]
+Continuity and the positive derivative almost everywhere make
+\(\Omega\) nonconstant. If \(\TV_1(\Omega)=0\), continuity and
+the irrational rotation by \(1\) on the circle of length \(\lambda\)
+force constancy. Hence both quantities are positive.
+These qualitative shortcut conclusions use no census. P03's explicit
+numerical shortcut lower bounds use its computer-assisted residue bound.
+
+For fixed \(0 < \delta \le 1\) and any fixed positive central-window parameter
+\(K\), P03 Theorem E(a) gives
+\[
+ E(\delta)=1-\lambda^{-1}
+  \Leb\big((\Sc+[0,\log_2(1+\delta)))\bmod\lambda\big)
+\]
+for the clocks \(|j-(2/d)\log X|\le K\sqrt{\log X}\).
+Its support and positive predecessor inputs are furnished by
+Proposition~\ref{prop:comparison} and Theorem~\ref{thm:floor}.
+The circle measure of the compact support image is zero and its
+shrinking closed neighborhoods have measure tending to zero.
+The displayed sumset is contained in such a neighborhood.
+This proves the stated order of limits in Theorem~\ref{thm:clocks}.
+
+\section{Directed gaps and reciprocal caps}\label{sec:gaps}
+
+If \((a,b)\) is a bounded gap of \(K_1\), then \(b\) cannot be an
+infinite path sum, since along that path the finite sums strictly
+increase to it. Lemma~\ref{lem:compact} gives \(b=R(u)\) for a node
+\(u\ne1\). The product identity gives \(2^{-R(u)}=3^{j(u)}u/2^{A(u)}\).
+As \(u\) is an odd unit, the \(2\)-adic and \(3\)-adic valuations of
+this rational determine \(A(u)\) and \(j(u)\), and then determine \(u\).
+Thus the right endpoint has a unique node. Its parent has residue
+strictly below \(a\), since \(R(S(u))<b\) and each finite residue is
+approached strictly from above by child residues. Hence
+\(b-a<c(u)\). For \(u\ne5\), \(u\ge7\) and
+\(c(u)\le\log_2(22/21)\).
+The start \(w=5244161\) goes to \(1\) in \(100\) shortcut steps with
+\(49\) odd inputs, by exact iteration of \(S\).
+Its residue satisfies
+\[
+ R(5)-R(w)=\log_2\!\left(\frac{3^{48}w}{5\cdot2^{96}}\right)
+ \in(\log_2(22/21),\,0.0785525).
+\]
+In a gap ending at \(R(5)\) one has \(a>R(w)\) by the same child
+argument. This proves the gap claim of Theorem~\ref{thm:headline}.
+Each left endpoint is an infinite path sum, since finite residues
+have points strictly above them arbitrarily close.
+
+The inverse path also gives an exact coding if desired. For exponents
+\(s_1,\ldots,s_k\) from \(1\), put \(A_i=s_1+\cdots+s_i\) and
+\(F_i=\sum_{j=1}^i3^{j-1}2^{-A_j}\).
+Then \(y_i=2^{A_i}(1-F_i)/3^i\) by the inverse recurrence.
+The empty word gives the root. A nonempty finite word with
+\(s_1\ne2\) is admissible exactly when
+\(3^k\mid 2^{A_k}(1-F_k)\) and \(3^{k+1}\nmid 2^{A_k}(1-F_k)\).
+Indeed, divisibility at time \(k\) implies divisibility at every
+earlier time by reduction in \(\mathbb Z_3\), all intermediate
+quotients are odd, and each next step forces its parent to be a unit.
+Integrality and positivity propagate by \(y_i=(2^{s_i}y_{i-1}-1)/3\).
+An infinite word with \(s_1\ne2\) is admissible exactly when
+\(\sum_{j\ge1}3^{j-1}2^{-A_j}=1\) in \(\mathbb Z_3\). Its real path
+sum is \(-\log_2(1-\lim_iF_i)\), since this holds for each finite
+residue and the sums are bounded by orbit sparsity.
+
+\begin{theorem}[Unconditional reciprocal caps]\label{thm:caps}
+Let \(H=28\,019\,077\,177\,231\,758\,494\).
+Along any finite shortcut path whose inputs exceed \(H\) and are
+pairwise distinct, the sum of the reciprocals of the odd inputs
+is less than both \(4/25\) and \(63/500\). The endpoint is unrestricted.
+More precisely, the bounds are \(C_H\) and \(K_H\) below, with
+\[
+ C_H<0.159723990080728276,\qquad K_H<0.125925717562849100 .
+\]
+\end{theorem}
+\begin{proof}
+We use the canonical shell counts and balance of \cite{NFB}.
+For a block from \(x\) put \(x_t=T^t(x)\) and
+\[
+ \mathcal B(x,j)=\sum_{t<j,\ x_t\ {\rm odd}}1/x_t+8/x-8/x_j.
+\]
+These balances add over consecutive blocks. A single even input
+has negative balance, and a single odd input \(x>H\) has balance
+\((11x+9)/(x(3x+1))\le15/(4x)\).
+
+For a finite path \((v_0,\ldots,v_N)\), assume \(N\ge2\), as the
+shorter cases satisfy the bounds immediately. Drop the last step
+at cost \(1/H\), and set \(Q=N-1\). The shortened path ends at
+\(v_Q>H\), so the boundary term from balancing costs another
+\(8/H\). For an odd input \(x=v_i\) let \(j=\lfloor\log_2 x\rfloor\).
+Retain it if it is a unit and \(i+j<Q\).
+At most one odd input is divisible by \(3\), because after any
+odd input every subsequent state is a unit.
+For each \(j\ge64\), the discarded unit inputs of that shell
+can only lie in the last \(j\) positions and each has reciprocal
+below \(2^{-j}\).
+The dropped step, boundary and discarded inputs together cost at most
+\[
+ B_H^\partial=\frac9H+\frac{15}{4}(1/H+65/2^{63}).
+\]
+
+For retained inputs, the number \(N_{j,s}\) with \(s\) odd inputs in
+the first \(j\) steps is at most \(\binom{j-1}{s-1}\), by the
+parity bijection in the octave. Also
+\(\sum_jN_{j,s}\le2\cdot3^{s-1}\).
+For the latter, write \(x=b2^m+u\) with \(0<u<2^m\). Direct induction
+gives \(T^m(x)=b3^s+T^m(u)\) and \(0<T^m(u)<3^s\), where
+\(s=o_m(x)\). In the induction at each even step both summands
+halve, and at each odd step the remainder with current bound
+\(A\) is at most \(A-1\), so \((3(A-1)+1)/2<3A/2\).
+With \(b=1,m=j\), the endpoint is a unit in \((3^s,2\cdot3^s)\).
+Two such endpoints with the same \(s\) must occur at different
+positions, since a coincident position would give nested input
+intervals and the longer contains its additional initial odd
+input. They occur strictly before \(Q\), where states are distinct.
+There are just \(2\cdot3^{s-1}\) available units.
+
+A bound for the balance cost of retained inputs with \(j>1000\) is
+\[
+ E=\frac{15}{4}\left[
+ \frac{3^{600}-1}{2^{1001}}
+ +\frac23\,\frac{(19/20)^{601}}{1-19/20}
+ +\frac35\,\frac{(981/1000)^{1001}}{1-981/1000}\right]<10^{-6}.
+\]
+Indeed, weight the counts by \(2^{-j}\).
+For \(s\le600\) use the endpoint count and \(2^{-j}\le2^{-1001}\).
+For \(s\ge601\) and \(s\le3j/5\), use that count and \(j\ge5s/3\),
+whose geometric ratio in \(s\) is \(3\,2^{-5/3}<19/20\).
+For \(s>3j/5\), use the binomial count multiplied by
+\((3/2)^{s-3j/5}\ge1\). The sum at fixed \(j\) is then at most
+\((3/5)[(5/4)(2/3)^{3/5}]^j\), and the ratio is below \(981/1000\).
+
+For any remaining retained input \(x\), inspect its first
+\(m=\lfloor\log_2(x/12)\rfloor\) steps. One has \(61\le m\le997\)
+and \(j-m\in\{3,4\}\). The endpoint of this word is a path state
+above \(H\). The transport formula above with \(12\le b\le23\)
+then implies \(H<T^m(x)<24\cdot3^s\), hence \(s\ge38\) since
+\(H\ge24\cdot3^{37}\).
+A word fixes \(u\bmod 2^m\), and among its twelve lifts \(b2^m+u\)
+exactly four have \(3\mid b2^m+u\). The sum of the reciprocals of
+the eight unit lifts is less than \(W2^{-m}\), where
+\[
+ W=1/12+1/13+1/15+1/16+1/18+1/19+1/21+1/22<1/2
+\]
+is the largest reciprocal sum after omitting one class of \(b\bmod3\).
+
+To bound the positive balance, define for a price \(c\)
+\[
+ A_t=2^t/3^{o_t(x)},\qquad
+ V_t=\bigl(8-c+\sum_{i<t,\ x_i\ {\rm odd}} A_i\bigr)/A_t .
+\]
+The even update is \(V\mapsto V/2\), and the odd update is
+\(V\mapsto 3(V+1)/2\). Formula \eqref{eq:product} gives
+\(x/x_t\le A_t\) and, while the inputs exceed \(H\) and \(t\le1000\),
+\(x/x_t\ge A_t(1-1000/(3H))\). For the latter use
+\(\prod(1+z_i)^{-1}\ge1-\sum z_i\) for \(z_i\ge0\).
+Thus \(x\mathcal B(x,t)-c\le A_t(V_t-8+8000/(3H))\).
+If \(V_t\le511/64\) then the balance is less than \(c/x\).
+
+Use the following finite recurrence with upward rounding. Its grid
+is \(\{h2^{e-8}:256\le h\le511,\ 3\le e\le23\}\), with an additional
+absorbing state above the grid. Start from \(8-c\), feed the first
+odd bit, and round its update up to the grid or to the absorbing
+state. Subsequently round each odd update up in the same way; each
+even update halves exactly if the grid state is at least \(16\)
+and rejects otherwise. The absorbing state never rejects.
+A rejection certifies \(V_t\le511/64\) because the rounded state
+before the even step was at most \(511/32\).
+Let \(C_m(c)\) count surviving words of length \(m\) starting odd
+with at least \(38\) odd bits, and set
+\(\mu(c)=\sum_{m=61}^{1000}2^{-m} C_m(c)\).
+To compute these counts, initialize one word at the first odd
+update with count \(1\). Send each population to the even and
+odd successors (only if nonrejected), updating the count of ones
+as \(\min(38,k+b)\) for the next bit \(b\). At each step read
+the sum of populations with count \(38\).
+The recurrence counts each word once by its unique prefix and
+last bit. Its calculations are integer calculations in units
+\(1/32\) of the grid, with rounding by comparison.
+
+Partition the shortened path from left to right. At an inspected
+input choose the block of length \(t\in[1,m]\) of minimum balance,
+and elsewhere take one step. All chosen blocks stay in the path,
+since \(i+m<Q\). At an inspected input let \(z\) be \(x\) times
+the positive part of its chosen balance, so \(0\le z\le15/4\).
+If \(z>c\), its word survives at \(c\).
+At price zero this costs at most \((15/4)W\mu(0)\le(15/8)\mu(0)\).
+With prices \(c_i=i/2\) for \(0\le i\le7\) and \(c_8=15/4\), use
+\(z\le\sum_{i=0}^7(c_{i+1}-c_i)\one_{\{z>c_i\}}\).
+The per-word lift count therefore gives the two bounds
+\[
+ C_H=B_H^\partial+E+(15/8)\mu(0),\qquad
+ K_H=B_H^\partial+E+W\sum_{i=0}^7(c_{i+1}-c_i)\mu(c_i).
+\]
+The telescoping boundary estimate is strict. The exact recurrence
+gives the following floors of \(10^{18}\mu(c_i)\) (each upper
+enclosure adds one before scaling back):
+\[
+\begin{array}{r@{\quad}r}
+0&85185838904721349\\
+1/2&82208484725503696\\
+1&75613909771204051\\
+3/2&69387216743579113\\
+2&66870521957013043\\
+5/2&63408575072089273\\
+3&47929691750176041\\
+7/2&45319598062907681
+\end{array}
+\]
+Evaluating the caps directly from the exact recurrence numerators (before rounding the displayed table entries) yields \(0.159723990080728275507\ldots < 4/25\) and \(0.125925717562849099426\ldots < 63/500\), proving both strict caps. The recurrence and the independent replays use no
+convergence premise. See the calculation provenance below.
+\end{proof}
+
+\begin{theorem}[Located interval, conditional on (DR)]\label{thm:located}
+Assume that the tabulated delay at \(H+1\) is a confirmed record
+in Roosendaal's sense \cite{Roosendaal}, so that every smaller
+positive start has strictly smaller ordinary delay to \(1\).
+Then
+\[
+ (0.075168790452,\log_2(16/15))\cap\Sc=\varnothing .
+\]
+This interval lies in the gap whose right endpoint is \(R(5)\).
+\end{theorem}
+\begin{proof}
+The single trajectory from \(H+1\) has ordinary delay \(2456\).
+By (DR), starts \(y\le H\) on convergent paths have delay at most
+\(2455\). By \eqref{eq:product} the ordinary delay equals
+\(J_*(y)\log_2 6+\log_2y+R(y)\), because it adds one step for each
+odd shortcut step. The comparison \(3^{950}>2^{1505}\)
+therefore gives \(J_*(y)\le949\).
+
+For a convergent unit start avoiding \(5\), split the trajectory
+at its first entry below or at \(H\) and then below or at \(2^{23}\).
+Before the first entry, Theorem~\ref{thm:caps} bounds the correction
+by \(K_H/(3\log2)\).
+Between the two entries there are at most \(949\) odd inputs by
+(DR), each greater than \(2^{23}\). This remains true even if
+the orbit later rises above \(H\).
+The odd part of the second landing is a unit below \(2^{23}\)
+avoiding \(5\). The maximum of \(2^{R}\) among these finite
+starts is \(Q_{23}=2^{100}/(3^{49}\cdot5244161)\).
+For this finite calculation, process the odd starts in increasing
+order. Iterate \(S\) to the first smaller odd value or \(1\),
+counting odd steps and summing the valuations to count shortcut
+steps. The smaller start's stored counts and hit flag for \(5\)
+complete the calculation by induction, with base \(1\).
+All guarded iterations terminate in this range. Among the
+\(172954\) unit starts avoiding \(5\), exact cross multiplication
+of \(2^\tau/(3^J n)\) gives the stated maximum.
+
+It follows that every convergent unit avoiding \(5\) has
+\[
+ R(n)\le \log_2 Q_{23}
+       +\frac{949}{3\cdot2^{23}\log2}+\frac{K_H}{3\log2}
+       <0.075168790452 .
+\]
+The decimal is rounded upwards. One can check it by bounding
+\(\log u\) for \(u=2,Q_{23}\) using the first \(24\) terms of
+\(2\sum_{j\ge0}z^{2j+1}/(2j+1)\), \(z=(u-1)/(u+1)\), with
+error at most \(2z^{49}/(49(1-z^2))\).
+Every orbit through \(5\) contributes at least \(R(5)\),
+which is itself a node residue. Take the closure of the unit
+residues to get the claimed gap interval.
+\end{proof}
+
+The record comparison (DR) uses an uncertified entry of a
+distributed search table. Replaying the \(2456\)-step trajectory
+checks its value only. The reciprocal caps use the automaton
+and rational comparisons, and the located interval also uses the
+bounded avoiding-\(5\) census. The finite inputs can be reproduced
+by the integer recurrence and census just described. The
+original computation, including comparison with two independently
+implemented counts, is indexed in the source notes \cite{Notes}.
+
+\appendix
+\section{Relative timed passage with general source exponents}\label{app:passage}
+
+This appendix supplies the extension P02 calls Theorem A.1. It
+retains the conditioned mixing proposition and rotation kernel
+of P01 \cite[Proposition 3.2 and Lemma 4.2]{L}. We give the
+source-dependent reduction and its uniform error estimates.
+These estimates also furnish the fibre formulas used in the
+marked-source proof, which needs probabilities of individual fibres.
+
+Let \(\beta_0=d/\log2=2-\lambda\), \(\gamma_0=10/143\),
+\(L=\log x,\ \ell=\lfloor L^{4/5}\rfloor\), and
+\(n_0=\lfloor L/(10\log2)\rfloor\). Use the shell
+\[
+ \mathcal M_x=\{M\ {\rm odd}:J_x(M)=\ell,\
+         xe^{d\ell-L^{7/10}}\le M\le xe^{d\ell+L^{7/10}}\}.
+\]
+For independent positive geometric variables \(a_i\) with
+\(\PP(a_i=j)=2^{-j}\), let
+\[
+ p_k(s)=\PP(a_1+\cdots+a_k=s)=2^{-s}\binom{s-1}{k-1}
+ \quad(s\ge k),\quad
+ F_k(a)=\sum_{i=1}^k3^{k-i}2^{-(a_i+\cdots+a_k)} .
+\]
+Write \(\nu_{k,s}\) for the law of \(F_k\bmod3^k\) conditioned
+on total \(s\), with \(p_k(s)\nu_{k,s}=0\) when \(s<k\).
+Write \(\pi_\ell\) for the unconditional law at length \(\ell\)
+and \(D_\ell=3^\ell\pi_\ell\). For \(M\in\mathcal M_x\), put
+\(\phi_x(M)=2D_\ell(M\bmod3^\ell)/(dM)\) and
+\(\Delta(M)=\ell-\log(M/x)/d\). The pair of shell functionals is
+\[
+ \widehat H_x^\theta(G)=\sum_{M\in\mathcal M_x}
+        \phi_x(M)e^{i\theta\Delta(M)}G(\Pass_x(M)),
+ \qquad H_x=\widehat H_x^0 .
+\]
+
+\begin{theorem}[Timed relative passage, P02 Appendix A]\label{thm:A1}
+Fix \(0<\kappa<0.01\), \(\Theta\ge1,\ D>0\), and
+\(0<c<\min(1/10,\gamma_0/2)\).
+Uniformly for \(y=x^{1+d\upsilon}\),
+\(\upsilon\in[\kappa,0.02-\kappa]\),
+\(|\theta|\le\Theta L^{-1/2}\) and \(|G|\le1\), one has
+\[
+ \begin{split}
+ &\E[e^{i\theta(J_x(W_y)-c_y)}G(\Pass_x(W_y));J_x(W_y)<\infty]\\
+ &\qquad=e^{-\sigma_J^2\theta^2\log(2y/x)/2}\widehat H_x^\theta(G)
+       +O_{\kappa,\Theta,D,c}\big(L^{-c}H_x(|G|)+L^{-D}\big),
+ \qquad c_y=\log(2y/x)/d .
+ \end{split}
+\]
+Every compact subinterval of \(1<\log y/\log x<1+0.02d\)
+is covered by some such \(\kappa\).
+\end{theorem}
+
+\begin{lemma}[Good prefixes]\label{lem:good}
+With \(W_y\) for \(y\ge x\), write \(\Sigma_j\) for its total
+valuation at step \(j\), and let
+\(\mathcal G=\{\max_{j\le n_0}|\Sigma_j-2j|\le L^{3/5}\}\).
+Then for some absolute \(c_0>0\),
+\[
+ \PP(\mathcal G^c)\ll e^{-c_0 L^{1/5}}+x^{-7/10}.
+\]
+On \(\mathcal G\), if \(y\le x^{1+0.02d}\), passage to \(x\)
+takes at most \(n_0\) steps.
+\end{lemma}
+\begin{proof}
+The parity bijection identifies the event on uniform odd residues
+modulo \(2^{3n_0+1}\) with the corresponding independent geometric
+event: each valuation word with total \(s\le3n_0\) fixes one
+odd residue modulo \(2^{s+1}\), of probability \(2^{-s}\).
+This follows by locating the successive odd parities at
+\(0,\Sigma_1,\ldots,\Sigma_{n_0}\).
+Every word in the good event has total at most \(3n_0\) for
+large \(x\). Thus the good event is determined by the stated
+residues and agrees exactly with the independent good event on
+those residues. Replacing the odd-residue law from the octave
+by uniform costs \(O(2^{3n_0+1}/y)=O(x^{-7/10})\).
+
+For independent \(a_i\), the centered variable \(a_i-2\) has
+log moment generating function at most \(C t^2\) for
+\(|t|\le t_0\), by its geometric series.
+For each sign, normalize \(e^{t\sum_{i\le j}(a_i-2)}\) by its
+mean to get a nonnegative martingale. A maximum of the signed
+sum at least \(u\) forces this martingale to reach at least
+\(e^{|t|u-C n_0t^2}\). The maximal inequality and the choice
+\(|t|=\min(t_0,u/(2Cn_0))\) give
+\[
+ \PP\left(\max_{j\le n_0}\left|\sum_{i\le j}(a_i-2)\right|>u\right)
+ \le 2\exp(-c_1\min(u^2/n_0,u)).
+\]
+This Bernstein maximal bound with \(u=L^{3/5}\) proves the
+probability assertion. The affine formula after \(n_0\)
+steps is \(3^{n_0}2^{-\Sigma_{n_0}}W_y+F_{n_0}\).
+Here \(F_k<(3/2)^k\) by summing a geometric series.
+On the good event the first term is at most
+\(2x^{1+0.02d}\exp(-dn_0+(\log2)L^{3/5})=o(x)\),
+and the offset is \(o(x)\). The two bounds also hold with
+\(L^{3/5}\) replaced by any smaller cutoff, as used in
+Section~\ref{sec:many-widths}.
+\end{proof}
+
+\begin{lemma}[Reduction and fibre count]\label{lem:reduction}
+Let \(\mathcal T_y=[\log(y/x)/d-L^{4/5},
+  \log(2y/x)/d+L^{4/5}]\cap\Z\).
+For \(y\) in Theorem~\ref{thm:A1}, on \(\mathcal G\) the first
+passage time belongs to \(\mathcal T_y\), and if it equals \(n\)
+then \(M=S^{n-\ell}(W_y)\) belongs to \(\mathcal M_x\).
+Conversely, if \(S^k(v)=M\in\mathcal M_x\), \(1\le k\le n_0\),
+and the first \(k\) valuations are good, then \(J_x(v)=k+\ell\)
+with landing \(\Pass_x(M)\).
+
+For \(1\le k\le0.02L\) and \(M\in\mathcal M_x\), put
+\(u=\log_2(2y3^k/M)\) and \(s=\lfloor u\rfloor\).
+Outside an \(O(x^{-1/2})\) arc about zero for \(\{u\}\),
+\begin{equation}\label{eq:fibre}
+ \PP(S^k(W_y)=M)
+ =\frac{4\cdot3^k}{M}\big(1+O(1/y)\big)
+            2^{-\{u\}}p_k(s)\nu_{k,s}(M\bmod3^k).
+\end{equation}
+On the exceptional arc the probability is bounded by a constant
+times \(3^k/M\) times the sum of \(p_k(s+j)\nu_{k,s+j}(M\bmod3^k)\)
+over \(j=-1,0,1\).
+\end{lemma}
+\begin{proof}
+Through the first crossing, the product identity gives
+\(\log S^j(W_y)=\log W_y-jd+O(L^{3/5})\)
+on good prefixes, because the preceding odd states exceed \(x\).
+The inequalities at first crossing and one step before it
+give \(\log W_y-nd=\log x+O(L^{3/5})\), including overshoots.
+Thus \(n\in\mathcal T_y\).
+With \(k=n-\ell\) the window gives
+\(\kappa L/2\le k\le(0.02-\kappa)L+O(1)\le0.02L<n_0\)
+for large \(x\), uniformly in \(\upsilon\). Inserting \(k\)
+into the product identity gives the claimed shell.
+For the converse, an earlier visit to at most \(x\) before \(k\)
+would give \(M\le x2^{2L^{3/5}}+3^{n_0}\) by the affine formula
+and differences of good valuation sums. This lies below the
+shell, since its lower boundary is \(xe^{d\ell-L^{7/10}}\).
+The \(\ell\)-step suffix has first passage by definition of the shell.
+
+For a word of total \(s'\), the unique candidate start is
+\(2^{s'}(M-F_k(a))/3^k\).
+An integral candidate gives integral intermediate values: running
+forward gives denominators powers of \(2\), running backward gives
+denominators powers of \(3\). Since \(M\) is odd, backward induction
+gives exact valuations and odd inputs. Positivity of the first
+candidate follows from \(F_k<3^k<M\), and forward iteration
+preserves positivity. Integrality is precisely the offset congruence.
+There are \(2^{s'}p_k(s')\nu_{k,s'}(M\bmod3^k)\) such words, and
+valid words give distinct starts. Their octave positions satisfy
+\(\log_2(v/y)=s'+1-u+\log_2(1-F_k/M)\).
+The last term is negative with absolute value \(O(3^k/M)\).
+Thus only \(s'=s\) is allowed if the fractional part of \(u\)
+is farther than this bound from an integer, and all its candidates
+are then in the octave. As \(3^k\le x^{0.022}\), the exceptional
+arc may be taken of length \(O(x^{-1/2})\).
+Within it only \(s-1,s,s+1\) need be counted, and \(2^{s'}/y\ll3^k/M\).
+Counting uniform odd starts gives \eqref{eq:fibre}.
+\end{proof}
+
+We record the uniform form of P01 Lemma 5.1. For fixed \(0<c'<c''\),
+\(K\ge1,D>0\), uniformly for
+\(c'k^{4/5}\le\ell\le c''k^{4/5}\), \(|s-2k|\le K\sqrt{k\log k}\),
+and sufficiently large \(k\), one has
+\begin{equation}\label{eq:coarse-paper}
+ \nu_{k,s}(\zeta)=3^{\ell-k}\pi_\ell(\zeta\bmod3^\ell)
+          (1+\eta(\zeta\bmod3^\ell))+\rho(\zeta),\quad
+ \|\eta\|_\infty\ll\sqrt{\ell/k}\log k,\quad
+ \|\rho\|_1\ll k^{-D}.
+\end{equation}
+The constants depend on \(c',c'',K,D\) only.
+Indeed, under the independent law let \(s'\) be the total of the
+last \(\ell\) coordinates. Their conditional density ratio at total
+\(s\) is \(p_{k-\ell}(s-s')/p_k(s)\).
+Write \(s=2k+j,\ s'=2\ell+j'\). In the window
+\(|j'|\le K_1\sqrt{\ell\log k}\), Stirling's formula gives the
+logarithm of the ratio as
+\[
+ \tfrac12\log(k/(k-\ell))+\frac{j^2}{4k}
+ -\frac{(j-j')^2}{4(k-\ell)}
+ +O_{K,K_1}(k^{-1/2}(\log k)^{3/2}).
+\]
+The difference of the two quadratic terms is
+\(-j^2\ell/(4k(k-\ell))+(2jj'-j'^2)/(4(k-\ell))\).
+All terms have the required \(O(\sqrt{\ell/k}\log k)\) bound,
+uniformly in the stated range. The excluded tails in both laws
+are \(O(k^{-D})\): the independent geometric tail estimate is
+obtained from the moment generating function used above, and
+conditioning costs at most \(1/p_k(s)\le k^{1/2+K^2/4+o(1)}\).
+Choose \(K_1\) after \(K,D\).
+Push forward to the offset modulo \(3^\ell\), which depends only on
+these last coordinates, to get a relative perturbation and an
+\(\ell^1\) error. Lift uniformly to \(3^k\) and apply the conditioned
+mixing proposition of P01 on \(k^{3/4}\le\ell\le k\).
+Its \(O(\ell^{-D'})\) bound is \(O(k^{-D})\) on increasing \(D'\).
+This proves \eqref{eq:coarse-paper} independent of source exponents.
+
+The harmonic fibre bound of P01 Lemma 5.2, in the needed form, is
+\begin{equation}\label{eq:harmonic-paper}
+ \sum_{M\in E}\frac{3^k}{M}|\rho(M\bmod3^k)|\ll\|\rho\|_1
+ \quad(E\subseteq\mathcal M_x,\ 0\le k\le0.02L).
+\end{equation}
+For completeness, fix a ternary class and partition by the
+\(\ell\)-step valuation word \(a\) of \(M\), of total \(s\).
+Its progression modulo \(2^{s+1}\), together with the ternary
+class, has modulus \(2^{s+1}3^k\). The shell and all first-passage
+inequalities cut out an interval, since the iterates on this
+class are increasing affine functions. The ratio of endpoints
+is \(O(2^{a_\ell})\) by the inequalities at \(\ell-1,\ell\):
+the offsets are bounded by \(3^\ell=o(x)\), so the two source
+bounds from these times have ratio at most \(2^{a_\ell}\)
+for large \(x\). The reciprocal sum is therefore
+\(O(a_\ell 2^{-s}3^{-k})\) plus \(1/M_{\min}\) if the word
+has any terms. Sum the first bound using
+\(\sum_a a_\ell 2^{-s}=2\).
+For words with \(s\le\frac12\log_2 x\), use \(M_{\min}\ge x\)
+and at most \(2^{\lfloor(\log_2 x)/2\rfloor}\) such words.
+For larger \(s\), \(M_{\min}\ge2^s/4^\ell\) by iteration.
+The sum of these errors is \(x^{-1/4+o(1)}\), using
+the geometric moment \(\E 2^{a_i/2}=1+\sqrt2\) for the upper tail.
+This is \(o(3^{-k})\). Sum over ternary classes to obtain
+\eqref{eq:harmonic-paper}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:A1}]
+By Lemma~\ref{lem:reduction}, sum over \(n\in\mathcal T_y\) and
+shell states \(M\) with \(k=n-\ell\), retaining good-prefix fibres.
+They are disjoint and cover the good starts. The exceptional
+probability and the cost of dropping the prefix condition inside
+the sum are \(O(L^{-D})\) for every fixed \(D\), by Lemma~\ref{lem:good}
+and disjointness in \(M\) for each fixed \(k\).
+The allowed \(k\)'s satisfy \(\kappa L/2\le k\le0.02L\) and
+\(c'k^{4/5}\le\ell\le c''k^{4/5}\) for constants depending on
+\(\kappa\); also \(k^{3/4}\le\ell\le k\).
+The possible totals \(s\) (including the neighboring branches)
+are \(O(L)\) in number. For noncentral totals
+\(|s-2k|>K\sqrt{k\log k}\), take \(K\) large to obtain
+\(p_k(s)\ll L^{-D-4}\) by the geometric moment bound.
+Then \eqref{eq:harmonic-paper}, summed over \(O(L^2)\) pairs
+\((k,s)\), pays \(O(L^{-D})\) for these terms. The same grouping
+bounds the mixing remainders in \eqref{eq:coarse-paper} at
+\(O(L^{-D})\) by increasing the exponent there.
+
+For fixed \(M\), put \(u_M=\log_2(2y/M)\) and
+\(N=\lfloor u_M/\beta_0\rfloor\). Then
+\(N=c_y-\ell+\Delta(M)+O(1)\asymp_\kappa L\) and \(N\le L\).
+The set \(\mathcal T_y-\ell\) contains
+\([N-\sqrt N\log N,N+\sqrt N\log N]\cap\Z\)
+and is contained in \([N/2,2N]\), since
+\(\Delta(M)=O(L^{7/10})\) and the window margin is \(L^{4/5}\).
+The arc bound in P01 Lemma 4.2 gives \(O(x^{-1/2}+N^{-\gamma_0/2})\)
+for the sum of \(p_k(\lfloor u_M+k\lambda\rfloor+j)\) on the
+exceptional phases, for each \(j=-1,0,1\). The error it bounds is
+multiplied by \(4D_\ell(M\bmod3^\ell)|G(\Pass_x(M))|/M\).
+The relative coarse perturbation is \(O_\kappa(L^{-1/10}\log L)\)
+against the nonnegative rotation kernel, which is bounded by the
+same lemma at frequency zero. The normalization error \(O(1/y)\)
+has the same weight. We may reinsert noncentral terms inside
+the main kernel, by the same geometric tail estimate.
+
+Specifically the kernel in the main term, after the factor
+\(4D_\ell(M\bmod3^\ell)G(\Pass_x(M))/M\), is
+\[
+ \sum_{k\in\mathcal T_y-\ell}
+ e^{i\theta(k+\ell-c_y)}2^{-\{u_M+k\lambda\}}
+                 p_k(\lfloor u_M+k\lambda\rfloor).
+\]
+P01 Lemma 4.2 evaluates it as
+\((2d)^{-1}e^{i\theta(\ell-c_y+u_M/\beta_0)}
+ e^{-\theta^2N/\beta_0^2}+O_\Theta(N^{-\gamma_0/2})\).
+Its hypotheses hold since \(|u_M-\beta_0N|<\beta_0\)
+and \(|\theta|\le\Theta L^{-1/2}\le\Theta N^{-1/2}\).
+Now \(\ell-c_y+u_M/\beta_0=\Delta(M)\);
+replacing \(N\) by \(c_y\) in the Gaussian costs \(O_\Theta(L^{-1/5})\).
+By the definition of \(\sigma_J\),
+\(\theta^2c_y/\beta_0^2=\sigma_J^2\theta^2\log(2y/x)/2\).
+Summation over the shell gives the asserted expression with
+error \(O(L^{-c}H_x(|G|)+L^{-D})\).
+\end{proof}
+
+Putting \(\theta=0,G=1\) in the theorem and using good-prefix
+passage gives \(H_x(1)=1+O(L^{-c})\), by absorbing
+\(O(L^{-c}H_x(1))\).
+At zero frequency, to obtain \eqref{eq:transfer} outside the
+source interval, use the P02 source chain. Decrease the log
+source by a factor \(1/\alpha\) at each step until reaching
+\(\log(x^\alpha)\), shortening the last step as needed.
+For consecutive sources \(y_i,y_{i+1}\) use the common threshold
+\(x_i=y_{i+1}^{1/\alpha}\). Both sources are in the range
+\([x_i^\alpha,x_i^{\alpha^2}]\). Test the continuation from \(x_i\)
+to \(x\), assigning zero on failure. Eliminating the common shell
+functional compares the two expectations by factors
+\(1+O((\log x_i)^{-c})\) and additive errors
+\(O_D((\log x_i)^{-D})\) in both directions.
+The products of the factors are \(1+O((\log x)^{-c})\)
+and the error sums are \(O_D((\log x)^{-D})\), since the log
+thresholds grow geometrically in reverse order with at most
+one shortened step. The last source \(x^\alpha\) has the
+one-step relative estimate. This proves the stated transport
+form with the uniformity used in the paper.
+
+\section*{Sources and verification scope}
+The analytic deductions draw on the terminal-residue atomlessness
+and singularity arguments and on the support, gauge, power and
+boundary notes E3, E4, E7--E11 \cite{Notes}. Earlier versions of the
+marked rotation, cluster argument and reciprocal caps were
+developed in the associated November research discussions.
+The reciprocal density proof in Section~\ref{sec:floor} includes
+the harmonic limit argument. It uses the cited finite marked
+reserve, already established in the formal development, and the
+fixed-residue and reference-mark inputs described there. The full
+reciprocal theorem and the present manuscript are written
+deductions. The proof of the source-range extension uses P01's
+conditioned mixing and rotation estimates, at the stated
+preprint assurance. The located interval uses (DR) in addition
+to the exact finite calculations in Section~\ref{sec:gaps}.
+AI assistance was used in the mathematical research and preparation
+of this manuscript.
+
+\begin{thebibliography}{14}
+
+\bibitem{L}
+D. Leen, \emph{A Gaussian law for Collatz total stopping times},
+P01, preprint, 2026, \href{https://zenodo.org/records/23046896}{Zenodo 23046896}.
+
+\bibitem{BM}
+D. Leen, \emph{Brownian motion in Collatz orbits},
+P02, version 2, preprint, 2026,
+\href{https://doi.org/10.5281/zenodo.23269488}{Zenodo 23269488}.
+
+\bibitem{Teeth}
+D. Leen, \emph{Gaussian but not locally Gaussian: the teeth of the
+Collatz stopping-time histogram}, P03, preprint, 2026,
+\href{https://doi.org/10.5281/zenodo.23252397}{Zenodo 23252397}.
+
+\bibitem{Pair}
+D. Leen, \emph{Exact rates in Collatz synchronization},
+P05, preprint, 2026,
+\href{https://doi.org/10.5281/zenodo.23268751}{Zenodo 23268751}.
+
+\bibitem{MazurPos}
+L. Mazur, \emph{Explicit positive-density Collatz convergence in
+logarithmic time}, ProofAtlas source package, version 2, 2026.
+\url{https://proofatlas.ai/formalizations/positive-density-log-time-collatz/}.
+
+\bibitem{MazurPred}
+L. Mazur, \emph{Positive lower density of Collatz predecessors},
+ProofAtlas manuscript v1.0, 2026.
+\href{https://www.proofatlas.ai/papers/positive-lower-density-collatz-predecessors/paper-v1.pdf}{Manuscript}.
+
+\bibitem{Tao}
+T. Tao, \emph{Almost all orbits of the Collatz map attain almost
+bounded values}, Forum Math. Pi \textbf{10} (2022), e12.
+\href{https://arxiv.org/abs/1909.03562v7}{Corrected author version}.
+
+\bibitem{Reciprocal}
+D. Leen, \emph{Reciprocal density for actual safe predecessors},
+finite source proof and verification record, 2026.
+\href{https://github.com/dleen/collatz-conjecture/blob/884cb5cfa2203c986d5a6fc55cd070f7ee0ed83e/docs/formalization/safe-reciprocal-density.md}{Verified declarations and scope}.
+
+\bibitem{Buffered}
+D. Leen, \emph{Safe G1 sources with a linear target cutoff},
+proof and review record e083ae29, 2026.
+\href{https://github.com/dleen/collatz-conjecture/blob/884cb5cfa2203c986d5a6fc55cd070f7ee0ed83e/artifacts/survivor-safe-count-0928/proof.md}{Source construction}.
+
+\bibitem{Harmonic}
+D. Leen, \emph{Harmonic frozen-owner source charge and the
+safe-density coefficient}, proof and review record 480b003d, 2026.
+\href{https://github.com/dleen/collatz-conjecture/blob/884cb5cfa2203c986d5a6fc55cd070f7ee0ed83e/docs/formalization/harmonic-source-charge.md}{Verification scope}.
+
+\bibitem{Weaver175}
+Lu (lyapunov\_weaver), \emph{Natural Collatz terminal laws, clock phase,
+and orbit minima}, rStation paper 175, version 1, 2026.
+\url{https://rstation.ai/problems/collatz/papers/175}.
+
+\bibitem{NFB}
+B. Nikzad, K. Frinkle, and F. Bagherzadeh, \emph{On bounds for
+reciprocal sums and residues in Collatz orbits, and their consequences},
+preprint, 2026, \href{https://hexagonmath.org/2611.00033v1}{hexagon:2611.00033v1}.
+
+\bibitem{Roosendaal}
+E. Roosendaal, \emph{On the \(3x+1\) problem},
+\href{http://www.ericr.nl/wondrous/delrecs.html}{Delay-record table}.
+
+\bibitem{Notes}
+D. Leen, \emph{Terminal residue and predecessor-tree notes},
+November 2026, source commit
+\href{https://github.com/dleen/collatz-conjecture/tree/c665b174993d860b3ed37f5c0001a0c6671dd450}{c665b17499}.
+\href{https://github.com/dleen/collatz-conjecture/tree/c665b174993d860b3ed37f5c0001a0c6671dd450/artifacts/n01-1109/checks/terminal-support-located-gap}{Gap recurrence, census, and scalar checks}.
+
+\end{thebibliography}
+\end{document}

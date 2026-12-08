@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "title": "Odd Amplitude, Exact Strip Entropy, and Sparse Defects in Positive Collatz Cycles",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-07",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "Every nontrivial positive Collatz cycle has odd amplitude strictly greater than 243/100 at every odd period. A cycle admitting a floor-normalized profile of height at most one with cyclic distance at least seven between distinct unit defects is the cycle through 1. Both proofs distinguish odd states by forward parity prefixes, derive an all-height logarithmic separation from Salikhov’s integral, and include a first-descent check through 399327. For positive integer words in a strip of irrational slope a > 1 and width 1 <= B <= min(a,2), the unique minimum-discrepancy index gives an exact finite word count and entropy (B-1) log 2. This determines Witteveen’s base-three entropy as log_3(A/2) for 2 <= A <= 3. The LaTeX source includes executable exact-arithmetic replays.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Collatz conjecture",
+      "positive Collatz cycles",
+      "odd amplitude",
+      "irrational rotations",
+      "word complexity",
+      "linear forms in logarithms"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/tree/main/preprints/20-flat-collatz-cycles-amplitude",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      }
+    ]
+  }
+}

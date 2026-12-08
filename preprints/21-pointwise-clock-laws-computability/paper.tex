@@ -1,0 +1,500 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,tabularx,array,enumitem}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!45!black,pdfauthor={David Leen},pdftitle={Pointwise Local Limit Laws, Rate Equivalences, and Computability of the Collatz Stopping-Time Histogram}]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem*{lemA}{Lemma A}
+\newtheorem*{lemma}{Lemma}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\T}{\mathsf L}
+\newcommand{\M}{\mathcal M}
+\newcommand{\W}{\mathcal T}
+\newcommand{\F}{\mathcal F}
+\newcommand{\B}{\mathcal B}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\osc}{\mathcal E}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlist{topsep=4pt,itemsep=3pt,parsep=0pt}
+\setlength{\emergencystretch}{1.3em}
+\numberwithin{equation}{section}
+\title{Pointwise Local Limit Laws, Rate Equivalences, and Computability of the Collatz Stopping-Time Histogram}
+\author{David Leen}
+\date{December 7, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For both the shortcut and ordinary Collatz clocks we prove a relative local limit law at every central bin on the basin of \(1\). The Gaussian and its periodic multiplier are those of the teeth law, previously known in \(\ell^1\) and relatively at almost all central bins. The proof selects a single passage time in each arithmetic fibre and controls both moving discontinuities of the octave kernel. A rotation of one octave gives a uniform atom bound and the sharp order of the number of large neighbouring clock jumps of either sign. A finite-octave formula gives one-sided power rates on the fast half and at the peak. A two-sided inverse power of \(\log X\) is equivalent to polynomial growth of the odd-step count of every convergent integer. Finally, a computable onset, decidability of the basin, and computability of its density are equivalent. If the Collatz conjecture is true, all these computability assertions hold without any further hypothesis.
+\end{abstract}
+
+\section{Introduction and main results}
+Write \(T(n)=n/2\) for even \(n\) and \(T(n)=(3n+1)/2\) for odd \(n\). Every positive orbit has a least value \(m(n)\). Let \(c(n)\) be its first arrival time there and \(J(n)\) the number of odd steps strictly before that arrival. An ordinary odd step inserts \(3n+1>T(n)\), so the ordinary clock at the minimum is \(c^{\rm ord}=c+J\). On the basin \(B=\{m=1\}\) these are total stopping times. For the two clocks put
+\[
+ \lambda=\log_2 3,\quad \T\in\{\lambda,\lambda+1\},\quad
+ \tau_{\T}=c+(\T-\lambda)J,\quad d=\log(4/3),\quad \beta=2-\lambda=d/\log2.
+\]
+We write \(\log\) for the natural logarithm. Telescoping \(T(x)/x\) until the minimum gives the identity responsible for the teeth,
+\begin{equation}\label{clock}
+ \tau_{\T}(n)=\T J(n)+\log_2 n+F(n),\qquad
+ F(n)=\sum_{\substack{i<c(n)\\T^i(n)\ {\rm odd}}}\log_2\!\left(1+\frac1{3T^i(n)}\right)-\log_2 m(n).
+\end{equation}
+The phase therefore records arithmetic information even on the scale of a single clock tick.
+
+A population \(C\) will be one cell \(\{m=r\}\), including \(B\), or all positive integers. Denote its density by \(h_C\) and the weak limiting measure of \(F\) restricted to \(C\) by \(\eta_C\), of mass \(h_C\). Thus the basin measure is \(\nu\) of P03, of mass \(h>0\). Write \([u]_{\T}\in[0,\T)\) for reduction modulo \(\T\), and \((\eta*q)(z)=\int q(z-u)\,d\eta(u)\). The two kernels are
+\begin{equation}\label{kernels}
+ q(z)=\frac{\log2}{2^\T-1}\,2^{[z]_\T},\qquad
+ q_o(z)=2\log2\,2^{-[-z]_\T}\ind_{\{[-z]_\T<1\}},\qquad
+ \Omega_C=\frac{\T}{h_C}(\eta_C*q) \quad(h_C>0).
+\end{equation}
+For \(C=B\) we also write \(\Omega_{\T}\). Let \(g_V\) be the centered Gaussian density of variance \(V\), and set
+\[
+ L=\log X,\quad \mu=\frac{\T}{d}+\frac1{\log2},\quad
+ \sigma_J^2=\frac{2(\log2)^2}{d^3},\quad \sigma=\T\sigma_J,\quad
+ G_X^\T(j)=g_{\sigma^2 L}(j-\mu L).
+\]
+Put \(s=j-\mu L,\ z_j=j-\log_2 X,\ I_X(K)=\{j\in\Z:|s|\le K\sqrt L\}\).
+Let \(M_X(j)=X^{-1}\#\{1<n<X:n\in C,\ \tau_\T(n)=j\}\) and \(\pi_X^C(j)=XM_X(j)/\#(C\cap(1,X))\). When it is defined, write
+\[
+ Q_X^C(j)=\frac{\pi_X^C(j)}{\Omega_C(z_j)G_X^\T(j)},\qquad
+ E_K^C(X)=\sup_{j\in I_X(K)}|Q_X^C(j)-1|.
+\]
+Superscripts on \(Q,E,G,\pi\) are suppressed when the clock and population are fixed. All asymptotic heights may be real unless integrality is specified.
+
+\begin{thm}[Folding one octave]\label{fold}
+Let \(U=(c,J,m)\) and let \(B_0\ge1\) be the pair absorption constant of P05. For real \(Y\ge2^{200}\) the number of integers \(n\in[Y,2Y)\) with \(U(n+1)\ne U(n)\) is at most \(39B_0Y/\sqrt{\log Y}\). For integer \(X\ge2^{200}\), each integer value of \(c,J,c^{\rm ord}\), or of any nonzero nonnegative integral combination of \(c,J\), occurs at most \(2170B_0X/\sqrt L\) times on \([X,2X)\). For some \(a>0\) and all sufficiently large integer \(X\), each of the two sets
+\(\{n\in[X,2X):\ \pm(c(n+1)-c(n))\ge a\sqrt L\}\)
+has cardinality \(\asymp X/\sqrt L\).
+\end{thm}
+
+\begin{thm}[Every central bin]\label{local}
+For either clock and each fixed \(K>0\), \(E_K^C(X)\to0\) in the basin, on each fixed fate cell of positive density, and on all starts. In particular, with \(\pi^{\T}_X=\pi_X^B\),
+\[
+ \sup_{j\in I_X(K)}
+ \left|\frac{\pi_X^{\T}(j)}{\Omega_\T(j-\log_2 X)G_X^\T(j)}-1\right|\longrightarrow0.
+\]
+For \(W_y\) uniform on odd integers in \([y,2y)\), put \(\varpi_y^C(j)=\PP(W_y\in C,\tau_\T(W_y)=j)\). Uniformly for \(|j-\mu\log(2y)|\le K\sqrt{\log y}\), for these same populations,
+\begin{equation}\label{octave}
+ \varpi_y^C(j)=\T(\eta_C*q_o)(j-\log_2(2y))\,G_{2y}^\T(j)+o((\log y)^{-1/2}).
+\end{equation}
+Moreover \(\sup_j\varpi_y^C(j)\ll(\log y)^{-1/2}\). The octave error is absolute since the octave kernel can vanish.
+\end{thm}
+P03 proves its modulated law in \(\ell^1\), a relative law on a set of asymptotic full proportion in \(I_X(K)\), and a lower envelope throughout the band \cite{teeth}. Theorem~\ref{local} supplies the matching upper comparison at \emph{every} central clock. Paper~19 supplies the small-arc estimate that permits the upper comparison \cite{nineteen}.
+
+\begin{thm}[Finite-octave formula and rates]\label{rate}
+Write \(B_b=\log b\), \(D_b=\T(J(W_b)-\log(2b)/d)+F(W_b)\), and \(\E_b\) for expectation over \(W_b\). For \(0<\gamma<5/143\), all sufficiently large \(X\) and \(B_b\) with \(B_b\le L/4\), and every integer \(j\),
+\begin{equation}\label{finite}
+ M_X(j)=\T\,\E_b\!\left[\ind_C q(z_j-F)g_{\sigma^2(L-B_b)}(s-D_b)\right]
+                 +O(B_b^{-\gamma}L^{-1/2}).
+\end{equation}
+This is uniform in populations, subject to \(b\ge r^{1001/1000}\) for a cell. For fixed \(C\) with \(h_C>0\), the upper relative error on \(-K\sqrt L\le s\le0\) is \(O_K(L^{-\kappa})\) for every \(0<\kappa<5/153\). Relative to the Gaussian peak times \(\Omega_C(z_j)\), the upper error is \(O(L^{-\kappa})\) at every \(j\) for \(0<\kappa<5/148\). This latter exponent also applies relative to \(G_X(j)\Omega_C(z_j)\) for \(|s|=O(1)\).
+
+A two-sided power saving \(E_K^C(X)\ll_K L^{-\delta}\) for some \(\delta>0\) and all fixed \(K>0\) is equivalent to the lower bound \(Q_X^C(j_X)\ge1-O(L^{-\delta'})\) for some \(\delta'>0\), where \(j_X=\floor{\mu L-\sqrt L}\). Each is equivalent to the existence of \(H>0,\ D\ge1,\ e>0\) with
+\(\PP_b(W_b\in C,\ J(W_b)>H B_b^D)\ll B_b^{-e}\) for all large \(b\).
+\end{thm}
+
+\begin{thm}[Rates and individual integers]\label{growth}
+On the basin, for each integer \(r\ge0\), the following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+\item \(E_K(X)\ll_K(\log_{r+1}X)^{-A}\) for some \(A>0\) and every fixed \(K>0\).
+\item \(Q_X(j_X)\ge1-O((\log_{r+1}X)^{-A})\) for some \(A>0\) and all large \(X\).
+\item \(J(P)\le\exp_r(HP^\kappa)\) for some \(H,\kappa>0\) and every \(P\in B\).
+\end{enumerate}
+Here the zero-fold iterate is the identity. In particular \(r=0\) equates a power rate in \(1/\log X\) with polynomial growth of individual convergent stopping counts. The translations for general error and growth functions are \eqref{inverse} and \eqref{forward}--\eqref{wg}.
+\end{thm}
+
+\begin{thm}[Computability]\label{compute}
+The following existence statements are equivalent: \(B\) is decidable; \(G(R)=\max_{P\le R,\,P\in B}J(P)\) has a total computable integer majorant; the one-bin lower law has a computable onset; each fixed central band has a computable onset for its two-sided relative law; and \(h\) is a computable real. An onset takes a rational tolerance \(0<\eta<1\) to an integer \(N(\eta)\) and guarantees the indicated error at most \(\eta\) for \emph{all real} \(X\ge\max(3,N(\eta))\).
+\end{thm}
+The last two theorems describe different strengths of information. Universal convergence would give \(B=\N\) and \(h=1\), hence all five assertions of Theorem~\ref{compute}. The growth condition in Theorem~\ref{growth} is a quantitative condition even on a decidable basin.
+
+\section{Uniform atom bounds and large neighbouring jumps by folding}
+Write \(o_t(n)\) for the number of odd steps before shortcut time \(t\). P05 gives, for \(n,n+1\), agreement of both \(T^t\) and \(o_t\) off at most \(2^t B_0\sqrt{(1+\log2)/t}\) residue classes modulo \(2^t\) \cite{sync}. To pass from a common future to a common first minimum we must exclude unusually early minima.
+
+\paragraph{Locating the minimum after the merger.}
+Let \(l=\log_2Y,\ k=\floor{l/2},\ t=\floor{l/100}\). Each \(k\)-bit parity word occurs on exactly one class modulo \(2^k\) \cite{terras}. Indeed starts \(n,n+2^k\) have differences \(3^{o_i(n)}2^{k-i}\) at times \(i\le k\), by induction. The two lifts have opposite next parities. Thus \(o_k\) has binomial multiplicities. For \(n\ge Y\), if \(o_k\le3k/5\) and every value up to time \(k\) were at least \(n2^{-t}\), the product of the step ratios would give
+\[
+ \log_2(T^k(n)/n)\le-(1-\tfrac35\lambda)k+k2^t/(3Y\log2)<-t.
+\]
+Indeed \(1-\tfrac35\lambda>0.049,\ k\ge l/2-1,\ t\le l/100,\ 2^t/Y\le Y^{-0.99}\), and \(l\ge200\). Thus \(m(n)<n2^{-t}\). The complementary words occupy a fraction \(\le e^{-k/50}\) by exponential Markov with tilt \(\log(3/2)\), since \(\frac35\log(3/2)-\log(5/4)>1/50\). In \([Y,4Y)\) their count is at most
+\[
+ (3Y+2^k)e^{-k/50}\le5Y^{1-\eta_0}\le8Y/\sqrt{\log Y},
+ \qquad \eta_0=(100\log2)^{-1}.
+\]
+For the last inequality \(\sqrt u e^{-\eta_0 u}\) decreases for \(u\ge200\log2\), and its initial value times five is less than eight.
+
+Before time \(t\), both neighbours stay at least \(n2^{-t}\). If they meet at time \(t\) with equal odd counts and \(m(n)<n2^{-t}\), their common future therefore supplies both first minima and both clocks. On \([Y,2Y)\) failure of absorption costs at most \(2Y B_0\sqrt{(1+\log2)/t}\). Since \(t\ge l/200\) and \(\sqrt{200\log2(1+\log2)}<15.321\), the two exceptions total at most \(C_1 Y/\sqrt{\log Y}\), with \(C_1=39B_0\).
+
+\paragraph{A rotation which lowers the clock.}
+On \([X,2X)\) use probability \(dx/(x\log2)\). Multiplication by three followed by rescaling to this octave is
+\[
+ Hx=3x/2^i,\qquad i=1\ (x<4X/3),\quad i=2\ (x\ge4X/3).
+\]
+In coordinate \(\log_2(x/X)\) this is rotation by \(\lambda\bmod1\). Consequently \(n=\floor x\) and \(n'=\floor{Hx}\) have the same law. To implement it by actual orbit steps, take \(v\) least with \(v\ge n,\ v\equiv1\bmod4\), and \(w=(3v+1)/2^i=T^i(v)\). Then \(0\le v-n\le3\), and \(-1<w-Hx\le5\). Unless \(m(v)=v\), the first \(i\) steps precede or end at the first minimum, since \(T(v)>v\). Hence \(c(w)=c(v)-i,\ J(w)=J(v)-1\).
+
+A change edge is an \(e\) with \(U(e+1)\ne U(e)\). Discard \(x\) if a change edge lies between \(n,v\) or between \(w,n'\), or if \(m(v)=v\). For a fixed edge the first event uses at most length three in \(x\), the second at most six in \(Hx\). A fixed self-minimum uses length four in \(x\). All charged points and edges lie in \([X,4X)\). The edge count there is at most \(3C_1 X/\sqrt L\) by two octaves. Self-minima belong to the exceptional descent set above. Thus the discarded probability is at most
+\[
+ [(3+6)3C_1+4\cdot8]/(\log2\sqrt L)\le1085B_0/(\log2\sqrt L).
+\]
+On the rest, for any clock combination \(A\) of Theorem~\ref{fold}, \(A(n')\le A(n)-1\). Equal marginals give
+\(\PP(A(n)=j)=\PP(A(n')\ge j)-\PP(A(n)>j)\le\PP(A(n')\ge A(n))\).
+Each whole unit interval carries mass at least \(1/(2X\log2)\), giving the asserted \(2170B_0\).
+
+\paragraph{Why both signs occur.}
+Here \(\mu,\sigma\) refer to the shortcut clock. Clip \(c\) to \([l_0,h_0]=[\mu L-\sigma\sqrt L-3,\mu L+\sigma\sqrt L+6]\) by the map \(g\). Its range has width \(W=2\sigma\sqrt L+9\). P02 gives the density \(p_r\Phi(t)\) of \(m=r,\ c\le\mu\log n+t\sigma\sqrt{\log n}\) and \(\sum_rp_r=1\) \cite{brown}. Summing finitely many cells and bounding the omitted mass before passing to the limit gives density \(\Phi(t)\) for the latter inequality alone. Subtract counts at \(X,2X\) for \(t=\pm1\). Since \(\mu\log2<5\) and \(\sigma(\sqrt{L+\log2}-\sqrt L)<1\), the logarithmic probability of \(l_0+2\le c(n)\le h_0\) is at least
+\(p_*-o(1)\), where \(p_*=(2\Phi(1)-1)/(2\log2)\).
+
+Put \(Z=g(c(v))-g(c(w))\). Off self-minima \(Z\ge0\), and on the interior window for \(v\) it is at least one. Replacing \(n\) by \(v\) changes the window test on probability \(O(L^{-1/2})\). Self-minima cost \(O((1+W)X^{-\eta_0})\), so \(\E Z\ge p_*-o(1)\). Equal marginals turn \(\E Z\) into the sum of the two outer differences \(\E[g(c(v))-g(c(n))]+\E[g(c(n'))-g(c(w))]\). Charging their absolute edge increments with the same lengths three and six gives
+\[
+ V:=\sum_{e=X}^{2X-1}|\Delta(g\circ c)(e)|
+ \ \ge\ (p_*-o(1))X\log2/9-5W.
+\]
+The five extra edges cover the upper endpoint. The positive and negative variations differ by at most \(W\) by telescoping, so each is at least \((V-W)/2\). Put \(a=p_*\log2/(36 C_1)\). Increments smaller in modulus than \(a\sqrt L\) contribute at most \(a C_1 X\). Each remaining increment has modulus \(\le W\) and forces an original increment of at least that size and the same sign. For each sign the count is therefore at least \(c_0X/\sqrt L\) eventually, with \(c_0=p_*\log2/(108\sigma)<p_*\log2/(72\sigma)\). The change-edge estimate supplies the upper bound. This proves Theorem~\ref{fold}.
+\section{A two-sided local law at every central clock bin}
+Let \(S(v)=(3v+1)/2^{\nu_2(3v+1)}\) on odd integers, \(J_x\) its first time at or below \(x\) (infinity on failure), and \(P_x\) the landing value on success. Passage times count odd steps. Put \(\alpha=1001/1000,\ u_0=\log x,\ \ell=\floor{u_0^{4/5}}\) and \(x^\alpha\le y\le x^{\alpha^2}\). The time window and shell of P01 are
+\begin{align*}
+ \W_y&=\Z\cap[\log(y/x)/d-u_0^{4/5},\,\log(2y/x)/d+u_0^{4/5}],\\
+ \M_x&=\{M\text{ odd}:J_x(M)=\ell,\ |\log(M/x)-d\ell|\le u_0^{7/10}\}.
+\end{align*}
+For \(n\in\W_y,\ k=n-\ell\), the event \(\F_{n,M}\) is \(S^k(W_y)=M\) with all prefix valuation sums \(\Sigma_i=\sum_{a=1}^i\nu_2(3S^{a-1}(W_y)+1)\) satisfying \(|\Sigma_i-2i|\le u_0^{3/5}\) through time \(k\). P01's first-passage reduction makes the events disjoint, with \(J_x(W_y)=n,\ P_x(W_y)=P_x(M)\) there. Their union contains the good-prefix event through \(n_0=\floor{u_0/(10\log2)}\), of complementary probability \(O_A(u_0^{-A})\) for every \(A\); eventually \(k<n_0,\ k\asymp u_0,\ k\le0.02u_0\) \cite{passage}.
+
+For a positive valuation word \(\mathbf a=(a_1,\ldots,a_k)\) write
+\(f_k=\sum_{i=1}^k3^{k-i}2^{-(a_i+\cdots+a_k)}\). Under independent positive geometric coordinates of law \(2^{-a}\), the total \(s'\) has probability \(p_k(s')=\binom{s'-1}{k-1}2^{-s'}\) for \(s'\ge k\), zero otherwise. Write \(\nu_{k,s'}\) for the conditional law of \(f_k\bmod3^k\) and \(D_\ell\) for \(3^\ell\) times the unconditional law at length \(\ell\), evaluated at \(M\bmod3^\ell\). Terms with impossible totals are zero. Put
+\[
+ \varphi_M=\frac{2D_\ell}{dM},\quad H_x(g)=\sum_{M\in\M_x}\varphi_M g(P_x(M)),\quad
+ u=\log_2(2y3^k/M),\quad s_0=\floor u,\quad t=u-s_0.
+\]
+In particular \(H_x(1)\to1\) \cite{passage}. For cutoff \(K_1\), define
+\[
+ A_{n,M}=2d\varphi_M\,2^{-t}p_k(s_0)\ind_{\{|s_0-2k|\le K_1\sqrt{k\log k}\}}.
+\]
+Extend the weight by zero outside \(\W_y\), before evaluating any factor involving \(k\).
+
+\begin{lemA}[Comparison on every fibre]\label{fiber}
+For each \(A>0\) one can choose \(K_1\) such that on the entire source interval there exist nonnegative \(r_{n,M}\) of total \(O_A(u_0^{-A})\) satisfying
+\[
+ |\PP(\F_{n,M})-A_{n,M}|\ll_A u_0^{-1/10}\log u_0\, A_{n,M}+r_{n,M}.
+\]
+At exceptional pairs \(\dist(u,\Z)\le x^{-1/2}\) one also has \(\PP(\F_{n,M})+A_{n,M}\le r_{n,M}\). At every other pair all starts of the unrestricted fibre in the octave have total \(s_0\). The mass outside the union of the fibres is \(O_A(u_0^{-A})\).
+\end{lemA}
+\begin{proof}
+The inverse word gives \(v=2^{s'}(M-f_k)/3^k\), integral precisely when \(M\equiv f_k\bmod3^k\), by successive reverse divisions. Distinct words give distinct starts for fixed \(k,M\). Since \(0<f_k<3^k\le x^{0.03}\) and \(M\ge x\), the octave condition reads
+\[
+ u-1-\epsilon\le s'<u-\epsilon,\qquad
+ -2x^{-0.97}<\epsilon=\log_2(1-f_k/M)<0 .
+\]
+Only \(s_0,s_0+1\) can occur, and away from the exceptional strip the interval contains precisely \(s_0\) for every word. There are \(2^{s'}p_k(s')\nu_{k,s'}(M)\) compatible words of total \(s'\). Multiplication by the mass \((2/y)(1+O(1/y))\) of an odd start gives, off the strip, the unrestricted probability
+\[
+ P_{n,M}=(1+O(1/y))\frac{4\cdot3^k}{M}2^{-t}p_k(s_0)\nu_{k,s_0}(M).
+\]
+On the strip the same count bounds \(P_{n,M}\) by \(O(3^k/M)\sum_{i=0}^1p_k(s_0+i)\nu_{k,s_0+i}(M)\). The total cost of imposing the prefix condition is at most \(|\W_y|\PP(\text{bad prefix through }n_0)\), since for fixed \(n\) the fibres have distinct endpoints.
+
+Here are the three analytic estimates used to sum these errors. For a central total \(|s'-2k|\le K_1\sqrt{k\log k}\), P01's coarse comparison and harmonic fibre lemma give
+\begin{align*}
+ 3^k\nu_{k,s'}(M)&=D_\ell(1+O_{A,K_1}(u_0^{-1/10}\log u_0))+3^k\rho_{k,s'}(M),\\
+ \|\rho_{k,s'}\|_1&\ll_{A,K_1} k^{-A-2},\qquad
+ \sum_{M\in E}(3^k/M)|\rho(M)|\ll\|\rho\|_1\quad(E\subseteq\M_x)
+\end{align*}
+for any signed residue measure \(\rho\) in the last inequality. For noncentral totals P01 gives \(p_k(s')\ll k^{-K_1^2/4}\). P02's exceptional shell bound gives \(\sum_{M:\dist(u,\Z)\le x^{-1/2}}D_\ell/M\le x^{-1/4+o(1)}\) per \(n\) \cite{passage,brown}.
+
+Take \(K_1\ge2\sqrt{A+2}\). There are \(O(u_0^{4/5})\) choices of \(n\), and for each at most \(O(u_0^{7/10})\) totals, from the width of \(\log M\). Grouping by \((n,s')\), the harmonic bound applied to \(\rho_{k,s'}\) pays \(O(k^{-A-2})\) per group. At a noncentral total it pays the same by applying it to the probability measure \(\nu_{k,s'}\) and multiplying by \(p_k(s')\). At exceptional pairs sum both possible totals this way, adding \(O(D_\ell/M)\) per central term and for \(A_{n,M}\). The shell bound absorbs their sum. Off the strip retain the relative error on the central main term and put the absolute errors, including the prefix cost, into \(r_{n,M}\). On the strip put \(r_{n,M}=P_{n,M}+A_{n,M}\). Their total has the required bound. The uncovered probability follows from the good-prefix inclusion.
+\end{proof}
+
+\paragraph{Reading the clock selects a single integer.}
+Write \(z=j-\log_2(2y),\ s_y=j-\mu\log(2y)\). On the fibre, the first \(k\) Syracuse steps precede the passage at time \(n\), and \(m(M)\le x\). Thus \(m(W_y)=m(M)\) and \(\tau_\T(W_y)=\Sigma_k+(\T-\lambda)k+\tau_\T(M)\). This also follows directly by counting the intervening halvings \cite{structure}. For the nonexceptional total to give bin \(j\) is exactly to have
+\[
+ u-(j-(\T-\lambda)k-\tau_\T(M))=F(M)-z+\T(k+J(M))\in[0,1).
+\]
+Since \(\T>1\), there is at most one integer \(k\); it exists precisely when \(t=[F(M)-z]_\T<1\). Retain its weight only if \(k+\ell\in\W_y\). Thus summing Lemma A on the selected pairs incurs an error \(O_A(u_0^{-A}+u_0^{-1/10}\log u_0\sum_{\rm selected}A_{n,M})\), uniformly in \(j\). The sum is \(O(u_0^{-1/2})\), by \(H_x(1)=O(1)\) and \(\sup_s p_k(s)\ll k^{-1/2}\).
+
+Put \(N=\log(2y/M)/d,\ V_M=\sigma^2dN,\ a_M^\circ=\tau_\T(M)-\mu\log M\). At the selected integer two identities determine the Gaussian:
+\begin{equation}\label{twoid}
+ s_0-2k=\beta(N-k)-t,\qquad s_y-a_M^\circ=\T(k-N)-t .
+\end{equation}
+Here \(N\asymp u_0,\ |N+\ell-\log(2y/x)/d|\le u_0^{7/10}/d\).
+It follows that, uniformly in \(j\) and in the source interval,
+\begin{equation}\label{shell}
+ \varpi_y^C(j)=\T\sum_{\M_x\cap C}\varphi_M q_o(z-F(M))
+                 g_{V_M}(s_y-a_M^\circ)+o(u_0^{-1/2}).
+\end{equation}
+Indeed, for fixed \(D\) and \(|k-N|\le D\sqrt N\), both window and central cutoff hold eventually. The lattice local limit theorem in P03 gives \(p_k(s_0)=g_{2k}(s_0-2k)+o(k^{-1/2})\). By \eqref{twoid}, this equals \((\T/\beta)g_{V_M}(s_y-a_M^\circ)+o_D(N^{-1/2})\), since \(V_M=2\T^2N/\beta^2\). Outside this range the latter Gaussian is \(O(e^{-cD^2}N^{-1/2})\) for \(D\ge2\), with a fixed \(c>0\). The truncated weight is zero or obeys the same bound up to \(o(N^{-1/2})\), since \(N/2\le k\le2N\) in the window. Let \(D\to\infty\). The prefactor is \(2d(\T/\beta)2^{-t}=2\T\log2\,2^{-t}\), giving \eqref{shell}.
+
+For use in Section~\ref{quant}, its error can be sharpened to \(O(u_0^{-1/2-1/10}\log u_0)\). Take \(A=1,\ K_1\ge2\sqrt3\) and replace the fixed \(D\) by \((K_1/(2\beta))\sqrt{\log N}\). Inside this range P01's fibre-size estimate (relative error \(O(k^{-1/2}(\log k)^{3/2})\)) and \eqref{twoid} give an absolute error \(O(N^{-1}(\log N)^{3/2})\). Indeed the exponent change is \(O((|k-N|+1)/N+|k-N|^3/N^2)\). Outside it the model and the nonzero truncated mass are \(O(N^{-1/2-K_1^2/32+o(1)})\) by the same central estimate and \(k\le2N\). Thus the selector comparison supplies the dominant error. The qualitative argument uses only the absolute local limit estimate at this step.
+
+\paragraph{Two discontinuities on a circle.}
+For the limit take \(y=x^\alpha\). The shell law of P03 for \(B\), and its fate-cell version in P10, give the weak convergence
+\[
+ \sum_{\M_x\cap C}\varphi_M\delta_{(a_M^\circ/\sqrt{u_0},F(M))}
+          \ \Rightarrow\ N(0,\sigma^2)\otimes\eta_C .
+\]
+For all starts, first take finitely many positive-density cells of total density \(>1-\epsilon\). Their shell measures converge and the full shell mass tends to one, so every bounded continuous test has residual error at most \(2\epsilon\) times its supremum norm in the limit. This proves the all-starts shell law without needing any bound uniform in \(r\) for a conditional probability.
+
+Replace \(V_M\) in \eqref{shell} by \(V=\sigma^2\log(2y/x)\). Their difference is \(O(u_0^{4/5})\), and \(\sup|\partial_Vg_V|\ll V^{-3/2}\). After multiplying by \(\sqrt{u_0}\), the resulting error tends to zero. For a fixed Lipschitz periodic kernel \(f\) in place of \(q_o\), weak convergence now gives the limit formula \(\T(\eta_C*f)(z)G_{2y}^\T(j)\) to error \(o(u_0^{-1/2})\), uniformly for \(|s_y|\le K\sqrt{\log y}\). Indeed the rescaled tests are \(f(z-r)g_{V/u_0}(s_y/\sqrt{u_0}-v)\); their parameters range over a compact circle, a compact interval and variances tending to \(\sigma^2(\alpha-1)>0\). A finite net works in supremum norm. Gaussian convolution adds variances \(V+\sigma^2u_0=\sigma^2\log(2y)\).
+
+Bound \(q_o\) above and below by continuous Lipschitz periodic functions agreeing with it outside \(\epsilon\)-neighbourhoods of its two jumps. In the coordinate \(t=[-z]_\T\), obtain a minorant by multiplying \(2\log2\,2^{-t}\) on \([0,1]\) by a piecewise linear cutoff that vanishes at both ends and is one on \([\epsilon,1-\epsilon]\). For a majorant retain the exponential including both endpoint values and join them linearly to zero over the two exterior intervals of length \(\epsilon\). Their gap is bounded by \(2\log2\) and is supported on two arcs of length \(2\epsilon\). The wrapped measures \(\eta_C\) are atomless by Paper~19, also for the shifted residue \(F=R_*-\log_2 m\) on all starts. For the projection \(\mathrm{pr}:\R\to\R/\T\Z\), compactness of the circle gives \(\sup_{|I|\le2\epsilon}\eta_C(\mathrm{pr}^{-1}I)\to0\). Apply the two continuous tests, then let \(\epsilon\downarrow0\). This proves \eqref{octave} including the moving endpoints.
+
+\paragraph{From odd octaves to the full histogram.}
+Write a start as \(2^e v\) with \(v\) odd. This adds \(e\) to either clock and preserves its cell. Partition \(v<X2^{-e}\) into octaves with lower endpoints \(y_{ei}=X2^{-e-i-1}\), \(i\ge0\). Their normalized odd counts are \(2^{-e-i-2}+O(X^{-1})\), their clock phases \(z_j+i\). Removing \(1\) costs at most \(1/X\). For bounded \(e,i\), shifts of the Gaussian argument and variance are \(O_{e,i}(1)\), hence cost \(O_{e,i}(1/L)\). Cells with \(y_{ei}<\sqrt X\) contain \(O(\sqrt X\log X)\) starts in total. In the remaining octaves the all-bin bound following Lemma A costs \(O(2^{-D}/\sqrt L)\) for \(\max(e,i)>D\), apart from \(O(L^2/X)\) rounding. Take \(X\to\infty\) at fixed \(D\), then \(D\to\infty\). Summing over \(e\) leaves the identity
+\begin{equation}\label{dyadic}
+ \sum_{i\ge0}2^{-i-1}q_o(u+i)=q(u)+\log2\,\ind_{\{u\in\T\Z\}}.
+\end{equation}
+Indeed the surviving summands are \((\log2)2^{u-a\T}\), one for each integer \(a\) with \(a\T-u\ge0\), at \(i=\floor{a\T-u}\). Summing the geometric progression gives exactly the indicated endpoint convention. Convolution with \(\eta_C\) removes the singleton correction. We obtain \(M_X(j)=\T(\eta_C*q)(z_j)G_X(j)+o(L^{-1/2})\) uniformly on the band. There \(G_X(j)\gg_K L^{-1/2}\) and \(q\ge\log2/(2^\T-1)>0\). Division by \(\#(C\cap(1,X))/X\to h_C>0\) proves Theorem~\ref{local}.
+\section{A finite-octave power formula, the fast half and the slow tail}\label{quant}
+Fix \(0<\gamma<5/143\), put \(B_b=\log b,\ w=b^{1/\alpha}\), and assume \(w\ge r\) for a cell. The purpose of the finite octave is to leave the joint distribution of \(J(W_b)\) and \(F(W_b)\) intact. Averaging away their dependence would lose the information needed for the converse.
+
+\paragraph{Transport of the residue.}
+Write \(\Lambda_{Y,v}(g)=\E_Y[g(P_v);J_v<\infty]\). The relative landing and minimum-tail estimates in P02 give for \(0\le g\le1,\ Y\ge v^\alpha\), any \(A>0\), and large \(v\),
+\begin{equation}\label{land}
+ \Lambda_{Y,v}(g)=H_v(g)(1+O((\log v)^{-\gamma}))+O_A((\log v)^{-A}),
+ \qquad \PP_Y(m>v)\ll_A(\log v)^{-A}.
+\end{equation}
+Constants are uniform in the test. The multiplicative bound may also depend on \(A\). On landing at \(w\), the minimum is preserved, and P03's orbit sparsity gives
+\[
+ 0\le F(n)-F(P_w(n))\le t_w,\qquad t_w=\operatorname{tail}(w)\ll w^{-1/40}.
+\]
+Here \(\operatorname{tail}(w)\) bounds the sum of the logarithmic corrections from distinct odd orbit values above \(w\) before the minimum. For the two fixed periods, Paper~19 bounds the mass of every arc of length \(a\) under the wrapped \(\eta_C\) by \(O_A((\log(1/a))^{-A})\) at small \(a\), uniformly in \(C\) \cite{nineteen}. This stronger, quantitative premise is used in this section.
+
+For any arc \(I\) of length \(\le4t_w\), test landing at \(w\) with \(\ind_C\ind_{F\bmod\T\in I}\). Keep this test fixed and let \(Y\to\infty\). On success the original residue lies in the closed arc enlarged on the right by \(t_w\). The odd-octave terminal law \cite{teeth,structure}, the closed-set inequality and Paper~19 bound the limiting upper mass by \(O_A(B_b^{-A})\). For all starts that terminal law follows by truncating the minimum as in Section~3. Applying \eqref{land} first at the remote source, then at any \(Y\ge b\), bounds both \(H_w\) and \(\Lambda_{Y,w}\) of this test by \(O_A(B_b^{-A})\). The same bound holds for shell weights \(\varphi_M\) at \(x\ge w\) with landing residue in \(I\): apply \eqref{land} at \(x\) to the test pulled back by passage to \(w\), and compose the passages. Shell mass with \(m(M)>w\) is likewise \(O_A(B_b^{-A})\), using the failure test at \(w\) and the minimum tail at a remote source.
+
+Replacing \(F(W_Y)\) by its landing residue in \(k(z-F)\) for \(k=q,q_o\) costs \(O(t_w)\) off the jump arcs and \(O_A(B_b^{-A})\) in expectation on them, including failed passage. Transfer the resulting bounded landing test by \eqref{land} from \(Y=b\) to a remote source and pass to the limit at fixed \(z\) (the jump set has zero limiting mass). This proves uniformly in \(z\)
+\begin{equation}\label{marginal}
+ \E_b[\ind_C k(z-F)]=(\eta_C*k)(z)+O(B_b^{-\gamma}),\qquad
+ \sup_{|I|\le t_w}\PP_b(C,\ F\bmod\T\in I)\ll_A B_b^{-A}.
+\end{equation}
+The second assertion follows by enlarging \(I\) on landing and using the strip estimate. For a cell the same landing comparison with test \(\ind_C\) yields \(\PP_y(C)=h_C+O((\log y)^{-\gamma})\) by taking \(w=y^{1/\alpha}\) and comparing to a remote source. The dyadic decomposition consequently gives
+\begin{equation}\label{normal}
+ X^{-1}\#(C\cap(1,X))=h_C+O(L^{-\gamma})
+\end{equation}
+for large \(X\) depending on the cell. For the basin the two estimates for its mass are also P01's density-rate remark.
+
+\paragraph{Keeping one Gaussian for smoothing.}
+Fix a phase \(z\) and \(b\le y^{1/2}\). On successful landing at \(w\) use the weight
+\(a(p)=\ind_C(p)q_o(z-F(p))\).
+For \(t\ge b\) let \(\mathcal D_t\) be the measure of the real mark
+\[
+ \T(J(W_t)-\log(2t)/d)+F(P_w(W_t))
+\]
+with this weight at \(p=P_w(W_t)\), restricted to success. For \(v\ge w,\ v^\alpha\le t\le v^{\alpha^2}\), let \(\mathcal H_{t,v}\) be a Gaussian mixture over \(M\in\M_v\) reaching \(w\), with masses \(\varphi_M a(P_w(M))\), means
+\(a_M=\T(J(M)-\log M/d)+F(P_w(M))\), and variances \(\sigma^2\log(2t/M)\). Its distribution function differs from that of \(\mathcal D_t\) by \(O((\log v)^{-\gamma})\) uniformly in the real threshold and phase. To verify this, at a threshold \(h'\) condition on the landing value \(P=P_v(W_t)\). The admissible passage times \(n\) satisfy
+\[
+ n\le \frac{h'-F(P_w(P))}{\T}+\frac{\log(2t)}d-J(P).
+\]
+Use P02's joint relative passage theorem on this bounded time-and-landing test after dividing by \(2\log2\). Its shell kernel is \(A_{n,M}\) with a sufficiently large cutoff. For each \(M\) the lower-tail kernel lemma of P02 replaces its cumulative sum by \(\varphi_M\) times the Gaussian CDF at that threshold with mean \(\ell+\log(2t/M)/d\) and variance \(\sigma_J^2\log(2t/M)\), up to additive error \(O(\varphi_M(\log v)^{-\gamma})\). Here the uniform error follows from the kernel lemma's error \(O((\log v/\log\log v)^{-5/143}+(\log v)^{-1/2}(\log\log v)^{3/2})\) and an arbitrarily high inverse power of \(\log v\). The joint comparison costs \(O((\log v)^{-1/10}\log\log v)\) since total kernel mass is bounded. Substitution of \(P=P_v(M)\), \(J(P)=J(M)-\ell\) on the weighted terms gives exactly the stated means and variances. This proves the distribution-function comparison for the mark at \(w\), including thresholds depending on \(P\).
+
+Take \(x=y^{1/\alpha^2},\ y'=x^\alpha\). In \eqref{shell}, use the power error established after \eqref{twoid}, discard \(m(M)>w\), and replace \(F(M)\) in the kernel and the mean by \(F(P_w(M))\). The strip bound, \(\|g_V\|_\infty\ll V^{-1/2}\) and \(\|g'_V\|_\infty\ll V^{-1}\) make the replacement cost \(O(B_b^{-1}/\sqrt{\log y})\). The result is \(\T\) times the density of \(\mathcal H_{y,x}\) at \(s_y\). Crucially
+\[
+ \mathcal H_{y,x}=N(0,\Delta)*\mathcal H_{y',x},\qquad
+ \Delta=\sigma^2\log(y/y')\asymp\log y.
+\]
+Only the variance changes with the source. Two measures with CDFs at distance \(E\) retain distance at most \(E\) after probability convolution. After convolution with \(g_\Delta\) their densities differ by at most \(E\|g'_\Delta\|_1=2E g_\Delta(0)\), by integration by parts. Thus \(\mathcal H_{y',x}\) may be replaced by \(\mathcal D_{y'}\) with density error \(O((\log x)^{-\gamma}/\sqrt{\log y})\).
+
+Now descend from \(y'\) to \(b\) through \(t_0=y',\ t_{i+1}=\max(b,t_i^{1/\alpha})\), stopping at \(b\). The two successive sources share the threshold \(v_i=t_{i+1}^{1/\alpha}\ge w\). The mixture identity on this pair and the CDF comparison just proved show that \(\mathcal D_{t_i}\) differs in CDF from \(N(0,\sigma^2\log(t_i/t_{i+1}))*\mathcal D_{t_{i+1}}\) by \(O((\log v_i)^{-\gamma})\). These errors sum to \(O(B_b^{-\gamma})\) by a geometric series in log height, allowing one shortened last step. Convolve the accumulated error with the reserved Gaussian of variance \(\Delta\). The variances telescope to \(\sigma^2\log(y/b)\). Finally restore the original kernel and residue at \(W_b\), using \eqref{marginal} and the landing-strip bounds as above. We have proved for every \(j\),
+\begin{equation}\label{oddpower}
+ \varpi_y^C(j)=\T\,\E_b[\ind_C q_o(z-F)g_{\sigma^2\log(y/b)}(s_y-D_b)]
+                   +O(B_b^{-\gamma}/\sqrt{\log y}).
+\end{equation}
+All mixture comparisons used the same fixed phase \(z=j-\log_2(2y)\).
+
+In the dyadic sum for \(X\), use \eqref{oddpower} on \(y_{ei}\ge\sqrt X\), where \(b\le X^{1/4}\le\sqrt{y_{ei}}\). Replacing the Gaussian by \(g_{\sigma^2(L-B_b)}(s-D_b)\) costs \(O((1+e+i)/L)\) by its global derivatives in mean and variance, uniformly even for large \(D_b\). Summation with weights \(2^{-e-i-2}\) costs \(O(1/L)\). The smaller sources and rounding contribute \(O(X^{-1/2}\log X+L^2/X)\). Summing the kernels by \eqref{dyadic}, the endpoint correction costs \(O_A(B_b^{-A}/\sqrt L)\) by \eqref{marginal}. This proves \eqref{finite} with absolute error uniformly over all bins.
+
+\paragraph{One-sided rates.}
+We first bound \(\E_b(D_b)_-\ll\sqrt{B_b}\), writing \(x_-=\max(-x,0)\). Always \((D_b)_-\ll B_b+1\), since \(F\ge-\log_2(2b)\). Put \(v=\exp(B_b^{1/3})\). On \(m(W_b)\le v\) we have \(J\ge J_v,\ F\ge-\log_2 v\), hence \(D_b\ge\T(J_v-\log(b/v)/d)-O(B_b^{1/3})\). P02's pre-endpoint moderate-deviation estimate for the lower tail, with landing test one, \(A=12\) and \(0\le t\le3\sqrt{\log B_b}\), gives a bound \(3\overline\Phi(t)+O(B_b^{-4})\) for a downward deviation of \(t\sigma_J\sqrt{\log(b/v)}\) on successful passage. Failed passage also has probability \(O(B_b^{-4})\) by \eqref{land}. Integrate the tail of \((D_b)_-/\sqrt{B_b}\): for \(u\ge1\) take \(t=\min(u/(2\sigma),3\sqrt{\log B_b})\), and integrate up to \(O(\sqrt{B_b})\). The Gaussian is integrable before the cutoff and \(O(B_b^{-4})\) beyond it, proving the moment bound.
+
+For \(s\le0\), \(g_V(s-u)\le g_V(s)+O(u_-/V)\) by monotonicity and the derivative bound. Insert this into \eqref{finite}, use \eqref{marginal}, and divide by \eqref{normal} and the positive central profile. Since \(g_{\sigma^2(L-B_b)}(s)\le G_X(j)(1+B_b/L)\) for \(B_b\le L/4\), the relative upper error on the fast half is \(O_K(B_b^{-\gamma}+\sqrt{B_b/L})\). Choosing \(B_b=L^{1/(1+2\gamma)}\) gives all exponents below \(5/153\). At every \(j\) simply use \(g_V(s-D_b)\le g_V(0)\), giving error \(O(B_b^{-\gamma}+B_b/L)\) relative to the modulated peak. Choose \(B_b=L^{1/(1+\gamma)}\) to obtain all exponents below \(5/148\). On a bounded window about the peak \(g_{\sigma^2 L}(0)/G_X(j)=1+O(1/L)\).
+
+\paragraph{A single bin measures the slow tail.}
+Define
+\[
+ U_C(b,L)=\E_b[\ind_C\min(1,J/\sqrt L)],\qquad e_0=B_b^{-\gamma}+(1+B_b)/\sqrt L .
+\]
+For every fixed \(K>0,\ 0<t_1<t_2\), throughout the height range of \eqref{finite},
+\begin{align}
+ E_K^C(X)&\ll_K e_0+U_C(b,L),\label{lossup}\\
+ U_C(b,L)&\ll_{t_1,t_2} e_0+(1-Q_X^C(j))_+
+          \quad(-t_2\sqrt L\le s\le-t_1\sqrt L).\label{losslow}
+\end{align}
+The constants may depend on \(\gamma,C,\T\) for a fixed positive-density population. Indeed \(|D_b-\T J|\ll B_b+1\), since \(-\log_2(2b)\le F\le\operatorname{tail}(2)\). Apply the global Gaussian derivatives to replace \(D_b\) by \(\T J\) and \(L-B_b\) by \(L\). By \eqref{marginal} the difference \(h_CG_X\Omega_C-M_X\), up to \(O(e_0/\sqrt L)\), is
+\[
+ \T\,\E_b[\ind_C q(z_j-F)\{g_{\sigma^2 L}(s)-g_{\sigma^2 L}(s-\T J)\}].
+\]
+For \(u=\T J\ge0\), the Gaussian difference has modulus \(\ll L^{-1/2}\min(1,u/\sqrt L)\). On the indicated fast subband its ratio to \(G_X(j)\) is
+\[
+ 1-\exp((2su-u^2)/(2\sigma^2 L))
+ \ \ge\ 1-e^{-t_1u/(\sigma^2\sqrt L)}\ \gg_{t_1}\min(1,u/\sqrt L).
+\]
+Every term has the same sign. The positive lower bound for \(q\) and normalization \eqref{normal} give both inequalities.
+
+A two-sided rate on \(K=2\) gives the stated one-bin bound. Conversely take \(L=B_b^4\) in \eqref{losslow} at \(j_X\). Then \(\PP_b(C,J>B_b^2)\le U_C(b,L)\ll B_b^{-\min(\gamma,4\delta')}\). Given a slow-tail bound as in Theorem~\ref{rate}, use \(U_C\le HB_b^D/\sqrt L+O(B_b^{-e})\) and choose \(B_b=L^{1/(2(D+a))}\), \(a=\min(e,\gamma)\), in \eqref{lossup}. This gives the two-sided exponent \(a/(2(D+a))\). The same three-way equivalence holds, for each fixed \(A>0\), with errors \((\log L)^{-A}\) in the two clock statements and \((\log B_b)^{-A}\) in the slow tail. Use \(L=B_b^4\) in the first direction and \(B_b=L^{1/(4D)}\) in the second. This completes Theorem~\ref{rate}.
+\section{Rates, individual stopping times and computability}
+Throughout this section \(C=B\). The maximum \(G(R)\) can be taken over odd \(P\le R\) because removing initial powers of two preserves \(J\). It contains \(P=1\), with \(J(1)=0\). Fix \(0<\gamma<5/143\), let \(H_2(v)=-v\log_2 v-(1-v)\log_2(1-v)\), and fix
+\[
+ 0<\chi<\chi_0=1-H_2(\log_3 2),\qquad \theta=\gamma\chi/(2+\gamma).
+\]
+
+\subsection{From the deficit at one bin to every convergent integer}
+Let \(A_p\) be the set of starts whose ordinary orbit reaches \(p\) with every preceding value at least \(p\). In particular \(p\in A_p\). Write \(d_p=\operatorname{dens}(A_p)\). F02 gives \(d_p>c_h/p\) for \(3\nmid p\), with \(c_h>0\) absolute \cite{safe}. For odd \(p\), \(2n\in A_p\) exactly when \(n\in A_p\), hence the odd elements below \(Y\) number \(d_pY/2+o_p(Y)\), by subtracting the count below \(Y/2\) from that below \(Y\). In particular \(\PP_Y(A_p)\to d_p\). Also for an odd start above \(v\ge p\), membership in \(A_p\) is precisely successful landing at \(v\) in \(A_p\): the earlier odd values exceed \(v\), and the intermediate even values are at least the next odd value.
+
+Apply \eqref{land} to this indicator at \(v=b^{1/\alpha}\), with relative error bounded by \(1/3\). The upper comparison at a remote source and the lower comparison at \(b\) give, for every \(A>0\),
+\begin{equation}\label{visitor}
+ \PP_b(A_p)\ge\tfrac12d_p-C_A B_b^{-A}
+ \qquad(b^{1/\alpha}\ge\max(p,v_A)).
+\end{equation}
+Indeed the common \(H_v\) is at least \(\tfrac34(d_p-O_A(B_b^{-A}))\), and the local probability is at least \(\tfrac23H_v-O_A(B_b^{-A})\). The constants are independent of \(p\); the limit to \(d_p\) was taken at fixed \(p,v\). For convergent odd \(p\), a visitor belongs to \(B\) and has \(J\ge J(p)\). For \(p>1\) odd it cannot be visited after the first visit to \(1\); the claim for \(p=1\) is immediate. Thus for \(3\nmid p\) and \(B_b\ge C(1+p)\), taking \(A=1\) gives
+\[
+ U_B(b,L)\ge\frac{c_h}{4p}\min(1,J(p)/\sqrt L).
+\]
+
+Suppose \(Q_X(j_X)\ge1-\varepsilon(X)\) for all \(X\ge X_\varepsilon\ge3\), where \(0<\varepsilon\le1\) decreases weakly to zero. Put
+\[
+ \Lambda_\varepsilon(a)=\inf\{l\ge\log X_\varepsilon:\varepsilon(e^l)\le a\}.
+\]
+For constants \(C_a\ge1,\ c_a>0\) depending only on \(\gamma\) and the clock (besides absolute premises), the translation is
+\begin{equation}\label{inverse}
+ J(p)\le\tfrac12\max\{C_a p^{1+1/\gamma},\sqrt{\Lambda_\varepsilon(c_a/p)}\}
+ \qquad(p\in B\text{ odd},\ 3\nmid p).
+\end{equation}
+To see every constant in the contraction, let \(C'\ge1\) be the multiplier in \eqref{losslow} on \([-2\sqrt L,-\sqrt L]\). Choose \(B_b\) above the visitor and finite-octave thresholds and at least \((16C'p/c_h)^{1/\gamma}\), with \(B_b\ll p^{1/\gamma}\). Choose \(L\) above all fixed thresholds, \(4B_b,\ (32C'p(1+B_b)/c_h)^2\), and strictly above \(\Lambda_\varepsilon(c_h/(32C'p))\). The three errors on the right of \eqref{losslow} cost at most \(c_h/(16p),c_h/(32p),c_h/(32p)\), respectively. The visitor inequality forces \(J(p)\le\sqrt L/2\). Let \(L\) decrease to the maximum of the thresholds, which also covers a discontinuity of \(\varepsilon\). For an odd multiple of three greater than one, \(S(p)<2p\) is prime to three and \(J(p)=1+J(S(p))\) if \(p\in B\). Together with removal of initial powers of two, this bounds \(G(R)\) by one plus the right side of \eqref{inverse} evaluated at \(2R\).
+
+\subsection{From slow integers below a height to the histogram}
+Write \(\rho_w(t)=w^{-1}\#\{u\le w:u\text{ odd},\,u\in B,\,J(u)>t\}\).
+We shall show, for a constant \(0<\xi<1\) depending only on \(\chi\), all sufficiently large \(X,B_b\) with \(B_b\le L/4\), all \(\max(w_0,5B_b/\xi)\le w\le2b\), and \(t\ge0\), that
+\begin{equation}\label{forward}
+ E_K(X)\ll_K B_b^{-\gamma}+\frac{B_b+t}{\sqrt L}
+                  +B_b^2(w^{-\chi}+\rho_w(t)).
+\end{equation}
+There are two elementary counting facts behind this estimate.
+
+\paragraph{Few bad destinations.}
+For large \(z\) at most \(2z^{1-\chi}\) odd \(u\le z\) fail to descend to \(z^{1-\xi}\) in \(\floor{\log_2 z}=k\) Syracuse steps. Indeed choose \(1/2<v<\log_3 2\) with \(H_2(v)\le1-\chi\), and then \((1-\xi)\log_3 2>v\). If passage fails within \(k\) steps, all shortcut values through time \(k\) exceed \(z^{1-\xi}\), since the odd part of the \(i\)-th is the \(o_i\)-th Syracuse iterate. With \(j=o_k\) the product formula gives
+\[
+ j\big(\log3+1/(3z^{1-\xi})\big)>k\log2-\xi\log z.
+\]
+Consequently \(j\ge vk\) for large \(z\). There are at most \(2^{kH_2(v)}\) such words, by summing their probabilities under Bernoulli parameter \(v\), each at least \(2^{-kH_2(v)}\). Each residue occurs at most twice up to \(z<2^{k+1}\).
+
+\paragraph{Few sources per destination.}
+For an odd integer \(u\le z\le2b\) and \(1\le m_0\le z\),
+\begin{equation}\label{receive}
+ \PP_b(J_z\le m_0,\ P_z=u)\le8(1+m_0)/b+4(1+m_0)^2/z
+                                  \le20(1+m_0)^2/z .
+\end{equation}
+For a path of \(j\le m_0\) steps from \(n\) to this first landing, its total valuation \(s'\) satisfies \(n=u2^{s'}3^{-j}2^{-e}\) with \(0\le e\le e_j=j/(3z\log2)<1/2\), as the earlier odd values exceed \(z\). For fixed \(j\) there are at most two totals because \(\log_2 n\) ranges over one unit. For either total \(n\) lies in an interval of length at most \(u2^{s'}3^{-j}e_j\log2< bj/z\) for \(j>0\), since \(u2^{s'}3^{-j}<2\sqrt2 b\). At \(j=0\) only \(n=u\) occurs. Summing \(2(1+bj/z)\) gives at most \(2(1+m_0)+(1+m_0)^2 b/z\) integers. Divide by at least \(b/4\) odd starts.
+
+\paragraph{Successive descents from one octave.}
+Put \(m_0=\ceil{\log_2(2b)/\xi}\), and assume \(w_0\le w\le2b,\ m_0\le w\). Descend through \(z_0=2b,\ z_{i+1}=\max(w,z_i^{1-\xi})\), ending at \(w\). The sum of the allowances \(\floor{\log_2 z_i}\) before the final level is at most \(m_0\). The first failed stage is reached within \(m_0\) steps and lands at one of at most \(2z_i^{1-\chi}\) bad odd integers. Charge these destinations using \eqref{receive} from the \emph{original} octave. The total failure probability is
+\[
+ \PP_b(J_w>m_0)\le40(1+m_0)^2\sum_{i:z_i>w}z_i^{-\chi}
+                         \le80(1+m_0)^2w^{-\chi}.
+\]
+Indeed \(a\) levels before the last nonterminal level, \(z_i>w^{(1-\xi)^{-a}}\ge w^{1+a\xi}\). Enlarge \(w_0\) so that \(w^{-\chi\xi}\le1/2\). Failed passage is included. On success a convergent start has \(J=J_w+J(P_w)\). Apply \eqref{receive} to the \(w\rho_w(t)\) slow destinations to obtain
+\begin{equation}\label{cascade}
+ \PP_b(B,J>m_0+t)\le (1+m_0)^2(80w^{-\chi}+20\rho_w(t)).
+\end{equation}
+In the range of \eqref{forward}, \(m_0\le4B_b/\xi\) and \(m_0\le w\). Bound \(U_B\) by \((m_0+t)/\sqrt L\) plus \eqref{cascade} and use \eqref{lossup}.
+
+If \(G(w)\le g(w)\) for some nondecreasing \(g\ge1\), take \(t=g(w)\). In particular \(w=2b\) gives
+\begin{equation}\label{simplegrowth}
+ E_K(X)\ll_K B_b^{-\gamma}+(B_b+g(2e^{B_b}))/\sqrt L.
+\end{equation}
+For arbitrary growth define
+\begin{equation}\label{wg}
+ w_g(L)=\sup\{1\le w\le L^{1/4}:g(w)\le L^{1/4}\},
+ \qquad E_K(X)\ll_K w_g(L)^{-\theta}.
+\end{equation}
+Indeed \(w_g(L)\to\infty\) and \(w=w_g(L)/2\) satisfies \(g(w)\le L^{1/4}\) eventually, even if the supremum is excluded. Put \(B_b=w^{\chi/(2+\gamma)}\); then \(w\) lies in the admissible range eventually, \(B_b^{-\gamma}=B_b^2w^{-\chi}=w^{-\theta}\), and \((B_b+g(w))/\sqrt L\le2L^{-1/4}\).
+
+\paragraph{Proof of Theorem~\ref{growth}.}
+The band \(K=2\) contains \(j_X\) at all large heights. If \(\varepsilon(X)=C_0(\log_{r+1}X)^{-A}\), its log-height inverse at \(c_a/(2P)\) is at most \(\max(\log X_\varepsilon,\exp_r((2C_0P/c_a)^{1/A}))\). Thus \eqref{inverse} gives \(\kappa=\max(1+1/\gamma,1/(2A))\) for \(r=0\) and \(\kappa=1/A\) for \(r\ge1\), after increasing \(H\). Conversely \(g(w)=Hw^\kappa\) allows \(w_g(L)\gg L^{1/(4\max(1,\kappa))}\). For \(g(w)=\exp_r(Hw^\kappa),\ r\ge1\), one has \(w_g(L)\gg(\log_r L)^{1/\kappa}\) by taking \(w=(\log_r(L^{1/4})/H)^{1/\kappa}\). Thus the reverse exponents are \(\theta/(4\max(1,\kappa))\) and \(\theta/\kappa\), respectively. The constants and onsets may depend on the growth function. If \(g(w)\le H(\log(3w))^D,\ D\ge1\), \eqref{simplegrowth} with \(B_b=L^{1/(2(D+\gamma))}\) gives exponent \(\gamma/(2(D+\gamma))\).
+
+The polynomial case also has a counting formulation. A bound \(\rho_w(w^\kappa)\le w^{-e}\) for some \(\kappa,e>0\) at every large \(w\) yields the fresh-octave slow-tail bound by \eqref{cascade} with \(w=B_b^{3/\min(e,\chi)}\). The error is \(O(B_b^{-1})\), and the stopping threshold \(m_0+w^\kappa\) is polynomial in \(B_b\). Conversely the slow-tail bound of Theorem~\ref{rate} implies \(J(p)\ll p^{D\max(1,1/e)}\) directly: choose \(B_b\asymp p^{\max(1,1/e)}\) with a large coefficient so the exceptional mass is smaller than the \(c_h/(4p)\) mass of visitors. Extend to all convergent integers as after \eqref{inverse}. A uniform polynomial bound makes the counting exception empty after increasing its exponent. These three implications use only the descent counts and the visitor estimate.
+
+\subsection{Existence of algorithms}
+A computable real admits rational approximants within \(2^{-k}\) from a total algorithm on \(k\). In the onset definition of Theorem~\ref{compute} the lower error means \(Q_X(j_X)\ge1-\eta\), and the two-sided error means \(E_K(X)\le\eta\). The threshold \(3\) makes the basin denominator positive. The algorithms below use integer upper bounds for fixed constants and a positive rational lower bound for \(c_h\). Such choices establish existence and need no oracle for \(\Omega_B\).
+
+\paragraph{Proof of Theorem~\ref{compute}.}
+A basin decider computes \(G(R)\) by running just the finitely many convergent starts to \(1\). Given a computable majorant \(g\), iterate the odd part of \(n\) through \(g(\operatorname{oddpart}(n))\) Syracuse steps, checking also time zero. This decides \(B\).
+
+Replace \(g\) by its nondecreasing running maximum with lower bound one. For fixed \(K\), hard-code integer upper bounds for the constant and onsets in \eqref{simplegrowth} with rational \(\gamma\). For tolerance \(\eta\) choose an integer \(B_b\) above the threshold with \(C_K B_b^{-\gamma}\le\eta/2\); then choose an integer \(N\) so large that \(\log N\ge4B_b\) and \(C_K(B_b+g(2\cdot3^{B_b}))/\sqrt{\log N}\le\eta/2\), and \(N\ge X_K\). Strict rational majorants suffice for each choice. Since \(e^{B_b}\le3^{B_b}\), this is an onset on the entire band. Its case \(K=2\) is a one-bin onset.
+
+Conversely let \(N\) be a computable one-bin onset. Given \(R\), take \(p^*=2R\). Choose an integer \(B_b\) majorizing the visitor and contraction thresholds in the proof of \eqref{inverse} for \(p^*\); choose a rational \(0<\eta<\min(1,c_h/(32C'p^*))\). Compute an integer \(l\) above \(2,\log N(\eta),\log X_0,4B_b\) and \((32C'p^*(1+B_b)/c_h)^2\). Each operation can use integer majorants and a rational lower bound for \(c_h\), with a fixed rational \(\gamma\). At the real height \(X=e^l\ge3\), the contraction proof gives \(J(p)\le\sqrt l/2\) simultaneously for eligible convergent odd \(p\le2R\). The integer \(1+\ceil{\sqrt l}\) majorizes \(G(R)\). The algorithm only computes the majorants used in this argument.
+
+A decider computes \(h\) using \eqref{normal}: choose integer \(X\) beyond its onset with \(CL^{-\gamma}\le2^{-k}\) (enlarge \(C\) for endpoints), and count basin members below \(X\). Finally assume \(h\) computable. Given \(R\), fix a rational \(0<\rho\le c_h/(8R)\). By P01's odd-octave density rate and \eqref{visitor}, choose a computable dyadic \(b\) large enough that \(|\PP_b(B)-h|\le\rho/8\) and every convergent odd \(p\le2R,\ 3\nmid p\), has visitor mass at least \(\rho\). Compute a rational \(h'\) within \(\rho/8\) of \(h\). Simulate the finite octave, and stop when the fraction \(f_t\) seen to reach \(1\) in at most \(t\) Syracuse steps exceeds \(h'-\rho/2\). This happens because \(f_t\uparrow\PP_b(B)\ge h'-\rho/4\). The remaining convergent fraction is then \(<3\rho/4\). If an eligible \(p\) had \(J(p)>t\), its visitors alone would contribute at least \(\rho\) to that fraction. Hence \(G(R)\le1+t\), giving a computable majorant and completing the equivalences.
+
+\subsection{A finite-scale reciprocal floor}
+\begin{prop}[Counting safe landing points]\label{dest}
+Let \(p\) be odd and \(3\nmid p\). If \(b\ge2\), \(m_0=\ceil{\log_2(2b)/\xi}\), and \(\max(p,w_0,m_0)\le Y\le2b\), then the number \(N_p(Y)\) of odd members of \(A_p\) up to \(Y\) satisfies
+\[
+ \PP_b(A_p)\le80(1+m_0)^2Y^{-\chi}+
+                          \frac{20(1+m_0)^2}{Y}N_p(Y).
+\]
+\end{prop}
+\begin{proof}
+The first term pays for slow or failed passage to \(Y\) by the cascade estimate. Every remaining safe visitor lands on an odd member of \(A_p\), including time-zero landings. Each such destination receives at most the probability in \eqref{receive}.
+\end{proof}
+
+\begin{cor}[Polynomial onset for safe predecessors]\label{floor}
+For every \(\eta>0\) there are \(c_\eta,C_\eta>0\) such that for all odd \(p\) prime to three,
+\begin{align*}
+ N_p(Y)&\ge c_\eta\,Y/p^{1+\eta} &&(Y\ge C_\eta\,p^{(1+\eta)/\chi}),\\
+ N_p(Y)&\ge (3c_h/64)\,Y/p &&(Y\ge2\exp(C_\eta p^{\eta/2})).
+\end{align*}
+In the first bound any onset exponent \(K>(1+\eta)/\chi_0\) is possible.
+\end{cor}
+\begin{proof}
+Take \(A=2/\eta\) in \eqref{visitor} and \(B_p=Cp^{\eta/2}\) with \(C\) sufficiently large. For every \(B_b\ge B_p\) we have \(b^{1/\alpha}\ge\max(p,v_A)\) and error at most \(c_h/(8p)\). Thus the visitor mass is \(>3c_h/(8p)\). For \(Y\ge2e^{B_p}\), taking \(b=Y/2\) gives the second bound since the octave has at least \(Y/8\) odd starts. Fix now \(b=e^{B_p}\), so \(1+m_0\ll_\eta p^{\eta/2}\). For \(C_\eta p^{(1+\eta)/\chi}\le Y\le2b\), enlarge \(C_\eta\) to ensure \(Y\ge\max(p,w_0,m_0)\) and \(80(1+m_0)^2Y^{-\chi}\le c_h/(8p)\). Proposition~\ref{dest} gives \(N_p(Y)\ge c_hY/(80p(1+m_0)^2)\). These ranges cover every required \(Y\), whether or not the intermediate range is empty. The exponent assertion follows by choosing \(\chi<\chi_0\) sufficiently close to \(\chi_0\).
+\end{proof}
+\section{Premises and assurance}
+The deductions use the written forms of the following results. P01, P02, P03, P05 and P10 denote papers in the Collatz series. The Gaussian clock, residue measure and periodic kernels are inherited throughout.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.18\linewidth}X@{}}
+\toprule
+Source & Premise and use in this paper\\ \midrule
+\cite{sync} & Uniform pair absorption, parity cylinders and the equal-odd-count dictionary, at offset one. These supply \(B_0\) in Theorem~\ref{fold}.\\
+\cite{passage} & First-passage reduction, coarse mixing at fixed total, harmonic fibre sums, the fibre-size lemma and \(H_x(1)\to1\). Its density-rate remark supplies odd-octave and natural-count rates for the computability argument. The relative local estimate for \(p_k\) is given there with a proof sketch.\\
+\cite{brown} & The minimum law sums to one, with Gaussian clock on each cell. Its moderate-deviations section supplies the exceptional shell estimate, relative landing law, kernel tails and pre-endpoint deviations.\\
+\cite{teeth} & Terminal law, orbit sparsity, basin shell limit and the lattice clock profile. Its appendix gives the preceding \(\ell^1\), almost-all-bin and central occupancy theorems.\\
+\cite{structure} & Fate-cell dictionary, terminal measure and cell shell limit. The phase is translated by \(-\log_2 r\) before the cell measures are added.\\
+Paper \cite{nineteen} & Atomlessness after wrapping and uniform power small-arc bound (Paper~19, Theorem~1.3, which strictly implies the inverse-logarithmic bound of Corollary~2 of the Nov.~8 atomlessness source in \cite{notes}; reducing fate shifts modulo the clock period and using bounded \(R_*\) gives the required uniform arc bound).\\
+\cite{safe} & The ordinary safe-predecessor density exists, with \(d_p>c_h/p\) separately for each \(3\nmid p\). Equation~\eqref{visitor} supplies uniform finite-height information.\\
+Mazur \cite{mazur} & Target-one positive lower density. Combined with P01's existence of natural density, this gives \(h>0\) for basin normalization.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Effectivity.}
+The pair constant \(B_0\) is unevaluated. The cutoff \(2^{200}\) in the two upper bounds is explicit. The large-jump onset uses qualitative cellwise Gaussian convergence and exhaustion of the minimum law. The every-bin proof takes qualitative shell and small-arc limits. Neither proof provides an effective numerical onset. The power-error estimates have unspecified constants. Theorem~\ref{compute} characterizes the \emph{existence} of a computable modulus and does not extract numerical constants from these premises. The computable-onset equivalence alone supplies no polynomial bound for \(G\).
+
+\paragraph{Audit of the source repairs.}
+The four arguments were developed in the November fold, E1, E5 and E6 notes \cite{notes}. Each frozen text received two independent written reviews of the deductions from its premises. For this consolidation the subsequent changes were compared to those versions and checked against the affected inferences.
+\begin{itemize}[leftmargin=*]
+\item \emph{Fold.} The uniform clock-fibre assertion is an upper bound. The jump lower bound needs pair absorption as well as both parts of the minimum law. The factors \(15.320575\ldots,\ p_*=0.492456\ldots,\ c_0=0.000313891\ldots\) and both variation signs give the stated constants. The integrality restriction on \(X\) pays for whole unit intervals.
+\item \emph{E1.} The floor in the inverse word uses a negative logarithmic correction and a half-open interval. A selected integer outside the time window has weight zero, even when \(k\le0\). For the shell test one may take the band parameter \(\max(1,K\sqrt\alpha)\). The cell limit is for fixed \(r\); the aggregate uses finite exhaustion of measures. The preceding every-bin lower estimate is credited to P03.
+\item \emph{E5.} The same zero extension applies on the entire source interval. The lower-tail test can complement the upper test at \(\floor{h'}+1\) for an integer time. The positive lower bound for the full kernel applies to measures on the whole real line. The converse uses a fast band bounded away from the peak. In the finite-octave formula \eqref{finite}, truncating at \(O_{A,K}(\sqrt{L\log L}+B_b)\) Syracuse steps incurs \(O_A(L^{-A-1/2})\) absolute error on the central band for the basin: omitted convergent terms have Gaussian arguments of size \(\gg_{A,K}\sqrt{L\log L}\) after increasing the cutoff. For numerical evaluation take rational input heights. The octave then has decidable endpoints, and a kernel jump on a convergent path is exactly a rational power test \(2^j/(X\,2^{F(v)})\in(2^\T)^\Z\). The proof of \eqref{finite} applies to real heights.
+\item \emph{E6.} The radius-\(2R\) reduction covers multiples of three. Test-uniform errors in \eqref{land} give a common visitor threshold. In the inverse-onset algorithm one computes integer majorants at log height at least two, and the guarantee starts at \(X\ge\max(3,N(\eta))\). In composing the two translations the constants may depend on the original growth function through its onset. The direct equivalence among polynomial growth, the octave slow-tail estimate and the exceptional-count estimate uses the safe floor and landing law in the visitor direction.
+\end{itemize}
+These checks concern written deductions. The cited papers report formal verification for selected inputs and endpoint results. No Lean verification of the pointwise law, equivalences or finite-scale corollary is claimed here.
+
+\begin{thebibliography}{P05}\raggedright
+\bibitem[P01]{passage} D. Leen, \emph{A Gaussian law for Collatz total stopping times}, 2026. Sections on relative passage, basin density and fixed-total mixing. \href{https://zenodo.org/records/23046896}{Zenodo record}.
+\bibitem[P02]{brown} D. Leen, \emph{Brownian motion in Collatz orbits}, 2026. Minimum law, clock at the minimum and moderate deviations. \href{https://zenodo.org/records/23269488}{Zenodo record}.
+\bibitem[P03]{teeth} D. Leen, \emph{Gaussian but not locally Gaussian: the teeth of the Collatz stopping-time histogram}, 2026. Appendix on both clocks. \href{https://zenodo.org/records/23252397}{Zenodo record}.
+\bibitem[P05]{sync} D. Leen, \emph{Exact rates in Collatz synchronization}, 2026. Canonical pair kernel, cylinders, dictionary and uniform tail. \href{https://zenodo.org/records/23268751}{Zenodo record}.
+\bibitem[P10]{structure} D. Leen, \emph{The stochastic \(3x+1\) model is a theorem: Brownian structure of Collatz orbits}, 2026. Fate--phase theorem and its shell lemma. \href{https://zenodo.org/records/23268765}{Zenodo record}.
+\bibitem[19]{nineteen} D. Leen, \emph{Closed-Support Nullity, Critical Gauge, and Cantor Geometry of the Collatz Terminal Residue Law}, Paper 19, 2026. Atomlessness source, \emph{The terminal residue law has no atoms}, November 8, Corollaries 1--2, in \cite{notes}.
+\bibitem[F02]{safe} D. Leen, \emph{Uniform reciprocal density of safe Collatz predecessors}, November 2026, main theorem (consolidated self-contained in Paper~19, Theorem~2.1; source revision \texttt{c665b174993d}, \texttt{papers/safe-predecessor-reciprocal.tex}).
+\bibitem[M]{mazur} L. Mazur, \emph{Explicit positive-density Collatz convergence in logarithmic time}, ProofAtlas source package, version 2, as used in P01's positive-density proposition. \href{https://proofatlas.ai/formalizations/positive-density-log-time-collatz/}{Source package}.
+\bibitem[T]{terras} R. Terras, \emph{A stopping time problem on the positive integers}, Acta Arith.\ \textbf{30} (1976), 241--252. \href{https://doi.org/10.4064/aa-30-3-241-252}{DOI}.
+\bibitem[N]{notes} Collatz research notes, source revision \texttt{c665b174993d} on \texttt{agent/n01-1109}, directory \texttt{docs/notes/}. Fold (Nov.~8) and E1, E5, E6 (Nov.~9, 2026). Frozen texts reviewed at \texttt{45886e40}, \texttt{17c29d5f}, \texttt{fb048925}, \texttt{5a627399}, respectively. The accompanying README gives the exact filenames.
+\end{thebibliography}
+\end{document}

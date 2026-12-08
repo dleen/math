@@ -1,0 +1,1039 @@
+\documentclass[11pt]{amsart}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{hidelinks,pdftitle={Collatz Fibre Equidistribution, Ternary Moduli, Primes and Semiprimes, and Explicit Excursion Exponents},pdfauthor={David Leen}}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\bx}{b_*}
+\newcommand{\rx}{\rho_*}
+\newcommand{\lx}{L_3}
+\newcommand{\dx}{\delta_{\rm c}}
+\title[Collatz fibres, thin sets and excursions]{Collatz Fibre Equidistribution, Ternary Moduli, Primes and Semiprimes, and Explicit Excursion Exponents}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{December 7, 2026}
+\subjclass[2020]{11B83, 11N36, 11K65, 60F17}
+\keywords{Collatz map, parity words, large sieve, ternary digits, prime correlations, excursion exponents}
+\begin{document}
+\begin{abstract}
+The Collatz landing value and parity-word type have nearly the same joint
+law in each residue class as in the full octave. For almost all prime moduli
+in polynomial ranges below exponent $0.1718555\ldots$, the error saves a
+power of the octave height.
+For powers of three, two blocks with independently sampled spacer lengths make the extra
+ternary digits of the affine numerator equidistributed. This gives vanishing
+total-variation distance from the finite-octave law, uniformly over the stated source classes, up to height exponent $0.0344351706284720\ldots$.
+Using positive natural density of the basin of $1$, every sufficiently large
+octave contains convergent starts with a shortcut excursion to at least
+$n^{1.0128725946756107}$. A separate translation argument gives polynomially
+bounded basin representatives for all moduli. The normalized descent path
+and the orbit minimum have the Brownian product law on semiprimes, and on
+primes under the Riemann hypothesis. Unconditionally we obtain closed-set
+domination on primes.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Two fibre theorems}
+The shortcut map is $T(n)=n/2$ on even integers and $T(n)=(3n+1)/2$ on
+odd integers. For a start $n$ write $w_k(n)$ for its first $k$ parity bits,
+beginning with the parity of $n$. For a binary word $w$ with ones at
+$0\le d_1<\cdots<d_j<k$ put
+\[
+ J(w)=j,\qquad C(w)=\sum_{\ell=1}^j3^{j-\ell}2^{d_\ell},\qquad
+ \tau(w)=(j,C(w)\bmod 3^j).
+\]
+Residues used as integers have their least nonnegative representatives.
+The joint observable is $F_k(n)=(\tau(w_k(n)),T^k(n))$. Throughout,
+$\log$ denotes the natural logarithm, $\N$ denotes the positive integers, $U_q$ denotes uniform measure on
+$\Z/q\Z$, and $\TV$ is half the full $\ell^1$ distance. Write
+$I_Y=[Y,2Y)$, and let $N$ and $N_{q,s}$ be uniform on its integers and on
+its integers congruent to $s\bmod q$, respectively, whenever these samples
+are nonempty. Define
+\begin{equation}\label{constants}
+ \begin{gathered}
+ \lx=\log_2 3,\quad \kappa=1-\lx/2,\quad
+ \theta=\kappa/(1+\kappa),\quad a=1/\lx-1/2,\\
+ \bx=\frac{a^2}{2a+1/2},\qquad
+ \rx=\frac{\bx\lx}{1+\bx\lx},\qquad
+ \Delta=\frac{\bx}{1+\bx}(\lx-1).
+ \end{gathered}
+\end{equation}
+
+\begin{theorem}[Prime moduli]\label{thprime}
+Fix $0<\varepsilon\le\theta/2$. There is $\delta>0$ such that for all
+sufficiently large $Y$ and every $Y^\varepsilon\le R\le Y^{\theta-\varepsilon}$,
+all but at most $R^{1-\delta}$ primes $q\in(R/2,R]$ satisfy
+\[
+ \max_{s\bmod q}\TV(\Law(F_k(N_{q,s})),\Law(F_k(N)))\le Y^{-\delta},
+ \qquad k=\left\lfloor\log_2(Y^{1-\varepsilon/2}/R)\right\rfloor .
+\]
+The same exceptional primes work for every event of the joint observable, equivalently every $[0,1]$-valued test.
+\end{theorem}
+
+\begin{theorem}[Ternary fibres]\label{thtern}
+Draw a fair word of length $k$, set $J=J(w)$, $C=C(w)$, and
+$Q_w=\lfloor C/3^J\rfloor$. For $0<b<\bx$ and every integer $0\le i\le bk$,
+\[
+ D_k(3^i):=\E_\tau\|\Law(Q_w\bmod 3^i\mid\tau)-U_{3^i}\|_1
+ \ll_b \frac{\sqrt i\log(k+2)}{k}.
+\]
+The average gives each type its probability under the fair word.
+For every $0<\rho<\rx$ there is a choice $k\asymp_\rho\log Y$ for which
+\[
+ \sup_{3^i\le Y^\rho}\ \max_{s\bmod 3^i}
+ \TV(\Law(F_k(N_{3^i,s})),\Law(F_k(N)))
+ \ll_\rho \frac{\log\log Y}{\sqrt{\log Y}}.
+\]
+At $\rho=\rx$ the discrepancy still tends to zero, with $k$ chosen as a
+function of $Y,3^i$.
+\end{theorem}
+
+The first bound in Theorem~\ref{thtern} concerns the distribution within a
+word-weighted fibre. The second concerns \emph{each} individual source residue.
+In both theorems the comparison population is the same finite octave. In
+particular the two proportions of any set $E$ satisfying
+$\one_E=\one_E\circ T$ differ by the stated error. A fixed orbit-minimum cell
+$\{m(n)=r\}$, where $m(n)=\min_{l\ge0}T^l(n)$, also qualifies once
+$Y2^{-k}>r$: all earlier values exceed $r$, so membership is decided at
+the landing. An arbitrary test of the entire word and its landing can recover
+the start, since $2^kT^k(n)=3^Jn+C$. This explains the role of the type
+in Theorem~\ref{thprime}.
+
+\begin{corollary}[Basin excursion]\label{thexc}
+Let $\B=\{n\ge1:T^l(n)=1\text{ for some }l\ge0\}$ and
+$M(n)=\max_{l\ge0}T^l(n)$ on $\B$. Every sufficiently large octave contains
+$n\in\B$ with $M(n)\ge n^{1+\Delta}$. In particular
+\[
+ \limsup_{\substack{n\to\infty\\n\in\B}}\frac{\log M(n)}{\log n}
+ \ \ge\ 1+\Delta=1.01287259467561071468\ldots
+ \ >\ 1.0128725946756107 .
+\]
+\end{corollary}
+
+The two fibre theorems use parity coding, a real carry estimate, and,
+respectively, the additive large sieve and finite-word entropy. The
+specialization to $\B$ in Corollary~\ref{thexc} uses
+$h=\operatorname{dens}(\B)>0$ from \cite[Propositions 3.1 and 6.2]{P01},
+whose positivity input is due to Mazur \cite{Mazur}. The exact expression
+above is a proved lower bound for the limsup. Section~\ref{exc} gives a
+count at a second explicit exponent. Sections~\ref{prog}--\ref{sieve}
+treat progression, prime and semiprime \emph{starts} using the pair
+absorption estimate of \cite{P05,P07}.
+
+\section{One counting identity for all odd moduli}\label{transfer}
+The parity coding of Terras \cite{Terras} gives a bijection between the
+words of length $k$ and residues modulo $2^k$. Indeed the affine identity
+$2^kT^k(n)=3^jn+C(w)$ follows by induction: appending zero preserves $C$,
+and appending one replaces $C$ by $3C+2^k$. On a fixed word the two lifts
+of a residue modulo $2^k$ have $k$th images differing by $3^j$, hence
+opposite next parities. This proves the bijection by induction, over $\Z$
+as well as over positive starts. We have $0\le C/3^j<2^k$, by summing
+$2^{d_\ell}/3^\ell$. At fixed $j$, $C$ determines the word: its
+$2$-adic valuation gives $d_1$, and subtracting $3^{j-1}2^{d_1}$ recovers
+the next position in the same way.
+
+Let $q$ be odd and define $D_k(q)$ by the first formula of
+Theorem~\ref{thtern} with $q$ in place of $3^i$. The same quotient works
+at every odd modulus. Fix a type $(j,c)$ and choose an integer $y_0$ with
+$2^ky_0\equiv c\bmod 3^j$. Every compatible landing has the form
+$y=y_0+3^jz$. The inverse on word $w$ is
+\begin{equation}\label{inverse}
+ n=d+2^kz-Q_w,\qquad d=(2^ky_0-c)/3^j .
+\end{equation}
+Indeed a source cylinder $r_w+2^k\Z$ maps bijectively to
+$T^k(r_w)+3^j\Z$. At one such $y$, the distinct inverse leaves of this
+type form a translate of the negatives of the $Q_w$. Thus $D_k(q)$
+also measures the discrepancy of actual inverse fibres.
+
+\begin{lemma}[Finite interval comparison]\label{countid}
+Let $I=[u,u+Y)$, $u\ge1$, $Y\ge1$, $P=Y/(q2^k)$, and let $G$ be any set
+of type--landing pairs. Write $C_I(G)$ for the number of starts in $I$
+with $F_k(n)\in G$ and $C_{I,s}(G)$ for the same count in class $s\bmod q$.
+Then
+\[
+ \frac{|C_{I,s}(G)-C_I(G)/q|}{Y/q}
+ \le \tfrac12(1+P^{-1})D_k(q)+2/P .
+\]
+\end{lemma}
+\begin{proof}
+Within word $w$, the allowed landing interval is
+$3^jI/2^k+C(w)/2^k$. By \eqref{inverse} the condition on $s$ selects
+one $z\bmod q$, a permutation of $Q_w\bmod q$ at fixed type and $s$.
+Each selected progression in $y$ has spacing $3^jq$. Moving the landing
+interval back to $3^jI/2^k$ removes at most one point and adds at most
+one, since $C/2^k<3^j$. Its signed change on an indicator has absolute
+value at most one. The cost for the selected class and for the average
+over all classes is therefore at most $2\cdot2^k$ in total.
+In the common interval the number $\phi(z\bmod q)$ of admissible landings
+depends on the type and lies between zero and $P+1$. For each type
+subtract $(P+1)/2$ from this test against the difference of the two laws,
+whose total mass is zero. Summing over all words costs at most
+$(P+1)2^kD_k(q)/2$. Division by $Y/q$ proves the claim.
+\end{proof}
+Normalization by the actual sample sizes adds $O(q/Y)$ to the last
+bound whenever $Y/q\ge2$ (with an absolute constant factor on the bound),
+since the two sizes are $Y/q+O(1)$ and $Y+O(1)$. The proof also works with
+a type refined by any fixed word mark, using the discrepancy conditioned on
+that mark.
+
+\section{The dispersion calculation}\label{disp}
+For a fair word of length $k$ put $R_w=C/2^k$ and $G_j=2^k/3^j$.
+Reading from the right in an infinite fair sequence gives independent
+gaps $g_\ell$ with $\PP(g_\ell=d)=2^{-d}$ for $d\ge1$. With
+$t_\ell=g_1+\cdots+g_\ell$ we have
+$R_w=\sum_{t_\ell\le k}3^{\ell-1}2^{-t_\ell}$. Thus for $0<\xi<1$,
+\begin{equation}\label{mom}
+ \sup_k\E R_w^\xi\le
+ \frac{\E2^{-\xi g_1}}{1-\E(3\,2^{-g_1})^\xi}<\infty .
+\end{equation}
+Here subadditivity bounds the moment of the sum by the sum of its moments.
+The ratio $3^\xi/(2^{1+\xi}-1)$ is strictly below one by strict
+convexity of $\E(3\,2^{-g_1})^\xi$ between its values $1$ at $0$ and $1$.
+
+A type of size $N_\tau$ has $N_\tau$ distinct quotient values.
+Cut it at $R_w\le\lambda$. The retained integers form a set $F$ in
+$[0,\lambda G_j]$. For $e(x)=\exp(2\pi\mathrm ix)$ let
+$\widehat F(\alpha)=\sum_{n\in F}e(n\alpha)$ and write $n_x$ for its
+counts modulo a prime $q$. Parseval and Cauchy--Schwarz give
+\[
+ \left(\sum_{x\bmod q}|n_x-|F|/q|\right)^2
+ \le q\sum_x(n_x-|F|/q)^2=\sum_{a'=1}^{q-1}|\widehat F(a'/q)|^2 .
+\]
+For all primes $q\le R$ the nonzero fractions in this sum are distinct
+and separated modulo one by at least $R^{-2}$. For coefficients on
+$N_0$ consecutive integers and points separated by $\eta$ on the circle,
+the large sieve bounds the sum of squares by
+$(N_0+\eta^{-1})\sum_n|a_n|^2$ \cite[Theorem 1, (1.4)]{MV}.
+Apply it with the indicator of $F$, $N_0\le1+\lambda G_j$.
+Writing $m_R=\pi(R)-\pi(R/2)$ and applying Cauchy--Schwarz over primes,
+the mean full discrepancy of the \emph{original} type, normalized by
+$N_\tau$, is at most
+\begin{equation}\label{sieveineq}
+ \left(\frac{\lambda G_j+1+R^2}{m_R N_\tau}\right)^{1/2}
+ +2\,\frac{N_\tau-|F|}{N_\tau}.
+\end{equation}
+Indeed the sieve numerator contains $|F|\le N_\tau$, and replacing the
+discarded points also replaces their uniform comparison mass.
+
+\begin{proof}[Proof of Theorem~\ref{thprime}]
+The floor defining $k$ gives $k\asymp\log Y$, $P\ge Y^{\varepsilon/2}$
+and
+\[
+ \frac{2^{\kappa k}}R\ge
+ 2^{-\kappa}Y^{\kappa(1-\varepsilon/2)}R^{-(1+\kappa)}
+ \ge 2^{-\kappa}Y^{(1+\kappa/2)\varepsilon}.
+\]
+Take $s_*=\varepsilon\log Y/(8\log3)$,
+$\eta=Y^{-\varepsilon/8}$ and $\lambda=\eta^{-1}$.
+Outside $|j-k/2|\le s_*$ the binomial mass is at most
+$2\exp(-2s_*^2/k)\ll Y^{-c_\varepsilon}$ by Hoeffding.
+There are at most $3^j$ types at level $j$, so types of size
+$N_\tau\le\eta G_j$ together have mass at most $(k+1)\eta$.
+On remaining types $G_j\ge2^{\kappa k}3^{-s_*}\gg RY^{7\varepsilon/8}$.
+The prime number theorem gives $m_R\asymp R/\log R$. The square of the
+first term of \eqref{sieveineq} is therefore
+\[
+ \ll \log R\left(\frac{\lambda}{R\eta}+\frac{R}{\eta G_j}\right)
+ \ll (\log R)Y^{-3\varepsilon/4}.
+\]
+The small and atypical types cost at most twice their mass. Averaging
+the discarded fraction with weights $N_\tau/2^k$ costs
+$O(\lambda^{-1/2})$ by \eqref{mom}. Consequently the prime average of
+$D_k(q)$ is $O_\varepsilon(Y^{-c})$ for some $c>0$. At most
+$O_\varepsilon(RY^{-c/2})$ primes have $D_k(q)>Y^{-c/2}$.
+Lemma~\ref{countid}, the sample-size correction, and a smaller
+$\delta>0$ give both asserted power savings since $R\le Y$.
+\end{proof}
+The classical Bombieri--Vinogradov theorem \cite{Bombieri,Vinogradov}
+states, for each $A>0$ and suitable $B=B(A)$, that
+$\sum_{q\le x^{1/2}/(\log x)^B}\max_{(s,q)=1}
+|\psi(x;q,s)-x/\varphi(q)|\ll_A x/(\log x)^A$, where $\psi$ counts
+with von Mangoldt weights. The analogy here is averaging a discrepancy
+over moduli. The input in \eqref{sieveineq} is the additive large sieve
+on integer fibres. Its two scales are $R\ll2^{\kappa k}$ and
+$R2^k\ll Y$ with power margins. Balancing them gives
+$\theta=\log(4/3)/\log(16/3)=0.17185550924272541579\ldots$.
+
+\section{Ternary digits from two movable blocks}\label{digits}
+Write $H$ for entropy in nats. For a single ternary digit of law $P$,
+let $K(P)=\KL(P\Vert U_3)$ and $S(P)=3\sum_d(P(d)-1/3)^2$.
+Then $K\le S\le6K$ by $\log x\le x-1$ and Pinsker's inequality.
+Let $s_{m,j}(h)$ be the mean $S$ of digit $j+h$ of $C$ in a length-$m$
+word, conditional on $J=j$ and on its lower $j+h$ digits; average over
+those lower digits. Digits are numbered from zero. Write
+$s_m(h)=\E_Js_{m,J}(h)$. The chain rule followed by Pinsker and Jensen gives
+\begin{equation}\label{sumloss}
+ D_k(3^i)^2\le 2\sum_{h<i,\ h\ge0}s_k(h).
+\end{equation}
+In fact the sum of the corresponding $K$'s is exactly the conditional
+divergence of the $i$-digit block from uniform, averaged over its type.
+
+\begin{lemma}[Digit budget]\label{budget}
+For integer $0\le D\le am$,
+\[
+ \sum_{h=0}^{D-1}s_m(h)\ll
+ \log(m+2)+m\exp\{-2(am-D)^2/m\}\qquad(m\ge1).
+\]
+\end{lemma}
+\begin{proof}
+Injectivity of the numerator at fixed weight gives
+$H(C\mid J)=m\log2-H(J)$ with $H(J)\le\log(m+1)$.
+To estimate the information above the first $d=J+D$ digits put
+$V=\lfloor C/3^d\rfloor$ and $M_j=\max(1,2^m/3^{j+D})$.
+For $M\ge1$ the sum of $M^{-1}(1+n/M)^{-2}$ over integers $n\ge0$
+is at most $2$ by integral comparison. Nonnegativity of relative entropy
+against these normalized weights bounds
+\[
+ H(V\mid J)\le\E\log M_J+\log2+2\E\log(1+C/2^m),
+\]
+since $V/M_J\le C/2^m$. The last expectation is bounded by \eqref{mom}.
+In $\log M_J=[m\log2-(J+D)\log3]_+$, removing the positive part
+changes the expectation by $O(m\exp(-2(am-D)^2/m))$, by the binomial
+tail above $m/2+(am-D)$. The untruncated mean is
+$m\log2-(m/2+D)\log3$. Subtract the upper bound for $H(V\mid J)$
+from $H(C\mid J)$ to lower-bound the entropy of the low digits.
+Their total deficiency relative to $\E d\log3$ is therefore at most
+the claimed budget up to an absolute factor. Each conditional digit
+deficiency is nonnegative. Discard the first $J$ and apply $S\le6K$.
+\end{proof}
+
+\begin{lemma}[Adding independent blocks]\label{product}
+For independent integer summands, the mean $S$ of a digit of the sum
+given its lower digits is at most half the product of the two mean
+losses $S$ at that digit.
+\end{lemma}
+\begin{proof}
+First expose the two lower residues separately. They determine the
+carry, and the two next digits are conditionally independent. For
+$\omega=\exp(2\pi\mathrm i/3)$ a digit $d$ has
+$S=2|\E\omega^d|^2$ by Parseval. Convolution thus multiplies the
+two losses and divides by two. Average over the independent residues.
+Forgetting their separate values costs only Jensen's inequality for
+the squared modulus. A translation or multiplication by a ternary unit
+permutes the lower residues and, conditionally, the next digit, preserving
+the loss. A factor $3^v$ shifts the digit index by $v$. This is the
+carry calculation of \cite[\S3]{P12} in a finite word.
+\end{proof}
+
+Split the fair word as $P\,U\,Q\,V\,R'$ with independent random lengths
+$|P|,|Q|$ uniform on $\{0,\ldots,B\}$, fixed $|U|=m_1$, $|V|=m_2$,
+and the remaining bits in $R'$. Choose lengths before the bits. Each
+partition gives the original fair-word law. Denote the ones in the two
+spacers by $L_1,L_2$, and in the cores by $j_1,j_2$. Freeze the spacers,
+remainder, lengths and core counts. The total count $J$ is now known.
+The concatenation identity
+\[
+ C(uv)=3^{J(v)}C(u)+2^{|u|}C(v)
+\]
+expresses the total as a constant plus two independent core numerators
+times known coefficients. Their ternary valuations are $L_2+j_2+J(R')$
+and $J(R')$, respectively. Applying Lemma~\ref{product} at $J+h$ and
+forgetting this extra information gives
+\begin{equation}\label{twocores}
+ s_k(h)\le\tfrac12\E\big[
+ s_{m_1,j_1}(h+L_1)\,
+ s_{m_2,j_2}(h+L_1+j_1+L_2)\big].
+\end{equation}
+The same $j_1$ occurs in both factors. Conditional averaging removes the
+dependence: for each spacer count $L$ and every $\ell$,
+\begin{equation}\label{atom}
+ \PP(L=\ell)\le(B+1)^{-1}\sum_{s\ge\ell}\binom{s}{\ell}2^{-s}
+ =2/(B+1),
+\end{equation}
+by the binomial generating function.
+
+\begin{proof}[Proof of Theorem~\ref{thtern} in the strict range]
+Two core fractions $x,y$ can be chosen with
+\begin{equation}\label{room}
+ x+y<1,\qquad b<ax,\qquad b+x/2<ay
+\end{equation}
+exactly when $b/a+(b+b/(2a))/a<1$, or $b<\bx$.
+Put $m_1=\lfloor xk\rfloor$, $m_2=\lfloor yk\rfloor$, and
+$B=\lfloor\zeta k\rfloor$. Choose $\zeta,\gamma>0$ small enough that
+$x+y+2\zeta<1$, $b+\zeta<(a-\gamma)x$ and
+$b+x/2+3\zeta<(a-\gamma)y$.
+For $h\le bk$ the first excess index in \eqref{twocores} is below
+$(a-\gamma)m_1$ with room for rounding. Except on a set of mass
+$O(e^{-c_b k})$, $j_1\le m_1/2+\zeta k$ and the second index is below
+$(a-\gamma)m_2$ with the same room. Given good $j_1,L_1$, average
+the second factor over $j_2$ and then $L_2$. Its mean is at most
+$2/(B+1)$ times the budget of Lemma~\ref{budget}, hence
+$O_b(\log(k+2)/k)$. Drop the good-event restriction to bound the remaining
+nonnegative first factor, and average $j_1,L_1$ in the same order.
+The exceptional contribution is exponentially small because $0\le S\le2$.
+Thus $s_k(h)\ll_b(\log(k+2)/k)^2$ and \eqref{sumloss} proves the claimed
+word estimate. For $\rho<\rx$, choose $t$ with
+$\rho/(\lx\bx)<t<1-\rho$ and set $k=\lfloor t\log_2Y\rfloor$.
+Then $P\ge Y^{1-\rho-t}$ and $i/k\le b<\bx$ with fixed margin.
+Lemma~\ref{countid} proves the strict-range class estimate.
+\end{proof}
+
+\begin{lemma}[Endpoint layer]\label{layer}
+If $w_k\ge0$ and $w_k=o(k/\log k)$, then
+$\sup_{0\le i\le\bx k+w_k}D_k(3^i)=o(1)$.
+\end{lemma}
+\begin{proof}
+With one core of length $\lfloor xk\rfloor$ and one preceding random
+spacer of length at most $\lfloor\zeta k\rfloor$, the proof of
+\eqref{twocores} gives $s_k(h)\le\E s_{m_1,j_1}(h+L_1)$.
+For any fixed $b'<a$, choose $x<1$ with $b'<ax$, then $\zeta>0$
+small. Equations \eqref{atom} and Lemma~\ref{budget} give
+$s_k(h)\ll_{b'}\log k/k$ throughout $h\le b'k$.
+
+For the lower digits fix $x=\bx/a$, $y=1-x$, so that
+$ax=\bx$ and $ay=\bx+x/2$. Put $B=\lfloor k^{2/3}\rfloor$,
+$m_1=\lfloor xk\rfloor-2B$, $m_2=\lfloor yk\rfloor-2B$.
+They are positive for large $k$ and leave room for both spacers.
+For $h\le\bx k-10B$ the first excess index plus one is below
+$am_1-B$, and on $j_1\le m_1/2+B$ the second plus one is below
+$am_2-B$. These inequalities follow from $L_1,L_2\le B$ and $a<1$.
+The bad probability is at most $\exp(-2B^2/m_1)$. With this margin
+both budgets are $O(\log k)$. The ordered averaging in \eqref{twocores}
+now gives $O((\log k/B)^2+\exp(-2B^2/m_1))$ per lower digit.
+The remaining $O(B+w_k+1)$ digits lie below $b'k$ for fixed
+$\bx<b'<a$. In \eqref{sumloss} the lower digits cost
+$O(k(\log k/B)^2+k\exp(-2B^2/m_1))=o(1)$, and the others cost
+$O((B+w_k+1)\log k/k)=o(1)$.
+\end{proof}
+
+To finish the endpoint assertion of Theorem~\ref{thtern}, take
+$k=\lfloor\log_2(Y/3^i)-2\log_2\log Y\rfloor$.
+Then $P\ge(\log Y)^2$, $k\asymp\log Y$, and $3^i\le Y^{\rx}$
+implies $i-\bx k\le O(\log\log Y)$ by \eqref{constants}.
+Apply Lemmas~\ref{layer} and~\ref{countid}.
+Numerically $\bx=0.02250099947504736460\ldots$ and
+$\rx=0.03443517062847203308\ldots$. The threshold $\bx$ measures
+the room for two blocks in \eqref{room}. For comparison, if
+$i\ge(a+\eta)k$ for fixed $\eta>0$ the full discrepancy tends to $2$.
+Indeed $J\ge k/2-\eta k/4$ with probability tending to one and
+$C/2^k\le3^{\eta k/4}$ with probability tending to one by \eqref{mom}.
+On both events $Q_w\le 3^{i-\eta k/2}$, an interval of vanishing uniform
+mass. Testing this interval and averaging gives the claim. The range
+between the two fixed rates remains open in this argument.
+
+\section{Basin counts and excursions}\label{exc}
+We use only the following consequence of positive natural basin density:
+in intervals of length $Y\to\infty$ and left endpoint $u=O(Y)$ the
+basin count is $(h+o(1))Y$ uniformly for a fixed implied constant.
+This follows by subtracting endpoint counts $hx+o(x)$.
+For a word of length $u$ with $j$ ones, the starts in $I_X$ form a
+dyadic cylinder. Its image is a full class modulo $3^j$ in an interval
+of length $Y=3^jX/2^u$ starting at $Y+C(w)/2^u=Y+O(3^j)$.
+Choose an additional depth
+\begin{equation}\label{neutral}
+ k=\lfloor\log_2 X-u-2\log_2\log X\rfloor .
+\end{equation}
+If $u\le(1-\eta)\log_2 X$ for some fixed $\eta>0$, this is a long
+interval with bounded endpoint-to-length ratio, and $Y/(3^j2^k)\ge
+(\log X)^2$. Since $\B=T^{-1}\B$, the preceding transfer proves
+\begin{equation}\label{wordbasin}
+ \#\{n\in I_X\cap\B:w_u(n)=w\}=(h+o(1))X/2^u
+ \quad\text{for } j\le \bx k+w_k,\quad w_k=o(k/\log k),
+\end{equation}
+uniformly in the word for any prescribed nonnegative envelope $w_k$.
+
+\begin{proof}[Proof of Corollary~\ref{thexc}]
+Take the all-odd word, the class $n\equiv-1\bmod 2^u$. On it
+$T^u(n)=(3/2)^u(n+1)-1\ge(3/2)^u n$. Put $r_*=\bx/(1+\bx)$
+and $u=\lceil r_*\log_2(2X)\rceil$. Then $u-\bx k=O(\log\log X)$ in
+\eqref{neutral}, so \eqref{wordbasin} supplies $(h+o(1))X/2^u$
+basin starts. For every such start $(3/2)^u\ge (2X)^\Delta\ge n^\Delta$.
+\end{proof}
+
+\begin{theorem}[Early power excursions]\label{count}
+Put $p=3/4$, $v=p\log3-\log2>0$, and
+$\dx=\bx(p\lx-1)/(p+\bx)=0.00549699071633650347\ldots$.
+For fixed $0<\delta\le\dx$, put $u=\lceil\delta\log X/v\rceil$.
+For all sufficiently large $X$ the number of $n\in\B\cap I_X$ for which
+$\max_{l\le u}T^l(n)\ge n^{1+\delta}$ is at least
+$(h/4)X^{1-\delta}$. Even counting all starts in $I_X$, it is at most
+$2X^{1-\delta}$.
+\end{theorem}
+\begin{proof}
+Let $J_l$ be the number of ones in the first $l$ bits and
+$S_l=J_l\log3-l\log2$. For iid bits of parameter $p$, the likelihood
+relative to fair bits up to $l$ is $e^{S_l}$ and the drift is $v$.
+Write $w=\delta\log(2X)$. Use parameter $p$ until first crossing $w$
+and fair bits afterwards. On any successful full word the likelihood
+is $e^{S_\tau}$, where $w\le S_\tau<w+\log(3/2)$.
+The crossing probability by $u$ has lower limit at least $1/2$:
+up to the crossing it agrees with the tilted walk, and its terminal
+sum under the iid tilted law exceeds $w=uv+O(1)$ with probability
+tending to $1/2$ by the central limit theorem. Under the switched law
+$J_u$ is dominated by $\mathrm{Bin}(u,p)$ by using the same uniforms for
+the bits. Hence the fair mass of crossing words with
+$j\le pu+2\sqrt{u\log(u+2)}$ is at least
+$(1/2-o(1))(2/3)e^{-w}$.
+For $r=\delta\log2/v$, we have $r<1$ and $pr\le\bx(1-r)$ exactly
+when $\delta\le\dx$. The cap is thus at most
+$\bx k+O(\sqrt{k\log k}+\log k)$ in \eqref{neutral}.
+Each of these words supplies \eqref{wordbasin} and a crossing gives
+$T^\tau(n)\ge ne^{S_\tau}\ge n^{1+\delta}$.
+The coefficient $h\,2^{-\delta}/3$ exceeds $h/4$ throughout this range.
+
+Conversely, for $l\le u$ the affine identity gives
+$0\le\log(T^l(n)/n)-S_l=\log(1+C(w_l)/(3^{J_l}n))\le 2^u/X=o(1)$.
+An actual crossing therefore requires a symbolic crossing of
+$\delta\log X-2^u/X$. Under fair bits $e^{S_l}$ is a mean-one positive
+martingale, so the crossing probability is at most
+$X^{-\delta}\exp(2^u/X)$. Each word has at most $X/2^u+1$ starts,
+giving the asserted upper bound.
+\end{proof}
+
+\section{Progressions and coalescence}\label{prog}
+Set $w_0(n)$ to be the empty word and $o_0(n)=0$, and for $t\ge1$ let $o_t(n)=J(w_t(n))$. We use the following precise
+input from \cite[Lemmas 2.1--2.2 and Theorem 1.5]{P07} and
+\cite[Lemmas 2.2, 2.3 and Theorem 2.11]{P05}. For each integer offset
+$d$, nonabsorption at integer time $t$ in the canonical pair process
+started from $(0,d)$ is decided on residues of the base modulo $2^t$.
+Under a Haar base the fraction of these residues is at most
+\begin{equation}\label{absorb}
+ p_t(d)=\min\{1,B_0\sqrt{(1+\log(1+|d|))/t}\}
+\end{equation}
+with an absolute $B_0\ge1$. Outside them, for any nonnegative integer
+base $n$ with $n+d\ge0$, both $T^t(n)=T^t(n+d)$ and
+$o_t(n)=o_t(n+d)$. This is the balanced shortcut dictionary: each
+length-$t$ label word accounts for exactly one base residue, and absorption
+at or before $t$ is equivalent to these two equalities.
+In particular if $V\bmod 2^t$ has all its atoms at most $C2^{-t}$
+and $D$ is independent of $V$, the probability of failure is at most
+$C\E p_t(D)$, provided the two starts are nonnegative.
+
+\begin{theorem}[Transfer from one progression]\label{ap}
+Let $q$ be odd, $v\ge0$, and let $j$ be uniform on $Q\ge1$ consecutive
+nonnegative integers beginning at $J_0$. For $V=qj+v$ put $W=V+D$ with
+$D$ independently uniform on $\{0,\ldots,q-1\}$. Then $W$ is uniform
+on the integers in $[qJ_0+v,q(J_0+Q)+v)$ and, for integer $t\ge1$,
+\[
+ \PP\big((T^t(V),o_t(V))\ne(T^t(W),o_t(W))\big)
+ \le B_0\sqrt{(1+\log q)/t}+2^t/Q.
+\]
+The same bound holds for the difference of probabilities of any event
+determined by these coordinates and their common future.
+\end{theorem}
+\begin{proof}
+The $Q$ consecutive blocks of length $q$ partition the displayed
+interval. For fixed $D=d$, the odd multiplier $q$ permutes residues
+modulo $2^t$, each occurring at most $Q/2^t+1$ times in the sample.
+Thus the failure probability is bounded by $(1+2^t/Q)p_t(d)$.
+Use $p_t(d)\le1$ and $1+d\le q$ and average.
+\end{proof}
+
+\begin{corollary}\label{polynomial}
+For $Y=qQ\to\infty$, $q$ odd, $q\le Y^\rho$, $0<\rho<1$, uniformly for
+$0\le v<q$, the basin proportion among $qj+v$, $Q\le j<2Q$, differs
+from $h$ by at most
+\[
+ B_0\sqrt{\rho\log2/(1-\rho)}+o(1).
+\]
+The same estimate holds for each fixed minimum cell $\{m(n)=r\}$ about
+its natural density $p_r$. Moreover, for every
+$E>B_0^2\log3/h^2$ there is $C_E$ such that each residue of every
+modulus $A\ge1$ contains a basin member $n\le C_E A^{1+E}$.
+\end{corollary}
+\begin{proof}
+Choose $t=\lfloor\log_2Q-\sqrt{\log_2 Q}\rfloor$ for $Q$ large.
+Then $2^t/Q=o(1)$ and $t\sim\log_2 Q$, uniformly as $Q\ge Y^{1-\rho}$.
+The filled interval has left endpoint $Y+v\le2Y$ and length $Y$.
+Theorem~\ref{ap} and the density of $\B$ give the first result.
+For a fixed $r$, all values before time $t$ are at least $Y/2^t>r$
+eventually. Its indicator thus agrees on the merger event, and the same
+density subtraction uses \cite[Corollary 3.8]{P02}.
+
+For the last assertion write $A=2^dA_0$ with $A_0$ odd and reduce the
+residue to $2^db+r$, $0\le b<A_0$, $0\le r<2^d$. On its progression
+the first $d$ steps give
+\[
+ T^d(Aj+2^db+r)=A'j+b',\qquad
+ A'=3^{o_d(r)}A_0,\qquad b'=3^{o_d(r)}b+T^d(r).
+\]
+In fact $0\le T^d(r)<3^{o_d(r)}$: the integer $r-2^d<0$ stays negative
+under $T$ and its $d$th image differs by exactly $3^{o_d(r)}$.
+Consequently $0\le b'<A'$ and $A'\le A^{\lx}$.
+Take $Q=\lceil A^E\rceil$ and $Q\le j<2Q$. The filled image interval
+has length $A'Q$ and left endpoint at most twice its length.
+The error in Theorem~\ref{ap} has limsup at most $B_0\sqrt{\log3/E}<h$
+with the same $t$ as above. Some image, and hence its original start,
+lies in $\B$ for all large $A$. Those starts are $O(A^{1+E})$.
+For each smaller $A$ let $Q\to\infty$ in the same argument, and absorb
+the finitely many witnesses into $C_E$.
+\end{proof}
+Two choices give the improved exponent in Corollary~\ref{polynomial}:
+the image intercept already lies in its first period, and the rounding
+error $2^t/Q$ can tend to zero while $t/\log_2Q\to1$. The result supplies
+no numerical value for $C_E$. Monks's predecessor construction
+\cite[Lemma 3.8]{Monks} gives qualitative existence. Hallqvist
+\cite[Theorem 1.1]{ERE} gives an explicit witness
+$n\le w\,2^{2^{48A^4}}$ in every class for every positive $w$ with
+$3\nmid w$, for the ordinary map. Taking $w=1$ gives the same basin.
+For comparison, Petojevi\'c and Tamura \cite[\S12.11, Theorem 12.40]{PT}
+give, for each fixed tolerance, uniform relative comparison in all classes
+of every modulus in a tolerance-dependent power range for sets invariant
+up to finite defect.
+
+\paragraph{Prescribed dyadic prefixes.}
+The same intercept observation gives an explicit coupling on a cylinder.
+Fix $0<c<1/\log2$, $\eta>0$, and then an integer $j_0\ge2$ with
+$2^{-j_0}\le\eta/4$. Uniformly for $1\le d\le c\log X$ and
+$0\le r<2^d$, sample $n=2^dj+r$ in $I_X$ and put
+$J=o_d(r)$, $V=T^d(n)=3^Jj+T^d(r)$. The number of admissible $j$ is
+$Q=X/2^d+O(1)$ and the first is $Q+O(1)$. Thus $Q\to\infty$
+uniformly, and filling the blocks by Theorem~\ref{ap} makes $W$ uniform
+on an interval of length $\ell=3^JQ$ and left endpoint $\ell+O(3^J)$.
+For $t=\lfloor\log_2Q\rfloor-j_0$, the probability of failure is at most
+\[
+ B_0\sqrt{\frac{c\log3\,\log2}{1-c\log2}}+\eta/2
+\]
+above a threshold depending on $c,\eta,j_0$: divide $1+J\log3$ by
+$t\ge(1/\log2-c)\log X-j_0-O(1)$ in Theorem~\ref{ap}.
+Also $V/2^t\ge2^{j_0-1}3^J$ eventually, a lower bound valid for both
+prefixes through $t$ since $W\ge V$. On success,
+$T^{d+t+l}(n)=T^{t+l}(W)$ and $o_{d+t+l}(n)=J+o_{t+l}(W)$ for all
+$l\ge0$. The basin proportion on the cylinder is consequently within
+$B_0\sqrt{c\log3\,\log2/(1-c\log2)}+\eta$ of $h$ for large $X$.
+Fixing $j_0$ before taking $X$ large is essential for this coupling.
+
+\section{Descent paths and how to compare them}\label{path}
+Let $\tau_*(n)$ be the first time attaining $m(n)$ and, for $n\ge2$,
+define the capped passage clock by
+\[
+ \tau_n(s)=\min\big(\tau_*(n),\inf\{l:T^l(n)\le n^{1-s}\}\big)
+ \quad(0\le s<1),\qquad \tau_n(1)=\tau_*(n)
+\]
+with $\inf\varnothing=\infty$. Put $d=\log(4/3)$,
+$\mu=2/d$, $\sigma^2=2(\log3)^2/d^3$ and
+\[
+ Z_n(s)=\frac{\tau_n(s)-\mu s\log n}{\sigma\sqrt{\log n}},\qquad
+ \Psi(n)=(Z_n,m(n)).
+\]
+Use the uniform norm on the path and the discrete metric on the minimum.
+Denote by $\nu$ the law of $(\mathsf B,\mathsf M)$, standard Brownian
+motion independent of a positive integer of law $(p_r)$. Our thick-source
+input is \cite[Theorem 6.5, (15), \S7.2 and Corollary 3.8]{P02}:
+$\Psi(O_X)\Rightarrow\nu$ for $O_X$ uniform on the odd integers of
+$[X,2X)$, for real $X\to\infty$. In that proof take $e=0$ and the constant
+terminal label. The all-integer octave has the same limit, by subtracting
+the two initial-segment laws of Theorem 1 against bounded continuous tests.
+The limit is supported on continuous paths, and is tight in
+$\ell^\infty[0,1]\times\N$.
+
+\begin{corollary}[Descent on ternary progressions]\label{ternpath}
+Fix $0<\rho<\rx$. For any sequence of individual residues modulo
+$3^i\le X^\rho$, the law of $\Psi(N_{3^i,s})$ tends to $\nu$.
+\end{corollary}
+\begin{proof}
+Use the fixed strict margins of Theorem~\ref{thtern}. Partition each core
+in its own coordinates into $D=\lceil\log^2(k+2)\rceil$ consecutive cells
+of nearly equal length (for large $k$). Mark a word by the spacer lengths,
+all bits outside the cores, and the odd count in each core cell.
+Conditional on a core's count vector $V$, the entropy in Lemma~\ref{budget}
+becomes $H(C\mid V)=m\log2-H(V)$, since the vector determines $J$.
+Also $H(V)\le D\log(m+1)$. The quotient-entropy argument uses only
+the total odd count for its scale and has the same averaged moment bound.
+Thus the strict-margin budget conditional on this vector and averaged
+over it is $O(D\log k)$. With the complete mark frozen the two core
+numerators are still independent. In \eqref{twocores} retain both vectors
+and integrate the second vector and spacer first, then the first vector
+and spacer. Local cell boundaries are fixed under these integrations.
+This gives a mean loss $O_b((D\log k/k)^2)$ per digit conditional on the
+mark, averaged over words and length choices. The refined discrepancy
+is $O_b(D\log k/\sqrt k)=o(1)$ by \eqref{sumloss}.
+
+Apply Lemma~\ref{countid} with the refined type at fixed lengths, then
+average the discrepancies over lengths. The two joint laws of the
+mark, type and endpoint thus have TV distance $o(1)$ and can be coupled
+to agree off an event of probability $o(1)$. Each source word marginal
+is within $O(1/P)$ of fair by counting complete periods modulo $2^k$
+along an odd progression. In either marginal, with probability $1-o(1)$
+every interval of at most $m_0=\lceil k/D\rceil+1$ bits has odd count
+within $2\sqrt{m_0\log(k+2)}$ of half its length, by Hoeffding and a union
+over at most $k^2$ intervals. On agreement of the marks, cumulative odd
+counts match at cell boundaries. Inside any cell their difference is at
+most $4\sqrt{m_0\log(k+2)}=o(\sqrt k)$. For the two coupled starts $V,W$
+(thin and thick), the affine formula now gives
+\[
+ \max_{l\le k}|\log T^l(V)-\log T^l(W)|
+ \le \log2+4(\log3)\sqrt{m_0\log(k+2)}+2^{k+1}/X .
+\]
+All later heights agree. With probability tending to one $m(W)<X2^{-k}$
+by tightness, so both minima and their times agree. Divide the displayed
+bound plus $2$ by $\log X$ to obtain $\alpha=o(1/\sqrt{\log X})$.
+For all $s$, comparison at the two threshold heights, using
+$|\log V-\log W|\le\log2$, gives
+\[
+ \tau_W((s-\alpha)\vee0)\le\tau_V(s)\le\tau_W((s+\alpha)\wedge1).
+\]
+Indeed crossing the stricter threshold forces a crossing of the looser
+one. At a cap the common minimum time gives the same inequalities.
+After centering, the threshold shift costs $O((1+\alpha\log X)/\sqrt{\log X})$,
+and the square-root normalizers have ratio $1+O(1/\log X)$.
+The thick path is bounded in probability and its modulus of continuity
+at $\alpha$ tends to zero in probability by the continuous Brownian
+limit. This proves the assertion.
+\end{proof}
+
+We next compare paths under a short random translation. Write
+$L=\log X$, let $X\le V\le2X$, $W=V+2D$ with $D$ independently
+uniform on $\{0,\ldots,H-1\}$, $H=o(X)$, and set
+$s_t=(t+1)\log 2/L$. On $T^t(V)=T^t(W)$ and $m(W)<X2^{-t}$,
+the two minima and their first attainment times agree, because all
+preceding values exceed $X2^{-t}$. For $s_t\le s\le1$ put
+$(1-s')\log W=(1-s)\log V$. Then $s\le s'\le s+2H/(XL)$ and
+\begin{equation}\label{align}
+ \tau_V(s)=\tau_W(s'),\qquad
+ Z_V(s)=\sqrt{\frac{\log W}{\log V}}\,Z_W(s')
+       +\frac{\mu\log(W/V)}{\sigma\sqrt{\log V}} .
+\end{equation}
+For $s<1$ the common threshold is below $X2^{-t}$ since
+$(1-s)(L+\log2)<L-t\log2$. At $s=1$ the common cap gives equality.
+
+\begin{lemma}[Translation of the whole clock]\label{pathlemma}
+Suppose $t\to\infty$, $t=o(L)$, $\log(1+2H)=o(t)$, and the atoms
+of $V\bmod2^l$ are bounded by $C2^{-l}$ for $2^l\le X^{1/4}$ with
+fixed $C$. Suppose for every fixed closed $F$ we have
+$\limsup\PP(\Psi(W)\in F)\le\Gamma(\nu(F))$, with $\Gamma$ nondecreasing
+and continuous from the right, $\Gamma(0)=0$. Then
+$\|Z_V-Z_W\|_\infty\to0$ in probability and $\PP(m(V)\ne m(W))\to0$.
+The same closed-set inequality holds for $V$.
+\end{lemma}
+\begin{proof}
+By \eqref{absorb} the failure of the merger has probability $o(1)$.
+Domination on the closed events $m(W)>R$ gives tight minimum by
+$\sum_r p_r=1$, so $\PP(m(W)\ge X2^{-t})=o(1)$. In particular outside
+these two failures $m(V)=m(W)<X2^{-t}$; this implication bounds the
+large-minimum probability for $V$ in the required direction.
+The closed events on which the sup norm exceeds or equals $K$ or the
+modulus of continuity at $\eta$ exceeds or equals $\epsilon$ have
+$\nu$-mass tending to zero as $K\to\infty$ or $\eta\downarrow0$.
+Hence \eqref{align} gives uniform agreement up to $o_{\PP}(1)$ on $[s_t,1]$.
+
+For the initial segment both $V$ and $W$ have the dyadic atom bound:
+conditioning on $D$ merely translates the residues of $V$. Write $n$
+for either start, $X\le n\le3X$, and let
+$A_l=l\log2-J_l\log3$, $m_0=\lceil2\mu(t+1)\log2\rceil+3=o(L)$.
+Under fair bits $A_l$ is a sum of bounded independent increments of mean
+$1/\mu$. By Kolmogorov's maximal inequality for the centered sums and the atom bound at $2^{m_0}$,
+$\max_{l\le m_0}|A_l-l/\mu|=O_{\PP}(\sqrt{m_0})$ under either start law.
+The affine error in $\log(n/T^l(n))=A_l-e_l$ lies in
+$0\le e_l\le2^{m_0}/X=o(1)$. With probability tending to one
+$A_{m_0}-e_{m_0}\ge s_t\log(3X)$, since its mean-walk linear term
+is at least $2s_t L$. Thus every threshold with $s\le s_t$ is crossed
+by $m_0$. Its first crossing precedes or equals the first minimum,
+and the log descent there exceeds the threshold by at most $\log2$,
+the largest one-step log decrement. It follows simultaneously that
+$|\tau_n(s)-\mu s\log n|=O_{\PP}(\sqrt{m_0}+1)$ on this segment.
+Dividing by $\sqrt L$ proves the initial-window assertion.
+Finally use closed $\epsilon$-neighbourhoods of $F$ and let
+$\epsilon\downarrow0$. This proves the comparison on all fixed closed sets.
+\end{proof}
+
+\section{Primes and semiprimes}\label{sieve}
+Let $\mathcal P_X$ denote the primes in $[X,2X)$, $P_X$ a uniform member,
+and $E_2=\{n:\Omega(n)=2\}$ with prime factors counted with multiplicity.
+For $0<s_0\le1$ write $\Psi_{s_0}$ and $\nu_{s_0}$ for restriction of
+the path coordinate to $[s_0,1]$.
+
+\newpage
+\begin{theorem}[Thin-start laws]\label{primepaths}
+\leavevmode
+\begin{enumerate}
+\item If $V_X$ is uniform on $E_2\cap(X,2X]$, then
+$\Psi(V_X)\Rightarrow\nu$. The same holds upon requiring squarefreeness.
+\item Assuming the Riemann hypothesis, $\Psi(P_X)\Rightarrow\nu$.
+\item Unconditionally, for every closed $F$ in the restricted path--minimum
+space and $0<\lambda<1$,
+\[
+ \limsup_{X\to\infty}\PP(\Psi_{s_0}(P_X)\in F)
+ \le A(s_0)\sqrt\lambda+\frac2\lambda\,\nu_{s_0}(F),
+ \qquad A(s_0)=\frac{8B_0}{2-s_0}\sqrt{\frac{2\log2}{s_0}}.
+\]
+In particular the limsup is at most $(A(s_0)+2)\nu_{s_0}(F)^{1/3}$.
+For the whole path, there is an absolute $K_\pi$ such that for every
+closed $F\subset\ell^\infty[0,1]\times\N$,
+$\limsup_X\PP(\Psi(P_X)\in F)\le K_\pi\nu(F)^{1/2}$.
+\end{enumerate}
+\end{theorem}
+
+Petojevi\'c and Tamura \cite[\S\S12.11--12.14]{PT} treat finite-defect
+invariant sets. Their Theorem 12.42 transfers density zero or one to
+the primes. Their Corollaries 12.43--12.45 give a cube-root comparison
+and almost-bounded minima on primes. Theorem 12.47 gives a sieve transfer
+principle, and Theorem 12.53 under RH compares prime and integer densities uniformly
+for a fixed bound on the largest defect. In particular they obtain the RH
+prime marginal for each minimum cell once its integer density is known:
+above $r$, membership in $\{m(n)=r\}$ agrees with that of $T(n)$
+(the only possible discrepancy from the initial value itself is at most
+$r$). Their Corollary 12.41 treats
+almost-bounded minima on progressions, and Problem 14.4 asks for the
+unconditional prime comparison. Here the observable includes a centered,
+height-dependent first-passage clock. Its prefix before coalescence
+accounts for the initial-window estimate in Lemma~\ref{pathlemma}.
+
+\subsection{Residues of the starts}
+Use the Brun--Titchmarsh inequality in the form of
+\cite[Theorem 2, (1.10)]{MV}: for $x>0$, $y>q\ge1$ and $(a',q)=1$,
+the number of primes in $(x,x+y]$ in class $a'$ is at most
+$2y/(\varphi(q)\log(y/q))$. The prime number theorem gives
+$\#\mathcal P_X\sim X/L$. For $q=2^k\le X^\beta$, $k\ge1$, $0<\beta<1$,
+even classes are empty and the inequality bounds each odd class in
+the octave (changing endpoints costs at most two). Hence
+\begin{equation}\label{primedom}
+ \max_{s\bmod2^k}\PP(P_X\equiv s\bmod 2^k)
+ \le\big(4/(1-\beta)+o(1)\big)2^{-k}.
+\end{equation}
+The endpoint error is uniform since $2^kL/X=o(1)$.
+
+Let $S_X$ consist of products of two distinct odd primes in $(X,2X]$.
+For each odd prime $\ell\le X^{1/3}$ the primes in $(X/\ell,2X/\ell]$
+exceed $\ell$. The prime number theorem uniformly for $X/\ell\ge X^{2/3}$
+and Mertens' reciprocal-prime estimate give
+\[
+ |S_X|\ge(1-o(1))X\log\log X/L.
+\]
+Even semiprimes and squares account for at most $\pi(X)+\sqrt{2X}$
+exceptions. Thus $|S_X|\sim\delta_X X$, where
+$\delta_X=X^{-1}|E_2\cap(X,2X]|$. For $2^k\le X^{1/4}$ a smaller
+factor $\ell\le\sqrt{2X}$ forces the larger into one odd class modulo
+$2^k$. Brun--Titchmarsh on $(X/\ell,2X/\ell]$ counts at most
+$4X/(\ell 2^k(L/4-1))$ such primes for each $\ell$. Summing and
+dividing by $|S_X|$ bounds each atom by $(16+o(1))2^{-k}$.
+
+\subsection{Translation and correlations}
+For $S=\mathcal P_X$ or $S_X$, let $V$ be uniform on $S$ and
+$W=V+2D$ as in Lemma~\ref{pathlemma}. Put $\mathcal U=I_X\cap(2\Z+1)$,
+$N_o=|\mathcal U|=X/2+O(1)$, and
+\[
+ c(n)=\sum_{0\le i<H}\one_S(n-2i),\qquad
+ f(n)=N_o\PP(W=n)=\frac{N_oc(n)}{H|S|}\quad(n\in\mathcal U).
+\]
+For the choices of $H$ below, $H/|S|\to0$. At most $2H+2$ starts can
+send $W$ outside $\mathcal U$, so $\E_{\mathcal U}f=1-o(1)$.
+Expanding a square over all integers gives the exact identity
+\begin{equation}\label{square}
+ \sum_n c(n)^2=H|S|+2\sum_{j=1}^{H-1}(H-j)
+                    |\{a'\in S:a'+2j\in S\}|.
+\end{equation}
+The even-shift singular series is
+\[
+ \mathfrak S(2j)=2\Pi_2\prod_{\ell\mid j,\ \ell>2}
+   \frac{\ell-1}{\ell-2},\qquad
+ \Pi_2=\prod_{\ell>2}\left(1-\frac1{(\ell-1)^2}\right)
+\]
+with prime products. Its triangular mean satisfies
+\begin{equation}\label{singmean}
+ \sum_{j<H}(H-j)\mathfrak S(2j)\sim H^2\qquad(j\ge1).
+\end{equation}
+Indeed expand the finite product as $\sum_{e\mid j}g(e)$ on odd squarefree
+$e$ with $g(e)=\prod_{\ell\mid e}1/(\ell-2)$.
+Averaging over $j\le J$ and using $\lfloor J/e\rfloor/J\le1/e$
+gives by dominated convergence the mean
+$2\Pi_2\sum_e g(e)/e=2\Pi_2\prod_{\ell>2}(1+1/(\ell(\ell-2)))=2$.
+Summing the partial sums proves \eqref{singmean}.
+
+\begin{proof}[Proof of Theorem~\ref{primepaths}(1)]
+Evans \cite[Theorem 1.3]{Evans} proves the following correlation estimate
+for unrestricted $E_2$ numbers. For fixed $\epsilon>0$, $B>0$, $A>3$,
+and $\exp(L^{1-\epsilon})\le H'\le X L^{-A}$, writing
+\[
+ C_X(h)=\sum_{X<n\le2X}\one_{E_2}(n)\one_{E_2}(n+h),
+\]
+we use the following consequence on even shifts: for every fixed $\eta>0$,
+the upper bound $C_X(h)\le(1+\eta)\mathfrak S(h)X\delta_X^2$ holds for all
+positive even $h\le H'$ outside at most $O_\eta(H'L^{-B})$ exceptional shifts.
+Section 9 of the published article outlines the proof for unrestricted
+products, including its sieve reduction to typical factorizations.
+In unnormalized counts the error scale of that reduction is
+$o(\mathfrak S(h)X(\log\log X)^2/L^2)$. We invoke the published theorem.
+
+Take $H=\lfloor\exp(L/\log L)\rfloor$, $H'=2H$, $\epsilon=1/2$,
+$A=4$, $B=2$. Both range conditions hold for large $X$.
+In \eqref{square} with $S=S_X$, the pair count is at most $C_X(2j)$.
+For exceptional $j$ use $C_X(2j)\le X\delta_X$ by counting the first
+factor of the correlation. Combining \eqref{square} and \eqref{singmean},
+\[
+ \E_{\mathcal U} f^2\le
+ \frac{N_o}{H|S_X|}
+ +\frac{2N_o}{H^2|S_X|^2}
+ \left((1+\eta)X\delta_X^2(H^2+o(H^2))
+       +O_\eta(H^2L^{-2}X\delta_X)\right).
+\]
+The diagonal tends to zero, $L^{-2}/\delta_X=o(1)$, and
+$2N_oX\delta_X^2/|S_X|^2\to1$. Let $\eta\downarrow0$ to get
+$\limsup\E_{\mathcal U}f^2\le1$. Together with $\E_{\mathcal U}f\to1$
+this gives $\E_{\mathcal U}|f-1|=o(1)$ and $\TV(\Law(W),\Law(O_X))=o(1)$,
+including the mass outside $\mathcal U$. Use
+$t=\lfloor L/\sqrt{\log L}\rfloor$ in Lemma~\ref{pathlemma}:
+$\log(1+2H)/t\to0$, $t/L\to0$, and the dyadic atom bound holds for $S_X$.
+The closed-set criterion for weak convergence gives the result on $S_X$.
+Restoring the even products and, if desired, the squares costs $o(1)$
+in total variation at the source.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{primepaths}(2)]
+Set $H=\lceil L^3\rceil$, $h'=2H$. Under RH the estimate of
+Cully-Hugill and Dudek \cite[Theorem 1]{CD} gives, for $x\ge10^8$,
+$0<\delta\le10^{-8}$ and $\vartheta(x)=\sum_{p\le x}\log p$,
+\[
+ \int_1^x|\vartheta((1+\delta)y)-\vartheta(y)-\delta y|^2\,dy
+ <202\delta x^2\log^2 x .
+\]
+To pass to the additive interval, fix $0<\eta<1/2$ and cover
+$[X/2,2X]$ by $O_\eta(1)$ intervals $[z,(1+\eta)z]$ with endpoints
+comparable to $X$. On one interval, $h'$ lies between $\delta_-y$ and
+$\delta_+y$ for $\delta_-=h'/((1+\eta)z)$, $\delta_+=h'/z$,
+each within $\eta h'$ of $h'$. Both parameters satisfy the hypotheses
+for large $X$. By Chebyshev and the displayed bound with $x=(1+\eta)z$,
+outside a set of measure $O_\eta(XL^2/h')=o(X)$ both multiplicative
+increments differ from their means by at most $\eta h'$.
+Monotonicity then places the fixed-length increment within $2\eta h'$
+of $h'$. For integer endpoints $n$ use $y\in(n-h',n-h'+1)$, on which
+the prime sum for $(y,y+h']$ equals exactly that for $(n-h',n]$.
+These intervals are disjoint. Discarding $O(H+1)$ boundary integers,
+we find that for all but $o_\eta(X)$ odd $n$ in the octave the whole
+interval is inside the prime sample and its prime count is
+$(1+O(\eta)+O(1/L))\,2H/L$, using $\log p=L+O(1)$.
+Consequently $f\to1$ in probability under $U_{\mathcal U}$, the uniform
+law on $\mathcal U$. Since $f\ge0$ and $\E_{\mathcal U}f\to1$, the
+identity $|f-1|=f-1+2(1-f)_+$ gives $L^1$ convergence as well.
+This proves the same TV approximation as for semiprimes.
+Take $t=\lfloor(\log L)^2\rfloor$ and use \eqref{primedom} and
+Lemma~\ref{pathlemma} with $\Gamma(u)=u$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{primepaths}(3)]
+With $H=\lfloor X^\lambda\rfloor$, Brun--Titchmarsh at modulus one
+gives $c(n)\le 4H/\log(2H)$, so
+$f(n)\le2/\lambda+o(1)$ uniformly. Therefore, for any event about
+$W$, its probability is bounded by $2/\lambda+o(1)$ times the probability
+for $O_X$, plus $o(1)$ for the boundary. Put $\beta=s_0/2$ and
+$t=\lfloor\beta\log_2X\rfloor$. By \eqref{primedom} and \eqref{absorb}
+the limiting upper probability of merger failure is at most
+\[
+ \frac{4B_0}{1-\beta}\sqrt{\frac{\lambda\log2}{\beta}}
+ =A(s_0)\sqrt\lambda .
+\]
+Here $s_t<s_0$ eventually, and $X2^{-t}\to\infty$. For fixed $\lambda$,
+domination of the translated start gives tight minima, bounded path
+norms in probability and vanishing probability of a fixed oscillation
+on shrinking intervals, by the odd-octave Brownian limit. Thus outside
+merger failure, the distance of the two restricted observables exceeds
+any fixed $\epsilon>0$ with probability $o(1)$ by \eqref{align}. Apply
+the translated-source bound to the closed $\epsilon$-neighbourhood of
+$F$ and let $\epsilon\downarrow0$. For $0<\nu_{s_0}(F)<1$ take
+$\lambda=\nu_{s_0}(F)^{2/3}$; the zero case follows by $\lambda\downarrow0$
+and the unit case by the probability bound.
+
+For the whole path take $H=\lceil L^2\rceil$. By the upper prime-pair
+sieve \cite[Lemma 2.1]{Evans}, for even $0<h'\le x$ and $y\ge4$ the
+number of primes $p\in(x,x+y]$ with $p+h'$ prime is
+$\ll\mathfrak S(h')y/(\log y)^2$. Use $x=X-1$, $y=X+1$ and
+$h'=2j<2H$. The off-diagonal in \eqref{square} is
+$O(XH^2/L^2)$ by \eqref{singmean}. Thus
+$\E_{\mathcal U}f^2\le N_o/(H|\mathcal P_X|)+O(1)=O(1)$.
+Cauchy--Schwarz and the boundary estimate give, uniformly in sets $G$,
+\[
+ \PP(W\in G)\le K_\pi\PP(O_X\in G)^{1/2}+o(1).
+\]
+Portmanteau for the odd octave followed by Lemma~\ref{pathlemma} with
+$t=\lfloor(\log L)^2\rfloor$ proves the whole-path inequality.
+\end{proof}
+
+For example, if $\Phi$ is the standard normal distribution function, the
+Brun--Titchmarsh estimate at $s_0=1$ gives, for $K>0$, $R\ge1$,
+\[
+ \begin{aligned}
+ \limsup_X\PP(|Z_{P_X}(1)|\ge K)&\le(A(1)+2)[2(1-\Phi(K))]^{1/3},\\
+ \limsup_X\PP(m(P_X)>R)&\le(A(1)+2)\Big(\sum_{r>R}p_r\Big)^{1/3}.
+ \end{aligned}
+\]
+Both follow by testing closed sets. The minimum bound is
+$O_A((\log R)^{-A})$ for every $A>0$, $R\ge2$, by
+\cite[Corollary 10.2]{P02} with exponent $3A$.
+Thus on prime starts the endpoint clock and minimum are tight.
+Every subsequential limit of their joint law, or of any fixed vector of
+path evaluations and the minimum, is absolutely continuous with respect
+to the corresponding marginal of $\nu$. Indeed projection is continuous,
+so for closed sets the bounds hold for the sampled vectors. Complements
+of open neighbourhoods of compact sets of large limiting reference mass
+give tightness: their closed $1/2$-neighbourhoods lie in bounded Euclidean
+sets and meet only finitely many minimum fibres, hence are compact. For any subsequential limit, use the open-neighbourhood lower
+bound of portmanteau and the sampled upper bound on its closure, then
+shrink the neighbourhood of a closed set. Inner regularity extends the
+bound to Borel sets. Theorems~\ref{primepaths}(1)--(2) identify the
+limiting law itself in their respective settings.
+
+\clearpage
+\paragraph{Checking the decimals.}
+The constants in \eqref{constants} and Theorem~\ref{count} involve only
+rational operations and $\log3/\log2$. For $x=2,3$, put $z=(x-1)/(x+1)$.
+Integrating the geometric series gives rational bounds
+\[
+ 0<\log x-2\sum_{j=0}^{89}\frac{z^{2j+1}}{2j+1}
+ <\frac{2z^{181}}{181(1-z^2)} .
+\]
+For example divide the lower bound on $\log3$ by the upper bound on
+$\log2$ and vice versa. Use the resulting interval for $\lx$, reversing
+the endpoints for $a=1/\lx-1/2$ and $\kappa=1-\lx/2$. The maps
+$a\mapsto a^2/(2a+1/2)$ and $t\mapsto t/(1+t)$ are increasing for
+positive arguments. Ordinary rational interval arithmetic then gives the
+two consecutive multiples of $10^{-20}$ bracketing $1+\Delta$ as
+$1.01287259467561071468$ and $1.01287259467561071469$.
+The accompanying numerical check evaluates all five exponents.
+
+\begin{thebibliography}{P12}
+\raggedright
+\bibitem{Bombieri} E. Bombieri, \emph{On the large sieve}, Mathematika
+\textbf{12} (1965), 201--225.
+\bibitem{CD} M. Cully-Hugill and A. W. Dudek,
+\emph{An explicit mean-value estimate for the prime number theorem in intervals},
+J. Aust. Math. Soc. \textbf{117} (2024), no.~1, 1--15.
+\href{https://arxiv.org/abs/2206.00433v2}{arXiv version, Theorem 1}.
+\bibitem{Evans} N. Evans, \emph{Correlations of almost primes},
+Math. Proc. Cambridge Philos. Soc. \textbf{174} (2023), no.~2, 301--344.
+\href{https://doi.org/10.1017/S0305004122000251}{doi:10.1017/S0305004122000251}.
+\bibitem{ERE} A. Hallqvist, \emph{Effective remainder everywhere},
+preprint, 1 November 2026.
+\href{https://github.com/Sio-MLST/qx1-density-dichotomy/blob/d157f6a2c4566e4e66ad6fd41579a609b3657c74/Effective_Remainder_Everywhere_2026-11-01.pdf}{Paper and source archive}.
+\bibitem[P01]{P01} D. Leen, \emph{A Gaussian law for Collatz total stopping times},
+preprint, 2026. \href{https://doi.org/10.5281/zenodo.23046896}{doi:10.5281/zenodo.23046896}.
+\bibitem[P02]{P02} D. Leen, \emph{Brownian motion in Collatz orbits},
+preprint, 2026. \href{https://doi.org/10.5281/zenodo.23269488}{doi:10.5281/zenodo.23269488}.
+\bibitem[P05]{P05} D. Leen, \emph{Exact rates in Collatz synchronization},
+preprint, 2026. \href{https://doi.org/10.5281/zenodo.23268751}{doi:10.5281/zenodo.23268751}.
+\bibitem[P07]{P07} D. Leen, \emph{Quantitative synchronization of Collatz trajectories},
+preprint, 2026. \href{https://doi.org/10.5281/zenodo.23268755}{doi:10.5281/zenodo.23268755}.
+\bibitem[P12]{P12} D. Leen, \emph{Tilted $3$-adic Syracuse laws: absolute
+continuity, dimension and the limits of $L^2$}, preprint, 2026.
+\href{https://doi.org/10.5281/zenodo.23268832}{doi:10.5281/zenodo.23268832}.
+\bibitem{Mazur} L. Mazur, \emph{Explicit positive-density Collatz convergence
+in logarithmic time}, ProofAtlas source package, version 2, 2026.
+\href{https://proofatlas.ai/formalizations/positive-density-log-time-collatz/}{Source package}.
+\bibitem{Monks} K. M. Monks, \emph{The sufficiency of arithmetic progressions
+for the $3x+1$ conjecture}, Proc. Amer. Math. Soc. \textbf{134} (2006), 2861--2872.
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan, \emph{The large sieve},
+Mathematika \textbf{20} (1973), 119--134.
+\href{https://doi.org/10.1112/S0025579300004708}{doi:10.1112/S0025579300004708}.
+\bibitem{PT} A. Petojevi\'c and S. Tamura, \emph{Coalescence of orbits,
+natural density of invariant sets and primes for Collatz-type maps},
+\href{https://arxiv.org/abs/2611.39424v1}{arXiv:2611.39424v1}, 2026.
+\bibitem{Terras} R. Terras, \emph{A stopping time problem on the positive
+integers}, Acta Arith. \textbf{30} (1976), 241--252.
+\bibitem{Vinogradov} A. I. Vinogradov, \emph{The density hypothesis for
+Dirichlet $L$-series}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{29}
+(1965), 903--934, correction \textbf{30} (1966).
+\end{thebibliography}
+\end{document}

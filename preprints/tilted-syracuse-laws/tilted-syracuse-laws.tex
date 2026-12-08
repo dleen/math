@@ -666,6 +666,47 @@ Lemma~\ref{lem:smallness} gives $Q\le\frac{41}{72}\cdot\frac{29748403}{150000000
 Polynomial decay of $I_n$ alone does not give an $L^{1+\varepsilon}$ density. For example, let $\kappa>1$, $T_n=(n+1)^{-\kappa}$, and let $f$ put mass $T_n-T_{n+1}$ uniformly on the cylinder of points whose first $n+1$ digits are $0^n1$, for $n\ge0$. At level $n$ only the cylinder $0^n$ has a non-uniform next digit, so $I_n\le2T_n$; and $f$ has finite entropy, while $\int f^{1+\varepsilon}dm=\sum_n(T_n-T_{n+1})^{1+\varepsilon}3^{\varepsilon(n+1)}=\infty$ for every $\varepsilon>0$. The proof above uses, in addition, the local entropy bound of Lemma~\ref{lem:root}, which comes from self-similarity.
 \end{remark}
 
+\begin{theorem}[Refined $L^{9/4}$ moment and uniform conditional $L^2$ compactness]\label{thm:power-94}
+For the quarter-geometric law ($\theta = \frac14$) with density $f = d\mu/dm$ and conditional expectations $W_n = E_n f$, one has $f \in L^{9/4}(m)$, $\norm{f}_{9/4} < 17$, and $\norm{f - W_n}_2 = O(n^{-1/250})$. Moreover, for every positive cylinder $C = y + 3^r\Z_3$ of depth $r \ge 1$ with normalized transported density $g_C(x) = f(y + 3^r x)/(\mu(C)/m(C))$, one has $\int g_C^{9/4}\,dm < 250$ and, uniformly over all such $C$,
+\[
+  \sup_C \norm{g_C - E_h g_C}_2 \le \frac{7}{\sqrt{75}}\norm{f - W_{h+1}}_2 = O(h^{-1/250}).
+\]
+In particular, the family $\{g_C\}$ has compact closure in $L^2(m)$ (and qualitatively in $L^q(m)$ for every $1 \le q \le 9/4$).
+\end{theorem}
+
+\begin{proof}
+Fix a positive cylinder $C$ of depth $r \ge 1$ and terminal relative depth $N$. Stop refining at the first descendant $D$ with $R_D = \bar f_D/\bar f_C > H := 7/2$; each stopped cell has $H < R_D \le bH < 17/4$ (where $b = 4032/3367$). Set $s_D = m(D)/m(C)$, $t_D = \mu(D)/\mu(C) = s_D R_D$, $\psi(r) = r\log r - r + 1$ ($\psi(0)=1$), and $\phi(r) = \psi(r)/r = \log r - 1 + 1/r$. By Jensen's inequality, $\sum_D s_D \psi(R_D) \le Q_0 := 1219684523/10800000000$. Put $\epsilon = 5/4$. Since $\phi''(r) = (2-r)/r^3 < 0$ on $[7/2, 17/4]$, $\phi(r) - r^\epsilon/9$ is concave there; checking the two endpoints via five terms of the odd $\log$ series gives $r^\epsilon \le 9\phi(r)$ on $[7/2, 17/4]$.
+
+Write $\sigma = \sum_{\mathrm{stop}} s_D$, $t = \sum_{\mathrm{stop}} t_D$, and $\alpha = \sum_{\mathrm{stop}} t_D R_D^\epsilon$. Then the stopped cells cost at least $\alpha/9$ in relative entropy, while $\sigma \le t/H$ and $\alpha \le 7t$ (since $(17/4)^5 < 7^4$). By Jensen and $\psi(1-u) \ge u^2/2$ ($0 \le u \le 1$) at $u = (t-\sigma)/(1-\sigma)$, the unstopped cells cost at least $(t-\sigma)^2/(2(1-\sigma)) \ge 25t^2/98$. Combining both yields
+\[
+  Q_0 \ge \frac{\alpha}{9} + \frac{25t^2}{98} \ge \frac{\alpha}{9} + \frac{25\alpha^2}{4802}.
+\]
+The right-hand side is increasing on $\alpha \ge 0$ and equals $41/360 > Q_0$ at $\alpha = 49/50$, forcing $\alpha < 49/50$. For $p = 1 + \epsilon = 9/4$ and $M_N(C) = \int (E_N g_C)^p\,dm$, restarting inside each stopped cell gives $M_N(C) \le H^\epsilon + \sum_{\mathrm{stop}} t_D R_D^\epsilon M_{N-d_D}(D)$, so induction yields $M_N(C) \le H^\epsilon/(1 - 49/50) < 250$ (since $(7/2)^5 < 5^4$), and Fatou's lemma gives $\int g_C^{9/4}\,dm < 250$. Summing over the two positive root classes ($\bar f_C = 9/7, 12/7$) yields $\int f^{9/4}\,dm < 250(12/7)^{5/4} < 500 < 17^{9/4}$, so $\norm{f}_{9/4} < 17$. Interpolating $\norm{f - W_n}_1 = O(n^{-1/25})$ with $\norm{f - W_n}_{9/4} \le 2\norm{f}_{9/4}$ puts $L^1$-weight $(p-2)/(2(p-1)) = 1/10$ at $L^2$, giving $\norm{f - W_n}_2 = O(n^{-1/250})$.
+
+Finally, let $v$ be the density of $(Y-1)/3$ given $Y \equiv 1 \pmod 3$. Writing $G_1 = J + 2K$ ($J \in \{1,2\}$) gives $f(1+3x) = \frac97 v(x)$ and $f(2+3x) = \frac{12}{7} v(x/2)$. Splitting after the first $r-1$ gaps expresses every normalized conditional density $g_C$ as a mixture of Haar-isometric affine images of $v$. Since $E_h$ commutes with affine Haar isometries, $\norm{g_C - E_h g_C}_q \le \norm{v - E_h v}_q$ for all $1 \le q \le 9/4$, while $\norm{f - W_{h+1}}_q^q = \frac{(9/7)^q + (12/7)^q}{3}\norm{v - E_h v}_q^q$. At $q = 2$ the prefactor is $75/49$, giving the uniform bound and $L^2$ compactness.
+\end{proof}
+
+\begin{theorem}[Physical-depth $L^1$ convergence of pruned inverse-tree leaf counts]\label{thm:physical-leaf-L1}
+Let $m$ denote normalized probability Haar measure on the $3$-adic units $U = \Z_3^\times$, let $h = d\nu/dm$ be the stationary quarter-geometric density normalized on $U$, and let $N_k^*(y)$ be the number of depth-$k$ pruned (unit-only) inverse Collatz leaves above $y \in U$, with normalized profile $M_k(y) = (3/4)^k N_k^*(y) = B^k \mathbf{1}(y)$ where $B = \frac34 L$. Then
+\[
+  \norm{M_k - h}_{L^1(m)} = O(k^{-1/125}) \qquad (k \to \infty),
+\]
+and for $m$-almost every $y \in U$ and every $\varepsilon > 0$, $\frac1K \sum_{k=1}^K |M_k(y) - h(y)| = O_{y,\varepsilon}(K^{-1/125+\varepsilon})$. In particular, the physical profiles $(M_k)_{k \ge 1}$ are precompact in $L^1(m)$, and $\norm{B^k g - h\int g\,dm}_{L^1(m)} \to 0$ for every fixed $g \in L^1(m)$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Sampling a root $y \in U$ with weight $M_k(y)\,dm(y)$ and then choosing a uniform pruned depth-$k$ leaf induces the i.i.d.\ $\operatorname{Bernoulli}(1/4)$ marginal law on length-$k$ parity words: a word $w$ of odd weight $j$ maps $U$ onto $(C_w + 3^j U)/2^k$ of $m$-mass $3^{-j}$, contributing total mass $(3/4)^k 3^{-j}$. Conditioning on odd weight $j$ in the central binomial band around $k/4$, decomposing into independent movable blocks with random spacers gives a mean $d$-digit leaf discrepancy bound
+\[
+  \int_U M_k(y)\,\norm{\pi_{y,k}\bmod 3^d - m_d}_1\,dm(y)
+  \ll \sqrt{d}\Bigl(\frac{d + \log(k+2)}{k}\Bigr)^{\beta/2}
+\]
+with $\beta = \log(50/27)/\log 6 > 1/3$ (where $\pi_{y,k}$ is the uniform leaf measure above $y$ and $m_d$ is uniform on $(\Z/3^d\Z)^\times$; pruning nonunits costs at most a factor $2$ in $\ell^1$ distance). Consequently, for any bounded conductor-$d$ function $g$ on $U$, $\norm{B^k g - M_k\int g\,dm}_1 \ll \norm{g}_\infty \sqrt{d}[(d+\log(k+2))/k]^{\beta/2}$. Now approximate $h$ by $g = E_d(h \wedge T)$: since $Bh = h$, $B$ is an $L^1$ contraction, $\norm{h}_2 < \infty$ (Theorem~\ref{thm:power}), and $\norm{E_d h - h}_1 = O(d^{-1/25})$, we have $\norm{g - h}_1 \ll d^{-1/25} + T^{-1}$ and therefore
+\[
+  \norm{M_k - h}_1 \ll d^{-1/25} + T^{-1} + T\sqrt{d}\Bigl(\frac{d + \log(k+2)}{k}\Bigr)^{\beta/2}.
+\]
+Choosing $d = \max(1, \lfloor k^{1/5} \rfloor)$ and $T = k^{1/100}$ makes all three terms $O(k^{-1/125})$ (since $0.11 - 0.4\beta < -1/125$). The almost-everywhere Ces\`aro rate follows by Markov's inequality on dyadic scales $K = 2^n$ and Borel--Cantelli. Note that this controls Haar-averaged physical profiles $M_k$, not the extremal roots governing Conjecture~C.
+\end{proof}
+
 \section{Entropy dimension}\label{sec:dim}
 In this section $p=p_\theta$ with $0<\theta<1$, $\rho_n=\rho\bmod3^n$, $H_n=\Ent(\rho_n)$ with $H_0=0$, and
 \[

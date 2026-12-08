@@ -123,6 +123,10 @@ Let $\eta > 1$, and let $B = C(1)$ be the positive basin of $1$.
 (1) Every component $C \neq B$ gives a vector $\mathbf{1}_C / \sqrt{w_\eta} \in \ran(I - Q_\eta)^\perp$ orthogonal to $e_1$, while $\langle e_1, b_\eta \rangle = 1$ and $\|b_\eta\|^2 = M_\eta(B)$. Hence the projection of $e_1$ onto $\ran(I - Q_\eta)^\perp$ is $b_\eta / M_\eta(B)$, whose squared norm is $M_\eta(B)^{-1}$. (2) Follows from the Abelian theorem $(\eta - 1)\sum_{n \in S} n^{-1}(1 + \log n)^{-\eta} \to \delta(S)$ as $\eta \downarrow 1$. (3) Disjointness gives $\limsup |B_1 \cap [1, N]|/N \le 1 - c_2$, bounding $(\eta - 1)M_\eta(B_1) \le 1 - c_2 + o(1)$. (4) If some $n_0 \ge 1$ failed to reach $1$, \texttt{MazurPositiveDensityHyp} would supply a disjoint component $C(n_0)$ of positive lower density $c_2 > 0$, contradicting~(3) against the trial-vector upper bound $\le 1$.
 \end{proof}
 
+\begin{remark}[Disjoint $3x - 1$ basins and exact shell-sampler floor]\label{rem:minus-shell-floor}
+Theorem~\ref{thm:basin-dist}(3) applies directly to the $3x - 1$ map $C_-(n) = n/2$ ($n$ even), $3n - 1$ ($n$ odd), where the basins $B_1^-, B_5^-, B_{17}^-$ of the cycles through $1, 5, 17$ are pairwise disjoint and each has positive lower natural density $\delta > 0$ (proved independently via a Lean port of Mazur's construction by El~Jaouhari~\cite{ElJaouhari2026}, and in our companion research archive by marked-residue transfer from positive-side analytic inputs). Moreover, for any eventual prefix floor $\delta > 0$ of $B_5^-$, choosing $L \ge 1$ with $2^{-L} \le \delta/2$ and injecting dyadic bands by doubling closure forces an eventual shell mass floor $p_j^- \ge \delta/(62 L)$ on the original weighted sampler $[4^j, 32 \cdot 4^j)$, refuting any sign-blind upper-profile proposal that would drop below $c\delta/(62L)$ on that sampler.
+\end{remark}
+
 \begin{theorem}[Three periodic obstructions, nonuniform generalization, and circle weights]\label{thm:obstructions}
 \begin{enumerate}
   \item \textbf{$3/4$ finite-depth stationarity defect (Lean 4 verified):} On $\Z/3^{m+1}\Z$ ($m \ge 0$), let $\Pi_m$ average over the three lifts of each residue modulo $3^m$, and let $\operatorname{defect}_m(f)(x) := f(x) - \frac{1}{2} f(2x) - \frac{3}{2}\mathbf{1}_{x \equiv 2 \pmod 3} f((2x-1)/3)$. Then the new-digit part $(I - \Pi_{m+1})\operatorname{defect}_{m+1}(f)$ has exact squared $L^2$-norm $\frac{3}{4}\|(I - \Pi_m) f\|_2^2$. In particular, $\operatorname{defect}_m(f) = 0$ forces $f \equiv 0$ at every finite depth $m$.
@@ -168,6 +172,7 @@ Collatz-induced transfer and composition operators on analytic function spaces h
 \bibitem{Leen2026Paper02} D.~Leen, \emph{Multi-Scale Preimage Rigidity on Compact Abelian Groups: Polynomial-Logarithmic Gauges, Diophantine Genericity, Entropy Dimension, and Mahler Boundaries}, Preprint, \url{https://github.com/dleen/math/blob/main/preprints/02-multiscale-preimage-rigidity/paper.pdf} (2026).
 \bibitem{Mazur2026} L.~Mazur, \emph{Positive lower density of Collatz predecessors}, ProofAtlas (September 2026).
 \bibitem{Neklyudov2021} M.~Neklyudov, \emph{Functional analysis approach to the Collatz conjecture}, arXiv:2106.11859 (2021).
+\bibitem{ElJaouhari2026} A.~El~Jaouhari, \emph{Positive lower density for $3x \pm 1$ predecessor sets (Conjecture A)}, Zenodo preprint 23025918 (2026).
 \end{thebibliography}
 
 \end{document}

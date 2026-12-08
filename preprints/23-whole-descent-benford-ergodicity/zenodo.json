@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "title": "Whole-Descent Benford's Law, Orbit Ergodicity, and Parity Genericity for the Collatz Map",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-07",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "For Collatz orbits stopped at the first attained minimum, Syracuse valuation blocks obey the geometric product law in natural density for every square-integrable block test. In every fixed real base greater than one, shortcut logarithmic mantissas and parity words jointly obey the product of Lebesgue and fair-coin measure, uniformly over mantissa intervals. The density limits hold on fixed arithmetic progressions and finite initial parity cylinders. The paper also proves a deterministic matched-base discrepancy bound of order N^(-1/8.616)(log N)^2 on distinct orbit segments and an exact ternary log-floor identity for cycles.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Collatz conjecture",
+      "Benford's law",
+      "equidistribution",
+      "natural density",
+      "parity words",
+      "Syracuse map",
+      "orbit minima"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/tree/main/preprints/23-whole-descent-benford-ergodicity",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      }
+    ]
+  }
+}

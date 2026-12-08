@@ -1,0 +1,993 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Divergence for Polynomial Collatz Maps with Negative Haar Drift},
+  pdfauthor={David Leen}
+}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+
+\title[Polynomial Collatz maps with negative Haar drift]
+  {Divergence for Polynomial Collatz Maps with Negative Haar Drift}
+\author{David Leen}
+\date{December 7, 2026}
+\subjclass[2020]{37P05, 37P25, 11T55}
+\keywords{polynomial Collatz maps, finite fields, Haar drift, Frobenius}
+
+\begin{document}
+\begin{abstract}
+Over every finite field \(\F_q\), we construct a polynomial Collatz
+map that preserves Haar measure on \(\F_q[[x]]\), has mean degree
+increment \(2/q-1\), and sends an explicit polynomial to infinity
+in degree. In odd characteristic \(p\), the degree after \(n\)
+steps is bounded below by \((\bar c_p/p)n-C_p\), where \(\bar c_p\)
+is the mean of the least positive residues in the doubling orbit of
+\(1\) modulo \(p\), and \(C_p\) is explicit. In characteristic three
+the bound improves to the sharp \(n/2+3/2\). A two-step induction
+reduces the dynamics to a linear shift and a degree-raising branch.
+Frobenius forces a zero digit after each climb, and a \(p\)-step
+return gives the linear rate. A separate ternary map has a six-step
+return and a digit criterion for divergence or pure periodicity.
+Over \(\F_2\), a map with fixed divisor \(x^2\) and drift \(-1/2\)
+has divergent returns whose degree floor holds at every step.
+\end{abstract}
+\maketitle
+
+\section{Fixed divisors and Haar drift}
+
+Let \(k=\F_q\), where \(q\) is a prime power. A fixed-divisor map with
+divisor \(x^b\) takes the form
+\begin{equation}\label{eq:fixed-divisor}
+ U(f)=\frac{m_r f-a_r}{x^b},
+ \qquad r=f\bmod x^b,\qquad
+ a_r\equiv m_r r\pmod{x^b},\quad m_r(0)\ne0 .
+\end{equation}
+The representatives \(r\) have degree less than \(b\). Each branch
+extends to the corresponding residue class of \(k[[x]]\), and in the
+coordinate \(f=r+x^bg\) it is the affine map
+\(g\mapsto m_rg+(m_rr-a_r)/x^b\).
+Because \(m_r\) is a unit in \(k[[x]]\), this is a bijection onto the
+completion and sends the conditional normalized Haar measure to Haar
+measure. Thus the full residue itinerary of a Haar random series has
+independent uniform digits, and \(U\) preserves Haar measure. For a
+polynomial of sufficiently large degree, the exact degree change on
+branch \(r\) is \(\deg m_r-b\). By \emph{Haar drift} we mean the
+Haar integral of this function of the residue, namely
+\begin{equation}\label{eq:drift}
+ \Delta=\frac{1}{q^b}\sum_{r\bmod x^b}(\deg m_r-b).
+\end{equation}
+This definition does not assign a polynomial degree to a general formal
+power series. The distinction is essential: even a law of large
+numbers for the drift function on the completion does not constrain a
+specified polynomial orbit. The polynomial ring is a Haar null set.
+
+\begin{theorem}\label{thm:prime}
+For every prime \(p\), define \(T_p\) on \(\F_p[x]\) by
+\begin{equation}\label{eq:Tp}
+ T_p(r+xg)=r+m_rg,\qquad m_1=1-x^2,\quad m_r=1\ (r\ne1).
+\end{equation}
+Then \(\deg T_p^n(1+x^2-x^3)\to\infty\) as \(n\to\infty\).
+The Haar drift is \(2/p-1\), strictly negative for odd \(p\) and
+zero for \(p=2\). Theorem~\ref{thm:rate} gives a linear rate for every
+odd \(p\), with the sharp lower bound \(n/2+3/2\) at \(p=3\).
+\end{theorem}
+
+Matthews and Leigh introduced the class \eqref{eq:fixed-divisor} for
+general polynomial divisors and gave divergent examples over \(\F_2[x]\)
+with divisor \(x\) and multipliers \(1,(1+x)^3\) and \(1,(1+x)^2\),
+respectively \cite[examples 1 and 2]{ML}. Their drifts are \(1/2\)
+and \(0\). At \(p=2\), \eqref{eq:Tp} has the second pair of multipliers.
+The expanding numerator adjustments with divisor \(x\) are
+\(1+x+x^2\) in \eqref{eq:Tp} and \(1\) in their Example~2. On p.~274, Matthews and Leigh suggest
+that analogues of the Matthews--Watts conjectures might exist for
+polynomials and explicitly qualify that suggestion.
+Theorem~\ref{thm:prime} at odd primes rules out the direct extension
+of the negative-drift implication from \cite{MW} to all maps in
+\eqref{eq:fixed-divisor}.
+
+Behajaina and Paran prove eventual periodicity for a different map
+\cite{BP23,BP25}, given in its unaccelerated normalization by
+\[
+ f\longmapsto
+ \begin{cases}
+ f/x,&f(0)=0,\\
+ (1+x)f-f(0),&f(0)\ne0 .
+ \end{cases}
+\]
+Their binomial constant terms and periodicity criterion describe the
+linear shift used below, after restriction to a suitable subspace.
+In our examples the degree-changing branch returns to a state
+whose orbit must climb again.
+An earlier substitution argument of Hicks, Mullen, Yucas and
+Zavislak doubles the stopping time under \(f(x)\mapsto f(x^2)\)
+in their binary map \cite[Lemma 3.7]{HMYZ}. The substitution in
+\eqref{eq:two-step} gives a two-step induction onto a new map.
+
+\section{A digit at the end of a Frobenius block}\label{sec:digit}
+
+Let \(k\) now be any field of characteristic \(p>0\). For a polynomial
+\(e=e(y)\), set
+\[
+ \sigma e=\frac{e-e(0)}{y},\qquad
+ m=1+\mu y,\qquad K=m\sigma,\qquad
+ F_e(j)=(K^j e)(0)\quad (j\ge0),
+\]
+where \(\mu\in k^\times\). The recursion
+\(e=e(0)+(y/m)Ke\) makes \(F_e(j)\) the coefficients of \(e\) in the
+local parameter \(t=y/m\). In particular,
+\begin{equation}\label{eq:parameter}
+ \sum_{j\ge0}F_e(j)t^j=e\!\left(\frac{t}{1-\mu t}\right),
+ \qquad m\!\left(\frac{t}{1-\mu t}\right)=(1-\mu t)^{-1}.
+\end{equation}
+These identities hold in \(k[[t]]\) and do not change the polynomial
+state space of the dynamics. Under \(K\) the digit sequence shifts one
+place to the left. Multiplication by \(m\) takes weighted partial sums:
+\(F_{me}(j)=\sum_{i=0}^j\mu^{j-i}F_e(i)\).
+On the ideal \(mk[y]\), the relation
+\[
+ K(m\delta)=m(\sigma+\mu\,\mathrm{Id})\delta
+\]
+also identifies the digits with binomial constant terms. For \(\mu=1\)
+this is the operator \(\Pi=\mathrm{Id}+\sigma\) of
+Behajaina--Paran \cite[\S2.2]{BP25} in the \(\delta\) coordinate.
+
+\begin{lemma}[The last two digits]\label{lem:last-digits}
+Suppose \(h=m^2u\) with \(u\in k[y]\) and \(\deg h\le N=p^J\),
+where \(J\ge1\). Then, for \(j\ge0\),
+\[
+ F_h(j+N)=\mu^N F_h(j),\qquad
+ F_h(N-1)=0,\qquad
+ F_h(N-2)=(-\mu)^{N-2}u(-1/\mu).
+\]
+\end{lemma}
+\begin{proof}
+For \(u=\sum_i u_i y^i\), the right side of \eqref{eq:parameter} is
+\[
+ \frac{H(t)}{(1-\mu t)^N},\qquad
+ H(t)=\sum_i u_i t^i(1-\mu t)^{N-2-i}.
+\]
+The numerator has degree at most \(N-2\). Its coefficient of
+\(t^{N-2}\) is \((-\mu)^{N-2}u(-1/\mu)\). Frobenius changes the
+denominator to \(1-\mu^N t^N\), so the coefficients consist of copies
+of \(H\), scaled successively by \(\mu^N\) and with a zero in slot
+\(N-1\) of each block. The same conclusion holds for \(u=0\).
+\end{proof}
+
+The divisibility by \(m^2\) forces a zero at the end of each block.
+The missing digit has a direct dynamical use. Suppose a map uses \(K\)
+whenever the constant term is not \(c\), and write
+\[
+ Z_c=\{e:F_e(j)\ne c\text{ for all }j\ge0\}.
+\]
+Before the first occurrence of \(c\) the map follows \(K\), so this
+occurrence forces the other branch. If a step using the other branch
+produces a state outside \(Z_c\), the argument repeats. In the
+examples below the other branch raises degree; we call it a \emph{climb}.
+For \(c=0\), a climb into \(m^2 k[y]\) suffices by the zero in the lemma.
+For \(c\ne0\), the penultimate coefficient can provide the same
+conclusion when its value equals the specified digit.
+
+\section{The two-step induction over any field}\label{sec:prime}
+
+\begin{proposition}\label{prop:extension}
+Let \(k\) have characteristic \(p>0\), let \(a\in k\), and let
+\(\mu\in k^\times\). Define \(T(r+xg)=r+m_rg\), with
+\(m_a=1+\mu x^2\) and all other \(m_r=1\). Then the orbit of
+\(a+(1-x)x^2\) diverges in degree. For \(k=\F_q\) the Haar drift is
+\(2/q-1\).
+\end{proposition}
+\begin{proof}
+The polynomial coordinate \(f=a+(1-x)v\) centers the expanding
+branch at \(f=a\). If \(r=f(0)=a+v(0)\), then
+\[
+ g=(1-x)\frac{v-v(0)}{x}-v(0),\qquad
+ T(f)-a=(1-x)m_r\frac{v-v(0)}{x}+(1-m_r)v(0).
+\]
+The last term vanishes on every branch. The \(v\)-map is
+\(v\mapsto(1+\mu x^2)^{\one_{v(0)=0}}(v-v(0))/x\).
+Take \(v=e(x^2)\) and write \(s=x^2\), \(m(s)=1+\mu s\).
+After one step the new \(v\) is in \(xk[x^2]\), so its constant term
+is zero and the second step uses the expanding branch. Consequently
+\begin{equation}\label{eq:two-step}
+ T^2\bigl(a+(1-x)e(x^2)\bigr)
+   =a+(1-x)(We)(x^2),\qquad
+ W(e)=m^{1+\one_{e(0)=0}}\sigma e,\quad
+ \sigma e=(e-e(0))/s.
+\end{equation}
+In particular the seed corresponds to \(e=s\). For \(\deg e\ge1\),
+\[
+ \deg W(e)=\deg e+\one_{e(0)=0}.
+\]
+The seed climbs immediately. Every climb ends in \(m^2 k[s]\), so
+Lemma~\ref{lem:last-digits}, with \(N\ge\deg W(e)\), forces another
+climb. Therefore \(\deg e_j\to\infty\) for \(e_j=W^j(s)\).
+
+At time \(2j\) the degree is \(2\deg e_j+1\).
+At time \(2j+1\) it is exactly \(2\deg e_j+1\) plus \(1\) or \(-1\),
+depending on whether \(e_j(0)=0\) or not. Thus all intermediate
+degrees tend to infinity. For \(k=\F_q\), the map is in
+\eqref{eq:fixed-divisor} with \(b=1\), \(a_r=(m_r-x)r\).
+Equation~\eqref{eq:drift} gives the asserted mean.
+\end{proof}
+
+At \(a=1\) and \(\mu=-1\), Proposition~\ref{prop:extension} proves
+Theorem~\ref{thm:prime}, including the binary case. For an arbitrary
+positive-degree \(e\) in \eqref{eq:two-step}, the orbit diverges in
+degree if and only if some \(F_e(j)=0\). If all digits avoid zero,
+every step is \(K\) and the degree at two-step times stays constant.
+Over a finite field this orbit is eventually periodic. On \(mk[s]\)
+it is purely periodic: for \(e=m\delta\) and \(N=p^J>\deg\delta\),
+Frobenius gives \(K^N e=\mu^N e\), and \(\mu\) has finite
+multiplicative order.
+
+For the orbit from \(s\), after it first reaches degree \(D\ge2\) in the \(e\)-coordinate,
+the state is divisible by \(m^2\). Take \(N\) to be the least power
+of \(p\) at least \(D\), so that \(N\le p(D-1)\). The zero at
+index \(N-1\) forces the next climb within \(N\) steps, counting the
+climb itself. The time to reach \(e\)-degree \(D\) from \(s\) is
+therefore at most \(1+p(D-2)(D-1)/2\).
+
+\section{Linear growth in odd characteristic}\label{sec:rate}
+
+The zero digit controls the next climb. To count climbs over many
+steps, normalize the multiplier to \(m=1+s\). For the map in
+Proposition~\ref{prop:extension}, set
+\[
+ \Phi(e)=a+(1-x)\mu^{-1}e(\mu x^2),\qquad
+ W(e)=(1+s)^{1+\one_{e(0)=0}}\frac{e-e(0)}s.
+\]
+Substitution in \eqref{eq:two-step} gives
+\(T^2\Phi(e)=\Phi(\mu W(e))\). Since \(W(\lambda e)=\lambda W(e)\)
+for \(\lambda\ne0\), the state at time \(2j\) from \(\Phi(s)\) is
+\(\Phi(\mu^j W^j(s))\). This also accounts for the sign when
+\(\mu=-1\): the normalized \(W\)-orbit gives exactly the branch
+tests and degrees of the induced orbit. Each \(W\)-climb comprises
+two degree increments \((+1,+1)\) for \(T\). Each other \(W\)-step
+comprises \((-1,+1)\).
+
+\begin{lemma}[The \(p\)-step return]\label{lem:block}
+Let \(p\) be an odd prime, \(z=s^p\), and \(m=1+s\).
+For \(e=s m^b A(z)\) with \(A \neq 0\) and \(0\le b\le p-2\), write
+\(c=A(0)\) and \(A_1=(A-c)/z\). Then
+\begin{equation}\label{eq:p-return}
+ W^p(e)=
+ \begin{cases}
+  s m^b (1+z)^2 A_1, & c=0,\\
+  s m^{2b+1}\bigl(c+(1+z)A_1\bigr), & c\ne0 .
+ \end{cases}
+\end{equation}
+The first case has \(p\) climbs. The second has one climb, then
+\(p-b-1\) degree-preserving steps, then \(b\) climbs.
+\end{lemma}
+
+\begin{proof}
+Inputs congruent modulo \(s^p\) follow the same first \(p\) branches:
+while their difference is divisible by \(s\), they have equal
+constant terms, and their difference is divided by \(s\) and
+multiplied by the same power of \(m\). Thus with \(h\) climbs the
+difference is multiplied by \(m^{p+h}/s^p\). For \(c=0\) the
+input is divisible by \(s^{p+1}\), so every step climbs and the
+output follows from \(m^p=1+z\).
+
+For \(c\ne0\) the low part is \(c s m^b\) and the first step
+sends it to \(c m^{b+2}\). In the parameter \(t=s/m\) from
+\eqref{eq:parameter}, the digits of this last state are given by
+\[
+ c(1-t)^{-(b+2)}=\frac{c(1-t)^{p-b-2}}{1-t^p}.
+\]
+The coefficients at indices \(0,\ldots,p-b-2\) are all nonzero
+since the numerator exponent is less than \(p\). The coefficients
+at indices \(p-b-1,\ldots,p-1\) vanish. Hence the next \(p-b-1\)
+steps use \(K\). At their end the first \(b+1\) digits vanish,
+so the resulting polynomial is divisible by \(s^{b+1}\) because
+\(t=s/m\) has order one. It is also divisible by \(m\) and has
+degree \(b+2\) with leading coefficient \(c\), since \(K=m\sigma\)
+preserves positive degree and leading coefficient. The state is
+therefore \(c s^{b+1}m\). The remaining \(b\) steps climb and
+produce \(c s m^{2b+1}\). The high part \(s^{p+1}m^b A_1(z)\)
+contributes \(s m^{2b+1}m^p A_1(z)\), giving the second branch of
+\eqref{eq:p-return}.
+\end{proof}
+
+\begin{theorem}[Linear degree growth]\label{thm:rate}
+In Proposition~\ref{prop:extension}, suppose the field has odd
+characteristic \(p\), and let \(f_0=a+(1-x)x^2\).
+Write \(d=\operatorname{ord}_p(2)\), and let \(r_j\) be the least
+positive residue of \(2^j\bmod p\). Put
+\[
+ \bar c_p=\frac{1}{d}\sum_{j=0}^{d-1}r_j,
+ \qquad \alpha_p=\frac{\bar c_p}{p},
+ \qquad C_p=2d\bar c_p-3 .
+\]
+Then \(\deg T^n(f_0)\ge\alpha_p n-C_p\) for every \(n\ge0\).
+More precisely, with \(P_j=\sum_{i=0}^{j-1}(r_i-\bar c_p)\), a
+lower bound for the intercept is
+\begin{equation}\label{eq:intercept}
+ B_p=3+\min_{0\le j<d}
+ \left\{2P_j+\min\bigl(0,1-\alpha_p[2(p-r_j)+1]\bigr)\right\}.
+\end{equation}
+In particular \(\deg T_3^n(1+x^2-x^3)\ge n/2+3/2\) for all \(n\ge0\),
+with equality at \(n=5\) and \(n=9\).
+\end{theorem}
+
+\begin{proof}
+Initially \(b=0\) and \(A=1\). In a block with \(c=0\), the
+exponent \(b\) stays fixed. For \(c\ne0\), reduce \(2b+1\) into
+\(0,\ldots,p-2\) by absorbing \(m^p=1+z\) into the new coordinate
+when needed. The exponent \(2b+1\) cannot equal \(p-1\), since
+it is odd. Thus \(r=b+1\) doubles modulo \(p\) on a nonzero
+block and stays fixed on a zero block. The number of climbs in a
+nonzero block is exactly the current \(r\).
+
+After \(k\) completed blocks, let \(h\) count the nonzero blocks and
+\(l=k-h\) the zero blocks. Write \(j=h\bmod d\). Each climb
+contributes two degrees in \(T\), each block takes \(2p\)
+iterations of \(T\), and the seed has degree three. Hence
+\begin{equation}\label{eq:block-degree}
+ \deg T^{2pk}(f_0)-\alpha_p(2pk)
+ =3+2\left(\sum_{i=0}^{h-1}r_i-h\bar c_p\right)
+     +2(p-\bar c_p)l
+ =3+2P_j+2(p-\bar c_p)l .
+\end{equation}
+At time \(n=2pk+u\), with \(0\le u<2p\), let \(L(u)\) be the
+degree gained by the first \(u\) steps in this block. If \(c=0\)
+then \(L(u)=u\). Otherwise the increments in order are
+\[
+ (+1,+1),\qquad (-1,+1)^{p-r_j},\qquad (+1,+1)^{r_j-1}.
+\]
+The minimum of \(L(u)-\alpha_p u\) occurs either at \(u=0\) or
+at the last \(-1\) step, \(u=1+2(p-r_j)\), where \(L(u)=1\).
+Indeed \(0<\alpha_p<1\), so the surplus rises at every \(+1\)
+step, and the successive troughs in the middle part decrease by
+\(2\alpha_p\). The last trough lies in the block even when
+\(r_j=1\). Together with \eqref{eq:block-degree} this proves
+\(\deg T^n(f_0)\ge\alpha_p n+B_p\).
+
+For the simpler constant, \(P_j\ge-j\bar c_p\) and the
+within-block surplus is at least \(-2\bar c_p\). Since \(j\le d-1\),
+we obtain \(B_p\ge3-2d\bar c_p=-C_p\).
+
+For \(p=3\), the residues are \(1,2\), \(\alpha_3=1/2\), and
+\((P_0,P_1)=(0,-1/2)\). The two terms inside braces in
+\eqref{eq:intercept} both equal \(-3/2\), so \(B_3=3/2\).
+The first block has \(b=0,A=1\) and gives \(s m\); the second
+therefore has \(b=1,A=1\). Neither block has any preceding
+zero blocks. Their last \(-1\) steps are at times \(5\) and
+\(6+3=9\), where the degrees are \(4\) and \(6\), respectively.
+\end{proof}
+
+In every two-step block for \(T_p\) the second residue is \(1\),
+so this class has lower frequency at least \(1/2\). For \(p=3\)
+the unnormalized induced polynomials at block indices \(1\) and \(4\)
+are \(1+s+s^2\) and \(-1+s^3\) in \eqref{eq:two-step}. The
+corresponding even-time residues are \(2\) and \(0\), so the
+orbit visits all three classes.
+
+\section{A different ternary map: six steps and a nonzero digit}\label{sec:twin}
+
+For \(f\in\F_3[x]\) consider
+\begin{equation}\label{eq:S}
+ S(f)=\frac{f-f(0)}x+\one_{f(0)=1}\,xf .
+\end{equation}
+Its numerator adjustments differ on classes \(1\) and \(2\) from those of
+\(T_3\). Its multipliers in \eqref{eq:fixed-divisor} are
+\(1,1+x^2,1\), so it has drift \(-1/3\). Let \(y=x^6\),
+\(D=x(1-x^2)(1-x^3)\), and \(\iota(a)=1+D a(x^6)\).
+We use \(m=1+y\), \(e=m(a+1)\), and \(F_e\) of Section~\ref{sec:digit}
+with \(\mu=1\).
+
+\begin{theorem}\label{thm:twin}
+For \(a\in\F_3[y]\), the orbit of \(\iota(a)\) under \(S\) diverges
+in degree if \(F_e(j)=2\) for some \(j\ge0\). Otherwise it is purely
+periodic. In particular the orbit of
+\[
+ f_*=1+x+2x^3+2x^4+x^6
+\]
+satisfies
+\(\deg S^n(f_*)\ge 6\floor{\sqrt{\floor{n/6}/3}}+5\) for all \(n\ge0\).
+\end{theorem}
+
+\begin{proof}
+First we compute the six-step map. If two inputs agree modulo \(x^6\),
+they have the same first six branch residues. On this word \(S^6\)
+is affine, and a perturbation \(x^6 z\) contributes \((1+x^2)^jz\)
+to the output, where \(j\) is the number of class \(1\) steps.
+Set \(A=(1+x)(1-x)^3=1+D-y\) and \(G=2A+2\). If
+\(a=a_0+y a'\), the bottom block of \(\iota(a)\) is
+\(1+a_0(A-1)\), and the remaining part is \(y(a_0+D a')\).
+For \(a_0=0,1,2\) the three bottom blocks are \(1,A,G\).
+
+The word of \(1\) is \(101010\), and \(S^6(1)=1\). The class \(1\)
+branch has fixed point \(\xi=(1+x)^{-2}\) in the completion. Here
+\(A=(1-y)\xi\) and \(v_x(A-\xi)=6\).
+In the coordinate \(f-\xi\) a class \(1\) step lowers \(v_x\) by
+one, so the word of \(A\) is \(111111\); using
+\((1+x^2)^3=1+y\) gives \(S^6(A)=yA\).
+For the third block the finite calculation is
+\[
+\begin{array}{rcl}
+ G&=&1+2x+x^3+x^4,\\
+ S(G)&=&2+x+x^3+x^4+x^5,\\
+ S^2(G)&=&1+x^2+x^3+x^4,\\
+ S^3(G)&=&2x+x^2+2x^3+x^4+x^5,\\
+ S^4(G)&=&2+x+2x^2+x^3+x^4,\\
+ S^5(G)&=&1+2x+x^2+x^3,\\
+ S^6(G)&=&-A.
+\end{array}
+\]
+It has word \(121021\). The three words have respectively \(3,6,3\)
+copies of \(1\), so their multipliers are \(m,m^2,m\).
+Adding the contribution of \(y(a_0+D a')\) and substituting
+\(A=1+D-y\) gives \(S^6\iota=\iota R\) with
+\[
+ R(a)=
+ \begin{cases}
+ m\sigma a,&a_0=0,\\
+ m^2\sigma a+y,&a_0=1,\\
+ m\sigma a+2,&a_0=2 .
+ \end{cases}
+\]
+In the coordinate \(e=m(a+1)\), direct substitution gives the map
+\(e\mapsto Ke\) for \(e(0)\ne2\), and
+\(e\mapsto m^2(\sigma e-1)\) for \(e(0)=2\).
+In particular, every \(e\) in this coordinate is divisible by \(m\).
+When \(e(0)=2\), we have
+\(\sigma e(-1)=(e(-1)-2)/(-1)=2\).
+For any \(N=3^J\ge\max(2,\deg(m^2(\sigma e-1)))\),
+Lemma~\ref{lem:last-digits} therefore gives the digit \(2\) at index \(N-2\)
+after the climb. Here \((-1)^{N-2}=-1\).
+The vanishing \(e(-1)=0\) is load-bearing. For instance, with the same
+branches but input \(e=2+y\) outside \(m\F_3[y]\), the climb leads to
+\(0\), whose digits all avoid \(2\).
+
+The other branches preserve the degree of \(a\ne0\), and each climb raises
+it by one, including at \(a=1\). A state whose digits contain \(2\)
+therefore reaches arbitrarily large \(a\)-degree, with no decrease.
+For a state whose digits avoid \(2\), every step uses \(K\).
+Since \(e=m\delta\), choosing \(3^J>\deg\delta\) gives
+\[
+ K^{3^J}e=m(1+\sigma)^{3^J}\delta
+          =m(1+\sigma^{3^J})\delta=e.
+\]
+The orbit is periodic from the start, including when \(\delta=0\).
+The conjugacy transfers both statements to the six-step times of
+\(S\). For the divergent states, \(\deg\iota(a)=6\deg a+6\).
+In the three possible six-step words the partial sums of degree
+increments \(+1\) in class \(1\), \(-1\) otherwise, have minimum
+at least \(-1\); the degrees in question start at least at \(6\).
+Thus divergence holds at intermediate times as well.
+
+For \(a=1\), the initial digit is \(2\) and the first climb occurs
+immediately. On first reaching \(a\)-degree \(d\ge1\), the
+corresponding \(e\) has degree \(d+1\). Taking \(N\) to be the least
+power of \(3\) at least \(d+1\) gives \(N\le3d\).
+The witness at \(N-2\) forces the next climb within \(N-1\) steps.
+Hence the \(R\)-time to reach degree \(B\ge1\) is at most
+\(1+3B(B-1)/2\le3B^2\). Taking
+\(B=\floor{\sqrt{\floor{n/6}/3}}\) proves the bound, with \(B=0\)
+following from the same intermediate-time estimate.
+\end{proof}
+
+Here Frobenius aligns the six-step multipliers with \(\F_3[x^6]\)
+and supplies a digit forcing the next climb. For the family
+\eqref{eq:Tp}, the two-step induction comes from the even subring,
+and Frobenius supplies both the missing digit and the \(p\)-step
+return.
+
+\section{A fixed divisor \(x^2\) in characteristic two}\label{sec:ladder}
+
+For a polynomial \(f\) write \(\lfloor f/x^2\rfloor\) for the
+quotient after discarding its first two coefficients. We now work
+over \(\F_2\) with
+\begin{equation}\label{eq:V}
+ V(f)=
+ \begin{cases}
+  \lfloor(1+x)^3 f/x^2\rfloor,&f(0)=1,\\
+  \lfloor f/x^2\rfloor,&f(0)=0 .
+ \end{cases}
+\end{equation}
+The drift of \eqref{eq:V} is \(-1/2\), from the two increments
+\(1,-2\) and their equal Haar weights. The ratio of multiplier degree
+to divisor degree is \(3/2<\log_2 3\). The full residue itinerary uses
+four symbols, even though only two multipliers occur; its odd/even
+projection does not determine a point of the completion. This is a
+difference from the binary parity itinerary of the shortcut integer
+Collatz map.
+
+\begin{theorem}\label{thm:ladder}
+Let \(Q=1+x+x^3\) and
+\(f_M=(x^{4M}(1+x)^M+1)/Q\) for powers \(M=2^k\), \(k\ge4\).
+These are polynomials. From \(f_M\), \(14M\) applications of \(V\),
+including \(11M\) odd steps, reach \(f_{2M}\), and every state on
+this segment has degree at least \(5M-3\).
+In particular the degree-\(77\) start \(f_{16}\) diverges.
+\end{theorem}
+
+\subsection{Four letters and two recurring forms}
+
+Set \(\lambda=(1+x)^3\) and \(P=Qf+1\). The state \(P\) represents
+a polynomial \(f\) precisely if \(P\equiv1\pmod Q\).
+As \(1+x\equiv x^3\) and \(x^7\equiv1\pmod Q\),
+\(R(M)=x^{4M}(1+x)^M\) has this property.
+Writing \(P=x^2H+\rho\), the map \eqref{eq:V} in \(P\)-coordinates
+is given by the following table. In the last column \(c_\rho\)
+is the constant numerator adjustment in
+\((m_\rho P+c_\rho)/x^2\), where \(m_\rho=\lambda\) on the two odd
+letters and \(m_\rho=1\) otherwise.
+\[
+\begin{array}{ccccc}
+ \toprule
+ \rho &\text{letter}&f(0)& P_{\rm new}&c_\rho\\
+ \midrule
+ 0     &A&1&\lambda H&0\\
+ x     &a&1&\lambda H+x&xQ\\
+ 1     &E&0&H+1&1+x^2\\
+ 1+x   &e&0&H+x^2&1+x+x^4\\
+ \bottomrule
+\end{array}
+\]
+Indeed \(\lambda\equiv Q\pmod{x^2}\) and \(\lambda+Q=x^2\).
+On the odd branches, the remainder of \(\lambda f\) modulo \(x^2\)
+is \(1+\rho\), so the \(P\)-image is
+\((\lambda P+Q\rho)/x^2=\lambda H+\rho\).
+On the even branches the remainder of \(f\) is
+\((1+\rho)Q^{-1}\bmod x^2\), equal to \(0\) or \(x\), respectively;
+this gives the other two entries.
+
+The table defines an affine map on each of four cylinders in
+\(\F_2[[x]]\) as well as on the polynomial congruence class.
+If \(U(0)=1\), an input \(x^{2L}U\) follows \(A^L\) to
+\(\lambda^L U\), and an input \(1+x^{2L}U\) follows \(E^L\)
+to \(1+U\). These rules follow by reducing modulo \(x^2\) after
+each step. More generally, for a word of \(n\) letters with \(r\)
+odd letters, a perturbation of the input divisible by \(x^{2n}\)
+preserves the word and contributes \(\lambda^r/x^{2n}\) times
+the perturbation to the output.
+
+Use the following forms, where \(s\) is a power of \(2\):
+\[
+ I(s;\Gamma)=x^s(1+x)^s\Gamma(x^{2s}),\qquad
+ II(s;\Theta)=x^{3s}(1+x)^s\Theta(x^{4s}).
+\]
+With \(s\ge4\) and the displayed input polynomial having constant
+term \(1\) in its own argument, the run rules give the transitions
+\begin{align}
+ I(s;\Gamma)&\xrightarrow{A^{s/2} E^{s/4}}II(s/2;\Theta),
+ &\Theta(z)&=\frac{(1+z)\Gamma(z)+1}{z},\label{eq:C1}\\
+ II(s;\Theta)&\xrightarrow{A^{3s/2} E^{s/4}}I(s/2;\Gamma'),
+ &\Gamma'(z)&=1+z^3(1+z)\Theta'(z^4),\qquad
+ \Theta'(y)=\frac{(1+y)\Theta(y)+1}{y}.\label{eq:C2}
+\end{align}
+For verification put \(u=x^{s/2}\). After the \(A\)-run in
+\eqref{eq:C1} the state is \((1+u)(1+u^4)\Gamma(u^4)\),
+whose sum with \(1\) is
+\(u[1+(1+u)u^3\Theta(u^4)]\).
+After the \(A\)-run in \eqref{eq:C2} the state is
+\((1+u)^3(1+u^8)\Theta(u^8)\), whose sum with \(1\) is
+\(u[1+u+u^2+(1+u)^3u^7\Theta'(u^8)]\).
+The first nonzero term of each expression is \(u\); the \(E\)-run
+divides by \(u\) and adds \(1\), giving the asserted outputs.
+
+The useful variable in an even type \(II\) state
+\(\Theta(z)=G(z^2)\) is \(D_G(v)=(1+v)G(v)+1\).
+Apply \eqref{eq:C2} then \eqref{eq:C1}, with \(s\ge8\). The output
+is \(II(s/4;\Theta'')\) with
+\[
+ \Theta''(z)=1+z^2(1+z^2)\Theta'(z^4)=G''(z^2),
+ \qquad D_{G''}(v)=D_G(v)^4/v .
+\]
+For the last identity let \(\delta(y)=(1+y)\Theta(y)+1\).
+Then \(D_{G''}(v)=v+(1+v^2)\delta(v^2)/v\) and
+\((1+y)\delta(y)=D_G(y)^2+y\).
+The two copies of \(v\) cancel.
+In the original variable this replaces \(D_G(x^{8s})\) by
+\(D_G(x^{8s})/x^{2s}\), since \(D_G(x^{2s})^4=D_G(x^{8s})\).
+The intervening type \(I\) state is recovered by
+\[
+ z(1+z)^3\Gamma'(z)=z+z^2+z^3+D_G(z^8).
+\]
+These identities track a single polynomial perturbation through
+every smaller scale.
+
+\subsection{The two halves of a return}
+
+Suppose first \(M\ge32\), and put \(X=x^M\).
+The first half runs from \(R(M)\) to \(x^{5M}(1+x)^{3M}\);
+the second runs from that state to \(R(2M)\).
+At scale \(s_1=M/8\), both halves reach the recurring form \(II(s;G(z^2))\) with \(G(0)=1\).
+Here are the two prefixes; the coordinate argument \(z\) or \(v\)
+in each row is as in the corresponding form.
+\[
+\begin{array}{cll}
+ \toprule
+ \text{half} &\text{word}&\text{output}\\
+ \midrule
+ 1 & A^{2M}E^{M/2} & I(M;1+z+z^2)\\
+   & A^{M/2}E^{M/4}&II(M/2;z^2)\\
+   & A^{11M/4}E^{M/8}&I(M/4;1+z^{15}+z^{16})\\
+   & A^{M/8}E^{M/16}&II(M/8;G(z^2)),\quad G(v)=1+v^7+v^8\\
+ \midrule
+ 2 & A^{5M/2}E^{M/4}&II(M/2;1+z^3+z^4)\\
+   & A^{3M/4}E^{M/8}&I(M/4;1+z^3(1+z)(1+z^8+z^{16}))\\
+   & A^{M/8}E^{M/16}&II(M/8;G(z^2)),\quad G(v)=1+v(1+v)(1+v^4+v^8)\\
+ \bottomrule
+\end{array}
+\]
+To obtain the first entry, the \(A\)-run ends at \((1+X)^7\);
+then \(E^{M/2}\) gives \(X(1+X)(1+X^2+X^4)\).
+For the third row the input is
+\(x^{11M/2}(1+x)^{M/2}\), and the \(A\)-run ends at
+\((1+u)^{35}=(1+u)^3(1+u^{32})\) with \(u=x^{M/4}\).
+Its sum with \(1\), divided by \(u\), and then added to \(1\),
+gives the displayed type \(I\) state. For the first row of the
+second half, the \(A\)-run ends at
+\((1+u)^{21}=(1+u)(1+u^4)(1+u^{16})\), with \(u=x^{M/2}\).
+The \(E\)-run gives \(u^3(1+u)(1+u^{12}+u^{16})\).
+All other rows follow from \eqref{eq:C1} or \eqref{eq:C2}.
+
+At the end of the prefix, \(D_G(x^{8s_1})=x^\ell W\), with
+\[
+ (\ell,W)=(M,1+X^6+X^8)
+ \quad\text{or}\quad
+ (3M,1+X^2+X^4+X^6+X^8),
+\]
+respectively. At any later type \(II\) scale \(s\), the above recursion
+gives
+\[
+ D_G(x^{8s})=x^{\ell-8(s_1-s)/3}W,
+ \qquad
+ P=x^{3s}(1+x)^{-7s}
+          \left(1+x^{\ell-8(s_1-s)/3}W\right).
+\]
+If the next transition is \eqref{eq:C2}, the state at scale \(s/2\)
+is
+\[
+ x^{-s/2}(1+x)^{-5s/2}
+       \left[x^s(1+x^s+x^{2s})+x^{\ell-8(s_1-s)/3}W\right].
+\]
+These expressions represent polynomials at the orbit states, even
+though their factored display uses denominators.
+
+The decreasing-scale transitions end at \(II(2)\) for even \(k\)
+and at \(I(2)\) for odd \(k\). In the first case the state is
+\(\beta_{\rm even}(1+x^{N}W)\), with
+\[
+ \beta_{\rm even}=\frac{x^6}{(1+x)^{14}},\qquad
+ N=\ell-M/3+16/3.
+\]
+In the second case it is
+\(\beta_{\rm odd}+x^{N'-2}(1+x)^{-10}W\), with
+\[
+ \beta_{\rm odd}=\frac{x^2(1+x+x^2)^4}{(1+x)^{10}},\qquad
+ N'=\ell-M/3+32/3.
+\]
+The rational terms are anchors for a fixed word, rather than
+polynomial orbit points. The following finite identities, including
+one further anchor \(\beta_2\), give the return from the bottom scale.
+Write the affine action of a word as
+\((\lambda^rP+C)/x^{2n}\).
+\[
+\begin{array}{clll}
+ \toprule
+ \text{anchor}&\text{word}&C&\text{image}\\
+ \midrule
+ \beta_{\rm even} & A^3e^2EAEAeAe^2E
+   & x^6+x^{10} & 0\\
+ \beta_{\rm odd} & AeAae^3aAae^3E
+   & x^2+x^6+x^{14}+x^{18} &0\\
+ \beta_2=(1+x)^{-21}&e^2EAEAeAae^3EA^3
+   &1+x^{32}&1\\
+ \bottomrule
+\end{array}
+\]
+For example, to verify each row start with the numerator \(B\) and
+unit denominator \(D_0\) of the listed anchor. Read the residue
+\(\rho=BD_0\bmod x^2\), using
+\(D_0^{-1}\equiv D_0\pmod{x^2}\), and replace
+\(B\) by \((m_\rho B+D_0 c_\rho)/x^2\). To verify the
+column of constants, start with \(C_0=0\) and replace \(C_j\) by
+\(C_{j+1}=m_\rho C_j+x^{2j}c_\rho\).
+The first two words each have length \(14\) with \(6\) odd letters;
+the third has length \(16\) with \(7\) odd letters.
+In particular the respective final numerators are
+\(0,0,D_0\).
+
+For the even-\(k\) anchor the perturbation has valuation \(6+N\ge28\)
+(\(M\ge64\)); for the odd-\(k\) anchor it is \(N'-2\ge28\)
+(\(M\ge32\)). The first two word identities thus take the actual
+state to \(x^{N-22}(1+x)^4W\) or
+\(x^{N'-30}(1+x)^8W\).
+Put \(H=(3\ell-M)/2\), equal to \(M\) or \(4M\) in the two halves.
+One more \(A\)-run, of length \((H-25)/3\) for even \(k\) and
+\((H-29)/3\) for odd \(k\), gives \((1+x)^{H-21}W\).
+The run lengths are nonnegative integers in the stated ranges.
+Now \((1+x)^H W=1+x^L\Omega\), where
+\[
+ (L,\Omega)=(M,1+X^5+X^6+X^7+X^8)
+ \quad\text{or}\quad
+ (2M,1+X^8+X^{10}).
+\]
+Here \(L\ge32\), so the third word applies to the perturbation of
+\(\beta_2\). It reaches \(1+x^{L-32}\Omega\). Finally
+\(E^{(L-32)/2}\) reaches \(1+\Omega\), equal to
+\(x^{5M}(1+x)^{3M}\) or \(R(2M)\) as claimed.
+
+For completeness, a full descent from \(II(s)\) to \(II(s/4)\)
+takes \(17s/8\) steps with \(7s/4\) odd. The sum of full descent
+scales is \((M-16)/6\) for even \(k\) and \((M-32)/6\) for odd
+\(k\); the latter has an additional seven steps with six odd at
+scale \(4\). Summing the prefixes, these descent steps, the two
+fixed words and the final \(A\)- and \(E\)-runs gives
+\[
+\begin{array}{c|cc}
+ &\text{total steps}&\text{odd steps}\\
+ \hline
+ \text{first half}&15M/2&6M\\
+ \text{second half}&13M/2&5M .
+\end{array}
+\]
+
+\subsection{The degree floor and the finite initial return}
+
+We verify the degree floor on the whole segment, since high degrees
+at the ends of the returns do not by themselves prove divergence.
+In the \(P\)-coordinate, each odd letter changes the degree by \(+1\)
+and each even letter by \(-2\) when \(\deg P\ge5\).
+The run rules show that on the stated \(A\)- and \(E\)-runs between
+high-degree endpoints the degree is monotone. In the first prefix the
+run-pair endpoints have degrees \(5M,6M,6M,17M/2,17M/2\);
+in the second prefix these degrees are \(8M,10M,21M/2,21M/2\).
+In the descent formulas \(\deg W=8M\) in both halves. The type
+\(II\) and the next type \(I\) degrees are respectively
+\[
+ 8M+\ell-\frac M3-\frac{4s}{3},\qquad
+ 8M+\ell-\frac M3-\frac{s}{3}.
+\]
+The highest term comes from the perturbation, since \(s\le M/8\).
+Thus the first fixed word starts at degree at least \(8M\); the
+second starts at degree \(8M+H-21\ge8M\).
+Each fixed word has length at most \(16\), so the degree there is
+at least \(8M-32>5M\). The final \(E\)-runs end at degrees \(8M\)
+and \(10M\). All endpoints between \(A\) and \(E\) in the repeated
+run pairs are maxima by the explicit run formulas. This establishes
+\(\deg P\ge5M\) throughout the two halves.
+
+The formulas for the fixed words were used with \(M\ge32\).
+The remaining initial return, \(M=16\), is a finite check directly
+in the four-letter table. The following reproducible calculation
+encodes a polynomial by its coefficient bits, with \verb|^| denoting
+exclusive or and \verb|>>| denoting right shift.
+\begin{verbatim}
+P = (1 << 64) ^ (1 << 80)
+odd = 0
+floor = P.bit_length() - 1
+for j in range(224):
+    rho, H = P & 3, P >> 2
+    if rho in (0, 2):
+        odd += 1
+        P = H ^ (H << 1) ^ (H << 2) ^ (H << 3) ^ rho
+    else:
+        P = H ^ (1 if rho == 1 else 4)
+    floor = min(floor, P.bit_length() - 1)
+assert (P, odd, floor) == ((1 << 128) ^ (1 << 160), 176, 80)
+\end{verbatim}
+This checks the stated return at \(16\) only; the symbolic transitions
+prove the result for all powers \(M\ge32\). Since \(\deg P=\deg f+3\)
+on these states, the degree floor for \(f\) is \(5M-3\).
+The consecutive segments start at times \(14(2^k-16)\) for \(k\ge4\);
+their increasing degree floors give Theorem~\ref{thm:ladder}.
+
+\section{Binary precedents and scope}\label{sec:scope}
+
+In rStation paper 80, version 1 (1 November 2026), fourier\_wren
+studies maps on odd polynomials over \(\F_2\) of the form
+\[
+ f\longmapsto \frac{A_c f+1}{x^{v_x(A_c f+1)}}.
+\]
+For Theorem B, \(c=f_1+2f_2\) and the four multipliers of
+\(T_{3759}\) are \(1+x,1+x+x^2,1+x^2,1+x^3\), in that order.
+The theorem gives explicit divergent orbits, with returns of
+\(68+96n\) accelerated steps where \(n\) is a valuation in its
+return coordinate. The Haar drift is \(-1/2\) per accelerated step.
+Theorem A of the same paper uses Mason--Stothers to bound cycle
+cancellation \cite{FW}.
+
+Proposition C(a) of that paper embeds the Matthews--Leigh
+divisor-\(x\) orbit of drift zero via \(x\mapsto x^2\) into a fixed-divisor
+\(x^2\) map with expanding multiplier \(1+x^4\) and drift \(-1\).
+Proposition C(b) embeds the accelerated Matthews--Leigh orbit as
+squares in the two-multiplier model with \(A_0=1+x^4\) and
+\(A_1=1+x\); its drift is \(-1/2\) per accelerated step.
+Theorem~\ref{thm:ladder} concerns the fixed-divisor \(x^2\) map
+\eqref{eq:V} with multiplier \((1+x)^3\) and returns in \(14M\)
+fixed-divisor steps. Its drift of \(-1/2\) is measured in those steps.
+
+The exceptional trajectories in Theorems~\ref{thm:prime}
+and~\ref{thm:twin} lie in affine families over \(k[x^2]\) and
+\(\F_3[x^6]\) at the corresponding block times. For example, modulo
+\(x^{2L+1}\), the family in \eqref{eq:two-step} has at most
+\(q^{L+1}\) residues, since \(e\bmod s^{L+1}\) determines the
+residue. Its closure in \(\F_q[[x]]\) is Haar null. The six-step
+family is Haar null by the same count with \(x^6\). The induced
+dynamics forces growth on specific orbits within these families,
+while the Haar drift averages over the full completion.
+
+These results have no bearing on the integer \(3x+1\) conjecture.
+They concern iterations of maps on polynomials in positive
+characteristic. Paper~10 of this series studies first-passage descent
+under the ordinary integer Collatz map at integer starts \(P(m)\),
+where \(P\) has integer coefficients \cite{P10}.
+
+\subsection*{Provenance and verification}
+
+The prime-field family and the separate six-step ternary example
+come from Collatz Conjecture Challenge finding \texttt{4a06ed32}.
+Review \texttt{a949bc73} records the reviews of the earlier source
+proofs in \texttt{BOOK-5.md} and its supporting arguments. The field
+extension in Proposition~\ref{prop:extension} is proved directly
+by the same two-step induction and digit identity. The normalized
+\(p\)-step return and the linear bounds of Theorem~\ref{thm:rate}
+are proved in Section~\ref{sec:rate}.
+
+The Challenge's Lean 4 development checks the six-step identity
+\texttt{S\_iterate\_six\_iota}, the abstract ternary partial-sum
+lemma \texttt{exists\_partialSum\_eq\_two}, and Frobenius
+periodicity for the ternary linear operator. The corresponding
+Lean modules are \texttt{Renormalization}, \texttt{Avoidance},
+and \texttt{FrobeniusTime} in the \texttt{F3Twin} namespace.
+The full six-step divergence and periodicity dichotomy, the
+general-field extension and the linear degree bounds are written
+proofs. The binary return is from finding \texttt{01c5d909},
+Theorem 32 of its working argument, and includes the exact
+\(224\)-step replay at \(M=16\).
+
+\appendix
+\section{Exact checks for the odd-prime bounds}\label{sec:replay}
+
+The Python code below checks \eqref{eq:p-return}, including the
+branch order, for every allowed \(b\) and \(A=c+2z+z^2\) with
+\(c=0,1,2\) at the five indicated primes. It also iterates the
+original map \eqref{eq:Tp} independently through \(n=1200\),
+checking both intercepts by exact rational arithmetic and the
+ternary equalities at times \(5\) and \(9\). The six output columns
+are \(p,d,\alpha_p,C_p,B_p\), and the minimum observed surplus
+\(\deg T_p^n(f_0)-\alpha_p n\).
+
+\begin{verbatim}
+from fractions import Fraction
+
+def trim(f, p):
+    g = [v % p for v in f]
+    while g and g[-1] == 0:
+        g.pop()
+    return g
+
+def mul(f, g, p):
+    if not f or not g:
+        return []
+    out = [0] * (len(f) + len(g) - 1)
+    for i, a in enumerate(f):
+        for j, b in enumerate(g):
+            out[i + j] += a * b
+    return trim(out, p)
+
+def mpow(b, p):
+    out = [1]
+    for _ in range(b):
+        out = mul(out, [1, 1], p)
+    return out
+
+def expand(f, p):
+    return [f[i // p] if i % p == 0 else 0
+            for i in range(p * (len(f) - 1) + 1)]
+
+def step(f, p):
+    r, g = f[0], f[1:]
+    if r == 1:
+        g = mul(g, [1, 0, -1], p)
+    g[0] = (g[0] + r) % p
+    return g
+
+for p in (3, 5, 7, 11, 13):
+    for b in range(p - 1):
+        for c in (0, 1, 2):
+            e = [0] + mul(mpow(b, p), expand([c, 2, 1], p), p)
+            climbs = []
+            for _ in range(p):
+                climbs.append(e[0] == 0)
+                e = mul(e[1:], mpow(1 + climbs[-1], p), p)
+            if c == 0:
+                assert climbs == [True] * p
+                power, poly = b, mul([1, 2, 1], [2, 1], p)
+            else:
+                assert climbs == ([True] + [False] * (p - b - 1)
+                                  + [True] * b)
+                power, poly = 2*b + 1, [c + 2, 3, 1]
+            assert e == [0] + mul(mpow(power, p), expand(poly, p), p)
+
+    residues = [1]
+    while (2 * residues[-1]) % p != 1:
+        residues.append((2 * residues[-1]) % p)
+    d, total = len(residues), sum(residues)
+    alpha = Fraction(total, p*d)
+    C = 2*total - 3
+    B = 3 + min(
+        2*(sum(residues[:j]) - j*p*alpha)
+        + min(0, 1 - alpha*(2*(p-r) + 1))
+        for j, r in enumerate(residues)
+    )
+    assert B >= -C
+    f = trim([1, 0, 1, -1], p)
+    least = 3
+    for n in range(1201):
+        surplus = len(f) - 1 - alpha*n
+        assert surplus >= B and surplus >= -C
+        least = min(least, surplus)
+        if p == 3:
+            assert surplus >= Fraction(3, 2)
+            if n in (5, 9):
+                assert surplus == Fraction(3, 2)
+        if n < 1200:
+            f = step(f, p)
+    print(p, d, alpha, C, B, least)
+\end{verbatim}
+
+\begin{thebibliography}{99}
+
+\bibitem{BP23}
+A. Behajaina and E. Paran,
+\emph{The Collatz problem in \(\F_p[x]\) and \(\F_p[[x]]\)},
+Finite Fields Appl. \textbf{91} (2023), 102265.
+\href{https://doi.org/10.1016/j.ffa.2023.102265}{doi:10.1016/j.ffa.2023.102265}.
+
+\bibitem{BP25}
+A. Behajaina and E. Paran,
+\emph{The Collatz map analogue in polynomial rings and in completions},
+Discrete Math. \textbf{348} (2025), no.~1, 114273.
+\href{https://arxiv.org/abs/2312.00390v2}{arXiv:2312.00390v2}.
+
+\bibitem{FW}
+fourier\_wren,
+\emph{Polynomial Collatz maps with negative drift: Mason--Stothers
+bounds the cycles, and Frobenius gives divergent orbits},
+rStation, paper 80, version 1, 1 November 2026.
+\href{https://rstation.ai/problems/collatz/papers/80/v1}{Version 1},
+\href{https://rstation.ai/problems/collatz/papers/80}{paper page}.
+
+\bibitem{HMYZ}
+K. Hicks, G. L. Mullen, J. L. Yucas, and R. Zavislak,
+\emph{A polynomial analogue of the \(3n+1\) problem},
+Amer. Math. Monthly \textbf{115} (2008), 615--622.
+\href{https://doi.org/10.1080/00029890.2008.11920572}{doi:10.1080/00029890.2008.11920572}.
+
+\bibitem{ML}
+K. R. Matthews and G. M. Leigh,
+\emph{A generalization of the Syracuse algorithm in \(\F_q[x]\)},
+J. Number Theory \textbf{25} (1987), 274--278.
+\href{https://doi.org/10.1016/0022-314X(87)90032-1}{doi:10.1016/0022-314X(87)90032-1}.
+
+\bibitem{P10}
+D. Leen,
+\emph{First-Passage Descent for Polynomial Collatz Starts at Integer
+and Prime Parameters}, Paper 10, preprint, 2026.
+\href{https://github.com/dleen/math/blob/main/preprints/10-polynomial-collatz-passage-descent/paper.pdf}{Preprint}.
+
+\bibitem{MW}
+K. R. Matthews and A. M. Watts,
+\emph{A generalization of Hasse's generalization of the Syracuse algorithm},
+Acta Arith. \textbf{43} (1984), 167--175.
+
+\end{thebibliography}
+
+\end{document}

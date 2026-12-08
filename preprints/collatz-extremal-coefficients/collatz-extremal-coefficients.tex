@@ -423,6 +423,39 @@ By Propositions~\ref{prop:W16} and~\ref{prop:certH}, $(\mathrm H_\theta)$ holds 
 (a) is Theorem~\ref{thm:zeroone}, Propositions~\ref{prop:certH} and~\ref{prop:W16}, and Proposition~\ref{prop:ceiling}. (b) If $\Theta_\infty\le\frac12$, then every $c<c(\Theta_\infty)$ is below $\mu$, and Input~\ref{in:gauss} gives at least $(h/2-o(1))X$ integers $n\in[X,2X)\cap B$ with $\tau(n)\ge\mu\log n$. If $\Theta_\infty>\frac12$, apply Corollary~\ref{cor:Hexact} and Corollary~\ref{cor:coeff} with $\theta_1=\Theta_\infty$; note $\Theta_\infty\le\theta^*<\log_32$. (By (a), the second case holds.) (c) is Corollary~\ref{cor:Hexact}, and $c$ is increasing.
 \end{proof}
 
+\begin{corollary}[Extracting the archived $W=16$ slack: $c < 7.6271$]\label{cor:W16-slack}
+Put $\theta_+ = 1683779/3000000$, $C_+ = c(\theta_+)$, and $a_+ = a_{\theta_+}$. From the same archived $W=16$ arrays of Proposition~\ref{prop:W16} (with minimum scaled slack $59{,}000{,}000$), for every real $c < C_+$ there exist $e > 0$ and $X_0$ such that $\#\{n \in [X, 2X) : n \in B,\ \tau(n) \ge c\log n\} \ge X^e$ for all $X \ge X_0$; for $\mu < c < C_+$ and every $\varepsilon > 0$, the count is at least $X^{(1-ca_+)/(1-\mu a_+)-\varepsilon}$ for all large $X$. Moreover $C_+ > 76271/10000$.
+\end{corollary}
+
+\begin{proof}
+With the stored $D = q = 10^6$, $p = 561240$, and $V = V_{16}/D$, the archived integer check shows $L_0(s) = 3Dq\,[r(s) - p/q + (P_{\pi_{16}} V)(s) - V(s)] \ge 59{,}000{,}000$ on all $28{,}697{,}814$ unit states. Dividing by $3Dq$ yields uniform margin $59/3000000$, so for $\theta_+ = (3p+59)/(3q) = 1683779/3000000$ the drift inequality holds with zero minimum slack:
+\[
+  N_j - \theta_+ j \ge -\Delta + \sum_{t<j}\bigl(V(s_{t+1}) - (P_{\pi_{16}} V)(s_t)\bigr),
+  \qquad \Delta = \frac{2112431}{200000}.
+\]
+For any fixed $\theta < \theta_+$ and $\eta = \theta_+ - \theta > 0$, Azuma--Hoeffding gives $\mathbb{P}(N_j < \theta j) \le \exp(-\eta^2 j / (2\Delta^2))$ for $j \ge 2\Delta/\eta$, which is summable in $j$; hence $(\mathrm{H}_\theta)$ holds for every $\theta < \theta_+$. Applying Corollary~\ref{cor:coeff} at $\theta_1 = \theta_+$ yields the stated counts and exponents. Finally, the degree-$23$ odd Taylor enclosure for $\log x = 2\sum_{k\ge 0} z^{2k+1}/(2k+1)$ ($z=(x-1)/(x+1)$) gives $10^7\log 2 \in (6931471, 6931472)$, $10^7\log 3 \in (10986122, 10986123)$, and $10^7\log(4/3) \in (2876820, 2876821)$, whence
+\[
+  C_+ > \frac{1 + 2\theta_+(10986122/2876821)}{6931472/10^7} = \frac{57033582537595}{7477726578942} > \frac{76271}{10000}.
+\]
+(Note: subsequent independent higher-window public computations, such as $W=22$ reaching $c \approx 7.72242$, further extend the numerical front while staying strictly below the covering ceiling $c(\theta^*) \approx 8.15416$.)
+\end{proof}
+
+\begin{proposition}[Forced-ascent slow roots and near-mean quadratic loss]\label{prop:forced-ascent-slow}
+Assume the exact-threshold density $h/2$ of Input~\ref{in:gauss} and uniform pair absorption (with absolute constant $B_0 \ge 1$ as in \cite{LeenSync}). Set $\xi_* = h^2 / (\log 2 \cdot (16 B_0^2 \log 3 + h^2)) > 0$.
+\begin{enumerate}
+  \item \emph{Strict gain above every certified $c(\theta)$:} For every $\theta \in (\frac12, \log_3 2)$ satisfying $(\mathrm{H}_\theta)$ and every $0 < \xi < \xi_*$, rooting the inverse-tree transfer in the forced-all-odd thin family $F(Y) = \{x \in [Y, 2Y) : x \equiv -1 \pmod{3 \cdot 2^{\lfloor \xi \log Y \rfloor}}\}$ raises the supported every-octave coefficient strictly above $c(\theta)$ by at least
+  \[
+    \Delta_\xi^\sharp(\theta) = \frac{\xi\,\mu\,\theta(1-\theta)(\log 3)^2}{\log 2\,(1 - \xi a_\theta)} > 0.
+  \]
+  In particular, some fixed (unevaluated) coefficient strictly above $c(\Theta_\infty)$---and strictly above $C_+ > 7.6271$---has a power count in every sufficiently large octave.
+  \item \emph{Near-mean quadratic exponent loss:} For every $0 < \xi < \xi_*$ and $0 < u < \frac12 \xi \mu \log 3$, every sufficiently large octave $[X, 2X)$ contains at least $X^{1 - O_\xi(u^2)}$ convergent starts $n \in B$ with $\tau(n) \ge (\mu + u)\log n$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+By uniform pair absorption applied to the residue class $-1 \bmod 3 \cdot 2^k$ ($k = \lfloor \xi \log Y \rfloor$), for $\xi < \xi_*$ the error $\varepsilon_1(\xi) = B_0 \sqrt{\xi \log 3 \log 2 / (1 - \xi \log 2)}$ lies below $h/4$, so at least $(h/4)\#F(Y)$ elements of $F(Y)$ belong to $B$ with $\tau(x) \ge k + \mu\log(Y(3/2)^k) = (\mu + \xi(1 + \mu\log\frac32))\log Y - O(1)$. Feeding $F(Y)$ into Theorem~\ref{thm:transfer} with parameter $\lambda \uparrow (1 - \xi\log 2)/(\theta\log 3)$ yields the coefficient limit $c(\theta) + \Delta_\xi^\sharp(\theta)$ with positive exponent. For~(2), restricting to length-$k$ parity cylinders with $j = \lceil k/2 + (u\log X + O(1))/(\mu\log 3) \rceil$ odd steps ($j/k = \frac12 + \delta$, $\delta = \Theta_\xi(u)$) incurs binary entropy loss $\frac12 \log 2 - H(\frac12 + \delta) = O(\delta^2) = O_\xi(u^2)$ per bit over $k = \lfloor \xi\log X \rfloor$ bits, while retaining positive proportion $\ge h/4$ of convergent starts by the same pair-absorption transfer.
+\end{proof}
+
 \subsection{Smaller windows}
 The same construction certifies smaller windows. Table~\ref{tab:windows} lists the certified slopes; each was produced and checked in exact arithmetic by the pipeline of Appendix~\ref{app:cert}, and each certificate file was checked again by the chunked verifier of the supplementary material. The optimal average gains, computed numerically by relative value iteration and not certified, rise slowly with $W$, and the next even window, $W=18$, has nine times as many states as $W=16$.
 
@@ -702,5 +735,6 @@ preprint, Zenodo, 2026.
 T.~Tao,
 \emph{Almost all orbits of the Collatz map attain almost bounded values},
 Forum Math. Pi \textbf{10} (2022), e12.
+\bibitem{LeenSync} D.~Leen, \emph{Exact rates in Collatz synchronization}, Zenodo preprint 23268751 (2026).
 \end{thebibliography}
 \end{document}

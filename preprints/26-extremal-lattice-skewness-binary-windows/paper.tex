@@ -1,0 +1,305 @@
+\documentclass[11pt]{amsart}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{hidelinks,
+  pdftitle={Extremal Lattice Skewness of Overlapping Binary Windows},
+  pdfauthor={David Leen}}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\one}{\mathbf 1}
+
+\title[Extremal Lattice Skewness of Binary Windows]
+  {Extremal Lattice Skewness of Overlapping Binary Windows}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{December 7, 2026}
+\subjclass[2020]{05B20, 11H06, 11L05, 15B05, 68R15}
+\keywords{binary words, sliding windows, relation lattices, Hadamard bound, Hankel matrices, Gauss sums}
+
+\begin{document}
+\begin{abstract}
+For the consecutive length-$\ell$ windows of a binary word, let $D(\ell,N)$ be the smallest possible first minimum of the dual of the affine relation lattice on $N$ starts. We prove
+$\log D(\ell,N)=-\tfrac12\ell\log\ell+(\log2)\ell+o(\ell)$
+uniformly for $N\ge\ell+2$. The same asymptotic holds with pairwise distinct windows up to $N=\exp(\ell^{1/3}/(16\log\ell))$, with full affine rank and no word period below $N$. For every $\ell\ge2$ at $N=2^\ell$, every distinct-window example has first dual minimum at least $1/2$. The sharp estimates combine a cofactor bound with an integer filter obtained from two coprime cyclotomic moduli. Sparse periodic changes preserve the filter congruence and distinguish shifts over the larger range.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Introduction and main results}
+
+Let $w=(w_j)_{0\le j<N+\ell-1}$ be a binary word and write
+$W(w)_{i,u}=w_{u+i}$ for $0\le i<\ell$ and $0\le u<N$.
+The columns of $W(w)$ are consecutive windows. This is a Hankel matrix, or a Toeplitz matrix after reversing the order of its rows. Adjoin the constant row $\one=(1,\ldots,1)$, and write $V_w\subset\R^N$ for the resulting row span. An element of $V_w$ gives the values of an affine function on all $N$ windows. The affine relation lattice is
+\[
+ \Lambda_w=V_w^\perp\cap\Z^N.
+\]
+All norms and covolumes are Euclidean, with covolumes taken in the real span. All logarithms are natural. Put
+\[
+ \delta(w)=\min_{z\in\Z^N\setminus V_w}\dist(z,V_w),\qquad
+ D(\ell,N)=\min_w\delta(w),
+\]
+with the convention $\delta(w)=+\infty$ when $V_w=\R^N$.
+Write $D_{\rm dist}(\ell,N)$ for the minimum over words with pairwise distinct windows, when that class is nonempty. The definition of $D$ allows rank deficiency. The upper bounds below use $\dim V_w=\ell+1$, which also gives $\operatorname{rank} W(w)=\ell$.
+
+The question arose from affine filters and two-carry obstructions in rational-base dynamics. In the classical anti-Hadamard problem, Graham and Sloane \cite{GS} studied inverse entries, singular values and related extremal quantities for invertible binary matrices, including square Toeplitz and circulant subclasses. Alon and V\~u \cite{AV} attained the leading scale $\exp((\tfrac12+o(1))n\log n)$ for the largest inverse entry of an unrestricted $n\times n$ binary matrix, using determinant bounds for the upper estimate. Here consecutive windows must agree in their $\ell-1$ shared letters. The extremal statistic is a dual minimum, and its reciprocal reaches the super-exponential scale with the linear term of the binary cofactor bound. The dependence between successive windows is present even though the spanning rows can be linearly independent.
+
+\begin{theorem}[Uniform extremal distance]\label{thm:main}
+As $\ell\to\infty$,
+\begin{equation}\label{eq:sharp}
+ \log D(\ell,N)=-\tfrac12\ell\log\ell+(\log2)\ell+o(\ell)
+ \qquad (N\ge\ell+2),
+\end{equation}
+with error uniform in $N$. The same formula holds for $D_{\rm dist}$ uniformly for
+\begin{equation}\label{eq:range}
+ \ell+2\le N\le\exp\!\left(\frac{\ell^{1/3}}{16\log\ell}\right).
+\end{equation}
+In this range the upper bound can be witnessed by a single word at each width, restricted to the required length for each $N$. Its first $\lfloor\log\ell\rfloor$ letters can be prescribed. All pairs of windows in the construction have Hamming distance $\gg\ell^{1/3}$ both from equality and from complementarity. Each finite input has no period $p<N$ and is primitive, that is, it is never a proper power.
+\end{theorem}
+
+\begin{corollary}\label{cor:infinite}
+One non-eventually-periodic infinite binary word attains the upper bound in \eqref{eq:sharp} with distinct windows, along one sequence of widths simultaneously for every $N$ in \eqref{eq:range}. The word can contain every finite binary string.
+\end{corollary}
+
+For fixed $A>1$, the distinct-window construction can instead give a Hamming gap $\gg_A\ell/(\log\ell)^2$ throughout $\ell+2\le N\le A\ell$. Both conclusions include counts within a bounded distance of the first count $N=\ell+2$ permitting both full affine rank and a nonzero relation. At $N\le\ell+1$ a full affine row span leaves no nonzero dual direction. At the opposite end, distinctness imposes a genuine restriction on the range.
+
+\begin{proposition}[The full cube]\label{prop:cube}
+For $\ell\ge2$, words with $2^\ell$ distinct length-$\ell$ windows exist and $D_{\rm dist}(\ell,2^\ell)\ge1/2$. More than $2^\ell$ windows cannot be pairwise distinct.
+\end{proposition}
+
+\begin{proof}
+In the graph whose vertices are $(\ell-1)$-bit strings, a bit string of length $\ell$ is an edge from its prefix to its suffix. Each vertex has two incoming and two outgoing edges, and appending a target string gives a path to that vertex. A closed trail can therefore be enlarged by splicing in further closed trails until all edges are used. Reading this tour gives a word containing each window once.
+
+Index the coordinates by the cube vertices. On each two-dimensional face the alternating sum of an affine function is zero. The corresponding face vector has Euclidean norm $2$. Therefore an integer array at distance less than $1/2$ from $V_w$ has alternating sum zero on every face. Its first difference in any coordinate is then independent of all other coordinates, so the array is affine on the cube. The bound follows, and the count of possible binary windows gives the last assertion.
+\end{proof}
+
+\section{Projection, covolume and the cofactor bound}
+
+Orthogonal projection of $\Z^N$ onto $V_w^\perp$ gives $\Lambda_w^*$. Indeed its pairings with $\Lambda_w$ are integral. Conversely, the quotient by $\Lambda_w$ is free abelian, since it is isomorphic to the image of $\Z^N$ under the integer augmented window matrix. Thus every integer functional on $\Lambda_w$ extends to $\Z^N$ and comes from an integer vector there. This proves the assertion, including discreteness, and $\delta(w)=\lambda_1(\Lambda_w^*)$.
+
+There is also a covolume formulation. For primitive $v\in\Lambda_w^*$, the lattice $\Lambda_w\cap v^\perp$ has codimension one in $\Lambda_w$. A basis of this kernel and a vector pairing to $1$ with $v$ form a basis of $\Lambda_w$. Its height over the kernel is $1/\|v\|$, so
+\[
+ \|v\|=\frac{\covol(\Lambda_w\cap v^\perp)}{\covol(\Lambda_w)}.
+\]
+Minimizing this ratio gives $\delta(w)$, with the rank-zero covolume set to $1$. In particular at $N=\ell+2$ and full affine rank it is the reciprocal of the length of the primitive integer relation. In any rank, every basis of the relation space drawn from the integer lattice includes a vector of length at least $1/\delta(w)$, by pairing it with a shortest dual vector. The normalization uses the full covolume ratio above.
+
+\begin{lemma}[Cofactors on a small set of starts]\label{lem:lower}
+For all words with $N\ge\ell+2$,
+\begin{equation}\label{eq:lower}
+ \delta(w)\ge\frac{2^\ell}{\sqrt{\ell+2}\,(\ell+1)^{(\ell+1)/2}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose a basis of $k=\dim V_w$ rows containing $\one$. For $z\in\Z^N\setminus V_w$, some $k+1$ columns have a nonzero determinant after adjoining $z$. The signed $k$-row cofactors on these columns give a relation $c$ with $|c\cdot z|\ge1$. To bound a cofactor, replace each binary row in its minor by twice the row minus the constant row. Hadamard's inequality gives the bound $k^{k/2}/2^{k-1}$ on the original determinant. Thus $\dist(z,V_w)\ge1/\|c\|\ge 2^{k-1}/(\sqrt{k+1}\,k^{k/2})$. The reciprocal is increasing in $k$. For $k\ge2$, the ratio of successive factors $k^{k/2}/2^{k-1}$ is at least $\sqrt{(k+1)/2}$ by $(1+1/k)^k\ge2$, and the first two factors are equal. Taking $k\le\ell+1$ proves \eqref{eq:lower}.
+\end{proof}
+
+\section{From a filter to a short projection}
+
+Use signs $\sigma_j=2w_j-1$ in place of bits, which preserves $V_w$. Let $T$ act on sequences by $(Th)_j=h_{j+1}$. A periodic sequence has a finite expansion $h_j=\sum_\lambda c_\lambda\lambda^j$ at roots of unity, obtained from orthogonality over a period. Its frequencies are those with $c_\lambda\ne0$.
+
+\begin{lemma}[One changed sign]\label{lem:filter}
+Suppose a periodic sign sequence $h$ has $L$ frequencies including $1$. Suppose $Q$ is a monic real polynomial of degree $L-1$ that vanishes at all its nonconstant frequencies and $Q(0)=1$. Let $F\in\Z[X]$, $F(0)=1$, $\deg F\le L-2$, and suppose $F(T)h$ is constant modulo an odd positive integer $M$. For $t\ge0$, set $\ell=L-1+t$. Change the sign at position $t$ and prescribe any first $t$ signs, keeping the reference signs at every position greater than $t$. Then every $N\ge\ell+2$ has $\dim V_w=\ell+1$ and
+\begin{equation}\label{eq:upper}
+ 0<\delta(w)\le \frac{\dist(e_0,V_w)}{M}\le \frac1M ,
+\end{equation}
+where $e_0$ is the unit vector on start $0$.
+\end{lemma}
+
+\begin{proof}
+Take the constant row and the sign rows with shifts $t$ through $t+L-2$. They are independent on the $L$ clean starts $t+1,\ldots,t+L$. In fact a polynomial of degree at most $L-2$ giving a constant there must vanish at the $L-1$ nonconstant frequencies by the Vandermonde determinant. The $t$ other directions come from shifts $0\le i<t$ of the row combination $Q(T)\sigma$, after subtracting its constant reference value. Their last nonzero coordinates are $t-i$, since $Q(0)=1$ and the sign at position $t$ was changed. These coordinates are distinct and positive. This proves full rank. It also proves $e_0\notin V_w$. If a combination yields $e_0$, restriction to the clean starts kills the coefficients of the clean basis rows. Then the distinct last nonzero coordinates kill the remaining coefficients.
+
+Let $b=(1+h)/2$ be the reference bit sequence. Then $2F(T)b=F(T)h+F(1)$, and since $\gcd(2,M)=1$ the filtered sequence $(F(T)b)_{u+t}$ also takes a constant residue modulo $M$. Subtracting an integer representative of that residue and dividing by $M$ yields an integer vector on the $N$ starts whose actual bit-row combination differs by $\pm e_0/M$. Projecting onto $V_w^\perp$ puts $\pm\pi(e_0)/M$ directly in the dual lattice, giving \eqref{eq:upper}.
+\end{proof}
+
+\section{A congruence from four sign classes}
+
+For an odd squarefree $m>1$, put $n=4m$, $s=(m+1)/2$, and $\chi(t)=\prod_{p\mid m}\chi_p(t)$, the product of quadratic characters, with $\chi_p(0)=0$. Let $z(t)$ indicate the nonunits modulo $m$. Define a reference sign sequence of period $n$ from the residues $t=j\bmod m$, $v=j\bmod4$ by
+\[
+\begin{array}{c|cccc}
+ v&0&1&2&3\\ \hline
+ h_j&\chi(t)+z(t)&\chi(t-s)+z(t-s)&\chi(t)-z(t)&-\chi(t-s)+z(t-s)
+\end{array}.
+\]
+Write $G(U)=\sum_{t<m}\chi(t)U^t$, $Z(U)=\sum_{t<m}z(t)U^t$,
+$r=\chi(-1)m$, and $y=-(-1)^{\#\{p:p\mid m\}}$. At primitive $m$-th roots $U$,
+\begin{equation}\label{eq:gauss}
+ G(U)^2=r,\qquad Z(U)=y .
+\end{equation}
+For a prime factor $p$, multiplication by a unit shows that all nonzero-frequency quadratic sums have the same absolute value. The zero-frequency sum is zero, and orthogonality gives a total squared magnitude of $p(p-1)$ over the $p$ frequencies. Thus the common magnitude is $\sqrt p$. Conjugation multiplies that sum by $\chi_p(-1)$, giving its square. The Chinese remainder theorem factors the sums for $m$ into these prime sums. It also gives the transform of the unit indicator as a product of $-1$ at primitive frequencies, proving the assertion for $Z$.
+
+Let $J_d(X)=1+X+\cdots+X^{d-1}$ and let $\Phi_m$ be the monic polynomial on the primitive $m$-th roots. The factorization of $X^m-1$ over orders, with monic division, proves its integrality and $\Phi_m\mid J_m$. In particular \eqref{eq:gauss} holds modulo $\Phi_m$ as polynomial identities. Define
+\[
+ M_0=|\Phi_m(r)|,\qquad M_1=|\Phi_m(-r)|,\qquad M=M_0M_1 .
+\]
+Each factor is odd and coprime to $m$ because $J_m(\pm r)$ is odd and is $1$ modulo $m$. The factors divide $r^m-1$ and $r^m+1$, respectively, so they are coprime. The root product gives
+\begin{equation}\label{eq:modsize}
+ M\ge(m-1)^{2\varphi(m)}.
+\end{equation}
+
+For $U^m=V^4=1$, the sum of $h_j U^t V^v$ over the four classes is
+\[
+ \begin{cases}
+ 2(G(U)+VU^s Z(U)),&V^2=1,\\
+ 2(Z(U)+VU^s G(U)),&V^2=-1 .
+ \end{cases}
+\]
+Modulo $M_0$ take $U=r$, $V=-yG(U)U^{-s}$. Modulo $M_1$ take
+$U=(-r)^{-1}$, $V=yG(U)U^s$. The first relation $\Phi_m(U)=0$ follows from the definition of $M_0$, and the second follows from reciprocity of $\Phi_m$, since inversion permutes the primitive roots and its constant coefficient is a unit. In both rings \eqref{eq:gauss} applies. As $2s=m+1$, the first $V$ has $V^2=1$, the second $V^2=-1$, and both displayed sums vanish in their respective rings. Combine $\rho=UV$ in these two rings to obtain
+\begin{equation}\label{eq:rho}
+ \rho^n=1,\qquad \sum_{j<n}h_j\rho^j=0\pmod M.
+\end{equation}
+The element $\rho-1$ is a unit. Indeed, if $UV=1$ modulo some prime divisor of $M$, then the orders of $U$ and $V$ divide $m$ and $4$, so $U=1$. But $J_m(U)=0$ and $m$ is a unit there.
+
+Choose $\mathcal A(X)=\sum_{i=0}^{n-2}a_iX^i$ with integer coefficients satisfying
+\[
+ a_i\equiv\frac{\rho^i-\rho^{n-1}}{1-\rho^{n-1}}\pmod M,
+ \qquad a_0=1 .
+\]
+The coefficient given by this formula at $i=n-1$ is zero. In the full period filter, the geometric part annihilates every shift of $h$ modulo $M$ by \eqref{eq:rho}, and the unweighted part has a constant output. Hence $\mathcal A(T)h$ is constant modulo $M$.
+
+All $n$ complex frequencies occur. At primitive $U$ the two Fourier sums are nonzero by $|G(U)|=\sqrt m>1=|Z(U)|$. At imprimitive $U$, $G(U)=0$ because at least one prime factor has a trivial character frequency. For imprimitive $U\ne1$, the transform of the unit indicator is a product of integers $-1$ or $p-1$, while the constant sequence has zero transform there. At $U=1$ we have $Z(1)=m-\varphi(m)>0$. Thus $Z(U)\ne0$ at the imprimitive frequencies, as required.
+
+Taking $Q=J_n$ and $F=\mathcal A$ in Lemma~\ref{lem:filter} gives the unrestricted upper bound for all $\ell\ge n-1$ and $N\ge\ell+2$. For prime $m=p$ the modulus is exactly
+\begin{equation}\label{eq:prime}
+ M=J_p(r)J_p(-r)=\frac{p^{2p}-1}{p^2-1}.
+\end{equation}
+At $\ell=4p-1$, the upper bound $1/M$ and the lower bound \eqref{eq:lower} differ by a factor $O(p^{5/2})$, independently of $N$.
+
+\section{Separating the windows with periodic changes}
+
+Factor $m=ab$ with $a$ an odd prime and $b>1$. At every position $j=4ax$ the reference $h_j$ is $+1$. Take a power of two $H\ge1$ and distinct odd primes $q_0,\ldots,q_{H-1}$ coprime to $m$. In the $i$-th residue class of $x$ modulo $H$, change the sign at $j=4ax$ precisely when $q_i\mid x$. Write $h'$ for the resulting reference. Its changes are disjoint single residue classes of periods $4aHq_i$. Put
+\[
+ K(X)=J_H(X^{4a})\prod_{i=0}^{H-1}J_{q_i}(X^{4aH}),\qquad
+ e=\deg K=4a(H-1)+4aH\sum_i(q_i-1).
+\]
+
+\paragraph{Frequencies and the filter.}
+The roots of $K$ are exactly the union of the $4aHq_i$-th roots outside the $4a$-th roots, each with multiplicity one. This follows by taking the common $4aH$-th roots first, then the disjoint sets outside them. Common roots between the base period $n$ and any marker period are exactly the $4a$-th roots, since $\gcd(b,Hq_i)=1$. At any frequency belonging to only one marker and absent from the base, its coefficient is nonzero. At a shared marker frequency $\lambda$, multiply the normalized Fourier coefficients by $nH\prod_j q_j$ and reduce in $\Z[\lambda]$ modulo any $q_i$. The $i$-th marker contributes $-2b\prod_{j\ne i}q_j$ times a power of $\lambda$, a unit modulo $q_i$. All other terms, including any base contribution, vanish there. The quotient ring is nonzero since $\Z[\lambda]$ is a finite free abelian group with $1$ in its power basis. This rules out cancellation. The same reduction applies at the $4a$-th roots when $H=1$. Hence $h'$ has $L=n+e$ frequencies, including $1$.
+
+The polynomial $Q=J_n K$ has degree $L-1$, constant coefficient $1$, and vanishes at all nonconstant frequencies of $h'$. The sequence $K(T)(h'-h)$ is integer valued and $4a$-periodic, by its Fourier support. The filter $\mathcal A$ sends every such sequence to a constant modulo $M$. Indeed, its geometric sum over a period of length $n$ has the common factor $J_b(\rho^{4a})$, which vanishes modulo $M$. In both defining rings $\rho^{4a}=U^{4a}$, and $J_b(X^{4a})$ vanishes at every primitive $m$-th root because $X^{4a}$ then has order $b$. The unweighted full-period sum is constant. On $h$ the operators $\mathcal A(T)$ and $K(T)$ commute, so $\mathcal A(T)K(T)h'$ is constant modulo $M$. We may now use $F=\mathcal A K$ and $Q=J_n K$ in Lemma~\ref{lem:filter}. This costs $e$ rows and keeps the same modulus.
+
+\paragraph{Separation.}
+Suppose $\ell=L-1+t$. To compare two actual windows, use the $n$ offsets $t+1,\ldots,t+n$. They lie in the window since $e\ge2$, and all letters there are past the edits. First consider a start difference $\Delta$ not divisible by $n$. Remove the filled-zero terms in the four sign classes to obtain a ternary sequence $g$. The unnormalized Fourier transform has modulus $\sqrt n$ at the $4\varphi(m)$ frequencies with primitive $U$, and vanishes elsewhere, by the two Fourier formulas. Thus the periodic autocorrelation of $g$ at $\Delta$ is a sum of the corresponding roots of unity, of absolute value at most $4(m-\varphi(m))$ since the sum over all $n$ roots is zero. Filling zeros changes only $4(m-\varphi(m))$ signs per period, and the markers change at most $b$ per $n$ consecutive positions. The agreement and disagreement counts between the two windows are each at least $n/2-O(m-\varphi(m)+b)$.
+
+When $\Delta=kn>0$, it is enough to require $k<H\prod_i q_i$. The unmodified signs agree, and the positions outside $4a\Z$ still agree. At each of the $b$ eligible positions $j=4ax$, compare the marker on $x$ with that on $x+kb$. If the selectors modulo $H$ differ, take any one selector $i$ and its translated selector $i'$. On the $S\ge\lfloor b/H\rfloor$ consecutive samples of selector $i$, the first marker occurs at least $S/q_i-1$ times. Both markers occur at most $S/(q_iq_{i'})+1$ times, by the Chinese remainder theorem. This gives at least $S/q_i-S/(q_iq_{i'})-2$ disagreements. If the selectors agree, some $q_i$ does not divide $kb$, since otherwise $H\prod_i q_i$ divides $k$. On that selector the two marker classes modulo $q_i$ are disjoint, giving at least $S/q_i-1$ disagreements. These counts use only one block of $n$ offsets, uniformly over the starts.
+
+\section{Choosing the parameters at every width}
+
+We give the elementary estimates used for the choices. Let $\theta(X)=\sum_{p\le X}\log p$ over primes. For integral $u$, primes in $(u,2u]$ divide $\binom{2u}{u}\le4^u$. Summing over intervals between successive powers of two, then rounding up to a power of two, gives $\theta(X)\le4X\log2$. Thus $\pi(X)\ll X/\log X$ by counting separately the primes above $\sqrt X$. For the reverse estimate, the exponent of any $p$ in $\binom{2u}{u}$ is at most $\lfloor\log_p(2u)\rfloor$, by subtracting the factorial valuations one prime power at a time. Consequently
+\[
+ \frac{4^u}{2u+1}\le\binom{2u}{u}\le (2u)^{\pi(2u)}.
+\]
+This gives $\pi(X)\gg X/\log X$. In particular $[Y,CY]$ contains $\gg Y/\log Y$ primes for an absolute $C$ large enough and all large $Y$. Dyadic summation of the upper bound also gives $\sum_{p>z}p^{-2}\ll1/(z\log z)$.
+
+\begin{lemma}[A squarefree parameter near the target]\label{lem:sieve}
+For large real $x$, set $z=\lfloor(\log x)/100\rfloor$ and $P=\prod_{p\le z}p$. Given a set $E$ of forbidden primes with
+\[
+ \sum_{p\in E}p^{-1}+|E|x^{-4/5}=o(1),
+\]
+there is a squarefree $b\in[x-x^{9/10},x]$, congruent to $1$ modulo $P$, coprime to every prime in $E$, and satisfying
+\[
+ 1-\frac{\varphi(b)}{b}\ll \frac{1}{\log x\log\log x}.
+\]
+\end{lemma}
+
+\begin{proof}
+The interval contains $S\asymp x^{9/10}/P\gg x^{4/5}$ candidates since $\log P\le4z\log2$. A prime $p>z$ divides at most $S/p+1$ candidates and its square divides at most $S/p^2+1$. The fraction that has a square factor is at most $\sum_{p>z}p^{-2}+\sqrt{x}/S=o(1)$. The forbidden primes discard a fraction at most $\sum_{p\in E}p^{-1}+|E|/S=o(1)$. The average of $\sum_{p\mid b}1/p$ over the original candidates is at most
+\[
+ \sum_{p>z}p^{-2}+O((\log x)/S)\ll\frac{1}{z\log z}.
+\]
+The surviving fraction tends to one, so some survivor meets the same bound up to a constant. Use $1-\varphi(b)/b\le\sum_{p\mid b}1/p$.
+\end{proof}
+
+\paragraph{All window counts.}
+Apply Lemma~\ref{lem:sieve} with $x=(\ell+1)/4$, $E=\varnothing$, and take $m=b$ in the four sign classes. Then $n\le\ell+1$, $n=\ell+O(\ell^{9/10})$, and $1-\varphi(m)/m=O(1/(\log\ell\log\log\ell))$. In particular
+\begin{equation}\label{eq:logs}
+ \log M\ge 2\varphi(m)\log(m-1)
+       \ge \tfrac12\ell\log(\ell/4)-O(\ell/\log\log\ell).
+\end{equation}
+The construction is available for every $N\ge\ell+2$ by Lemma~\ref{lem:filter}. Taking logarithms in \eqref{eq:upper} and \eqref{eq:lower} proves the unrestricted claim in \eqref{eq:sharp}.
+
+\paragraph{Distinct windows.}
+Choose a prime $a\asymp(\log\ell)^2$, and take the largest power of two $H$ no greater than $\ell^{1/3}/(\log\ell)^2$. Choose $H$ distinct primes $q_i\asymp H(\log\ell)^2$ using the interval estimate, and define $e$ as above. They are larger than $a$ for large $\ell$. Set
+\[
+ x=\frac{\ell+1-e-\lfloor\log\ell\rfloor}{4a},
+ \qquad E=\{a,q_0,\ldots,q_{H-1}\}.
+\]
+Here $e=O(\ell/(\log\ell)^2)$ and $x\asymp\ell/a$. The forbidden reciprocal sum is $O(1/a+1/(\log\ell)^2)$ and $(H+1)x^{-4/5}=o(1)$. Apply Lemma~\ref{lem:sieve} to choose $b$, so $m=ab$ is odd and squarefree. The padding length $t=\ell+1-n-e$ is at least $\lfloor\log\ell\rfloor$ and exceeds this lower bound by at most $4ax^{9/10}$. Thus $n=\ell+O(\ell/(\log\ell)^2)$ and $1-\varphi(m)/m=O(1/(\log\ell\log\log\ell))$. These estimates again give \eqref{eq:logs}.
+
+In the separation proof, $b/(H\max_i q_i)\gg\ell^{1/3}$ and $b=o(n)$. Also $H\ge\ell^{1/3}/(2(\log\ell)^2)$ and $\log q_i\ge(\log\ell)/4$ for large $\ell$, so
+\[
+ \log\left(nH\prod_i q_i\right)\ge\frac{\ell^{1/3}}{8\log\ell}.
+\]
+Every positive shift in \eqref{eq:range} is therefore covered by the comparison. For shifts divisible by $n$, there are at least $n-b$ agreements as well as the stated lower bound for disagreements. The construction gives the $D_{\rm dist}$ part of Theorem~\ref{thm:main}, with the same $O(\ell/\log\log\ell)$ error. If the observed word had period $p<N$, windows $0$ and $p$ would coincide. Any proper power has period at most $(N+\ell-1)/2<N$, so the word is primitive.
+
+For $N\le A\ell$ with fixed $A>1$, take $H=1$ and a fixed odd prime $q_0>A+2$. The prefactor $P$ in Lemma~\ref{lem:sieve} eventually includes $q_0$, so it suffices to forbid $a$. Now $e=O(a)$ and the bound for shifts divisible by $n$ is $\gg_A b\gg_A\ell/(\log\ell)^2$. The log estimate and all rank arguments persist. This proves the fixed-ratio gap stated in the introduction.
+
+To obtain Corollary~\ref{cor:infinite}, append the next string from an enumeration of all finite binary strings to the currently prescribed prefix. Choose the next width so large that $\lfloor\log\ell\rfloor$ covers this prefix, and extend it with the quantified construction up to the largest integer $N$ in \eqref{eq:range}. These choices define one infinite word. An eventual period would give two equal windows at fixed starts, both seen at all sufficiently late stages, contradicting distinctness.
+
+\section{Exact finite checks}
+
+At $N=\ell+2$ and full rank, the signed maximal minors of the augmented matrix, divided by their common gcd, give the primitive relation $c$. The squared distance is $1/\|c\|^2$. The table gives exact witnesses, each minimizing over the full-rank distinct-window words at its displayed size. The computation enumerates every binary word with first bit $0$, discards repeated windows and zero cofactor lists, and maximizes the sum of the squares of the primitive cofactors. Complementation preserves the row span and the distinctness condition, so fixing the first bit exhausts the minimum. Integer determinants and gcds suffice.
+\[
+\begin{array}{c|c|c|r|c}
+ \ell&N&w&c&\delta(w)^2\\ \hline
+ 2&4&\texttt{00110}&(-1,1,-1,1)&1/4\\
+ 3&5&\texttt{0001101}&(-1,2,-1,1,-1)&1/8\\
+ 4&6&\texttt{000011010}&(2,-3,2,-1,1,-1)&1/20\\
+ 5&7&\texttt{00010111000}&(-2,1,-2,1,3,-5,4)&1/60\\
+ 6&8&\texttt{0000101110001}&(1,-4,1,-4,2,6,-9,7)&1/204
+\end{array}
+\]
+
+For the four-class construction at $p=7$, take $\ell=27$, $N=54$ and change just the sign at position $0$. The modulus in \eqref{eq:prime} is $14{,}129{,}647{,}351$. The projected vector $\pi(e_0)/M$ has squared norm $2/839178572443125021095$. This value follows by taking the ratio of the Gram determinants with and without $e_0$ and dividing by $M^2$.
+
+It is also the exact squared distance for this word. To check this, let $B=(h_{u+i})_{0\le i,u<n}$ be the unmodified circular sign matrix and $v=B^{-1}(2e_0-2e_{n-1})$. For any relation $c$, write $b_u$ for its sum over starts congruent to $u$ modulo $n$. The row equations give the first $n-1$ coordinates of $Bb$ as $2c_0 e_0$, and $\sum b_u=0$ gives the last coordinate $-2c_0$. Hence $b=c_0v$. Integer relations with $c_0=0$ are generated by the coordinate vectors $e_i-e_j$ of norm $\sqrt2$ for equal columns at starts $i,j>0$. The other relations have $c_0$ ranging over multiples of the least common multiple of the denominators of $v$, since any integral $b=c_0v$ can be distributed among the phase classes with the given $c_0$. The rational solve at $p=7$ gives this least common multiple as $M$. Every dual vector of norm less than $1/\sqrt2$ must annihilate the short difference relations. They span the kernel of $c\mapsto c_0$ in the relation space, so on the remaining line the first dual vector is $\pi(e_0)/M$ up to sign.
+
+For a small marked example, use $a=3$, $b=5$, $H=1$, $q_0=7$. Then $n=60$, $e=72$, $\ell=131$ and $M=6{,}539{,}216{,}003{,}786{,}390{,}401$. At $N=262$, changing only the sign at position $0$ gives full affine rank $132$. The windows have minimum Hamming distance $2$ from equality or complementarity and the projected distance is at most $1/M$. Exact modular arithmetic verifies the filtered residue and Gram determinants verify rank and nonmembership. The prime and marked examples are determined by the sign and marker formulas, including their phase at position $0$.
+
+\section*{Provenance and closing remark}
+
+The cofactor proof, four sign classes, multiple-selector marker construction, annihilating polynomial $K$, modular noncancellation proof, and different-selector CRT count come from the refereed construction \cite{USBtwo}; the present proof extends these to selector-preserving shifts and chooses simultaneous width and count parameters across the growing $N$-range. A second construction \cite{USBone} uses a cyclic quotient of a Gauss-sum polynomial and gives a linear Hamming gap at fixed ratios at the leading logarithmic scale. An earlier cyclic-divisor construction \cite{SK} gives a smaller logarithmic exponent and provides a bounded integer witness via a telescoping chain. The referee repair for the free-end variant uses the deleted block $[t+2,2t+1]$, so that its union with the preceding $t$ columns is $[2,2t+1]$, disjoint from the support interval $[1-\ell,1]$ of the primitive-root representatives \cite{Ref}. This manuscript uses the marker and the clean-start rank proof.
+
+The short projection is an obstruction to lower bounds for integer affine filters based solely on window overlap and distinctness. Applications to rational-base digit dynamics would require further information about the allowed words.
+
+\begin{thebibliography}{9}
+\bibitem{GS}
+R. L. Graham and N. J. A. Sloane,
+\emph{Anti-Hadamard matrices},
+Linear Algebra Appl. \textbf{62} (1984), 113--137.
+\href{https://doi.org/10.1016/0024-3795(84)90090-9}{doi:10.1016/0024-3795(84)90090-9}.
+
+\bibitem{AV}
+N. Alon and V. V\~u,
+\emph{Anti-Hadamard matrices, coin weighing, threshold gates, and indecomposable hypergraphs},
+J. Combin. Theory Ser. A \textbf{79} (1997), 133--160.
+\href{https://doi.org/10.1006/jcta.1997.2780}{doi:10.1006/jcta.1997.2780}.
+
+\bibitem{USBtwo}
+cx-usb2, \emph{A binary word with Hadamard-scale skewness},
+research note and exact certificates, November 2026.
+\href{https://github.com/dleen/collatz-conjecture/blob/311697e8aff3abcee97fdaff71a2fc8afbab8049/artifacts/refereed-1109/sit-1108/council2/seats/cx-usb2/ARGUMENT.md}{Archived argument}.
+
+\bibitem{USBone}
+cx-usb1, \emph{The sharp logarithmic skew of binary sliding windows},
+research note and finite certificates, November 2026.
+\href{https://github.com/dleen/collatz-conjecture/blob/311697e8aff3abcee97fdaff71a2fc8afbab8049/artifacts/refereed-1109/sit-1108/council2/seats/cx-usb1/ARGUMENT.md}{Archived argument}.
+
+\bibitem{SK}
+naive-a, \emph{A large cyclic divisor gives super-exponentially small window distance} and
+\emph{The short projection has a bounded integer witness}, November 2026.
+\href{https://github.com/dleen/collatz-conjecture/tree/311697e8aff3abcee97fdaff71a2fc8afbab8049/artifacts/refereed-1109/sit-1108/seats/naive-a}{Archived arguments}.
+
+\bibitem{Ref}
+ref-usb, \emph{Referee report on super-exponentially skewed window lattices}, November 2026.
+\href{https://github.com/dleen/collatz-conjecture/blob/311697e8aff3abcee97fdaff71a2fc8afbab8049/artifacts/refereed-1109/sit-1108/council2/seats/ref-usb/REPORT.md}{Archived report}.
+\end{thebibliography}
+\end{document}

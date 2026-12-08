@@ -1,0 +1,405 @@
+\documentclass[11pt]{amsart}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{hidelinks,
+  pdftitle={Whole-Descent Benford's Law, Orbit Ergodicity, and Parity Genericity for the Collatz Map},
+  pdfauthor={David Leen}}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Leb}{\operatorname{Leb}}
+\newcommand{\Unif}{\operatorname{Unif}}
+\newcommand{\Pass}{\operatorname{Pass}}
+\newcommand{\Geom}{\operatorname{Geom}}
+\newcommand{\ee}{\mathrm e}
+
+\title[Whole-Descent Statistics for the Collatz Map]
+  {Whole-Descent Benford's Law, Orbit Ergodicity, and Parity Genericity for the Collatz Map}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{December 7, 2026}
+\subjclass[2020]{11B83, 11K38, 37A44, 60G42}
+\keywords{Collatz map, Benford's law, parity words, natural density, Syracuse map}
+
+\begin{document}
+\begin{abstract}
+We stop each Collatz orbit at its first attained minimum. In natural density, Syracuse valuation blocks obey the geometric product law for every square-integrable block test. In any fixed real base $B>1$, shortcut logarithmic mantissas and forward parity words jointly obey the product of Lebesgue and fair-coin measure, uniformly over mantissa intervals. The limits hold in relative density on fixed progressions and initial parity cylinders. A frequency-zero landing comparison transfers stopped-window estimates down to the minimum. On distinct segments, the matched-base discrepancy is $O(N^{-1/8.616}(\log N)^2)$ in bases $3$, $6$, and $2$ for the shortcut, ordinary, and Syracuse maps, respectively.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Introduction and main results}\label{sec:intro}
+
+For a positive integer $x$, write
+\[
+ T(x)=
+ \begin{cases}x/2&x\ \text{even},\\(3x+1)/2&x\ \text{odd},\end{cases}
+ \qquad
+ C(x)=
+ \begin{cases}x/2&x\ \text{even},\\3x+1&x\ \text{odd}.\end{cases}
+\]
+The Syracuse map on odd positive integers is $S(v)=(3v+1)/2^{\nu_2(3v+1)}$, where $\nu_2$ is the $2$-adic valuation. For $n=2^e v$ with $v$ odd, put
+\[
+ \begin{gathered}
+ m(n)=\min_{k\ge0}T^k(n),\\
+ \tau_*(n)=\min\{k\ge0:T^k(n)=m(n)\},\qquad
+ J_*(n)=\min\{i\ge0:S^i(v)=m(n)\}.
+ \end{gathered}
+\]
+The minimum is attained by well-ordering and is odd because every even value is followed by its half. It is common to all three maps with their respective starts $n,n,v$. A repetition before the first minimum would make it occur earlier, so the shortcut iterates through time $\tau_*(n)$ are distinct.
+
+Write $a_i(n)=\nu_2(3S^{i-1}(v)+1)$ for $i\ge1$. The $i$th Syracuse step occupies $a_i(n)$ shortcut steps and traces a parity string $1\,0^{a_i(n)-1}$. In particular,
+\begin{equation}\label{eq:clock}
+ \tau_*(n)=e+\sum_{i=1}^{J_*(n)} a_i(n).
+\end{equation}
+Let $b_k(n)=T^k(n)\bmod 2$ and $p_j(k,n)=(b_k(n),\dots,b_{k+j-1}(n))$. We count blocks by their starting index. A block beginning before the cut may extend beyond it, and the rest of the orbit supplies its remaining letters. This convention applies to valuation blocks too.
+
+For real $B>1$, set $\theta_B(x)=\{\log_B x\}$. For a nonempty sample write
+\[
+ \mu_{B,j,n}=\frac1{\tau_*(n)}\sum_{k<\tau_*(n)}
+             \delta_{(\theta_B(T^k(n)),\,p_j(k,n))}.
+\]
+The extreme Benford discrepancy $D_B(n)$ is the supremum over half-open intervals $I\subset[0,1)$ of the absolute difference between the sample proportion in $I$ and $|I|$. Put $D_B(n)=0$ on empty samples, and take the joint empirical measure to be the zero measure there. All logarithms without a base are natural. Convergence to a constant in natural density means that for every $\varepsilon>0$ the set of deviations exceeding $\varepsilon$ has $o(X)$ members in $[1,X]$.
+
+Lagarias and Soundararajan \cite[Theorem~2.1]{LS} bound the discrepancy of a prescribed initial orbit prefix for most starts, with a quantitative relation between the start range and prefix length. Kontorovich and Miller \cite[Theorem~5.3]{KM} give a Benford limit, under their base hypotheses, by taking density over initial values at a fixed Syracuse index $m$ first and then letting $m\to\infty$. Here the sample length depends on the entire orbit through its first attained minimum. The only nonlocal inputs from the companion papers \cite{P01,P02} are the frequency-zero comparison for landing laws and the tail of the minimum. The proof uses neither a positive-density basin hypothesis $h>0$, a Brownian invariance principle, nor a pair-absorption theorem.
+
+\begin{theorem}[Whole-descent valuation-block ergodic theorem]\label{thm:valuation}
+Let $j\ge1$ and let $f\in L^2(\Geom(1/2)^{\otimes j})$, where $\Geom(1/2)\{a\}=2^{-a}$ for $a\ge1$. Then
+\[
+ \frac1{J_*(n)}\sum_{0\le i<J_*(n)}
+      f(a_{i+1}(n),\dots,a_{i+j}(n))
+ \ \longrightarrow\ \E f
+ \quad\text{in natural density}.
+\]
+Read the quotient as zero on empty samples.
+\end{theorem}
+
+\begin{theorem}[Joint mantissa--parity whole-descent equidistribution]\label{thm:joint}
+For every fixed real $B>1$ and integer $j\ge1$,
+$\mu_{B,j,n}$ converges in natural density to
+$\Leb_{[0,1)}\otimes\Unif(\{0,1\}^j)$. More precisely,
+\[
+ \max_{u\in\{0,1\}^j}\ \sup_{I\subset[0,1)}
+ \left|\mu_{B,j,n}(I\times\{u\})-2^{-j}|I|\right|
+ \ \longrightarrow\ 0
+ \quad\text{in natural density},
+\]
+where $I$ ranges over half-open intervals.
+\end{theorem}
+
+\begin{corollary}[Benford's law and fair-coin parity genericity]\label{cor:marginals}
+For each fixed real $B>1$, $D_B(n)\to0$ in natural density. For each $j\ge1$ and every $j$-bit word, the fraction of indices $0\le k<\tau_*(n)$ carrying the word converges to $2^{-j}$ in natural density as $n\to\infty$. The same frequency holds for each residue class modulo $2^j$ of the shortcut values at those starts.
+\end{corollary}
+
+\begin{corollary}[Fixed progressions and initial parity cylinders]\label{cor:relative}
+Every limit in Theorems~\ref{thm:valuation} and~\ref{thm:joint} and Corollary~\ref{cor:marginals} holds in relative density on each fixed arithmetic progression $n\equiv a\pmod q$, each prescribed finite initial parity cylinder, and each nonempty intersection of the two. Thus for every fixed error tolerance the set of good starts has relative density one in the specified set.
+\end{corollary}
+
+\begin{theorem}[Deterministic matched-base discrepancy]\label{thm:matched}
+Let $M$ be $T$, $C$, or $S$, with matched base $B_M=3$, $6$, or $2$, respectively. If the $N\ge2$ successive iterates $x,M(x),\dots,M^{N-1}(x)$ are distinct, then the extreme discrepancy of $\theta_{B_M}(M^k(x))$, $0\le k<N$, satisfies
+\[
+ D_N\ll N^{-1/8.616}(\log N)^2 .
+\]
+The implied constant is uniform in the starting value. The exponent $1/8.616=0.116063\ldots$ comes from Rhin's two-logarithm estimate.
+\end{theorem}
+
+\begin{proposition}[Log-floor cycle identity]\label{prop:floor}
+Let $\lambda(x)=\lfloor\log_3 x\rfloor$, let $o_N(n)$ count odd shortcut iterates with $0\le k<N$, and let $L_N(n)$ count all indices $0\le k<N$ whose iterate $T^k(n)$ has leading ternary digit $1$. For every $n\ge1$ and $N\ge0$,
+\[
+ o_N(n)-L_N(n)=\lambda(T^N(n))-\lambda(n).
+\]
+In particular, the two counts agree over one period of every shortcut cycle.
+\end{proposition}
+
+\section{A unified stopped-window transfer proposition}\label{sec:transfer}
+
+For $x\ge1$ and odd $v$, let $J_x(v)=\min\{i\ge0:S^i(v)\le x\}$, with $\min\varnothing=\infty$. Write $\Pass_x(v)=S^{J_x(v)}(v)$ on successful passage. Let $W_y$ be uniform on the odd integers in the real octave $[y,2y)$. Put $\alpha=1.001$ and define the subprobability landing functional
+\[
+ \Lambda_{y,z}(g)=\E[g(\Pass_z(W_y));\,J_z(W_y)<\infty].
+\]
+By \cite[Lemmas~3.5 and 3.7(a)]{P02}, there are $c_0>0$ and $C_0$ such that, above fixed lower cutoffs,
+\begin{equation}\label{eq:inputs}
+ \begin{aligned}
+ \sup_{|g|\le1}|\Lambda_{Y,z}(g)-\Lambda_{z^\alpha,z}(g)|
+       &\le C_0(\log z)^{-c_0}
+       && (z=Y^{\alpha^{-k}},\ k\ge1),\\
+ \Prb(m(W_Y)>R)&\le C_0(\log R)^{-c_0} && (Y\ge R).
+ \end{aligned}
+\end{equation}
+The first estimate applies to a test of the actual landing point, including any deterministic property of its future orbit.
+
+For an odd starting point $v$ and a finite number $t$ of Syracuse steps, let $A(v,t)$ be a scalar sum satisfying
+\[
+ A(v,s+t)=A(v,s)+A(S^s(v),t),\qquad A(v,0)=0.
+\]
+Let $K(v,t)$ count the sample terms in the same segment, either $t$ for Syracuse or $\sum_{i=1}^t a_i(v)$ for shortcut time. Centering a sum at a proposed mean is built into $A$. For odd $v$ put $F(v)=A(v,J_*(v))/K(v,J_*(v))$, with $F(v)=0$ when the denominator is zero. For the transfer to all integers, $F$ means the same centered empirical observable on the chosen clock, with the same empty-sample convention.
+
+\begin{proposition}[Stopped-window transfer]\label{prop:transfer}
+Set $w=0.15$. Suppose the following hold.
+\begin{enumerate}
+ \item For each $\varepsilon>0$ there is $c>0$ such that, uniformly for large $z$ and $z^{1-w/2}\le z'<z$, the probability of
+ \[
+    J_{z'}(P)=\infty\quad\text{or}\quad
+    |A(P,J_{z'}(P))|>\varepsilon\log z
+ \]
+ is $O_\varepsilon((\log z)^{-c})$ in each of two experiments. In the fresh-landing experiment $P=\Pass_z(W_{z^\alpha})$, the probability counts only successful landings at $z$. In the source experiment $P=W_z$. The bound must apply to the stopped prefix with its actual entry phase, taking the supremum over entry phases inside the maximal deviation event when the phase can depend on the bits (in the Fourier application below, pathwise phase invariance yields this stronger bound directly).
+ \item For each fixed $R$, $|A(u,J_*(u))|$ is bounded over odd $u\le R$.
+ \item There is $\kappa>0$ such that
+ $\Prb(K(W_Y,J_*(W_Y))\ge\kappa\log Y)\to1$.
+ \item For each fixed $e\ge0$, $F(2^eW_Y)-F(W_Y)\to0$ in probability.
+\end{enumerate}
+Then $F(n)\to0$ in natural density.
+\end{proposition}
+
+\begin{proof}
+Fix a large $R$ and take $Y>R^2$. Set $z_0=Y$ and, while $z_i^{1-w/2}>R$, take $z_{i+1}$ to be the smallest grid level $Y^{\alpha^{-k}}$, $k\ge1$, at least $z_i^{1-w/2}$. Consecutive grid logarithms have ratio $\alpha$, and $1-w/2<1/\alpha$. Thus for each chosen successor,
+\begin{equation}\label{eq:anchors}
+ z_i^{1-w/2}\le z_{i+1}\le z_i^r,\qquad
+ r=\alpha(1-w/2)=0.925925.
+\end{equation}
+Stop at the first $i_*$ with $z_{i_*}^{1-w/2}\le R$. Every anchor exceeds $R$. Let the target $z_i'$ be $z_{i+1}$ for $i<i_*$ and $R$ for $i=i_*$. These targets all lie in the range in the first hypothesis. With $L=\log Y$,
+\begin{equation}\label{eq:budgets}
+ \sum_{i=0}^{i_*}\log z_i\le \frac L{1-r}<13.5L,\qquad
+ \sum_{i=0}^{i_*}(\log z_i)^{-s}\le\frac{(\log R)^{-s}}{1-r^s}
+ \quad(s>0).
+\end{equation}
+The first bound sums from the highest anchor and the second sums from the lowest.
+
+On $m(v)\le R$, start with $P_0=v$ and set $P_i=\Pass_{z_i}(v)$ for $i\ge1$, $V_i=J_{z_i'}(P_i)$, and $P_{\rm bot}=\Pass_R(v)$. The first passage below a lower threshold continues from the first passage below the higher threshold. This holds even when the landing is already at or below the lower threshold, in which case the continuation has length zero. All values before the first passage to $R$ exceed the eventual minimum, so the stopped orbit splits exactly at the successive passage times and then runs for $J_*(P_{\rm bot})$ further steps. Additivity gives
+\[
+ A(v,J_*(v))=\sum_{i=0}^{i_*} A(P_i,V_i)+A(P_{\rm bot},J_*(P_{\rm bot})).
+\]
+Block starts are partitioned by this split even when their lookahead crosses a boundary.
+
+For $i\ge1$ the bad-window indicator is a bounded test of $P_i$ alone. Its probability on successful passage to $z_i$ is bounded by its fresh-source probability plus $C_0(\log z_i)^{-c_0}$ by \eqref{eq:inputs}. Window $0$ uses the source experiment directly. A union bound, \eqref{eq:inputs}, and \eqref{eq:budgets} show that apart from an event of probability $O_\varepsilon((\log R)^{-\min(c,c_0)})$, the minimum is at most $R$ and every window contributes at most $\varepsilon\log z_i$ in absolute value. This argument requires no independence between windows. The numerator is at most $13.5\varepsilon L+O_R(1)$. Division by $\kappa L$ outside the exceptional event in hypothesis~(3) gives convergence in probability on odd octaves, by choosing $\varepsilon$ for the desired tolerance and letting $Y\to\infty$ before $R\to\infty$.
+
+By hypothesis~(4), the same convergence holds on $2^eW_Y$ for each fixed $e$. The octave lemma \cite[Lemma~7.2]{P02} now gives natural-density convergence. In this constant-limit case one can see the transfer by writing $n=2^e v$ and grouping $v$ into the octaves $[X/2^{e+k+1},X/2^{e+k})$. For fixed $m$, all pairs $e+k\le m$ have vanishing bad proportions in their respective octaves. The remaining starts lie in $n<X/2^{\lfloor m/2\rfloor}$ or are divisible by $2^{\lfloor m/2\rfloor}$, up to the single endpoint at $X$. Their total proportion tends to zero as $m\to\infty$.
+\end{proof}
+
+\section{Orbit ergodicity, parity genericity, and the joint law}\label{sec:joint}
+
+\subsection{The coupled prefix and the sample length}
+
+Write $d=\log(4/3)$ and let $G_i$ be independent with $\Prb(G_i=a)=2^{-a}$ for $a\ge1$. Then $\xi_i=G_i\log 2-\log 3$ has mean $d$ and variance $2(\log 2)^2<1$.
+
+\begin{lemma}[Window coupling with lookahead]\label{lem:prefix}
+Fix $j\ge1$, put $\ell=\log z$, and use either experiment of Proposition~\ref{prop:transfer}. There is a coupling with $(G_i)_{i\ge1}$ and a deterministic integer $M\asymp\ell$, $M\le\ell$, such that except on a set of probability $O_j(\ell^{-1})$ (on successful passage in the fresh-landing experiment), the first $M$ valuations at $P$ equal $G_1,\dots,G_M$ and
+\[
+ J_{z'}(P)\le M-j
+ \qquad\text{for every }z^{1-w/2}\le z'<z.
+\]
+\end{lemma}
+
+\begin{proof}
+Use the horizon $n_+$ in \cite[Lemmas~4.2--4.3 and the early window in \S4.2]{P02} as $M$. At a landing it is
+$\lceil(1+\epsilon_0/2)(w\ell+2)/d\rceil$, for a fixed $\epsilon_0\in(0,0.01]$. At the source, replace $w\ell+2$ by $w\ell+2+\log2$. Both choices give $M\le\ell$ for sufficiently large $z$. The uncensored entries through $M$ match the true valuations on the good event, by the complete residue-block construction and its valuation budget. The excluded probability is bounded by $2^{2-\lceil\sqrt{\ell}\rceil}+O(\ell^{-2})+O(z^{-c})$ with some $c>0$. The actual offset $\log(P/z)$ is nonpositive at a landing and is in $[0,\log 2)$ at the source.
+
+The sum of the first $M-j$ increments $\xi_i$ has mean at least $w\ell-O_j(1)$ and variance at most $\ell$. By Chebyshev it is at least $(w/2)\ell+3$ except on a set of probability $O_j(\ell^{-1})$. If passage to $z'$ has not occurred by time $M-j$, all prior odd states exceed $z'\ge z^{1-w/2}$. The exact product identity
+\begin{equation}\label{eq:product}
+ \log S^t(P)=\log P-\sum_{i=1}^t \xi_i
+          +\sum_{i=0}^{t-1}\log\left(1+\frac1{3S^i(P)}\right)
+ \qquad(t\le M)
+\end{equation}
+on the coupling event then bounds the correction at $M-j$ by $M/(3z')=o(1)$. It follows that $\log S^{M-j}(P)<(1-w/2)\ell\le\log z'$, a contradiction. The same reasoning works for all targets on the stated one event.
+\end{proof}
+
+For both clocks the sample-size condition follows from the source coupling. Put $t_0=\lfloor w\log Y/(8\log 2)\rfloor$. With probability $1-o(1)$, the first $t_0$ valuations are coupled and $\sum_{i\le t_0}G_i\le3t_0$, by Chebyshev. For every $t\le t_0$, \eqref{eq:product} and its nonnegative correction give
+\[
+ \log S^t(W_Y)\ge\log Y-3t_0\log 2>(1-w/2)\log Y.
+\]
+For fixed $R$ with $Y^{1-w/2}>R$, the event $m(W_Y)\le R$ therefore forces $J_*(W_Y)>t_0$. The minimum tail \eqref{eq:inputs}, followed by $R\to\infty$, gives the required lower bound in probability for $J_*$ and hence also for $\tau_*$.
+
+\subsection{Valuation blocks}
+
+We use one maximal estimate for overlapping blocks. Suppose $Z_t$ is measurable with respect to an increasing filtration at time $t+j$ and has conditional mean zero at time $t$, with $\E|Z_t|^2\le\sigma^2$. For each residue class modulo $j$ the partial sums are a martingale. Doob's $L^2$ inequality on each class and Cauchy--Schwarz across classes give
+\begin{equation}\label{eq:interlace}
+ \E\max_{0\le m\le H}\left|\sum_{0\le t<m}Z_t\right|^2
+ \le 4jH\sigma^2
+ \qquad(H\ge1).
+\end{equation}
+The sum of the numbers of increments in the classes is $H$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:valuation}]
+Take $Z_t=f(G_{t+1},\dots,G_{t+j})-\E f$ in \eqref{eq:interlace}, with the filtration at time $t$ generated by the first $t$ valuations. For $V=J_{z'}(P)$, the centered sum over $0\le t<V$ agrees on the coupling event with the model prefix of length $V$, since the largest index read is at most $V+j-1\le M$. With $H=M$, \eqref{eq:interlace} and Chebyshev bound its fresh-window deviation probability by $O_{f,j,\varepsilon}(\ell^{-1})$. A failure to stop in either experiment obeys the same bound in the sense of Proposition~\ref{prop:transfer}.
+
+At the bottom, the finitely many odd starts $u\le R$ each supply finitely many blocks starting before $J_*(u)$, even when $f$ is unbounded on the space of all blocks. Thus the bottom sums are bounded. Initial halving leaves the valuation sample identical. Proposition~\ref{prop:transfer} applies with Syracuse time. Subtracting $\E f$ from the quotient defined in the theorem differs from the centered observable only on empty samples, which have density zero by the sample-size bound and the octave transfer.
+\end{proof}
+
+\subsection{Parity-marked Fourier sums}
+
+Define $\ee(x)=\exp(2\pi i x)$ and fix a real $B>1$. Let $s(0)=-\log_B 2$ and $s(1)=\log_B(3/2)$. In the geometric model, concatenate $1\,0^{G_1-1},1\,0^{G_2-1},\dots$ to obtain bits $(\epsilon_k)_{k\ge0}$. This is a fixed initial $1$ followed by independent fair bits: in a fair-bit sequence after a fixed $1$, the successive waiting times to the next $1$ are independent with law $2^{-a}$. Put
+\[
+ U_k=\ee\left(h\sum_{i<k}s(\epsilon_i)\right),\qquad
+ \phi_h=\tfrac12\bigl(\ee(hs(0))+\ee(hs(1))\bigr).
+\]
+For any nonzero integer $h$, $\phi_h\ne1$. Equality would force both characters to equal $1$, giving integers $a=h\log_B2$ and $b=h\log_B3$ with $b\log2=a\log3$, in contradiction to the multiplicative independence of $2$ and $3$.
+
+Let $\mathcal F_k$ be generated by the bits strictly before $k$. For $k\ge1$, $D_{k+1}=U_{k+1}-\phi_hU_k$ is a martingale difference from $\mathcal F_k$ to $\mathcal F_{k+1}$, of modulus at most $2$. For $m\ge1$,
+\[
+ (1-\phi_h)\sum_{k=1}^{m-1}U_k
+     =U_1-U_m+\sum_{k=1}^{m-1}D_{k+1}.
+\]
+Doob's inequality bounds the expected square of the maximum of $|\sum_{k<m}U_k|$, for $m\le H$, by $O_h(H)$, with a constant depending on $B$ and on $|1-\phi_h|^{-1}$. This also covers $|\phi_h|=1$ provided $\phi_h\ne1$.
+
+Fix a word $u$ of length $j$ and let $I_k=\ind\{(\epsilon_k,\dots,\epsilon_{k+j-1})=u\}$. For $k\ge1$, $U_k(I_k-2^{-j})$ has conditional mean zero given $\mathcal F_k$ and is measurable at time $k+j$. By \eqref{eq:interlace} its model prefix sums have expected squared maximum $O_j(H)$, with the $k=0$ term adding a bounded error. The identity
+\[
+ U_k I_k=2^{-j}U_k+U_k(I_k-2^{-j})
+\]
+therefore gives the maximal second-moment bound $O_{B,h,j}(H)$ for the parity-marked sums when $h\ne0$. For $h=0$, the same bound holds for $I_k-2^{-j}$. Multiplying a nonzero-frequency model sum by $\ee(h\theta)$ preserves its absolute value for every entry phase $\theta$, even one depending on the bits.
+
+In a coupled window let $V=J_{z'}(P)$ and $K=\sum_{i\le V}a_i(P)$. Except on an additional set of probability $O(\ell^{-1})$, $\sum_{i\le M}G_i\le3M$ by Chebyshev, so $K\le3\ell$. Every word starting at $k<K$ can read at most $j-1$ additional Syracuse blocks beyond the one containing $k$. The coupled prefix therefore supplies all the bits needed for the tests through $K-1$. For $0\le k<K$ the shortcut identity gives
+\[
+ \log_B T^k(P)=\log_B P+\sum_{i<k}s(\epsilon_i)
+   +\frac1{\log B}\sum_{\substack{i<k\\ T^i(P)\ {\rm odd}}}
+                      \log\left(1+\frac1{3T^i(P)}\right).
+\]
+The odd states in the last sum are among $S^t(P)$ for $t<V$, all exceeding $z'$. Hence the last term is bounded by $\ell/(3z'\log B)$. For fixed $h\ne0$, replacing the actual sum by the phased model sum costs $O_{B,h}(\ell^2/z')=o(1)$ in total. At $h=0$ the word counts agree exactly. The maximal second-moment bounds with $H=\lceil3\ell\rceil$ give $O_{B,h,j,\varepsilon}(\ell^{-1})$ fresh-window deviation probabilities, including the coupling exceptions.
+
+\begin{proof}[Proof of Theorem~\ref{thm:joint}]
+Use the tests $\ee(h\theta_B(T^k(n)))\ind\{p_j(k,n)=u\}$ for $h\ne0$, and $\ind\{p_j(k,n)=u\}-2^{-j}$ for $h=0$. The preceding bounds verify the fresh-window condition of Proposition~\ref{prop:transfer} for each test. The bottom sums are bounded at fixed $R$, since each test has modulus at most one. Prefixing $e$ halvings adds at most $e$ observations and leaves every old observation intact, including its forward word. For a bounded test of modulus at most one, two such averages differ by at most $2e/(\tau_*(v)+e)$ when $\tau_*(v)>0$. The sample-size bound and Proposition~\ref{prop:transfer} yield convergence in natural density of each marked Fourier coefficient to zero when $h\ne0$ and of the word mass to $2^{-j}$ when $h=0$. Empty samples have density zero.
+
+For clarity, write $\mu_u(I)=\mu_{B,j,n}(I\times\{u\})$ and let $m_u=\mu_u([0,1))$. The Erd\H{o}s--Tur\'an inequality for extreme discrepancy \cite[Ch.~2, Theorem~2.5]{KN}, applied to the empirical measure restricted to word $u$ and normalized when $m_u>0$, gives
+\begin{equation}\label{eq:weightedET}
+ \sup_I\left|\mu_u(I)-2^{-j}|I|\right|
+ \le |m_u-2^{-j}|
+      +C\left(\frac{m_u}{H+1}+\sum_{h=1}^H\frac{|\widehat\mu_u(h)|}{h}\right),
+\end{equation}
+where $\widehat\mu_u(h)=\int\ee(hx)\,d\mu_u(x)$ and $C$ is absolute. The inequality also holds with $m_u=0$. Choose a fixed $H$ large enough for the desired tolerance and take the union of the exceptional sets for the finitely many frequencies and words. This proves the interval-uniform assertion and hence the empirical product law.
+\end{proof}
+
+\begin{proof}[Proof of Corollaries~\ref{cor:marginals} and~\ref{cor:relative}]
+Sum over the words for the mantissa marginal and take $I=[0,1)$ for the parity marginal. The first $j$ shortcut parities are in bijection with residues modulo $2^j$ \cite{Terras}. Indeed $x$ and $x+2^j$ have the same first $j$ bits, and after $j$ steps their difference is $3^o$, where $o$ counts the odd steps in the common word. This flips the next bit. Induction gives the bijection and shows that every finite initial parity cylinder is a single residue class. A fixed progression or cylinder has positive natural density, and a nonempty intersection is another progression by the Chinese remainder theorem. Intersecting a density-zero exceptional set with any such set gives relative density zero.
+\end{proof}
+
+\section{Deterministic matched-base discrepancy and scope}\label{sec:matched}
+
+The logarithmic increment for an odd step has a correction $\log_B(1+1/(3x))$. At the matched base, the linear part of that step has the same fractional increment as an even step for $T$ and $C$. For $S$ the total valuation contributes an integer. Concretely, with $x_k=M^k(x)$, the logarithms in the three cases take the form
+\[
+ \log_{B_M} x_k=\log_{B_M}x+k\omega+\text{integer}+\rho_k,
+ \qquad
+ \omega=-\log_3 2,\ -\log_6 2,\ \log_2 3
+\]
+respectively, where
+\[
+ \rho_k=\sum_{\substack{0\le i<k\\x_i\ \mathrm{odd}}}
+             \log_{B_M}\left(1+\frac1{3x_i}\right).
+\]
+For $T$ this follows from $\log_3(3/2)=1-\log_3 2$, for $C$ from $\log_6 3=1-\log_6 2$, and for $S$ from $\log_2 S(v)=\log_2 v+\log_2 3-\nu_2(3v+1)+\log_2(1+1/(3v))$. The odd states contributing to $\rho_{N-1}$ are distinct, so the total variation satisfies
+\[
+ V=\sum_{k=1}^{N-1}|\rho_k-\rho_{k-1}|
+ \le \frac1{3\log B_M}\sum_{a=1}^N\frac1{2a-1}
+ \le\frac{1+\tfrac12\log(2N)}{3\log B_M}.
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:matched}]
+Let $\|x\|$ denote distance to the nearest integer. Rhin's estimate \cite[(8)]{Rhin}, as quoted in \cite[(5.11)]{LS}, gives
+\[
+ |p\log2-q\log3|\ge c\,\max(|p|,|q|)^{-\eta},
+ \qquad
+ (p,q)\in\mathbb Z^2\setminus\{(0,0)\},\qquad \eta=7.616.
+\]
+For each of the three rotations this implies $\|h\omega\|\ge c_* h^{-\eta}$ for $h\ge1$. If $a$ is nearest to $h|\omega|$, the relevant linear forms, after multiplication by the logarithm of the base, are $h\log2-a\log3$, $(h-a)\log2-a\log3$, and $h\log3-a\log2$, respectively. Their coefficient heights are at most $2h$.
+
+Geometric summation bounds every partial sum of $\ee(hk\omega)$ by $1/(2\|h\omega\|)$. Abel summation against $\ee(h\rho_k)$ then gives
+\[
+ \left|\sum_{k=0}^{N-1}\ee(h\log_{B_M}x_k)\right|
+ \le \frac{1+2\pi hV}{2\|h\omega\|}.
+\]
+To sum the small divisors, consider $\|h\omega\|$ for $1\le h\le H$. Each is at least $\delta=c_*(2H)^{-\eta}$. Write each distance as a signed residue $\pm(h\omega-a)$ with $a\in\mathbb Z$. The difference of two such distances is congruent to a signed multiple of $\omega$ with nonzero multiplier of magnitude at most $2H$. Its absolute value is therefore at least $\delta$. The $a$th smallest distance is therefore at least $a\delta$. It follows that
+\[
+ \sum_{h=1}^H\frac1{\|h\omega\|}
+ \le c_*^{-1}(2H)^\eta(1+\log H).
+\]
+Erd\H{o}s--Tur\'an now bounds $D_N$ by
+\[
+ O\left(\frac1{H+1}+\frac{(1+V)H^\eta(1+\log H)}{N}\right).
+\]
+Take $H=\lfloor(N/(1+V))^{1/(\eta+1)}\rfloor$ once this is at least $1$. Since $1+V\ll 1+\log N$, the bound is $O(N^{-1/(\eta+1)}(\log N)^2)$. Enlarging the constant covers the remaining lengths.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:floor}]
+Write $3^a\le x<3^{a+1}$. If $x$ is even, halving drops $\lambda$ by one exactly when $x<2\cdot3^a$. If $x$ is odd, then $(3x+1)/2>3^a$. For $x<2\cdot3^a$, integrality gives $x\le2\cdot3^a-1$, so $(3x+1)/2<3^{a+1}$. For $x\ge2\cdot3^a$ the image lies in $[3^{a+1},3^{a+2})$. Thus in all cases
+\[
+ \lambda(T(x))-\lambda(x)=\ind\{x\text{ odd}\}-\ind\{x\text{ has leading ternary digit }1\}.
+\]
+Sum over $N$ steps. When $T^N(n)=n$ the difference of floors vanishes.
+\end{proof}
+
+The rotation-and-variation argument applies to $3x-1$ with the same bases and exponent. The odd-state correction becomes $\log_B(1-1/(3x))$, with absolute increments bounded by a constant times $1/x$. For $5x+1$ the matched bases are $5$, $10$, and $2$, and the same argument gives a power bound with the exponent supplied by a lower bound for $|p\log2-q\log5|$. Such an exponent is finite by Matveev's theorem \cite{Matveev}, since the two logarithms are linearly independent over $\mathbb Q$. The numerical exponent above is asserted for the multiplier $3$.
+
+Distinctness gives the deterministic bound along any segment before a first attained minimum and along all prefixes of a divergent orbit. It is compatible with finite cycles, whose repeated traversal lies outside the distinctness hypothesis. The orbit of $1$, for example, has two shortcut phases on repeated traversal. The log-floor identity is a necessary balance on cycles, and these results exclude neither cycles nor divergence.
+
+\section{Assurance, dependencies, and exclusions}\label{sec:assurance}
+
+The companion inputs used in Sections~\ref{sec:transfer}--\ref{sec:joint} are as follows.
+\begin{itemize}
+ \item At $\theta=0$, the timed passage estimate gives $\Lambda_{y,z}(g)=H_z(g)+O((\log z)^{-c})$ for $\alpha=1.001$, $z^\alpha\le y\le z^{\alpha^2}$ and $|g|\le1$. The functional is the same for both endpoint sources and $H_z(1)=1+O((\log z)^{-c})$ \cite[Theorem~5.3 and Corollary~5.4]{P01}. The grid comparison and minimum tail \eqref{eq:inputs} follow in \cite[Lemmas~3.5 and 3.7(a)]{P02}. Failed passages carry zero mass in the landing functional.
+ \item The elementary passage splits and product identity appear in \cite[{\S2.1, equations (3)--(5)}]{P02}. The finite-window input is the uncensored geometric prefix through the deterministic horizon and its exceptional probability. The offset at a fresh landing is nonpositive and the offset at the source lies in $[0,\log2)$ \cite[Lemmas~4.2--4.3 and the early-window paragraph in \S4.2]{P02}.
+ \item The octave-to-natural-density step uses stability under each fixed halving prefix. Section~\ref{sec:transfer} proves the scalar constant-limit case of \cite[Lemma~7.2]{P02}.
+\end{itemize}
+
+Rhin's $7.616$ estimate is used only for deterministic matched-base discrepancy, and the additional linear-form input for multiplier $5$ is confined to the twin comparison. The probabilistic statements use the frequency-zero passage estimates, the elementary aspects of the window coupling, and maximal inequalities for finite prefixes. They do not require $h>0$, Brownian path convergence, independence of successive landings, or pair absorption. We claim no rate for the complete-descent density limits. The bounded bottom is controlled for each fixed $R$, with $Y\to\infty$ taken before $R\to\infty$. The proofs here are written arguments relative to the cited inputs.
+
+\subsection*{Acknowledgment}
+The starting arguments for valuation blocks, unmarked Benford discrepancy, and the matched-base theorem were developed in the Onigiri-1 round-three research notes, with corrections prompted by the Aurora-2 reading. The present joint argument uses $j$ interlaced centered parity-word martingales at each fixed Fourier frequency.
+
+\begin{thebibliography}{99}
+
+\bibitem{KM}
+A.~V. Kontorovich and S.~J. Miller,
+\emph{Benford's law, values of $L$-functions and the $3x+1$ problem},
+Acta Arith. \textbf{120} (2005), no.~3, 269--297.
+\href{https://arxiv.org/abs/math/0412003}{arXiv:math/0412003}.
+
+\bibitem{KN}
+L. Kuipers and H. Niederreiter,
+\emph{Uniform Distribution of Sequences},
+Wiley-Interscience, New York, 1974.
+
+\bibitem{LS}
+J.~C. Lagarias and K. Soundararajan,
+\emph{Benford's law for the $3x+1$ function},
+J. London Math. Soc. (2) \textbf{74} (2006), no.~2, 289--303.
+\href{https://arxiv.org/abs/math/0509175}{arXiv:math/0509175}.
+
+\bibitem[P01]{P01}
+D. Leen,
+\emph{A Gaussian law for Collatz total stopping times},
+preprint, 2026.
+\href{https://doi.org/10.5281/zenodo.23046896}{doi:10.5281/zenodo.23046896}.
+\href{https://github.com/dleen/math/blob/main/preprints/collatz-exact-threshold/collatz-exact-threshold.tex}{Companion source}.
+
+\bibitem[P02]{P02}
+D. Leen,
+\emph{Brownian motion in Collatz orbits},
+preprint, 2026.
+\href{https://doi.org/10.5281/zenodo.23269488}{doi:10.5281/zenodo.23269488}.
+Lemma and equation numbers follow the
+\href{https://github.com/dleen/math/blob/main/preprints/collatz-brownian-motion/collatz-brownian-motion.tex}{companion source}.
+
+\bibitem{Matveev}
+E.~M. Matveev,
+\emph{An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. II},
+Izv. Math. \textbf{64} (2000), no.~6, 1217--1269.
+\href{https://doi.org/10.1070/IM2000v064n06ABEH000314}{doi:10.1070/IM2000v064n06ABEH000314}.
+
+\bibitem{Rhin}
+G. Rhin,
+\emph{Approximants de Pad\'e et mesures effectives d'irrationalit\'e},
+in S\'eminaire de Th\'eorie des Nombres, Paris 1985--86,
+Progr. Math. \textbf{71}, Birkh\"auser, Boston, 1987, 155--164.
+
+\bibitem{Terras}
+R. Terras,
+\emph{A stopping time problem on the positive integers},
+Acta Arith. \textbf{30} (1976), no.~3, 241--252.
+\href{https://doi.org/10.4064/aa-30-3-241-252}{doi:10.4064/aa-30-3-241-252}.
+
+\end{thebibliography}
+\end{document}

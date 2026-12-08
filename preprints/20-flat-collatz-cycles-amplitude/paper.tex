@@ -1,0 +1,1726 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks,unicode]{hyperref}
+\emergencystretch=1.5em
+\hypersetup{pdftitle={Odd Amplitude, Exact Strip Entropy, and Sparse Defects in Positive Collatz Cycles},pdfauthor={David Leen}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\amp}{A_{\rm odd}}
+\newcommand{\bb}{\beta}
+\title[Odd amplitude, strip entropy, and sparse defects]{Odd Amplitude, Exact Strip Entropy, and Sparse Defects in Positive Collatz Cycles}
+\author{David Leen}
+\date{December 7, 2026}
+\subjclass[2020]{11B83, 11J82, 68R15}
+\keywords{Collatz cycles, parity prefixes, irrational rotations, word complexity, linear forms in logarithms}
+\begin{document}
+\begin{abstract}
+In every nontrivial positive Collatz cycle, the largest odd state exceeds
+\(243/100\) times the smallest. A second exclusion holds for every nontrivial positive cycle whose
+odd-state times differ from a normalized floor sequence by unit defects
+at cyclic distances at least seven. Both proofs count forward parity
+prefixes and use an explicit lower bound for a linear form in \(\log 2\)
+and \(\log 3\). The small-period calculation includes its own check of
+first descent through \(399327\). The same choice of origin gives an
+exact finite count for positive integer words in a strip of irrational
+slope \(a>1\) and width \(1\le B\le\min(a,2)\). Its entropy is
+\((B-1)\log 2\), giving \(\rho(A)=\log_3(A/2)\) for Witteveen's
+zero-budget language on \(2\le A\le3\).
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Three consequences of choosing the origin}
+
+Use the shortcut map \(T(x)=x/2\) for even \(x\) and \(T(x)=(3x+1)/2\)
+for odd \(x\). On a positive integer cycle of least period \(K\), let
+\(x_0,\ldots,x_{R-1}\) be the odd states in their cyclic order. They are
+distinct. The odd period is \(R\), the extrema are \(x_-,x_+\), and
+the odd amplitude is \(\amp=x_+/x_-\). These are also the states and
+amplitude of the accelerated odd map. We use \(\log\) for the natural logarithm.
+
+\begin{theorem}[Odd amplitude]\label{thm:amp}
+Every positive integer cycle other than \(\{1,2\}\) has \(\amp>243/100\),
+at every odd period.
+\end{theorem}
+
+Write \(P(i)\) for the shortcut time of odd state \(i\), with \(P(0)=0\)
+and \(P(i+R)=P(i)+K\). Put \(\alpha=K/R\). At a minimum of
+\(i\alpha-P(i)\), move the odd origin to that index. The recentered
+discrepancies \(e_i=i\alpha-P(i)\) are then nonnegative and have the form
+\begin{equation}\label{eq:lift}
+ e_i=\{i\alpha\}+d_i,\qquad P(i)=\floor{i\alpha}-d_i,\qquad d_0=0 .
+\end{equation}
+The \(d_i\) are periodic nonnegative integers. We call this a
+floor-normalized profile. A height-one profile (\(\max d_i\le1\))
+has a unit defect at each residue with \(d_i=1\).
+
+\begin{theorem}[Exact strip entropy]\label{thm:entropy}
+Fix an irrational \(a>1\) and \(1\le B\le\min(a,2)\).
+Let \(Z_m(a,B)\) be the words of \(m\) positive integers for which
+every contiguous block of length \(t\ge1\) and sum \(q\) satisfies
+\(\lvert q-ta\rvert<B\). Then
+\[
+ \lim_{m\to\infty}m^{-1}\log |Z_m(a,B)|=(B-1)\log 2 .
+\]
+\end{theorem}
+
+\begin{theorem}[Separated unit defects]\label{thm:spacing}
+A positive integer cycle admitting a floor-normalized profile of height
+at most one with cyclic distance at least seven in both directions
+between each pair of distinct defects is \(\{1,2\}\).
+\end{theorem}
+
+The separation hypothesis includes profiles with zero or one defect.
+Neither cycle theorem requires an external lower bound for the minimum
+of a nontrivial cycle. The minimum of the full shortcut orbit is \(x_-\),
+since even states decrease. Its maximum is \((3x_++1)/2\), since the
+greatest successor of an odd state exceeds \(x_+\) and every even run
+decreases. Thus Theorem~\ref{thm:amp} also gives a full-orbit amplitude
+\((3\amp+1/x_-)/2>729/200\).
+
+Witteveen proved \(\amp>2\) at every period using a period floor deduced
+from general convergence verification. He also proved \(\amp>12/5\)
+at all sufficiently long odd periods and bounded the entropy of the
+associated strip language \cite[Theorems 1.1 and 1.2, \S5]{witteveen}.
+The exponent \(5.117\) used in his asymptotic comparison follows from
+Wu and Wang's large-height bound for \(1,\log2,\log3\) by setting the
+constant coefficient to zero and dividing by the rational denominator
+times \(\log2\) \cite[Theorem 1]{wuwang}.
+His repeated-factor argument compares the endpoints of equal exponent
+blocks modulo a power of three. Here equal forward parity prefixes
+constrain their \emph{starting} states modulo a power of two.
+The earlier floor-free bound \(2^{1+1173/10000}>2.1694\) used this
+forward count with an explicit Rhin-type estimate \cite{earlier,rhin}.
+Its arithmetic input was \(2^K/(2^K-3^R)\le2^{952}R^{12}\) for
+\(R\ge2^{15}\) and \(2^K>3^R\), a project refinement of Rhin's
+construction. Theorem~\ref{thm:amp} subsumes that bound. Both cycle theorems here
+use the same all-height estimate, derived in Appendix~\ref{sec:sal}.
+
+The distinction between a symbolic word and a cycle is visible in
+\eqref{eq:lift}. In an irrational strip, once the column of minimum
+discrepancy is given, every permitted lift can be chosen independently.
+For a cycle we know only that these choices cover its prefixes. A
+narrow amplitude restricts their phases, while separation restricts
+their positions among double steps. In each case the contradiction
+comes when fewer than \(R\) prefixes can distinguish \(R\) states.
+
+\section{Counting the words of a strip}\label{sec:strip}
+
+Let \(S_0=0\) and let \(S_j\) be the partial sums of a word. The block
+condition says exactly that \(e_j=ja-S_j\), for \(0\le j\le m\), has
+oscillation less than \(B\). No two of these discrepancies are equal,
+since \(a\) is irrational. The minimum thus determines a unique column.
+
+\begin{proof}[Proof of Theorem~\ref{thm:entropy}]
+For each possible minimum \(i\), put
+\[
+ k_i=\#\{0\le j\le m:\ j\ne i,\ \{(j-i)a\}<B-1\}.
+\]
+In fact the following finite formula holds:
+\begin{equation}\label{eq:exact}
+                  |Z_m(a,B)|=\sum_{i=0}^m 2^{k_i}.
+\end{equation}
+Indeed the relative discrepancies \(y_j=e_j-e_i\) lie in \([0,B)\)
+and \(y_i=0\). In column \(j\ne i\) the least allowed lift is
+\(r_j=\{(j-i)a\}>0\). A second lift \(1+r_j\) is available precisely
+when \(r_j<B-1\), and \(B\le2\) excludes a third. Conversely, any
+choice of these lifts gives \(S_j=ja+y_0-y_j\). This is integral,
+has \(S_0=0\), and its increments are strictly positive:
+\(S_j-S_{j-1}=a+y_{j-1}-y_j>a-B\ge0\).
+All block discrepancies have absolute value less than \(B\).
+The construction recovers the unique minimizing column and all lifts
+from the word, proving \eqref{eq:exact}, including the endpoint \(B=a\).
+
+Uniformly in \(0\le i\le m\), \(k_i=(B-1)m+o(m)\).
+Indeed the \(m+1\) successive multiples of an irrational are
+equidistributed modulo one. Counts in translated intervals are
+uniform to \(o(m)\) by bracketing their endpoints on a fixed grid
+and then refining the grid. Omitting the anchor costs at most one
+visit. In \eqref{eq:exact} the number of summands contributes at
+most \(\log(m+1)\) to the logarithm, proving the limit.
+\end{proof}
+
+At \(B=1\), formula~\eqref{eq:exact} gives exactly \(m+1\) words.
+At \(a=\log_2 3,\ B=\log_2 A\), division by \(\log 3\) gives
+Witteveen's base-three entropy \(\rho(A)=\log_3(A/2)\) throughout
+\(2\le A\le3\), including \(\rho(12/5)=\log_3(6/5)\). The count
+concerns all positive exponent words satisfying the block inequalities.
+Counting the columns with two lifts was already used as an upper
+bound for a different trajectory language \cite{highwindows}. The
+unique minimum and positivity of every reconstructed increment give
+equality here. For actual integer cycles we next quantify how the additive \(+1\)
+changes the allowed strip.
+
+\section{From a cycle to its forward prefixes}\label{sec:cycle}
+
+Put \(\beta=\log_2 3,\ \Delta=K-R\beta,\ D=2^K-3^R\) and
+\(g_i=P(i+1)-P(i)\). Multiplying \(2^{g_i}x_{i+1}=3x_i+1\) around
+the cycle and iterating the same relation affinely give
+\begin{align}
+ h_i&=\log_2(1+1/(3x_i)),&\Delta&=\sum_{i=0}^{R-1} h_i,\label{eq:product}\\
+ D x_a&=\sum_{j=0}^{R-1}3^{R-1-j}2^{P(a+j)-P(a)}.&&\label{eq:numerator}
+\end{align}
+The latter is the usual cycle numerator \cite{bohm}. In particular,
+\(\Delta,D>0\), and \(\beta<\alpha\le2\); equality at two forces
+all odd states to be one. The normalization \eqref{eq:lift} used only
+the periodicity of the discrepancy and works for any \(\gcd(K,R)\).
+
+\begin{lemma}[Oscillation and size]\label{lem:wobble}
+Let \(\Phi=\max e_i-\min e_i\). Then
+\(\lvert\log_2\amp-\Phi\rvert<\Delta\). In a normalized profile
+\(\max d_i=\floor{\Phi}\) and \(x_a<2^{1+d_a}R2^K/(3D)\).
+\end{lemma}
+\begin{proof}
+Sum the logarithmic gap relation over the forward arc from \(a\) to
+\(a+t\), choosing \(0\le t<R\). It gives the exact identity
+\[
+ \log_2(x_{a+t}/x_a)-(e_{a+t}-e_a)
+     =\sum_{j=0}^{t-1}h_{a+j}-t\Delta/R .
+\]
+Both terms on the right lie in \([0,\Delta)\).
+Maximizing over ordered pairs proves the oscillation bound, and
+the height formula follows from \(\min e_i=0\). For the size,
+\(P(a+j)-P(a)=\floor{\{a\alpha\}+j\alpha}+d_a-d_{a+j}
+< j\alpha+1+d_a\). In \eqref{eq:numerator} use
+\(3^{R-j}\le 2^{(R-j)\alpha}\) to bound each summand.
+\end{proof}
+
+\begin{lemma}[Packing]\label{lem:packing}
+If \(R\ge3\) and \(\amp\le A\), then
+\[
+ \Delta<\frac{(A-1)R}{9(R-2)\log 2},\qquad
+ x_+-x_-<\frac{(A-1)R}{3\Delta\log 2}.
+\]
+\end{lemma}
+\begin{proof}
+The gap equation excludes odd states divisible by three. Each of
+the two remaining residue classes modulo six contributes at most
+\(L/6+1\) states to an interval of span \(L\). Hence
+\(3(R-2)\le x_+-x_-\le(A-1)x_-\) \cite[Lemma 2.1]{witteveen}.
+Equation~\eqref{eq:product} gives \(\Delta\log 2<R/(3x_-)\).
+\end{proof}
+
+\begin{lemma}[Forward prefix count]\label{lem:phase}
+Suppose the normalized profile has height at most one. Choose an integer \(n\ge1\)
+with \(x_+-x_-<2^n\) and put
+\[
+ J=\ceil{(n+1)/\alpha},\qquad
+ v(t)=(\floor{t+j\alpha})_{1\le j<J}.
+\]
+Then \(R\le J2^J\). If every unit defect has \(\{i\alpha\}<s\) for
+\(0<s<1\), set
+\[
+ E(t)=\{0\le j<J:\{t+j\alpha\}<s\},\qquad
+ N_\theta(m,s)=\max_t\#\{0\le j<m:\{t+j\theta\}<s\}.
+\]
+With the sum over distinct pairs realized at \(t=\{a\alpha\}\),
+\begin{equation}\label{eq:prefix}
+ R\le\sum_{(v,E)}2^{|E|}\ \le\ 2J\,2^{N_\alpha(J,s)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+A common binary word of \(n\) shortcut parities with \(r\) ones yields
+\(2^nT^n(x)=3^r x+c\), where \(c\) depends only on the word. Thus equal
+prefixes require equal starts modulo \(2^n\) \cite{terras,everett}.
+The \(R\) odd states must have distinct prefixes.
+
+The positions of ones in the prefix at \(x_a\) are the offsets
+\(\floor{t+j\alpha}+d_a-d_{a+j}<n\), with \(t=\{a\alpha\}\).
+The offset at \(J\) is at least \(\floor{J\alpha}-1\ge n\), and
+subsequent offsets increase. Thus \(v(t)\) and the \(J\) defect bits
+determine the prefix, even across the end of the period. The floors
+change at most \(J-1\) times inside \([0,1)\). Under the phase
+hypothesis only the bits in \(E(t)\) can be set. The lower endpoints
+\(\{-j\alpha\}\) are already floor breaks or zero. At most \(J\)
+additional breaks \(\{s-j\alpha\}\) enter. The half-open pieces
+include the value at their left endpoint, even at coincident breaks.
+\end{proof}
+
+\begin{lemma}[Moving the slope]\label{lem:grid}
+For \(0<\Delta\le d\), \(m\ge J\), and \(s>0\),
+\(N_\alpha(J,s)\le N_\beta(m,s+md/R)\).
+If \(p,q\) are integers with \(q\ge1,\ (p,q)=1,\ |\beta-p/q|<q^{-2}\) and \(0<s<1\), then
+\[
+ N_\beta(m,s)\le\ceil{m/q}\bigl(\ceil{sq}+1\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Changing the slope translates the \(j\)-th phase by \(-j\Delta/R\).
+All visited points of the new rotation therefore lie in a single
+translated interval of the enlarged length. Maximizing absorbs its
+origin (a length at least one permits all \(m\) sites).
+Within \(q\) consecutive phases the deviations from a translated
+\(q\)-grid span less than \(1/q\). An interval widened by that
+amount contains at most \(\ceil{sq}+1\) grid points. Split into
+blocks of \(q\), extending the final block.
+\end{proof}
+
+\subsection*{Two numerical inputs used in both exclusions}
+For integers \(R\ge1\) and \(K\) with \(2^K>3^R\), Appendix~\ref{sec:sal}
+establishes the explicit inequality
+\begin{equation}\label{eq:salinput}
+                  2^K/D\le 2^{55}R^{32/7}.
+\end{equation}
+One further factor \(R\) in a state or spread estimate gives the
+exponent \(\mu=39/7\) for the prefix length. Independently, for
+height at most one and \(R\le306\), Lemma~\ref{lem:wobble} bounds
+each odd state by \(4R2^K/(3D)\). At fixed \(R\) the ratio \(2^K/D\)
+decreases with \(K\). Taking \(K\) to be the bit length of \(3^R\)
+and maximizing the integer part over these 306 possibilities gives
+\(399327\), attained at \((R,K)=(306,485)\).
+
+For each integer \(s=2,\ldots,399327\) iterate \(T\) until a value
+\(y<s\) occurs. All reach such a positive \(y\) within \(10000\)
+steps \cite{spacingdata}. Induction on \(s\) now gives convergence
+to \(1\). The maximum \emph{total} time to \(1\) is 278 at \(230631\).
+This single finite calculation closes the small height-one cycles
+and supplies \(x_->399327\) for any surviving nontrivial cycle.
+
+For later use let \(p_j/q_j\) be the continued-fraction convergents
+of \(\beta\), numbered from its integer part. For \(q_j\le R<q_{j+1}\)
+with \(q_j>1\), best approximation of the second kind and the
+convergent error formula give
+\begin{equation}\label{eq:cf}
+ \Delta\ge\|R\beta\|\ge|q_j\beta-p_j|>1/(q_j+q_{j+1}),
+\end{equation}
+where \(\|\cdot\|\) is distance to the nearest integer. The last bound
+follows by writing the next complete quotient as its integer part
+plus a fraction strictly between zero and one.
+
+\section{The odd amplitude at all periods}\label{sec:arc}
+
+Suppose \(\amp\le A=243/100\). If \(R=1\), then \(\beta<K\le2\)
+gives \(K=2\) and \(x_0=1\). For \(R=2\) the only level is \(K=4\).
+The three possible values \(P(1)=1,2,3\) give numerators \(5,7,11\)
+in \eqref{eq:numerator}, with \(D=7\). The sole integer solution
+repeats \(x=1\), contradicting least odd period two.
+
+Let \(R\ge3\), write \(\eta=\log_2(A/2)\), and put
+\(\tau=281/1000,\ U=100/69\). The integer comparison
+\(243^{1000}<200^{1000}2^{281}\) gives \(\eta<\tau\).
+By packing and \(1/\log 2<U\),
+\[
+ 0<\Delta<(A-1)U/3,\qquad \tau+(A-1)U/3<1.
+\]
+In particular \(K=\ceil{R\beta}\). By Lemma~\ref{lem:wobble},
+\(\Phi<1+\eta+\Delta<2\). At a defect \(1+\{i\alpha\}\le\Phi\),
+hence its phase lies in \([0,\eta+\Delta)\). The small-state
+calculation in Section~\ref{sec:cycle} now deals with \(R\le306\).
+For the remaining periods put \(C=(A-1)U/3\). We have
+\begin{equation}\label{eq:head}
+ \Delta<\min\left(\frac{CR}{3(R-2)},\frac{RU}{3\cdot399327}\right),
+ \qquad x_+-x_-<CR/\Delta.
+\end{equation}
+The first entry in the minimum decreases with \(R\), while the second
+increases. This determines which endpoint to use on each finite range.
+
+\subsection*{Individual periods and grouped comparisons}
+For \(307\le R\le65536\), a dyadic enclosure
+\(\beta_-\le\beta\le\beta_+\) certifies a common ceiling \(K\) of
+both \(R\beta_\pm\). Let
+\(\delta_-=K-R\beta_+\), \(\delta_+=K-R\beta_-\).
+Comparing \(\delta_->0\) against the minimum of both bounds in \eqref{eq:head} eliminates \(62635\) values (the packing bound alone eliminates \(50210\)). For the other \(2595\) use
+\[
+ n=\ceil{\log_2(CR/\delta_-)},\qquad
+ S=\min\{R,\ceil{R(\tau+\delta_+)}\}.
+\]
+In residue coordinates \(h=Rt\), attainable phases are the multiples
+of \(\gcd(K,R)\) in \([0,R)\). Form the sorted breakpoints
+\(0,R\) and \(-jK,S-jK\bmod R\) for \(0\le j<J\). For each
+half-open piece take its first attainable residue \(h\), if one
+exists. Record the distinct pairs
+\[
+ \left(\big(\floor{(h+jK)/R}\big)_{1\le j<J},
+       \{0\le j<J:(h+jK)\bmod R<S\}\right).
+\]
+Each pair \((v,E)\) contributes \(2^{|E|}\). The sum is strictly below
+\(R\) at every one of these periods, contradicting \eqref{eq:prefix}.
+The ceiling defining \(S\) enlarges the set of allowed sites.
+
+For \(65537\le R<2^{60}\) intersect the period range with each
+\([q_j,q_{j+1})\), writing \(l,u\) for the least and greatest
+integers in the intersection. Equations~\eqref{eq:cf} and
+\eqref{eq:head} enclose \(\Delta\) between
+\[
+ (q_j+q_{j+1})^{-1}
+ \quad\text{and}\quad
+ \min\{Cl/[3(l-2)],uU/(3\cdot399327)\}.
+\]
+Split this interval at interior \(2^{-j}\) for \(2\le j<140\), keeping
+the two end pieces. For each \((d_-,d_+]\), group all \(R\in[l,u]\)
+by \(n=\ceil{\log_2(CR/d_-)}\). Starting at the least remaining
+integer \(r_0\), the group ends at
+\(\min(u,\floor{2^n d_-/C})\). Set
+\[
+ m=\floor{(n+1)/(15849/10000)}+1,\qquad
+ s=\tau+d_++m d_+/r_0.
+\]
+Here \(15849/10000<\beta\) assures \(J\le m\). By
+Lemma~\ref{lem:grid} it suffices to bound \(N_\beta(m,s)\).
+Sweep the arcs starting at \(-j\beta_+\) and ending at
+\(-j\beta_-+s\), modulo one, \(0\le j<m\).
+Round endpoints outwards on a dyadic grid. Split arcs crossing zero,
+using the half-open convention and adding all changes at a tied
+endpoint together. The maximum overlap \(N\) is an upper bound for
+every phase. All \(2654\) nonempty groups satisfy \(2m\,2^N<r_0\).
+Each comparison proves an inequality for \emph{every} period in
+its group whenever \(\Delta\in(d_-,d_+]\).
+
+\subsection*{Octaves between \(2^{60}\) and \(2^{2380}\)}
+The first 1386 partial quotients of \(\beta\) give
+\(q_{1385}>2^{2380}\) and all noninitial partial quotients at most
+\(3308\) \cite{replay}. Thus \(q_j+q_{j+1}\le3310R\) in this range.
+Write \(\ell=\floor{\log_2 R}\). For \(\ell\ge60\),
+\(\log_2\ell\le\ell/6\) (check \(60^6<2^{60}\) and
+\((61/60)^6<2\), then induct).
+
+If \(\Delta>1/64\), the spread is below \(2^6R\) by \eqref{eq:head}.
+Take \(n=\ell+7\), \(m=\floor{(n+1)/\beta}+1\).
+Since \(\beta>3/2\), \(m<(2\ell+19)/3<\ell\).
+The unrestricted count \(m2^m\) has binary logarithm less than
+\(5\ell/6+19/3<\ell\).
+
+If \(\Delta\le1/64\), \eqref{eq:cf} gives spread
+\(<3310 C R^2<2^{12}R^2\). With \(n=2\ell+14\) we have
+\(J\le m<(4\ell+33)/3<2\ell<R\). Transport to \(\beta\)
+gives a width at most \(\tau+1/32\). The power comparisons
+\(2^{2664}<3^{1681}<2^{2666}\) imply
+\(|\beta-65/41|<1/41^2\). Since \(41(\tau+1/32)<13\), the grid
+bound gives \(N\le14m/41+14\). Consequently
+\[
+ \log_2(2m2^N)<16+\ell/6+\frac{14}{41}\frac{4\ell+33}{3}<\ell .
+\]
+The last inequality holds at 60 and its left slope is less than one.
+Both cases contradict Lemma~\ref{lem:phase}.
+
+\subsection*{A rotation arc for the infinite tail}
+Put \(z=\log_2 R\ge2380\). If \(\Delta>2^{-32}\), the spread is
+less than \(2^{33}R\) by \eqref{eq:head}. On the octave
+\(\ell=\floor z\) choose \(n=\ell+34\). Then
+\(J<(2\ell+73)/3\le3\ell/4\). In particular
+\(\log_2(J2^J)<\ell/6+3\ell/4<\ell\).
+
+Suppose now \(0<\Delta\le2^{-32}\). The inequality
+\(1-e^{-v}<v\) at \(v=\Delta\log 2\) gives
+\(1/(\Delta\log2)<2^K/D\). By Lemma~\ref{lem:packing} and
+\eqref{eq:salinput}, the spread is strictly less than
+\[
+ X=(A-1)2^{55}R^\mu/3<2^{54}R^\mu,\qquad \mu=39/7 .
+\]
+Take \(n=\ceil{\log_2 X}\), \(b=1054/665<\beta\),
+\(m=\floor{(n+1)/b}+1\), and \(M(z)=(\mu z+56)/b+1\).
+Then \(J\le m\le M(z)<4z+40<2^z=R\) for \(z\ge2380\).
+The last inequality holds at 2380 and its right side grows faster.
+Lemma~\ref{lem:grid} therefore enlarges the support only to
+\(\eta+2^{-31}\). The reason to keep \(\eta\) here is the exact comparison
+\[
+ A<(1-2^{-31})\,2^{52}/3^{32}.
+\]
+It gives \(\eta+2^{-31}<\gamma=51-32\beta=\{-32\beta\}\),
+using \(-\log_2(1-u)>u\) for \(0<u<1\).
+
+For this particular width, the visit-count error telescopes.
+Let \(G(x)=\sum_{j=0}^{31}\{x+j\beta\}\). For all \(x\),
+\[
+ {\bf1}_{[1-\gamma,1)}(\{x\})-\gamma=\{x\}-\{x-32\beta\}.
+\]
+A sum over \(m\) successive rotations equals
+\(G(x+(m-32)\beta)-G(x-32\beta)\), also for \(m<32\).
+Thus any translate of the arc has at most \(m\gamma+\operatorname{osc}G\)
+visits. Between its 32 jumps \(G\) has slope 32. Sort its jump
+locations \(s_i=\{-j\beta\}\) as \(0=s_0<\cdots<s_{31}<1\).
+The value at \(s_i\) relative to \(G(0)\) is \(32s_i-i\);
+the left limit there is one greater, interpreting zero on the circle.
+The rational bracket
+\[
+    50508/31867<\beta<24727/15601
+\]
+is certified by raising 2 and 3 to integer powers. The resulting
+32 enclosures for \(s_i\) are disjoint. Comparing their endpoints
+bounds the oscillation by \(1444340740/497157067<3\).
+
+Put \(g=703/2500>\gamma\). A surviving cycle would require
+\[
+ z\le\log_2(2M(z))+gM(z)+3.
+\]
+At \(z=2380\), \(M=4428097/527\) and \((2M)^{10}<2^{141}\).
+The left side minus the right is at least \(168559/1317500>0\).
+For every larger \(z\) its derivative is bounded below by
+\[
+ 1-\frac{\mu}{b}\left(g+\frac{3}{2M(2380)}\right)
+ \;=\;\frac{25445144219}{2333607119000}>0 .
+\]
+This excludes the whole closed tail \(R\ge2^{2380}\) and finishes
+the proof of Theorem~\ref{thm:amp}. The three exact counts and the
+arc and endpoint comparisons are reproduced in \cite{replay}.
+
+\section{Seven steps between unit defects}\label{sec:x7}
+
+A defect lowers a staircase time by one. If the preceding column is
+undefected, this lowering would collapse a step of size one.
+The defect must therefore occur at the end of a step of size two.
+This observation lets us count the same parity prefixes on a shorter
+list of positions.
+
+For integers \(g\ge1\) and \(t\ge0\), let \(f_g(t)\) count subsets of \(t\) consecutive positions with gaps at least \(g\). Then \(f_g(t)=t+1\) for \(0\le t\le g\), and
+\(f_g(t)=f_g(t-1)+f_g(t-g)\) for \(t>g\), by conditioning on inclusion
+of the last position. This number increases in \(t\) and is
+nonincreasing in \(g\).
+
+\begin{lemma}[Counting only double steps]\label{lem:spacing}
+Suppose a height-one profile has integer cyclic separation \(G\ge2\) and
+\(R\ge G\). For \(1<\alpha<2\), and \(n,J\) as in Lemma~\ref{lem:phase},
+\[
+ R\le J\min\{f_G(J),f_{G'}(L)\},\qquad
+ G'=\floor{(G-1)(\alpha-1)}+1,\quad L=\floor{(J-1)(\alpha-1)}+2 .
+\]
+\end{lemma}
+\begin{proof}
+On lifting the profile periodically, two occurrences of one defect
+residue are at least \(R\) apart. Distinct defect residues have the
+prescribed separation. Thus \(f_G(J)\) bounds the possible supports
+for each of the \(J\) floor vectors. For a fixed vector, the double
+steps ending at positions \(1,\ldots,J-1\) are known. There are
+\(\floor{t+(J-1)(\alpha-1)}\) of them. Include position zero as a
+possible defect, since its preceding step is outside the vector.
+The resulting list has size at most \(L\). Between defects separated
+by \(G\) or more, the first \(G-1\) intervening positions contain
+at least \(\floor{(G-1)(\alpha-1)}\) double steps, by subtraction of
+floors. Thus the selected ranks have gaps at least \(G'\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spacing}]
+Section~\ref{sec:cycle} has already dealt with \(R\le306\), even if a
+single defect has periodic translates less than seven apart. Assume
+\(R\ge307\), \(G=7\), and a nontrivial cycle, so \(1<\alpha<2\).
+It suffices throughout to have \(x_a\le2^n\) at every odd state,
+as positivity then gives strict spread below \(2^n\).
+
+\emph{Levels with \(\Delta\ge1\).}
+Here \(2^K/D\le2\). On \(2^\ell\le R<2^{\ell+1}\),
+Lemma~\ref{lem:wobble} permits \(n=\ell+3\).
+Put \(b=1054/665<\beta\) and \(m=\floor{(\ell+4)/b}+1\).
+For all \(\ell\ge6\), \(m f_7(m)<2^\ell\).
+Indeed \(f_7(7),\ldots,f_7(13)=8,10,13,17,22,28,35\) verify
+\(f_7(t)\ge3 f_7(t-6)\) for \(7\le t\le13\), and the recursion
+propagates this inequality to every \(t\ge7\). Hence \(f_7(t+1)\le(4/3)f_7(t)\) for every integer \(t\ge7\). At \(\ell=6\) the budget is
+\(7f_7(7)=56<64\); one octave raises \(m\) by at most one and its
+budget by a factor at most \((8/7)(4/3)<2\).
+Lemma~\ref{lem:spacing} contradicts this bound for every such level.
+
+\emph{The unique level with \(0<\Delta<1\).}
+Here \(K=\ceil{R\beta}\). For \(307\le R\le65536\), compute \(D\)
+exactly using the bit length of \(3^R\) for \(K\). Take the least
+\(n\) with \(3\cdot2^nD\ge4R2^K\); the count in Lemma~\ref{lem:spacing}
+at the actual rational slope is strictly less than \(R\) in every case
+\cite{spacingdata}.
+
+For the larger periods take rational bounds \(b<\beta<u\) with
+\(6(b-1)\ge3\). For \(J\le m<R\), the near-level relation
+\((J-1)(\alpha-\beta)<1\) bounds the count in the lemma by
+\begin{equation}\label{eq:x7budget}
+     m\min\{f_7(m), f_4(\floor{(m-1)(u-1)}+3)\}.
+\end{equation}
+For \(65537\le R<q_{11764}\) let
+\(B_j=1+(q_j+q_{j+1})U_*\) on a convergent piece, where \(U_*>1/\log2\)
+is the outward bound specified in Appendix~\ref{sec:replay}.
+By \eqref{eq:cf} and \(e^w-1>w\) for \(w>0\),
+\(2^K/D=1+1/(e^{\Delta\log 2}-1)<B_j\). Use the least \(n\) with
+\(2^n\ge4RB_j/3\). Its integer group, intersected with the piece, is
+\[
+ \floor{3\cdot2^{n-1}/(4B_j)}+1\le R\le\floor{3\cdot2^n/(4B_j)} .
+\]
+With \(m=\floor{(n+1)/b}+1\) the exact comparisons verify
+\(m<R_{\min}\) and \eqref{eq:x7budget} strictly below \(R_{\min}\)
+for 31797 nonempty groups on 11754 consecutive pieces \cite{spacingdata}.
+Here \(b,u\) are the high-precision bounds of Appendix~\ref{sec:replay}.
+
+\emph{The remaining near levels.}
+For \(R\ge q_{11764}\) use the least \(n\) satisfying
+\((3\cdot2^n)^7\ge 2^{57\cdot7}R^{39}\). Equation~\eqref{eq:salinput}
+and Lemma~\ref{lem:wobble} give \(x_a\le2^n\). Minimality gives
+\(R^\mu>3\cdot2^{n-58}\), with \(\mu=39/7\). At \(q_{11764}\) the
+two adjacent power comparisons give \(n_0=111979\).
+
+Take \(\lambda=691/500\). The inequalities
+\(\lambda^4\ge\lambda^3+1,\ \lambda^{32}\le2^{15}\), and
+\(t+1\le2\lambda^t\) for \(0\le t\le4\) show by induction that
+\(f_4(t)\le2\cdot2^{15t/32}\).
+Use \(b=1054/665,\ u=317/200\) and put
+\[
+ M=(n+1)/b+1,\quad V=(M-1)(u-1)+3,\quad H(n)=2M2^{15V/32}.
+\]
+For \(\psi(n)=n-57-\mu\log_2 H(n)\), the exact comparisons give
+\begin{align*}
+ \psi(n_0)&> n_0-57-\mu(18+15V(n_0)/32)>3800,\\
+ \psi'(n)&\ge 1-\mu\,\frac{15(u-1)}{32b}
+                  -\frac{3\mu}{2bM(n_0)}>3/100\qquad(n\ge n_0).
+\end{align*}
+Here \(M(n_0)=37233877/527<2^{17}\) and \(1/\log2<3/2\).
+Thus \(H(n)^\mu<2^{n-57}<3\cdot2^{n-58}<R^\mu\).
+In particular \(m=\floor{(n+1)/b}+1\le M<R\), as required before
+using \eqref{eq:x7budget}. That count is at most \(H(n)<R\), the
+final contradiction.
+\end{proof}
+
+\section{Global Cycle-Period Packing and Bounded-Amplitude Weighting}\label{sec:packing}
+
+The main theorems above constrain individual nontrivial positive cycles. A complementary global restriction limits how densely distinct primitive odd periods can be realized simultaneously across \emph{all} nontrivial positive cycles, with a strictly stronger weighted bill in the bounded-amplitude lane.
+
+Put $\beta = \log_2 3$ and $\rho = H_2(1/\beta) = 0.9499555\ldots \in (0,1)$. Two positive integers lie in the same \emph{synchronized-clock class} if their forward shortcut orbits coalesce at the same shortcut time and odd-step count. Stopping at the first contracting prefix and tapering the survival barrier back to constant depth bounds the number of synchronized-clock classes with least representative $\le X$ by $O(X^\rho / (1 + \log X)^{3/2})$. Because the shortcut map permutes the set of all positive periodic vertices, distinct periodic vertices belong to distinct synchronized-clock classes, yielding the single pooled critical sum
+\begin{equation}\label{eq:pooled-periodic}
+  \sum_{\text{all periodic odd } x} x^{-\rho} < \infty.
+\end{equation}
+(For comparison, on any \emph{single} signed orbit of the integer shortcut map $(3a+Q)/2$ with fixed positive odd $Q$, first-passage stopping yields $O_Q(X^\rho/(1+\log_2 X)^{3/4})$ distinct values in every interval of length $X$, uniformly in root and interval origin; the pooled bound~\eqref{eq:pooled-periodic} is what pays across all cycles simultaneously.)
+
+\begin{proposition}[Critical cycle-period packing]\label{prop:period-packing}
+Let $\mathcal{P}$ be the set of primitive odd periods $r \ge 1$ realized by nontrivial positive Collatz cycles (counted without multiplicity of cycles sharing the same odd period), and set $b_r = \lceil r\beta \rceil - r\beta \in (0,1)$.
+\begin{enumerate}
+  \item Summing over all primitive positive cycles $C$ (with total halving count $s_C$, odd count $r_C$, and positive defect $\delta_C = s_C - r_C\beta$),
+  \[
+    \sum_{C} \delta_C^\rho \le (3\ln 2)^{-\rho} \sum_{\text{periodic odd } x} x^{-\rho} < \infty,
+    \qquad\text{and in particular}\qquad
+    \sum_{r \in \mathcal{P}} b_r^\rho < \infty.
+  \]
+  \item Along the sequence of continued-fraction convergent denominators $q$ of $\beta = \log_2 3$, uniformly in the block origin $a \ge 1$,
+  \[
+    \sup_{a \ge 1}\,\#\bigl(\mathcal{P} \cap [a, a+q)\bigr) = o\bigl(q^{\rho/(1+\rho)}\bigr)
+    \qquad (q \to \infty).
+  \]
+  \item \emph{(Bounded-amplitude sharpening.)} Restricting to primitive cycles $C$ whose largest odd state is at most $W$ times its smallest odd state ($W \ge 1$ fixed), one has the weighted series
+  \[
+    \sum_{\substack{C \\ \operatorname{amp}(C) \le W}} r_C^{1-\rho}\,\delta_C^\rho < \infty,
+  \]
+  and along convergent denominators $q$ with $a \ge q$, $\#(\mathcal{P}_W \cap [a, a+q)) = O(1) + o(q^{\rho/(1+\rho)} a^{(\rho-1)/(1+\rho)})$ uniformly.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Multiplying $2^{k_x} y_x = 3x + 1$ around a primitive cycle $C$ gives $\delta_C = \sum_{x \in C_{\mathrm{odd}}} \log_2(1 + 1/(3x)) \le (3\ln 2)^{-1} \sum_{x \in C_{\mathrm{odd}}} x^{-1}$. Since $0 < \rho < 1$, subadditivity of $u \mapsto u^\rho$ gives $\delta_C^\rho \le (3\ln 2)^{-\rho} \sum_{x \in C_{\mathrm{odd}}} x^{-\rho}$. Summing over all primitive cycles $C$ and applying~\eqref{eq:pooled-periodic} yields $\sum_C \delta_C^\rho < \infty$; since $s_C \ge \lceil r_C\beta \rceil$ gives $\delta_C \ge b_{r_C}$, the series $\sum_{r \in \mathcal{P}} b_r^\rho$ converges as well.
+
+(2) For a reduced convergent $p/q$ with $|\beta - p/q| < q^{-2}$, anchoring the phases $\{r\beta\}$ on any block $[a, a+q)$ at $a$ places each phase within $1/q$ of a distinct point of a rotated $q$-grid of spacing $1/q$; thus at most $qt + 4$ indices in $[a, a+q)$ satisfy $0 < b_r \le t$ for any $0 < t \le 1$. Given $\varepsilon > 0$, delete finitely many elements of $\mathcal{P}$ so the remaining tail has $\sum b_r^\rho \le \varepsilon$. Then at most $\varepsilon t^{-\rho}$ undeleted elements in $[a, a+q)$ have $b_r > t$. Choosing $t = (\varepsilon/q)^{1/(1+\rho)}$ yields at most $2\varepsilon^{1/(1+\rho)} q^{\rho/(1+\rho)} + 4$ undeleted elements uniformly in $a$. Dividing by $q^{\rho/(1+\rho)}$ and letting $q \to \infty$ and then $\varepsilon \downarrow 0$ proves~(2).
+
+(3) If $M$ is the smallest odd state of $C$ and every odd state lies in $[M, WM]$, then $\delta_C \le r_C/(3M\ln 2)$ whereas $\sum_{x \in C_{\mathrm{odd}}} x^{-\rho} \ge r_C (WM)^{-\rho}$. Hence $r_C^{1-\rho}\delta_C^\rho \le (W/(3\ln 2))^\rho \sum_{x \in C_{\mathrm{odd}}} x^{-\rho}$, and summing over all width-$W$ cycles via~\eqref{eq:pooled-periodic} gives the weighted convergence. Applying the same grid optimization on $[a, a+q)$ ($a \ge q$) using $\sum_{r \in \mathcal{P}_W \cap [a,a+q)} b_r^\rho \le \varepsilon(a)\,a^{\rho-1}$ ($\varepsilon(a) \to 0$) yields the stated bound.
+\end{proof}
+
+\appendix
+\section{An explicit estimate from Salikhov's integral}\label{sec:sal}
+
+Salikhov's theorem \cite[p.~955, (1)]{salikhov} bounds a three-term
+linear form beyond a sufficiently large coefficient height. His
+integral (3) is given for even \(n\). We use its rational function at
+every positive integer \(n\), verify the denominator calculation for
+that domain, and establish independence in every window of three
+successive indices. This gives the constant and the full range of
+\eqref{eq:salinput}.
+
+For integer \(n\ge1\), let
+\[
+ \begin{gathered}
+ u=x(70-x),\quad P=(x-28)(x-30)(x-35)^2(x-40)(x-42),\\
+ F=P/u^2,\qquad r_n(x)=P^n/u^{2n+1}.
+ \end{gathered}
+\]
+Define \(I_{1n},I_{2n}\) by integrating \(r_n\) from 35 to 40 and 42,
+respectively, and set \(\theta_1=\log(4/3)\),
+\(\theta_2=\log(3/2)\). By symmetry and partial fractions,
+\[
+ r_n=B_n(x)+\sum_{j=1}^{2n+1}a_j
+                   \{x^{-j}+(70-x)^{-j}\},
+ \qquad I_{in}=a_1\theta_i-p_{in}.
+\]
+The polynomial part \(B_n\) is integral, since the denominator
+has unit leading coefficient, and has degree at most \(2n-2\).
+
+\subsection*{Integral rows and geometric estimates}
+
+Set
+\[
+ C_n=35\cdot2^{n+1}\operatorname{lcm}(1,\ldots,2n).
+\]
+The rows \((Q_n,P_{1n},P_{2n})=C_n(a_1,p_{1n},p_{2n})\) are
+integral. Here is the denominator calculation. The coefficient
+\(a_j\) is the coefficient of \(x^{2n+1-j}\) in
+\(P^n(70-x)^{-2n-1}\). In a Leibniz term with indices
+\(k_1,\ldots,k_6\) summing to \(2n+1-j\), the five numerator
+factors have constants \(28,30,40,42,35\), and respective
+powers \(n,n,n,n,2n\). The denominator factor has constant 70
+and exponent \(2n+1+k_6\). The valuations at \(7,5,3,2\)
+are at least \(j-2,j-2,j-1,3j-n-4\), respectively: before
+using the sum of the indices they are
+\[
+\begin{gathered}
+ 2n-1-(k_1+k_4+k_5+k_6),\qquad 2n-1-(k_2+k_3+k_5+k_6),\\
+ 2n-(k_2+k_4),\qquad 5n-1-(2k_1+k_2+3k_3+k_4+k_6).
+\end{gathered}
+\]
+The only denominator primes are \(2,5,7\), so for some \(A_j\in\mathbb Z\)
+\[
+ a_j=7^{j-2}5^{j-2}3^{j-1}2^{3j-n-4}A_j .
+\]
+In particular \(C_na_1\) is integral. For \(h=j-1\ge1\), integrating
+the two poles from \(35\) to \(w\) gives
+\(a_j((70-w)^{-h}-w^{-h})/h\). Multiplication by \(35\cdot2^{n+1}h\)
+gives respectively
+\[
+  A_j7^h(2^{2h}-3^h)\quad(w=40),\qquad
+  A_j5^h2^h(3^h-2^h)\quad(w=42).
+\]
+The least common multiple clears \(h\le2n\) and the polynomial
+integration denominators, which are at most \(2n-1\).
+
+On \([35,42]\), put \(s=(x-35)^2\). Then
+\(u=1225-s\), \(P=s(s-25)(s-49)\), and
+\[
+ |F|<3975/10^6=\eta .
+\]
+For a direct certificate, on \(0\le s\le25\) expand
+\(3975u^2-10^6P\) at \(v=s-53/5\). It is at least
+\(824256-2934480v+27803975v^2\) since \(v\le72/5\).
+On \(25\le s\le49\), expand \(3975u^2+10^6P\) at
+\(w=s-37\). It is at least
+\(282092400-153444600w+25003975w^2\) since \(w\ge-12\).
+Both quadratics have positive leading coefficient and
+negative discriminant. Since \(u\ge1176\), it follows that
+\(|I_{in}|\le\eta^n/168\).
+
+The residue at zero satisfies \(|a_1|\le9506^n/70\).
+Indeed \(P=(1176-u)(1200-u)(1225-u)\).
+In the expansion \(P^n=\sum_m g_m u^m\), the absolute
+coefficients have generating polynomial
+\([(1176+z)(1200+z)(1225+z)]^n\). For \(k=2n-m\ge0\)
+the contribution to the residue of \(u^{-k-1}\) is
+\(\binom{2k}{k}/70^{2k+1}\), bounded by \(1/(70\cdot1225^k)\);
+the terms \(m>2n\) have no residue. Summing the resulting
+majorants gives the base
+\(2401\cdot2425\cdot2450/1225^2=9506\).
+Hanson's inequality \cite[Theorem 1]{hanson},
+\(\operatorname{lcm}(1,\ldots,N)\le3^N\),
+gives \(C_n\le70\cdot18^n\). We obtain
+\begin{equation}\label{eq:rows}
+ \begin{gathered}
+ |Q_n|\le\lambda^n,\qquad |Q_n\theta_i-P_{in}|\le E\rho^n,\\
+ (\lambda,E,\rho)=(171108,5/12,1431/20000).
+ \end{gathered}
+\end{equation}
+
+\subsection*{Independence in each window of three rows}
+
+Define \(c_j=c_j(n)\) by the following coefficients of powers of \(n\).
+\[
+\begin{array}{c|rrrr}
+\text{degree} & c_0 & c_1 & c_2 & c_3\\
+5 & 1176 & 7056 & -76222440 & 9408\\
+4 & 9310 & 59388 & -679650090 & 88592\\
+3 & 27569 & 168746 & -2318238187 & 317376\\
+2 & 37814 & 146447 & -3743005469 & 534268\\
+1 & 23653 & -100675 & -2806058754 & 414036\\
+0 & 5274 & -161586 & -749465280 & 113040
+\end{array}
+\]
+For \(V\) of degree at most 17, the polynomial equation is
+\begin{align*}
+ T_n(V)&=P u V'+nP'u V-(2n+6)Pu'V,\\
+ T_n(V)&=P(c_3P^3+c_2P^2u^2+c_1Pu^4+c_0u^6).
+\end{align*}
+It is a system with 25 coefficients and 18 unknowns. The map
+on the left is injective for every real \(n>0\): if \(V\ne0\)
+vanishes to order \(m\ge0\) at the simple root \(x=28\) of
+\(P\), the coefficient of order \(m\) in \(T_n(V)\) is its
+leading local coefficient times \((m+n)P'(28)u(28)\ne0\).
+The matrix entries are affine in \(n\) and the right side
+has entries of degree at most five in \(n\). Each augmented
+\(19\)-minor consequently has degree at most 23. The exact
+witnesses in \cite{spacingdata} solve the system at the 24
+distinct indices \(n=1,\ldots,24\). These minors are therefore
+identically zero, so full rank gives a solution for every
+positive integer \(n\).
+
+Differentiation now gives
+\[
+ \sum_{j=0}^3c_j(n)r_{n+j}(x)
+   =\frac{d}{dx}\left(\frac{V_n(x)P(x)^n}{u(x)^{2n+6}}\right).
+\]
+The right side integrates to zero at both endpoint pairs, since
+\(P\) vanishes at 35, 40 and 42. It also has zero residue at
+zero. Hence the rational row \(z_n=(a_1,p_{1n},p_{2n})\)
+satisfies the same recurrence. The first three rows are
+\[
+\begin{pmatrix}
+ 2269/70&373/40&92/7\\
+ 13096801/70&25835759/480&6372355/84\\
+ 86832961741/70&1712933923939/4800&105623208659/210
+\end{pmatrix}.
+\]
+Write \(W_n=\det(z_n,z_{n+1},z_{n+2})\). Direct calculation gives
+\(W_1=879/3136000\). Multilinearity gives
+\[
+ c_3(n)W_{n+1}=-c_0(n)W_n.
+\]
+Both endpoint polynomials are positive for \(n\ge1\), so every
+\(W_n\) is nonzero. Multiplication by the positive row scales \(C_n\)
+proves independence for the integer rows of \eqref{eq:rows}.
+
+\subsection*{Transfer to the cycle linear form}
+
+Let \(R,K\) be integers with \(1\le R\le K\le2R\) and put
+\[
+ \Lambda=K\log2-R\log3
+        =(K-R)\theta_1+(K-2R)\theta_2 .
+\]
+The sum of the absolute coefficients in the last expression is
+exactly \(R\). Let \(n\) be the least positive integer with
+\(ER\rho^n\le1/2\). The three integer combinations
+\((K-R)P_{1m}+(K-2R)P_{2m}\), \(m=n,n+1,n+2\),
+cannot all vanish: the vector \((0,K-R,K-2R)\) is nonzero for \(R\ge1\), and the three rows span \(\mathbb Q^3\). By \eqref{eq:rows},
+one therefore has \(|Q_m\Lambda|\ge1/2\), and
+\(|\Lambda|\ge1/(2\lambda^{n+2})\). The integer comparison
+\(171108^7\cdot1431^{32}\le20000^{32}\) gives
+\(\lambda^7\rho^{32}\le1\). If \(n>1\), minimality gives
+\((5R/6)\rho^{n-1}>1\), so
+\(\lambda^{7(n-1)}\le R^{32}\); this last inequality also
+holds for \(n=1\). Consequently
+\[
+ |\Lambda|\ge\frac{1}{2\lambda^3 R^{32/7}} .
+\]
+
+Finally, if \(2^K\ge2\cdot3^R\) then \(2^K/D\le2\).
+In the remaining range \(3^R<2^K<2\cdot3^R\), one necessarily
+has \(R\le K\le2R\) and \(0<\Lambda<\log2\). Therefore
+\[
+ \frac{2^K}{D}=\frac{e^\Lambda}{e^\Lambda-1}
+       <\frac2\Lambda\le4\lambda^3 R^{32/7}
+       \le 2^{55}R^{32/7}.
+\]
+The last comparison is the integer inequality
+\(4\cdot171108^3\le2^{55}\). This proves \eqref{eq:salinput}.
+
+\section{Finite arithmetic and reproducibility}\label{sec:replay}
+
+Table~\ref{tab:audit} gives the boundary between numerical comparisons
+and their mathematical use. For example, the 2654 successes are indexed
+by a continued-fraction piece, a range for \(\Delta\), and a group of
+integers \(R\). Groups in different \(\Delta\)-ranges may contain the
+same integer \(R\). Their coverage follows from the half-open partitions
+in Section~\ref{sec:arc}. No trajectory enumeration is used for those
+comparisons.
+
+\begin{table}[htb]
+\caption{Numerical premises and their use in the proof}\label{tab:audit}
+\centering\footnotesize
+\begin{tabular}{@{}p{.24\linewidth}p{.37\linewidth}p{.32\linewidth}@{}}
+\toprule
+Range or object & Exact integer or rational check & Written deduction\\
+\midrule
+\(R\le306\), height \(\le1\) & Maximum \(399327\), first descent for starts \(2\) to \(399327\) & Size decreases with \(K\); induction on the start\\
+\(307\le R\le65536\), amplitude & \(62635\) bound failures and \(2595\) strict sums & Packing, phase localization, prefix injection\\
+\(65537\le R<2^{60}\), amplitude & \(2654\) strict group inequalities & CF lower bound and transported arc coverage\\
+\(2^{60}\le R<2^{2380}\) & \(1386\) CF terms, 41-grid and base constants & Octave estimates uniform in \(\ell\)\\
+\(R\ge2^{2380}\) & \(32\) ordered jumps and rational margins at \(2380\) & Telescoping and positivity of the derivative on the tail\\
+Spacing seven, \(R\ge307\) & Near levels through \(65536\), then \(31797\) groups; first tail group \(n_0\) & Double-step count, far-level induction, near-tail derivative\\
+Linear form & \(24\) rational systems, three initial rows and coefficient bounds & Polynomial identity in \(n\), propagation of independence and transfer to \(\Lambda\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Outward rounding.}
+For the amplitude computation enclose \(\log 2,\log 3\) using,
+respectively, \(v=1/3,1/2\) in
+\(2\sum_{j\ge0}v^{2j+1}/(2j+1)\). At scale \(2^{5120}\) sum
+the floors of 2564 terms. Each rounding costs less than one unit;
+the geometric remainder costs less than one more. Divide the
+endpoints outwards and take the common continued-fraction prefix.
+For phase sweeps one may widen the slope endpoints to multiples
+of \(2^{-160}\). For spacing use \(\beta=1+\log(3/2)/\log2\) and
+\(v=1/5,1/3\) respectively. At scale \(2^{40200}\) stop at the
+first term whose floor is zero; the omitted scaled sum is less
+than two. The first 11765 partial quotients agree at both endpoints.
+Use \(U_*\) equal to the reciprocal of the lower \(\log2\) bound
+rounded up to a multiple of \(10^{-30}\). Sixty decimal places
+with outward rounding suffice for \(b,u\) in the grouped counts.
+All ceiling logarithms of positive rationals are evaluated by
+comparisons with integer powers of two.
+
+\paragraph{Replay.}
+The source of this preprint contains four executable Python listings
+after the typeset document. The accompanying README gives the command
+for each. The first two reproduce the amplitude comparisons in
+\cite{replay}. The third independently computes the small-state bound,
+the spacing groups and their tail constants. The fourth reconstructs
+the polynomial and determinant certificates of Appendix~\ref{sec:sal}
+by exact rational elimination. These are finite computations. The
+entropy formula, continued-fraction reductions and analytic
+extensions to all periods are written proofs. A separate Lean 4 audit
+covers two half-open arc discrepancy identities and four statements
+on the lifted shortcut map and local crossings \cite{replay}; its
+scope does not extend to the global cycle theorems.
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{bohm}
+C.~B\"ohm and G.~Sontacchi, \href{https://www.bdim.eu/item?id=RLINA_1978_8_64_3_260_0}{On the existence of cycles of given length in
+integer sequences like \(x_{n+1}=x_n/2\) if \(x_n\) even, and \(x_{n+1}=3x_n+1\) otherwise}, \emph{Atti Accad. Naz. Lincei Rend. Cl. Sci. Fis. Mat.
+Natur.} (8) \textbf{64} (1978), 260--264.
+\bibitem{everett}
+C.~J. Everett, Iteration of the number-theoretic function
+\(f(2n)=n,\ f(2n+1)=3n+2\), \emph{Adv. Math.} \textbf{25} (1977), 42--45.
+\bibitem{hanson}
+D.~Hanson, On the product of the primes, \emph{Canad. Math. Bull.}
+\textbf{15} (1972), 33--37.
+\href{https://doi.org/10.4153/CMB-1972-007-7}{doi:10.4153/CMB-1972-007-7}.
+\bibitem{earlier}
+D.~Leen, project archive, floor-normalized factor counts and the
+\(2^{1+1173/10000}\) amplitude bound, October 2026, finding
+\texttt{fd3e9b01}.
+\href{https://github.com/dleen/collatz-conjecture/tree/33a072da5ff87f5286db9edbdd2dbdf93f8ed5da/artifacts/x24-complete-1013/height-accept}{Written argument and arithmetic}.
+\bibitem{spacingdata}
+D.~Leen, project archive, separated unit defects and effective estimates
+from Salikhov's integral, October 2026, finding \texttt{761030a8}.
+\href{https://github.com/dleen/collatz-conjecture/tree/33a072da5ff87f5286db9edbdd2dbdf93f8ed5da/artifacts/x24-complete-1013}{Proofs and exact certificates}.
+\bibitem{replay}
+D.~Leen, project archive, odd amplitude \(243/100\) at every period,
+November 2026, finding \texttt{f00116a6}.
+\href{https://github.com/dleen/collatz-conjecture/tree/33a072da5ff87f5286db9edbdd2dbdf93f8ed5da/artifacts/halo-amplitude-splice}{Merged proof, replay and verification scope}.
+\bibitem{highwindows}
+D.~Leen, What one high finite window must contain, section on polynomial
+upper envelopes, project manuscript, 2026.
+\href{https://github.com/dleen/langlands/blob/c757d46/results/finite-high-windows.md}{Manuscript}.
+\bibitem{rhin}
+G.~Rhin, Approximants de Pad\'e et mesures effectives d'irrationalit\'e,
+in \emph{S\'eminaire de Th\'eorie des Nombres, Paris 1985--86},
+Progr. Math. \textbf{71}, Birkh\"auser, 1987, 155--164.
+\href{https://doi.org/10.1007/978-1-4757-4267-1_11}{doi:10.1007/978-1-4757-4267-1\_11}.
+\bibitem{salikhov}
+V.~Kh. Salikhov, On the irrationality measure of \(\ln 3\),
+\emph{Dokl. Math.} \textbf{76} (2007), 955--957.
+\href{https://doi.org/10.1134/S1064562407060361}{doi:10.1134/S1064562407060361}.
+\bibitem{terras}
+R.~Terras, \href{https://doi.org/10.4064/aa-30-3-241-252}{A stopping time problem on the positive integers},
+\emph{Acta Arith.} \textbf{30} (1976), 241--252.
+\bibitem{wuwang}
+Q.~Wu and L.~Wang, On the irrationality measure of \(\log3\),
+\emph{J. Number Theory} \textbf{142} (2014), 264--273.
+\href{https://doi.org/10.1016/j.jnt.2014.03.007}{doi:10.1016/j.jnt.2014.03.007}.
+\bibitem{witteveen}
+S.~Witteveen, Entropy barriers for bounded-amplitude Collatz cycles,
+preprint, July 2026.
+\href{https://doi.org/10.5281/zenodo.21613666}{doi:10.5281/zenodo.21613666}.
+\end{thebibliography}
+\end{document}
+
+% BEGIN PYTHON amplitude
+#!/usr/bin/env python3
+"""Exact finite prefix-count discriminator for odd amplitude at most 243/100.
+
+The only external mathematical input specific to the low range is the retained
+first-descent check through 399327. No general convergence floor is used.
+"""
+
+import argparse
+from collections import Counter
+from fractions import Fraction as F
+from hashlib import sha256
+from math import gcd
+
+
+AMP = F(243, 100)
+TAU = F(281, 1000)
+B = F(15849, 10000)
+U = F(100, 69)
+SMALL = 399327
+MID = 65537
+END = 1 << 60
+CF_DIGEST = "23229f477aca148695f0760f650a0bc52e4de534c4b140fa8f964eb3681b3a55"
+
+
+def log_bounds(d, bits):
+    """Enclose log((d+1)/(d-1)) using the series at z=1/d."""
+    scale = 1 << bits
+    n = bits // 2 + 4
+    power = d
+    lower = 0
+    for j in range(n):
+        lower += (2 * scale) // ((2 * j + 1) * power)
+        power *= d * d
+    if not 2 * scale * d * d < (2 * n + 1) * power * (d * d - 1):
+        raise RuntimeError("series tail is not less than one fixed-point unit")
+    return F(lower, scale), F(lower + n + 1, scale)
+
+
+def bounds():
+    ln2_lo, ln2_hi = log_bounds(3, 5120)
+    ln3_lo, ln3_hi = log_bounds(2, 5120)
+    lo, hi = ln3_lo / ln2_hi, ln3_hi / ln2_lo
+    if not (ln2_lo * U > 1 and lo > B and TAU + (AMP - 1) * U / 3 < 1):
+        raise RuntimeError("invalid packing constants")
+    if 243**1000 >= 200**1000 * 2**281:
+        raise RuntimeError("invalid amplitude logarithm bound")
+    return lo, hi
+
+
+def continued_fraction(lo, hi, terms):
+    old, q = 1, 0
+    partial_quotients, denominators = [], []
+    for _ in range(terms):
+        a, other = lo.__floor__(), hi.__floor__()
+        if a != other:
+            raise RuntimeError("ambiguous partial quotient")
+        old, q = q, old + a * q
+        partial_quotients.append(a)
+        denominators.append(q)
+        lo, hi = 1 / (hi - a), 1 / (lo - a)
+    return partial_quotients, denominators
+
+
+def outward_dyadic(lo, hi, bits):
+    scale = 1 << bits
+    return F((lo * scale).__floor__(), scale), F((hi * scale).__ceil__(), scale)
+
+
+def ceil_log2(x):
+    n = max(0, x.numerator.bit_length() - x.denominator.bit_length())
+    return n + ((x.denominator << n) < x.numerator)
+
+
+def dyadic_ceiling_groups(lo, hi, coefficient):
+    """Partition inclusive integer endpoints by ceil(log2(coefficient * R))."""
+    while lo <= hi:
+        n = ceil_log2(coefficient * lo)
+        end = min(hi, ((1 << n) / coefficient).__floor__())
+        if end < lo:
+            raise RuntimeError("nonprogressing group")
+        yield lo, end, n
+        lo = end + 1
+
+
+def circle_peak(m, sigma, beta):
+    """Outward occupation bound for any slope in the certified beta interval."""
+    scale = beta[0].denominator
+    if beta[1].denominator > scale:
+        scale = beta[1].denominator
+    lo, hi = (int(x * scale) for x in beta)
+    width = (sigma * scale).__ceil__()
+    arcs = [(int((-j * hi) % scale), width + j * (hi - lo)) for j in range(m)]
+    events = Counter({0: 0})
+    for a, w in arcs:
+        if w >= scale:
+            return m
+        b = a + w
+        events[a] += 1
+        if b <= scale:
+            events[b] -= 1
+        else:
+            events[0] += 1
+            events[b - scale] -= 1
+    current = peak = 0
+    for p in sorted(events):
+        current += events[p]
+        peak = max(peak, current)
+    return peak
+
+
+def actual_key_budget(k, r, n, sigma):
+    """Sum the height-one defect budgets on actual residue intervals."""
+    j_max = (F((n + 1) * r, k)).__ceil__()
+    support = min(r, (r * sigma).__ceil__())
+    breaks = {0, r}
+    for j in range(j_max):
+        breaks.update(((-j * k) % r, (support - j * k) % r))
+    g = gcd(k, r)
+    keys = set()
+    sorted_breaks = sorted(breaks)
+    for a, end in zip(sorted_breaks, sorted_breaks[1:]):
+        phase = -((-a) // g) * g
+        if phase < end:
+            floors = tuple((phase + j * k) // r for j in range(1, j_max))
+            allowed = tuple(j for j in range(j_max) if (phase + j * k) % r < support)
+            keys.add((floors, allowed))
+    return sum(1 << len(allowed) for _, allowed in keys)
+
+
+def exact_levels(beta, lo, hi):
+    stats = Counter()
+    survivors = []
+    for r in range(lo, hi + 1):
+        lower = r * beta[0]
+        upper = r * beta[1]
+        k = lower.__ceil__()
+        if k != upper.__ceil__() or not lower < upper < k:
+            raise RuntimeError(f"ambiguous integer slope: {r}")
+        d_lo, d_hi = k - upper, k - lower
+        if d_lo >= min((AMP - 1) * r * U / (9 * (r - 2)), r * U / (3 * SMALL)):
+            stats["packing_or_small_floor"] += 1
+            continue
+        n = ceil_log2((AMP - 1) * r * U / (3 * d_lo))
+        budget = actual_key_budget(k, r, n, TAU + d_hi)
+        if budget < r:
+            stats["exact_keys"] += 1
+        else:
+            survivors.append((r, k, n, budget))
+    return stats, survivors
+
+
+def cf_groups(beta, qs, start, end):
+    stats = Counter()
+    survivors = []
+    covered_through = start - 1
+    for q, qnext in zip(qs, qs[1:]):
+        lo, hi = max(start, q), min(end - 1, qnext - 1)
+        if hi < lo:
+            continue
+        if lo != covered_through + 1:
+            raise RuntimeError("gap or overlap in CF pieces")
+        covered_through = hi
+        d_lo = F(1, q + qnext)
+        # Strict packing and small-start upper bounds on every R in the piece.
+        d_hi = min((AMP - 1) * lo * U / (9 * (lo - 2)), hi * U / (3 * SMALL))
+        if d_hi <= d_lo:
+            stats["empty_cf_piece"] += 1
+            continue
+        cuts = [d_lo, *sorted(d for k in range(2, 140) if d_lo < (d := F(1, 2**k)) < d_hi), d_hi]
+        for a, b in zip(cuts, cuts[1:]):
+            coefficient = (AMP - 1) * U / (3 * a)
+            for r0, r1, n in dyadic_ceiling_groups(lo, hi, coefficient):
+                m = ((n + 1) / B).__floor__() + 1
+                sigma = TAU + b + m * b / r0
+                budget = (2 * m) << circle_peak(m, sigma, beta)
+                if budget < r0:
+                    stats["cf_maximum"] += 1
+                else:
+                    survivors.append((r0, r1, str(a), str(b), n, budget))
+    if covered_through != end - 1:
+        raise RuntimeError("incomplete CF coverage")
+    return stats, survivors
+
+
+def check_high_constants(quotients, denominators):
+    digest = sha256(",".join(map(str, quotients)).encode()).hexdigest()
+    if digest != CF_DIGEST or max(quotients[1:]) != 3308:
+        raise RuntimeError("continued-fraction prefix or maximal quotient mismatch")
+    if not (1 << 2380) < denominators[-1] < (1 << 2381):
+        raise RuntimeError("q_1385 fails to overlap the high tail")
+    if not 2**2664 < 3**1681 < 2**2666 or gcd(65, 41) != 1:
+        raise RuntimeError("41-grid comparison failed")
+    if not 41 * (TAU + F(1, 32)) < 13:
+        raise RuntimeError("41-grid support bound failed")
+    if not (AMP - 1) * U * 64 / 3 < 2**6 or not (AMP - 1) * U * 3310 / 3 < 2**12:
+        raise RuntimeError("spread envelope failed")
+    ell = 60
+    large_m = F(2 * ell + 19, 3)
+    small_m = F(4 * ell + 33, 3)
+    small_slope = F(1, 6) + F(14, 41) * F(4, 3)
+    if not (large_m < ell and small_m < 2 * ell < 2**ell
+            and ell**6 < 2**ell and (ell + 1)**6 < 2 * ell**6
+            and F(5, 6) * ell + F(19, 3) < ell
+            and 16 + F(ell, 6) + F(14, 41) * small_m < ell and small_slope < 1):
+        raise RuntimeError("high octave envelope failed at its first octave")
+    print(f"CF prefix: {len(quotients)} terms, max={max(quotients[1:])}, "
+          f"q_1385 bits={denominators[-1].bit_length()}; high octave constants pass", flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--small-end", type=int, default=MID - 1)
+    parser.add_argument("--skip-cf", action="store_true")
+    args = parser.parse_args()
+    if not 307 <= args.small_end < MID:
+        parser.error("small-end outside bounded exact range")
+    precise_beta = bounds()
+    quotients, qs = continued_fraction(*precise_beta, 1386)
+    check_high_constants(quotients, qs)
+    beta = outward_dyadic(*precise_beta, 160)
+    stats, survivors = exact_levels(beta, 307, args.small_end)
+    print(f"exact levels 307..{args.small_end}: {stats}; remaining={len(survivors)}", flush=True)
+    print(f"exact survivors={survivors}", flush=True)
+    if not args.skip_cf:
+        stats, groups = cf_groups(beta, qs, MID, END)
+        print(f"CF groups {MID}..{END - 1}: {stats}; remaining={len(groups)}", flush=True)
+        print(f"CF survivors={groups}", flush=True)
+    else:
+        groups = []
+    return int(bool(survivors or groups))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+% END PYTHON
+
+% BEGIN PYTHON arc
+#!/usr/bin/env python3
+"""Exact small numerical leaves of the 32-phase proof; no orbit search."""
+from fractions import Fraction as F
+
+
+def check(ok, claim):
+    if not ok:
+        raise ValueError(claim)
+
+
+def floor(x):
+    return x.numerator // x.denominator
+
+
+def main():
+    lo, hi = F(50508, 31867), F(24727, 15601)
+    check(2**50508 < 3**31867 and 3**15601 < 2**24727, "bounds on beta")
+    b, mu = F(1054, 665), F(39, 7)
+    cap, gamma0 = F(243, 100), F(703, 2500)
+    exact_cap = (1-F(1, 2**31))*F(2**52, 3**32)
+    check(cap < exact_cap < F(5, 2), "amplitude and transport slack")
+    check(b < lo < hi and 0 < 51-32*hi < 51-32*lo < gamma0, "arc length")
+
+    cells = []
+    for j in range(32):
+        lower, upper = -j*hi, -j*lo
+        k = floor(lower)
+        check(k == floor(upper), "a breakpoint wraps in its enclosure")
+        cells.append((lower-k, upper-k))
+    cells.sort()
+    check(all(a[1] < b_[0] for a, b_ in zip(cells, cells[1:])),
+          "breakpoint order")
+    upper = max(32*t-i for i, (_, t) in enumerate(cells))
+    lower = min(32*t-i for i, (t, _) in enumerate(cells))
+    osc = 1+upper-lower
+    check(osc < 3, "sawtooth oscillation")
+
+    z = 2380
+    m = (mu*z+56)/b+1
+    check((2*m)**10 < 2**141, "base logarithm")
+    margin = z-gamma0*m-F(141, 10)-3
+    slope = 1-mu/b*(gamma0+F(3, 2)/m)
+    check(margin > 0 and slope > 0, "base or derivative of counting margin")
+    check(mu/b < 4 and 56/b+1 < 40, "window length bound")
+    print(f"oscillation <= {osc} < 3")
+    print(f"base margin >= {margin}; derivative >= {slope}; all checks passed")
+
+
+if __name__ == "__main__":
+    main()
+% END PYTHON
+
+% BEGIN PYTHON spacing
+"""Standalone exact spacing and small-state replay for Paper 20."""
+from fractions import Fraction as F
+
+
+def require(condition, message):
+    if not condition:
+        raise ArithmeticError(message)
+
+
+def ceil_div(a, b):
+    return -((-a) // b)
+
+
+def ceil_log_ratio(a, b):
+    n = max(0, a.bit_length() - b.bit_length())
+    return n + (a > (b << n))
+
+
+def small_states():
+    power = 1
+    largest = (0, 0, 0)
+    for r in range(1, 307):
+        power *= 3
+        k = power.bit_length()
+        cap = ((4 * r) << k) // (3 * ((1 << k) - power))
+        largest = max(largest, (cap, r, k))
+    require(largest == (399327, 306, 485), "small size bound")
+    limit = largest[0]
+    times = [0] * (limit + 1)
+    longest = (0, 1)
+    for start in range(2, limit + 1):
+        x = start
+        for steps in range(1, 10001):
+            x = (3*x+1)//2 if x % 2 else x//2
+            if x < start:
+                require(x >= 1, "positive descent")
+                times[start] = steps + times[x]
+                break
+        else:
+            raise ArithmeticError(f"no descent from {start}")
+        longest = max(longest, (times[start], start))
+    require(longest == (278, 230631), "total time control")
+    print("Small-state maximum", largest, "longest total time", longest)
+
+
+class SeparatedSubsets:
+    def __init__(self):
+        self.tables = {}
+
+    def count(self, g, t):
+        table = self.tables.setdefault(g, [1])
+        for k in range(len(table), t + 1):
+            table.append(k + 1 if k <= g else table[-1] + table[k-g])
+        return table[t]
+
+
+def logarithm(d, scale):
+    # Outward integer interval for 2*scale*atanh(1/d).
+    total, power, j = 0, d, 0
+    while True:
+        term = (2*scale) // ((2*j+1)*power)
+        if term == 0:
+            return total, total + j + 2
+        total += term
+        power *= d*d
+        j += 1
+
+
+def spacing_replay():
+    counts = SeparatedSubsets()
+    f = counts.count
+    require(all(f(7,t) >= 3*f(7,t-6) for t in range(7,14)), "far bases")
+    require(7*f(7,7) == 56 and F(32,21) < 2, "far induction")
+    power = 3**306
+    for r in range(307, 65537):
+        power *= 3
+        k = power.bit_length()
+        n = ceil_log_ratio((4*r) << k, 3*((1 << k)-power))
+        j = ceil_div((n+1)*r, k)
+        g = 6*(k-r)//r+1
+        length = (j-1)*(k-r)//r+2
+        require(j*min(f(7,j), f(g,length)) < r, f"near period {r}")
+    print("All 65230 individual near spacing levels pass", flush=True)
+
+    scale = 1 << 40200
+    l2, h2 = logarithm(3, scale)
+    l32, h32 = logarithm(5, scale)
+    lower = scale + (l32*scale)//h2
+    upper = scale + ceil_div(h32*scale, l2)
+    dec = 10**60
+    b = F(lower*dec//scale, dec)
+    u = F(ceil_div(upper*dec, scale), dec)
+    inv = F(ceil_div(scale*10**30, l2), 10**30)
+    require(6*(b-1) >= 3, "compressed gap")
+    x, y, X, Y = lower, scale, upper, scale
+    prev, q = 1, 0
+    pieces = groups = 0
+    cursor = 65537
+    for i in range(11765):
+        a, rest = divmod(x,y)
+        other, rem = divmod(X,Y)
+        require(a == other, f"CF enclosure at term {i}")
+        x, y, X, Y = y, rest, Y, rem
+        qnext = a*q + prev
+        start = max(q, 65537)
+        if start < qnext:
+            require(start == cursor, "spacing piece discontinuity")
+            pieces += 1
+            cap = 1 + (q+qnext)*inv
+            p, d = 4*cap.numerator, 3*cap.denominator
+            while start < qnext:
+                n = ceil_log_ratio(p*start,d)
+                end = min(qnext-1, (d << n)//p)
+                require(start <= end, "empty spacing group")
+                m = (n+1)*b.denominator//b.numerator+1
+                length = (m-1)*(u.numerator-u.denominator)//u.denominator+3
+                require(m < start, "near-slope compression")
+                require(m*min(f(7,m),f(4,length)) < start, "spacing group count")
+                groups += 1
+                start = end+1
+            cursor = qnext
+        prev, q = q, qnext
+    require((pieces,groups) == (11754,31797) and cursor == q, "spacing coverage")
+    require(q.bit_length() == 20089, "last denominator")
+    n0 = 111979
+    p = q**39 << (57*7)
+    require((3 << (n0-1))**7 < p <= (3 << n0)**7, "first tail exponent")
+    lam, sigma = F(691,500), F(15,32)
+    require(lam**4 >= lam**3+1 and lam**32 <= 2**15, "tail recurrence")
+    require(all(t+1 <= 2*lam**t for t in range(5)), "tail bases")
+    b, u, mu = F(1054,665), F(317,200), F(39,7)
+    require(2**1054 < 3**665 and 3**200 < 2**317, "tail slope bracket")
+    M = (n0+1)/b+1
+    V = (M-1)*(u-1)+3
+    require(M == F(37233877,527) and M < 2**17, "tail window")
+    require(n0-57-mu*(18+sigma*V) > 3800, "tail value")
+    require(1-mu*(sigma*(u-1)+F(3,2)/M)/b > F(3,100), "tail derivative")
+    print("Spacing:", pieces, "pieces,", groups, "groups; tail starts at n =", n0)
+
+
+small_states()
+spacing_replay()
+% END PYTHON
+
+% BEGIN PYTHON rows
+"""Exact Salikhov row computations from the archived F03 checker."""
+from __future__ import annotations
+
+from fractions import Fraction
+import json
+from math import comb, lcm
+import sys
+from typing import Iterable, Sequence
+
+
+class AcceptanceFailure(RuntimeError):
+    """A required exact acceptance condition failed."""
+
+
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise AcceptanceFailure(message)
+
+
+def exact(value: int | Fraction) -> Fraction:
+    require(type(value) in (int, Fraction), "non-exact coefficient type")
+    return Fraction(value)
+
+
+Polynomial = tuple[Fraction, ...]  # ascending powers; zero is (0,)
+
+
+def polynomial(values: Iterable[int | Fraction]) -> Polynomial:
+    result = [exact(value) for value in values]
+    if not result:
+        result = [Fraction(0)]
+    while len(result) > 1 and result[-1] == 0:
+        result.pop()
+    return tuple(result)
+
+
+def add(*polys: Sequence[int | Fraction]) -> Polynomial:
+    if not polys:
+        return polynomial([0])
+    result = [Fraction(0)] * max(len(p) for p in polys)
+    for p in polys:
+        for i, value in enumerate(p):
+            result[i] += exact(value)
+    return polynomial(result)
+
+
+def scale(value: int | Fraction, p: Sequence[int | Fraction]) -> Polynomial:
+    value = exact(value)
+    return polynomial(value * exact(coefficient) for coefficient in p)
+
+
+def multiply(p: Sequence[int | Fraction], q: Sequence[int | Fraction]) -> Polynomial:
+    p, q = polynomial(p), polynomial(q)
+    result = [Fraction(0)] * (len(p) + len(q) - 1)
+    for i, a in enumerate(p):
+        for j, b in enumerate(q):
+            result[i + j] += a * b
+    return polynomial(result)
+
+
+def power(p: Sequence[int | Fraction], exponent: int) -> Polynomial:
+    require(type(exponent) is int and exponent >= 0, "invalid polynomial exponent")
+    result = polynomial([1])
+    base = polynomial(p)
+    while exponent:
+        if exponent % 2:
+            result = multiply(result, base)
+        base = multiply(base, base)
+        exponent //= 2
+    return result
+
+
+def derivative(p: Sequence[int | Fraction]) -> Polynomial:
+    return polynomial(i * exact(p[i]) for i in range(1, len(p)))
+
+
+def evaluate(p: Sequence[int | Fraction], x: int | Fraction) -> Fraction:
+    x = exact(x)
+    value = Fraction(0)
+    for coefficient in reversed(p):
+        value = value * x + exact(coefficient)
+    return value
+
+
+def compose(p: Sequence[int | Fraction], q: Sequence[int | Fraction]) -> Polynomial:
+    result = polynomial([0])
+    for coefficient in reversed(p):
+        result = add(multiply(result, q), [coefficient])
+    return result
+
+
+def shift(p: Sequence[int | Fraction], amount: int | Fraction) -> Polynomial:
+    return compose(p, polynomial([amount, 1]))
+
+
+def divide(p: Sequence[int | Fraction], q: Sequence[int | Fraction]) -> tuple[Polynomial, Polynomial]:
+    p, q = polynomial(p), polynomial(q)
+    require(q != polynomial([0]), "division by zero polynomial")
+    remainder = list(p)
+    quotient = [Fraction(0)] * max(1, len(p) - len(q) + 1)
+    while polynomial(remainder) != polynomial([0]) and len(remainder) >= len(q):
+        offset = len(remainder) - len(q)
+        coefficient = remainder[-1] / q[-1]
+        quotient[offset] += coefficient
+        for i, value in enumerate(q):
+            remainder[offset + i] -= coefficient * value
+        remainder = list(polynomial(remainder))
+    return polynomial(quotient), polynomial(remainder)
+
+
+ROOTS = (28, 30, 35, 35, 40, 42)
+P = polynomial([1])
+for _root in ROOTS:
+    P = multiply(P, [-_root, 1])
+U = polynomial([0, 70, -1])
+C_COEFFICIENTS = (
+    (5274, 23653, 37814, 27569, 9310, 1176),
+    (-161586, -100675, 146447, 168746, 59388, 7056),
+    (-749465280, -2806058754, -3743005469, -2318238187, -679650090, -76222440),
+    (113040, 414036, 534268, 317376, 88592, 9408),
+)
+CT_POINTS = tuple(range(1, 25))
+CT_ROWS = 25
+CT_COLUMNS = 18
+LAMBDA = 171108
+RHO = Fraction(1431, 20000)
+ERROR_PREFACTOR = Fraction(5, 12)
+MAX_F = Fraction(3975, 10**6)
+THREE_TERM_C = 63
+
+
+def telescoping_operator(n: int, v: Sequence[int | Fraction]) -> Polynomial:
+    require(type(n) is int and n >= 0, "invalid CT n")
+    return add(
+        multiply(multiply(P, U), derivative(v)),
+        scale(n, multiply(multiply(derivative(P), U), v)),
+        scale(-(2 * n + 6), multiply(multiply(P, derivative(U)), v)),
+    )
+
+
+def telescoping_rhs(n: int) -> Polynomial:
+    return multiply(P, add(*(
+        scale(evaluate(C_COEFFICIENTS[j], n), multiply(power(P, j), power(U, 6 - 2 * j)))
+        for j in range(4)
+    )))
+
+
+def ct_system(n: int) -> tuple[list[list[Fraction]], list[Fraction]]:
+    require(type(n) is int and n >= 0, "invalid CT evaluation point")
+    # Assemble columns by the shifted monomial coefficient formula, not by
+    # calling telescoping_operator; the latter independently checks the solved
+    # polynomial residual. Constant/linear-in-n arrays also expose the degree
+    # premise for the 24-point augmented-minor interpolation proof.
+    pu = multiply(P, U)
+    pu_prime = multiply(P, derivative(U))
+    constant = scale(-6, pu_prime)
+    linear = add(multiply(derivative(P), U), scale(-2, pu_prime))
+    require(len(pu) <= 9 and len(constant) <= 8 and len(linear) <= 8,
+            "operator structural degree premise failed")
+    require(len(C_COEFFICIENTS) == 4 and all(len(c) <= 6 for c in C_COEFFICIENTS),
+            "right-hand-side n-degree premise failed")
+
+    def coefficient(p: Polynomial, i: int) -> Fraction:
+        return p[i] if 0 <= i < len(p) else Fraction(0)
+
+    matrix = [[k * coefficient(pu, i - k + 1)
+               + coefficient(constant, i - k) + n * coefficient(linear, i - k)
+               for k in range(CT_COLUMNS)] for i in range(CT_ROWS)]
+    rhs = telescoping_rhs(n)
+    require(len(rhs) <= CT_ROWS, "CT right-hand-side degree exceeds 24")
+    target = [rhs[i] if i < len(rhs) else Fraction(0) for i in range(CT_ROWS)]
+    return matrix, target
+
+
+def solve_exact_system(matrix: Sequence[Sequence[int | Fraction]], target: Sequence[int | Fraction]) -> list[Fraction]:
+    """Forward elimination, back substitution, and original-system residual.
+
+    Requires full column rank and consistency; singular or inconsistent input
+    fails explicitly even if Python is run with -O.
+    """
+    require(bool(matrix), "empty linear system")
+    columns = len(matrix[0])
+    require(columns > 0, "linear system has no unknowns")
+    require(len(matrix) == len(target), "linear system row mismatch")
+    require(all(len(row) == columns for row in matrix), "ragged linear system")
+    original = [[exact(value) for value in row] for row in matrix]
+    rhs = [exact(value) for value in target]
+    rows = [row[:] + [value] for row, value in zip(original, rhs)]
+    pivots: list[int] = []
+    rank = 0
+    for column in range(columns):
+        pivot = next((i for i in range(rank, len(rows)) if rows[i][column] != 0), None)
+        if pivot is None:
+            continue
+        rows[rank], rows[pivot] = rows[pivot], rows[rank]
+        divisor = rows[rank][column]
+        for j in range(column, columns + 1):
+            rows[rank][j] /= divisor
+        for i in range(rank + 1, len(rows)):
+            factor = rows[i][column]
+            if factor:
+                for j in range(column, columns + 1):
+                    rows[i][j] -= factor * rows[rank][j]
+        pivots.append(column)
+        rank += 1
+    require(rank == columns, f"rank {rank}, expected {columns}")
+    for row in rows[rank:]:
+        require(all(value == 0 for value in row[:-1]), "elimination left an unexpected coefficient row")
+        require(row[-1] == 0, "inconsistent exact linear system")
+    result = [Fraction(0)] * columns
+    for i in range(rank - 1, -1, -1):
+        column = pivots[i]
+        require(rows[i][column] == 1, "unnormalized pivot")
+        result[column] = rows[i][-1] - sum(
+            (rows[i][j] * result[j] for j in range(column + 1, columns)), Fraction(0)
+        )
+    require(all(sum((a * b for a, b in zip(row, result)), Fraction(0)) == value
+                for row, value in zip(original, rhs)), "nonzero original-system residual")
+    return result
+
+
+def check_ct_point(n: int) -> dict:
+    require(type(n) is int and n > 0, "CT acceptance requires positive n")
+    matrix, rhs = ct_system(n)
+    solution = solve_exact_system(matrix, rhs)
+    require(len(solution) == CT_COLUMNS, "wrong CT solution width")
+    require(telescoping_operator(n, solution) == telescoping_rhs(n),
+            f"nonzero reconstructed polynomial CT residual at n={n}")
+    return {"n": n, "rank": CT_COLUMNS, "residual_zero": True,
+            "solution_ascending": [str(value) for value in solution]}
+
+
+def initial_row(n: int) -> tuple[Fraction, Fraction, Fraction]:
+    """Direct partial fractions, with a full cleared polynomial identity.
+
+    Only n=1,2,3 are used by acceptance. No recurrence guessing is invoked.
+    """
+    require(type(n) is int and 1 <= n <= 3, "initial-row calculation is restricted to n=1,2,3")
+    m = 2 * n + 1
+    numerator = power(P, n)
+    denominator = multiply(power([0, 1], m), power([70, -1], m))
+    quotient, _ = divide(numerator, denominator)
+    require(all(value.denominator == 1 for value in quotient), "nonintegral polynomial quotient")
+    inverse_series = polynomial(Fraction(comb(m + j - 1, j), 70 ** (m + j))
+                                for j in range(m))
+    local_product = multiply(numerator, inverse_series)
+    principal = tuple(local_product[m - i] for i in range(1, m + 1))
+
+    cleared = multiply(quotient, denominator)
+    for i, coefficient in enumerate(principal, start=1):
+        paired_numerator = add(
+            multiply(power([0, 1], m - i), power([70, -1], m)),
+            multiply(power([0, 1], m), power([70, -1], m - i)),
+        )
+        cleared = add(cleared, scale(coefficient, paired_numerator))
+    require(cleared == numerator, f"partial-fraction polynomial identity failed at n={n}")
+
+    for i, coefficient in enumerate(principal, start=1):
+        factor = Fraction(7) ** (i - 2) * Fraction(5) ** (i - 2) * Fraction(3) ** (i - 1) * Fraction(2) ** (3 * i - n - 4)
+        integral_factor = coefficient / factor
+        require(integral_factor.denominator == 1, "initial Laurent valuation control failed")
+        if i > 1:
+            h = i - 1
+            for alpha, expected in (
+                (40, integral_factor * 7**h * (2**(2 * h) - 3**h)),
+                (42, integral_factor * 5**h * 2**h * (3**h - 2**h)),
+            ):
+                term = coefficient / h * (Fraction(70 - alpha) ** (-h) - Fraction(alpha) ** (-h))
+                require(35 * 2**(n + 1) * h * term == expected, "endpoint denominator identity failed")
+
+    def rational_part(alpha: int) -> Fraction:
+        value = sum((coefficient / h * (Fraction(70 - alpha) ** (-h) - Fraction(alpha) ** (-h))
+                     for h, coefficient in enumerate(principal[1:], start=1)), Fraction(0))
+        value += sum((coefficient * Fraction(alpha**(k + 1) - 35**(k + 1), k + 1)
+                      for k, coefficient in enumerate(quotient)), Fraction(0))
+        return -value
+
+    row = (principal[0], rational_part(40), rational_part(42))
+    clearing = 35 * 2**(n + 1) * lcm(*range(1, 2 * n + 1))
+    require(all((clearing * value).denominator == 1 for value in row), "initial row denominator control failed")
+    g = power(multiply(multiply([1176, -1], [1200, -1]), [1225, -1]), n)
+    residue = sum((g[j] * Fraction(comb(2 * (2 * n - j), 2 * n - j), 4900 ** (2 * n - j))
+                   for j in range(2 * n + 1)), Fraction(0)) / 70
+    require(residue == row[0], "independent u-residue expression disagrees")
+    require(abs(row[0]) <= Fraction(9506**n, 70), "initial majorant control failed")
+    return row
+
+
+def determinant3(rows: Sequence[Sequence[int | Fraction]]) -> Fraction:
+    require(len(rows) == 3 and all(len(row) == 3 for row in rows), "determinant requires a 3-by-3 matrix")
+    a, b, c = [[exact(value) for value in row] for row in rows]
+    return (a[0] * (b[1] * c[2] - b[2] * c[1])
+            - a[1] * (b[0] * c[2] - b[2] * c[0])
+            + a[2] * (b[0] * c[1] - b[1] * c[0]))
+
+
+def check_polynomial_certificates() -> dict:
+    square = polynomial([0, 0, 1])
+    q = polynomial([0, 1225, -74, 1])
+    require(shift(P, 35) == compose(q, square), "P-to-s coordinate identity failed")
+    require(shift(U, 35) == polynomial([1225, 0, -1]), "u-to-s coordinate identity failed")
+    g = multiply(multiply([1176, -1], [1200, -1]), [1225, -1])
+    require(compose(g, U) == P, "u-polynomial identity failed")
+    d2 = power([1225, -1], 2)
+    positive = shift(add(scale(3975, d2), scale(-10**6, q)), Fraction(53, 5))
+    negative = shift(add(scale(3975, d2), scale(10**6, q)), 37)
+    require(positive == polynomial([824256, -2934480, 42203975, -1000000]), "positive-lobe expansion failed")
+    require(negative == polynomial([282092400, -153444600, 37003975, 1000000]), "negative-lobe expansion failed")
+    positive_a = positive[2] + positive[3] * Fraction(72, 5)
+    negative_a = negative[2] + negative[3] * (-12)
+    require(positive[3] < 0 and negative[3] > 0, "wrong cubic signs")
+    require(positive_a == 27803975 and negative_a == 25003975, "wrong reduced quadratic coefficients")
+    gaps = []
+    for coefficients, a in ((positive, positive_a), (negative, negative_a)):
+        c, b = coefficients[:2]
+        gap = 4 * a * c - b * b
+        require(a > 0 and c > 0 and gap > 0, "reduced quadratic is not strictly positive")
+        gaps.append(str(gap))
+    require(all(evaluate(q, endpoint) == 0 for endpoint in (0, 25, 49)), "lobe endpoint control failed")
+    require(1225 - 49 == 1176 and Fraction(7, 1176) == Fraction(1, 168), "error integral constants failed")
+    majorant = Fraction(2401 * 2425 * 2450, 1225**2)
+    require(majorant == 9506 and 18 * majorant == LAMBDA, "majorant base identity failed")
+    require(18 * MAX_F == RHO and Fraction(70, 168) == ERROR_PREFACTOR, "scaled error constants failed")
+    require(all(value > 0 for value in C_COEFFICIENTS[0]), "c0 positivity premise failed")
+    require(all(value > 0 for value in C_COEFFICIENTS[3]), "c3 positivity premise failed")
+    return {"positive_shifted_cubic": [str(value) for value in positive],
+            "negative_shifted_cubic": [str(value) for value in negative],
+            "quadratic_discriminant_gaps": gaps, "max_F_strict_bound": str(MAX_F),
+            "majorant_base": str(majorant)}
+
+
+def check_integer_constants() -> dict:
+    require(0 < RHO < 1 and LAMBDA > 1, "invalid geometric bases")
+    exponent_left = LAMBDA**7 * RHO.numerator**32
+    exponent_right = RHO.denominator**32
+    require(exponent_left <= exponent_right, "lambda^7 rho^32 <= 1 failed")
+    bit_left = 4 * LAMBDA**3
+    bit_right = 2**55
+    require(bit_left <= bit_right, "c=55 bit constant failed")
+    require(2 <= bit_right, "far-branch constant failed")
+    require(ERROR_PREFACTOR * RHO <= Fraction(1, 2), "R=1 positive-index endpoint failed")
+    three_term_left = 2**7 * LAMBDA**21 * 25**32
+    three_term_right = 2**(THREE_TERM_C * 7) * 6**32
+    require(three_term_left <= three_term_right, "three-term c=63 integer certificate failed")
+    return {"lambda": LAMBDA, "rho": str(RHO), "nu_upper": "32/7", "mu_upper": "39/7",
+            "exponent_integer_left": exponent_left, "exponent_integer_right": exponent_right,
+            "bit_constant_left": bit_left, "bit_constant_right": bit_right, "c": 55,
+            "three_term_c": THREE_TERM_C, "three_term_integer_left": three_term_left,
+            "three_term_integer_right": three_term_right}
+
+
+def run_acceptance(progress: bool = True) -> dict:
+    require(CT_POINTS == tuple(range(1, 25)), "all 24 distinct CT points are mandatory")
+    polynomial_checks = check_polynomial_certificates()
+    constants = check_integer_constants()
+    ct = []
+    for n in CT_POINTS:
+        ct.append(check_ct_point(n))
+        if progress:
+            print(f"CT {n}/24: rank 18, exact residual zero", file=sys.stderr, flush=True)
+    require(len(ct) == 24 and [entry['n'] for entry in ct] == list(CT_POINTS), "incomplete CT batch")
+    rows = [initial_row(n) for n in (1, 2, 3)]
+    w1 = determinant3(rows)
+    require(w1 == Fraction(879, 3136000), "initial Casoratian W1 differs from 879/3136000")
+    return {"status": "PASSED", "evidence_kind": "finite exact acceptance premises, not Lean acceptance",
+            "ct": ct, "initial_rows": [{"n": n, "a": str(row[0]), "p40": str(row[1]), "p42": str(row[2])}
+                                       for n, row in zip((1, 2, 3), rows)],
+            "W1": str(w1), "polynomial_certificates": polynomial_checks, "integer_constants": constants,
+            "consumer": "(2^K)^7 <= 2^(55*7) R^32 (2^K-3^R)^7 for R>=1 and 3^R<2^K",
+            "archive_metadata_three_term_note": "historical archive tag only; manuscript Appendix A proves the two-log bound directly",
+            "universal_inference_source": "artifacts/x24-complete-1013/salikhov-measure.md"}
+
+
+result = run_acceptance(progress=False)
+print(result["status"], len(result["ct"]), "rational systems; initial determinant", result["W1"])
+% END PYTHON

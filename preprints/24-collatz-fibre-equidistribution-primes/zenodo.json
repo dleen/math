@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "title": "Collatz Fibre Equidistribution, Ternary Moduli, Primes and Semiprimes, and Explicit Excursion Exponents",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-07",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "For almost all prime moduli in each polynomial shell in the stated range below exponent 0.1718555092, every residue class reproduces the finite-octave joint law of the Collatz landing value and word type with a power saving. A conditional ternary digit estimate gives equidistribution at each individual residue for powers of three through height exponent 0.0344351706. Every large octave contains basin starts with excursions attaining the power 1.0128725946756107. Progression transfer gives polynomially bounded basin representatives at every modulus. The normalized descent path and orbit minimum have the Brownian product limit for semiprimes, and for primes under the Riemann hypothesis. Unconditional closed-set bounds on primes follow from Brun–Titchmarsh and the upper prime-pair sieve.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Collatz conjecture",
+      "equidistribution",
+      "large sieve",
+      "ternary digits",
+      "semiprimes",
+      "Brownian motion",
+      "orbit excursions"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/tree/main/preprints/24-collatz-fibre-equidistribution-primes",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      }
+    ]
+  }
+}

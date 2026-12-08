@@ -425,6 +425,34 @@ All $N$ labelled flags $\{E_{\psi_i}/B\}$ & $N$ forms on $\F_3^{N+2}$ & $3^{N+\l
 \label{tab:controls}
 \end{table}
 
+\section{Synchronized-Clock Tame Steering and CM Level Containment}\label{sec:weber-steering}
+
+The incoming-path invariance theorem of Paper~08~\cite{Leen2026Paper08} identifies the primes carried by the principal cubic prefix $F_J(y)$ of any odd ternary unit $y$. The following elementary modular construction shows that a \emph{single} pair of inverse clocks $(r, K)$ realizes every tame residue modulo any prescribed modulus $m$ coprime to $6$ simultaneously at a fixed pin $y$, with bounds independent of the magnitude or forward fate of $y$.
+
+\begin{proposition}[Synchronized-clock tame steering]\label{prop:weber-steering}
+For every integer $m > 1$ with $\gcd(m, 6) = 1$ and every positive odd integer $y$ with $3 \nmid y$, there exists a single pair of clocks $(r, K)$ with
+\[
+  r = O(\log(2m)), \qquad K = O\bigl(\operatorname{ord}_m(4)\,\log(2m)\bigr)
+\]
+(implied constants absolute, independent of $y$) such that the positive odd integers $W$ with $3 \nmid W$ reaching $y$ in exactly $r$ odd arrows and $K$ total halvings occupy every residue class modulo $m$.
+\end{proposition}
+
+\begin{proof}
+Set $D = \{1, 2, 4, 8\}$. By induction on $h \ge 2$, the $h$-place sums $\sum_{i=0}^{h-1} d_i 3^i$ ($d_i \in D$) contain every integer prime to $3$ in an interval $[l_h, u_h]$ of width $w_h = (17 \cdot 3^{h-2} + 7)/2$: for $h = 2$, $[4, 16]$ has all its ternary units $4,5,7,8,10,11,13,14,16$ in $D + 3D$; inductively $l' = 3l + 8$, $u' = 3u + 1$, and for any ternary unit $n \in [l', u']$ choosing $d \in \{1, 4\}$ or $\{2, 8\}$ matching $n \bmod 3$ puts both quotients $(n-d)/3$ in $[l, u]$ with difference $1$ or $2$, so at least one is a ternary unit. Pick the least $h \ge 2$ with $w_h \ge 2m$; then every residue class modulo $m$ has a ternary-unit representative in $[l_h, u_h]$ (two consecutive representatives spaced by $m$ cannot both be divisible by $3$).
+
+Let $L = 3\operatorname{ord}_m(4)$, $b = 1 + v_3(L) \ge 2$, and $P = 2L$ (so $2^P \equiv 1 \pmod m$). Starting from $y$, prepend a fixed guard of $b$ genuine unit-preserving inverse steps $B_e(v) = (2^e v - 1)/3$ with $e \le 4$ (if $B_e$ for $e \in \{1,2\}$ is divisible by $3$, replace it by $B_{e+2} = 4B_e + 1$), reaching a unit $v$ at total halving clock $g \le 4b$. For any target residue $z \bmod m$, choose $d_0, \dots, d_{h-1} \in D$ with $\sum_{i=0}^{h-1} d_i 3^i \equiv v - 3^h - 3^{h+1} z \pmod m$, and set cumulative nominal clocks $A_i = iP - \log_2 d_{i-1}$ ($1 \le i \le h$) and $A_{h+1} = (h+1)P$. Then the inverse affine endpoint modulo $m$ at step $h+1$ is
+\[
+  \frac{2^{A_{h+1}}}{3^{h+1}}\Bigl(v - \sum_{i=1}^{h+1} 3^{i-1} 2^{-A_i}\Bigr) \equiv z \pmod m,
+\]
+with common nominal total clock $g + (h+1)P$ across all $z$.
+
+Finally, let $r = b + h + 1$, append one auxiliary nominal step of clock $1$ ($s = r + 1$) with cumulative nominal clocks $S_1 < \cdots < S_s$, and repair ternary integrality by setting $K_i = S_i + 4Li + 2L t_i$ with $t_i \in \{0, 1, 2\}$ ($t_0 = 0$). Because $2L = P$, every step stays unchanged modulo $m$. By lifting the exponent, $v_3(4^L - 1) = b$, so the first $b$ trits of $\sum_{i=1}^s 3^{i-1} 2^{-K_i}$ already agree with $y \bmod 3^b$ for any choice of $t_i$; stepping $i = 1, \dots, s - b$ successively selects $t_i \in \{0, 1, 2\}$ to match the $(b+i-1)$-th trit of $y$ without disturbing lower places, leaving $t_r = 0$ identically (since $s - b \le r - 1$). Thus the repaired endpoint at step $s$ is a positive odd integer (and every prefix is integral, since a negative $3$-valuation would strictly decrease under further inverse steps), the state $W$ at step $r$ is a positive odd ternary unit congruent to $z \bmod m$, and its observed total clock $K = g + (h+1)P + 4Lr$ is independent of $z$ and satisfies both stated bounds.
+\end{proof}
+
+\begin{remark}[CM Weber-level containment and scope]
+Taking $m$ to be the product of the active outside-panel rational primes of the principal cubic prefix $F_J(y)$ and applying Proposition~\ref{prop:weber-steering} at $z = 0$ on each clean incoming arm supplies an actual ancestor $W$ whose full CM Weber level $F K_{\nu_\Sigma(W)}$ contains the original undivided prefix field $F_J(y)$ (for example, at $m = 83$, $y = 31$, all $83$ residue classes are achieved at the single clock pair $(r, K) = (8, 5417)$). As in Section~\ref{sec:status}, this positive supply pays for the specified support $m$ in total clock and does not yield a future-free upper bound on $m$ or descend relative divisions over the abelian payment.
+\end{remark}
+
 \section{Evidence Grade, Declared Inputs, and Open Target}\label{sec:status}
 
 \subsection*{Evidence grade and scoped independent reviews}

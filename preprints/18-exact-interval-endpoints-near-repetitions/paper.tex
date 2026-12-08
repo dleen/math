@@ -1,0 +1,2531 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[letterpaper,margin=1.03in]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Exact Interval Endpoints for Fractional Parts of ξ(p/q)ⁿ, Bounded-Error Near-Repetitions, and Sparse Odd Times in ⌈5Y/2⌉},pdfauthor={David Leen}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Ch}{\operatorname{Ch}}
+\newcommand{\dist}{\operatorname{dist}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\title{Exact Interval Endpoints for Fractional Parts of \texorpdfstring{$\xi(p/q)^n$}{xi(p/q)\string^n}, Bounded-Error Near-Repetitions, and Sparse Odd Times in \texorpdfstring{$\lceil 5Y/2\rceil$}{ceil(5Y/2)}}
+\author{David Leen}
+\date{December 7, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For coprime $p>q\ge2$ and real $\xi\ne0$, the powers $\xi(p/q)^n$ escape every closed circle arc of length $1/p$ infinitely often. For $-p/q$ the corresponding length is $(1+\rho-\rho^2)/p$, where $\rho=q/p$. The arithmetic input controls any fixed number of errors in a local repetition of bounded integer carries, uniformly in the two starting positions. A second proof uses return words and integer divisibility. We characterize the existence of a uniform enlargement of the positive endpoint by a bounded-gap question for unit carries. Beyond the binary digit horizon, we count integer starts of $\lceil pY/2\rceil$ with $K$-sparse parities. For odd $p\ge5$ we obtain a power saving and, on shorter windows, fair-coin continuation asymptotics. The saving is explicit for $p=5$ and $K=1,2$. For $Y_{n+1}=\lceil5Y_n/2\rceil$, every nonzero integer start has at least $c(\log N)^2/\log\log N$ odd terms before time $N$, for all sufficiently large $N$. Prescribing the gaps between these terms imposes further restrictions on the initial height.
+\end{abstract}
+
+\section*{Introduction}
+Write $\pi:\R\to\R/\Z$ for the quotient map. If $p>q\ge2$ are coprime and $\xi\in\R\setminus\{0\}$, then
+\[
+   \pi\bigl(\xi(\pm p/q)^n\bigr)\notin I
+   \quad\text{for infinitely many }n
+\]
+for each closed arc $I$ of length $1/p$ for the plus sign and $(1+\rho-\rho^2)/p$ for the minus sign, with $\rho=q/p$. The endpoints of the arc can straddle zero. For example, the two lengths at $p/q=5/2$ are $1/5$ and $31/125$.
+
+Flatto, Lagarias and Pollington excluded shorter positive-base intervals and obtained the endpoint for a dense set of left endpoints in $[0, 1 - 1/p]$~\cite{FLP}. Bugeaud obtained it for Lebesgue-almost every left endpoint in $[0, 1 - 1/p]$~\cite{Bugeaud}. Dubickas proved it for $p<q^2$ in 2009 and for algebraic $\xi$ when $p>q^2$ in 2019~\cite{Dub09,Dub19}. The result includes the remaining case $p>q^2$ with $\xi$ transcendental. The positive assertion already follows in one line from Paper~04. Confinement gives a Sturmian carry word by Dubickas's reduction, whereas Theorem~1.5 of Paper~04 gives factor complexity $P(n)/n\to\infty$ on the associated unbounded integer trajectory~\cite{Leen04}. Lu and Zheng obtained the negative-base bound for shorter arcs and characterized the extremal symbolic sequences~\cite{LZ1,LZ2}. We use their characterization at equality.
+
+Here the stronger conclusion concerns a \emph{single pair} of factors. Let $P=\pm p$ and let $s_n=qx_{n+1}-Px_n$ be bounded along an unbounded integer sequence. For fixed $D$ and
+\[
+             w>w_0=\frac{\log(p/q)}{\log q},
+\]
+only finitely many pairs $a\ge0,\ h\ge1$ have at most $D$ differences between the length-$\lceil w(a+h)\rceil$ factors starting at $a$ and $a+h$. Theorem~\ref{thm:moving} follows from one finite congruence estimate. As a consequence the number of carry changes through $N$, divided by $\log N$, tends to infinity. This gives a superlogarithmic strengthening of the exceptional-index bound of Gao and Yip~\cite{GY} for every translate $\eta$ in a nonintegral rational base. A second argument for the endpoint uses return words and avoids the Subspace Theorem. It also yields sufficient repetition thresholds for canonical ceiling orbits with one or more errors.
+
+Infinite escape from a fixed closed arc allows distances to that arc to tend to zero. Theorem~\ref{thm:fast} limits how quickly this can happen. The possibility of equality in the unrestricted limsup-minus-liminf bound remains open.
+
+Section~\ref{sec:uniform} reduces uniform enlargement of $1/p$ on all arcs to enlargement on the arc based at zero. Both are equivalent to the existence of $K$ such that every unbounded binary-carry orbit has two unit carries at distance at most $K$. At $5/2$ these are odd times of $Y\mapsto\lceil5Y/2\rceil$, and existence of such a $K$ remains open. Section~\ref{sec:sparse-starts} counts starts with finite $K$-sparse parity histories, with a power saving past the binary digit horizon for every odd $p\ge5$. For $p=5$ and $K=1,2$, the explicit saving is $1/2000$ in the exponent at length $(1+1/100)\log_2 X$. On shorter windows, each continuation has asymptotically its fair-coin probability conditional on the first $m$ parities being $K$-sparse. Sections~\ref{sec:counts} and~\ref{sec:gaps} bound the number of odd times from below and give height bounds for prescribed gaps. A count that grows faster than any multiple of $\log N$ still allows the gaps between successive ones to tend to infinity.
+
+\clearpage
+\tableofcontents
+
+\clearpage
+\part{Integer lifts and exact endpoints}
+\section{A finite sparse congruence}\label{sec:finite}
+Throughout Part~I put $p=|P|>q\ge2$, $(p,q)=1$, $\lambda=P/q$,
+$\alpha=q/P$ and $\beta=p/q$. We use the usual absolute value at infinity and $|\ell|_\ell=\ell^{-1}$ at a prime $\ell$. Logarithms without a base are natural.
+
+\begin{lemma}[Finite sparse congruence]\label{lem:sparse}
+Fix a finite alphabet $B\subset\Z$, an integer $D\ge0$ and $\varepsilon>0$. There is a constant $C=C(P,q,B,D,\varepsilon)$ with the following property. Let $u\in\Z$, $m\ge1$, and let the coefficients $b_j\in B\cup\{0\}$ have at most $D$ nonzero entries for $0\le j<m$. If
+\[
+ Pu+\sum_{j<m}b_j\alpha^j\in q^m\Z[1/P],
+ \qquad |u|\le q^{(1-\varepsilon)m},
+\]
+then $|u|\le C$.
+\end{lemma}
+\begin{proof}
+Assume there are examples with $|u|\to\infty$. We can take $0<\varepsilon<1$ and $m\to\infty$. On a subsequence the number of nonzero entries and their ordered values are fixed. Each successive gap in their positions can be made constant or divergent. Group entries joined by constant gaps. A group beginning at $j_i$ contributes $k_i\alpha^{j_i}$ with fixed $k_i\in\Z[1/P]$. Discard groups whose sum is zero. The first positions of consecutive remaining groups have differences tending to infinity. If none remain, $q^m\mid u$ by coprimality, contrary to $0<|u|<q^m$.
+
+For $d\ge1$ remaining groups take the integer vector
+\[
+  X=(P^m u,\ P^{m-j_1}q^{j_1},\,\ldots,\,P^{m-j_d}q^{j_d}).
+\]
+Set $S=\{\infty\}\cup\{\ell:\ell\mid pq\}$. At each $v\in S$ take coordinate forms, replacing the first at each $\ell\mid q$ by $P X_0+\sum_i k_i X_i$. The systems are independent since $P\ne0$. The last $d$ coordinates are $S$-units, with product of absolute values one. At primes of $q$ the product of the first forms is at most $q^{-m}$ by the assumed congruence. At primes of $p$ their product is at most $p^{-m}$, and at infinity the first contributes $p^m|u|$. Thus
+\[
+ \prod_{v\in S}\prod_{i=0}^d|L_{v,i}(X)|_v
+       \le |u|q^{-m}\le q^{-\varepsilon m}.
+\]
+Since $\|X\|_\infty\le(pq)^m$, the right side is at most $\|X\|_\infty^{-\varepsilon\log q/\log(pq)}$. The $S$-adic Subspace Theorem of Schlickewei in the integer-vector formulation of Bilu~\cite[Theorem 2.3]{Bilu} applies to these possibly nonprimitive vectors and puts them in finitely many proper rational subspaces. On a subsequence we therefore have a fixed nonzero rational relation which, after division by $P^m$, reads
+\[
+                    c_0u+\sum_{i=1}^d c_i\alpha^{j_i}=0 .
+\]
+If $c_0\ne0$, then $|u|\le\sum_i|c_i/c_0|$. Otherwise divide by $\alpha^{j_i}$ at the first nonzero $c_i$. The terms to its right tend to zero since $|\alpha|<1$ and the gaps diverge. Both alternatives contradict the choice of the subsequence.
+\end{proof}
+
+The extra coordinates assign an $S$-unit to each surviving cluster of errors. Luca, Ouaknine and Worrell used this device in their study of Sturmian numbers~\cite{LOW}. Here integrality at the denominator primes gives the full factor $q^{-m}$, independently of where the errors lie.
+
+\section{Moving the two starting positions}\label{sec:moving}
+For integer states with $s_n=qx_{n+1}-Px_n$, $|s_n|\le A$, successive differences of $x_n\alpha^n$ are $s_n\alpha^n/P$. Summing the convergent geometric majorant gives
+\begin{equation}\label{eq:growth}
+ \gamma=\lim_{n\to\infty}\alpha^nx_n,\qquad
+ |x_n-\gamma\lambda^n|\le A/(p-q).
+\end{equation}
+In particular the trajectory is unbounded exactly when $\gamma\ne0$. Finite iteration gives, with no infinite-orbit assumption,
+\begin{equation}\label{eq:finite}
+  P x_a+\sum_{j=0}^{m-1}s_{a+j}\alpha^j
+     =P\alpha^m x_{a+m}\in q^m\Z[1/P].
+\end{equation}
+
+\begin{theorem}[Moving-start $D$-mismatch theorem]\label{thm:moving}
+Suppose $(x_n)$ is unbounded. For $w>w_0=\log_q\beta$ and $D\ge0$, only finitely many pairs $(a,h)\in\Z_{\ge0}\times\Z_{\ge1}$ satisfy
+\[
+ \#\{0\le j<\lceil w(a+h)\rceil:s_{a+j}\ne s_{a+h+j}\}\le D .
+\]
+\end{theorem}
+\begin{proof}
+Write $t=a+h$, $u=x_t-x_a$ and $m=\lceil wt\rceil$. By \eqref{eq:growth},
+\[
+  |\gamma|(1-\beta^{-1})\beta^t-2A/(p-q)
+      \le |u|\le 2(|\gamma|+A/(p-q))\beta^t .
+\]
+The reverse triangle inequality gives the lower bound even for $\lambda<0$. Choose $\varepsilon>0$ with $(1-\varepsilon)w>w_0$. For large $t$ the upper bound is at most $q^{(1-\varepsilon)m}$. Subtracting \eqref{eq:finite} at $a$ from the same identity at $t$ gives the congruence of Lemma~\ref{lem:sparse} with $b_j=s_{t+j}-s_{a+j}$. At most $D$ mismatches would bound $|u|$ independently of $t$, against the lower bound. Bounded $t$ permits only finitely many pairs.
+\end{proof}
+
+\begin{corollary}[Carry changes]\label{cor:changes}
+Under the same orbit hypotheses,
+$\Ch(N)=\#\{0\le j<N-1:s_{j+1}\ne s_j\}$ satisfies
+$\Ch(N)/\log N\to\infty$.
+\end{corollary}
+\begin{proof}
+Fix $w>w_0$. On $[a,a+\lceil w(a+1)\rceil)$ the number of changes with left index in this interval tends to infinity with $a$, by Theorem~\ref{thm:moving} with $h=1$. For each integer $D$, start beyond the last exception and form consecutive such intervals. Their right endpoints are at most $(w+3)a$ for large $a$, so at least $\log N/\log(w+3)-O_D(1)$ whole intervals end before $N-1$. Each supplies at least $D$ changes. Let $D$ increase.
+\end{proof}
+
+\begin{corollary}[All translates of the Gao--Yip count]\label{cor:gy}
+For $\xi\in\R\setminus\{0\}$ and every $\eta\in\R$ put $\delta_\eta=(1-\|(p-q)\eta\|)/(p+q)$, where $\|x\|$ is the distance to $\Z$. Then
+\[
+  \frac{\#\{1\le n\le N:\|\xi\beta^n-\eta\|\ge\delta_\eta\}}{\log N}
+       \longrightarrow\infty .
+\]
+\end{corollary}
+\begin{proof}
+Choose nearest integers $x_n$ to $\xi\beta^n-\eta$ and write the signed errors $v_n=\xi\beta^n-\eta-x_n$. The carries are $s_n=(p-q)\eta+p v_n-qv_{n+1}$. Fix a nearest integer $k$ to $(p-q)\eta$. If both errors are strictly smaller than $\delta_\eta$ in magnitude, then $|s_n-k|<\|(p-q)\eta\|+(p+q)\delta_\eta=1$, so $s_n=k$. Thus a change at $j$ requires an exceptional index among $j,j+1,j+2$. Each index accounts for at most three changes. The $x_n$ are unbounded and have bounded carries, so Corollary~\ref{cor:changes} applies. Equality at the threshold and either choice in a nearest-integer tie are covered.
+\end{proof}
+
+\section{Endpoints and exponential approach}\label{sec:endpoints}
+A binary word is \emph{balanced} if any two equal-length factors differ in their number of ones by at most one. In a shortest violating pair, every nonempty proper prefix and complementary suffix has excess at most one. Since their total excess is at least two, both excesses equal one. Thus the pair has the form $1u1,0u0$, with the very same interior $u$. By the Morse--Hedlund characterization, a one-sided aperiodic balanced binary word is Sturmian and has a lower or upper irrational mechanical representation~\cite[Chapter 2]{Lothaire}. A lower mechanical word has letters
+\[
+ d_j=\lfloor(j+1)\theta+\tau\rfloor-\lfloor j\theta+\tau\rfloor,
+ \qquad 0<\theta<1,\quad\theta\notin\Q .
+\]
+Ceilings give the upper convention.
+
+\begin{lemma}[A shift of a rotation word]\label{lem:rotation}
+For the denominators $Q_k$ of the convergents of $\theta$, $k\ge1$, the number of discrepancies in $T$ consecutive comparisons of $d_j$ with $d_{j+Q_k}$ is at most $2\lceil T/Q_{k+1}\rceil$, uniformly in the intercept.
+\end{lemma}
+\begin{proof}
+In the lower convention the phase $j\theta+\tau$ modulo one records a one on $[1-\theta,1)$. Shifting by $Q_k$ moves the phase by a signed distance $\delta=\|Q_k\theta\|$. A discrepancy requires it to lie in one of two half-open arcs of length $\delta$, one adjacent to each cut. Two phases in a given arc have distance strictly less than $\delta$, so their indices differ by at least $Q_{k+1}$. Indeed for $0<h<Q_{k+1}$ write $(h,z)$ in the unimodular basis $(Q_k,P_k),(Q_{k+1},P_{k+1})$ of consecutive convergents. The first coefficient is nonzero and either the second vanishes or the two coefficients have opposite signs. The two basis errors have opposite signs, so $|h\theta-z|\ge\delta$. Each arc accounts for at most $\lceil T/Q_{k+1}\rceil$ indices. Reversing the endpoint conventions gives the same strict separation.
+\end{proof}
+
+\begin{theorem}[Exact closed-arc endpoints]\label{thm:endpoints}
+For $p,q,\rho,\xi$ as in the introduction, every closed arc of length $1/p$ is missed infinitely often by $\pi(\xi\beta^n)$. Every closed arc of length $(1+\rho-\rho^2)/p$ is missed infinitely often by $\pi(\xi(-\beta)^n)$.
+\end{theorem}
+\begin{proof}
+In either case a tail may be reindexed by absorbing the appropriate power into $\xi$. Lift the arc to a real interval $J$ of the same length and take $y_n\in J$ representing the orbit point. This choice handles arcs crossing zero, since $|J|<1$. The integers $x_n=\xi\lambda^n-y_n$ are unbounded and $s_n=Py_n-qy_{n+1}$ are bounded. To see that their carry word is aperiodic, observe that two positions a period apart on a periodic tail give $q^m\mid x_{a+h}-x_a$ for every $m$ by \eqref{eq:finite}. Hence the states repeat periodically there, contrary to \eqref{eq:growth}.
+
+For $P=p$ and $|J|=1/p$ the carries lie in an interval of length $1+\rho<2$ and take two consecutive values $k,k+1$. In Dubickas's reduction~\cite[Theorem 3]{Dub09}, a pair $1u1,0u0$ in the normalized word $s_n-k$, of length $m$, gives after iterating $y_{n+1}=\beta y_n-s_n/q$ and subtracting
+\[
+          (\beta^{m-1}+1)/q\le(\beta^m+1)|J|.
+\]
+The first terms on either side cancel when $|J|=1/p$, leaving $1/q\le1/p$. The word is therefore balanced and Sturmian. For any integer $W>w_0$, Lemma~\ref{lem:rotation} gives at most $2W$ discrepancies on $WQ_k$ letters. This contradicts Theorem~\ref{thm:moving} with $a=0$, $h=Q_k$.
+
+For $P=-p$ the carry is $v_n=-py_n-qy_{n+1}$. Telescoping gives
+\[
+            \sum_{i\ge0}v_{n+i}(-\rho)^{i+1}=qy_n .
+\]
+These sums lie in a real interval of length $\rho+\rho^2-\rho^3$. Lu and Zheng~\cite[Theorem 1.4, v3]{LZ2} classify every aperiodic finite integer alphabet word with its alternating tail sums so confined. Up to an additive integer, after a finite constant prefix it is the doubling of an irrational Sturmian word. Thus $v_{l+2j}=v_{l+2j+1}=d_j$ with $d_j$ a translated Sturmian letter. At shifts $2Q_k$ in this tail there are at most $4W$ mismatches on $2WQ_k$ positions. Apply Theorem~\ref{thm:moving} to the reindexed tail. Grouping each equal pair gives a shorter positive-base reduction. Set $X_j=x_{l+2j}$. Then
+\[
+                     q^2 X_{j+1}=p^2 X_j+(q-p)d_j .
+\]
+This is an unbounded lift in the positive base $p^2/q^2$, whose carry word has exactly the same mismatches as $d$. This last reduction permits Theorem~\ref{thm:two-return-sturmian} below to be used here as well.
+\end{proof}
+
+\begin{theorem}[Fast approach]\label{thm:fast}
+Let $I$ be any closed arc of length $1/p$. For every $\kappa>w_0$ and $\xi\ne0$,
+\[
+       \limsup_{n\to\infty}\beta^{\kappa n}
+             \dist\bigl(\pi(\xi\beta^n),I\bigr)=\infty .
+\]
+\end{theorem}
+\begin{proof}
+Otherwise for some $C>0$ the representatives $y_j$ of the orbit points lie, for $j\ge n$ large, within $\epsilon_n=C\beta^{-\kappa n}$ of one fixed real lift of $I$. Choose them consistently in an interval of length less than one. Their integer carries lie eventually in an interval of length less than two. Normalize the resulting alphabet to $\{0,1\}$, allowing a missing letter. If $1u1,0u0$ of length $m$ both occur beyond $n$, the calculation above now gives
+\[
+               1/q-1/p\le 2\epsilon_n(\beta^m+1).
+\]
+Choose a fixed $C'$ so this fails for $m\le M=\lfloor\kappa n-C'\rfloor$ and large $n$. The length-$M$ window beginning at $n$ is balanced.
+
+To represent a finite balanced word as a mechanical prefix, compare the densities of its factors. For factors with respective lengths and counts $(h,u),(k,v)$ one has $(u-1)/h<(v+1)/k$. If the inequality fails with $h>k$, delete a prefix of length $k$ from the first factor. Its count is at most $v+1$ by balance, so the violation persists. If $k>h$, delete a length-$h$ prefix from the second, whose count is at least $u-1$. Descent reaches equal lengths, an impossibility. Thus one can choose an irrational $0<\theta<1$ simultaneously between all lower and upper bounds. For the prefix counts $S_i$, the numbers $S_i-i\theta$ then have diameter less than one. Taking their maximum as intercept gives the asserted floor representation.
+
+Choose $w_0<w<\kappa$ and $0<\lambda_0<1$ so that $w+(1+w)\lambda_0<\kappa$. Put $H=\lfloor\lambda_0 n\rfloor$. For the mechanical extension of our window, choose a convergent denominator $h=Q_k\le H<Q_{k+1}$, $k\ge1$, if one exists. With $T=\lceil w(n+h)\rceil$, Lemma~\ref{lem:rotation} bounds the discrepancies by $2\lceil T/Q_{k+1}\rceil=O_{w,\lambda_0}(1)$. If $Q_1>H$, use $h=1$. The slope is less than $1/H$ and the first $T+1$ letters contain at most $(T+1)/H+1$ ones. Each accounts for at most two discrepancies. In both cases $T+h\le [w+(1+w)\lambda_0]n+1\le M$ eventually, so these are actual carry comparisons. The pairs $(n,h)$ contradict Theorem~\ref{thm:moving}.
+\end{proof}
+
+\clearpage
+\part{Proofs without the Subspace Theorem}
+\section{Two-return-tower transfer}
+\label{sec:two-return-transfer}
+
+In this part \(P=p\) and \(D=q\) denote the positive numerator and denominator. Put
+\[
+  \lambda=P/D,\qquad \alpha=D/P.
+\]
+An integer \(z\) realizes a finite word \(c_0\cdots c_{s-1}\) if there
+are integers \(x_0,\ldots,x_s\) with \(x_0=z\) and
+\(Dx_{n+1}=Px_n+c_n\) for \(0\le n<s\). All logarithms are natural.
+Fix a prime \(\ell\mid D\), write \(v=v_\ell(D)\), and normalize
+\(v_\ell(\ell)=1\).
+
+For a tile \(W=c_0\cdots c_{L-1}\), put
+\[
+ C_W=\sum_{j=0}^{L-1}c_j\alpha^j .
+\]
+If \(W\) takes \(x\) to \(x'\), iteration of the recurrence gives
+\begin{equation}
+ -Px=C_W+\alpha^L(-Px'),\qquad
+ P^{L-1}C_W\in\Z,\qquad
+ |C_W|\le \frac{P\max_j|c_j|}{P-D}.
+ \label{eq:two-return-telescope}
+\end{equation}
+The integrality of the endpoint will provide the local precision. Its
+ordinary absolute value need not be small.
+
+\subsection{Transfer at a finite target}
+
+Let \(g=g_0g_1\cdots\) be an infinite word on the labels \(A,B\). Write
+\(n_A(t),n_B(t)\) for their counts before position \(t\), and set
+\[
+ m_t=X^{n_A(t)}Y^{n_B(t)},\qquad
+ G_H(X,Y)=\sum_{t:g_t=H}m_t\quad(H=A,B).
+\]
+The total degree of \(m_t\) is \(t\). Summing \(m_t-m_{t+1}\) gives
+\begin{equation}
+ (1-X)G_A+(1-Y)G_B=1.
+ \label{eq:two-return-labels}
+\end{equation}
+At \(X=\alpha^a,Y=\alpha^b\), for \(a,b\ge1\), these series converge
+both in \(\Q_\ell\) and in \(\R\). We distinguish the two evaluations
+throughout.
+
+\begin{lemma}[The series of a marked label]
+\label{lem:two-return-label-series}
+If \(g\) is eventually periodic, there are \(e,f\ge0\), \(e+f>0\),
+and \(F\in\Z[X,Y]\) such that
+\((1-X^eY^f)G_B=F\).
+If \(g\) is not eventually periodic, \(G_B\) is transcendental over
+\(\Q(X,Y)\). Moreover, for all integers \(u,w\ge1\) and \(a_0,b_0\ge0\),
+\[
+ \Psi(T)=G_B(\alpha^{a_0}T^u,\alpha^{b_0}T^w)
+\]
+is then transcendental over \(\Q(T)\).
+\end{lemma}
+
+\begin{proof}
+In the periodic tail each full period multiplies the starting monomial
+by \(X^eY^f\), where \(e,f\) count its labels. Summation of the geometric
+series proves the first assertion, including \(F=0\) when no \(B\)
+occurs.
+
+For the one-variable assertion, write \(\Psi=\sum_{n\ge0}\psi_nT^n\).
+Each \(B\) contributes at the distinct exponent \(u n_A(t)+w n_B(t)\)
+with coefficient \(\alpha^{a_0n_A(t)+b_0n_B(t)}\).
+Suppose that \(\Psi\) is algebraic. Differentiating its minimal polynomial
+in characteristic zero shows that \(\Psi'\in\Q(T,\Psi)\), and hence this
+finite extension of \(\Q(T)\) is closed under differentiation. Linear
+dependence of the derivatives yields a nonzero equation
+\(\sum_{j,m}r_{jm}T^m\Psi^{(j)}=0\) with rational constants \(r_{jm}\).
+In the coefficient of \(T^n\), the multiplier of \(\psi_{n+\delta}\)
+is \(\sum_j r_{j,j-\delta}(n+\delta)_j\), where \((x)_j\) is the
+falling factorial. The distinct degrees in this sum prevent it from
+vanishing identically whenever some \(r_{j,j-\delta}\ne0\).
+Translating the index therefore gives
+\[
+ \sum_{i=0}^d P_i(n)\psi_{n+i}=0\quad(n\gg1),
+ \qquad P_i\in\Q[n],\quad P_d\ne0 .
+\]
+
+Divide each nonzero window \((\psi_n,\ldots,\psi_{n+d})\) by its
+first nonzero entry. There are finitely many resulting vectors. Indeed,
+two marked positions contributing in this window differ by at most
+\(d\) label steps, and their coefficient ratio is
+\(\alpha^{a_0h+b_0k}\) with \(0\le h,k\le d\). For each normalized
+vector \(\omega\) occurring infinitely often,
+\(\sum_iP_i(x)\omega_i\) vanishes identically. Discard the finitely many
+occurrences of all other shapes and choose an integer \(x\) with
+\(P_d(x)\ne0\). We obtain a constant-coefficient homogeneous recurrence
+on the entire tail, including its zero windows. If \(d=0\), the support
+is finite. Otherwise the projective class of each \(d\)-term window,
+with a separate class for zero, determines the next class. Finitely
+many classes occur, so the support is eventually periodic. Successive
+points of an infinite support differ by \(w+u h\), where \(h\) is the
+number of \(A\)'s between successive \(B\)'s. Its eventually periodic
+gaps therefore recover an eventually periodic label word. A finite
+support gives a tail of \(A\)'s. Both contradict the hypothesis.
+
+Finally, a nonzero polynomial relation \(Q(X,Y,G_B)=0\) would remain
+a nonzero polynomial relation after \(X=T,\ Y=T^w\) for any integer
+\(w>\deg_X Q\). Indeed the images of the monomials in each coefficient
+of \(Q\), viewed as a polynomial in its last variable, have distinct
+exponents. The one-variable assertion with \(a_0=b_0=0,\ u=1\)
+excludes this relation.
+\end{proof}
+
+\begin{lemma}[Finite-prefix transfer]
+\label{lem:two-return-transfer}
+Fix an integer \(K\ge1\), \(h\ge0\), and \(C_0\ge1\). Let \(a_i, b_i\) be positive integers with \(a_i\le b_i\le K a_i\) and \(a_i\to\infty\), and put
+\(U_i=\alpha^{a_i}, V_i=\alpha^{b_i}\). Suppose that
+\[
+ w_i,\ P^{a_i}c_{A,i},\ P^{b_i}c_{B,i}\in\Z,\qquad
+ |w_i|\le C_0P^{ha_i},\qquad |c_{A,i}|,|c_{B,i}|\le C_0 .
+\]
+Suppose there is a fixed infinite label word \(g\) and integers
+\(n_i\to\infty\) such that
+\begin{equation}
+ v_\ell\left(w_i-\sum_{t<n_i}c_{g_t,i}m_t(U_i,V_i)\right)
+       \ge n_i a_i v .
+ \label{eq:two-return-local-target}
+\end{equation}
+Then for all sufficiently large \(i\) one has the real identity
+\begin{equation}
+ w_i=c_{A,i}G_A(U_i,V_i)+c_{B,i}G_B(U_i,V_i).
+ \label{eq:two-return-real-target}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Every omitted term in \eqref{eq:two-return-local-target} has valuation
+at least \(n_i a_i v\). Drop the index \(i\) temporarily and put
+\[
+ \Delta=c_B(1-U)-c_A(1-V),\qquad R=w(1-U)-c_A .
+\]
+By \eqref{eq:two-return-labels} the required real identity is equivalent
+to \(\Delta G_B=R\) over \(\R\), and its local counterpart satisfies
+\begin{equation}
+ v_\ell(\Delta G_B(U,V)-R)\ge n_iav .
+ \label{eq:two-return-reduced-target}
+\end{equation}
+With \(H=1+K+h\), the numbers \(R'=P^{a+b}R\) and
+\(\Delta'=P^{a+b}\Delta\) are integers satisfying
+\[
+ |R'|\le2C_0P^{Ha},\qquad |\Delta'|\le2C_0P^{(1+K)a}.
+\]
+Clearing these powers of \(P\) preserves \(\ell\)-adic valuations.
+If \(\Delta=0\), the valuation bound forces \(R'=0\) for large \(i\),
+since a nonzero integer \(m\) satisfies
+\(v_\ell(m)\log\ell\le\log|m|\).
+
+If \(g\) is eventually periodic, take \(F,e,f\) from
+Lemma~\ref{lem:two-return-label-series}. The rational number
+\[
+ \Delta F(U,V)-R(1-U^eV^f)
+\]
+has valuation at least \(n_iav\). For a fixed integer \(d\) bounding
+the total degrees of both \(F\) and \(1-X^eY^f\), multiplication
+by \(P^{a+b+db}\) gives an integer of absolute value
+\(O(P^{(H+dK)a})\). Thus the rational number vanishes for large \(i\).
+Since \(0<U^eV^f<1\), this gives the real identity.
+
+Suppose, towards a contradiction, that the real identity fails on an
+infinite subsequence. We may now assume \(g\) is not eventually periodic
+and \(\Delta\ne0\). With \(y_i=R'_i/\Delta'_i\),
+\begin{equation}
+ \nu_i:=v_\ell(G_B(U_i,V_i)-y_i)
+ \ge n_i a_i v-\frac{(1+K)a_i\log P+\log(2C_0)}{\log\ell},
+ \qquad \nu_i/a_i\longrightarrow\infty .
+ \label{eq:two-return-precision}
+\end{equation}
+In particular \(y_i\) is \(\ell\)-integral eventually.
+
+First suppose that
+\[
+ |s a_i+t b_i|\longrightarrow\infty
+ \quad\text{for every }(s,t)\in\Z^2\setminus\{(0,0)\}.
+\]
+Choose positive integers
+\[
+ \mu\ge\frac{(1+K)\log P+1}{v\log\ell},\qquad
+ M=\mu^2,\qquad N>HM\log P,\qquad r=N\mu .
+\]
+There is a nonzero integer polynomial \(Q(X,Y,Z)\) of respective
+degrees at most \(N,N,M\) such that
+\(\mathcal E=Q(X,Y,G_B)\) vanishes below total degree \(r\).
+The \(r(r+1)/2\) linear conditions are fewer than the
+\((N+1)^2(M+1)\) unknowns. Lemma~\ref{lem:two-return-label-series}
+gives \(\mathcal E\ne0\). Let \(d_0\ge r\) be its first total degree,
+and let \(c_*\) be the maximum coefficient valuation among its nonzero
+terms of total degree at most \(K d_0\). For large \(i\), the weights
+\(j a_i+k b_i\) of these finitely many terms are pairwise separated
+by more than \(c_*\). The smallest weight is at most \(K d_0a_i\).
+Terms outside this finite set have valuation at least
+\((K d_0+1)a_i v\). Hence the term of smallest weight has strictly
+smallest valuation once \(a_i v>c_*\), and
+\[
+ r a_i v\le v_\ell(\mathcal E(U_i,V_i))\le K d_0a_i v+c_* .
+\]
+Replacing \(G_B(U_i,V_i)\) by \(y_i\) changes the value by a quantity
+of valuation at least \(\nu_i\), since all arguments are
+\(\ell\)-integral. Thus
+\[
+ I_i=P^{N(a_i+b_i)}(\Delta'_i)^M Q(U_i,V_i,y_i)
+\]
+is a nonzero integer of valuation at least \(r a_i v\). Clearing each
+monomial separately gives
+\[
+ |I_i|\le\|Q\|_1(2C_0)^M
+            P^{((1+K)N+HM)a_i},
+\]
+where \(\|Q\|_1\) is the sum of the absolute coefficients.
+After division by \(a_i\) and passage to the limit this implies
+\(N\mu v\log\ell\le((1+K)N+HM)\log P\), contrary to the two choices
+of \(\mu\) and \(N\).
+
+If the displayed separation condition fails, one fixed nonzero
+integer combination of \(a_i,b_i\) is bounded infinitely often.
+Pass to a subsequence on which it is constant. Positivity and
+divergence of both lengths give a relation
+\(w a_i-u b_i=c\) with coprime \(u,w\ge1\). Pass to increasing
+\(a_i\) and subtract the first pair \((a_0,b_0)\). Then
+\[
+ a_i=a_0+u t_i,\qquad b_i=b_0+w t_i,\qquad t_i\to\infty .
+\]
+This includes equal lengths, with \(u=w=1\). Put \(T_i=\alpha^{t_i}\).
+By Lemma~\ref{lem:two-return-label-series},
+\(\Psi(T)=G_B(\alpha^{a_0}T^u,\alpha^{b_0}T^w)\) is transcendental.
+Its coefficients are in \(\Z[1/P]\). Choose positive integers
+\[
+ M\ge\frac{\log P}{v\log\ell},\qquad
+ N>\frac{HuM\log P}{v\log\ell},\qquad r=(N+1)(M+1)-1 .
+\]
+There are \(r+1\) coefficients of a polynomial \(Q(T,Z)\) of bidegree
+at most \((N,M)\). Imposing \(r\) rational linear conditions and
+clearing denominators gives a nonzero integer \(Q\) such that
+\(Q(T,\Psi(T))\) begins in some degree \(d_0\ge r\), with coefficient
+\(\epsilon_{d_0}\ne0\). Every coefficient is \(\ell\)-integral, so its
+value at \(T_i\) has valuation exactly
+\(d_0t_i v+v_\ell(\epsilon_{d_0})\) once
+\(t_i v>v_\ell(\epsilon_{d_0})\). By \eqref{eq:two-return-precision},
+\(\nu_i/t_i\to\infty\). Replacement by \(y_i\) again preserves the
+valuation. Consequently
+\[
+ 0<\left|P^{Nt_i}(\Delta'_i)^M Q(T_i,y_i)\right|
+ \le \|Q\|_1(2C_0)^M P^{Nt_i+HM a_i},
+\]
+and the integer on the left has valuation at least \(r t_i v\).
+It follows that \(r v\log\ell\le(N+HuM)\log P\).
+But \(r=NM+N+M\), with \(NMv\log\ell\ge N\log P\) and
+\(Nv\log\ell>HuM\log P\). This exhausts the possible subsequences.
+\end{proof}
+
+\begin{proposition}[Two comparable tiles, including equal lengths]
+\label{prop:equaltiles}
+Fix \(S\ge0,\ C\ge0,\ K\ge1\). There exist \(L_0,M_0\), depending
+only on \(P,D,S,C,K\), with the following property. Two tiles with
+integer letters in \([0,S]\), of lengths \(L\le b\le KL\), cannot
+realize a concatenation of \(M\) tiles from a positive integer
+\(z\le e^{CL}\) when \(L\ge L_0,\ M\ge M_0\). The order of the tiles
+is arbitrary. For letters in \([-S,S]\) the same conclusion holds
+for either sign of the start under
+\(S/(P-D)<|z|\le e^{CL}\).
+\end{proposition}
+
+\begin{proof}
+If the conclusion failed, there would be examples with
+\(L_i,M_i\to\infty\). Extend the finite label words arbitrarily and
+extract a coordinatewise limit \(g\). On a subsequence the first
+\(n_i\le M_i\) labels agree with \(g\), with \(n_i\to\infty\).
+Use \(a_i=L_i,\ w_i=-Pz_i,\ c_{A,i}=C_{A_i},\
+c_{B,i}=C_{B_i}\). Equation~\eqref{eq:two-return-telescope} gives
+the height hypotheses of Lemma~\ref{lem:two-return-transfer} with
+\(h=C/\log P\) and \(K\) rounded up to an integer. Iteration gives
+\[
+ w_i-\sum_{t<n_i}c_{g_t,i}m_t(U_i,V_i)
+   =m_{n_i}(U_i,V_i)(-Px_{\rm end}).
+\]
+The endpoint is an integer and the prefactor has valuation at least
+\(n_iL_i v\). The lemma therefore gives \eqref{eq:two-return-real-target}.
+For nonnegative letters its right side is nonnegative, whereas
+\(-Pz_i<0\). For signed letters its right side is the discounted real
+sum of the digits of the infinite concatenation in order \(g\), of
+absolute value at most \(S/(1-\alpha)=PS/(P-D)\). This contradicts
+the asserted strict bound on \(|z_i|\).
+\end{proof}
+
+\subsection{The rotation towers}
+
+Write an irrational slope as
+\(\vartheta=[0;\zeta_1,\zeta_2,\ldots]\), with convergents \(p_j/q_j\),
+\(q_{-1}=0,\ q_0=1\). Put \(\delta_j=|q_j\vartheta-p_j|\) and
+\(\delta_{-1}=1\). A lower mechanical word of intercept \(\rho\) is
+\[
+ u_n=\lfloor(n+1)\vartheta+\rho\rfloor-\lfloor n\vartheta+\rho\rfloor .
+\]
+We use the classical Morse--Hedlund characterization of Sturmian words
+as irrational lower or upper mechanical words. The upper word, defined
+using ceilings, is the complement of the lower word of slope
+\(1-\vartheta\) and intercept \(-\rho\).
+
+\begin{lemma}[Two return towers]
+\label{lem:two-return-towers}
+At every level \(j\ge2\) a lower mechanical word is, from an offset
+\(0\le o<b\), a concatenation of two words of lengths
+\[
+ a=q_{j+1},\qquad b=q_{j+1}+q_j\le2a .
+\]
+For a fixed irrational slope and each
+\((s,t)\in\Z^2\setminus\{(0,0)\}\), one has
+\(\lvert s a+t b\rvert\to\infty\) as \(j\to\infty\).
+\end{lemma}
+
+\begin{proof}
+The convergent recurrence and adjacent determinant of absolute value
+one give
+\[
+ q_j\vartheta-p_j=(-1)^j\delta_j,\quad
+ \delta_{j-1}=\zeta_{j+1}\delta_j+\delta_{j+1},\quad
+ q_{j+1}\delta_j+q_j\delta_{j+1}=1 .
+\]
+Also \(\|h\vartheta\|\ge\delta_j\) for \(0<h<q_{j+1}\).
+Indeed express \((k,h)\) in the unimodular basis of adjacent
+convergents. The coefficient of \((p_j,q_j)\) is nonzero, and the
+other coefficient is zero or has opposite sign. The two convergent
+errors have opposite signs, so the resulting terms in
+\(h\vartheta-k\) cannot cancel.
+
+Let \(R(x)=x+\vartheta\) on \(\R/\Z\), and \(I=[0,\delta_j)\).
+Write \(\eta=\delta_{j+1}\). If the translation by \(R^a\) is
+\(+\eta\), take \(I_A=[0,\delta_j-\eta)\) and
+\(I_B=[\delta_j-\eta,\delta_j)\). If it is \(-\eta\), take
+\(I_A=[\eta,\delta_j)\) and \(I_B=[0,\eta)\). In the first case
+\(R^aI_A=[\eta,\delta_j)\) and \(R^bI_B=[0,\eta)\).
+In the second case the images are \([0,\delta_j-\eta)\) and
+\([\delta_j-\eta,\delta_j)\), respectively. In either case \(R^aI_B\)
+misses \(I\), using \(\delta_j+\eta\le1\).
+There is no earlier return at \(0<h<a\), by the bound on
+\(\|h\vartheta\|\). A return at \(a<h<b\) would give
+\[
+ 0<h-a<q_j,\qquad
+ \|(h-a)\vartheta\|<\delta_j+\eta\le\delta_{j-1},
+\]
+again impossible. These are therefore the first returns.
+
+The levels \(R^h I_A\) for \(0\le h<a\) and \(R^h I_B\) for
+\(0\le h<b\) are disjoint by the first-return property. Their total
+length is \(a(\delta_j-\eta)+b\eta=1\), so the half-open levels cover
+the circle, including their endpoints. A point on a base has offset
+zero. A point on level \(h>0\) reaches the base within \(b-h<b\)
+steps. The word reads the indicator of \([-\vartheta,0)\). The endpoint
+\(0\) is a left endpoint of a base level. Its preimage \(-\vartheta\)
+lies on a top level, since its image is on the base, and is the left
+endpoint of that level, since the two return images partition the base
+into left-closed intervals. Thus the indicator is constant on each
+level. Reading up each tower gives a single word of its height for
+every starting point on its base.
+
+Finally suppose a fixed combination \(E q_{j+1}+Fq_j\) is bounded
+on an infinite subsequence. Pass to a constant value \(H\). Then
+\[
+ H\vartheta-(E p_{j+1}+F p_j)\longrightarrow0 .
+\]
+The integers in parentheses eventually equal \(H\vartheta\).
+Irrationality forces \(H=0\). Unimodularity gives
+\(\gcd(q_j,q_{j+1})=1\), whence \(q_j\mid E\) on the subsequence.
+Thus \(E=F=0\). Taking \(E=s+t,\ F=t\) proves the assertion.
+\end{proof}
+
+\begin{theorem}[Exclusion of Sturmian carries for starting states of either sign]
+\label{thm:two-return-sturmian}
+An unbounded integer orbit \(Dx_{n+1}=Px_n+c_n\) cannot have
+\(c_n=\phi(u_n)\) for a Sturmian word \(u\) and a map
+\(\phi:\{0,1\}\to\Z\). In particular this holds for the two consecutive
+carry values \(k,k+1\) for every \(k\in\Z\).
+\end{theorem}
+
+\begin{proof}
+Put \(S=\max|\phi|\). The differences of \(x_n\lambda^{-n}\) are
+\(c_n\alpha^n/P\). Summing their tail gives a real \(\xi\) with
+\[
+ |x_n-\xi\lambda^n|\le S/(P-D).
+\]
+Unboundedness gives \(\xi\ne0\). Discard a fixed initial segment so
+that \emph{every} remaining state has absolute value greater than
+\(S/(P-D)\). A suffix changes the mechanical intercept, and complementation
+can be absorbed in \(\phi\). Apply Lemma~\ref{lem:two-return-towers}
+on this suffix. At level \(j\) the offset is \(o_j<2a_j\), so its
+state has absolute value at most \(C_1\lambda^{2a_j}\), with \(C_1\)
+independent of \(j\). The first \(j\) tiles give arbitrarily many
+tiles at lengths \(a_j\to\infty\). The signed assertion of
+Proposition~\ref{prop:equaltiles} gives a contradiction for either
+sign of \(\xi\). Applying this exclusion to the positive endpoint lift of Theorem~\ref{thm:endpoints} gives a second proof of that endpoint. For a fixed slope only the nonresonant case of
+Lemma~\ref{lem:two-return-transfer} is needed.
+\end{proof}
+
+\section{Shift disagreements for canonical ceiling starts}
+\label{sec:canonical-shift-errors}
+
+In this section \(P>D\ge2\) are coprime and
+\[
+ z_{n+1}=\lceil Pz_n/D\rceil,\qquad z_0=z\in\Z_{>0},\qquad
+ c_n=Dz_{n+1}-Pz_n\in\{0,\ldots,D-1\}.
+\]
+Write
+\[
+ \lambda=P/D,\qquad a=\log\lambda,\qquad d=\log D,\qquad
+ \theta=a/d=w_0,\qquad B=(D-1)/(P-D).
+\]
+The bounds \(z\lambda^n\le z_n\le(z+B)\lambda^n\) follow by iterating
+the recurrence. For a shift \(r\ge1\), write
+\(u_t=z_{r+t}-z_t>0\), \(h_t=c_{r+t}-c_t\). Then
+\begin{equation}
+ D u_{t+1}=P u_t+h_t,\qquad 0<u_t\le(z+B)\lambda^{r+t}.
+ \label{eq:canonical-differences}
+\end{equation}
+
+\begin{theorem}[One disagreement and a bounded number of disagreements]
+\label{thm:canonical-shift-errors}
+Fix \(z,P,D\) and an integer \(E\ge0\). If
+\[
+ w>(1+\theta)^{\lceil(E+1)/2\rceil}-1 ,
+\]
+only finitely many \(r\) have at most \(E\) disagreements between the
+first \(\lfloor wr\rfloor\) carries and their shift by \(r\).
+In particular \(w>\theta\) suffices for at most one disagreement.
+\end{theorem}
+
+\begin{proof}
+Put \(m=\lfloor wr\rfloor\). A clean interval of length \(g\) at time
+\(t\) gives \(D^g\mid u_t\), by \eqref{eq:canonical-differences} and
+coprimality. With no error, \(md\le ar+\log(z+B)\).
+
+Suppose there is exactly one error, at \(0\le t<m\), of value \(h\ne0\).
+Then \(u_0=D^t k,\ u_t=P^t k\), and
+\[
+ D^{m-t}u_m=P^{m-t-1}(P^{t+1}k+h).
+\]
+For \(X=P^{t+1}k=P\lambda^t u_0\) this gives
+\[
+ P^{t+1}\mid X,\qquad D^{m-t}\mid X+h,\qquad
+ \log X\le a(r+t)+O(1).
+\]
+Here \(X\to\infty\) with \(r\), since \(u_0\ge z(\lambda^r-1)\).
+On a purported infinite family fix the signed error \(h\).
+Theorem~\ref{thm:integer-two-targets} below, applied to the primes of
+\(P\) with target zero and those of \(D\) with target \(-h\), bounds
+the sum of the two logarithmic divisibilities by
+\(\log X+o(\log X)\). Their sum is at least
+\[
+ (t+1)\log P+(m-t)d=ta+wrd+O(1).
+\]
+Since \(\log X=O(r)\), this is impossible when \(wd>a\).
+
+For the general case, on an infinite family fix the number
+\(1\le e\le E\) of errors and their signed values. Write their positions
+as \(t_1<\cdots<t_e\), with \(t_0=0,\ t_{e+1}=m\).
+For \(1\le j\le e\) take \(X_j=P u_{t_j}\). The clean steps preceding
+\(t_j\) give \(P^{t_j-t_{j-1}}\mid X_j\), with an extra factor \(P\)
+available for \(j=1\). The error step and the following clean steps give
+\(D^{t_{j+1}-t_j}\mid X_j+h_{t_j}\). Each \(X_j\to\infty\), since
+\(u_t\ge(\lambda^r-1)z_t\), and
+\(\log X_j\le a(r+t_j)+O(1)=O(r)\). Applying the same two-target
+estimate to each \(j\) yields
+\[
+ (t_j-t_{j-1})\log P+(t_{j+1}-t_j)d
+      \le a(r+t_j)+o(r),
+ \qquad
+ t_{j+1}\le\theta r+(1+\theta)t_{j-1}+o(r).
+\]
+Also \(t_1d\le ar+O(1)\) by the initial clean stretch. Induction on
+the two parities gives
+\[
+ t_k\le\big((1+\theta)^{\lceil k/2\rceil}-1\big)r+o(r)
+       \qquad(1\le k\le e+1).
+\]
+Taking \(k=e+1\) proves the theorem.
+\end{proof}
+
+\subsection{Explicit bounds in base \(4/3\)}
+
+\begin{proposition}[Repeated factors and balanced prefixes]
+\label{prop:four-thirds-balanced}
+Suppose \(P=4,\ D=3\). If two identical length-\(m\) factors in a
+realized prefix begin at \(i<j\), then
+\[
+                  3^m\le z_j-z_i<(z+2)(4/3)^j .
+\]
+For a balanced binary carry prefix of length \(s\), with any fixed
+coding of its two symbols into canonical carries, one has
+\[
+ z\ge \frac34(9/4)^{\lfloor(s-1)/2\rfloor}-2
+    \ge \frac13(3/2)^s-2 .
+\]
+In particular \(z\ge(3/2)^{s/2}\) for \(s\ge8\).
+\end{proposition}
+
+\begin{proof}
+Subtract the recurrences on the matching factors. This gives
+\(3^m\mid z_j-z_i\), and strict increase and the bound
+\(z_j\le(z+2)(4/3)^j\) give the first assertion.
+The mechanical representation in the proof of Theorem~\ref{thm:fast} gives at most \(m+1\)
+length-\(m\) factors because the rotation itinerary can change only at
+\(-h\vartheta\) for \(0\le h\le m\), and each cut takes the value of
+its right-hand interval. Coding the symbols preserves this upper bound.
+With \(m=\lfloor(s-1)/2\rfloor\), the first \(m+2\) starts all fit,
+so a repeat has \(j\le m+1\). The first lower bound follows. The
+second uses \(m\ge s/2-1\). For \(s\ge8\),
+\(y=(3/2)^{s/2}\ge(3/2)^4\) satisfies \(y^2/3-2\ge y\).
+\end{proof}
+
+\begin{theorem}[Six equal-length tiles in base \(4/3\)]
+\label{thm:four-thirds-six-tiles}
+Let \(L\ge3\) and \(1\le z\le e^L\). The first \(6L\) canonical
+carries from \(z\) in base \(4/3\) cannot be a concatenation of six
+tiles drawn from a dictionary of at most two length-\(L\) words.
+\end{theorem}
+
+\begin{proof}
+The six labels give five adjacent pairs and there are at most four
+pair types. Two equal pairs give a repeated length-\(2L\) factor
+with later start at most \(4L\). Thus
+\[
+ 3^{2L}<(e^L+2)(4/3)^{4L},\qquad (729/256)^L<e^L+2 .
+\]
+But \(e<11/4<729/256\) and
+\((729/256)^3-(11/4)^3>2\). The difference of these two powers
+increases for integer exponents \(L\ge3\), a contradiction.
+\end{proof}
+\clearpage
+\part{Uniform improvement}
+\section{From an arbitrary arc to two nearby unit carries}\label{sec:uniform}
+In this section $P=p>0$, $d=p-q$ and $\rho=q/p$. Define the decreasing positive sequence
+\[
+                  D_h=\frac{(1-\rho)\rho^{h-1}}{1+\rho^h}\qquad(h\ge1).
+\]
+The integer recurrences below must hold at every time. For $q>2$ a finite binary carry history can fail to have an infinite continuation.
+
+\begin{theorem}[Four equivalent improvements]\label{thm:four}
+For each fixed coprime $p>q\ge2$ the following are equivalent.
+\begin{enumerate}
+\item There exists $\delta>0$ such that every nonzero real orbit $\pi(\xi\beta^n)$ escapes every closed arc of length $(1+\delta)/p$ infinitely often.
+\item There exists $\delta_0>0$ for which the same conclusion holds for the single arc $\pi([0,(1+\delta_0)/p])$.
+\item There is a $K\ge1$ such that every infinite unbounded integer solution
+$ qY_{n+1}=pY_n+e_n$, $e_n\in\{0,1\}$, has $e_i=e_j=1$ for some $0<j-i\le K$.
+\item There is a $K'\ge1$ with the same assertion for $qZ_{n+1}=pZ_n+d e_n$, $e_n\in\{0,1\}$.
+\end{enumerate}
+In particular (3) gives (1) with $\delta=D_{2d(K+1)}/2$.
+\end{theorem}
+
+\begin{proof}
+Reindexing a tail reduces infinite escape to excluding confinement from time zero for every multiplier. Clearly (1) implies (2). Given a trajectory in (3), its limit $\xi=\lim\rho^nY_n$ satisfies
+\[
+             \xi\beta^n-Y_n=\frac1p\sum_{j\ge0}e_{n+j}\rho^j .
+\]
+Unboundedness makes $\xi\ne0$. If the ones are more than $K$ steps apart, the sum is at most $1/(1-\rho^{K+1})$ at every time. Failure of (3) for arbitrarily large $K$ would contradict (2). Multiplying $Y_n$ by $d$ gives a $Z$ with the same digits, so (4) implies (3).
+
+We construct separated digits from a narrow interval. Fix an integer $H\ge1$ and suppose an orbit lies in an arc of length $L=(1+\delta)/p$, where $0<\delta<D_{2H}$. Lift as in Theorem~\ref{thm:endpoints}. Since $\delta<D_1=(p-q)/(p+q)$ we have $(p+q)L<2$. Hence $qx_{n+1}=px_n+k+u_n$ for some integer $k$ and binary word $u$. Put $V_n=\sum_{j\ge0}u_{n+j}\rho^j$. The tail identity gives $V_n=py_n-pk/d$, so the $V_n$ lie in an interval of width $\ell=pL$. If $1v1$ and $0v0$ both occur with length $h$, the difference of their $V$-values is at least $1+\rho^{h-1}-\ell\rho^h$. It is also at most $\ell$. Rearranging gives $\ell-1\ge D_h$. By the shortest violating pair argument of Section~\ref{sec:endpoints}, all factors of lengths at most $2H$ are balanced against all factors of the same length.
+
+There is a \emph{common} irrational slope $\theta$ such that each length-$2H$ block has a lower mechanical representation of slope $\theta$, with its own intercept. Indeed, apply the length-and-count descent in the proof of Theorem~\ref{thm:fast} to the set of all factors of lengths at most $2H$. This is a finite set closed under taking nonempty factors. The same strict inequalities hold across blocks from different positions. Choose $\theta$ in their common open interval and use the maximum of the adjusted prefix counts for each block separately.
+
+Choose $1\le b\le H$ minimizing $\|b\theta\|$, let $c$ be the nearest integer to $b\theta$, and let $\sigma$ be the sign of $b\theta-c$. Define
+\[
+ v_n=\sigma\left(\sum_{h=0}^{b-1}u_{n+h}-c\right),\qquad
+ X_n=\sigma\sum_{h=0}^{b-1}x_{n+h},\qquad k'=\sigma(bk+c).
+\]
+In the mechanical representation of any length-$2H$ block, subtraction of two floors $b$ steps apart shows that $v_n\in\{0,1\}$, with $v_n=1$ precisely on a half-open phase arc of length $\|b\theta\|$. If two ones were $j$ steps apart for $1\le j\le H$, both tests would fit inside a single block of length $b+j\le2H$. Its two phases would give $\|j\theta\|<\|b\theta\|$, a contradiction. Thus $v$ has ones more than $H$ apart. The new integer sequence satisfies
+\[
+       qX_{n+1}=pX_n+k'+v_n,\qquad
+       X_n=\sigma\xi\beta^n\sum_{h=0}^{b-1}\beta^h+O(1).
+\]
+In particular $Z_n=dX_n+k'$ gives an unbounded trajectory in (4) with widely separated ones.
+
+For (3) implies (1), take $R=K+1$, $H=dR$. Summing $d$ copies at spacing $R$ removes the offset and gives
+\[
+       Y_n=k'+\sum_{j=0}^{d-1}X_{n+jR},\qquad
+       qY_{n+1}-pY_n=\sum_{j=0}^{d-1}v_{n+jR}.
+\]
+The coefficient of $\beta^n$ in $Y_n$ is nonzero. A single event of $v$ contributes at positions $R$ apart, and the positions arising from distinct events are more than $dR-(d-1)R=R$ apart. Thus the new carries belong to $\{0,1\}$ and any two ones are at least $K+1$ apart. This contradicts (3) for the claimed $\delta$.
+
+Finally (1) implies (4). Every $Z_n$ in (4) has the same residue $j\bmod d$ since $(q,d)=1$. Write $Z_n=dX_n+j$. Then $qX_{n+1}=pX_n+j+e_n$, and the tail formula gives an orbit in the arc beginning at $j/d$ of length at most $1/[p(1-\rho^{K'+1})]$ whenever all the ones are more than $K'$ apart. Unboundedness again supplies a nonzero multiplier. Arbitrarily large $K'$ are incompatible with (1).
+\end{proof}
+
+For the ceiling map $Y\mapsto\lceil pY/q\rceil$, the carry is the unique residue of $-pY$ in $\{0,\ldots,q-1\}$. Condition (3) thus says that every unbounded ceiling orbit either has a carry at least two or has a pair of unit carries at distance at most $K$. At $5/2$ every carry is already binary and equals $Y\bmod 2$. Positive states strictly increase and negative states strictly decrease. The question concerns the distance between the two odd times, with no prescribed bound on the time of the first.
+
+\clearpage
+\part{Odd times and their gaps}
+\section{Counting unit carries}\label{sec:counts}
+\subsection{A finite history in a general rational base}
+\begin{theorem}[Finite-history bound]\label{thm:history}
+Let $p>q\ge2$ be coprime. For any $a>0$ there is $C_{a,p,q}$ such that for every finite integer trajectory $qY_{n+1}=pY_n+e_n$, $0\le n<N$, with $Y_0\ne0$ and $e_n\in\{0,1\}$,
+\[
+       N\le C_{a,p,q}\bigl(1+\log(2+|Y_0|)\bigr)
+                  \exp\!\bigl(a\,m(N)\bigr),
+       \qquad m(N)=\sum_{n<N}e_n .
+\]
+In particular $m(N)/\log N\to\infty$ along each infinite such trajectory.
+\end{theorem}
+\begin{proof}
+Put $M=1+\log(2+|Y_0|)$. Iteration gives
+$|Y_n|\le\beta^n(|Y_0|+1/(p-q))$. A nonzero state preserves its sign and strictly increases in absolute value at each step, except for the fixed state $-1$ when $p=q+1$. Indeed $(p-q)|Y_n|>1$ suffices for strict increase on the negative side, and when equality holds the only admissible outgoing carry is one. The fixed trajectory has $m(N)=N$ and satisfies the assertion directly. In all other cases $|Y_n|\ge n+1$.
+
+Choose a fixed integer $B>1$ with $(B-1)\log q/2>1+\log\beta$, and an integer $D\ge1$ with $\log B/(D+1)\le a$. For $n\ge M$ the growth bound gives $\log |Y_n|\le n(1+\log\beta)$. If the window $[n,Bn)$ is available, \eqref{eq:finite} yields
+\[
+ pY_n+\sum_{j=0}^{(B-1)n-1} e_{n+j}\rho^j
+       \in q^{(B-1)n}\Z[1/p].
+\]
+The size hypothesis in Lemma~\ref{lem:sparse} holds with $\varepsilon=1/2$. With at most $D$ events the lemma bounds $|Y_n|$ by a constant $C$ depending only on $p,q,D$. Consequently every whole such window beyond $C$ contains at least $D+1$ events. Start at $n_*=\lceil M+C+1\rceil$ and use $n_*B^j$ as successive endpoints. If $N\ge n_*$ and $J=\lfloor\log_B(N/n_*)\rfloor$, then $J(D+1)\le m(N)$ and $N<B n_*\exp(a\,m(N))$. This bound also holds for $N<n_*$. As $n_*\ll_{a,p,q}M$, the asserted inequality follows. For a fixed start take logarithms and let $a$ decrease to zero.
+\end{proof}
+
+\subsection{A lower bound for the number of odd times at base \(5/2\)}
+
+Let \(Y_0\in\Z\setminus\{0\}\), and write the recurrence and its odd-time
+count as
+\[
+  2Y_{n+1}=5Y_n+e_n,\qquad
+  e_n\in\{0,1\},\qquad e_n\equiv Y_n\pmod 2,\qquad
+  m(N)=\sum_{0\le n<N}e_n.
+\]
+Throughout this subsection \(\log\) denotes the logarithm to base \(2\).
+
+\begin{theorem}[Odd-count lower bound at $5/2$]\label{thm:oddcount}
+There are absolute constants \(c,C>0\) such that every nonzero integer
+start satisfies
+\[
+  m(N)\ge c\,\frac{(\log N)^2}{\log\log N}
+\]
+for all sufficiently large integers \(N\), with the threshold allowed to
+depend on \(Y_0\). If \(t_j\) denotes the time of the \(j\)-th odd term,
+numbered from \(j=1\), then for all sufficiently large \(j\),
+\[
+  t_j\le \exp\!\bigl(C\sqrt{j\log(2j)}\bigr).
+\]
+\end{theorem}
+
+The proof uses a quadratic \(P(x,y)\) for which \(P(x,G(x))\) vanishes
+to high order at zero, where \(G\) encodes the odd times in one
+interval. Two gaps in the support of \(G\) give the complementary upper
+bound on this order.
+
+\begin{lemma}[Two gaps and a quadratic discriminant]\label{lem:oddcount-two-gaps}
+Let \(d\ge1\), let \(G\in\Q[x]\), and suppose that its support contains
+two exponents \(h_1<h_2\) with \(h_1>3d+1\). Suppose also that, for
+\(i=1,2\), its support is disjoint from
+\([h_i-(3d+1),h_i)\). If \(P\in\Q[x,y]\) is nonzero with
+\(\deg_x P\le d\) and \(\deg_y P\le2\), then \(Q(x)=P(x,G(x))\) is
+nonzero and
+\[
+  \operatorname{ord}_0 Q
+  \le \max\{2(h_1+d),\,h_2+3d+1\}.
+\]
+\end{lemma}
+
+\begin{proof}
+First consider \(UG+V\), where \(U,V\in\Q[x]\) have degree at most \(d\)
+and \(U\ne0\). Put \(b=\operatorname{ord}_0 U\). The coefficient at
+\(h_1+b\) is \(([x^b]U)([x^{h_1}]G)\). Indeed, earlier exponents of
+\(G\) cannot reach this degree across the gap, later exponents contribute
+only in degrees greater than \(h_1+b\), and \(V\) ends below \(h_1\).
+Thus \(UG+V\) is nonzero of order at most \(h_1+d\). This proves the
+claim when \(P\) is linear in \(y\). A nonzero \(P\) independent of \(y\)
+has order at most \(d\).
+
+Write \(P=Ay^2+By+C_1\) with \(A\ne0\), and put
+\[
+  \Delta=B^2-4AC_1,\qquad H_1=2AG+B,\qquad
+  F=H_1^2-\Delta=4AQ .
+\]
+If \(\Delta=0\), the linear case gives \(H_1\ne0\) and
+\(\operatorname{ord}_0 H_1\le h_1+d\). Hence \(Q\ne0\) and
+\(\operatorname{ord}_0 Q\le 2(h_1+d)\).
+
+Suppose \(\Delta\ne0\). Formal differentiation gives
+\[
+ \begin{aligned}
+   H_1F'-2H_1'F
+      &=2\Delta H_1'-\Delta'H_1\\
+      &=U_1G'+U_0G+U_*,\\
+   U_1&=4\Delta A,\qquad
+   U_0=4\Delta A'-2\Delta'A,\qquad
+   U_*=2\Delta B'-\Delta'B .
+ \end{aligned}
+\]
+Here \(U_1\ne0\), and all three polynomials have degree at most \(3d\).
+When \(U_1(d/dx)+U_0\) acts on \(x^m\), the coefficient at degree
+\(m+a\) is
+\[
+  \lambda_a(m)=m[x^{a+1}]U_1+[x^a]U_0,\qquad -1\le a\le3d,
+\]
+where a coefficient with negative index is zero. Since \(U_1\ne0\),
+there is a smallest \(a\) for which \(\lambda_a(m)\) is not identically
+zero in \(m\). This affine polynomial vanishes at at most one of
+\(h_1,h_2\). Choose \(h\) among them with \(\lambda_a(h)\ne0\).
+
+The monomial at \(h\) now contributes
+\(\lambda_a(h)[x^h]G\ne0\) at degree \(h+a\). Every earlier support
+exponent is less than \(h-(3d+1)\), so even a shift of \(3d\) leaves it
+below \(h-1\). Every later exponent contributes only above \(h+a\), by
+minimality of \(a\). Finally, \(\deg U_*\le3d<h-1\). Consequently
+\(H_1F'-2H_1'F\) is nonzero of order at most \(h_2+3d\). In particular
+\(F=4AQ\ne0\). If \(k=\operatorname{ord}_0 Q\), then \(F\) is divisible
+by \(x^k\), so \(H_1F'-2H_1'F\) has order at least \(k-1\). This gives
+\(k\le h_2+3d+1\).
+\end{proof}
+
+\begin{proposition}[Odd times in a multiplicative interval]\label{prop:oddcount-block}
+Put \(X_0=5|Y_0|+3\), \(C_0=1000\), and \(R_s=10^7(s+1)\). For
+integers \(s,T\ge1\) satisfying
+\[
+   \log T\ge C_0(s+1),\qquad T\ge10\log X_0,
+\]
+the interval \([T,R_sT)\) contains more than \(s\) odd times.
+\end{proposition}
+
+\begin{proof}
+Put \(r=2/5\), \(L=R_sT\), and let \(v_2\) be the valuation on \(\Q\)
+normalized by \(v_2(2)=1\), with \(v_2(0)=+\infty\). Multiplying the
+recurrence by \(r^n\) and summing gives
+\[
+  5r^uY_u=5Y_0+\sum_{n<u}e_nr^n.
+\]
+The sum has real absolute value at most \(1/(1-r)=5/3\), and the
+recurrence preserves the sign of every nonzero integer. In particular
+\(0<|Y_u|\le X_0(5/2)^u\). The rational
+\[
+   V=-5Y_0-\sum_{n<T}e_nr^n=-5r^TY_T
+\]
+has denominator dividing \(5^T\) and \(|V|\le X_0\). Its truncation
+at the other end of the interval satisfies
+\begin{equation}\label{eq:oddcount-truncation}
+   V-\sum_{T\le n<L}e_nr^n=-5r^LY_L,\qquad
+   v_2\!\left(V-\sum_{T\le n<L}e_nr^n\right)\ge L.
+\end{equation}
+For every integer \(u\ge T\) there is an odd time in \([u,3u)\).
+Otherwise \(Y_{3u}=5^{2u}Y_u/2^{2u}\) would give \(2^{2u}\mid Y_u\),
+whereas
+\[
+   \log|Y_u|\le\log X_0+u\log(5/2)
+      \le u\bigl(1/10+\log(5/2)\bigr)<2u .
+\]
+
+\emph{Simultaneous approximation.}
+Suppose that the set \(S=\{n\in[T,L):e_n=1\}\) has at most \(s\)
+elements. Take \(J=10^7\) and \(\eta=1/J\). For
+\(0\le k\le J^s\), place the vector \((\{kn/T\})_{n\in S}\) in the
+partition of \([0,1)^{|S|}\) into \(J^{|S|}\) boxes of side \(1/J\).
+Two vectors lie in one box. Subtracting their indices gives an integer
+\(1\le D\le J^s\) and integers \(m_n\) such that
+\[
+  |Dn/T-m_n|\le\eta\qquad(n\in S).
+\]
+Each \(m_n\) is the unique nearest integer to \(Dn/T\). In particular
+the \(m_n\) are nondecreasing with \(n\), and \(1\le m_n\le R_sD+1\).
+Put
+\[
+  \ell=\lfloor T/D\rfloor,\qquad b_n=n-m_n\ell.
+\]
+Since \(0\le T/D-\ell<1\),
+\[
+  |b_n|\le\eta T/D+m_n
+          \le\eta(\ell+1)+R_sD+1\le3\eta\ell .
+\]
+For the last inequality and the estimates below, the choice of \(C_0\)
+gives the uniform bounds
+\begin{equation}\label{eq:oddcount-scale}
+  D<2^{24s},\qquad \ell\ge2^{976s+999},\qquad
+  R_sD+1\le2^{25s+25}.
+\end{equation}
+These follow from \(J<2^{24}\), \(T\ge2^{1000(s+1)}\), and
+\(s+1\le2^s\). Define
+\[
+  G(x)=\sum_{n\in S}r^{b_n}x^{m_n}\in\Q[x].
+\]
+Terms with the same grid exponent have positive coefficients, so every
+\(m_n\) occurs in the support. Moreover,
+\[
+   G(r^\ell)=\sum_{n\in S}r^n.
+\]
+
+\emph{Two gaps on the grid.}
+Set \(W=10^4(s+1)T\). Each of \([W,2W)\) and \([10W,20W)\) contains
+at most \(s\) marked integers. Removing them leaves at most \(s+1\)
+runs, one of which has length at least
+\[
+  \frac{W-s}{s+1}\ge10^4T-2\ge9998T .
+\]
+In each interval choose such a run and take the first odd time at or
+after its right endpoint, with the run written as a half-open interval.
+If that endpoint is \(u\), the observation about \([u,3u)\) places the
+two chosen times \(n_1,n_2\) in \([W,7W)\) and \([10W,61W)\),
+respectively. Both belong to \(S\). Every earlier marked time \(n<n_i\)
+satisfies \(n_i-n\ge9998T\), whence
+\[
+   m_{n_i}-m_n\ge9998D-2\eta>301D+3.
+\]
+Later times round weakly later. Thus the grid exponents \(h_i=m_{n_i}\)
+are distinct and satisfy
+\begin{equation}\label{eq:oddcount-grid-gaps}
+ \begin{gathered}
+   301D+3<h_1<h_2<R_sD/10,\\
+   \operatorname{supp}G\ \cap\ [h_i-(301D+3),h_i)=\varnothing
+   \qquad(i=1,2).
+ \end{gathered}
+\end{equation}
+The upper bound uses \(61W< R_sT/10\), with room for the rounding
+error \(\eta\).
+
+\emph{The auxiliary quadratic.}
+Set
+\[
+  d=100D,\qquad M=260D,\qquad v=3(d+1),\qquad
+  E=\lceil3\eta\ell\rceil,\qquad H=(s+1)^2 25^{2E}.
+\]
+We impose the vanishing of the coefficients in degrees \(0,\ldots,M-1\)
+of \(P(x,G(x))\) on the \(v\) coefficients of
+\[
+  P(x,y)=A(x)y^2+B(x)y+C_1(x),\qquad \deg_x P\le d.
+\]
+After multiplication by \(10^{2E}\), every coefficient of each column
+polynomial \(x^iG^j\), \(0\le i\le d\), \(0\le j\le2\), is an integer
+of absolute value at most \(H\). Indeed, each contributing power of
+\(r\) has exponent between \(-2E\) and \(2E\), so \(10^{2E}\) clears its
+denominator and bounds its numerator after clearing by
+\(10^{2E}(5/2)^{2E}=25^{2E}\). There are at most \((s+1)^2\) such
+contributions to any coefficient.
+
+The resulting integer matrix has \(M\) rows and \(v\) columns. Put
+\(B_0=\lceil(3vH)^8\rceil\). Its action on the integer vectors in
+\([0,B_0]^v\) has at most \((2vHB_0+1)^M\le(3vHB_0)^M\) images.
+Since \(M/(v-M)<7\), we have
+\((3vHB_0)^M<(B_0+1)^v\). Subtracting two vectors with the same
+image gives a nonzero \(P\in\Z[x,y]\) whose coefficients have absolute
+value at most \(B_0\) and which satisfies all \(M\) equations.
+
+Write \(Q=P(x,G(x))=\sum_i q_i x^i\). The column bound in every degree
+gives \(10^{2E}q_i\in\Z\) and
+\(\lvert10^{2E}q_i\rvert\le vHB_0\). In particular,
+\begin{equation}\label{eq:oddcount-coefficients}
+  \log B_0<\ell/10,\qquad |v_2(q_i)|<\ell/4\quad(q_i\ne0).
+\end{equation}
+Indeed, \(\log(3v)\le10+24s\), \(\log H\le2s+10E\), and
+\(E\le3\eta\ell+1\). Thus \eqref{eq:oddcount-scale} gives
+\[
+   \log(3vH)\le20+26s+30\eta\ell<\ell/100 .
+\]
+Now \(\log B_0\le1+8\log(3vH)\), and for \(q_i\ne0\),
+\[
+   -2E\le v_2(q_i)\le\log(vHB_0)\le1+9\log(3vH).
+\]
+These inequalities give \eqref{eq:oddcount-coefficients}.
+
+By \eqref{eq:oddcount-grid-gaps}, Lemma~\ref{lem:oddcount-two-gaps}
+applies with \(d=100D\). It gives \(Q\ne0\). Together with the \(M\)
+vanishing coefficients it bounds \(k=\operatorname{ord}_0 Q\) by
+\begin{equation}\label{eq:oddcount-order}
+  260D=M\le k
+  \le\max\{2(h_1+d),\,h_2+3d+1\}<R_sD/3 .
+\end{equation}
+The last inequality follows from \(h_i<R_sD/10\) and \(R_s\ge2\cdot10^7\).
+
+\emph{Evaluation at the two absolute values.}
+For each \(q_i\ne0\), the term \(q_i r^{i\ell}\) has valuation
+\(i\ell+v_2(q_i)\). By \eqref{eq:oddcount-coefficients} the unique
+smallest valuation occurs at \(i=k\). It is therefore the valuation of
+the sum, and \eqref{eq:oddcount-order} gives
+\[
+   259D\ell\le v_2\bigl(Q(r^\ell)\bigr)
+      =k\ell+v_2(q_k)<L/3+\ell/4<L,
+\]
+where \(D\ell\le T\). The rationals \(r^\ell,V,G(r^\ell)\) have odd
+denominators. Since \(P\) has integer coefficients,
+\(P(r^\ell,V)-P(r^\ell,G(r^\ell))\) is \(V-G(r^\ell)\) times a
+rational with odd denominator. By \eqref{eq:oddcount-truncation}
+this difference has valuation at least \(L\). Hence \(P(r^\ell,V)\)
+has the same finite valuation as \(Q(r^\ell)\).
+
+Clearing denominators gives the nonzero integer
+\[
+  I=5^{d\ell+2T}P(r^\ell,V).
+\]
+The clearing factor is odd, so \(\log|I|\ge v_2(I)\ge259D\ell\).
+On the other hand \(0<r^\ell<1\), \(|V|\le X_0\), and \(P\) has at most
+\(v\) coefficients, all bounded by \(B_0\). Thus
+\[
+  \log|I|\le(d\ell+2T)\log5+\log v+\log B_0+2\log X_0
+           <245D\ell .
+\]
+For the numerical inequality, \(T<D(\ell+1)\le3D\ell/2\),
+\(\log5<7/3\), \(\log v<\ell/100\), \(\log B_0<\ell/10\), and
+\(2\log X_0\le T/5\). The incompatible bounds on \(\log|I|\) prove
+the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:oddcount}]
+For a large integer \(N\), put
+\[
+  T_0=\lceil\sqrt N\rceil,\qquad
+  s=\left\lfloor\frac{\log N}{3C_0}\right\rfloor-1,\qquad
+  K=\left\lfloor\frac{\log(N/T_0)}{\log R_s}\right\rfloor .
+\]
+Eventually \(s\ge1\) and \(T_0\ge10\log X_0\). Also
+\(\log T_0\ge(\log N)/2\ge C_0(s+1)\). Hence
+Proposition~\ref{prop:oddcount-block} applies to each of the \(K\)
+disjoint intervals
+\[
+   [T_0R_s^i,T_0R_s^{i+1}),\qquad 0\le i<K,
+\]
+all contained in \([0,N)\). Each contributes at least \(s+1\) odd
+times. As \(N\) grows, \(s+1\gg\log N\),
+\(\log R_s=\log\log N+O(1)\), and
+\(\log(N/T_0)=\tfrac12\log N+O(1)\). Consequently
+\[
+    m(N)\ge K(s+1)\gg\frac{(\log N)^2}{\log\log N},
+\]
+with an absolute implied constant.
+
+For the inversion, take an absolute \(B>0\) with \(cB^2\ge1\), where
+\(c\) is the constant in the count bound, and put
+\(N_j=\lceil2^{B\sqrt{j\log(2j)}}\rceil\). For sufficiently large \(j\)
+we have \(\log N_j\le2j\), so \(\log\log N_j\le\log(2j)\). The count
+bound yields
+\[
+   m(N_j)\ge c\,\frac{B^2j\log(2j)}{\log(2j)}\ge j .
+\]
+Thus \(t_j<N_j\), giving the asserted estimate after conversion to the
+natural exponential.
+\end{proof}
+\section{Counting sparse starts beyond the binary horizon}\label{sec:sparse-starts}
+
+Fix an odd integer $p\ge5$ and an integer $K\ge1$. For the map
+$Y_{n+1}=\lceil pY_n/2\rceil$, put $e_n=Y_n\bmod 2\in\{0,1\}$, so
+$2Y_{n+1}=pY_n+e_n$. Let $E_s$ be the set of binary words of length $s$
+in which any two ones are more than $K$ places apart, and put
+$W_K(s)=|E_s|$. For $X\ge2$, let $V_K(X,s)$ count the integer starts
+$0<|Y_0|\le X$ with $(e_n)_{0\le n<s}\in E_s$. A real length argument
+means that the integer indices $0\le n<s$ are used, or equivalently
+that $s$ is rounded up. The dependence on $p$ is suppressed.
+
+The first symbol gives $W_K(s)=W_K(s-1)+W_K(s-K-1)$ for $s\ge K+1$,
+with $W_K(s)=s+1$ for $0\le s\le K$. Thus $W_K(s)\asymp_K\lambda_K^s$,
+where $\lambda_K\in(1,2)$ is the unique positive root of
+$\lambda_K^{K+1}=\lambda_K^K+1$. Indeed, comparison with $\lambda_K^s$
+at the initial lengths extends by the recurrence. This is the
+Perron--Frobenius root of the shift that requires $K$ zeros after a one.
+In the automaton with states $j=0,\ldots,K$ for the number of forced
+zeros remaining, the vector with entries $\lambda_K^{-j}$ is a
+positive right eigenvector with eigenvalue $\lambda_K$. The entropy
+in bits is $\theta_K=\log_2\lambda_K$.
+
+\subsection{A power saving and fair-coin continuation}
+
+\begin{theorem}[Counting beyond the binary horizon]\label{thm:sparse-horizon}
+Put $m=\lceil\log_2 X\rceil$. For every $\theta_K<\beta<1$ there are
+$C,\eta_0>0$, depending only on $p,K,\beta$, such that
+\[
+ V_K(X,m+w)\le C X^{\theta_K}2^{-(\beta-\theta_K)w}
+ \qquad(2\le w\le\eta_0 m,\ w\in\Z).
+\]
+In particular there are $\eta,\kappa>0$ depending only on $p,K$ such that
+$V_K(X,(1+\eta)\log_2 X)\le X^{\theta_K-\kappa}$ for all sufficiently
+large $X$.
+\end{theorem}
+
+\begin{theorem}[Local count and conditional parity law]\label{thm:sparse-local}
+There is a $\nu=\nu(p,K)>0$ such that, as $X\to\infty$, for integers
+$w\ge2$ with $w=o(m^\nu)$ and $s=m+w$,
+\[
+ V_K(X,s)=(1+o(1))\,W_K(s)\frac{2X}{2^s}.
+\]
+Choose $Y_0$ uniformly among the integers $0<|Y_0|\le X$ and condition
+on $(e_n)_{0\le n<m}\in E_m$. Then
+\[
+ \mathbb P\bigl((e_m,\ldots,e_{m+w-1})=B
+             \mid (e_n)_{0\le n<m}\in E_m\bigr)
+       =(1+o(1))\,2^{-w}
+\]
+uniformly over all $B\in\{0,1\}^w$. The same estimate holds if the
+conditioning also specifies any attainable pattern of the last $K$
+prefix bits.
+\end{theorem}
+
+The common input is a bound on the sum of the low-frequency Fourier
+coefficients of the starting residues. A short string of phase
+corrections determines the frequency. Repeating this determination on
+disjoint blocks lets cancellation from all the blocks enter the bound.
+
+\begin{proof}[Proof of Theorems~\ref{thm:sparse-horizon} and~\ref{thm:sparse-local}]
+Write $\mathrm e(x)=\exp(2\pi i x)$ and $\|x\|=\dist(x,\Z)$. Iteration
+of the recurrence gives the starting residue of a word $e$ as
+\[
+ R_s(e)=-\sum_{n<s}e_n2^n p^{-(n+1)}\pmod {2^s}.
+\]
+Here the powers of $p$ are inverted modulo $2^s$. If two words first
+differ at $n$, their residues differ by $2^n$ times an odd number.
+Thus all $2^s$ words and starting residues are in bijection. Let
+$\mu_s$ be the law of $R_s(e)/2^s$ on the circle for uniform $e\in E_s$,
+and use $\widehat\mu(k)=\int\mathrm e(kx)\,d\mu(x)$.
+
+\smallskip\noindent\emph{Cancellation from a nonzero correction.}
+For $1\le j\le s$, let $x_j(k)\in[-1/2,1/2)$ represent the phase
+$k p^{-(s-j+1)}/2^j$, with the numerator read modulo $2^j$.
+The bit $e_{s-j}$ has phase $-x_j(k)$. In particular
+\[
+ b_j(k)=p x_j(k)-2x_{j+1}(k)\in\Z\qquad(1\le j<s).
+\]
+There are at most $D=p+1$ nonzero values for $b_j$, since
+$|b_j|\le(p+2)/2$. Each nonzero correction has an adjacent phase
+of absolute value at least $\epsilon=1/(p+2)$, and each phase is
+adjacent to at most two corrections. From any set of $Q$ nonzero
+corrections, greedily retain at least $Q/[2(3K+1)]$ such phases with
+indices more than $3K$ apart. The radius-$K$ neighborhoods of those
+bits, clipped at the word ends, have no sparsity constraint between
+them. Conditional on all exterior bits, their allowed fillings are
+independent and uniform. Each allows the zero filling and the filling
+with a one only at the center, whatever the exterior. Their two
+phase factors have sum of modulus at most $2\cos(\pi\epsilon)$.
+There are at most $B_K=1+(2K+1)+K(K+1)/2$ fillings, by counting
+the words with zero, one or two ones in $2K+1$ sites. The triangle
+inequality and multiplication over the neighborhoods give
+\begin{equation}\label{eq:sparse-cancel}
+ |\widehat\mu_s(k)|\le \exp(-cQ),\qquad
+ c=\frac{-\ln(1-2(1-\cos(\pi\epsilon))/B_K)}{2(3K+1)}>0 .
+\end{equation}
+This proof uses only the corrections in the chosen set. It also works
+when some digits are fixed, provided the selected neighborhoods lie
+in the free sparse portion of the word.
+
+\smallskip\noindent\emph{A short block determines the frequency.}
+Let $H=2^w$, $w\ge1$, and let $u$ be odd. For each $J\ge w$ with
+$2J-1\le s$, some $j\in[J,2J-1]$ satisfies
+\begin{equation}\label{eq:sparse-separate}
+ \min_{1\le d<H}\|d x_j(u)\|\ge \xi_0,\qquad
+ \xi_0=\frac{1}{(p+2)H}.
+\end{equation}
+If every index failed, choose approximants $a_j/q_j$ with
+$1\le q_j<H$ and errors $\delta_j=x_j(u)-a_j/q_j$ satisfying
+$|\delta_j|<\xi_0/q_j$. The number
+$q_jq_{j+1}(p\delta_j-2\delta_{j+1})$ is an integer of absolute
+value less than $\xi_0(pq_{j+1}+2q_j)<1$. Thus the errors are
+multiplied by $p/2$ between successive sites. The reduced denominator
+of $x_J(u)$ is $2^J$, so $|\delta_J|\ge1/(2^Jq_J)>2^{-J}/H$.
+At $2J-1$ this yields an error greater than
+$(p/4)^{J-1}/(2H)>\xi_0$, a contradiction. The same argument proves
+\eqref{eq:sparse-separate} in any search interval $[J,J+d]$ with
+$(p/2)^d\ge2^J$ and $J+d\le s$.
+
+Choose $j$ satisfying~\eqref{eq:sparse-separate} with $j+L\le s$, where $L=w+2$. Then the $L$ corrections $b_j(uk),\ldots,b_{j+L-1}(uk)$ distinguish all $0\le k<H$. Indeed, equal corrections
+for $k,k'$ imply
+\[
+ |x_j(uk)-x_j(uk')|=(2/p)^L
+           |x_{j+L}(uk)-x_{j+L}(uk')|<(2/p)^L\le\xi_0 .
+\]
+The last inequality follows from $(p/4)^w(p/2)^2\ge p+2$
+for $p\ge5$ and $w\ge1$. For different $k,k'$, the circle distance
+between the phases on the left is at least $\xi_0$ by
+\eqref{eq:sparse-separate}.
+
+\smallskip\noindent\emph{The low-frequency sum.}
+Start the first search at $J_0=w$ and set $J_{i+1}=2J_i+L$.
+The block of corrections found in the $i$-th search ends before
+$J_{i+1}$. Since $J_N=2^N(w+L)-L\le4\cdot 2^N w$, for $s\ge8w$
+we can use $N=\lfloor\log_2(s/(4w))\rfloor$ disjoint blocks.
+Let $Q_i(k)$ count the nonzero corrections in the $i$-th block at
+frequency $uk$. Each string occurs at most once, so
+$\sum_{0\le k<H}\exp(-cNQ_i(k))\le (1+D\exp(-cN))^L$. By \eqref{eq:sparse-cancel} and
+Hölder's inequality across the $N$ blocks,
+\begin{equation}\label{eq:sparse-fourier}
+ \sum_{0\le k<H}|\widehat\mu_s(uk)|
+ \le (1+D\exp(-cN))^L
+ \le \exp\!\bigl(C_1 w(w/s)^\gamma\bigr),\qquad
+ \gamma=c/\ln 2 .
+\end{equation}
+Here $C_1=3De^c4^\gamma$ suffices, since $L\le3w$ and
+$N\ge\log_2(s/(4w))-1$.
+
+\smallskip\noindent\emph{The integer arc.}
+For $s=m+w$, the signed integers $|Y_0|\le X$ have distinct residues
+if $w\ge2$, and their circle points lie in $\|x\|\le 2^{-w}$.
+The Fejér kernel is
+\[
+ F_A(x)=A^{-1}\Big|\sum_{j=0}^{A-1}\mathrm e(jx)\Big|^2
+       =\sum_{|k|<A}(1-|k|/A)\mathrm e(kx).
+\]
+For $A=2^{w-1}$, the sine formula gives $F_A(x)\ge4A/\pi^2$
+on $\|x\|\le2^{-w}$, using $\sin(\pi A\|x\|)\ge2A\|x\|$
+and $\sin(\pi\|x\|)\le\pi\|x\|$. Integration gives
+\begin{equation}\label{eq:sparse-arc}
+ \mu_s\{\|x\|\le2^{-w}\}
+ \le \pi^2 2^{-w}\sum_{0\le k<2^w}|\widehat\mu_s(k)|.
+\end{equation}
+Choose $\eta_0\le1/8$ with $C_1\eta_0^\gamma\le(1-\beta)\ln 2$.
+Then \eqref{eq:sparse-fourier} and \eqref{eq:sparse-arc} bound
+$V_K(X,s)$ by $\pi^2 W_K(s)2^{-\beta w}$. Use
+$\lambda_K^m\le\lambda_K X^{\theta_K}$ to get the asserted bound.
+Taking $w=\lfloor\eta_0m\rfloor$ gives the power saving, for example
+with $\eta=2\eta_0$ and $\kappa=(\beta-\theta_K)\eta_0/2$, by
+monotonicity in $s$ and absorption of the fixed constant.
+
+\smallskip\noindent\emph{Short-window asymptotics.}
+Take $\nu=\gamma/(1+\gamma)$ and
+$t=3(w+\lceil\log_2(s+2)\rceil)$, so $t=o(s^\nu)$ and $s\ge8t$
+eventually. Write $\mu$ for the law after any odd dilation
+$R_s\mapsto uR_s\bmod 2^s$. Apply \eqref{eq:sparse-fourier} with $t$
+in place of $w$ and subtract the coefficient at zero. The absolute
+sum for $1\le k<2^t$ is at most
+$\exp(C_1 t^{1+\gamma}s^{-\gamma})-1=o(1)$.
+Thus the density $f=F_{2^t}*\mu$ satisfies $\|f-1\|_\infty=o(1)$.
+Put $d_0=2^{-w}/s$. From
+$F_A(x)\le1/(4A\|x\|^2)$ for $\|x\|>0$, the kernel assigns mass
+$T=O(1/(2^t d_0))=o(2^{-w})$ outside $\|x\|\le d_0$.
+For an arc $I$ of length $\ell\asymp 2^{-w}$, let $I^\pm$ be
+obtained by moving each end out or in by $d_0$. A displacement at
+most $d_0$ sends every point of $I$ into $I^+$ and cannot send a
+point outside $I$ into $I^-$. Hence
+\[
+ \int_{I^-} f(x)\,dx-T\le\mu(I)
+          \le (1-T)^{-1}\int_{I^+} f(x)\,dx ,
+\]
+which gives $\mu(I)=(1+o(1))\ell$ uniformly in the arc and dilation.
+For $u=1$, use the closed arc of length $2X/2^s$ centered at zero.
+Multiplying its mass by $W_K(s)$ and subtracting the zero start proves
+the local count. The removed term is negligible since
+$W_K(s)2^{-w}\to\infty$.
+
+For the conditional law use the words $E_m\times\{B\}$ of length
+$s=m+w$, imposing sparsity in the prefix only. If the last $K$ prefix
+bits are prescribed, restrict $E_m$ to those words. There are still
+at least $W_K(m-2K)\asymp_K\lambda_K^m$ choices for large $m$,
+by appending $K$ zeros and then the prescribed pattern to a free
+word. In the estimate at cutoff $2^t$, every charged phase has
+reverse index at least $t$. Eventually $t>w+2K$, so its radius-$K$
+neighborhood lies earlier than the fixed bits. Thus
+\eqref{eq:sparse-cancel} applies to the chosen blocks and gives
+\eqref{eq:sparse-fourier} for this word family, with $t$ in place of
+$w$ and with constants independent of $B$. The same smoothing gives
+$(1+o(1))\,M\,2X/2^s$ starts for each $B$, where $M$ is the number
+of allowed prefixes. Removing the possible zero start is negligible
+uniformly since $M2^{-w}\to\infty$. Summing over the $2^w$ continuations
+and dividing proves the conditional formula.
+\end{proof}
+
+Thus for any sequence of nonnegative integer excess lengths $w=w(X)$,
+$V_K(X,m+w)=o(X^{\theta_K})$ if and only if $w\to\infty$.
+For sufficiency use Theorem~\ref{thm:sparse-horizon} at
+$\min(w,\lfloor\eta_0 m\rfloor)$ and monotonicity. Along a subsequence
+where $w$ is bounded, compare from below with a fixed excess at
+least two and use Theorem~\ref{thm:sparse-local}. At $p=5$ these
+estimates bound the number of candidates for the sparse orbits in
+Theorem~\ref{thm:four}. Existence of a nonzero integer orbit that is
+$K$-sparse forever remains open.
+
+\subsection{An effective one-percent window at base \texorpdfstring{$5/2$}{5/2}}
+
+\begin{theorem}[Explicit saving at $5/2$]\label{thm:sparse-explicit}
+For $p=5$, $K\in\{1,2\}$ and $\log_2 X\ge10^8$,
+\[
+ V_K\bigl(X,(1+1/100)\log_2 X\bigr)\le X^{\theta_K-1/2000}.
+\]
+\end{theorem}
+
+In this window there is room for nine blocks whose Fourier moments
+can be bounded separately. At the two ends the phase sums lie on
+grids with denominators a power of two and, up to a small error,
+a power of five. The seven interior blocks use separated samples
+and the same collision count as the power-of-five grid.
+
+\begin{proof}
+We retain the phases $x_j(k)$ and measure $\mu_s$ above, with $p=5$.
+Write $\lambda=\lambda_K$, $\theta=\theta_K$, $H=2^w$,
+$r=\log_{5/2}2$, $t=\lceil rw\rceil$ and $\ell=\lfloor\log_5 H\rfloor$.
+We first take $s\ge90w$, $w\ge1000$. Use the dyadic-end block
+$1\le j\le w-K-1$, then a block of length $t$ starting at $w$.
+Since $x_w(1)$ is an odd multiple of $1/H$, it satisfies
+\eqref{eq:sparse-separate}. Starting with $J_1=w+t+K$, for
+$i=1,\ldots,6$ choose a start in $[J_i,J_i+\lceil rJ_i\rceil]$
+satisfying \eqref{eq:sparse-separate}, and use $t$ consecutive sites
+from that start. The search interval works because
+$(5/2)^{\lceil rJ_i\rceil}\ge2^{J_i}$. Put
+$J_{i+1}=J_i+\lceil rJ_i\rceil+t+K$. Finally use the block
+$s-\ell+1\le j\le s$ at the other end.
+
+For the fit, $r<7/9$ since $(5/2)^7>2^9$. With $a=16/9$ we have
+$J_1\le aw+3$ and $J_{i+1}\le aJ_i+(7/9)w+4$.
+Summing this recurrence and using $\ell\le w$ gives
+$J_7+\ell\le (25/9)a^6w+9a^6<90w$, since $(25/9)a^6<88$,
+$a^6<32$ and $w\ge1000$. Thus all nine blocks fit with at least
+$K$ exterior sites between consecutive blocks. Conditional on the
+exterior, their fillings are independent and uniform. Each block
+has at most $2^{2K}$ possible laws, determined by the exterior bits
+within distance $K$ of its ends. For a block of length $b\ge2K$,
+padding an arbitrary sparse word with $K$ zeros at both ends gives
+at least $W_K(b-2K)\ge\lambda^{b-2K}$ fillings for every law.
+Here $\lambda^n\le W_K(n)\le 4\lambda^n$ for $K=1,2$, by the
+recurrence and its initial values.
+
+Let $P_i(k)$ be the maximum modulus of the phase average over the
+possible laws on block $i$, numbering them from $0$ at the dyadic
+end to $8$ at the opposite end. Then
+$|\widehat\mu_s(k)|\le\prod_{i=0}^8 P_i(k)$.
+Each moment sum for $P_i$ is at most the sum of the corresponding
+moment sums for its possible laws.
+
+\smallskip\noindent\emph{The dyadic end.}
+The phase sums of distinct fillings are distinct on the
+$2^{-(w-K-1)}$ grid. At the largest differing index $j$, the
+difference has odd numerator in denominator $2^j$. Orthogonality on
+one period gives the mean squared modulus $1/M$ for a law with $M$
+fillings. The range $0\le k<H$ consists of whole periods, so
+\begin{equation}\label{eq:sparse-dyadic}
+ \sum_{0\le k<H}P_0(k)^2
+ \le 2^{2K}H\lambda^{-(w-3K-1)}\le2^{11}H^{1-\theta}.
+\end{equation}
+
+\smallskip\noindent\emph{Sampling an interior block.}
+For a block starting at $j$, let $z$ be
+$5^{-(s-j+1)}$ read modulo $2^{j+t-1}$ and divided by $2^{j+t-1}$.
+Then $x_{j+i}(1)\equiv 5^i2^{t-1-i}z\pmod 1$ for $0\le i<t$,
+by reducing the inverse power of five modulo $2^{j+i}$.
+In particular $2^{t-1}z\equiv x_j(1)$, so the sample points
+$kz$, $0\le k<H$, are separated on the circle by at least
+$a_0=(7H2^{t-1})^{-1}$, by \eqref{eq:sparse-separate}.
+For a filling $e$ read in increasing reverse index put
+$D_b(e)=\sum_{i<b} e_i5^i2^{b-1-i}$ for a block of length $b$.
+For a fixed law on the block the transform to sample is
+$P(y)=\mathbb E\,\mathrm e(yD_t(e))$, of degree less than $5^t$.
+
+For any trigonometric polynomial $Q$ with frequencies in
+$\{0,\ldots,d\}$ and $a_0$-separated points $y_k$,
+\[
+ \sum_k |Q(y_k)|^2\le (a_0^{-1}+4\pi d)\int_0^1 |Q(y)|^2\,dy .
+\]
+On disjoint arcs of length $a_0$ centered at the points, bound each
+sample by the arc mean of $|Q|^2$ plus the integral of
+$|(|Q|^2)'|$ on that arc. The total derivative integral is at most
+$2\|Q'\|_2\|Q\|_2\le4\pi d\|Q\|_2^2$ by Cauchy--Schwarz
+and Parseval. Applying this to $Q=P^8$ and using $2^tH\le5^t$ gives
+\begin{equation}\label{eq:sparse-sampling}
+ \sum_{0\le k<H}|P(kz)|^{16}
+ \le 2^7\,5^t\int_0^1 |P(y)|^{16}\,dy ,
+\end{equation}
+since $7/2+32\pi<2^7$.
+
+\smallskip\noindent\emph{The collision count.}
+The integral in \eqref{eq:sparse-sampling} is the probability that
+two independent sums of eight copies of $D_t$ are equal. For a
+block of length $b$ we bound this by the probability of equality
+modulo $5^b$. Let $d_i$ be the difference of the numbers of ones
+in the two groups of eight words at site $i$. Testing one base-five
+digit at a time starts with carry $z_0=0$, requires
+$5\mid z_i+d_i$, and sets $z_{i+1}=2(z_i+d_i)/5$.
+Indeed, after the first $i$ filters the previous contribution
+satisfies $\sum_{l<i}d_l5^l2^{i-l}=5^i z_i$. The next filter
+tests divisibility of the enlarged prefix by the next power of
+five, using that two is a unit modulo five. This gives an
+equivalence with the congruence at length $b$.
+The carry stays in $\{-4,-2,0,2,4\}$, since the next carry is
+even with magnitude at most $24/5$.
+
+A state consists of the last $K$ occupancies $\mathbf a,\mathbf b$
+in each group, newest first, and the carry $z$. Within each group
+the sets of paths occupied in the last $K$ columns are disjoint,
+so the numbers of available paths are $A=8-\sum a_i$ and
+$B'=8-\sum b_i$. With new occupancies $h,l$ the multiplicity
+is $\binom{A}{h}\binom{B'}{l}$. Thus the nonnegative transfer is
+\[
+ (Mf)(\mathbf a,\mathbf b,z)=
+ \sum_{\substack{0\le h\le A,\ 0\le l\le B'\\5\mid z+h-l}}
+ \binom{A}{h}\binom{B'}{l}\,
+ f\bigl((h,\mathbf a_{<K}), (l,\mathbf b_{<K}),2(z+h-l)/5\bigr),
+\]
+where $\mathbf a_{<K}$ and $\mathbf b_{<K}$ omit their last entries.
+The unrestricted congruence count is $(M^b\boldsymbol{1})(0,0,0)$,
+using zero occupancy histories. The integer recurrence printed
+below the proof checks the following entrywise inequalities.
+\begin{equation}\label{eq:sparse-certificates}
+ \begin{array}{c|r|c}
+ K & \text{states} & \text{inequality}\\ \hline
+ 1 & 405 & M^9\boldsymbol{1}\le536 M^8\boldsymbol{1}\\
+ 2 & 10125 & M^{15}\boldsymbol{1}\le124 M^{14}\boldsymbol{1}.
+ \end{array}
+\end{equation}
+Write $C_0=536$ or $124$, respectively. Every row sum is at most
+$2^{16}$. By nonnegativity, the finite inequality propagates to
+every larger power, giving $(M^b\boldsymbol{1})(0,0,0)\le2^{224}C_0^b$
+for every $b$, since the depth on the right is at most $14$.
+Dropping the exterior restrictions in the numerator and using at
+least $\lambda^{b-2K}$ fillings in the denominator gives the bound
+\begin{equation}\label{eq:sparse-collision}
+ 2^{288}(C_0/\lambda^{16})^b
+\end{equation}
+for the congruence probability under any boundary law at length
+$b\ge2K$. This also bounds the exact collision probability.
+
+\smallskip\noindent\emph{The base-five end.}
+For the first $\ell$ time indices, now in forward order,
+$x_{s-i}(1)=a_i/5^{i+1}+2^{i-s}/5^{i+1}$ for some integer $a_i$,
+by the defining inverse modulo $2^{s-i}$. Set
+$A_e=\sum_{i<\ell}e_i2^i5^{\ell-1-i}$, so the phase sum differs
+from $n/5^\ell$ by $2^{-s}A_e/5^\ell<2^{-s}/3$.
+The phase sum is on the $2^{-s}$ grid, so
+$n\equiv-2^{-s}A_e\pmod{5^\ell}$, with $2^{-s}$ here denoting
+the inverse of $2^s$ modulo $5^\ell$. The integer $A_e$ is
+$D_\ell$ of the reversed filling. Reversal preserves sparsity
+and the prefactor is a unit. Orthogonality over the $5^\ell$
+grid therefore counts the congruence collisions bounded in
+\eqref{eq:sparse-collision}. Since $5^\ell\le H<5^{\ell+1}$,
+at most five complete periods bound the grid moment sum.
+Replacing the phase sum by the grid point costs at most
+$(32\pi/3) H^2 2^{-s}<2^6$ in the sum of sixteenth powers per
+law, using $|\mathrm e(x)-\mathrm e(y)|\le2\pi|x-y|$ and the
+Lipschitz constant $16$ of $v^{16}$ on $[0,1]$.
+
+\smallskip\noindent\emph{Combining the moments.}
+Let $q_0=5C_0/\lambda^{16}$. For $K=1$ we have
+$\lambda=\varphi=(1+\sqrt5)/2$ and
+$q_0<536/441$, since $\varphi>55/34$ gives
+$\varphi^{16}=987\varphi+610>2205$.
+For $K=2$ we have $q_0<11/8$ by $\lambda_2>85/58$ and
+$(85/58)^{16}>620(8/11)$. The following rational comparisons
+give $q_0^t\le2H^g$ and $q_0^\ell\le H^h$
+(the latter also holds if $q_0\le1$):
+\[
+ \begin{array}{c|c|c|c}
+ K & \text{comparisons} & g & h \\ \hline
+ 1 &(536/441)^{14}<(5/2)^3,\quad (536/441)^8<5
+   &3/14&1/8\\
+ 2 &(11/8)^{20}<(5/2)^7,\quad (11/8)^5<5
+   &7/20&1/5 .
+ \end{array}
+\]
+By \eqref{eq:sparse-sampling} and \eqref{eq:sparse-collision},
+the bound for each interior moment sum is
+$2^{2K+7+288}q_0^t\le2^{300}H^g$. At the base-five end it is
+at most $2^{2K}(5\cdot2^{288}q_0^\ell+2^6)\le2^{300}H^h$.
+Hölder with exponents $2,16,\ldots,16$ and
+\eqref{eq:sparse-dyadic} gives
+\[
+ \sum_{0\le k<H}|\widehat\mu_s(k)|
+ \le 2^{156}H^{(1-\theta)/2+(7g+h)/16}.
+\]
+Thus \eqref{eq:sparse-arc} gives a factor $2^{-\Delta w}$
+beyond the horizon, where $\Delta=(1-\theta)/2-(7g+h)/16$,
+when $s=m+w$. For $K=1$, $\theta<16/23$ follows from
+$\varphi^{23}=28657\varphi+17711<2^{16}$ using $\varphi<5/3$.
+For $K=2$, $\theta<9/16$ follows from
+$\lambda_2<147/100<2^{9/16}$. The resulting lower bounds
+\[
+ \Delta>7/46-13/128\quad(K=1),\qquad
+ \Delta>17/320\quad(K=2)
+\]
+both exceed $1/20+1/2000$.
+
+Now take $w=\lfloor(\log_2 X)/100\rfloor-1$. For the stated
+threshold, $w\ge1000$, $m+w\ge90w$ and $m+w\le(1+1/100)\log_2 X$.
+Using $W_K(s)\le4\lambda^s$ and $\lambda^m\le2X^\theta$
+in \eqref{eq:sparse-arc} gives
+$V_K(X,m+w)\le 2^{163}X^\theta 2^{-\Delta w}$.
+Since $w>(\log_2 X)/100-2$ and $0<\Delta<1$, this is at most
+$2^{165}X^{\theta-\Delta/100}$. Finally
+$(\Delta/100-1/2000)\log_2 X>500>165$ for $\log_2 X\ge10^8$.
+Monotonicity in the length proves the theorem.
+\end{proof}
+
+For reproducibility, the following Python code checks
+\eqref{eq:sparse-certificates} with exact integers. It also gives
+the least slack on rows with a positive right-hand vector
+entry, namely $17973367868827296678$ and $24488448307273299040511068$,
+respectively.
+
+\begingroup\small
+\begin{verbatim}
+from itertools import product
+from math import comb
+
+for K, depth, bound, size in [(1, 8, 536, 405), (2, 14, 124, 10125)]:
+    histories = [a for a in product(range(9), repeat=K) if sum(a) <= 8]
+    states = list(product(histories, histories, range(-4, 5, 2)))
+    rows = {}
+    for a, b, z in states:
+        A, B = 8 - sum(a), 8 - sum(b)
+        rows[a, b, z] = [
+            (((h,) + a[:-1], (l,) + b[:-1], 2 * ((z + h - l) // 5)),
+             comb(A, h) * comb(B, l))
+            for h in range(A + 1) for l in range(B + 1)
+            if (z + h - l) % 5 == 0
+        ]
+
+    def step(f):
+        return {s: sum(weight * f[t] for t, weight in rows[s])
+                for s in states}
+
+    f = dict.fromkeys(states, 1)
+    for _ in range(depth):
+        f = step(f)
+    g = step(f)
+    slack = {s: bound * f[s] - g[s] for s in states}
+    assert len(states) == size and min(slack.values()) >= 0
+    print(K, size, min(slack[s] for s in states if f[s]))
+\end{verbatim}
+\endgroup
+
+\section{Height bounds and exclusions for prescribed gaps}
+\label{sec:gaps}
+
+Let \(p\ge 3\) be odd. On the integers we consider
+\[
+  2Y_{n+1}=pY_n+e_n,\qquad e_n=Y_n\bmod 2\in\{0,1\},
+\]
+so that \(Y_{n+1}=\lceil pY_n/2\rceil\). An odd time is an index
+\(n\) with \(e_n=1\). When prescribing gaps we restart at an odd time,
+write \(0=N_0<N_1<\cdots\) for the successive odd times, and put
+\(h_j=N_{j+1}-N_j\). All logarithms in height estimates are to base
+\(2\). We normalize \(v_\ell(\ell)=1\) for a prime \(\ell\).
+
+\subsection{Gaps in arithmetic progression}
+
+\begin{theorem}[Height of an arithmetic progression of gaps]
+\label{thm:gaps-ap}
+Let \(p=5\), let \(Y_0\) be an odd integer, and suppose that
+\[
+  h_j=b+aj\qquad(0\le j<t),\qquad a,b\in\Z_{\ge1}.
+\]
+For fixed \(a,b\),
+\[
+ \log_2(5|Y_0|+3)\ge
+ \frac{a}{54}\log_2\!\left(\frac{128}{125}\right)t^2
+       -O_{a,b}\bigl(t+\log_2(2+t)\bigr).
+\]
+There are also absolute constants \(c>0\) and \(t_0\) such that,
+simultaneously for all \(a,b\ge1\) and \(t\ge t_0\),
+\[
+                    \log_2(5|Y_0|+3)\ge c\,a t^{3/2}.
+\]
+In particular, the gaps of an integer orbit cannot eventually form a
+strictly increasing arithmetic progression.
+\end{theorem}
+
+\begin{proof}
+Put \(r=2/5\), \(\beta=5/2\), \(\lambda=\log_2 5\), and
+\(X=5|Y_0|+3\). The prescribed odd times and the integers
+\(Z_j=-5Y_{N_j}\) satisfy
+\begin{equation}
+ N_j=bj+a\binom j2,\qquad
+ Z_j=1+r^{b+aj}Z_{j+1}\quad(0\le j<t).
+ \label{eq:gaps-ap-recurrence}
+\end{equation}
+Indeed, iterating the orbit equation across one gap encounters precisely
+one nonzero carry, at its initial time. Also
+\(
+ |Y_n|+1/3\le\beta^n(|Y_0|+1/3)
+\)
+by induction, so \(|Z_j|\le X\beta^{N_j}\).
+
+Take \(m=\lfloor(t+2)/3\rfloor\) and form the ordinary integer
+\[
+                       H=\det(Z_{i+j})_{0\le i,j<m}.
+\]
+We first obtain an explicit inequality valid for every \(m\ge1\).
+
+At \(2\), set \(s_l=r^{al}\) and \(w_l=r^{bl+a\binom l2}\).
+Since \(3m-2\le t\), iteration of \eqref{eq:gaps-ap-recurrence} gives
+\[
+ Z_n=\sum_{l=0}^{m-1}w_ls_l^n+w_ms_m^n Z_{n+m}
+                         \qquad(0\le n\le2m-2).
+\]
+Let \(S\) denote forward shift and put
+\(D_i(U)=\prod_{0\le u<i}(U-s_u)\). Replace the row shift \(S^i\)
+by \(D_i(S)\) and the column shift \(S^j\) by \(D_j(S)\).
+The two changes of basis are unit triangular. In entry \((i,j)\)
+the \(l\)-th summand becomes \(w_lD_i(s_l)D_j(s_l)\). It vanishes
+for \(l<\max(i,j)\), and otherwise has valuation
+\[
+                    v_2(w_l)+a\binom i2+a\binom j2,
+\]
+because \(v_2(s_l-s_u)=au\) for \(u<l\). These valuations increase
+strictly with \(l\). The coefficient of \(U^h\) in \(D_i\) has
+valuation at least \(a\binom{i-h}{2}\), so its product with \(s_m^h\)
+has valuation at least \(a\binom i2\). Applying this in both indices
+and using the integrality of \(Z_{n+m}\) bounds the transformed
+remainder below by \(v_2(w_m)+a\binom i2+a\binom j2\).
+Thus the exact valuation of entry \((i,j)\) is attained at
+\(l=\max(i,j)\). In the determinant expansion, \(\max(i,\pi(i))\ge i\)
+for every permutation \(\pi\), with a strict inequality for some \(i\)
+unless \(\pi\) is the identity. The diagonal product has uniquely
+least valuation. In particular \(H\ne0\), and
+\[
+                     v_2(H)=3a\binom m3+b\binom m2.
+\]
+
+At \(5\), put \(x=\beta^a\), \(u=\beta^b\), and
+\(E=\sum_{j\ge1}\max(b-aj,0)\). Extend \eqref{eq:gaps-ap-recurrence} backwards in \(\Q\).
+The step defining \(Z_{-j}\) loses at most \(\max(b-aj,0)\) in
+\(5\)-adic valuation, so every term used below has valuation at least
+\(-E\). Iterating the forward equation \(Z_{n+1}=ux^n(Z_n-1)\)
+gives, for each row index \(i\),
+\[
+ Z_n=-\sum_{l=1}^{i}u^l x^{ln-l(l+1)/2}
+            +u^i x^{in-i(i+1)/2}Z_{n-i}.
+\]
+In row \(i\), replace \(S^i\) by
+\(\prod_{l=1}^i(S-x^l)\). This monic change preserves \(H\) and
+annihilates the displayed sum. The coefficient of \(S^h\) has
+\(5\)-adic valuation at least \(a\binom{i-h+1}{2}\). Applied to
+the last term at column \(j\), its contribution has valuation at least
+\[
+ bi+aij+a\left(ih-\binom{i+1}{2}+\binom{i-h+1}{2}\right)-E
+       =bi+aij+a\binom h2-E.
+\]
+The reverse permutation minimizes \(\sum_i i\pi(i)\), with value
+\(\binom m3\). Consequently
+\[
+                      v_5(H)\ge a\binom m3+b\binom m2-Em.
+\]
+
+At the real place, the identity permutation maximizes
+\(\sum_i N_{i+\pi(i)}\), since the part depending on \(\pi\) is
+\(a\sum_i i\pi(i)\). Thus
+\[
+ |H|\le m!X^m\beta^{4a\binom m3+(a+2b)\binom m2}.
+\]
+Combining this upper bound with \(|H|\ge2^{v_2(H)}5^{v_5(H)}\) gives
+\begin{equation}
+\label{eq:gaps-ap-explicit}
+ m\log_2 X\ge
+ a(7-3\lambda)\binom m3
+ +\bigl((3-\lambda)b-(\lambda-1)a\bigr)\binom m2
+ -\lambda Em-\log_2(m!).
+\end{equation}
+Since \(7-3\lambda=\log_2(128/125)>0\) and \(m=t/3+O(1)\),
+division by \(m\) proves the stated fixed-\(a,b\) coefficient.
+Restarting at the first odd time of a putative infinite progression
+gives the qualitative assertion.
+
+For the uniform bound, the decreasing function
+\(z\mapsto\max(b-az,0)\) gives \(E\le b^2/(2a)\) by integration.
+It follows from \eqref{eq:gaps-ap-explicit} that
+\(\log_2 X\gg at^2\) if \(b\le\delta at\), for a sufficiently small
+absolute \(\delta>0\) and all sufficiently large \(t\). Indeed the
+loss from \(E\) is then \(O(\delta^2at^2)\), the term in
+\((3-\lambda)b\) is nonnegative, and the other losses after division
+by \(m\) are \(O(at+\log_2(2+t))\).
+
+For \(b>\delta at\), put \(q=r^a\) and use the series
+\[
+ f(x)=\sum_{l\ge0}q^{\binom l2}x^l,\qquad f(x)=1+xf(qx).
+\]
+Its coefficients are \(2\)-adic integers. Iteration of \eqref{eq:gaps-ap-recurrence} through
+\(t\) gaps shows that
+\begin{equation}
+\label{eq:gaps-ap-approx}
+                     v_2\bigl(Z_0-f(r^b)\bigr)\ge bt.
+\end{equation}
+In fact the two expansions have the same first \(t\) summands and
+both remainders are divisible by \(2^{bt+a\binom t2}\).
+The formal series \(f\) is transcendental over \(\Q(x)\). Its real
+series converges for every \(x\), and on the positive real axis its
+positive coefficients make it grow faster than every fixed power of
+\(x\). A polynomial relation would give a polynomial growth bound by
+the root bound, applied beyond the last real zero of its leading
+coefficient.
+
+Fix \(d\ge10\) and \(M=\lfloor13d/5\rfloor\).
+There is a nonzero \(P\in\Z[x,y]\) of bidegree at most \((d,2)\)
+such that \(P(x,f(x))\) vanishes through degree \(M-1\) and
+\(\log_2\|P\|_\infty=O(ad^2)\), where the norm is the largest
+absolute coefficient. To see this, impose the \(M\) homogeneous
+conditions on the \(v=3(d+1)\) coefficients of \(P\).
+Multiplying the matrix by \(5^{a\binom M2}\) gives integer entries
+bounded in absolute value by \(H_0=(M+1)5^{a\binom M2}\). This follows
+by convolution, since \(\binom i2+\binom j2\le\binom{i+j}{2}\).
+The integer vectors in \([0,B]^v\) have at most
+\((3vH_0B)^M\) images. As \(M/(v-M)<7\), taking
+\(B=\lceil(3vH_0)^8\rceil\) gives two vectors with the same image.
+Their difference has the required height.
+
+Write \(k=\operatorname{ord}_0 P(x,f(x))\). We claim
+\[
+                              M\le k\le4d+4.
+\]
+For the upper bound, take an irreducible factor \(J(x,y)\) of
+bidegree \((d',e)\) with \(e>0\), and form
+\[
+                   J^*(x,y)=x^eJ\bigl(qx,(y-1)/x\bigr).
+\]
+The polynomials \(J,J^*\) are coprime in \(\Q(x)[y]\). Otherwise
+\(J^*=D(x)J\), since both have \(y\)-degree \(e\). Their leading
+coefficients give \(D(x)=A(qx)/A(x)\), where \(A\) is the leading
+\(y\)-coefficient of \(J\), so \(\operatorname{ord}_0D=0\).
+At \(y=f(x)\), however,
+\(J^*(x,f(x))=x^eJ(qx,f(qx))\) has order exactly \(e\) larger
+than \(J(x,f(x))\), which is nonzero by transcendence.
+The \(y\)-resultant is therefore a nonzero polynomial in \(x\).
+Its Sylvester determinant bounds its degree by
+\(e(2d'+e)\), since \(\deg_x J^*\le d'+e\). The adjugate of the
+same matrix expresses the resultant as a polynomial combination of
+\(J,J^*\) over \(\Q[x,y]\). Substitution of \(f(x)\) bounds
+\(\operatorname{ord}_0J(x,f(x))\) by \(e(2d'+e)\).
+Sum over factors with multiplicity. Factors in \(x\) contribute
+at most their degrees, the \(x\)-degrees sum to at most \(d\), and
+the positive \(y\)-degrees sum to at most \(2\). This gives \(4d+4\).
+
+If \(c_k=[x^k]P(x,f(x))\), then \(0\le v_2(c_k)=O(ad^2)\).
+Indeed \(5^{a\binom k2}\) clears its denominator, and the numerator
+is bounded by \(\|P\|_\infty 5^{a\binom k2}O((d+1)(k+1))\).
+Every later coefficient is also \(2\)-adically integral. For
+\(b\ge C ad^2\) with \(C\) sufficiently large we have
+\(v_2(c_k)<b/2\). The term \(c_k(r^b)^k\) then has uniquely least
+valuation. If \(t\ge4d+6\), \eqref{eq:gaps-ap-approx} permits replacing
+\(f(r^b)\) by \(Z_0\) without changing that valuation. Hence the
+nonzero ordinary integer \(5^{bd}P(r^b,Z_0)\) has valuation at least
+\(bM\). Its real size gives
+\[
+ bM\le\lambda bd+2\log_2 X+O(ad^2+\log_2 d).
+\]
+Since \(13/5>\lambda\), this yields \(\log_2 X\gg bd\) for large
+\(d\) in the indicated range. Finally take
+\(d=\lfloor c_1\sqrt t\rfloor\) with \(c_1>0\) small enough that
+\(C c_1^2<\delta\). Then \(b>\delta at\) supplies the required height
+condition on \(b\), and \(t\ge4d+6\) for all sufficiently large \(t\).
+Thus \(bd\gg at^{3/2}\), as claimed.
+\end{proof}
+
+\subsection{Sturmian order of two gap lengths}
+
+The following lemma locates a repetition early enough to compare its
+length with the size of the integer orbit at its second occurrence.
+We count starting indices from zero.
+
+\begin{lemma}[An early repeat at every multiplicative scale]
+\label{lem:gaps-early-repeat}
+Put \(\tau=71/100\). Let
+\[
+ w_j=\lfloor(j+1)\alpha+\rho\rfloor-\lfloor j\alpha+\rho\rfloor,
+ \qquad 0<\alpha<1\ \text{irrational},\quad \rho\in\R.
+\]
+For every integer \(A\ge1000\) there are \(A\le m\le80A\) and
+\(0\le i<j\le\tau m\) such that the length-\(m\) words at \(i,j\)
+agree. Both copies are contained in the first \(160A\) letters.
+\end{lemma}
+
+\begin{proof}
+For a variable phase \(z\in[0,1)\), the length-\(n\) words are
+constant on the half-open intervals cut out on the circle by
+\(-k\alpha\), \(0\le k\le n\). The words of different intervals
+differ, since their first \(k\) letters sum to \(\lfloor z+k\alpha\rfloor\).
+The irrational rotation visits every interval. There is a unique
+length-\(n\) word with two right extensions, in the interval containing
+\(-(n+1)\alpha\), and a unique one with two left extensions, in the
+interval containing \(\alpha\). Call a word with both properties
+bispecial. If such a word exists, put \(H=n+2\). Translating its
+interval by \(-\alpha\) puts \(0\) and \(-H\alpha\) in the same gap
+of the cuts \(-k\alpha\), \(1\le k<H\). Thus \(\{H\alpha\}\) is either
+a new minimum or a new maximum of the fractional parts at positive
+times. We call such a time a record.
+
+We describe the return times to this interval. In the lattice
+\(\{(h,h\alpha-z):h,z\in\Z\}\), start with
+\((1,\alpha),(1,\alpha-1)\). Given the current opposite record
+vectors \((a,u),(b,-v)\), with \(u,v>0\), they are a basis and
+\(av+bu=1\). A positive-time vector with error strictly between
+\(-v\) and \(u\) must have both basis coefficients positive.
+Opposite nonzero coefficients put the error outside the interval,
+a positive multiple of one vector cannot improve its bound, and
+nonpositive coefficients give nonpositive time. The first improvement
+is therefore at \(a+b\), with error \(u-v\). Replace the vector of
+that sign by the sum. This preserves the basis and proves the record
+enumeration by induction.
+
+Just before record \(H\) we consequently have \(H=a+b\), and the
+translated interval containing zero is \([-u,v)\). Its first return
+time on \([-u,v-u)\) is \(a\), by translation by \(u\), and on
+\([v-u,v)\) it is \(b\), by translation by \(-v\). Indeed, a return
+difference between points in this interval has magnitude \(<u+v\).
+Opposite nonzero basis coefficients are impossible for that
+difference, and two positive coefficients require time at least \(H\).
+In the first subinterval a positive multiple of the \(b\)-vector
+would move the point below \(-u\), while a positive multiple of the
+\(a\)-vector takes at least \(a\) steps. The second subinterval is
+handled by interchanging the two vectors. Also \(\gcd(a,b)=1\), by
+unimodularity in the coordinates \((h,z)\).
+
+Consider the directed graph whose vertices are the length-\(n\)
+words and whose edges are the length-\((n+1)\) words, read from
+prefix to suffix. It is strongly connected because the rotation visits
+each interval arbitrarily late. At a bispecial length all vertices
+except the bispecial vertex have indegree and outdegree one. Hence
+the graph consists of two simple loops meeting only at that vertex.
+Their lengths are the two first return times \(a,b\) just computed.
+
+Let \(R_n\) be the least second starting index of a repeated length-\(n\)
+word in the given coding. It is nondecreasing and \(R_n\le n+1\), by
+the \(n+1\) phase intervals. Call \(n\) a jump if \(R_{n+1}>R_n\).
+Write \(u_0=1/\tau\). Suppose for contradiction that
+\(R_m>\tau m\) for \(A\le m\le80A\). There must be a jump from
+\(4A\) through \(\lceil u_0(4A+1)\rceil-1\), since otherwise
+\(R_m\le4A+1\) at \(m=\lceil u_0(4A+1)\rceil\).
+After a jump at \(n\), the same argument with \(R_{n+1}\le n+2\)
+places the next jump at \(n'<u_0(n+2)\) while the tested lengths
+are in range. This provides six successive jumps in
+\([4A,33A)\), since \(u_0(n+2)<1.42n\) for \(n\ge4000\) and
+\(4(1.42)^6<33\).
+
+At a jump, the first repeated \(n\)-word occurs at \(i<j=R_n\)
+with different following letters. Mark the jump \(P\) if \(i=0\).
+If \(i>0\), the preceding letters also differ, since equal preceding
+letters would give an earlier repeat at \(j-1\). Mark this bispecial
+jump \(B\). The right-special word at a longer length ends in the
+unique right-special word at every shorter length. Hence two
+successive jumps \(n,n'\) cannot both be \(P\), since the prefix of
+length \(n\) would recur at \(n'-n<(u_0-1)n+2u_0<\tau n\).
+There are at least three \(B\) jumps among the six, and consecutive
+\(B\) jumps in this list are at most two jump steps apart.
+
+At a \(B\) jump let \(a\) denote the length of the loop containing
+the initial vertex, and let \(b\) denote the other loop length.
+The initial vertex differs from the bispecial vertex, which is first
+reached at \(i>0\). At \(i\) the path must take loop \(b\), since
+loop \(a\) would revisit the initial vertex before returning to the
+bispecial vertex. Thus \(j=i+b\), and the different outgoing edge
+at \(j\) takes loop \(a\). The prefix of \(n+i\) letters agrees with
+the periodic reading of loop \(a\), because its initial \(i\) edges
+end at the bispecial vertex. The initial vertex is reached again at
+time \(H=a+b\), after which the same \(i\) edges are forced. The
+prefix of length \(n+i\) therefore repeats at \(H\). Since
+\(A\le n+i<2n+2\le80A\), the assumed absence of an early repeat gives
+\[
+ i<u_0H-n=(u_0-1)H+2,\qquad
+ b=j-i>(1+\tau-u_0)H-2(1+\tau)>0.30H .
+\]
+The last inequality holds for \(H\ge4002\). The period-\(a\) prefix
+also gives a repeat of length \(n+i-a\ge b-2\ge A\) at \(a\).
+Thus \(a>\tau(n+i-a)\). Since \(n+i-a=j-2>\tau n-2\),
+\[
+                  a>\tau(\tau n-2)>H/2 .
+\]
+In particular the smaller return time is \(b\), with
+\(0.30H<b<H/2\).
+
+For two consecutive \(B\) jumps in the list, their record times
+satisfy \(H<H'<u_0^2H+2u_0+2<2H\). Immediately after record \(H\)
+the record pair of times is \(H,c\), where \(c=a\) or \(b\).
+Subsequent records below \(2H\) have the form \(H+lc\), generated
+by \(H+(l-1)c,c\), because once \(c\) is dropped, the next sum is at least
+\(2H+c\). If \(H'=H+lc\) with \(l\ge2\), the smaller return time at
+\(H'\) has relative size \(c/H'<1/(2l)\le1/4\), a contradiction.
+Hence \(H'=H+c\).
+
+The bispecial word at length \(H'-2\) begins and ends with the
+bispecial word at length \(H-2\), by uniqueness of its left-special
+prefix and right-special suffix of that length. If \(c=a\), each
+occurrence therefore takes a path of length \(a\) from the earlier
+bispecial vertex back to itself. It must traverse loop \(a\), since
+\(b>1\) and \(\gcd(a,b)=1\). Its first start \(i'\) is at least
+\(j=i+b\), as the visit at \(i\) took loop \(b\). But \(H'=H+a<1.7H\)
+and the previously proved bound on \(i'\) gives
+\[
+ i'<(u_0-1)H'+2<1.7(u_0-1)H+2<\tau(H-2)<j .
+\]
+Thus \(H'=H+b\), with the same smaller return time \(b\).
+Three consecutive \(B\) jumps would now give \(H,H+b,H+2b\). At the last one the smaller fraction is \(b/(H+2b)<1/4\).
+This final contradiction proves the existence of \(m\). The second
+copy ends by \((1+\tau)m\le(1+\tau)80A<160A\).
+\end{proof}
+
+\begin{theorem}[Linear logarithmic height for Sturmian gap words]
+\label{thm:gaps-sturmian}
+Let \(p=5\). Let \(B_0,B_1\) be nonempty finite binary words and put
+\(\mu=(1-\alpha)|B_0|+\alpha|B_1|\), where \(0\le\alpha\le1\).
+Let \(w\) be a lower or upper mechanical word of slope \(\alpha\)
+and any intercept. If the parity word of a nonzero integer \(Y_0\)
+begins with \(B_{w_0}\cdots B_{w_{t-1}}\), then
+\[
+ \log_2(2+|Y_0|)\ge c\mu t-O\bigl(1+\max(|B_0|,|B_1|)\bigr)
+\]
+with absolute constants. In particular, for
+\(B_i=1\,0^{g_i-1}\) and \(g_0,g_1\ge1\), this bounds the height
+required for \(t\) consecutive gaps \(g_{w_j}\). No nonzero integer
+orbit has such a gap word on an infinite tail.
+\end{theorem}
+
+\begin{proof}
+A finite lower mechanical prefix admits a representation with irrational
+slope. First increase the intercept slightly so that all the finitely many
+floors keep their values and none of their arguments is integral,
+then perturb the slope into \((0,1)\) while preserving those floors.
+An upper word is the letterwise complement of a lower word of slope
+\(1-\alpha\). Thus Lemma~\ref{lem:gaps-early-repeat} supplies a repeat
+for all the prefixes under consideration. We use the original slope
+to measure lengths. By telescoping floors or ceilings, the number
+of ones in any \(l\)-letter segment differs from \(l\alpha\) by at
+most one. Its encoded length consequently differs from \(\mu l\)
+by at most \(\Delta=\bigl||B_1|-|B_0|\bigr|\).
+
+Put \(\lambda_0=\log_2(5/2)\). Equal parity blocks of length \(L\)
+beginning at \(I<J\) give
+\(
+ 2^L(Y_{J+L}-Y_{I+L})=5^L(Y_J-Y_I)
+\),
+so \(2^L\mid Y_J-Y_I\). For \(p=5\), positive integer states strictly
+increase and negative integer states strictly decrease. Hence
+\[
+ 2^L\le |Y_J-Y_I|<|Y_J|
+       \le(5/2)^J(|Y_0|+1/3).
+\]
+For \(A=\lfloor t/160\rfloor\ge1000\), apply the lemma at scale
+\(A\). Its repeated \(m\)-letter segment encodes equal parity blocks
+of length \(L\ge\mu m-\Delta\), with later start
+\(J\le\mu j+\Delta\le\mu\tau m+\Delta\). Therefore
+\[
+ \log_2(|Y_0|+1/3)\ge
+ (1-\tau\lambda_0)\mu\lfloor t/160\rfloor-(1+\lambda_0)\Delta .
+\]
+The coefficient is positive, since \((5/2)^{71}<2^{100}\).
+Using \(\mu,\Delta\le\max(|B_0|,|B_1|)\) gives the stated estimate,
+including the bounded range \(t<160000\) upon increasing the absolute
+error constant. Restarting at an odd time and letting \(t\) grow proves
+the tail assertion.
+\end{proof}
+
+\subsection{Generalized Morse gap words}
+
+Fix distinct positive integers \(g_0,g_1\), put \(s=g_0+g_1\), and
+choose signs \(c_k\in\{1,-1\}\) for \(k\ge0\). Define
+\[
+ \sigma(j)=\prod_{k:\,\text{bit }k\text{ of }j\text{ is }1}c_k,
+ \qquad
+ P_c(X)=\prod_{k\ge0}(1+c_kX^{2^k})
+       =\sum_{j\ge0}\sigma(j)X^j .
+\]
+The \(j\)-th pair of gaps is \((g_0,g_1)\) for \(\sigma(j)=1\)
+and \((g_1,g_0)\) for \(\sigma(j)=-1\). This is the generalized
+Morse gap word used here. The choice \(c_k=-1\) for all \(k\)
+gives the Thue--Morse gap word.
+
+For odd-denominator rationals we use the parity extension of the
+integer dynamics. Its domain is \(\Q\cap\Z_2\), and its map is
+\(y\mapsto(py+e)/2\), where \(e\in\{0,1\}\) is the reduction of
+\(y\) modulo \(2\) in \(\Z_2\). The ceiling formula above applies
+on \(\Z\).
+
+\begin{lemma}[The rational value associated with paired gaps]
+\label{lem:gaps-morse-value}
+Let \(p\ge3\) be odd, \(z=2/p\), \(\eta=z^s\), and
+\(\delta=z^{g_1}-z^{g_0}\). The prescribed word at its initial odd
+time has a unique start \(y\in\Z_2\), given by
+\[
+ -py=\frac{2+z^{g_0}+z^{g_1}}{2(1-\eta)}
+                      -\frac{\delta}{2}P_c(\eta).
+\]
+In particular the start is rational if and only if
+\(P_c(\eta)\in\Q\), with the product evaluated in \(\Q_2\).
+If \(c\) is eventually \(+1\), the word is periodic and its start
+is an odd-denominator rational strictly between \(-1/(p-2)\) and
+\(0\).
+\end{lemma}
+
+\begin{proof}
+For any prescribed binary sequence \(e_n\), put
+\(y_n=-p^{-1}\sum_{l\ge0}e_{n+l}z^l\) in \(\Z_2\).
+Reduction modulo \(2\) gives \(y_n\bmod2=e_n\), and removing the initial
+summand gives \(2y_{n+1}=py_n+e_n\). Conversely iteration leaves
+the remainder \(z^L y_{n+L}\), which tends to zero in \(\Q_2\).
+This proves existence and uniqueness. In pair \(j\) the first odd
+time is \(sj\), and the second is \(sj+g_0\) or \(sj+g_1\).
+Writing \(a_j=(1-\sigma(j))/2\), their total contribution is
+\(\eta^j(1+z^{g_0}+\delta a_j)\). Summation gives the formula,
+and \(\delta\ne0\).
+
+If \(c_k=1\) for \(k\ge K\), then
+\[
+ P_c(X)=\frac{\prod_{k<K}(1+c_kX^{2^k})}{1-X^{2^K}}.
+\]
+The signs and the paired word are periodic. The geometric sum of
+the parity word at \(z\) has the same rational value in \(\R\) and
+\(\Q_2\). It is positive and strictly smaller than
+\(1/(1-z)\), since the word contains a one and, as the gaps are
+distinct, a zero. Division by \(-p\) gives the asserted strict
+interval. The reduced denominator is odd because \(y\in\Z_2\).
+\end{proof}
+
+\begin{proposition}[Finite Mahler certificate through multiplier \(29\)]
+\label{prop:gaps-morse-certificate}
+For every odd \(3\le p\le29\), if \(c\) has infinitely many negative
+signs, then \(P_c((2/p)^s)\notin\Q\) in the \(2\)-adic evaluation.
+\end{proposition}
+
+\begin{proof}
+For bidegrees \((d,m)\) in \((X,U)\), set
+\(T=(m+1)(d+1)-1\) and choose \(r\) minimal with \(2^r>T\).
+Encode a window of \(r\) signs by \(0\le w<2^r\), with bit \(h\)
+equal to one for a negative sign. Put
+\[
+ F_w(X)=\prod_{h=0}^{r-1}
+          \bigl(1+(-1)^{\operatorname{bit}_h(w)}X^{2^h}\bigr),
+ \qquad
+ D_w=\det\left([X^{l-j}]F_w(X)^i\right)_{
+       \substack{0\le l\le T\\ 0\le i\le m,\ 0\le j\le d}},
+\]
+where columns are ordered by \(i\), then \(j\), and negative
+coefficient indices give zero. If \(D_w\ne0\), the cofactors of the
+last row give integer coefficients of a polynomial \(Q_w(X,U)\)
+of the indicated bidegree satisfying the finite identity
+\begin{equation}
+\label{eq:gaps-morse-cofactors}
+ Q_w(X,F_w(X))\equiv D_w X^T\pmod{X^{T+1}}.
+\end{equation}
+The same identity holds for \(P_{c'}\) for every infinite sign stream
+\(c'\) beginning with this window.
+
+Here is a modular certificate for the needed windows. Call a window
+good when \(D_w\ne0\bmod 65521\). On the other windows retain the
+directed edges from \(w\) to \(\lfloor w/2\rfloor+\epsilon2^{r-1}\),
+\(\epsilon\in\{0,1\}\), whenever the target is also retained.
+Delete the edge \(0\to0\). The penultimate column lists the numbers
+of vertices removed in successive simultaneous deletions of all
+vertices of indegree zero. The last column is the largest odd \(p\)
+with \(p^{m+d}<2^T\).
+\[
+\begin{array}{c|c|r|r|r|l|r}
+ m&d&T&r&\text{good windows}&\text{successive deletions}&p\\ \hline
+ 3&3&15&4& 8&3,2,1,1,1&5\\
+ 6&3&27&5&26&2,2,1,1&7\\
+ 6&4&34&6&40&8,8,4,1,1,2&9\\
+ 6&6&48&6&40&8,8,4,1,1,2&15\\
+ 7&7&63&6&48&4,4,4,1,1,2&21\\
+ 9&7&79&7&96&8,8,8,1,1,2,4&29
+\end{array}
+\]
+
+For reproducibility, the entries can be calculated entirely in
+\(\Z/65521\Z\) as follows. Set \(f_l=(-1)^{\operatorname{popcount}
+(w\,\mathbin{\&}\,l)}\) for \(0\le l\le T\), where
+\(\mathbin{\&}\) denotes bitwise intersection and
+\(\operatorname{popcount}\) counts its set bits. Starting with
+\(b_{0,l}=\mathbf{1}_{l=0}\), compute
+\[
+                  b_{i,l}=\sum_{h=0}^l f_h b_{i-1,l-h}
+                  \qquad(1\le i\le m,\ 0\le l\le T).
+\]
+The first \(d+1\) columns form the identity in the first \(d+1\) rows and vanish below, so we can delete these rows and columns.
+The remaining matrix is
+\((b_{i,l-j})_{d+1\le l\le T,\ 1\le i\le m,\ 0\le j\le d}\).
+In each column swap the first available nonzero pivot into the
+diagonal, and for lower rows apply
+\(a_{hl}\leftarrow a_{hl}-a_{hk}a_{kk}^{-1}a_{kl}\) for \(l>k\).
+A missing pivot gives zero. With all pivots present, multiply the pivots and the
+row-swap signs. In particular, for \((m,d)=(9,7)\) this calculation
+gives \(D_8=2170\bmod65521\), and the complete zero test is
+\[
+ D_w=0\bmod65521
+ \quad\Longleftrightarrow\quad
+ w\bmod64\in
+ \{0,1,2,3,4,5,6,7,16,17,32,33,34,35,48,49\}.
+\]
+This last row alone suffices, since \(29^{16}<2^{79}\).
+For example, at the smaller bidegree \(m=d=3\), the all-minus window
+has the following primitive identity. With
+\(F=(1-X)(1-X^2)(1-X^4)(1-X^8)\),
+\[
+\begin{aligned}
+ &(-117+220X+192X^2-352X^3)\\
+ &\quad +(393-89X-696X^2-112X^3)F\\
+ &\quad +(-307-426X+41X^2+188X^3)F^2\\
+ &\quad +(31+167X+109X^2+61X^3)F^3
+       \equiv -944X^{15}\pmod{X^{16}} .
+\end{aligned}
+\]
+
+For each listed bidegree the deletions exhaust the graph. Thus an
+infinite stream whose windows are eventually all bad must eventually
+remain at the all-plus window. Indeed, any other recurrent edge would lie on a simple directed cycle distinct from the all-plus loop.
+A stream with infinitely many negative signs consequently has
+infinitely many good windows.
+
+Suppose now \(P_c(\eta)=A_0/B_0\in\Q\) in lowest terms. Since the product is a $2$-adic unit, \(B_0\) is odd. At a good window beginning at \(k\), let \(c^{(k)}\) be the
+tail of the sign stream, \(M=s2^k\), and \(x=z^M\). Splitting off the
+first \(k\) factors gives the rational tail value
+\[
+ P_{c^{(k)}}(x)=\frac{A_0p^{M-s}}{B_0 N_k},
+ \qquad
+ N_k=\prod_{h<k}\bigl(p^{s2^h}+c_h2^{s2^h}\bigr).
+\]
+Here \(N_k\) is odd and
+\(0<N_k\le p^{M-s}/(1-\eta)\) in the real absolute value, by the
+all-plus product bound. By \eqref{eq:gaps-morse-cofactors} the
+series \(Q_w(X,P_{c^{(k)}}(X))\) begins with \(D_wX^T\) and
+has integer coefficients. At \(x\), its valuation is exactly
+\(TM+v_2(D_w)\) as soon as \(M>v_2(D_w)\). This condition is uniform
+over the finite set of good windows. Clearing denominators gives
+the nonzero integer
+\[
+ I_k=p^{dM}(B_0N_k)^m
+          Q_w\!\left(x,\frac{A_0p^{M-s}}{B_0N_k}\right).
+\]
+Its divisibility and its ordinary absolute value give
+\[
+                      2^{TM}\le |I_k|\le C p^{(d+m)M}.
+\]
+For the upper bound, \(|x|\le1\) in \(\R\), the numerator and
+denominator of the displayed rational argument are both
+\(O(p^{M-s})\), and only finitely many polynomials \(Q_w\) occur.
+Along the infinitely many good windows \(M\) tends to infinity,
+contradicting \(p^{d+m}<2^T\).
+\end{proof}
+
+\begin{theorem}[Rational-start dichotomy for every odd multiplier]
+\label{thm:gaps-morse-all-p}
+For every odd \(p\ge3\) and every pair of distinct positive gap
+lengths \(g_0,g_1\), the generalized Morse gap word is realized from
+an odd time by the parity extension on odd-denominator rationals
+if and only if \(c_k=+1\) for all sufficiently large \(k\).
+In that case the word is periodic. For every sign stream, the
+generalized Morse word is excluded as an eventual gap word of an
+integer orbit.
+\end{theorem}
+
+\begin{proof}
+Start at the odd time at which the prescribed word begins. Let
+\(y_0\) be rational with positive odd denominator \(D\), and put
+\(X_n=Dy_n\). These are integers for every \(n\). Indeed, if
+\(X_n\in\Z\), then \(e_n\equiv X_n\bmod2\), since \(D\) is odd, and
+\[
+                  2X_{n+1}=pX_n+De_n
+\]
+has even right-hand side. The scaled integer recurrence has the
+fixed bounded carry alphabet \(\{0,D\}\).
+
+We check the alignment for Proposition~\ref{prop:equaltiles}.
+Let \(C_+\) be the length-\(s\) parity word with ones at offsets
+\(0,g_0\), and \(C_-\) the one with ones at offsets \(0,g_1\).
+Pair \(j\) occupies the half-open calendar interval
+\([sj,s(j+1))\) and has word \(C_{\sigma(j)}\). At scale \(k\), for
+every \(j\ge0\) and \(0\le u<2^k\), binary expansion gives
+\[
+ \sigma(2^k j+u)=\sigma(u)
+                 \prod_{h:\,\text{bit }h\text{ of }j\text{ is }1}
+                       c_{k+h}.
+\]
+Thus on each interval of \(2^k\) pairs beginning at a multiple of
+\(2^k\), the low-order sign word is either
+\((\sigma(u))_{u<2^k}\) or its termwise negative. In calendar time
+there are at most two corresponding tiles, both of length
+\(L_k=s2^k\), starting at times \(jL_k\). Replacing every parity
+digit by \(D\) times that digit gives the same aligned tiling of the
+scaled carries. Multiplication of the dyadic pair indices by \(s\) places both ends at actual pair boundaries.
+
+Suppose \((X_n)\) is unbounded. With \(\beta=p/2\) and
+\(K=D/(p-2)\), the recurrence gives
+\[
+ |X_n|\le\beta^n(|X_0|+K),\qquad
+ |X_{n+1}|-K\ge\beta(|X_n|-K).
+\]
+Once \(|X_n|>K\), it follows that \(|X_n|\to\infty\).
+Take the aligned starting time \(o_k=L_k\), one complete tile
+after the initial odd time. Then for all sufficiently large \(k\),
+\[
+              K<|X_{o_k}|\le \exp(C L_k)
+\]
+with fixed \(C\). From that state there are arbitrarily many complete
+tiles of length \(L_k\) drawn from the two words above. Taking,
+for instance, the first \(k\) such tiles contradicts the bounded
+signed-alphabet form of Proposition~\ref{prop:equaltiles}, since
+\(L_k\to\infty\) and \(k\to\infty\).
+
+The scaled orbit must therefore be bounded. It visits finitely many
+integer states, and at each state its carry is determined by its
+parity. Its states and parity digits are consequently eventually
+periodic. If \(d\) is an eventual period of the parity digits, then
+\(\sigma\) also has eventual period \(d\), since for every sufficiently
+large \(j\), the digit at \(sj+g_0\) is one exactly when
+\(\sigma(j)=+1\), and shifting \(j\) by \(d\) shifts this digit by
+\(sd\).
+
+It remains to recover the tail of \(c\) from this periodicity.
+Adding one to \(n\) changes precisely the binary digits in positions
+\(0,\ldots,v_2(n+1)\). Since every \(c_h\) is its own inverse,
+\[
+ \frac{\sigma(n+1)}{\sigma(n)}
+                  =\prod_{h=0}^{v_2(n+1)}c_h.
+\]
+The left side is eventually \(d\)-periodic. Write \(v=v_2(d)\)
+and compare \(n+1=2^t\) with \(n+1=2^t+d\). For every sufficiently
+large \(t>v\) both indices are in the periodic range and
+\(v_2(2^t+d)=v\). It follows that
+\(\prod_{h=0}^t c_h=\prod_{h=0}^v c_h\) for every sufficiently
+large \(t\). Taking two consecutive values of \(t\) gives \(c_t=+1\)
+eventually.
+
+Conversely, eventual plus signs give the periodic word and its
+rational start by Lemma~\ref{lem:gaps-morse-value}. Its unique start
+at the specified odd time belongs to \((-1/(p-2),0)\), which
+contains no integer even for \(p=3\). An integer orbit remains
+integral at every restart, proving the final assertion.
+\end{proof}
+\appendix
+\section{An integer-point index lemma and two local targets}
+\label{app:two-target-wronskian}
+
+We give the rational integer case of the multivariable index argument in the proof of Roth's theorem~\cite{Roth}. Here the decisive local information is divisibility by powers of fixed primes at two distinct targets.
+
+For a polynomial \(Q\) of multidegree bounded by positive integers
+\(\boldsymbol d=(d_1,\ldots,d_N)\), write \(D^{\boldsymbol j}Q\) for
+its divided partial derivative. Thus
+\(D^{\boldsymbol j}Q(\boldsymbol x)\) is the coefficient of
+\(\boldsymbol T^{\boldsymbol j}\) in \(Q(\boldsymbol x+\boldsymbol T)\).
+For \(Q\ne0\) define its index by
+\[
+ \operatorname{ind}_{\boldsymbol d}(Q,\boldsymbol x)
+ =\min_{D^{\boldsymbol j}Q(\boldsymbol x)\ne0}
+               \sum_{i=1}^N\frac{j_i}{d_i}.
+\]
+Divided derivatives preserve integrality of coefficients. Write
+\(\|Q\|_1\) for the sum of their absolute values.
+
+\begin{lemma}[Roth's index argument at integer points]
+\label{lem:integer-roth-index}
+Fix \(N\ge1\). Along a sequence let \(Q\ne0\) be integer polynomials
+of multidegree at most \(\boldsymbol d\), and let
+\(\boldsymbol x=(x_1,\ldots,x_N)\) have integer coordinates \(x_i\ge2\).
+If
+\[
+ \frac{d_{i+1}}{d_i}\longrightarrow0\quad(1\le i<N),\qquad
+ \frac{\log\|Q\|_1+\sum_i d_i}{\min_i(d_i\log x_i)}
+           \longrightarrow0 ,
+\]
+then \(\operatorname{ind}_{\boldsymbol d}(Q,\boldsymbol x)\to0\).
+\end{lemma}
+
+\begin{proof}
+For \(N=1\), let \(j\) be the multiplicity of \(x\). Removing the
+lowest power of the variable from \(Q\) leaves an integer polynomial
+with a nonzero constant term and the same multiplicity at \(x\).
+Division by the monic polynomial \((T-x)^j\) shows that \(x^j\)
+divides this constant term. Hence \(j\log x\le\log\|Q\|_1\).
+
+Assume the result in \(N-1\) variables. Write
+\(\boldsymbol X'=(X_1,\ldots,X_{N-1})\) and \(T=X_N\). View the
+coefficients of \(Q\) as a matrix with rows indexed by monomials in
+\(\boldsymbol X'\) and columns by powers of \(T\). Its rank \(r\)
+satisfies \(1\le r\le d_N+1\). Choose an invertible \(r\times r\)
+minor. Its original columns, interpreted as polynomials, give
+linearly independent \(P_1,\ldots,P_r\in\Z[\boldsymbol X']\), and
+its original rows give independent \(R_1,\ldots,R_r\in\Z[T]\).
+Each polynomial has norm at most \(\|Q\|_1\). The column and row
+factorization of the matrix gives
+\[
+ Q(\boldsymbol X',T)=P(\boldsymbol X')^{\mathrm t} C R(T)
+\]
+for an invertible constant rational matrix \(C\). Indeed the original
+matrix is the product of the selected columns, the inverse of the
+minor, and the selected rows.
+
+There are multiindices \(I_1,\ldots,I_r\) in the first \(N-1\)
+variables, each of ordinary total order at most \(r-1\), such that
+\[
+ A(\boldsymbol X')=\det\big(D^{I_j}P_k(\boldsymbol X')\big)_{j,k=1}^r
+ \ne0 .
+\]
+To see this, span the derivative rows of the vector
+\((P_1,\ldots,P_r)\) up to order \(l\) over \(\Q(\boldsymbol X')\).
+If the dimension stops increasing below \(r\), this space is closed
+under every partial derivative, by the product rule. Differentiate
+each row of its reduced row-echelon basis. Its pivot coordinates
+become zero, so the differentiated row, being in the same space,
+must be zero. All basis entries are therefore constants in \(\Q\).
+A proper such row space has a nonzero constant annihilator, contrary
+to linear independence of the \(P_k\). Starting from dimension one,
+full dimension is reached by order \(r-1\). Ordinary and divided
+derivatives give the same spans.
+
+The polynomial \(A\) has degree at most \(r d_i\) in \(X_i\), and
+\[
+ \|A\|_1\le r!\big(2^{\sum_i d_i}\|Q\|_1\big)^r .
+\]
+With degree bounds \(r d_i\) the adjacent ratios are unchanged. After division by \(r\) the extra logarithmic cost is at most \(\log r=O(d_N)\), so the inductive hypotheses hold.
+Consequently
+\begin{equation}
+ \operatorname{ind}_{(rd_1,\ldots,rd_{N-1})}
+       (A,\boldsymbol x')\longrightarrow0 .
+ \label{eq:roth-small-minor-index}
+\end{equation}
+
+In the span of \(R_1,\ldots,R_r\), eliminate Taylor coefficients at
+\(x_N\) to obtain a basis with distinct vanishing orders
+\(0\le j_1<\cdots<j_r\le d_N\). The matrix
+\(\big(D^{j_l}R_k(x_N)\big)_{l,k}\) is invertible because in the adapted
+basis it is triangular with nonzero diagonal. For the ordinary sequence
+of divided derivative orders consider the Wronskian
+\[
+ W(T)=\det\big(D^{l-1}R_k(T)\big)_{l,k=1}^r .
+\]
+Its order at \(x_N\) is exactly \(\sum_l(j_l-(l-1))\).
+Indeed in the adapted basis, factoring the leading Taylor powers
+from the columns and the derivative powers from the rows gives as
+the first coefficient the product of the leading coefficients times
+\(\det(\binom{j_k}{l-1})_{l,k}\). The latter is a Vandermonde
+determinant divided by \(\prod_{l=0}^{r-1}l!\), hence nonzero.
+Change of basis affects \(W\) by a nonzero constant.
+In its original integer basis,
+\(\|W\|_1\le r!(2^{d_N}\|Q\|_1)^r\). The integer-root bound in the
+first paragraph now gives
+\begin{equation}
+ \frac1{r d_N}\sum_{l=1}^r(j_l-(l-1))\longrightarrow0 .
+ \label{eq:roth-wronskian-excess}
+\end{equation}
+
+Suppose on a subsequence that \(Q\) has index at least \(s\), where
+\(0<s\le1\). The determinant of the mixed derivative matrix
+\[
+ \big(D^{I_j}D_N^{j_l}Q(\boldsymbol X',x_N)\big)_{j,l=1}^r
+\]
+is a nonzero constant multiple of \(A\), by the factorization through
+\(C\) and the invertible Taylor matrix. In column \(l\) every entry
+has index in the remaining variables, for weights \(d_i\), at least
+\[
+ \left(s-\frac{r-1}{d_{N-1}}-\frac{j_l}{d_N}\right)_+,
+ \qquad y_+=\max(y,0),
+\]
+where a zero entry satisfies every lower bound. This follows by
+expanding the mixed derivative at \(\boldsymbol x'\). The derivative
+in the first variables loses weight at most \((r-1)/d_{N-1}\), since
+\(d_i\ge d_{N-1}\) eventually for \(i<N\).
+In a determinant product the column bounds add, and addition cannot
+lower their minimum. With weights \(r d_i\) the resulting bound for
+\(A\) is the average of the displayed positive parts.
+Now \((r-1)/d_{N-1}\to0\). By \eqref{eq:roth-wronskian-excess} and
+the Lipschitz bound for \(y_+\), replacing \(j_l/d_N\) by
+\((l-1)/d_N\) changes this average by \(o(1)\). Since \(r\le d_N+1\),
+at least a fraction \(s/4\) of \(1\le l\le r\) satisfy
+\((l-1)/d_N\le s/2\). The average is therefore at least
+\(s^2/8-o(1)\), contrary to \eqref{eq:roth-small-minor-index}.
+\end{proof}
+
+\begin{theorem}[Two-target integer estimate]
+\label{thm:integer-two-targets}
+Let \(\mathcal P_1,\mathcal P_2\) be disjoint finite sets of primes,
+and fix integers \(b_1,b_2\). As positive integers \(X\) tend to
+infinity, omitting the target values, one has
+\[
+ \limsup_{X\to\infty}
+ \frac{\displaystyle\sum_{k=1}^2\sum_{p\in\mathcal P_k}
+               v_p(X-b_k)\log p}{\log X}\le1 .
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose the assertion fails. On a subsequence each normalized local
+term tends to some \(s_p\ge0\), and \(S=\sum_p s_p>1\). This extraction
+is possible because each term is at most \(1+o(1)\). Choose
+\(0<\epsilon<1/2\) with
+\[
+              (1/2-\epsilon)S>1/2+\epsilon .
+\]
+Fix an integer \(N\) so large that \(3/(4N\epsilon^2)<1/2\).
+From the subsequence choose a succession of \(N\)-tuples
+\(x_1,\ldots,x_N\) such that \(x_1\to\infty\) and
+\(\log x_{i+1}/\log x_i\to\infty\) for \(i<N\). This is possible by
+choosing each next coordinate sufficiently far along the subsequence.
+Take \(H=(\log x_N)^2\) and \(d_i=\lfloor H/\log x_i\rfloor\).
+Then \(d_i\log x_i/H\to1\), \(d_{i+1}/d_i\to0\), \(d_N\to\infty\),
+and \(\sum_i d_i=o(H)\).
+
+Let \(\boldsymbol b_k=(b_k,\ldots,b_k)\). We construct a nonzero integer
+polynomial \(Q\) with coordinate degrees at most \(d_i\), having
+index at least \(N(1/2-\epsilon)\) at both \(\boldsymbol b_k\), and
+having only monomials of weight at most \(N(1/2+\epsilon)\).
+There are \(U=\prod_i(d_i+1)\) undetermined coefficients. For
+independent uniform integers \(0\le j_i\le d_i\), the weight
+\(\sum_i j_i/d_i\) has mean \(N/2\) and variance at most \(N/4\).
+By Chebyshev's inequality each forbidden tail has proportion at most
+\(1/(4N\epsilon^2)\). The equations for the high-weight monomial
+coefficients and the low-weight Taylor coefficients at the two targets
+therefore number less than \(U/2\) in total.
+
+These equations have integer coefficients. If \(A\ge1\) is an integer
+upper bound on their absolute values, the binomial formula permits
+\[
+ \log A=O_{b_1,b_2}\left(\sum_i d_i\right)
+\]
+for fixed targets. For completeness, take \(B=\lceil10UA+10\rceil\). Each coefficient
+array in \(\{0,\ldots,B\}^U\) has an image with at most \(2UAB+1\)
+possibilities in every equation. Since \((B+1)^2>2UAB+1\) and there
+are fewer than \(U/2\) equations, two arrays have the same image.
+Their difference supplies a nonzero \(Q\) and \(\|Q\|_1\le UB\).
+Thus \(\log\|Q\|_1=O_{N,b_1,b_2}(\sum_i d_i)\) and hence \(\log\|Q\|_1=o(H)\).
+
+By Lemma~\ref{lem:integer-roth-index} there exists a multiindex
+\(\gamma\) of weight \(o(1)\) such that
+\[
+                         I=D^\gamma Q(\boldsymbol x)\ne0 .
+\]
+This is a rational integer. For \(p\in\mathcal P_k\), expand
+\(D^\gamma Q\) at \(\boldsymbol b_k\). Its Taylor coefficients are
+integers and every surviving term has weight at least
+\(N(1/2-\epsilon)-o(1)\). For each coordinate,
+\[
+ v_p(x_i-b_k)\log p=(s_p+o(1))\log x_i
+                          =(s_p+o(1))H/d_i .
+\]
+There are only \(N\) coordinates, and all monomial weights are at
+most \(N\). Taking the minimum over surviving terms gives
+\[
+ v_p(I)\log p\ge H\big(N(1/2-\epsilon)s_p-o(1)\big).
+\]
+In the ordinary absolute value, differentiation preserves the upper
+weight bound and
+\(\|D^\gamma Q\|_1\le2^{\sum_i d_i}\|Q\|_1\). Therefore
+\[
+             \log|I|\le H\big(N(1/2+\epsilon)+o(1)\big).
+\]
+On the other hand \(\sum_p v_p(I)\log p\le\log|I|\), with the sum
+over the disjoint prime sets. Division by \(HN\) and passage to the
+limit give \((1/2-\epsilon)S\le1/2+\epsilon\), the required
+contradiction.
+\end{proof}
+\section*{Source notes}
+The working proofs synthesized here are preserved in the November 9, 2026 research archive, \href{https://github.com/dleen/collatz-conjecture/tree/311697e8aff3abcee97fdaff71a2fc8afbab8049/artifacts/refereed-1109/sit-1108}{revision \texttt{311697e8af}}. The endpoint argument and its signed extension are in the \texttt{primary-flp} notes. The moving-start and exponential-approach arguments incorporate the refinements of \texttt{cl-harvest} and its reader. The two-tile transfer and the two-target argument draw on \texttt{cl-second}, \texttt{cx-43} and \texttt{cx-any}. The offset reduction and early-repeat lemma are due to the \texttt{cx-flp} notes. The quadratic auxiliary polynomial and the progression determinant come from \texttt{cx-odd}. The Mahler certificates come from \texttt{cl-odd} and the independent reconstruction in \texttt{ref-clodd}.
+
+The sparse-start estimates in Section~\ref{sec:sparse-starts} are Result~7 of the archive. The proof draws on the \href{https://github.com/dleen/collatz-conjecture/blob/311697e8aff3abcee97fdaff71a2fc8afbab8049/artifacts/refereed-1109/sit-1108/council2/seats/cx-countodd/ARGUMENT.md}{\texttt{cx-countodd} argument} and the \href{https://github.com/dleen/collatz-conjecture/blob/311697e8aff3abcee97fdaff71a2fc8afbab8049/artifacts/refereed-1109/sit-1108/council2/seats/ref-odd/REPORT.md}{\texttt{ref-odd} report}. The archived Python checks are \href{https://github.com/dleen/collatz-conjecture/blob/311697e8aff3abcee97fdaff71a2fc8afbab8049/artifacts/refereed-1109/sit-1108/council2/seats/cx-countodd/moment_certificate.py}{\texttt{moment\_certificate.py}}, \href{https://github.com/dleen/collatz-conjecture/blob/311697e8aff3abcee97fdaff71a2fc8afbab8049/artifacts/refereed-1109/sit-1108/council2/seats/cx-countodd/moment_k2.py}{\texttt{moment\_k2.py}} and \href{https://github.com/dleen/collatz-conjecture/blob/311697e8aff3abcee97fdaff71a2fc8afbab8049/artifacts/refereed-1109/sit-1108/council2/seats/cx-countodd/check.py}{\texttt{check.py}}. The first two check the transfer inequalities; the third compares both transfers with independent histograms through length six and checks the phase identities. These attributions identify the working derivations. The external results used by the proofs are cited below.
+
+\begin{thebibliography}{99}
+\bibitem{Bilu} Y.~Bilu, \emph{The many faces of the Subspace Theorem}, Ast\'erisque \textbf{317} (2008), Exp.~967, 1--38. \href{https://arxiv.org/abs/0907.2098}{arXiv:0907.2098}.
+\bibitem{Bugeaud} Y.~Bugeaud, \emph{Linear mod one transformations and the distribution of fractional parts $\{\xi(p/q)^n\}$}, Acta Arith. \textbf{114} (2004), 301--311.
+\bibitem{Dub09} A.~Dubickas, \emph{Powers of a rational number modulo $1$ cannot lie in a small interval}, Acta Arith. \textbf{137} (2009), 233--239. \href{https://doi.org/10.4064/aa137-3-4}{doi:10.4064/aa137-3-4}.
+\bibitem{Dub19} A.~Dubickas, \emph{Fractional parts of powers of large rational numbers}, Discrete Math. \textbf{342} (2019), 1949--1955. \href{https://doi.org/10.1016/j.disc.2019.03.018}{doi:10.1016/j.disc.2019.03.018}.
+\bibitem{FLP} L.~Flatto, J.~C.~Lagarias and A.~D.~Pollington, \emph{On the range of fractional parts $\{\xi(p/q)^n\}$}, Acta Arith. \textbf{70} (1995), 125--147. \href{https://doi.org/10.4064/aa-70-2-125-147}{doi:10.4064/aa-70-2-125-147}.
+\bibitem{GY} X.~Gao and C.~H.~Yip, \emph{On the fractional parts of certain sequences of $\xi\alpha^n$}, 2024, revised 2026. \href{https://arxiv.org/abs/2408.02972}{arXiv:2408.02972}, Theorem~1.2.
+\bibitem{Leen04} D.~Leen, \emph{Factor complexity of generalized Collatz maps and rational-base carry words}, preprint (2026), Theorem~1.5 and its endpoint corollary. \href{https://github.com/dleen/math/blob/main/preprints/04-generalized-collatz-complexity/paper.pdf}{Paper 04}.
+\bibitem{Lothaire} M.~Lothaire, \emph{Algebraic Combinatorics on Words}, Cambridge University Press, 2002.
+\bibitem{LZ1} Q.~Lu and W.~Zheng, \emph{Fractional parts of powers of negative rationals}, Acta Arith. \textbf{224} (2026), 387--394. \href{https://arxiv.org/abs/2603.16794}{arXiv:2603.16794}.
+\bibitem{LZ2} Q.~Lu and W.~Zheng, \emph{Alternating geometric progressions modulo one and Sturmian words}, 2026. \href{https://arxiv.org/abs/2603.22045v3}{arXiv:2603.22045v3}, Theorem~1.4.
+\bibitem{LOW} F.~Luca, J.~Ouaknine and J.~Worrell, \emph{Transcendence of Sturmian numbers over an algebraic base}, 2023. \href{https://arxiv.org/abs/2308.13657}{arXiv:2308.13657}.
+\bibitem{Roth} K.~F.~Roth, \emph{Rational approximations to algebraic numbers}, Mathematika \textbf{2} (1955), 1--20. \href{https://doi.org/10.1112/S0025579300000644}{doi:10.1112/S0025579300000644}.
+\end{thebibliography}
+\end{document}

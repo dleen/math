@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "title": "Pointwise Local Limit Laws, Rate Equivalences, and Computability of the Collatz Stopping-Time Histogram",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-07",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "For both shortcut and ordinary clocks, the modulated Gaussian local law on the basin of 1 holds at every central bin. A measure-preserving fold gives uniform atom bounds and the sharp order of large neighbouring clock jumps of either sign. A finite-octave formula yields one-sided power rates and equates a two-sided power saving with control of the slow tail. On the basin this rate is equivalent to polynomial growth of the odd-step count of every convergent integer. A computable onset exists exactly when the basin is decidable, equivalently when its natural density is a computable real. All five computability assertions hold if the Collatz conjecture is true. A finite-scale reciprocal lower bound for odd safe predecessors has a common polynomial onset with an arbitrarily small loss in the reciprocal exponent.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Collatz map",
+      "local limit theorem",
+      "stopping-time histogram",
+      "terminal residue law",
+      "computability",
+      "safe predecessors"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/tree/main/preprints/21-pointwise-clock-laws-computability",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      }
+    ]
+  }
+}

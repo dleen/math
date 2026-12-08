@@ -107,6 +107,13 @@ Fix coprime integers $P > Q \ge 2$ and a finite integer alphabet $\cE \subset \Z
 \end{enumerate}
 \end{theorem}
 
+\begin{corollary}[Exact-length interval nonconfinement for $\{\xi(P/Q)^n\}$]\label{cor:dubickas-endpoint}
+Fix coprime integers $P > Q \ge 2$, any real number $\xi \neq 0$, and any closed arc $I \subset \R/\Z$ of length $1/P$. Then $\{\xi(P/Q)^n\} \notin I$ for infinitely many $n \ge 0$.
+\end{corollary}
+\begin{proof}
+By Dubickas's Sturmian reduction~\cite{Dubickas2009}, if $\{\xi(P/Q)^n\} \in I$ for all sufficiently large $n$, then the associated integer lifts $z_n = \lfloor \xi(P/Q)^n + \gamma \rfloor$ satisfy $Q z_{n+1} = P z_n + e_n$ with a Sturmian (or eventually periodic) bounded carry word $e$, whence $p_e(n) \le n + 1$ for all $n$. Since $\xi \neq 0$ and $P > Q$, $(z_n)$ is unbounded, contradicting Theorem~\ref{thm:carry}(1). (The remaining open case of Dubickas~\cite{Dubickas2009} was $P > Q^2$ with $\xi$ transcendental; a companion paper develops direct local $D$-mismatch and Subspace-free proofs together with the uniform-improvement threshold.)
+\end{proof}
+
 Note that Theorem~\ref{thm:carry}(1) is a statement about \emph{actual} integer orbits (and applies equally to $3x-1$, $5x+1$, and the everywhere-divergent $3/2$ ceiling map): superlinear factor complexity is a necessary arithmetic cost of escape, not by itself an exclusion of divergence. Finally, two explicit constructions prove that both hypotheses of Theorem~\ref{thm:main} and the exceptional clause of Theorem~\ref{thm:componentwise}(2) are genuinely sharp.
 
 \begin{theorem}[Sharpness counterexamples]\label{thm:counterexamples}
@@ -355,6 +362,46 @@ The first constant run of length $\ge n$ begins at position $O(n)$ by geometric 
 \end{proof}
 
 Maximum-norm escape thus gives no fixed escaping embedding. At every finite place the inverse multipliers have modulus $\ge1$, so the example isolates the geometric step. The general fractional-ideal case with several archimedean places and an expanding prime remains open here. Theorem~\ref{thm:adelic} covers deterministic itineraries with the place-by-place slope condition and trajectories with escape and height control at one fixed embedding.
+
+\section{Pairwise Near-Agreement Coalescence and Terminating Shadows}\label{sec:pairwise-shadows}
+
+The global complexity results above constrain a single infinite orbit. Two complementary applications of Schlickewei's $p$-adic Subspace Theorem~\cite{Bilu2009,ESS2002} govern \emph{pairs} of orbits of the shortcut Collatz map $T(y)=y/2$ ($y$ even), $T(y)=(3y+1)/2$ ($y$ odd) on $\Z$: finite-defect near-agreement forces coalescence, and bounded-run terminating completions force identity with the original integer.
+
+\begin{theorem}[Coalescence under bounded parity-word defects]\label{thm:pairwise-coalescence}
+Let $D \ge 0$, $b \ge 1$ be integers and $\varepsilon > 0$, $K \ge 1$ reals. There exists an ineffective threshold $m_0 = m_0(D, b, \varepsilon, K)$ such that for all integers $x, x' \in \Z$ and all $m \ge m_0$, if the shortcut parity words of $x$ and $x'$ on $[0, m)$ agree outside at most $d \le D$ pairwise disjoint intervals $I_c = [j_c, j_c + \beta_c) \subset [0, m)$ of lengths $\beta_c \le b$, and
+\[
+  K \cdot 2^m \ge \Bigl(|x' - x| \prod_{c=1}^{d} (1 + \mu_c)\Bigr)^{1+\varepsilon},
+\]
+where $\mu_c = 0$ if $I_c$ is \emph{balanced} (equal odd counts in both words on $I_c$) and $\mu_c = \min(|T^{j_c}(x)|, |T^{j_c}(x')|)$ otherwise, then $T^m(x) = T^m(x')$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Trim each $I_c$ to span its first through last mismatch (costing at most $(3/2)^{bD(1+\varepsilon)}$ in $K$). Along any putative sequence of non-coalescing counterexamples with $m \to \infty$, pass to a subsequence fixing $d$, each $\beta_c$, and partitioning the clusters into $k \ge 0$ maximal groups $\{p_g, \dots, q_g\}$ separated by diverging gaps $J_{g+1} - J_g \to \infty$ (where $J_g = j_{p_g}$); if $m - J_k$ is bounded, truncate at $m' = J_k$, which preserves $T^{m'}(x) \neq T^{m'}(x')$ since $J_k$ is a mismatch. Iterating the one-cluster affine identity $2^{\beta_c}(T^{\beta_c}(y') - T^{\beta_c}(y)) = 3^{a_c}(y' - y) + G_c$ (with $G_c$ odd, $|G_c| \le 3^b(1 + \mu_c)$) yields
+\[
+  Y_0 + Z_1 + \cdots + Z_k = 2^m(T^m(x') - T^m(x)),
+\]
+where $Y_0 = 3^{A_0}(x' - x)$ and $Z_g = 3^{A_{q_g}} 2^{J_g} H_g$ with $H_g$ odd and $\prod_g |H_g| \ll_{D,b,t} \prod_c (1 + \mu_c)$. If $k = 0$, then $2^m \mid x' - x \neq 0$ contradicts the hypothesis for large $m$. For $k \ge 1$, apply Schlickewei's $p$-adic Subspace Theorem~\cite[Theorem~2.3]{Bilu2009} to $Y = (Y_0, Z_1, \dots, Z_k) \in \Z^{k+1}$ over $S = \{\infty, 2, 3\}$ with coordinate forms except $L_{2,0}(y) = y_0 + \cdots + y_k$. Since $|Z_g|_\infty |Z_g|_2 |Z_g|_3 \le |H_g|$, $|Y_0|_\infty |Y_0|_3 \le |x' - x|$, and $|L_{2,0}(Y)|_2 \le 2^{-m}$, the $S$-product is $\ll |x'-x|\prod_c(1+\mu_c)\cdot 2^{-m} \ll 2^{-m\varepsilon/(1+\varepsilon)} \ll \|Y\|^{-\eta}$. Thus a fixed nonzero rational relation $\sum_{g=0}^k c_g Y_g = 0$ holds infinitely often. Subtracting $c_0$ times the window identity gives $\sum_{g=1}^k (c_g - c_0) Z_g = -c_0 2^m(T^m(x') - T^m(x))$. If all $c_g = c_0$ then $T^m(x') = T^m(x)$; otherwise the least $g^*$ with $c_{g^*} \neq c_0$ strictly minimizes the $2$-adic valuation $v_2(c_g - c_0) + J_g$ for large $m$, forcing $m - J_{g^*} \le v_2(c_{g^*} - c_0) - v_2(c_0)$, contradicting $m - J_k \to \infty$.
+\end{proof}
+
+\begin{corollary}[Near-power cycles]\label{cor:nearpower-cycles}
+For all $D, b \ge 1$ and $s \ge 2$ there exists $r_0(D, b, s)$ such that no integer cycle $T^{sr}(x_0) = x_0$ with $r \ge r_0$ can have consecutive length-$r$ parity blocks $u_1, \dots, u_s$ where each pair $(u_i, u_{i+1})$ agrees outside at most $D$ pairwise disjoint balanced intervals of length $\le b$, unless $u_1 = \cdots = u_s$ and $T^r(x_0) = x_0$. Moreover, for $s = 2$ and $D = 2$ an elementary divisibility bound gives $r_0 = 6b + 2$, and for $b \le 5$ no such non-repeating $2$-block cycle exists for any $r \ge 1$.
+\end{corollary}
+
+\begin{theorem}[Pointwise separation of bounded-run terminating shadows]\label{thm:terminating-shadow}
+Fix positive integers $n, y$, a finite alphabet $\mathcal{W}$ of nonempty binary words (blocks), an integer $b \ge 1$, and a real constant $C > 0$. For all sufficiently large $h$ (ineffectively depending on $n, y, \mathcal{W}, b, C$), if a positive integer $n'$ shares the first $h$ shortcut parities of $n$ and its $h$-th iterate $T^h(n')$ reaches $y$ in at most $Ch$ steps via a word of at most $b$ powers of blocks from $\mathcal{W}$ (allowing the empty continuation), then $n' = n$.
+\end{theorem}
+
+\begin{proof}
+Set $X = T^h(n)$, $Y = T^h(n')$, and let $o$ be the number of odd steps in the shared prefix. Exact affine transport gives $n' - n = 2^h t$ and $Y - X = 3^o t$ for the same integer $t$. Because even steps halve and odd steps satisfy $T(x) \le 2x$ on $\Z_{>0}$, we have $o \ge (h - \log_2 n)/2$ and
+\[
+  \frac{X}{3^o} \le \frac{n}{2^h} + 2^{-o} \le (n+1)\,2^{-o}.
+\]
+Inverting any block $B \in \mathcal{W}$ of length $k$ and odd count $\ell$ yields an affine map $G_B(z) = u_B z + (1 - u_B)\xi_B$ with slope $u_B = 2^k/3^\ell \neq 1$ and fixed rational center $\xi_B$, so $G_B^a(z) = u_B^a z + (1 - u_B^a)\xi_B$. Along any putative infinite sequence of failures with $t \neq 0$, pass to a subsequence fixing the list of at most $b$ block types. Expanding from $y$ expresses $Y$ as a fixed rational linear combination of at most $b+1$ prefix products $U_i = 2^{A_i}/3^{D_i}$ (including $1$) with $0 \le D_i \le A_i \le Ch$; crucially $|U_i|_3 = 3^{D_i} \ge 1$ for every $i$. Pass to a further infinite subsequence maximizing the dimension of constant rational linear relations on $(U_i, X)$, and choose a basis of the $U_i$ first, appending $X$ only if linearly independent. Every resulting projective coordinate vector has height $\exp(O(h))$, and $D_h := Y - X = 3^o t \neq 0$ is a fixed rational linear form on this basis. Over $S = \{\infty, 2, 3\}$, use coordinate forms everywhere except at $v = 3$, where we replace one pivot form by $D_h$ (pivoting on $X$ if appended, else on any participating $U_i$). Since each $U_i$ is an $S$-unit of $S$-product $1$ and $|U_i|_3 \ge 1$, the double product is bounded by $X |X|_2 |D_h|_3 \le X/3^o \le (n+1)2^{-o}$ (if $X$ is in the basis) or $|D_h|_3/|U_i|_3 \le 3^{-o}$ (otherwise), hence $O_n(2^{-h/2})$ in both cases. Clearing denominators by a common power of $3$ and dividing by the gcd does not increase the $S$-product, so Schlickewei's Subspace Theorem~\cite{Bilu2009} forces a new linear relation along an infinite subsequence (or, in dimension $1$, contradicts constancy of a nonzero rational form on $\pm 1$), contradiction. Thus $t = 0$ and $n' = n$.
+\end{proof}
+
+\begin{corollary}[Single-clock completion diagnostic]\label{cor:single-clock-diagnostic}
+For odd $n > 1$ and $h > \log_2 n$ with $o > 0$ odd steps, $X = T^h(n)$ is a $3$-adic unit satisfying $0 < X < 3^o$, so there is a least integer $e_h \ge 0$ with $2^{e_h} \equiv X \pmod{3^o}$, giving a genuine positive shadow $n' = n + 2^h(2^{e_h} - X)/3^o$ reaching $1$ in $h + e_h$ steps. If $n$ reaches $1$, then $e_h \le 1$ eventually; if $n$ never reaches $1$, then $e_h/h \to \infty$.
+\end{corollary}
 
 \begin{thebibliography}{14}
 \bibitem{AB2007Ann} B.~Adamczewski and Y.~Bugeaud, \emph{On the complexity of algebraic numbers~I. Expansions in integer bases}, Ann.\ of Math.\ (2) \textbf{165} (2007), 547--565.

@@ -3035,6 +3035,52 @@ gives an earlier merger strictly above one. The finite adapter error is
 also valid if forbidden visits are read over the entire horizon $k$.
 \end{remark}
 
+\subsection{Synchronous tripling on dyadic shells}\label{subsec:tripling-shell}
+
+For the canonical state $(1,0)$---representing the multiplicative pair $(n, 3n)$---an exact affine-identity criterion transfers the Haar absorption tail directly to individual dyadic shells without any remainder loss.
+
+\begin{proposition}[Sharp dyadic-shell count for $(n, 3n)$]\label{prop:tripling-shell}
+For every integer $k \ge 1$ and every integer $n \ge 2^k$, equality $T^k(n) = T^k(3n)$ holds if and only if the depth-$k$ dyadic cylinder of $n \bmod 2^k$ is absorbed by time $k$ from state $(1,0)$ (so $T^k(m) = T^k(3m)$ identically on that entire residue class modulo $2^k$). Consequently,
+\[
+  \#\bigl\{n \in (2^k, 2^{k+1}] : T^k(n) \neq T^k(3n)\bigr\}
+  = 2^k\,\mathbb{P}_{(1,0)}(A > k)
+  \sim \frac{2\bigl(1 + \mathbb{E}_{(1,0)}[M]\bigr)}{\sqrt{\pi}}\,\frac{2^k}{\sqrt{k}}
+  \qquad (k \to \infty),
+\]
+where $M$ counts future odd departures from level zero before absorption. Summing over dyadic shells, all but $O(X/\sqrt{\log X})$ positive integers $n \le X$ satisfy $T^{\lfloor \log_2 n \rfloor}(n) = T^{\lfloor \log_2 n \rfloor}(3n)$, and hence have identical first-hitting times of $1$ (allowing $\infty$).
+\end{proposition}
+
+\begin{proof}
+On a fixed residue modulo $2^k$, write the first $k$ parity bits of $n$ (with $s$ ones at positions $p_1 < \cdots < p_s$) and of $3n$ (with $b$ ones at positions $q_1 < \cdots < q_b$). The affine iterate formula gives
+\[
+  T^k(n) = \frac{3^s}{2^k}(n + R_e), \qquad
+  T^k(3n) = \frac{3^b}{2^k}(3n + R_f),
+\]
+where $0 \le R_e, R_f < 2^k/3$. If $T^k(n) = T^k(3n)$ while the cylinder is not absorbed, then the slopes $3^s$ and $3^{b+1}$ must differ: if $s \le b$ then $n + R_e \ge 3n$, forcing $2n \le R_e < 2^k/3$; if $s \ge b + 2$ then $9n \le 3n + R_f$, forcing $6n \le R_f < 2^k/3$. In either case $n < 2^k$. Thus on $(2^k, 2^{k+1}]$---a single complete residue period modulo $2^k$---numerical meeting at step $k$ coincides exactly with depth-$k$ cylinder absorption, yielding the exact identity $\#\{n \in (2^k, 2^{k+1}] : T^k(n) \neq T^k(3n)\} = 2^k\,\mathbb{P}_{(1,0)}(A > k)$. The asymptotic follows from Theorem~\ref{thm:exact} (or the canonical capacity identity of Section~\ref{sec:assembly}) at state $(1,0)$, and summing over $2^k \le X$ gives the $O(X/\sqrt{\log X})$ exceptional count; since $T^i(n) \ge n/2^i > 1$ for $i < k$ and $n > 2^k$, absorbed pairs have identical first-hitting times of $1$.
+\end{proof}
+
+\subsection{Sharp merger scale on polynomial-width triadic windows}\label{subsec:triadic-windows}
+
+The same simultaneous pair-absorption mechanism extends from a single pair $(n, 3n)$ to a growing union of polynomially wide integer windows along a fixed triadic ray $3^b n$.
+
+\begin{theorem}[Sharp image size of polynomial-width triadic windows]\label{thm:triadic-windows}
+Fix an odd positive integer $n$, an integer $A \ge 16$, and a block $I = \{a, a+1, \dots, a+A-1\}$ of $A$ consecutive nonnegative exponents. Put $H = \lfloor \log_2 A \rfloor$ and $B = \lfloor A^{1/32} \rfloor$, and let
+\[
+  W = \bigcup_{b \in I} \bigl([3^b n - B,\, 3^b n + B] \cap \mathbb{Z}_{>0}\bigr).
+\]
+Then, uniformly in $n$ and $a$ for sufficiently large $A$,
+\[
+  |T^H(W)| \asymp \frac{A}{\sqrt{H}} \asymp \frac{A}{\sqrt{\log A}}.
+\]
+Moreover, for the centers $y_b = 3^b n + c$ (fixed $c \in \{-2,-1,0,1,2\}$) and every $3 \le H \le \lfloor\log_2 A\rfloor$ and $1 \le k \le A/2$, one has $\#\{b : T^H(y_b) \neq T^H(y_{b+k})\} \asymp A \min(1, k/\sqrt{H})$ with absolute implied constants. In particular, any nonrepeating positive orbit (or the union of all positive cycle vertices) intersects $W$ in at most $O(A/\sqrt{\log A})$ distinct integers.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+\emph{Lower bound (from the centers).} For a uniform residue mod $2^H$, the odd-step count $s_b$ in the first $H$ shortcuts satisfies $\mathbb{P}(|s_b - H/2| > 8\sqrt{H}) \le 1/256$ by Chebyshev's inequality. Since $3^b n$ visits its coset modulo $8$ with period $2^{H-3}$ on each parity of $b$, discarding $O(H)$ small initial exponents leaves at least $7A/8$ typical indices $b \in I$ satisfying $\frac34 \cdot 3^{b+s_b} n / 2^H \le T^H(3^b n) < \frac54 \cdot 3^{b+s_b} n / 2^H$. These intervals are pairwise disjoint for distinct values of $b + s_b$, so at most $1 + 16\sqrt{H}$ typical indices can share an image, yielding $|T^H(W)| \ge |T^H(\{3^b n\})| \ge (7A/8)/(1 + 16\sqrt{H}) \gg A/\sqrt{H}$. Splitting $I$ into $k$ threads modulo $k$ gives the matching lower bound for $k$-step comparisons.
+
+\emph{Upper bound (reverse panel charging).} Track the error envelope $U \leftarrow (3^e U + e)/2$ around real centers $3^j n / 2^t$. With $\kappa = (1+\sqrt{3})/(2\sqrt{2})$ (satisfying $\kappa \cdot 2^{3/64} < 1$), fix $\kappa < q < 1$ and $0 < \beta < 1$ with $2^{3/64} q^\beta < 1$, choose $L$ with $\kappa + 1/\sqrt{L} \le q$, and set $P = L + 1$, $T_0 = \lfloor \beta H \rfloor$. By killed square-root contraction, the Haar probability of avoiding $[0, L]$ through $t$ steps is at most $\sqrt{U/L}\,q^t$. Summing over initial offsets $|i| \le B = \lfloor A^{1/32} \rfloor$, at most $C A B^{3/2} q^{T_0} \ll A/\sqrt{H}$ starting copies fail to enter a narrow panel $\{w_{j,t} + d : |d| \le P\}$ ($w_{j,t} = \lfloor 3^j n / 2^t \rfloor$) by time $T_0$. Connect each panel at time $t$ by horizontal edges $(w, w+1)$ and bridges $(w, 3w + \gamma)$ ($\gamma \in \{0,1,2\}$), labelled by the common final output $T^{H-t}(y)$. At $t = T_0$, uniform pair absorption gives $O(A/\sqrt{H})$ components. Adding earlier panels backwards from $t = T_0 - 1$ to $0$, any new final label not present at a later panel comes from a connected component of sites that avoid hitting any later panel for $\ell = T_0 - t$ steps; conditioning on the first $\ell$ bits of the first endpoint charges the joint event of no-hit ($O(q^\ell)$) and edge non-merger ($O_\beta((1+\ell)/\sqrt{H})$) by at most $1 + C A q^\ell (1+\ell)/\sqrt{H}$ per time $t$. Summing over $0 \le t \le T_0$ yields $|T^H(W)| \ll A/\sqrt{H}$. Since $T^H$ is injective on any nonrepeating orbit or union of cycle vertices, the contact bound follows.
+\end{proof}
+
 % ---- exact/descent ----
 \section{Early merger and published descent witnesses}\label{sec:windows}
 

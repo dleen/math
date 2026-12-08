@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "title": "Closed-Support Nullity, Critical Gauge, and Cantor Geometry of the Collatz Terminal Residue Law",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-07",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "The closed support of the root-one Collatz terminal residue law is a Lebesgue-null Cantor set of Hausdorff dimension one. The proof charges each residue increment to the density of an unused safe-predecessor sibling. On every positive-mass minimum cell the law is singular continuous, has a sigma-finite carrier for the critical gauge t sqrt(log(1/t)), and has sharp fixed-mass bin counts at every fine scale. The paper gives power bounds for interval mass and the minimum tail, the boundary harmonic transform, the harmonic safe-predecessor reciprocal floor, and the positive-cycle mass budget. The shortcut modulation has total variation 2 log 3 and the limiting empty-bin proportion tends to one as the window narrows. The reciprocal-sum caps are unconditional. The located gap interval depends on the uncertified Roosendaal delay-record premise (DR).",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Collatz conjecture",
+      "terminal residue",
+      "Cantor set",
+      "Hausdorff measure",
+      "predecessor density",
+      "stopping times"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/tree/main/preprints/19-terminal-residue-cantor-support",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      }
+    ]
+  }
+}

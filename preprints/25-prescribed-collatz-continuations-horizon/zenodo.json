@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "title": "Prescribed Collatz Continuations Beyond the Binary Digit Horizon",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-07",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "For canonical binary representatives on compact off-critical Collatz weight slices, each prescribed continuation has relative fair-coin frequency through a power of the prefix length. Linear-horizon upper and constructive lower bounds hold for either sign, and every word of length at most 0.32 times the prefix length occurs at density two thirds. At critical density α = log₃ 2, descent below any fixed fraction of the initial value holds in probability on the upper tail A_m(α) and on exact slices with |k − αm| = o(t), for t → ∞ with t ≤ c log₂ m. The paper gives a computable ternary arc certificate, coprime affine counting, sustained growth and the obstruction to restarting on a sparse image. It gives critical path-sum estimates, a linear fair-block theorem for Haar-almost every odd 2-adic increment, and Hankel rank-deficit lower bounds for the sources of prescribed block words.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Collatz conjecture",
+      "parity words",
+      "binary digit horizon",
+      "Fourier decay",
+      "ternary residues",
+      "affine iteration",
+      "Hankel matrices"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/tree/main/preprints/25-prescribed-collatz-continuations-horizon",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      }
+    ]
+  }
+}
