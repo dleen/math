@@ -6,7 +6,7 @@ Each manuscript lives in its own directory under [`preprints/`](preprints/) with
 
 ## Navigating the collection
 
-The collection currently contains **27 manuscripts across 7 families**: 3 standalone monographs accompanied by Lean 4 formalizations in `lean/`, 4 Lean-4-backed Collatz preprints on Dirichlet transfer operators, polynomial descent, $3$-adic Syracuse measures, and open-path run bounds, 5 preprints on generalized Collatz complexity, elliptic division towers, and Heisenberg ramification capacity, 2 Lean-4-backed preprints on exceptional Langlands functoriality and residual spherical unitarity (`DleenMath`), and 13 Zenodo preprints (plus 1 linked computational supplement).
+The collection currently contains **30 manuscripts across 7 families**: 3 standalone monographs accompanied by Lean 4 formalizations in `lean/`, 6 preprints on generalized Collatz complexity, elliptic division towers, and Heisenberg ramification capacity (including the Paper 08 companion), 6 Lean-4-backed Collatz preprints (4 in `lean/` on Dirichlet transfer operators, polynomial descent, $3$-adic Syracuse measures, and open-path run bounds, plus 2 on cubic Brauer classes / weight-one cusp forms and Frobenius history fields backed by the companion research repository at commit `c50b14b`), 2 Lean-4-backed preprints on exceptional Langlands functoriality and residual spherical unitarity (`DleenMath`), and 13 Zenodo preprints (plus 1 linked computational supplement).
 
 - Use the [manuscript map](CONTENTS.md) to browse all papers, abstracts, Zenodo DOIs, and Lean links.
 - The [`preprints/`](preprints/) directory holds compiled PDFs, LaTeX sources, build commands, and citation entries (plus structured metadata files).
@@ -29,8 +29,9 @@ The collection currently contains **27 manuscripts across 7 families**: 3 standa
 | 06 | [Overlapping Kummer Data and Independent Division Towers at Collatz First Crossings](preprints/06-overlapping-kummer-towers/paper.pdf) | Order-$243$ division group $\mathbb{F}_3^4 \rtimes C_3$, all-depth exact products, quadratic $(\log N)^2$ bound |
 | 07 | [Archimedean Clustering and Exponential Growth of Elliptic Division Fields](preprints/07-clustered-points-division-fields/paper.pdf) | Common-anchor $2^{N/12-1}$ degree floor, halved $2a(2^\ell-1)$ delay, optimal linear $g \gg_F J$ |
 | 08 | [Exact Ramification Capacity and Heisenberg Carrier Bills for Class-Two Division Flags](preprints/08-heisenberg-carrier-capacity/paper.pdf) | Odd-prime conflict-graph minimum $\frac{p-1}{p}(U-\alpha_h)$, Artin factorization, $C_{p^2}\rtimes C_p$ witness, incoming-path invariance |
+| 17 | [Weighted Prefix Division and Consecutive Flag Telescoping: A Companion to Heisenberg Carrier Capacity](preprints/17-weighted-division-consecutive-flags/paper.pdf) | Paper 08 companion: two-displacement weighted-fibre floor $\frac{2}{3}(1-3^{-(4k-1)})$ ($\ge 52/81$ at $2t_J$, seed $31$/prime $83$), native degree-$\le 27$/$243$ boundary carrier inside $Y_I$, exact labelled degree $3^{N+\lfloor(N+2)/2\rfloor}$ ($17$-flag control on $2^{20}-1$) |
 
-## Dirichlet operators, polynomial descent, $3$-adic Syracuse measures, and open-path run bounds
+## Lean-4-backed Collatz preprints: operators, descent, Syracuse measures, Brauer classes, and history fields
 
 | # | Manuscript | Scope |
 |---|---|---|
@@ -38,6 +39,8 @@ The collection currently contains **27 manuscripts across 7 families**: 3 standa
 | 10 | [First-Passage Descent for Polynomial Collatz Starts at Integer and Prime Parameters](preprints/10-polynomial-collatz-passage-descent/paper.pdf) | Unconditional $O(\log M)$-step polylog & power-saving descent for every $P(m)$ and prime $P(p)$, short intervals, ballot bound |
 | 11 | [Exceptional Cylinders, Multifractal Spectrum, and Clock-Resolved Moments of the $3$-Adic Syracuse Law](preprints/11-syracuse-measure-exceptional-moments/paper.pdf) | Peak scaling on $0 < r \le 8/15$, multifractal spectrum & $\alpha_c$ corner, two-sided $L^2$ brackets, sharp $b(r)$ floor, mod-$81$ exclusion |
 | 12 | [Open-Path First-Crossing Descent and Infinite Schedule Sieving for the Collatz Map](preprints/12-effective-collatz-run-bounds/paper.pdf) | Unconditional $r \le 5$ (Lean) & $r \le 12$ (Farey) open-path FIRST descent, $r \le 81, 91$ above-floor + $82, 92$ controls, $R \ge 4815$ sieve |
+| 15 | [Cubic Brauer Classes and Weight-One Cusp Forms on Terminating Collatz Trajectories](preprints/15-cubic-brauer-weight-one-collatz/paper.pdf) | Joint occurrence (`JointBrauerOccurrence.joint_occurrence` at `c50b14b`): same-site vanishing, arbitrary delayed $\mathrm{Br}(L)[3]$ rank, full Haar Fourier support, $|\iota(\mathcal{P})-1|<\varepsilon$, normalized weight-one Eisenstein theta cusp forms ($p \nmid N$ trace & Hecke recurrence), $21787$ control |
+| 16 | [Frobenius History Fields and an Exact Criterion for Reaching 1](preprints/16-frobenius-history-fields-collatz/paper.pdf) | Unconditional `A_mem_iff_ordinary_hits_one` (`c50b14b`): algebraicity $\iff$ eventual periodicity (exact degree $2^p$), $A \in K_n \iff$ hits $1$, sharp $\lfloor\log_2(2h)\rfloor$ relation decision, field intersection $\iff$ meeting, prime edge-ideal presentation, $|\mathrm{Aut}_K(\mathcal{A})|=2$ criterion |
 
 ## Exceptional Langlands functoriality and residual spherical unitarity
 

@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "title": "Weighted Prefix Division and Consecutive Flag Telescoping: A Companion to Heisenberg Carrier Capacity",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-07",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "Companion to Paper 08 (Exact Ramification Capacity and Heisenberg Carrier Bills for Class-Two Division Flags), keeping fixed F, T, B = T F^ab, the outside-panel primes Sigma, the original plus marks, and the odd-exit and ordinary-division clocks. Contrasts two aggregation operations on a single Collatz trajectory. First, for a single ordinary [3^n]-division of the literal denominator-cleared weighted prefix X_J = sum a_j Q_{j,+} at natural depth n = 2 t_J, proves the two-displacement local discriminant lower bound (2/3)(1 - 3^{-(4k-1)}) (k = n - w_{j(q)} - 1 >= 1) at every active good prime (permitting repeated principal characters and charging at least 52/81 even at a prime first seen at the last cut), establishes the exact unavoidable support boundary and logarithmic savings budget sum e_J = O(1 + log N), and verifies the seed 31 / prime 83 control at n = 52. Second, for the normalized first-division scalar sum of N >= 2 consecutive admitted flags, proves the chain telescope and constructs a native carrier inside the original compositum Y_I of degree <= 27 (Galois <= 243) unramified above all strict and cube-neutral four-boundary-valuation interior primes via rational branch cycles, an integral owner-open model, purity of the branch locus, and trimming/gluing. Under T-independence of the N+2 state classes, proves the exact labelled-family degree 3^{N + floor((N+2)/2)} (Galois 3^{2N+2}), the uniform row-(2,2) ordinary point-sum degree 3^N, and the actual-record-mask floor 3^{ceil(N_rec/2)+1}, tested on the 17-flag block on 2^20 - 1. All results are written deductions at declared native and classical inputs (backed by scoped independent reviews recorded in the paper); proving an opposing upper for the original weighted fibre or labelled family remains open.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "algebraic number theory",
+      "root discriminant",
+      "Heisenberg groups",
+      "division fields",
+      "purity of the branch locus",
+      "Collatz conjecture"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/tree/main/preprints/17-weighted-division-consecutive-flags",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      }
+    ]
+  }
+}

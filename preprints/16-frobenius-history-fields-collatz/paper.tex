@@ -1,0 +1,476 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\wpOp}{\wp}
+
+\title[Frobenius History Fields and an Exact Criterion for Reaching $1$]{Frobenius History Fields and an Exact Criterion for Reaching $1$}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{December 2026}
+
+\begin{document}
+\raggedbottom
+
+\begin{abstract}
+To every positive integer $n$ we attach its Frobenius history series $W_n(z) = \sum_{j \ge 0:\, T^j(n)\text{ odd}} z^{2^j T^j(n)}$ in the formal Laurent series field $\F_2((z))$, where $T$ is the shortcut Collatz map, and its embedded history field $K_n = \F_2(z, W_n) \subset \F_2((z))$ over $K = \F_2(z)$. Let $A(z) = \sum_{j \ge 0} z^{2^j} \in \F_2[[z]] \subset \F_2((z))$ be the fixed Artin--Schreier series satisfying $A^2 + A = z$. We prove two unconditional classifications (both formally verified in Lean~4, discharging the aperiodic transcendence, nonunit-cycle disjointness, and meeting hypotheses left open in earlier detector modules): (1) $W_n$ is algebraic over $K$ if and only if the shortcut orbit of $n$ is eventually periodic, in which case its exact minimal polynomial is $Y^{2^p} + Y + B_{n,t,p}(z)$ and $[K_n : K] = 2^p$, where $p \ge 1$ is the least eventual shortcut period; and (2) $A \in K_n$ if and only if $n$ reaches $1$ under the ordinary unaccelerated Collatz map (\texttt{Langlands.\allowbreak History.\allowbreak A\_\allowbreak mem\_\allowbreak iff\_\allowbreak ordinary\_\allowbreak hits\_\allowbreak one}), equivalently $K_n \cap K_1 \neq K$. The proof combines a Frobenius-slice short-return theorem, Hasse-derivative additive support and Artin--Schreier descent, and an odd-pole obstruction excluding every nonunit periodic orbit. We derive an unconditional finite decision procedure for any supplied nonzero polynomial relation $P(z, W_n) = 0$ (bounded by $\lfloor \log_2(2 \deg_z P) \rfloor$ shortcut steps for $n > 1$) and prove that for every $n$ reaching $1$ at first shortcut clock $t$, the minimal $z$-degree $h_{\min}$ over all nonzero relations satisfies $2^t \le h_{\min} < 2^{t+1}$. Finally, we establish three global structural theorems linking all positive starts simultaneously: the field-intersection criterion $K_n \cap K_m \neq K \iff \mathrm{Meet}(n, m)$, the prime edge-ideal presentation of the abstract quotient algebra $\cA = K[X_n : n \ge 1]/I_{\mathrm{edge}} \hookrightarrow \F_2((z))$, and the complete classification of $\End_K(\cA) = \Aut_K(\cA)$ by involutive component-flip maps, showing that every positive integer reaches $1$ if and only if $|\Aut_K(\cA)| = 2$. Supplying a polynomial relation or exhibiting $A \in K_n$ for arbitrary starts remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Theorems}\label{sec:intro}
+
+Let $\N_+ := \Z_{\ge 1}$. Write $\mathrm{step} : \N \to \N$ for the ordinary unaccelerated Collatz map (see~\cite{Lagarias2010} for background) ($\mathrm{step}(m) = m/2$ for $m$ even, $3m + 1$ for $m$ odd) and $T : \N \to \N$ for the shortcut Collatz map
+\[
+  T(m) = \begin{cases} m/2, & 2 \mid m, \\ (3m+1)/2, & 2 \nmid m. \end{cases}
+\]
+Let $K := \F_2(z)$ be the rational function field over $\F_2$, embedded inside the formal Laurent series field $L := \F_2((z))$, and let $\F_2[[z]] \subset L$ be the subring of formal power series.
+
+\begin{definition}[Frobenius history series, history fields, and the unit detector]\label{def:history}
+For any $n \in \N_+$ and any horizon $t \in \N$:
+\begin{enumerate}
+  \item The \emph{head polynomial} at horizon $t$ and the \emph{Frobenius history series} of $n$ are
+  \[
+    H_{n, t}(z) := \sum_{\substack{0 \le j < t \\ 2 \nmid T^j(n)}} z^{2^j T^j(n)} \in \F_2[z], \qquad
+    W_n(z) := \sum_{\substack{j \ge 0 \\ 2 \nmid T^j(n)}} z^{2^j T^j(n)} \in \F_2[[z]] \subset L.
+  \]
+  Since $2^j T^j(n) \ge 2^j \to \infty$ as $j \to \infty$, the sum $W_n(z)$ is well-defined in $\F_2[[z]]$.
+  \item The \emph{history field} of $n$ is the simple extension $K_n := K(W_n) = \F_2(z, W_n) \subset L$, viewed as an actual intermediate field of $L/K$.
+  \item The \emph{fixed Artin--Schreier element} is the lacunary power series
+  \[
+    A(z) := \sum_{j \ge 0} z^{2^j} \in \F_2[[z]] \subset L,
+  \]
+  which satisfies $A^2 + A = z$ in characteristic $2$.
+\end{enumerate}
+\end{definition}
+
+Because squaring is the Frobenius endomorphism in characteristic $2$, stripping the first $t$ steps of the shortcut orbit produces the fundamental \emph{head identity}
+\begin{equation}\label{eq:head-id}
+  W_n = H_{n, t} + W_{T^t(n)}^{2^t} \quad \text{in } \F_2[[z]] \subset L.
+\end{equation}
+For $n = 1$, the shortcut orbit is the $2$-cycle $1 \to 2 \to 1$, so the odd steps occur at all even indices $j = 2k$ with $T^{2k}(1) = 1$, giving
+\[
+  W_1(z) = \sum_{k \ge 0} z^{4^k}, \qquad W_1^4 + W_1 = z, \qquad W_1^2 + W_1 = \sum_{j \ge 0} z^{2^j} = A(z).
+\]
+In particular, $A = W_1^2 + W_1 \in K_1$, and for any $n$ satisfying $T^t(n) = 1$, \eqref{eq:head-id} shows $W_n = H_{n, t} + W_1^{2^t}$, from which $K_n = K_1$ (by pure inseparability versus separability, Lemma~\ref{lem:head-preserve}) and therefore $A \in K_n$.
+
+Our main theorem establishes that the converse holds unconditionally, without any external classification hypothesis, alongside the complete algebraicity and degree classification of $W_n$.
+
+\begin{theorem}[Unconditional classifications and exact criterion for reaching $1$; Lean~4 verified]\label{thm:main}
+Let $n \in \N_+$.
+\begin{enumerate}
+  \item \emph{(Algebraicity and exact degree; \texttt{actual\_\allowbreak history\_\allowbreak algebraic\_\allowbreak iff}, \texttt{minpoly\_\allowbreak eq\_\allowbreak eventual}.)} The history series $W_n \in L$ is algebraic over $K = \F_2(z)$ if and only if the shortcut orbit $(T^j(n))_{j \ge 0}$ is eventually periodic. Whenever $n$ is eventually periodic with least eventual period $p \ge 1$ and $T^{t+p}(n) = T^t(n)$, the exact minimal polynomial of $W_n$ over $K$ is
+  \begin{equation}\label{eq:minpoly}
+    M_n(Y) = Y^{2^p} + Y + B_{n, t, p}(z) \in \F_2[z][Y],
+  \end{equation}
+  where
+  \begin{equation}\label{eq:eventual-rhs}
+    B_{n, t, p}(z) := H_{n, t}(z)^{2^p} + H_{n, t}(z) + H_{T^t(n), p}(z)^{2^t}
+    = \sum_{\substack{j < t + p \\ 2 \nmid T^j(n)}} z^{2^j T^j(n)} + \sum_{\substack{j < t \\ 2 \nmid T^j(n)}} z^{2^{j+p} T^j(n)}.
+  \end{equation}
+  In particular, the exact field degree $[K_n : K] = 2^p$ depends only on the primitive cycle period $p$ and is independent of the preperiod $t$.
+  \item \emph{(Exact unit criterion; \texttt{A\_\allowbreak mem\_\allowbreak iff\_\allowbreak ordinary\_\allowbreak hits\_\allowbreak one}, \texttt{UnitSubfield}.)} The following four conditions are unconditionally equivalent:
+  \[
+    A \in K_n \iff K_n \cap K_1 \neq K \iff \exists t \in \N,\; T^t(n) = 1 \iff \exists j \in \N,\; \mathrm{step}^j(n) = 1.
+  \]
+\end{enumerate}
+\end{theorem}
+
+Earlier Lean formalizations in the present collection (\texttt{lean/\allowbreak Langlands/\allowbreak History.\allowbreak lean} and \texttt{lean/\allowbreak Langlands/\allowbreak HistoryDetector.\allowbreak lean}~\cite{Leen2026HistoryDetector}) proved the rational obstruction $y^2 + y \neq z$ in $\F_2(z)$, the algebraicity of $A$, and the detector conditional on explicit classification inputs: \texttt{Aperiodic\allowbreak Transcendence\allowbreak Import} and \texttt{Quadratic\allowbreak Detector\allowbreak Import} (defined in \texttt{History.\allowbreak lean}) and \texttt{History\allowbreak Field\allowbreak Meeting\allowbreak Import} and \texttt{Nonunit\allowbreak Periodic\allowbreak Field\allowbreak Disjointness} (defined in \texttt{HistoryDetector.\allowbreak lean}, which consumes the former two). (Note that \texttt{lean/\allowbreak Langlands/\allowbreak History\allowbreak Classification.\allowbreak lean} in the collection already discharges \texttt{Aperiodic\allowbreak Transcendence\allowbreak Import}.) Theorem~\ref{thm:main} and Section~\ref{sec:joint} discharge every one of those hypotheses unconditionally from the literal power-series coefficients of $W_n$.
+
+The rest of the paper is organized as follows.
+\begin{itemize}
+  \item Section~\ref{sec:algebraicity} proves the Frobenius-slice short-return theorem and deduces Theorem~\ref{thm:main}(1): aperiodic transcendence, additive Hasse support of the minimal polynomial, and the exact degree $2^p$.
+  \item Section~\ref{sec:unit} proves Theorem~\ref{thm:main}(2): Artin--Schreier descent in primitive cycle coordinates, the odd-pole exclusion of all nonunit periodic orbits, the unit subfield intersection equivalence $A \in K_n \iff K_n \cap K_1 \neq K$, and the equivalence with ordinary Collatz $\mathrm{step}$.
+  \item Section~\ref{sec:decision} proves the unconditional finite decision test for any supplied nonzero polynomial relation $P(z, W_n) = 0$ and the exact quartic-clock relation height $2^t \le h_{\min} < 2^{t+1}$, illustrated by the concrete controls $n = 3$ and $n = 2^k$.
+  \item Section~\ref{sec:joint} proves three global theorems on all positive starts together: the arbitrary-pair field-intersection theorem $K_n \cap K_m \neq K \iff \mathrm{Meet}(n, m)$, the prime edge-ideal presentation of the abstract quotient algebra $\cA = K[X_n : n \ge 1]/I_{\mathrm{edge}} \hookrightarrow L$, and the involutive component-flip classification of $\End_K(\cA) = \Aut_K(\cA)$ yielding $(\forall n \ge 1,\; \text{$n$ reaches $1$}) \iff |\Aut_K(\cA)| = 2$.
+  \item Section~\ref{sec:scope} records the exact open problem and maps every proved theorem to its pinned Lean~4 declaration at commit \texttt{c50b14b}, carefully distinguishing proved endpoints from the source repository's unformalized candidate sections (which are excluded from our theorem list).
+\end{itemize}
+
+\section{Algebraicity and Exact Degree: The Frobenius-Slice Theorem}\label{sec:algebraicity}
+
+Every positive shortcut trajectory visits odd integers cofinally often: if $T^j(n)$ were even for all $j \ge N$, then $T^{N+k}(n) = T^N(n) / 2^k$ would drop below $1$ for $2^k > T^N(n)$, contradicting $T^m(n) \ge 1$ for all $m \ge 0$. This elementary fact is the sole dynamical input needed to rule out polynomial-coefficient Frobenius relations on aperiodic orbits.
+
+\begin{theorem}[Short return from a Frobenius relation; \texttt{short\_\allowbreak return\_\allowbreak of\_\allowbreak frobenius\_\allowbreak relation}]\label{thm:short-return}
+Let $f : \N \to \N$ be any map and $n \in \N$ a start whose orbit has cofinally many odd states ($\forall K_0,\, \exists j \ge K_0,\; 2 \nmid f^j(n)$). Suppose $d \ge 1$ and there exist polynomials $P_0, \dots, P_{d-1}, Q \in \F_2[z]$, not all $P_i = 0$, such that
+\[
+  \sum_{i=0}^{d-1} P_i(z)\, W_{f, n}(z)^{2^i} = Q(z) \quad \text{in } \F_2[[z]],
+\]
+where $W_{f, n}(z) := \sum_{j \ge 0:\, 2 \nmid f^j(n)} z^{2^j f^j(n)}$. Then there exist $t \ge 0$ and $1 \le p < d$ such that $f^p(f^t(n)) = f^t(n)$.
+\end{theorem}
+
+\begin{proof}
+Pick $b < d$ with $P_b \neq 0$, and pick $a \ge 0$ such that the coefficient $[z^a] P_b(z) = 1$. Set $s := \sum_{i=0}^{d-1} \deg(P_i)$, so $\deg(P_i) < 2^s$ for every $i < d$; in particular $a < 2^s$. Applying the head identity $W_{f, n} = H_{f, n, s} + W_{f, y}^{2^s}$ with $y := f^s(n)$ and raising to $2^i$ in characteristic $2$ gives
+\[
+  \sum_{i=0}^{d-1} P_i(z)\, \bigl(W_{f, y}(z)^{2^i}\bigr)^{2^s} = B(z) := Q(z) + \sum_{i=0}^{d-1} P_i(z)\, H_{f, n, s}(z)^{2^i} \in \F_2[z].
+\]
+Every exponent of $z$ appearing in $\bigl(W_{f, y}(z)^{2^i}\bigr)^{2^s}$ is a multiple of $2^s$, namely $2^s \cdot 2^{j+i} f^j(y)$ for $j \ge 0$ with $f^j(y)$ odd. Since every $P_i$ has degree strictly less than $2^s$, extracting the residue slice of exponents congruent to $a \pmod{2^s}$ separates the powers of $z$ cleanly: for every integer $k \ge 0$,
+\begin{equation}\label{eq:slice}
+  [z^{2^s k + a}] B(z)
+  = \sum_{i=0}^{d-1} \bigl([z^a] P_i(z)\bigr)\, [z^k]\bigl(W_{f, y}(z)^{2^i}\bigr).
+\end{equation}
+Because the orbit of $n$ has cofinally many odd states, choose $t \ge s + \deg B + 1$ with $f^t(n)$ odd, and put $j := t - s \ge \deg B + 1$, so $u := f^j(y) = f^t(n)$ is odd and positive. Consider the index $k := 2^{j+b} u$. Since $u \ge 1$ and $j + b \ge j > \deg B$, we have $2^s k + a \ge k \ge 2^{j+b} > j + b > \deg B$, so the left-hand side of~\eqref{eq:slice} is $0$.
+
+On the right-hand side of~\eqref{eq:slice}, the term $i = b$ is nonzero: $[z^a] P_b(z) = 1$, and $z^k = z^{2^{j+b} u}$ occurs in $W_{f, y}(z)^{2^b}$ (indeed, $2^{\ell + b} f^\ell(y) = 2^{j+b} u$ with $f^\ell(y)$ and $u$ odd forces equal odd parts $f^\ell(y) = u$ and equal $2$-adic valuations $\ell + b = j + b$, hence uniquely $\ell = j$). Because the total sum in~\eqref{eq:slice} is $0$ in $\F_2$, at least one other index $i \in \{0, \dots, d-1\} \setminus \{b\}$ must also have $[z^k](W_{f, y}(z)^{2^i}) = 1$. That means there exists $\ell \ge 0$ with $f^\ell(y)$ odd and
+\[
+  2^{\ell + i} f^\ell(y) = 2^{j + b} u.
+\]
+Comparing odd parts and $2$-adic valuations yields simultaneously
+\[
+  f^\ell(y) = u = f^j(y) \qquad \text{and} \qquad \ell + i = j + b.
+\]
+Since $i \neq b$ and $0 \le i, b < d$, we obtain $0 < |\ell - j| = |b - i| < d$. Setting $t_0 := s + \min(\ell, j)$ and $p := |\ell - j|$ gives $0 < p < d$ and $f^p(f^{t_0}(n)) = f^{t_0}(n)$.
+\end{proof}
+
+\begin{corollary}[Aperiodic transcendence; \texttt{actual\_\allowbreak aperiodic\_\allowbreak transcendence}]\label{cor:aperiodic}
+For every $n \in \N_+$, $W_n$ is algebraic over $K = \F_2(z)$ if and only if $n$ is eventually periodic under $T$.
+\end{corollary}
+
+\begin{proof}
+If $T^{t+p}(n) = T^t(n)$ with $p \ge 1$, then $W_{T^t(n)}^{2^p} + W_{T^t(n)} = H_{T^t(n), p}$ by~\eqref{eq:head-id}; substituting into $W_n = H_{n, t} + W_{T^t(n)}^{2^t}$ gives
+\begin{equation}\label{eq:ev-eq}
+  W_n^{2^p} + W_n = H_{n, t}^{2^p} + H_{n, t} + H_{T^t(n), p}^{2^t} = B_{n, t, p}(z) \in \F_2[z],
+\end{equation}
+so $W_n$ is algebraic over $K$ (of degree at most $2^p$).
+
+Conversely, suppose $W_n$ is algebraic over $K$ of degree $m \ge 1$. Then the $m + 1$ powers $W_n, W_n^2, W_n^4, \dots, W_n^{2^m}$ lie in the $m$-dimensional $K$-vector space $K(W_n)$, hence satisfy a nontrivial $K$-linear relation $\sum_{i=0}^m R_i W_n^{2^i} = 0$. Clearing denominators in $\F_2[z]$ yields a nontrivial relation $\sum_{i=0}^m P_i(z) W_n^{2^i} = 0$ in $\F_2[[z]]$. By Theorem~\ref{thm:short-return} (with $d = m + 1$ and $Q = 0$), the orbit of $n$ has an eventual positive return, so $n$ is eventually periodic.
+\end{proof}
+
+We now identify the exact minimal polynomial and degree of $W_n$ when $n$ is eventually periodic. Recall that for a polynomial $M(Y) = \sum_k c_k Y^k$ over a field $K$ and an integer $r \ge 1$, the $r$-th Hasse derivative is $D^{(r)} M(Y) = \sum_{k \ge r} \binom{k}{r} c_k Y^{k-r}$, defined by the Taylor expansion $M(Y + U) = \sum_{r \ge 0} (D^{(r)} M)(Y)\, U^r$.
+
+\begin{lemma}[Additive support from constant Hasse derivatives]\label{lem:hasse-additive}
+Let $M(Y) \in K[Y]$ be a nonconstant polynomial over a field $K$ of characteristic $2$ such that $D^{(r)} M(Y) \in K$ (a constant polynomial) for every $r \ge 1$. Then $\deg M = 2^b$ for some integer $b \ge 0$, and every nonzero term $c_k Y^k$ of $M$ with $k \ge 1$ has $k = 2^i$ a power of $2$.
+\end{lemma}
+
+\begin{proof}
+Suppose $c_k \neq 0$ for some $k \ge 1$ that is not a power of $2$. Let $r = 2^{v_2(k)}$ be the lowest $2$-power bit in the binary expansion of $k$, so $1 \le r < k$ and $\binom{k}{r} \equiv 1 \pmod 2$ by Lucas's theorem. Then the coefficient of $Y^{k - r}$ in $D^{(r)} M(Y)$ is $\binom{k}{r} c_k = c_k \neq 0$ with $k - r \ge 1$, contradicting that $D^{(r)} M(Y)$ is a constant polynomial. Applying this to the leading term $Y^{\deg M}$ yields $\deg M = 2^b$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(1)]
+By Corollary~\ref{cor:aperiodic}, $W_n$ is algebraic over $K$ iff $n$ is eventually periodic. Assume $T^{t+p}(n) = T^t(n)$ with $p \ge 1$ the least eventual shortcut period of $n$. Put $Q(Y) := Y^{2^p} + Y + B_{n, t, p}(z) \in K[Y]$; by~\eqref{eq:ev-eq}, $Q(W_n) = 0$, so the monic minimal polynomial $M(Y) := \mathrm{minpoly}_K(W_n)$ divides $Q(Y)$ in $K[Y]$.
+
+In $L[U]$, translate $Y = W_n + U$. Since $Q(W_n + U) = (W_n + U)^{2^p} + (W_n + U) + B_{n, t, p} = U^{2^p} + U$, the translated monic polynomial $M(W_n + U) = \sum_{r \ge 0} (D^{(r)} M)(W_n)\, U^r$ divides $U^{2^p} + U$ in $L[U]$. Every root of $U^{2^p} + U$ lies in $\F_{2^p}$ (the algebraic closure of $\F_2$ inside an algebraic closure of $L$), so every coefficient of $M(W_n + U)$ is algebraic over $\F_2$ while belonging to $L = \F_2((z))$. Because the only elements of $\F_2((z))$ algebraic over $\F_2$ are the constants $\F_2$ (a nonconstant Laurent series has nonzero valuation or nonconstant tail and cannot satisfy a polynomial over $\F_2$), every $r \ge 1$ has $(D^{(r)} M)(W_n) \in \F_2 \subset K$. Since $\deg(D^{(r)} M) < \deg M$ and $M$ is the minimal polynomial of $W_n$ over $K$, the polynomial $D^{(r)} M(Y) - (D^{(r)} M)(W_n)$ vanishes at $W_n$ and has degree $< \deg M$, hence is identically zero. Thus $D^{(r)} M(Y) \in \F_2 \subset K$ is constant for every $r \ge 1$.
+
+By Lemma~\ref{lem:hasse-additive}, $\deg M = 2^b$ for some $b \ge 0$ and $M(Y) = \sum_{i=0}^b c_i Y^{2^i} + c_{-1}$ with $c_i \in K$ and $c_b = 1$. Clearing denominators in $\F_2[z]$ turns $M(W_n) = 0$ into a nontrivial polynomial-coefficient Frobenius relation $\sum_{i=0}^b P_i(z) W_n^{2^i} = R(z)$ of length $d = b + 1$ (with $P_b \neq 0$). By Theorem~\ref{thm:short-return}, $n$ has an eventual positive return of lag strictly less than $b + 1$, i.e.\ $\le b$. Because $p$ is the least eventual period of $n$, we must have $p \le b$. On the other hand, $M \mid Q$ gives $2^b = \deg M \le \deg Q = 2^p$, so $b = p$ and $M = Q$ since both are monic. Consequently $[K_n : K] = \deg M = 2^p$.
+\end{proof}
+
+\section{Exact Unit Criterion: Artin--Schreier Descent and the Odd-Pole Obstruction}\label{sec:unit}
+
+We now prove Theorem~\ref{thm:main}(2). Write $\wpOp(w) := w^2 + w$ for the Artin--Schreier operator in characteristic $2$ (cf.~\cite{VillaSalvador2006}).
+
+\begin{lemma}[Head invariance of periodic history fields and rational Artin--Schreier obstruction]\label{lem:head-preserve}
+\begin{enumerate}
+  \item If $n \in \N_+$ satisfies $T^{t+p}(n) = T^t(n)$ ($p \ge 1$), then $K_n = K_{T^t(n)}$.
+  \item For every rational function $w \in K = \F_2(z)$, if $w^2 + w \in \F_2[z]$ is a nonconstant polynomial, then $\deg(w^2 + w)$ is even. In particular, $w^2 + w \neq z$ for all $w \in K$, and $A \notin K$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Put $m = T^t(n)$. By~\eqref{eq:head-id}, $W_n = H_{n,t} + W_m^{2^t} \in K_m$, so $K_n \subseteq K_m$. Because $W_m^{2^t} = W_n + H_{n,t} \in K_n$, the extension $K_m / K_n$ is purely inseparable. On the other hand, $W_m$ satisfies $Y^{2^p} + Y + H_{m, p} = 0$, whose derivative with respect to $Y$ is $1 \neq 0$, so $K_m / K$ (hence $K_m / K_n$) is separable. An algebraic extension that is both separable and purely inseparable is trivial, so $K_n = K_m$.
+
+(2) Write $w = u/v$ in lowest terms in $\F_2[z]$. If $v$ had a nonconstant irreducible factor $\pi$, then $v_\pi(w) < 0$ would imply $v_\pi(w^2 + w) = 2 v_\pi(w) < 0$, contradicting $w^2 + w \in \F_2[z]$. Thus $w \in \F_2[z]$. If $\deg w \le 0$, then $w^2 + w = 0$; if $\deg w \ge 1$, then $\deg(w^2 + w) = 2\deg w$ is even. Hence $w^2 + w$ can never equal a polynomial of odd degree (in particular $w^2 + w \neq z$, proved over any base field in \texttt{HistoryDetector.\allowbreak no\_\allowbreak rational\_\allowbreak quadratic\_\allowbreak root}). Since $A^2 + A = z$, injectivity of $K \hookrightarrow L$ gives $A \notin K$.
+\end{proof}
+
+\begin{proposition}[Artin--Schreier classification in a periodic history field]\label{prop:as-descent}
+Let $n \in \N_+$ be eventually periodic with $T^{t+p}(n) = T^t(n)$ and least eventual period $p \ge 1$, and put $a := B_{n, t, p}(z) \in K$. For any $b \in K$, the quadratic equation $y^2 + y = b$ has a solution $y \in K_n$ if and only if either
+\[
+  b \in \wpOp(K) \qquad \text{or} \qquad a + b \in \wpOp(K).
+\]
+\end{proposition}
+
+\begin{proof}
+$(\Leftarrow)$ If $w^2 + w = b$ for $w \in K$, then $y = w \in K \subset K_n$ works. If $w^2 + w = a + b$ for $w \in K$, define the Frobenius trace prefix
+\[
+  z_0 := \sum_{i=0}^{p-1} W_n^{2^i} \in K_n.
+\]
+Then $z_0^2 + z_0 = W_n^{2^p} + W_n = a$, so $y := z_0 + w \in K_n$ satisfies $y^2 + y = (z_0^2 + z_0) + (w^2 + w) = a + (a + b) = b$.
+
+$(\Rightarrow)$ Suppose $y \in K_n$ satisfies $y^2 + y = b$. If $y \in K$, then $b \in \wpOp(K)$. Assume $y \notin K$. By Theorem~\ref{thm:main}(1), $M(Y) = Y^{2^p} + Y + a$ is the minimal polynomial of $W_n$ over $K$, so there is a unique polynomial $g(Y) \in K[Y]$ of degree $< 2^p$ such that $y = g(W_n)$.
+
+In the ring $K[Y, U] / (M(Y), U^{2^p} + U)$ (equivalently evaluating $Y = W_n$ in $L[U]/(U^{2^p} + U)$), set $\Delta(U) := g(W_n + U) + g(W_n)$. Since $M(W_n + U) = U^{2^p} + U$, both $g(W_n)$ and $g(W_n + U)$ satisfy the same quadratic equation $y^2 + y = b$ modulo $U^{2^p} + U$. Therefore
+\[
+  \Delta(U)^2 + \Delta(U) \equiv 0 \pmod{U^{2^p} + U}.
+\]
+In particular $\Delta(U)^2 \equiv \Delta(U)$ modulo $U^{2^p} + U$. Iterating $p$ times gives $\Delta(U)^{2^p} \equiv \Delta(U) \pmod{U^{2^p} + U}$. Since $U^{2^p} \equiv U \pmod{U^{2^p} + U}$, raising each coefficient of $\Delta(U) = \sum_{r=1}^{\deg g} (D^{(r)} g)(W_n)\, U^r$ (which has degree $< 2^p$) to the $2^p$-th power fixes $U^r$ and therefore fixes every coefficient: $((D^{(r)} g)(W_n))^{2^p} = (D^{(r)} g)(W_n)$ in $L$. Because $\F_2$ is the only subfield of $L = \F_2((z))$ algebraic over $\F_2$, we obtain $(D^{(r)} g)(W_n) \in \F_2 \subset K$ for every $r \ge 1$. Since $\deg(D^{(r)} g) < \deg g < 2^p = \deg M$, each $D^{(r)} g(Y)$ is itself a constant in $\F_2$ (\texttt{HistoryASCoordinates.\allowbreak coordinate\_\allowbreak hasseDeriv\_\allowbreak eq\_\allowbreak C\_\allowbreak constant}).
+
+Now we apply Artin--Schreier descent (\texttt{HistoryASDescent}): writing $g(Y) = c_0 + \sum_{i=0}^{p-1} d_i Y^{2^i}$ with $c_0 \in K$ and $d_i \in \F_2$ (by Lemma~\ref{lem:hasse-additive}, since $D^{(r)} g \in \F_2$ for all $r \ge 1$ and $g$ is nonconstant as $y \notin K$), evaluate $g(Y)^2 + g(Y) + b$:
+\[
+  g(Y)^2 + g(Y) + b = \bigl(c_0^2 + c_0 + b\bigr) + d_{p-1} Y^{2^p} + \sum_{i=1}^{p-1} (d_{i-1} + d_i) Y^{2^i} + d_0 Y.
+\]
+This polynomial of degree $\le 2^p$ vanishes at $Y = W_n$, hence is a $K$-scalar multiple of the monic minimal polynomial $M(Y) = Y^{2^p} + Y + a$. Comparing coefficients of $Y^{2^p}, Y^{2^{p-1}}, \dots, Y$ forces $d_{p-1} = d_{p-2} = \cdots = d_0 \in \F_2$. Since $g$ is nonconstant, $d_0 = 1$, so $g(Y)^2 + g(Y) + b = M(Y) = Y^{2^p} + Y + a$. Comparing constant terms yields $c_0^2 + c_0 + b = a$, i.e.\ $c_0^2 + c_0 = a + b$ with $c_0 \in K$.
+\end{proof}
+
+\begin{lemma}[Odd-pole obstruction on nonunit orbits; \texttt{HistoryOddPole}]\label{lem:odd-pole}
+Let $m \in \N_+$ and $p \ge 1$ be such that $T^j(m) \neq 1$ for all $0 \le j < p$. Then $H_{m, p}(z) + z \notin \wpOp(K)$.
+\end{lemma}
+
+\begin{proof}
+Define the reduced odd-vertex polynomial $V_{m, p}(z) := \sum_{0 \le j < p:\, 2 \nmid T^j(m)} z^{T^j(m)} \in \F_2[z]$. For every odd $u = T^j(m)$ at clock $j$, the identity
+\[
+  z^{2^j u} + z^u = \sum_{r=0}^{j-1} \bigl((z^{2^r u})^2 + z^{2^r u}\bigr) \in \wpOp(\F_2[z])
+\]
+removes the dyadic clock $2^j$ modulo $\wpOp(\F_2[z])$. Summing over all odd $j < p$ produces an explicit polynomial $c(z) \in \F_2[z]$ such that $c^2 + c = H_{m, p} + V_{m, p}$.
+
+Every monomial of $V_{m, p}(z)$ has odd exponent $T^j(m)$, and because $T^j(m) \neq 1$ for all $j < p$, the coefficient of $z^1$ in $V_{m, p}(z)$ is $0$. Therefore the polynomial $Q(z) := V_{m, p}(z) + z \in \F_2[z]$ has $[z^1] Q(z) = 1$ (so $Q \neq 0$) and $[z^{2k}] Q(z) = 0$ for every $k \ge 0$. In particular, $\deg Q$ is positive and \emph{odd}. By Lemma~\ref{lem:head-preserve}(2), $Q \notin \wpOp(K)$. Since $H_{m, p} + z = Q + (c^2 + c)$, it follows that $H_{m, p} + z \notin \wpOp(K)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(2)]
+We prove the chain of equivalences for any $n \in \N_+$.
+
+\emph{Step 1: $A \in K_n \iff \exists t,\, T^t(n) = 1$.} If $T^t(n) = 1$, then Lemma~\ref{lem:head-preserve}(1) gives $K_n = K_1$, and $A = W_1^2 + W_1 \in K_1 = K_n$. Conversely, suppose $A \in K_n$. If $n$ were aperiodic, then $W_n$ would be transcendental over $K$ by Corollary~\ref{cor:aperiodic}; since $K$ is relatively algebraically closed in the simple transcendental extension $K(W_n) \cong K(X)$ (\texttt{HistoryDetector.\allowbreak algebraic\_\allowbreak mem\_\allowbreak transcendental\_\allowbreak adjoin\_\allowbreak is\_\allowbreak base}) and $A$ is algebraic over $K$ ($A^2 + A = z$), we would have $A \in K$, contradicting Lemma~\ref{lem:head-preserve}(2). Thus $n$ is eventually periodic. Let $t \ge 0$ and $p \ge 1$ be such that $m := T^t(n)$ satisfies $T^p(m) = m$ and $p$ is the least eventual period of $n$ (hence also of $m$). By Lemma~\ref{lem:head-preserve}(1), $A \in K_n = K_m$. Applying Proposition~\ref{prop:as-descent} to $(m, 0, p)$ with $b = z$ (noting $B_{m, 0, p} = H_{m, p}$) gives either $z \in \wpOp(K)$ or $H_{m, p} + z \in \wpOp(K)$. The first is impossible by Lemma~\ref{lem:head-preserve}(2). The second, combined with Lemma~\ref{lem:odd-pole}, forces $T^j(m) = 1$ for some $0 \le j < p$, hence $T^{t+j}(n) = 1$.
+
+\emph{Step 2: $A \in K_n \iff K_n \cap K_1 \neq K$ (\texttt{UnitSubfield}).} Since $A \in K_1 \setminus K$, $A \in K_n$ immediately implies $A \in (K_n \cap K_1) \setminus K$. Conversely, let $y \in (K_n \cap K_1) \setminus K$. The unit field $K_1 = K(W_1)$ is separable of degree $4$ over $K$ (since $W_1^4 + W_1 = z$), so $\deg(\mathrm{minpoly}_K(y))$ divides $4$ and is $> 1$, hence is $2$ or $4$. If it is $4$, then $K(y) = K_1 \ni A$. If it is $2$, writing $\mathrm{minpoly}_K(y) = Y^2 + cY + d$ ($c \neq 0$ by separability), the element $v := y/c \in K(y) \setminus K$ satisfies $v^2 + v = d/c^2 \in K$. By Proposition~\ref{prop:as-descent} applied to $K_1$ (whose $a = B_{1, 0, 2} = z$), there exists $w \in K$ with $w^2 + w = z + d/c^2$. Then $(v + w)^2 + (v + w) = z = A^2 + A$, so $A \in \{v + w,\, v + w + 1\} \subset K(y) \subseteq K_n$.
+
+\emph{Step 3: $(\exists t,\, T^t(n) = 1) \iff (\exists j,\, \mathrm{step}^j(n) = 1)$ (\texttt{A\_\allowbreak mem\_\allowbreak iff\_\allowbreak ordinary\_\allowbreak hits\_\allowbreak one}).} Every shortcut step is either $1$ ordinary step (even) or $2$ ordinary steps (odd), so $T^t(n) = 1$ implies $\mathrm{step}^j(n) = 1$ for some $j \le 2t$. Conversely, an induction on $j$ verifies that for every $j \ge 0$ there exists $k \le j$ with $T^k(n) \le \mathrm{step}^j(n)$ (\texttt{Dynamics.\allowbreak ordinary\_\allowbreak iterate\_\allowbreak dominates\_\allowbreak shortcut}); thus $\mathrm{step}^j(n) = 1$ forces $1 \le T^k(n) \le 1$, so $T^k(n) = 1$.
+\end{proof}
+
+\section{Finite Decision of Supplied Polynomial Relations and Quartic Stopping Height}\label{sec:decision}
+
+Theorem~\ref{thm:main}(1) yields an unconditional finite decision procedure for testing any \emph{supplied} nonzero bivariate polynomial $P(z, Y) \in \F_2[z, Y]$ for vanishing at $W_n$, with no upper bound on $\deg_Y P$ and no assumption on whether the orbit of $n$ repeats.
+
+For $n \in \N_+$, define the \emph{first collision} $(t, p)$ (when $n$ is eventually periodic) by $p \ge 1$, $T^{t+p}(n) = T^t(n)$, and pairwise distinctness of the $t + p$ states $n, T(n), \dots, T^{t+p-1}(n)$; clearly $p$ is the least eventual period of $n$, and $t + p$ is the earliest clock at which any state repeats. Set the monic \emph{collision polynomial}
+\[
+  C_{n, t, p}(z, Y) := Y^{2^p} + Y + B_{n, t, p}(z) \in \F_2[z, Y],
+\]
+and define the sharp shortcut horizon
+\[
+  \mathrm{relationHorizon}(n, h) :=
+  \begin{cases}
+    0, & h = 0, \\
+    2, & h > 0 \text{ and } n = 1, \\
+    \lfloor \log_2(2h) \rfloor, & h > 0 \text{ and } n > 1.
+  \end{cases}
+\]
+
+\begin{theorem}[Finite decision for a supplied polynomial relation; \texttt{relation\_\allowbreak iff\_\allowbreak sharp\_\allowbreak first\_\allowbreak collision}]\label{thm:decision}
+Let $n \in \N_+$, let $P(z, Y) \in \F_2[z, Y]$ be nonzero, and let $h \ge \deg_z P$ bound the $z$-degree of every $Y$-coefficient of $P$. Then $P(z, W_n) = 0$ in $L$ if and only if:
+\begin{enumerate}
+  \item $h > 0$ and the shortcut orbit of $n$ has its first collision $(t, p)$ within $t + p \le \mathrm{relationHorizon}(n, h)$ steps; and
+  \item $C_{n, t, p}(z, Y)$ divides $P(z, Y)$ in the polynomial ring $\F_2[z, Y]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$(\Leftarrow)$ If $C_{n, t, p} \mid P$ in $\F_2[z, Y]$, then $C_{n, t, p}(z, W_n) = 0$ by~\eqref{eq:ev-eq}, so $P(z, W_n) = 0$.
+
+$(\Rightarrow)$ Suppose $P(z, W_n) = 0$. Since $P \neq 0$, $W_n$ is algebraic over $K$, so by Corollary~\ref{cor:aperiodic} the orbit of $n$ is eventually periodic and has a unique first collision $(t, p)$ with $p \ge 1$. By Theorem~\ref{thm:main}(1), $C_{n, t, p}$ is the minimal polynomial of $W_n$ over $K$, so $C_{n, t, p} \mid P$ in $K[Y]$. Because $C_{n, t, p}$ is monic in $Y$ over $\F_2[z]$ (which is a UFD), Gauss's lemma / monic division descends the factorization $P = C_{n, t, p} \cdot G$ to $\F_2[z, Y]$.
+
+To bound $\deg_z B_{n, t, p} \le h$, view $P = C_{n, t, p} \cdot G$ as polynomials in $z$ over the integral domain $\F_2[Y]$. The leading $z$-coefficient of $C_{n, t, p}$ is either $1$ (if $B_{n,t,p} = 0$, impossible since $C_{n,t,p}$ is irreducible over $K$ of degree $2^p \ge 2$) or the leading $z$-coefficient $1 \in \F_2[Y]$ of $B_{n, t, p}(z)$ (since $\deg_z B_{n, t, p} \ge 1$, while $Y^{2^p} + Y$ has $z$-degree $0$). Because $\F_2[Y]$ is a domain, $\deg_z P = \deg_z C_{n, t, p} + \deg_z G \ge \deg_z B_{n, t, p}$, giving $\deg_z B_{n, t, p} \le h$ (\texttt{HistoryRelationHeight.\allowbreak relation\_\allowbreak coefficient\_\allowbreak height\_\allowbreak bound}).
+
+Next, we relate $\deg_z B_{n, t, p}$ to $2^{t+p}$ (\texttt{HistoryOrbitHorizon}). Write $u_j := T^j(n)$ and $e_j := 2^j u_j$. Notice that $e_{j+1} = e_j$ when $u_j$ is even and $e_{j+1} = 3 e_j + 2^j$ when $u_j$ is odd; in particular $e_0 \le e_1 \le \cdots \le e_{t+p}$. In~\eqref{eq:eventual-rhs},
+\[
+  B_{n, t, p}(z) = \sum_{\substack{j < t + p \\ 2 \nmid u_j}} z^{e_j} + \sum_{\substack{j < t \\ 2 \nmid u_j}} z^{2^p e_j}.
+\]
+Because the states $u_0, \dots, u_{t+p-1}$ are pairwise distinct, no term $z^{e_j}$ ($j < t + p$, $u_j$ odd) can cancel any other term in the first sum (equality $2^j u_j = 2^\ell u_\ell$ with $u_j, u_\ell$ odd forces equal odd parts $u_j = u_\ell$ and equal clocks $j = \ell$), nor any term $z^{2^p e_\ell}$ ($\ell < t$, $u_\ell$ odd) in the second sum (equality $2^j u_j = 2^{\ell + p} u_\ell$ forces $u_j = u_\ell$, hence $j = \ell$ by distinctness, contradicting $p > 0$). Thus every odd step $j < t + p$ survives in $B_{n, t, p}$. There is at least one odd step $j < t + p$ (otherwise $u_{t+p} < u_t$ strictly, impossible). Letting $j_* < t + p$ be the last odd step before $t + p$, every step after $j_*$ up to $t + p$ is a halving, which preserves $e_j$, so
+\[
+  2^{t+p} u_{t+p} = e_{t+p} = e_{j_* + 1} = 3 e_{j_*} + 2^{j_*} \le 4 e_{j_*} \le 4 \deg_z B_{n, t, p} \le 4 h.
+\]
+In particular $h > 0$. If $n = 1$, the first collision is $t = 0, p = 2$, so $t + p = 2 = \mathrm{relationHorizon}(1, h)$. If $n > 1$, the first repeated state $u_{t+p} = u_t$ cannot equal $1$: the only positive preimage of $1$ under $T$ is $2$, so reaching $1$ twice would force reaching $2$ twice earlier (since $n > 1$ means $u_0 \neq 1$, so even the first visit to $1$ is preceded by $2$). Thus $u_{t+p} \ge 2$, which upgrades $2^{t+p} u_{t+p} \le 4h$ to $2^{t+p} \le 2h$, i.e.\ $t + p \le \lfloor \log_2(2h) \rfloor$.
+\end{proof}
+
+\begin{theorem}[First hitting time and least relation height; \texttt{HistoryQuarticClock}]\label{thm:quartic-clock}
+Suppose $n \in \N_+$ first reaches $1$ under $T$ at clock $t \ge 0$ (i.e.\ $T^t(n) = 1$ and $T^j(n) \neq 1$ for all $j < t$). Let $h_{\min}$ be the minimum of $\deg_z P$ over all nonzero polynomials $P(z, Y) \in \F_2[z, Y]$ (of unrestricted $Y$-degree) satisfying $P(z, W_n) = 0$. Then $h_{\min} = \deg_z B_{n, t, 2}$ is attained by the monic quartic $C_{n, t, 2}(z, Y) = Y^4 + Y + B_{n, t, 2}(z)$ and satisfies
+\[
+  2^t \le h_{\min} < 2^{t+1}, \qquad \text{equivalently} \qquad t = \lfloor \log_2 h_{\min} \rfloor.
+\]
+Moreover, for every $n \in \N_+$ and $k \in \N$, $n$ reaches $1$ in at most $k$ shortcut steps if and only if there exists a nonzero $P(z, Y) \in \F_2[z, Y]$ with $\deg_Y P \le 4$, $\deg_z P < 2^{k+1}$, and $P(z, W_n) = 0$.
+\end{theorem}
+
+\begin{proof}
+Since $T^t(n) = 1$ and the shortcut $2$-cycle is $1 \leftrightarrow 2$ (no positive integer is fixed by $T$, so $p = 2$ is minimal), $C_{n, t, 2}(z, Y) = Y^4 + Y + B_{n, t, 2}(z)$ is the minimal polynomial of $W_n$, with $B_{n, t, 2} = H_{n, t}^4 + H_{n, t} + z^{2^t}$. As in Theorem~\ref{thm:decision}, monic divisibility gives $h_{\min} = \deg_z B_{n, t, 2}$. The term $z^{2^t}$ survives in $B_{n, t, 2}$: its odd part is $1$, whereas every odd step $j < t$ has $u_j \ge 3$ (by minimality of $t$), so $2^j u_j$ and $2^{j+2} u_j$ have odd parts $\ge 3 \neq 1$. Hence $h_{\min} \ge 2^t$. On the other hand, for every odd $j < t$, $e_{j+1} = 3 e_j + 2^j \le e_t = 2^t$, so $e_j < 2^t / 3$ and therefore $4 e_j < \frac{4}{3} 2^t < 2^{t+1}$. Thus every term of $H_{n, t}^4$ and $H_{n, t}$ has degree strictly below $2^{t+1}$, proving $h_{\min} < 2^{t+1}$.
+
+For the bounded-clock equivalence, a nonzero relation $P$ with $\deg_Y P \le 4$ implies $2^p = [K_n : K] \le 4$, hence $p \in \{1, 2\}$. No positive integer satisfies $T(x) = x$, and the only positive solutions of $T^2(x) = x$ are $x \in \{1, 2\}$ (checked directly on the four parity cases), so $n$ must reach $1$ at some first clock $t$; then $2^t \le h_{\min} \le \deg_z P < 2^{k+1}$ forces $t \le k$.
+\end{proof}
+
+\begin{example}[Concrete controls at $n = 3$ and $n = 2^k$]\label{ex:controls}
+\begin{enumerate}
+  \item For $n = 3$, the shortcut orbit is $3 \to 5 \to 8 \to 4 \to 2 \to 1 \to 2$, so the first hit of $1$ is at clock $t_{\mathrm{hit}} = 5$, while the first repeat is at $t = 4, p = 2$ (clock $t + p = 6$, repeating $2$). Here $H_{3, 4}(z) = z^3 + z^{10}$ and $H_{2, 2}(z) = z^2$ (odd visit $1$ at index $1$ of $2 \to 1$), so
+  \[
+    B_{3, 4, 2}(z) = (z^3 + z^{10})^4 + (z^3 + z^{10}) + (z^2)^{16} = z^3 + z^{10} + z^{12} + z^{32} + z^{40}.
+  \]
+  Thus the minimal polynomial of $W_3$ is $Y^4 + Y + z^3 + z^{10} + z^{12} + z^{32} + z^{40}$, $h_{\min} = 40$, and $\lfloor \log_2 40 \rfloor = 5 = t_{\mathrm{hit}}$ (distinct from the first-repeat clock $6$). Even an arbitrarily high $Y$-degree polynomial cannot vanish at $W_3$ with $z$-degree below $40$.
+  \item For $n = 2^k$ ($k \ge 1$), the shortcut orbit is $2^k \to 2^{k-1} \to \cdots \to 2 \to 1 \to 2$. The first repeat is $2$ at clock $k + 1$ ($t = k - 1$, $p = 2$), with $H_{2^k, k-1} = 0$ and $B_{2^k, k-1, 2} = z^{2^k}$, so $h_{\min} = 2^k$ and $t + p = k + 1 = \log_2(2 h_{\min})$, showing that the horizon $\lfloor \log_2(2h) \rfloor$ in Theorem~\ref{thm:decision} is sharp for every $k \ge 1$.
+\end{enumerate}
+\end{example}
+
+\section{Joint Structure: Field Intersection, Edge-Ideal Presentation, and Component-Flip Automorphisms}\label{sec:joint}
+
+The single-source theory of Sections~\ref{sec:algebraicity}--\ref{sec:unit} extends to all positive starts simultaneously. Throughout this section, we carefully distinguish the \emph{embedded Laurent subfields} $K_n = K(W_n) \subset L = \F_2((z))$ from the \emph{abstract quotient algebra} $\cA$ presented by the single-step edge equations.
+
+\subsection{Field intersection detects orbit meeting}
+
+For $n, m \in \N_+$, write $\mathrm{Meet}(n, m)$ if $\exists i, j \in \N$ such that $T^i(n) = T^j(m)$ (equivalently, $n$ and $m$ lie in the same grand-orbit component of $T$).
+
+\begin{theorem}[Field-intersection criterion; \texttt{JointFieldMeeting.\allowbreak historyField\_\allowbreak inf\_\allowbreak ne\_\allowbreak bot\_\allowbreak iff\_\allowbreak meet}]\label{thm:meeting}
+For all $n, m \in \N_+$,
+\[
+  K_n \cap K_m \neq K \iff \mathrm{Meet}(n, m).
+\]
+Moreover, when $\mathrm{Meet}(n, m)$ holds with $T^i(n) = T^j(m)$ and $j \le i$, the embedded fields are nested: $K_n \subseteq K_m$.
+\end{theorem}
+
+\begin{proof}
+$(\Leftarrow)$ Suppose $T^i(n) = T^j(m)$ with $j \le i$. By~\eqref{eq:head-id}, $W_{T^j(m)}^{2^j} = W_m + H_{m, j} \in K_m$, so
+\[
+  W_n = H_{n, i} + W_{T^i(n)}^{2^i} = H_{n, i} + \bigl(W_{T^j(m)}^{2^j}\bigr)^{2^{i-j}} \in K_m.
+\]
+Thus $K_n \subseteq K_m$. Since $W_n \notin K$ (by Theorem~\ref{thm:main}(1), $[K_n : K] = 2^p \ge 2$ if periodic, and $W_n$ is transcendental if aperiodic), we have $W_n \in (K_n \cap K_m) \setminus K$.
+
+$(\Rightarrow)$ Suppose $n$ and $m$ lie in disjoint grand-orbit components ($\forall i, j,\; T^i(n) \neq T^j(m)$). We check all three cases:
+\begin{enumerate}
+  \item \emph{One periodic, one aperiodic:} If $n$ is eventually periodic and $m$ is aperiodic, then every element of $K_n$ is algebraic over $K$, whereas $K_m = K(W_m)$ is purely transcendental over $K$ (Corollary~\ref{cor:aperiodic}), so $K_n \cap K_m = K$.
+  \item \emph{Both aperiodic:} Because $n$ and $m$ lie in disjoint aperiodic components, their odd states neither repeat nor overlap across the two orbits. By the multivariate rectangular monomial-independence theorem (\texttt{JointRigidity.\allowbreak disjoint\_\allowbreak aperiodic\_\allowbreak pair\_\allowbreak independent}), $W_n$ and $W_m$ are algebraically independent over $K$ (in brief, a minimal nontrivial bivariate relation reduces via constant Hasse derivatives to an additive Frobenius relation whose late odd terms cannot cancel across disjoint orbits by the slice argument of Theorem~\ref{thm:short-return}). For any two algebraically independent elements $x, y$ over $K$, $K(x) \cap K(y) = K$: if $u = P(y)/Q(y) \in K(x) \cap K(y)$ ($P, Q \in K[Y]$, $Q(y) \neq 0$), then $P(Y) - u Q(Y) \in K(x)[Y]$ vanishes at $y$, which is transcendental over $K(x)$, so $P(Y) = u Q(Y)$ in $K(x)[Y]$; comparing leading coefficients gives $u = P_{\deg Q}/Q_{\deg Q} \in K$.
+  \item \emph{Both periodic:} Reduce to cycle starts $n', m'$ on disjoint primitive cycles of periods $p, q \ge 1$ (using Lemma~\ref{lem:head-preserve}(1), $K_n = K_{n'}$ and $K_m = K_{m'}$). Every nontrivial intermediate field of $K_{n'}/K$ over $\overline{\F}_2$ is cut out by a nontrivial linearized trace of $W_{n'}$, whose reduced odd-vertex polynomial is supported exclusively on the odd vertices of the cycle of $n'$. Because the two cycles have disjoint sets of odd vertices, no nontrivial linear combination of their reduced odd-vertex polynomials can vanish modulo $\wpOp(K)$ (its highest odd degree survives, contradicting Lemma~\ref{lem:head-preserve}(2)), forcing $[K_{n'} K_{m'} : K] = 2^{p+q} = [K_{n'} : K][K_{m'} : K]$ and hence $K_{n'} \cap K_{m'} = K$ (summarizing the proof of \texttt{Joint\allowbreak Periodic\allowbreak Histories.\allowbreak disjoint\_\allowbreak periodic\_\allowbreak history\_\allowbreak inf\_\allowbreak eq\_\allowbreak bot}). \qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection{Edge-ideal presentation of the abstract quotient algebra}
+
+Consider the polynomial ring in countably many indeterminates indexed by $\N_+$,
+\[
+  R := K[X_n : n \in \N_+],
+\]
+and the \emph{edge ideal} generated by all single-step shortcut equations:
+\[
+  I_{\mathrm{edge}} := \bigl\langle\, X_n - h_1(n) - X_{T(n)}^2 : n \in \N_+ \,\bigr\rangle \subset R,
+\]
+where $h_1(n) := H_{n, 1}(z) = z^n$ if $n$ is odd and $0$ if $n$ is even. Define the \emph{abstract presented history algebra}
+\[
+  \cA := R / I_{\mathrm{edge}}.
+\]
+Let $\mathrm{ev}_R : R \to L$ be the $K$-algebra homomorphism sending $X_n \mapsto W_n$. By~\eqref{eq:head-id} at $t = 1$, $I_{\mathrm{edge}} \subseteq \ker(\mathrm{ev}_R)$, so $\mathrm{ev}_R$ descends to a canonical $K$-algebra map
+\[
+  \mathrm{ev} : \cA \longrightarrow L, \qquad \overline{X}_n \longmapsto W_n.
+\]
+A \emph{graph edge model} in a characteristic-$2$ $K$-algebra $S$ is a family $(y_n)_{n \in \N_+}$ in $S$ satisfying $y_n = h_1(n) + y_{T(n)}^2$ for every $n \in \N_+$; by definition, $\cA$ is the universal edge model.
+
+\begin{theorem}[Exact edge-ideal presentation; \texttt{JointPresentation}]\label{thm:presentation}
+\begin{enumerate}
+  \item $\ker(\mathrm{ev}_R) = I_{\mathrm{edge}}$: a polynomial $P \in K[X_n : n \in \N_+]$ vanishes on the actual Laurent history series $(W_n)_{n \in \N_+}$ if and only if $P \in I_{\mathrm{edge}}$.
+  \item Equivalently, the canonical map $\mathrm{ev} : \cA \hookrightarrow L$ is injective, $I_{\mathrm{edge}}$ is a prime ideal of $R$, and the abstract quotient algebra $\cA$ is an integral domain.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $I_{\mathrm{edge}} \subseteq \ker(\mathrm{ev}_R)$, it suffices to prove $\ker(\mathrm{ev}_R) \subseteq I_{\mathrm{edge}}$, equivalently that every polynomial identity $P((W_n)) = 0$ holds in every edge model $S$ (in particular in the universal model $\cA$). Any $P \in R$ involves only finitely many variables $X_{n_1}, \dots, X_{n_r}$. Grouping $\{n_1, \dots, n_r\}$ into grand-orbit components of $T$:
+\begin{itemize}
+  \item Within each component, choose a common forward meeting state $v$ (for a periodic component, a state on the cycle; for an aperiodic component, the latest common forward state reached from the finitely many variables in that component). The single-step edge relations $X_n = h_1(n) + X_{T(n)}^2$ express every variable in the component as a polynomial over $K$ in $X_v$ (using $X_n = H_{n, t} + X_v^{2^t}$), and on a periodic component of primitive period $p$ they impose the exact monic degree-$2^p$ relation $X_v^{2^p} + X_v = H_{v, p}$.
+  \item Across distinct components, the proof of Theorem~\ref{thm:meeting} (\texttt{JointRigidity} and \texttt{Joint\allowbreak Periodic\allowbreak Histories}) shows that the representatives $W_{v_1}, \dots, W_{v_k}$ satisfy \emph{no} polynomial relations over $K$ other than the individual cycle equations $X_{v_c}^{2^{p_c}} + X_{v_c} = H_{v_c, p_c}$ on the periodic components. That is, the monomials $\prod_c W_{v_c}^{e_c}$ with $0 \le e_c < 2^{p_c}$ on periodic components and $e_c \ge 0$ unrestricted on aperiodic components are $K$-linearly independent in $L$ (\texttt{JointTransport.\allowbreak transport\_\allowbreak family\_\allowbreak relation}).
+\end{itemize}
+Reducing $P$ modulo $I_{\mathrm{edge}}$ replaces every variable by its finite-head expression in the component representatives and reduces each periodic representative modulo $X_{v_c}^{2^{p_c}} + X_{v_c} - H_{v_c, p_c} \in I_{\mathrm{edge}}$, leaving a $K$-linear combination of the independent basis monomials. Vanishing under $\mathrm{ev}_R$ forces every coefficient of that reduced combination to be $0$, so $P \in I_{\mathrm{edge}}$. Injectivity of $\mathrm{ev} : \cA \hookrightarrow L$ follows immediately, and since $L$ is a field, $I_{\mathrm{edge}} = \ker(\mathrm{ev}_R)$ is prime and $\cA$ is an integral domain.
+\end{proof}
+
+\begin{remark}[Distinction between $\cA$ and the embedded fields $K_n$]
+Theorem~\ref{thm:presentation} identifies the abstract quotient ring $\cA$ with the $K$-subalgebra $K[W_n : n \in \N_+] \subset L$, whose fraction field is the compositum $K(W_n : n \in \N_+) \subset L$. Notice that $\cA$ is a \emph{ring} (not a field unless every orbit is eventually periodic, because $W_n$ is transcendental whenever $n$ is aperiodic), whereas each $K_n = K(W_n) \subset L$ is a subfield of $L$. Crucially, knowing that $I_{\mathrm{edge}}$ captures every polynomial identity among $(W_n)$ does \emph{not} decide how many grand-orbit components $T$ has.
+\end{remark}
+
+\subsection{Component-flip automorphisms and the two-automorphism criterion}
+
+Let
+\[
+  \mathrm{EdgeBits} := \bigl\{\, b : \N_+ \to \F_2 \;\big|\; \forall n \in \N_+,\; b(T(n)) = b(n) \,\bigr\}
+\]
+be the $\F_2$-vector space (additive elementary abelian $2$-group) of binary functions constant along every shortcut edge, i.e.\ constant on each grand-orbit component of $T$.
+
+For any $b \in \mathrm{EdgeBits}$, shifting the generators of $\cA$ by $\overline{X}_n \mapsto \overline{X}_n + b(n)$ preserves every edge relation:
+\[
+  (\overline{X}_n + b(n)) + h_1(n) + (\overline{X}_{T(n)} + b(T(n)))^2
+  = \bigl(\overline{X}_n + h_1(n) + \overline{X}_{T(n)}^2\bigr) + b(n) + b(n)^2 = 0
+\]
+because $b(T(n)) = b(n) \in \F_2$ satisfies $b(n)^2 = b(n)$. Thus each $b \in \mathrm{EdgeBits}$ defines a $K$-algebra endomorphism $\phi_b \in \End_K(\cA)$ with $\phi_b(\overline{X}_n) = \overline{X}_n + b(n)$. Clearly $\phi_a \circ \phi_b = \phi_{a+b}$ and $\phi_b \circ \phi_b = \mathrm{id}_\cA$, so every $\phi_b$ is an involutive $K$-algebra automorphism of $\cA$.
+
+\begin{theorem}[Component-flip classification and two-automorphism criterion]\label{thm:aut}
+\begin{enumerate}
+  \item Every $K$-algebra endomorphism $f \in \End_K(\cA)$ is equal to $\phi_b$ for a unique $b \in \mathrm{EdgeBits}$ (with no continuity or surjectivity hypothesis). In particular, every endomorphism is an involutive automorphism, and $b \mapsto \phi_b$ is a group isomorphism
+  \[
+    (\mathrm{EdgeBits}, +) \xrightarrow{\;\sim\;} \Aut_K(\cA).
+  \]
+  \item Let $\gamma := \phi_{\mathbf{1}} \neq \mathrm{id}_\cA$ be the global flip $\overline{X}_n \mapsto \overline{X}_n + 1$. Then the following are unconditionally equivalent:
+  \[
+    (\forall n \in \N_+,\; \exists t \in \N,\; T^t(n) = 1)
+    \iff \Aut_K(\cA) = \{\mathrm{id}_\cA, \gamma\}
+    \iff |\Aut_K(\cA)| = 2.
+  \]
+  (No finiteness of $\Aut_K(\cA)$ is assumed in either direction; any component disjoint from the unit basin yields at least four distinct automorphisms $\phi_{a + b\,\mathbf{1}_{C(n)}}$ for $(a, b) \in \F_2^2$.)
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Given any $f \in \End_K(\cA)$, compose $f$ with the injective evaluation $\mathrm{ev} : \cA \hookrightarrow L$ of Theorem~\ref{thm:presentation}(2). This yields a Laurent-valued edge model $y_n := \mathrm{ev}(f(\overline{X}_n)) \in L$ satisfying $y_n = h_1(n) + y_{T(n)}^2$ for all $n \in \N_+$. Put $\delta_n := y_n - W_n \in L$. Subtracting the edge equations gives
+\[
+  \delta_n = \delta_{T(n)}^2 \quad \text{for every } n \in \N_+.
+\]
+Iterating $s$ times gives $\delta_n = \delta_{T^s(n)}^{2^s} \in L^{2^s}$ for every $s \ge 0$. Inside the formal Laurent series field $L = \F_2((z))$, the intersection $\bigcap_{s \ge 0} L^{2^s}$ is precisely the prime field $\F_2$: if a Laurent series $\sum c_k z^k$ lies in $L^{2^s}$ for every $s$, then every nonzero exponent $k \neq 0$ would be divisible by $2^s$ for all $s$, impossible (\texttt{JointModelSymmetry.\allowbreak model\_\allowbreak discrepancy\_\allowbreak constant}). Therefore $\delta_n = b(n) \in \F_2$ for each $n \in \N_+$, and $b(n) = b(T(n))^2 = b(T(n))$ shows $b \in \mathrm{EdgeBits}$. Hence $\mathrm{ev}(f(\overline{X}_n)) = W_n + b(n) = \mathrm{ev}(\phi_b(\overline{X}_n))$ for every $n \in \N_+$. By injectivity of $\mathrm{ev}$ (Theorem~\ref{thm:presentation}(2)), $f(\overline{X}_n) = \phi_b(\overline{X}_n)$ for all $n$, so $f = \phi_b$. Uniqueness of $b$ is immediate since $\F_2 \hookrightarrow \cA$ is injective.
+
+(2) Since $\gamma(\overline{X}_1) = \overline{X}_1 + 1 \neq \overline{X}_1$, we have $\gamma \neq \mathrm{id}_\cA$, so $|\Aut_K(\cA)| \ge 2$ unconditionally. If every $n \in \N_+$ reaches $1$, then $T$ has a single grand-orbit component, so every $b \in \mathrm{EdgeBits}$ is constant ($b \equiv 0$ or $b \equiv 1$), giving $\Aut_K(\cA) = \{\mathrm{id}_\cA, \gamma\}$ of cardinality $2$. Conversely, if some $n \in \N_+$ does not reach $1$, the indicator function $\mathbf{1}_{C(n)} \in \mathrm{EdgeBits}$ of the grand-orbit component of $n$ satisfies $\mathbf{1}_{C(n)}(n) = 1$ and $\mathbf{1}_{C(n)}(1) = 0$, so $(a, b) \mapsto \phi_{a + b\,\mathbf{1}_{C(n)}}$ injects $\F_2^2$ into $\Aut_K(\cA)$, giving at least $4$ distinct automorphisms and hence $|\Aut_K(\cA)| \neq 2$.
+\end{proof}
+
+\section{Open Problem and Formal Verification Scope}\label{sec:scope}
+
+\subsection*{The open problem}
+Theorem~\ref{thm:main} translates the Collatz conjecture for an individual start $n \in \N_+$ into a concrete field-membership question ($A \in K_n = \F_2(z, W_n)$) and Theorem~\ref{thm:decision} provides a sharp finite decision procedure for any \emph{supplied} nonzero polynomial relation $P(z, W_n) = 0$. Likewise, Theorem~\ref{thm:aut} translates the global Collatz conjecture into the exact rigidity statement $|\Aut_K(\cA)| = 2$. What remains completely open is \emph{supplying} a nonzero polynomial relation for $W_n$, constructing $A$ inside $K_n$ for arbitrary positive starts $n$, or proving that no nonconstant component-indicator automorphism exists on $\cA$.
+
+\subsection*{Formal verification scope and boundary}
+Every theorem, proposition, and lemma in Sections~\ref{sec:intro}--\ref{sec:joint} is formally verified in Lean~4 (\texttt{leanprover/\allowbreak lean4:v4.\allowbreak 33.\allowbreak 1}, Mathlib commit \texttt{0df444a3}, zero \texttt{sorry}, standard axioms only) in the companion research repository at commit \texttt{c50b14b}. Table~\ref{tab:history-formal} lists the exact pinned declarations and shows how they discharge the explicit inputs left open in the collection's existing modules \texttt{lean/\allowbreak Langlands/\allowbreak History.\allowbreak lean} and \texttt{lean/\allowbreak Langlands/\allowbreak HistoryDetector.\allowbreak lean}.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{0.31\linewidth}p{0.42\linewidth}p{0.22\linewidth}@{}}
+\toprule
+Manuscript result & Pinned Lean~4 declaration (\texttt{c50b14b}) & Scope / notes \\
+\midrule
+Theorem~\ref{thm:short-return} (Frobenius slice) & \texttt{History.\allowbreak short\_\allowbreak return\_\allowbreak of\_\allowbreak frobenius\_\allowbreak relation} & Any map with cofinal odd states \\
+Corollary~\ref{cor:aperiodic} (aperiodic transcendence) & \texttt{History.\allowbreak actual\_\allowbreak aperiodic\_\allowbreak transcendence}, \texttt{actual\_\allowbreak history\_\allowbreak algebraic\_\allowbreak iff} & Discharges \texttt{History.\allowbreak lean} import \\
+Theorem~\ref{thm:main}(1) (minpoly \& degree $2^p$) & \texttt{History.\allowbreak minpoly\_\allowbreak eq\_\allowbreak eventual}, \texttt{historyField\_\allowbreak finrank\_\allowbreak of\_\allowbreak leastLag} & All $n > 0$; arbitrary preperiod \\
+Proposition~\ref{prop:as-descent} \& Lemma~\ref{lem:odd-pole} & \texttt{History.\allowbreak periodic\_\allowbreak quadratic\_\allowbreak root\_\allowbreak iff}, \texttt{HistoryOddPole} & Excludes all nonunit cycles \\
+Theorem~\ref{thm:main}(2) (unit \& ordinary criterion) & \texttt{History.\allowbreak A\_\allowbreak mem\_\allowbreak iff\_\allowbreak ordinary\_\allowbreak hits\_\allowbreak one}, \texttt{actual\_\allowbreak quadratic\_\allowbreak detector}, \texttt{actual\_\allowbreak unit\_\allowbreak intersection\_\allowbreak iff\_\allowbreak reachesOne} & Unconditional; discharges \texttt{History.\allowbreak lean} \& \texttt{UnitSubfield} \\
+Theorem~\ref{thm:decision} (finite decision) & \texttt{History.\allowbreak relation\_\allowbreak iff\_\allowbreak sharp\_\allowbreak first\_\allowbreak collision} & Horizon $\lfloor\log_2(2h)\rfloor$ ($n > 1$) \\
+Theorem~\ref{thm:quartic-clock} (first hit \& quartic bound) & \texttt{History.\allowbreak first\_\allowbreak hit\_\allowbreak eq\_\allowbreak log2\_\allowbreak least\_\allowbreak relation\_\allowbreak height}, \texttt{hit\_\allowbreak by\_\allowbreak iff\_\allowbreak quartic\_\allowbreak relation} & Unrestricted $Y$-degree competitors \\
+Theorem~\ref{thm:meeting} (field intersection) & \texttt{History.\allowbreak historyField\_\allowbreak inf\_\allowbreak ne\_\allowbreak bot\_\allowbreak iff\_\allowbreak meet}, \texttt{actual\_\allowbreak history\_\allowbreak field\_\allowbreak meeting} & Discharges \texttt{HistoryDetector} import \\
+Theorem~\ref{thm:presentation} (edge-ideal presentation) & \texttt{JointPresentation.\allowbreak actualKernel\_\allowbreak eq\_\allowbreak edgeIdeal}, \texttt{quotientEvaluation\_\allowbreak injective}, \texttt{edgeIdeal\_\allowbreak isPrime} & Abstract $\cA \hookrightarrow L$ \\
+Theorem~\ref{thm:aut} (component-flip aut.) & \texttt{JointAutomorphisms.\allowbreak bitsMulEquivAut}, \texttt{end\_\allowbreak involutive}, \texttt{all\_\allowbreak reach\_\allowbreak one\_\allowbreak iff\_\allowbreak card\_\allowbreak aut\_\allowbreak eq\_\allowbreak two} & No continuity or finiteness assumption \\
+\bottomrule
+\end{tabular}
+\caption{Formal verification map for Frobenius history fields and joint algebra.}
+\label{tab:history-formal}
+\end{table}
+
+\subsection*{Excluded candidate material and follow-through}
+The source note \texttt{results/\allowbreak history-fields.\allowbreak md} also contains several written candidate or unformalized sections—including the Cartier-section inseparable tower $E_\infty = \bigcup_{t \ge 0} K_{T^t(n)}$, the linearized-polynomial arithmetic subfield lattice over $\F_2$, the rank bridge, an unreviewed additive correspondence, approximation-error notes, and a first-head gap working argument—while separate notes (\texttt{results/\allowbreak joint-history-algebra.\allowbreak md}, \texttt{results/\allowbreak global-history-series.\allowbreak md}, and \texttt{LEAN.\allowbreak md}) record a Cobham-conditional finite-binary-kernel automorphism theorem (\texttt{JointAutomaticAut}) and multivariate Christol--Salon transcendence deductions (\texttt{JointUniformHistory}, \texttt{JointGlobalEquation}). Those candidate or conditionally imported extensions are intentionally kept outside the main theorem list of this paper so that every theorem stated here is an unconditional, kernel-checked endpoint. In the present collection, \texttt{lean/\allowbreak Langlands/\allowbreak } already ships \texttt{History.\allowbreak lean}, \texttt{HistoryDetector.\allowbreak lean}, \texttt{History\allowbreak Classification.\allowbreak lean} (including \texttt{actual\_\allowbreak aperiodic\_\allowbreak transcendence}), \texttt{HistoryRecurrence.\allowbreak lean}, \texttt{HistoryDegree.\allowbreak lean}, \texttt{HistoryEvents.\allowbreak lean}, and \texttt{JointOrbitAlgebra.\allowbreak lean}; porting the remaining unconditional endpoints (\texttt{HistoryUnitCriterion}, \texttt{HistoryRelationDecision}, \texttt{HistoryQuarticClock}, \texttt{UnitSubfield}, \texttt{JointFieldMeeting}, \texttt{JointPresentation}, \texttt{JointAutomorphisms}) into \texttt{lean/\allowbreak } is a separately scoped engineering follow-through.
+
+\begin{thebibliography}{9}
+\bibitem{Lagarias2010}
+J.~C.~Lagarias (ed.),
+\emph{The Ultimate Challenge: The $3x+1$ Problem},
+American Mathematical Society, Providence, RI, 2010.
+
+\bibitem{Leen2026HistoryDetector}
+D.~Leen,
+\emph{HistoryDetector: The rational obstruction to the unit-history detector},
+Lean~4 module \texttt{lean/\allowbreak Langlands/\allowbreak HistoryDetector.\allowbreak lean}, 2026.
+
+\bibitem{VillaSalvador2006}
+G.~D.~Villa Salvador,
+\emph{Topics in the Theory of Algebraic Function Fields},
+Mathematics: Theory \& Applications, Birkh\"auser, Boston, 2006.
+\end{thebibliography}
+
+\end{document}

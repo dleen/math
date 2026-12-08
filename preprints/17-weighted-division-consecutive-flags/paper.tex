@@ -1,0 +1,477 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Fix}{\operatorname{Fix}}
+
+\title[Weighted Division and Consecutive Flags: Companion to Paper~08]{Weighted Prefix Division and Consecutive Flag Telescoping: A Companion to Heisenberg Carrier Capacity}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{December 2026}
+
+\begin{document}
+\raggedbottom
+
+\begin{abstract}
+This manuscript is a companion to Paper~08~\cite{Leen2026Paper08}, keeping fixed the same base number field $F \supset \mu_3$ containing the $3$-torsion of all six reciprocal receivers, the full $3$-primary torsion field $T/F$ unramified outside the fixed panel $\Sigma \supseteq \Sigma_0 = \{2, 3, 5, 7, 13, 17, 19, 23, 29, 103\}$, the base $B = T F^{\mathrm{ab}}$, the original plus marks $Q_{j,+}$ on $\cP = \prod_{r=1}^3 W_{r,+}$, and the odd-exit and ordinary-division clocks. We analyze two sharply contrasting aggregation operations on a single Collatz trajectory.
+\emph{First}, for a single ordinary $[3^n]$-division $K_n = B(R_n)$ of the literal denominator-cleared, weighted prefix $X_J = \sum_j a_j Q_{j,+}$ ($v_3(a_j) = 2t_j - 2$) at its natural stopped depth $n = 2t_J$, we prove a two-displacement local discriminant lower bound: at every active good prime $q \notin \Sigma$ whose earliest moved mark has weight $w = w_{j(q)}$, every finite carrier $E/F$ of $K_n$ satisfies $v(\mathfrak{d}_{E/F})/[E:F] \ge \frac{2}{3}(1 - 3^{-(4k-1)})$ for $k = n - w - 1 \ge 1$ (permitting arbitrary repeated principal characters, charging at least $52/81$ even at a prime first seen at the last cut $J$, and imposing a logarithmic savings budget $\sum_{J=J_0}^N e_J = O(1 + \log N)$).
+\emph{Second}, for the normalized first-division scalar sum $\Psi = \sum_{i=a}^b \psi_i$ of $N \ge 2$ consecutive admitted flags along a clock-one run, we prove the chain telescope $\sum_{i=a}^b \omega_i = x_b \wedge x_{b+1} - x_{a-1} \wedge x_a$ and establish via rational branch-cycle weights, an integral owner-open model, purity of the branch locus, and cube-neutral trimming that $\Psi$ admits a carrier \emph{inside the original native compositum} $Y_I$ of degree $\le 27$ (Galois degree $\le 243$) unramified at all prime ideals above outside-panel primes whose four boundary $x$-valuations vanish modulo $3$. By contrast, under the explicit hypothesis that the $N + 2$ state classes $x_{a-1}, \dots, x_{b+1}$ are independent in $T^\times/T^{\times 3}$, every finite carrier of all $N$ labelled flags has exact minimum degree $3^{N + \lfloor(N+2)/2\rfloor}$ (Galois minimum $3^{2N+2}$), on a uniform row-$(2,2)$ block the unweighted ordinary point sum generates a field of degree $3^N$, and any nonempty actual-record mask forces degree $\ge 3^{\lceil N_{\mathrm{rec}}/2\rceil + 1}$. Concrete controls at seed $31$ (prime $83$, natural depth $n = 52$) and the $17$-flag block on $2^{20} - 1$ test both operations. All results are written deductions at their declared native and classical inputs (backed by scoped independent reviews recorded in Section~\ref{sec:status}); proving an opposing upper bound for the original weighted fibre or labelled family on one fixed source remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Setup, Fixed Data, and Three Distinct Objects}\label{sec:setup}
+
+Paper~08~\cite{Leen2026Paper08} determines the exact outside-panel root-discriminant cost of carrying a finite family of class-two division flags, proving in particular that any $N$ distinct admitted Collatz departures require log root discriminant at least $\frac{2}{3\log 3}\log N(\log\log N - O_{F,\Sigma}(1))$ over $F$. That universal bound uses only distinctness of the departures and treats each flag individually. On a single Collatz orbit, however, consecutive departures are coupled by the affine join $2^{k_i} y_{i+1} = 3 y_i + 1$, and global dynamical observables aggregate the marks of a prefix into a single point or a single character.
+
+This companion investigates how aggregation affects arithmetic cost by contrasting two canonical operations on the exact same trajectory data:
+\begin{enumerate}
+  \item \emph{Higher-depth weighted point division:} dividing the literal denominator-cleared weighted prefix $X_J = \sum_j a_j Q_{j,+}$ by $3^{2t_J}$ on the fixed three-row plus product $\cP = \prod_{r=1}^3 W_{r,+}$;
+  \item \emph{First-division scalar summation of consecutive flags:} summing the normalized first-division Heisenberg characters $\Psi = \sum_{i=a}^b \psi_i$ along a consecutive admitted block.
+\end{enumerate}
+
+\subsection{Fixed arithmetic data}\label{subsec:fixed-data}
+Throughout the paper we keep the following data from~\cite{Leen2026Paper06,Leen2026Paper08} strictly fixed:
+\begin{itemize}
+  \item \emph{Base fields and panel:} $F \supset \Q(\zeta_3)$ is a fixed finite number field containing all $3$-torsion of the six rational reciprocal receivers $W_{r,\pm}$ ($r \in \{1,2,3\}$ corresponding to rows $(d, e) \in \{(2,2), (2,4), (4,2)\}$). Write $F_* \subseteq F$ for the minimal such field (the $3$-torsion field of the six receivers over $\Q$, which is Galois over $\Q$ and contains $\mu_3$). Let $\Sigma$ be the fixed finite panel of rational primes containing the standard receiver/owner-resultant panel
+  \[
+    \Sigma_0 := \{2, 3, 5, 7, 13, 17, 19, 23, 29, 103\},
+  \]
+  all finite primes of $F$ ramified in $F/\Q$ or bad for the six receivers, and (whenever a global $F$-abelian Kummer twist is invoked) a fixed finite set of primes generating $\Cl(F)/3\Cl(F)$. Let $T/F$ be the full $3$-primary torsion field of the six receivers (Galois over $F$ and unramified outside $\Sigma$), and set $B := T F^{\mathrm{ab}}$.
+  \item \emph{Clocks and odd path:} For a positive odd integer $y_0$, write the Syracuse (odd-step) trajectory as $2^{k_i} y_{i+1} = 3 y_i + 1$ ($k_i = v_2(3y_i + 1) \ge 1$). The index $i$ is the \emph{odd time} of $y_i$; at a dyadic threshold $2^j$, $t_j$ denotes the odd exit time of the first crossing above $2^j$. Ordinary division depth $n$ refers to multiplication by $3^n$ on $\cP$.
+  \item \emph{Admitted departures and original plus marks:} An odd time $i$ is \emph{admitted} if $(k_{i-2}, k_{i-1}, k_i) \in \{(1,1,1), (1,2,1), (2,1,1)\}$ and $y_i$ satisfies the native admission condition (N2) of~\cite{Leen2026Paper06,Leen2026Paper08}, placing $y_i$ in row $(d, e) = (2^{k_{i-2}}, 2^{k_{i-1}})$ with four positive owners $(U, V_o, R, S_o)$, principal class $s_i = (e/2) U V_o/(R S_o)$, signed sheets $Q_{i,\pm} = \pi_\pm(t_i, D_i) - T_\pm$ defined over $F(\sqrt[3]{s_i})$ (with $Q_{i,+}$ placed in the corresponding row factor of $\cP = \prod_{r=1}^3 W_{r,+}$), auxiliary class $\alpha_i := \alpha_{-,i}$, and first-division plus flag $E_{\psi_i}/B$ cut out by the native degree-$27$ Heisenberg field $Y_i/F$ (scaling $\psi_i$ so its bracket constant $\epsilon_i = 1$).
+\end{itemize}
+
+\subsection{Three objects that must not be conflated}\label{subsec:three-objects}
+A central theme of this companion is the sharp quantitative separation among three different algebraic objects built from the same admitted departures on a single orbit:
+\begin{enumerate}
+  \item \emph{A relative flag carrier $E/F$ of a scalar sum $\Psi = \sum \psi_i$:} a finite extension $E/F$ such that $E_\Psi \subseteq BE$. Because $B = T F^{\mathrm{ab}}$ already pays for all abelian point fields $F(\sqrt[3]{s_i})$, a relative flag carrier need not contain the undivided points $Q_{i,+}$ or their principal fields, and consecutive joins compress $\Psi$ to a degree-$\le 27$ carrier inside $Y_I$.
+  \item \emph{An ordinary point and its ordinary division field:} the literal point $X_J = \sum_j a_j Q_{j,+} \in \cP(\overline{F})$ (or an unweighted point sum $\sum m_i Q_{+,i}$) and its single $[3^n]$-division field $K_n = B(R_n)$ ($[3^n] R_n = X_J$). Even though $K_n/B$ divides only \emph{one} aggregated point, the growing $3$-adic weight valuations $w_j = 2t_j - 2$ prevent telescoping and force every finite carrier $E/F$ of $K_{2t_J}$ to pay nearly the full $2/3$ discriminant bill at \emph{every} active good prime.
+  \item \emph{The full labelled family of flags $\{E_{\psi_i}/B : a \le i \le b\}$:} a finite extension $E/F$ satisfying $E_{\psi_i} \subseteq BE$ for every $i$ separately. Even along a consecutive clock-one block where the sum compresses to degree $27$, supplying all $N$ labelled flags costs exact degree $3^{N + \lfloor(N+2)/2\rfloor}$ (and $3^{2N+2}$ for Galois carriers) under state-class independence over $T$.
+\end{enumerate}
+
+The paper is structured as follows. Part~I (Sections~\ref{sec:two-disp}--\ref{sec:weighted-control}) develops the weighted-prefix theory: the two-displacement lower bound, exact support boundary, logarithmic savings budget, global comparison-point transfer, and the concrete control at seed $31$, $J = 11$, $n = 52$, prime $83$. Part~II (Sections~\ref{sec:chain}--\ref{sec:block-controls}) develops consecutive flag aggregation: the chain telescope, the general symplectic carrier theorem, the strict and cube-neutral native boundary theorems inside $Y_I$ (degree $\le 27$, Galois $\le 243$), the exact $3^{N + \lfloor(N+2)/2\rfloor}$ labelled-family degree, the ordinary-point and record-mask contrasts, and the $17$-flag control on $2^{20} - 1$. Section~\ref{sec:status} summarizes the evidence grades, declared inputs, review receipts, and the exact open target.
+
+\part*{Part I: Single Ordinary Division of the Weighted Prefix}
+
+\section{The Two-Displacement Lower Bound and Support Boundary}\label{sec:two-disp}
+
+Along a positive odd three-unit Syracuse trajectory $y_0, y_1, \dots$ ($3 \nmid y_0$) stopped at dyadic level $2^J$ (odd exit time $t_J$), the literal denominator-cleared weighted prefix in $\cP = \prod_{r=1}^3 W_{r,+}$ is
+\begin{equation}\label{eq:weighted-prefix}
+  X = X_J := \sum_j a_j Q_{j,+}, \qquad w_j := v_3(a_j) = 2 t_j - 2,
+\end{equation}
+where the sum runs over the admitted first-crossing marks through level $2^J$ and each $a_j \in \Z$ is the denominator-cleared integer coefficient arising from the original step weights $a_t(y_0) = (3^t / 2^{K_t})^2 / (3 y_t + 1)^2$ (obeying the step-loss ratio $a_t/a_{t-1} = (3y_t/(3y_t+1))^2$ of~\cite{Leen2026Paper08}, with $3$-adic valuation $w_j = 2 t_j - 2$ after clearing the fixed prime-to-$3$ denominator; because distinct admitted crossings occur at distinct odd exit times $t_j$, successive weights $w_j$ differ by at least $2$). Note also that at a genuine admitted release $\tau_j = t + 3$, the exact pending-packet calculation (\texttt{results/\allowbreak joint-selmer-deformation.\allowbreak md}, \S10) proves that the pending terms vanish identically ($d_t = d_{t+1} = 0$) and the release correction satisfies $c_t = u_t Q_j$ with $3 \nmid u_t$, so the release correction's division field equals $B(3^{-h} Q_j)$ at every ordinary depth $h \ge 1$.
+
+For any ordinary division depth $n \ge 1$, choose a point $R_n \in \cP(\overline{F})$ with $[3^n] R_n = X$, and set $K_n := B(R_n)$. (Since $B$ contains all $3$-primary torsion $\cP[3^\infty]$, the field $K_n$ is independent of the choice of $[3^n]$-preimage $R_n$.) Call a finite extension $E/F$ a \emph{carrier} of $K_n$ if $K_n \subseteq BE$.
+
+\begin{theorem}[Two-displacement lower bound and exact support boundary]\label{thm:two-disp}
+Let $X = \sum_j a_j Q_{j,+}$ be the denominator-cleared weighted prefix~\eqref{eq:weighted-prefix} with $w_j = 2t_j - 2$ strictly increasing with gaps $\ge 2$, and let $K_n = B(R_n)$ ($[3^n] R_n = X$). Let $q \notin \Sigma$ be a good rational prime at which at least one principal mark $s_j$ appearing in $X$ has $3 \nmid v_q(s_j)$, let $j(q)$ be the \emph{earliest} such mark, and put $w := w_{j(q)}$.
+\begin{enumerate}
+  \item \emph{(Two-displacement bound.)} For every finite extension $E/F$ with $K_n \subseteq BE$, every prime ideal $v \mid q$ of $F$, and every $n$ such that $k := n - w - 1 \ge 1$,
+  \begin{equation}\label{eq:two-disp}
+    \frac{v(\mathfrak{d}_{E/F})}{[E:F]} \ge \frac{2}{3}\bigl(1 - 3^{-(4k - 1)}\bigr).
+  \end{equation}
+  In particular, at the natural stopped precision $n = 2 t_J$, every active term has $w_j \le 2 t_J - 2$ ($k \ge 1$), so \emph{every} active good prime $q$ of the entire prefix through $J$—including a prime first seen at the very last cut $J$—satisfies
+  \[
+    \frac{v(\mathfrak{d}_{E/F})}{[E:F]} \ge \frac{2}{3}\bigl(1 - 3^{-3}\bigr) = \frac{52}{81}.
+  \]
+  The bound~\eqref{eq:two-disp} requires no independence or distinctness of the principal lines among the marks of $X$ (repeated principal characters are permitted).
+  \item \emph{(Borderline depth and exact mandatory support.)} If $w = n - 1$ (so $k = 0$), then every finite carrier $E/F$ of $K_n$ satisfies $v(\mathfrak{d}_{E/F})/[E:F] \ge 4/9$ at every $v \mid q$. Conversely, omitting terms with $w_j \ge n$ leaves $K_n$ unchanged, and the compositum of the remaining principal cubic fields together with one $[3^n]$-preimage $R_n$ is a finite carrier of $K_n$ unramified outside $\Sigma$ and the active primes of $\{j : w_j < n\}$, paying $2/3$ at each such active prime. Thus the exact unavoidable outside-panel ramification support of $K_n$ at every depth $n \ge 1$ is precisely
+  \[
+    S_{\mathrm{mand}}(X, n) := \bigl\{\, q \notin \Sigma : \exists j \text{ with } w_j < n \text{ and } 3 \nmid v_q(s_j) \,\bigr\}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $H := G_B \trianglelefteq G := G_T \trianglelefteq G_F$. Fix $v \mid q$ ($q \notin \Sigma$) and a tame pro-$3$ inertia generator $\tau \in I_v \subseteq G$ (since $T/F$ is unramified outside $\Sigma$, $\tau$ fixes all $3$-primary torsion $\cP[3^\infty]$).
+
+\emph{Step 1: Two displacements of the earliest moved term.}
+For any $\gamma \in G_F$, put $X' := \gamma X$ and define the two $B$-rational displacements
+\[
+  Y_d := (\tau^{-d} - 1) X' \in \cP(B), \qquad d = 1, 2.
+\]
+Conjugation by $\gamma$ preserves the set of active principal marks (each $F(\sqrt[3]{s_j})/F$ is cyclic), leaves every row assignment and integer coefficient $a_j$ unchanged, and replaces each $Q_{j,+}$ by its $\gamma$-conjugate $Q'_{j,+}$ (whose native pair has the same $F$-rational isogenies and at most inverted $\tau$-rotation). Every mark $Q'_{j,+}$ with $3 \mid v_q(s_j)$ is fixed by $\tau$ (as $Q'_{j,+}$ is defined over its principal cubic field), hence drops out of both $Y_1$ and $Y_2$.
+
+Consider a single moved mark $Q'_{j,+}$ (with $3 \nmid v_q(s_j)$) in its reciprocal pair $W_+ \times W_-$. Let $V = V_+ \oplus V_-$ be the integral $3$-adic Tate lattice $T_3 W_+ \oplus T_3 W_-$, let $J(b_+, b_-) = (g b_-, f b_+)$ be the crossed reciprocal isogeny ($gf = fg = [-3]$, $\deg g = \deg f = 3$), and let $c = -(1 + J)/2$ be the native order-$3$ rotation on $V$. By the exact single-mark paid-lattice theorem of Paper~06~\cite[Proposition~2.2]{Leen2026Paper06}, the image of $H = G_B$ under the $3$-adic Tate Kummer homomorphism on $(Q'_{j,+}, Q'_{j,-})$ is exactly $D := (c - 1) V$, and the conjugation action of the nontrivial rotation $\tau$ on $D$ is $C \in \{c, c^2\}$. Because $\tau$ fixes $\cP[3^\infty]$, dividing $\tau^{-d} Q'_{j,+}$ via the $\tau^{-d}$-image of a division of $Q'_{j,+}$ shows that for every $h \in H$ with pair Kummer translation $z \in D$, the Tate Kummer translation of $(\tau^{-d} - 1) Q'_{j,+}$ is
+\begin{equation}\label{eq:disp-trans}
+  \kappa_\infty\bigl((\tau^{-d} - 1) Q'_{j,+}\bigr)(h) = \pi_+(C^d - 1) z \in V_+.
+\end{equation}
+Since $(c - 1) D = 3 V$ and $1 + c = -c^2$ is a $3$-adic unit, we have $(C - 1) D = 3 V$ for both orientations $C \in \{c, c^2\}$. Thus every single-mark displacement $(\tau^{-d} - 1) Q'_{j,+}$ has $H$-translation in $3 V_+$, hence lies in $[3] W_+(B)$. Choosing a $B$-rational quotient $\widetilde{Q}_{j,d} \in W_+(B)$ with $[3] \widetilde{Q}_{j,d} = (\tau^{-d} - 1) Q'_{j,+}$ (well-defined up to $3$-torsion, which is already paid in $B$), its Tate Kummer translation is $\pi_+(C^d - 1) z / 3$. Putting $v := (C - 1) z / 3$, as $z$ ranges over $D$, $v$ ranges over the \emph{entire} Tate lattice $V = V_+ \oplus V_-$, and the joint pair translation of $(\widetilde{Q}_{j, 1}, \widetilde{Q}_{j, 2})$ is
+\[
+  \bigl(\pi_+ v,\; \pi_+(1 + C) v\bigr), \qquad v \in V.
+\]
+Since $1 + C = \frac{1}{2}(1 \mp J)$ has a $3$-adic integer on the $(+, +)$-diagonal and a $3$-adic unit times $g$ in the $(+, -)$-entry, and $\operatorname{im}(g : V_- \to V_+)$ has index $3$ in $V_+$ (as $\deg g = 3$), the image
+\[
+  \cM := \bigl\{\, (\pi_+ v,\; \pi_+(1 + C) v) : v \in V \,\bigr\} \subset V_+ \oplus V_+
+\]
+is a closed sublattice of index $3$ in $V_+ \oplus V_+$, containing $3(V_+ \oplus V_+)$.
+
+Now form the $B$-rational quotients $\widetilde{Y}_d := \sum_{j \text{ moved}} (a_j / 3^w) \widetilde{Q}_{j, d}$ ($d = 1, 2$), which satisfy $[3^{w+1}] \widetilde{Y}_d = Y_d$, and project $(\widetilde{Y}_1, \widetilde{Y}_2)$ onto the single row factor $W_+ \times W_+$ of the earliest moved mark $j(q)$. Multiply by the $3$-adic unit $a_{j(q)} / 3^w$ (which preserves $\cM$). Because every later moved mark on that same row has $w_j \ge w + 2$, its coefficient $a_j / 3^w$ is divisible by $9$, so its contribution to the joint Tate Kummer translation lies in $9(V_+ \oplus V_+) \subseteq 3 \cM$. Contributions on the other two rows project to $0$. Hence the image $\mathcal{L} := \operatorname{im}(\kappa_\infty(\widetilde{Y}_1, \widetilde{Y}_2) : H \to V_+ \oplus V_+)$ satisfies $\mathcal{L} \subseteq \cM$ and surjects onto $\cM / 3\cM$ via the earliest term $j(q)$ alone (no correlation or independence hypothesis across marks is needed). By Nakayama's lemma for closed additive subgroups of the finitely generated $\Z_3$-module $\cM$, $\mathcal{L} = \cM$.
+
+Reducing modulo $3^k$ ($k = n - w - 1 \ge 1$) inside $(V_+ / 3^k V_+)^2 \cong (\Z/3^k\Z)^4$, the index-$3$ sublattice $\cM$ has image of exact order $3^{4k - 1}$. Since $[3^{w+1}] \widetilde{Y}_d = Y_d$ and $B$ contains $\cP[3^\infty]$, identifying $[3^k]$-preimages of $\widetilde{Y}_d$ with $[3^n]$-preimages of $Y_d$ gives
+\begin{equation}\label{eq:im-card}
+  \bigl|\operatorname{im}\bigl(\kappa_n(Y_1), \kappa_n(Y_2) : H \to \cP[3^n]^2\bigr)\bigr| \ge 3^{4k - 1}.
+\end{equation}
+
+\emph{Step 2: Counting fixed points in $H$-orbits of $\Omega = G_F / G_E$.}
+Let $\Omega = G_F / G_E$ be the $[E:F]$-element set of embeddings of $E$ over $F$. Since $H \trianglelefteq G_F$, $\Omega$ partitions into finite $H$-orbits. Any $H$-orbit not stabilized by $\tau$ contains zero $\tau$-fixed points. On an $H$-orbit containing a $\tau$-fixed point $x = \gamma G_E$, the stabilizer $L_x := \gamma G_E \gamma^{-1}$ contains $\tau$, so $L_x \cap H$ is normalized by $\tau$ and fixes $\gamma R_n$ (since $K_n \subseteq BE$ implies $G_E \cap H$ fixes $R_n$, whence $L_x \cap H$ fixes $\gamma R_n$). Therefore $L_x \cap H \subseteq \ker \kappa_n(X')$.
+
+If a point $h x$ ($h \in H$) in this orbit is also fixed by $\tau$, then $h^{-1} \tau^d h \in L_x$ for $d = 1, 2$; since $\tau^d \in L_x$ and $H \trianglelefteq G_F$, the commutator $h^{-1} \tau^d h \tau^{-d}$ lies in $L_x \cap H \subseteq \ker \kappa_n(X')$. Using the $H$-homomorphism property of $\kappa_n$ and the fact that $\tau$ fixes $\cP[3^n]$ pointwise, we compute
+\[
+  0 = \kappa_n(X')(h^{-1} \tau^d h \tau^{-d})
+    = \kappa_n(\tau^{-d} X')(h) - \kappa_n(X')(h)
+    = \kappa_n(Y_d)(h), \qquad d = 1, 2.
+\]
+Hence every $\tau$-fixed point $h x$ in the $H$-orbit must have $h \in \ker(\kappa_n(Y_1), \kappa_n(Y_2))$, a subgroup of $H$ of index at least $3^{4k - 1}$ by~\eqref{eq:im-card} (and containing the orbit stabilizer $L_x \cap H$, so the condition is well-defined on cosets). By transitivity of $H$ on the orbit, the fraction of $\tau$-fixed points in every $H$-orbit—and hence in all of $\Omega$—is at most $3^{-(4k-1)}$. Every point of $\Omega$ moved by the pro-$3$ element $\tau$ has $I_v$-orbit of length at least $3$, contributing at least $1 - 1/3 = 2/3$ to the local different formula $v(\mathfrak{d}_{E/F}) \ge \sum_{x \in \Omega}(1 - |I_v \cdot x|^{-1})$ (cf.~\cite{Neukirch1999}). Summing over $\Omega$ proves~\eqref{eq:two-disp}.
+
+\emph{Step 3: Borderline depth $w = n - 1$ and exact support.}
+Any term with $w_j \ge n$ is already divisible by $3^n$ in $\cP(B)$, so omitting it does not change $K_n$. Over the compositum of the remaining principal cubic fields $F(\sqrt[3]{s_j})$ ($w_j < n$), each remaining mark extends to the good N\'eron model away from $\Sigma$, and $[3^n]$ is finite \'etale away from $3$, so adjoining $R_n$ is unramified outside $\Sigma$ and the active primes of $\{j : w_j < n\}$, paying $2/3$ at every active prime.
+
+For the borderline lower bound when $w_{j(q)} = n - 1$, every other term in $X$ with $w_j < n$ has $3 \mid v_q(s_j)$, so its entire native finite-depth pair field is unramified at $q$. Partition $\Omega$ into $G$-orbits ($G = G_T \trianglelefteq G_F$). On each $G$-orbit, choosing elements $g \in G$ fixing the borderline mark's principal field and sweeping its native first-depth translation $V/3V$ produces commutators $h_g = [g, \tau] \in H$ that act trivially on all earlier terms' division fields while realizing all three values of the borderline mark's first-plus coordinate (embedded via $\cP[3] \hookrightarrow \cP[3^n]$). Picking three conjugates $h_g \tau$ with distinct borderline plus values, no point of the $G$-orbit can be fixed by two of them (otherwise their ratio in $H$ fixes the transported weighted fibre while carrying a nonzero central borderline plus coordinate, contradiction). Double-counting shows $|\Fix(\tau)| / |\text{orbit}| \le 1/3$, giving $v(\mathfrak{d}_{E/F})/[E:F] \ge \frac{2}{3}(1 - 1/3) = 4/9$.
+\end{proof}
+
+\section{Logarithmic Savings Budget and Global Comparison Points}\label{sec:budget}
+
+Keep a single fixed escaping positive odd trajectory, and let $S_J := \sum_{q \in U_J} \log q$ be the logarithmic product of the \emph{distinct} good rational primes $q \notin \Sigma$ active in the principal marks of the admitted prefix through dyadic level $2^J$. Write $C_J$ for the infimum of the outside-panel normalized good-prime discriminant cost
+\[
+  b_\Sigma(E) := \sum_{v \notin \Sigma} \frac{\log Nv}{[F:\Q]}\,\frac{v(\mathfrak{d}_{E/F})}{[E:F]}
+\]
+over all finite carriers $E/F$ of the single natural-depth weighted fibre $K_{2t_J} = B(R_{2t_J})$. By Theorem~\ref{thm:two-disp}(2), the normal envelope achieves $b_\Sigma = \frac{2}{3} S_J$, so $0 \le C_J \le \frac{2}{3} S_J$.
+
+\begin{proposition}[Logarithmic budget for full-prefix savings]\label{prop:budget}
+On a fixed escaping trajectory, fix an admitted index $J_0$ beyond the consecutive-level onset with $S_{J_0} > 0$, and put $d_{J_0} := S_{J_0}$ and $d_j := S_j - S_{j-1} \ge 0$ for $j > J_0$. Set the relative fractional discount $e_J := \bigl(\frac{2}{3} S_J - C_J\bigr) / \bigl(\frac{2}{3} S_J\bigr) \in [0, 1]$. Then:
+\begin{enumerate}
+  \item For every $J \ge J_0$,
+  \begin{equation}\label{eq:saving-L}
+    0 \le \frac{2}{3} S_J - C_J \le \frac{2}{3}\cdot 3^{-3} \sum_{j=J_0}^J 3^{-8(J - j)} d_j.
+  \end{equation}
+  \item $S_N = O((N + 1)^2)$, and consequently
+  \[
+    \sum_{J = J_0}^N e_J \le \frac{3^{-3}}{1 - 3^{-8}}\Bigl(1 + \log\frac{S_N}{S_{J_0}}\Bigr) = O(1 + \log N),
+    \qquad \sum_{J > N} \frac{e_J}{J} = O\!\left(\frac{1 + \log N}{N}\right).
+  \]
+  In particular, any source-derived fixed fractional discount $e_J \ge \varepsilon > 0$ on a set of horizons $J$ of divergent harmonic sum contradicts escape.
+  \item \emph{(Global comparison points and two-path scalar comparison.)} The same lower bounds~\eqref{eq:two-disp} and~\eqref{eq:saving-L} apply to any finite extension $L/F$ carrying a single global comparison point $P \in \cP(L)$ satisfying $X_J - P \in [3^{2t_J}]\cP(BL)$ (or a $3$-localized algebraic approximant matching the stopped prefix modulo $3^{2t_J}$ over $BL$), with no assumption that $L \subseteq B$ or that $L$ contains the individual $Q_{j,+}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) A good prime $q \notin \Sigma$ first appearing at level $j \ge J_0$ has earliest weight $w_{j(q)} = 2t_j - 2$ (or even smaller if it appeared before $J_0$); since distinct consecutive dyadic crossings above the onset occur at distinct odd times ($t_J - t_j \ge J - j$), we have $k = 2t_J - w_{j(q)} - 1 = 2(t_J - t_j) + 1 \ge 2(J - j) + 1$, whence $4k - 1 \ge 8(J - j) + 3$. Summing~\eqref{eq:two-disp} over all $v \mid q$ using $\sum_{v \mid q} \frac{\log Nv}{[F:\Q]} = \log q$ (as $F/\Q$ is unramified outside $\Sigma$) and over all $q \in U_J$ yields~\eqref{eq:saving-L}.
+
+(2) At level $2^j$, the four owners $(2z, 2(3z+1), 3w, 9x)$ of a crossing $x \to w \to p \to z$ satisfy $x, w, p \le 2^j$ and $z \le (3 \cdot 2^j + 1)/2$, so each level contributes $O(j + 1)$ to $\log(\prod_{q \in U_N} q)$, giving $S_N = O((N + 1)^2)$. Dividing~\eqref{eq:saving-L} by $\frac{2}{3} S_J$, using $S_J \ge S_j$ for $J \ge j$, summing over $J = J_0, \dots, N$, and applying the elementary inequality $d_j / S_j \le \log(S_j / S_{j-1})$ for $j > J_0$ yields
+\[
+  \sum_{J=J_0}^N e_J \le \frac{3^{-3}}{1 - 3^{-8}} \sum_{j=J_0}^N \frac{d_j}{S_j}
+  \le \frac{3^{-3}}{1 - 3^{-8}}\Bigl(1 + \log\frac{S_N}{S_{J_0}}\Bigr) = O(1 + \log N).
+\]
+Summation by parts on $A(N) := \sum_{J=J_0}^N e_J = O(1 + \log N)$ gives $\sum_{J > N} e_J / J \le \sum_{j \ge N} A(j)/(j(j+1)) = O((1 + \log N)/N)$.
+
+(3) Given $P \in \cP(L)$ and $Q \in \cP(BL)$ with $X_J - P = [3^n] Q$ ($n = 2t_J$), pass to the all-points $[3^n]$-division envelope $E(L, n)$ over $L$ (adjoining all $[3^n]$-preimages of $P$): because $\cP$ has good reduction outside $\Sigma$ and $[3^n]$ is finite \'etale away from $3$, $E(L, n)/L$ is unramified at every good prime outside $\Sigma$, so $b_\Sigma(E(L, n)) = b_\Sigma(L)$ identically. Inside $B \cdot E(L, n)$, the point $Q + [3^{-n}] P$ is a $[3^n]$-preimage of $X_J$, so $E(L, n)$ is a finite carrier of $K_n$, and Theorem~\ref{thm:two-disp} applies directly to $L$. (Similarly, a $3$-localized congruence over $BL$ clears prime-to-$3$ denominators via $\Gamma/3^n\Gamma \cong (\Gamma \otimes \Z_{(3)})/3^n(\Gamma \otimes \Z_{(3)})$ and absorbs $3$-torsion in $T$ and prime-to-$3$ torsion by invertibility of $3^n$.)
+\end{proof}
+
+\begin{remark}[Asymptotic escape floor and clean two-path comparison]\label{rem:escape-floor}
+By the inner-ratio gap capacity of~\cite{Leen2026Paper06,Leen2026Paper08}, a complete late band $I_J = [\lceil J/2 \rceil, J]$ on an escaping orbit forces $S_J \ge \frac{\log J}{\log 3}(\log\log J - O_{F,\Sigma}(1))$. Hence at natural depth $n = 2t_J$, Theorem~\ref{thm:two-disp}(1) gives $C_J \ge \frac{52}{81\log 3}\log J(\log\log J - O_{F,\Sigma}(1))$ (and $\bigl(\frac{2}{3\log 3} - o(1)\bigr)\log J(\log\log J - O_{F,\Sigma}(1))$ using levels through $J - d$ with $d \to \infty$, $d = o(J)$). Combined with Paper~08's two-length incoming-path elimination~\cite[Theorem~5.1]{Leen2026Paper08}, two clean incoming fields whose good ramification is controlled by unit-content incoming polynomials (log common support $O_y(\log J)$) would contradict escape if both supplied even this single weighted scalar fibre $K_{2t_J}$.
+\end{remark}
+
+\section{Concrete Control: Seed $31$ and Prime $83$ at Natural Depth $n = 52$}\label{sec:weighted-control}
+
+\begin{example}[Seed $31$, $J = 11$, $n = 52$, prime $q = 83$]\label{ex:31-83}
+Over the default fixed base $F$ unramified at the witness primes, on the terminating odd three-unit trajectory of $y_0 = 31$ up to dyadic level $2^{11} = 2048$ (verified by \texttt{src/\allowbreak crossing\_\allowbreak source\_\allowbreak point.\allowbreak py}), there are five admitted first-crossing cuts, at odd exit times $t_j \in (4, 12, 14, 24, 26)$ with departures $(107, 175, 395, 719, 1619)$ (at departure indices $t_j - 1 \in (3, 11, 13, 23, 25)$) and weights $w_j = 2t_j - 2 \in (6, 22, 26, 46, 50)$:
+\begin{itemize}
+  \item The five good primes $(47, 31, 89, 479, 347)$ have diagonal nonzero mod-$3$ principal valuations across these five cuts, witnessing $T$-independence of all five principal lines.
+  \item The rational prime $q = 83 \notin \Sigma$ first moves the $2^{10}$ cut (departure $719 = y_{23}$, odd exit time $t = 24$, weight $w = 46$, with $v_{83}(s) = 1$), and also moves the next $2^{11}$ cut (departure $1619 = y_{25}$, odd exit time $t = 26$, weight $w = 50$, with $v_{83}(s) = -1$).
+  \item At the natural stopped precision $n = 2 t_{11} = 52$, Theorem~\ref{thm:two-disp}(1) applied to the first moved cut $w = 46$ gives $k = 52 - 46 - 1 = 5$, hence
+  \[
+    \frac{v(\mathfrak{d}_{E/F})}{[E:F]} \ge \frac{2}{3}\bigl(1 - 3^{-19}\bigr)
+  \]
+  at every prime $v \mid 83$ for \emph{every} finite carrier $E/F$ of the single weighted fibre $K_{52} = B(R_{52})$. (This sharpens the earlier line-separated norm bound $\frac{2}{3}(1 - 3^{-15})$ on the same fibre, and rules out every $83$-unramified incoming field and its good-prime-unramified point envelope even for this single weighted point.)
+\end{itemize}
+Notice that $q = 83$ is absent from the incoming history of $31$ prior to the $2^{10}$ release $719$: it is a genuine future prime forced into every faithful carrier of $K_{52}$.
+\end{example}
+
+\part*{Part II: Consecutive Flag Telescoping and Labelled-Family Degrees}
+
+\section{Chain Identities, Boundary Telescope, and General Symplectic Minima}\label{sec:chain}
+
+We now turn to the second aggregation operation: summing the normalized first-division Heisenberg characters $\psi_i$ along a block of consecutive admitted times.
+
+Let $y_0, y_1, \dots$ be a positive odd Syracuse trajectory ($2^{k_i} y_{i+1} = 3 y_i + 1$). Define the \emph{state ratio classes} and \emph{edge area forms}
+\[
+  x_j := \left[\frac{3y_j + 1}{3 y_{j-1}}\right] = \left[\frac{2^{k_j} y_{j+1}}{3 y_{j-1}}\right] \in F^\times / F^{\times 3},
+  \qquad \beta_j := x_j \wedge x_{j+1} \in \bigwedge^2(F^\times / F^{\times 3}).
+\]
+A \emph{block} is a set of $N = b - a + 1$ consecutive admitted odd times $a, a+1, \dots, b$. Its \emph{eight boundary states} are $y_{a-2}, y_{a-1}, y_a, y_{a+1}$ and $y_{b-1}, y_b, y_{b+1}, y_{b+2}$. In a block, every clock $k_a, \dots, k_b$ equals $1$ (and all flags after the second lie in row $(2, 2)$). Call a good prime $q \notin \Sigma$ \emph{interior} to the block if $3$ divides $v_q(x_{a-1}), v_q(x_a), v_q(x_b), v_q(x_{b+1})$ (in particular, every $q \notin \Sigma$ dividing none of the eight boundary states is \emph{strictly interior}).
+
+\begin{theorem}[Chain identities and boundary telescope]\label{thm:chain}
+Let $i$ be an admitted odd time, with normalized flag character $\psi_i$ ($\epsilon_i = 1$) and commutator form $\omega_i := [s_i] \wedge [\alpha_i]$.
+\begin{enumerate}
+  \item The four owners are $U = 2y_{i+1}$, $V_o = 2^{1+k_{i+1}} y_{i+2}$, $R = 3y_{i-1}$, $S_o = 9y_{i-2}$, and in $F^\times / F^{\times 3}$ (written additively),
+  \[
+    [s_i] - [\alpha_i] = x_i, \qquad [\alpha_i] = x_{i-1} + x_{i+1}, \qquad [s_i] = x_{i-1} + x_i + x_{i+1}.
+  \]
+  \item $\omega_i = [s_i] \wedge [\alpha_i] = \beta_i - \beta_{i-1}$.
+  \item For any block $a, \dots, b$ of $N = b - a + 1$ consecutive admitted times, the $2N$ classes $[s_i], [\alpha_i]$ ($a \le i \le b$) lie in $\operatorname{span}_{\F_3}\{x_{a-1}, \dots, x_{b+1}\}$ (rank $\le N + 2$, vs.\ $2N$ for independent support planes), and the sum of commutator forms telescopes to the boundary:
+  \begin{equation}\label{eq:telescope}
+    \Omega := \sum_{i=a}^b \omega_i = \beta_b - \beta_{a-1} = x_b \wedge x_{b+1} - x_{a-1} \wedge x_a.
+  \end{equation}
+  In particular, $\operatorname{rank} \Omega \le 4$, and at every interior prime $q \notin \Sigma$, the contraction $\iota_q \Omega = v_q(x_b) x_{b+1} - v_q(x_{b+1}) x_b - v_q(x_{a-1}) x_a + v_q(x_a) x_{a-1}$ vanishes.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Since $k_i = 1$, $U = 3y_i + 1 = 2y_{i+1}$ and $V_o = 3U + 2 = 2(3y_{i+1} + 1) = 2^{1+k_{i+1}} y_{i+2}$. With $e = 2^{k_{i-1}}$ and $d = 2^{k_{i-2}}$, $R = e y_i - 1 = 3y_{i-1}$ and $S_o = d(e y_i - 1) - 3 = 3(d y_{i-1} - 1) = 9 y_{i-2}$. By the native formulas $s_i = c_s U V_o / (R S_o)$ and $\alpha_i = c_- V_o / S_o$, we have
+\[
+  \frac{s_i}{\alpha_i} = \frac{c_s}{c_-}\cdot \frac{2 y_{i+1}}{3 y_{i-1}}, \qquad
+  \alpha_i = \frac{2 c_-}{e}\cdot \frac{2^{k_{i-1}} y_i}{3 y_{i-2}} \cdot \frac{2^{k_{i+1}} y_{i+2}}{3 y_i}.
+\]
+Because $F$ contains the $3$-torsion of all three row receivers, the cube root of each receiver's discriminant lies in $F$, making $g_{22} = 2 \cdot 19^2 / 3^2$ and $g_{42} = 2 \cdot 19 \cdot 29 / 3^2$ cubes in $F^\times$. Modulo $\Q^{\times 3}$, $(c_s/c_-, 2c_-/e)$ equals $(g_{22}^{-1}, g_{22})$ in rows $(2,2)$ and $(4,2)$, and $(g_{22} g_{42}, g_{22}^2 g_{42}^2)$ in row $(2,4)$; hence both constants are cubes in $F^\times$, giving $[s_i] - [\alpha_i] = x_i$ and $[\alpha_i] = x_{i-1} + x_{i+1}$.
+
+(2) Immediately $\omega_i = (x_i + [\alpha_i]) \wedge [\alpha_i] = x_i \wedge (x_{i-1} + x_{i+1}) = x_i \wedge x_{i+1} - x_{i-1} \wedge x_i = \beta_i - \beta_{i-1}$.
+
+(3) Summing (2) over $i = a, \dots, b$ cancels all interior $\beta_i$ ($a \le i \le b-1$), leaving $\beta_b - \beta_{a-1}$. Since $\Omega$ is a sum of two decomposable $2$-forms, $\operatorname{rank} \Omega \le 4$, and $\iota_q \Omega$ vanishes whenever $3$ divides $v_q(x_{a-1}), v_q(x_a), v_q(x_b), v_q(x_{b+1})$.
+\end{proof}
+
+Before proving the stronger \emph{native} carrier theorems inside $Y_I$, we record the exact general symplectic degree formula (comparing all finite carriers and all Galois carriers of any scalar linear combination $\Psi = \sum l_i \psi_i$ over $F$).
+
+\begin{proposition}[Symplectic degree minima for any scalar combination]\label{prop:symplectic-min}
+Assume the substantive imported native hypothesis that the marked flags are carried by a finite class-$2$ exponent-$3$ representation $\rho : G_F \twoheadrightarrow \Gamma$ over the original base $F$ with $Z = \Gamma'$ central, $A = \Gamma/Z$, commutator pairing $\beta : \bigwedge^2 A \to Z$, and $\rho(G_B) \subseteq Z$ (note that a bracket stated only on $G_T$ does not by itself supply this finite-$F$ presentation). For any $\lambda : Z \to \F_3$, set $\Psi := \lambda \circ \rho|_{G_B}$ and $\Omega := \lambda \circ \beta$ on $A$. Let $2r := \operatorname{rank}(\Omega)$ over $F$, and let $2 r_T := \operatorname{rank}(\Omega|_{A_T})$ after restricting to $G_T$ ($A_T := \bar\rho(G_T)$).
+\begin{enumerate}
+  \item \emph{(Lower bounds.)} If $r_T > 0$, then every finite carrier $E/F$ of $\Psi$ (normal or not, inside $Y_I$ or not) satisfies $[E:F] \ge 3^{r_T + 1}$, and every \emph{Galois} carrier $E/F$ satisfies $[E:F] \ge 3^{2r_T + 1}$. If $\Psi = 0$, the minimum degree is $1$ (attained by $F$).
+  \item \emph{(Global twisted attainment.)} If $r > 0$, an $F$-abelian central twist (using at most the fixed ideal-class auxiliary panel in $\Sigma$) yields a finite carrier $E/F$ of $\Psi$ of degree $3^{r+1}$ whose Galois closure has degree $3^{2r+1}$, unramified outside $\Sigma$ and the primes $v$ with $\iota_v \Omega \neq 0$. When $r_T = r > 0$, these attain the exact unrestricted and Galois minima.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Put $G = G_T$, $H = G_B$, and $L = G \cap G_E$. Faithfulness of $E$ for $\Psi$ says $\Psi(L \cap H) = 0$. Since $r_T > 0$, commutators of $G$ fill $\operatorname{im}\Psi = \F_3$, so $[H : H \cap L] \ge 3$. For any $l_1, l_2 \in L$, $[l_1, l_2] \in L \cap H$, so $\Omega(\bar\rho(l_1), \bar\rho(l_2)) = \Psi([l_1, l_2]) = 0$; thus the image of $L$ in the $2r_T$-dimensional symplectic quotient $A_T / \rad(\Omega|_{A_T})$ is isotropic, hence of dimension $\le r_T$, giving $[G : LH] \ge 3^{r_T}$. Therefore $[E:F] \ge [G : L] = [G : LH][H : H \cap L] \ge 3^{r_T + 1}$. If $E/F$ is Galois, then $L \trianglelefteq G$, so $[l, g] \in L \cap H$ for all $l \in L$ and $g \in G$; hence the image of $L$ lies in $\rad(\Omega|_{A_T})$, giving $[G : LH] \ge 3^{2r_T}$ and $[E:F] \ge 3^{2r_T + 1}$.
+
+(2) Quotient $\Gamma$ by $\ker \lambda \le Z$ to obtain $Q$ with derived group $\mu \cong \F_3$ and centre $Z(Q)$ mapping onto $\rad \Omega$. Choose an $\F_3$-complement $N$ to $\mu$ in $Z(Q)$ and set $\overline{Q} := Q/N$ (order $3^{2r+1}$, centre $\mu$, symplectic abelianization $V = A/\rad\Omega$ of dimension $2r$). At any good prime $v$ with $\iota_v \Omega = 0$, inertia in $\overline{Q}$ is central; twisting by an $F$-abelian character $\chi : G_F \to \mu$ (trivial on $H = G_B$, hence preserving $\Psi$ literally) kills all contraction-zero good inertia outside $\Sigma$ (as in Paper~08~\cite[Theorem~1.3(1)]{Leen2026Paper08}). In exponent-$3$ BCH coordinates $\overline{Q} = V \oplus \mu$ with $(v, z)(v', z') = (v+v', z+z'+\frac{1}{2}\Omega(v, v'))$, choosing a Lagrangian subspace $W \le V$ ($\dim W = r$) gives a subgroup $D_W = \{(w, 0) : w \in W\}$ with $D_W \cap \mu = 1$, $[\overline{Q} : D_W] = 3^{r+1}$, and trivial normal core (any nontrivial normal subgroup of a nondegenerate Heisenberg group meets its centre $\mu$). The fixed field of $D_W$ has degree $3^{r+1}$ and Galois closure of degree $3^{2r+1}$.
+\end{proof}
+
+\section{Native Boundary Carriers Inside $Y_I$: Degree $\le 27$ and Galois Degree $\le 243$}\label{sec:native-boundary}
+
+Proposition~\ref{prop:symplectic-min}(2) constructs a degree-$\le 27$ carrier of the block sum $\Psi = \sum_{i=a}^b \psi_i$ at the cost of an external $F$-abelian central twist (leaving the original native compositum $Y_I := \prod_{i=a}^b Y_i$). We now prove that for a consecutive admitted block, \emph{no $F$-abelian twist is needed at all}: a carrier of degree $\le 27$ (Galois degree $\le 243$) exists \emph{inside the original native compositum $Y_I$}, unramified above every outside-panel interior prime, including cube-neutral boundary-owner primes.
+
+Let $Y_I := \prod_{i=a}^b Y_i$ be the compositum of the $N$ original native degree-$27$ plus Heisenberg fields $Y_i/F$ of the block $a, \dots, b$, let $\cQ := \Gal(Y_I/F)/\ker\sigma$ be the quotient by the kernel of the summed central coordinate $\sigma : \Gal(Y_I/F) \cap \prod Z_i \to \F_3$, and let $\mu \le Z(\cQ)$ be the image of that central subgroup ($|\mu| \le 3$), through which $\Psi$ factors. For any set $P$ of prime ideals of $F$ above interior primes, let $\cJ_P \le Z(\cQ)$ be the subgroup generated by their inertia groups in $\cQ$ (each is central by Theorem~\ref{thm:chain}(3)).
+
+\begin{theorem}[Native boundary carrier inside $Y_I$, strict and cube-neutral]\label{thm:native-boundary}
+Let $a, \dots, b$ be a block of $N \ge 2$ consecutive admitted times over the fixed $F \supseteq F_*$, $T$, $B$, and fixed good-model panel $\Sigma \supseteq \Sigma_0 = \{2, 3, 5, 7, 13, 17, 19, 23, 29, 103\}$. Let $P$ be the set of \emph{all} prime ideals of $F$ lying over all outside-panel rational primes $q \notin \Sigma$ satisfying the four-boundary-valuation condition
+\[
+  3 \mid v_q(x_{a-1}), \qquad 3 \mid v_q(x_a), \qquad 3 \mid v_q(x_b), \qquad 3 \mid v_q(x_{b+1}).
+\]
+Then $\cJ_P \cap \mu = 1$ in $\cQ$. Consequently, \emph{inside the original native compositum $Y_I$} (with no $F$-abelian twist and no horizon-dependent auxiliary panel), there exist:
+\begin{enumerate}
+  \item a Galois carrier $E_{\mathrm{gal}}/F$ of $\Psi$ of degree at most $243$, unramified at every prime in $P$;
+  \item a (possibly nonnormal) carrier $E/F$ of $\Psi$ of degree at most $27$, unramified at every prime in $P$ (and ramified outside $\Sigma$ only at primes dividing a boundary owner with valuation $\not\equiv 0 \pmod 3$).
+\end{enumerate}
+If the boundary form $\Omega = x_b \wedge x_{b+1} - x_{a-1} \wedge x_a$ retains rank $4$ over $T$, the exact unrestricted and Galois minimum degrees are $27$ and $243$; if $\Psi = 0$, the minimum degree is $1$.
+\end{theorem}
+
+\begin{proof}
+We first prove the \emph{strict} case (where $q \notin \Sigma$ divides \emph{none} of the eight boundary owner states $y_{a-2}, \dots, y_{a+1}, y_{b-1}, \dots, y_{b+2}$) over the minimal Galois base $F_*$ (\texttt{joined-\allowbreak flag-\allowbreak chain.\allowbreak md} \S9), then extend to \emph{cube-neutral} boundary-owner primes (\texttt{joined-\allowbreak flag-\allowbreak chain.\allowbreak md} \S10), and finally base-change to $F \supseteq F_*$.
+
+\emph{Step 1: Generic rational branch cycles over $F_*(p)$ (strict case).}
+Treat $p = y_a$ as a rational indeterminate and keep the clock word of the block fixed. The two preceding states $y_{a-1} = (e p - 1)/3$, $y_{a-2} = (de p - d - 3)/9$ and the forward clock-one states $y_{a+j} = 3^j(p + 1)/2^j - 1$ ($0 \le j \le N + 1$, using the virtual clock-one continuation for $y_{b+2}$ which differs from the actual $y_{b+2}$ only by a power of $2$) are $N + 4$ linear polynomials in $p$ with distinct $\Q$-rational zeros and leading coefficients in $\Z[1/6]^\times$.
+
+At each index $i \in \{a, \dots, b\}$, the native degree-$243$ full pair-division field $M_i / F_*(p)$ has group $\F_3^4 \rtimes C_3$ of exponent $3$ and class $2$, with $\Q$-rational centre $Z_i = \langle (T_+, 0), (0, T_-) \rangle$ (Paper~06~\cite[Proposition~2.2]{Leen2026Paper06}). Crucially, each full pair field $M_i$ is Galois over $\Q(p)$ (unlike a chosen complementary-line plus quotient $Y_i$): any $\Q$-conjugation preserves $F_*$, multiplies $t_i$ by $\zeta_3^j$, and sends a $[3]$-division point to a conjugate $[3]$-division point differing by already-rational $3$-torsion. Set $M := \prod_{i=a}^b M_i$, $\Gamma := \Gal(M / F_*(p))$, $Z_0 := \Gamma \cap \prod_i Z_i$, $\sigma : Z_0 \to \F_3$ the summed normalized plus central coordinate, $Q_{\mathrm{full}} := \Gamma / \ker \sigma$, and $\mu_{\mathrm{full}} := Z_0 / \ker \sigma$. Because $T_+$ is $\Q$-rational, the constant Galois group $D_* := \Gal(F_* / \Q)$ acts \emph{trivially} on $\mu_{\mathrm{full}}$ (independently of lifts, since inner conjugations act trivially on $Z(Q_{\mathrm{full}})$).
+
+At every interior horizontal divisor $y_k(p) = 0$ ($a + 2 \le k \le b - 2$), Theorem~\ref{thm:chain}(3) shows that inertia in $Q_{\mathrm{full}}$ is central, tame, and of order dividing $3$. Because the zero $p_k$ of $y_k(p)$ is $\Q$-rational, its place in $F_*(p)$ is unique above $\Q(p)$, so its decomposition group maps onto all of $D_*$. Conjugation on tame order-$3$ inertia acts via the cyclotomic character $\chi : D_* \to \{\pm 1\}$ ($\tau \mapsto \tau(\pi_w)/\pi_w \in \mu_3$). Thus the subgroup $J_{\mathrm{full}} \le Z(Q_{\mathrm{full}})$ generated by all interior horizontal inertia groups is a $\chi$-module. Since complex conjugation acts as $-1$ on $J_{\mathrm{full}}$ and $+1$ on $\mu_{\mathrm{full}}$ (and $3$ is odd), we obtain $J_{\mathrm{full}} \cap \mu_{\mathrm{full}} = 1$.
+
+\emph{Step 2: Mod-$3$ boundary recurrence and transfer from $M$ to $Y_I$ over $F_*(p)$.}
+Let $Y / F_*(p)$ be the compositum of the original chosen plus Heisenberg quotients $Y_i$, and $Q_{\mathrm{plus}}$ its quotient by $\ker\sigma$. Suppose a product of generic interior plus inertia elements lands in $\mu_{\mathrm{plus}}$; lift it to a product of interior inertia elements in $Q_{\mathrm{full}}$ with exponent vector $(r_v)$. Its plus-plane Kummer valuations vanish on $x_{a-1}, \dots, x_{b+1}$ (spanned by $[s_i], [\alpha_i]$ for $N \ge 2$). Putting $w_k := \sum r_v v_v(y_k) \pmod 3$, the boundary condition gives $w_{a-2} = w_{a-1} = 0$, while vanishing on $x_j$ gives the recurrence $w_{j+1} = w_{j-1}$ for $a - 1 \le j \le b + 1$. Hence $w_k = 0$ for all $a - 2 \le k \le b + 2$, which forces all extra $\alpha_{+,i}$ valuations ($w_{i+2} - w_{i-1} = 0$) to vanish as well. Therefore the lifted full inertia product lies in $Z_0$, hence in $J_{\mathrm{full}} \cap \mu_{\mathrm{full}} = 1$, forcing its $\sigma$-value to be $0$. Thus $J_{\mathrm{plus}} \cap \mu_{\mathrm{plus}} = 1$ over $F_*(p)$. Choosing a complement to $\mu_{\mathrm{plus}}$ in $Z(Q_{\mathrm{plus}})$ containing $J_{\mathrm{plus}}$ defines a Galois subfield $E_{\mathrm{gen}} \subseteq Y$ over $F_*(p)$ of degree $\le 243$, preserving $\sigma$ on the entire product-centre intersection and unramified at every interior horizontal divisor.
+
+\emph{Step 3: Integral owner-open model, purity of the branch locus, and specialization.}
+Put $\cO := \cO_{F_*, \Sigma}$, let $U_{\mathrm{all}} \subset \Spec \cO[p]$ be the open complement of all $N + 4$ owner-polynomial divisors, and let $U_{\mathrm{boundary}} \subset \Spec \cO[p]$ be the larger open complement of only the $8$ boundary-owner divisors. Over $U_{\mathrm{all}}$, each $s_i$ is a unit, $C_i = \Spec \cO_{U_{\mathrm{all}}}[t_i]/(t_i^3 - s_i)$ is finite \'etale, the projective maps $\pi_+ = [A t(1+t) : A D : (1+t)^3]$ and $\pi_- = [C t(t-1) : C D : (t-1)^3]$ have no base locus (at $t = -1$, $D^2 = -A$ is a unit; at $t = 1$, $D^2 = C$ is a unit), and pulling back $[3]$ on $W_+ \times W_-$ gives the finite \'etale degree-$243$ cover over $U_{\mathrm{all}}$ with generic field $M_i$. Taking the connected component of $E_{\mathrm{gen}}$ gives a finite \'etale cover over $U_{\mathrm{all}}$ whose normalization over the regular $2$-dimensional scheme $U_{\mathrm{boundary}}$ is:
+\begin{itemize}
+  \item finite \'etale over $U_{\mathrm{all}}$ (which contains every vertical generic point outside $\Sigma$, since every owner polynomial has leading coefficient in $\Z[1/6]^\times$);
+  \item unramified at every interior horizontal generic point in $U_{\mathrm{boundary}} \setminus U_{\mathrm{all}}$ by Step~2.
+\end{itemize}
+By \emph{purity of the branch locus} (SGA~1 Exp.~X Theorem~3.1~\cite{SGA1} / Stacks Project Tag~\texttt{0BMB}~\cite{Stacks0BMB}), this normalization is finite \'etale on \emph{all} of $U_{\mathrm{boundary}}$ (eliminating even codimension-$2$ collisions of interior divisors modulo primes $q \notin \Sigma$). Specializing at $p = y_a$ produces a Galois subfield $E_{\mathrm{gal}} \subseteq Y_I$ over $F_*$ of degree $\le 243$, unramified at all strict-interior primes outside $\Sigma$ and preserving $\sigma$ on the specialized product-centre intersection, so $\cJ_{P_{\mathrm{strict}}} \cap \mu = 1$.
+
+\emph{Step 4: Cube-neutral boundary-owner primes via four-state separation, trimming, and arithmetic gluing.}
+Now let $q \notin \Sigma$ satisfy $3 \mid v_q(x_{a-1}), v_q(x_a), v_q(x_b), v_q(x_{b+1})$. Along the owner states $y_{a-2}, \dots, y_{b+2}$, the $r$-step affine identity $2^{K_r} y_{j+r} = 3^r y_j + c_r$ ($1 \le r \le 4$, initial clocks $11, 12, 21$ then $1$) has carries
+\[
+  c_1 = 1, \qquad c_2 \in \{5, 7\}, \qquad c_3 \in \{19, 23, 29\}, \qquad c_4 \in \{65, 85, 103\},
+\]
+every prime factor of which belongs to $\Sigma_0 \subseteq \Sigma$. Hence $q \notin \Sigma$ cannot divide two states at distance $\le 4$. Because each $x_j = [2^{k_j} y_{j+1}/(3y_{j-1})]$ pairs states at distance $2$, the four zero-mod-$3$ boundary $x$-valuations imply that \emph{every} boundary-owner valuation $v_q(y_k)$ ($k \in [a-2, a+1] \cup [b-1, b+2]$) is individually divisible by $3$, and $q$ divides at most one state $k_L$ in $[a-2, a+1]$ and at most one state $k_R$ in $[b-1, b+2]$.
+
+If $q$ has no boundary support, Step~3 applies directly. Otherwise, trim the block to $a' := k_L + 3$ (if $k_L$ exists, else $a$) and $b' := k_R - 3$ (if $k_R$ exists, else $b$). Every omitted end flag has all its owners inside $[a-2, k_L+4]$ or $[k_R-4, b+2]$, where the only possible $q$-occurrence is $k_L$ or $k_R$ (whose valuation is a multiple of $3$), so every omitted flag's \emph{entire} native field is unramified above $q$. The remaining subblock $[a', b']$ is strictly $q$-free at its boundary; if it has $\ge 2$ flags, Step~3 gives local compatibility $\cJ_q \cap \mu = 1$ (and if $< 2$ flags, no $q$-active flag remains). Lifting to the specialized full normal compositum $M / F_*$ (with $Q_{\mathrm{full}}, \mu_{\mathrm{full}}$ as in Step~1), all prime-ideal inertia groups above this one rational $q$ generate a $D_*$-stable central subgroup $J_{\mathrm{full}, q} \le Z(Q_{\mathrm{full}})$ satisfying $J_{\mathrm{full}, q} \cap \mu_{\mathrm{full}} = 1$. Because the tame Kummer evaluations at all primes above $q$ are scalar multiples of the single rational valuation vector, projection to $A = \Gamma / Z_0$ identifies $J_{\mathrm{full}, q}$ with either $0$ or a $\chi$-line. Hence the simultaneous span $J_{\mathrm{full}} = \langle J_{\mathrm{full}, q} : q \in Q_{\mathrm{boundary}} \rangle$ is a $\chi$-module, missing the trivial $D_*$-module $\mu_{\mathrm{full}}$ by complex conjugation. The mod-$3$ recurrence of Step~2 (which needs only $3 \mid v_q(y_k)$ at the boundary) transfers $J_{\mathrm{full}} \cap \mu_{\mathrm{full}} = 1$ back to $\cJ_{P_*} \cap \mu = 1$ in $Y_I / F_*$.
+
+\emph{Step 5: Polarization and base change to $F \supseteq F_*$.}
+Choosing a central complement in $Z(\cQ)$ containing $\cJ_{P_*}$ and missing $\mu$ gives the Galois carrier $E_{\mathrm{gal}} \subseteq Y_I$ over $F_*$ of degree $\le 243$ (exact order $3^{2r+1} \le 3^5$). Taking a Lagrangian subgroup $D_W = \{(w, 0)\}$ in BCH coordinates (as in Proposition~\ref{prop:symplectic-min}(2)) yields a nonnormal carrier $E \subseteq E_{\mathrm{gal}} \subseteq Y_I$ of degree $3^{r+1} \le 27$ (or $F_*$ of degree $1$ if $\Psi = 0$). Base-changing these same marked subfields from $F_*$ to $F \supseteq F_*$ preserves native containment inside $Y_I$, unramifiedness at $P$, the degree bounds $27$ and $243$, and faithfulness for $\Psi$ on $G_B \subseteq G_{B_*}$. When boundary rank $4$ is retained over $T$, Proposition~\ref{prop:symplectic-min}(1) forces exact minima $27$ and $243$.
+\end{proof}
+
+\begin{remark}[Boundary dilogarithm realization]
+An independent construction (\texttt{joined-\allowbreak flag-\allowbreak chain.\allowbreak md}, Theorem~D) writes $\Omega = \delta\xi_\partial$ as an explicit boundary Steinberg symbol supported only on the eight boundary states and $\{2,3,19,23,29\}$, giving $E_\Psi = B(\sqrt[3]{\beta_\partial})$ via a cyclotomic Kummer receiver of degree $\le 243$ outside $Y_I$. Theorem~\ref{thm:native-boundary} proves the stronger statement that the carrier already exists \emph{inside} the original native compositum $Y_I$, with no external abelian or dilogarithm twist.
+\end{remark}
+
+\section{Exact Degree $3^{N + \lfloor(N+2)/2\rfloor}$ for All Labelled Flags and Structural Contrasts}\label{sec:labelled}
+
+Theorem~\ref{thm:native-boundary} shows that one scalar sum $\Psi = \sum_{i=a}^b \psi_i$ collapses to degree $\le 27$ regardless of block length $N$. We now prove that this compression is a property of the \emph{sum alone}: under the explicit arithmetic independence hypothesis on the $N + 2$ state classes over $T$, supplying all $N$ labelled flags individually, or supplying the unweighted ordinary point sum, or summing along an actual-record mask all cost exponential degree in $N$.
+
+\begin{lemma}[Common-isotropy lemma: constant area on a path]\label{lem:common-iso}
+Let $V = \F_3^{N+2}$ ($N \ge 2$) with dual coordinate basis $e_0^*, \dots, e_{N+1}^*$, and consider the $N$ alternating $2$-forms
+\[
+  \omega_i := e_i^* \wedge e_{i+1}^* - e_{i-1}^* \wedge e_i^*, \qquad 1 \le i \le N.
+\]
+The maximum dimension of a subspace $W \le V$ simultaneously isotropic for all $\omega_1, \dots, \omega_N$ ($\omega_i|_{W \times W} = 0$ for all $1 \le i \le N$) is exactly $\lceil (N + 2)/2 \rceil$, attained by the even-coordinate subspace. Moreover, the common radical $\bigcap_{i=1}^N \rad(\omega_i)$ is $\{0\}$.
+\end{lemma}
+
+\begin{proof}
+Set $d := N + 2 \ge 4$. The even-coordinate subspace $\operatorname{span}\{e_{2m} : 0 \le 2m < d\}$ has dimension $\lceil d/2 \rceil$ and is isotropic for every edge form $e_j^* \wedge e_{j+1}^*$, hence for every $\omega_i$.
+
+For the upper bound, let $W \le V$ be common-isotropic and write $\ell_j := e_j^*|_W \in W^*$ ($0 \le j \le N + 1$). The condition $\omega_i|_{W \times W} = 0$ ($1 \le i \le N$) says that all adjacent edge areas coincide:
+\[
+  \ell_0 \wedge \ell_1 = \ell_1 \wedge \ell_2 = \cdots = \ell_N \wedge \ell_{N+1} =: \eta \in \bigwedge^2 W^*.
+\]
+If $\eta \neq 0$, then every adjacent pair $(\ell_j, \ell_{j+1})$ spans the unique $2$-dimensional support plane of the nonzero decomposable $2$-form $\eta$; propagating along the path puts every $\ell_j$ inside that single $2$-plane, so $\dim W = \dim \operatorname{span}\{\ell_j\} \le 2 \le \lceil d/2 \rceil$ (since $d \ge 4$). If $\eta = 0$, then adjacent nonzero functionals $\ell_j, \ell_{j+1}$ are proportional; hence each maximal contiguous run of nonzero $\ell_j$ contributes at most $1$ to $\dim W^*$, and distinct runs are separated by at least one zero functional. A path of $d$ vertices has at most $\lceil d/2 \rceil$ non-adjacent runs, so $\dim W \le \lceil d/2 \rceil$.
+
+(Alternative pencil proof: an edge combination $\sum_{j=0}^N c_j e_j^* \wedge e_{j+1}^*$ lies in $\operatorname{span}\{\omega_i\}$ iff $\sum c_j = 0$. Setting $c_{2m} = 1$ for $0 \le 2m \le 2\lfloor d/2 \rfloor - 2$ and placing $-\lfloor d/2 \rfloor \in \F_3$ on one odd edge $c_1$ (if $d$ even) or $c_{d-2}$ (if $d$ odd) yields a single form $\Omega_l \in \operatorname{span}\{\omega_i\}$ of exact rank $2\lfloor d/2 \rfloor$, whose isotropic subspaces have dimension $\le d - \lfloor d/2 \rfloor = \lceil d/2 \rceil$.)
+
+Finally, for $v = (v_0, \dots, v_{N+1}) \in \bigcap_{i=1}^N \rad(\omega_i)$, the condition $\iota_v \omega_i = v_i(e_{i+1}^* + e_{i-1}^*) - (v_{i+1} + v_{i-1}) e_i^* = 0$ forces $v_i = 0$ for all $1 \le i \le N$ and $v_{i-1} + v_{i+1} = 0$. Since $N \ge 2$, the $i = 1$ equation gives $v_0 = -v_2 = 0$ and the $i = N$ equation gives $v_{N+1} = -v_{N-1} = 0$, so $v = 0$.
+\end{proof}
+
+\begin{theorem}[Exact labelled-family degree, ordinary-point degree, and record-mask floor]\label{thm:labelled}
+Let $a, \dots, b$ be a block of $N \ge 2$ consecutive admitted flags, and assume the explicit arithmetic independence hypothesis that the $N + 2$ state classes $x_{a-1}, \dots, x_{b+1}$ are $\F_3$-linearly independent in $T^\times / T^{\times 3}$.
+\begin{enumerate}
+  \item \emph{(Exact labelled-family degree.)} Every finite carrier $E/F$ (normal or not) supplying all $N$ individual flags $E_{\psi_a}, \dots, E_{\psi_b}$ over $B$ satisfies
+  \begin{equation}\label{eq:labelled-min}
+    [E : F] \ge 3^{N + \lfloor(N + 2)/2\rfloor},
+  \end{equation}
+  and equality is attained by a nonnormal subfield of the native joint plus compositum $Y_I$. Every \emph{Galois} carrier $E/F$ of all $N$ individual flags satisfies $[E : F] \ge 3^{2N + 2}$, attained by $Y_I$ itself.
+  \item \emph{(Ordinary point sum.)} Suppose all $N$ flags lie in row $(2, 2)$ (so all $Q_{i,+}$ lie on the single plus receiver $W_+$). Then for \emph{any} nonzero integers $m_a, \dots, m_b \in \Z \setminus \{0\}$, the field of definition of the single undivided ordinary point $\sum_{i=a}^b m_i Q_{i,+}$ over $F$ is the full principal compositum:
+  \[
+    F\!\left(\sum_{i=a}^b m_i Q_{i,+}\right) = \prod_{i=a}^b F(\sqrt[3]{s_i}), \qquad
+    \left[F\!\left(\sum_{i=a}^b m_i Q_{i,+}\right) : F\right] = 3^N.
+  \]
+  \item \emph{(Actual-record mask vs.\ constant block mask.)} Let $l_i \in \{0, 1\}$ ($a \le i \le b$) be the indicator of actual dyadic first crossings at levels $\ge 4$, with $N_{\mathrm{rec}} := \sum_{i=a}^b l_i \ge 1$ selected records. Then the binary mask $(l_i)$ contains no three consecutive ones ($\mathtt{111}$), its weighted commutator form $\Omega_l = \sum_i l_i \omega_i$ has symplectic rank $2r_l \ge 2\lceil N_{\mathrm{rec}}/2\rceil$ over $T$, and every finite carrier $E/F$ of the record sum $\Psi_l = \sum l_i \psi_i$ satisfies
+  \[
+    [E : F] \ge 3^{\lceil N_{\mathrm{rec}}/2\rceil + 1}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Shift indices to $1, \dots, N$ so $V = \F_3^{N+2}$ is dual to $\operatorname{span}\{x_0, \dots, x_{N+1}\}$. Because $N \ge 2$, the flag classes $[s_i], [\alpha_i]$ recover all $N + 2$ state classes ($x_i = [s_i] - [\alpha_i]$ for $1 \le i \le N$, then $x_0 = [\alpha_1] - x_2$ and $x_{N+1} = [\alpha_N] - x_{N-1}$). Moreover, the $N$ alternating forms $\omega_1, \dots, \omega_N$ are linearly independent (consecutive differences of the $N + 1$ independent edge forms $e_j^* \wedge e_{j+1}^*$). Hence the joint native plus group $\Gamma = \Gal(Y_I / F)$ has abelianization $V$ of order $3^{N+2}$ and derived/central subgroup $Z \cong \F_3^N$ (filled by commutators already over $G_T$ under $T$-independence), so $|\Gamma| = 3^{2N + 2}$.
+
+Let $E/F$ be any finite carrier of all $N$ flags, and put $G = G_T$, $H = G_B$, $L = G \cap G_E$. Supply of all $N$ flags gives $\vec{\Psi}(L \cap H) = 0 \in Z$, so $[H : H \cap L] \ge |Z| = 3^N$. For $l_1, l_2 \in L$, $[l_1, l_2] \in L \cap H$ kills every $\omega_i$, so the image $W$ of $L$ in $V$ is common-isotropic for $\omega_1, \dots, \omega_N$. By Lemma~\ref{lem:common-iso}, $\dim W \le \lceil(N+2)/2\rceil$, hence $[G : LH] \ge 3^{(N+2) - \lceil(N+2)/2\rceil} = 3^{\lfloor(N+2)/2\rfloor}$. Multiplying gives $[E:F] \ge [G : L] = [G : LH][H : H \cap L] \ge 3^{N + \lfloor(N+2)/2\rfloor}$. Attainment is given in BCH coordinates $\Gamma = V \oplus Z$ by the fixed field of $D_W = \{(w, 0) : w \in W\}$ for the even-coordinate subspace $W$ ($\dim W = \lceil(N+2)/2\rceil$, $D_W \cap Z = 1$). If $E/F$ is Galois, normality of $L$ in $G$ forces the image of $L$ into $\bigcap_{i=1}^N \rad(\omega_i) = \{0\}$ (Lemma~\ref{lem:common-iso}), giving $[G : LH] \ge 3^{N+2}$ and $[E:F] \ge 3^{2N+2}$, attained by $Y_I$.
+
+(2) The $N$ classes $[s_i] = x_{i-1} + x_i + x_{i+1}$ ($1 \le i \le N$) are linearly independent over $T$ (hence over $F$): in any relation $\sum_{i=1}^N c_i [s_i] = 0$, the coefficient of $x_0$ forces $c_1 = 0$, then inductively $x_{i-1}$ forces $c_i = 0$. Hence the cyclic cubic fields $K_i := F(\sqrt[3]{s_i})$ are linearly disjoint over $F$, with compositum $K = \prod K_i$ of degree $3^N$. Each point $Q_{i,+} \in W_+(K_i)$ has zero cubic trace: the morphism $P \mapsto \sum_{j=0}^2 Q_+(\rho^j P)$ on the native curve is $\mu_3$-invariant, hence descends to the rational quotient conic, so it is constant on $W_+$ and vanishes at the origin $P_0$. Native admission makes each $Q_{i,+}$ nontorsion, so $m_i Q_{i,+}$ has nonzero rationalized component in the $\chi_i$-character plane of $W_+(K) \otimes \Q$. Because the distinct cubic character planes form a direct sum and nontrivial cubic rotation has no nonzero fixed vector on them, any $g \in \Gal(K/F)$ fixing $\sum m_i Q_{i,+}$ must satisfy $\chi_i(g) = 1$ for every $i$, forcing $g = 1$ and $F(\sum m_i Q_{i,+}) = K$.
+
+(3) Every odd step satisfies $y_{i+1} + 1 \le \frac{3}{2}(y_i + 1)$. If three consecutive departures crossed three consecutive dyadic thresholds $Y, 2Y, 4Y$ with $Y \ge 4$, then $y_i \le Y$ while $y_{i+3} > 4Y$, contradicting $y_{i+3} + 1 \le \frac{27}{8}(Y + 1) \le 4Y + 1$. Thus the record indicator mask $(l_i)$ has no $\mathtt{111}$, so its $N_{\mathrm{rec}}$ ones partition into $R \ge \lceil N_{\mathrm{rec}}/2 \rceil$ runs of length $\le 2$, separated by zeros. In the summation-by-parts form $\Omega_l = \sum_j (l_j - l_{j+1}) x_j \wedge x_{j+1}$ (with zero padding), the right endpoint of each run contributes an edge with coefficient $1$, and these $R$ edges are pairwise vertex-disjoint. A path alternating matrix with a matching of $R$ nonzero edges has rank at least $2R \ge 2\lceil N_{\mathrm{rec}}/2\rceil$. Proposition~\ref{prop:symplectic-min}(1) yields $[E:F] \ge 3^{\lceil N_{\mathrm{rec}}/2\rceil + 1}$.
+\end{proof}
+
+\begin{remark}[Band-incidence worst probe without chain independence]
+Even without assuming state-class independence over $T$, for any family $I$ of $N \ge 1$ distinct admitted band departures, the charge-plane incidence bound of Paper~06~\cite[Theorem~1.3]{Leen2026Paper06} (at most $C_F = 336 \cdot 3^{a_0}$ planes per projective line in $T^\times/T^{\times 3}$) greedily extracts $k$ direct-sum support planes with $3^k \ge \sqrt{1 + 2N/C_F}$; Proposition~\ref{prop:symplectic-min}(1) then forces $\max_{S \subseteq I} d_F(\Psi_S) \ge 3\sqrt{1 + 2N/C_F}$ (and at least half of all binary probes have degree $\ge 3(1 + 2N/C_F)^{1/4}$).
+\end{remark}
+
+\section{Controls: The $17$-Flag Block on $2^{20} - 1$, the $4$-Flag Block on $3455$, and $31/719$}\label{sec:block-controls}
+
+\begin{example}[The $17$-flag block control on $2^{20} - 1$]\label{ex:17-flag}
+Over the standard base $F_*$ (unramified outside $\Sigma_0$, so $T/F_*$ is unramified outside $\Sigma_0$; an arbitrarily enlarged base/panel could invalidate the valuation-rank inference), on the odd trajectory of $2^{20} - 1$, odd times $i = 2, \dots, 18$ form a uniform row-$(2,2)$ block of $N = 17$ consecutive admitted flags, with $13$ interior states and $21$ outside-panel strict-interior rational primes (including seven interior states carrying multiple coincident-line primes: $y_4$ ($47, 461$), $y_6$ ($691, 3457$), $y_{10}$ ($101, 311$), $y_{11}$ ($9239, 9817$), $y_{12}$ ($107, 109, 2333$), $y_{14}$ ($3499, 17497$), and $y_{16}$ ($163, 181$); eight of the $21$ are split primes $\equiv 1 \pmod 3$). Outside $\Sigma_0$, the $19$ state classes $x_1, \dots, x_{19}$ have full valuation rank $19 = N + 2$, certifying their independence over $T$. Combining Theorems~\ref{thm:native-boundary} and~\ref{thm:labelled} with Proposition~\ref{prop:symplectic-min} and the exact computed mask rank separates all four aggregation levels on this single block (Table~\ref{tab:controls}):
+\begin{itemize}
+  \item \emph{All-admitted normalized block sum} ($\mathtt{1}^{17}$): boundary rank $4$; native carrier inside $Y_I$ of exact minimum degree $27$ (Galois minimum $243$), unramified above all $21$ interior primes.
+  \item \emph{Actual-record scalar sum} (mask $\mathtt{01011010110101011}$, $N_{\mathrm{rec}} = 11$): Theorem~\ref{thm:labelled}(3) gives the general mask floor $\ge 3^{\lceil 11/2\rceil+1} = 3^7$, while the exact computed alternating rank is $16$, yielding exact minimum carrier degree $3^9 = 19{,}683$ (Galois $3^{17}$) via Proposition~\ref{prop:symplectic-min} (attained by an $F$-abelian twist, not inside $Y_I$).
+  \item \emph{Unweighted ordinary point sum} $\sum_{i=2}^{18} Q_{i,+}$: exact field degree $3^{17} = 129{,}140{,}163$ over $F_*$.
+  \item \emph{All $17$ labelled flags}: exact minimum degree $3^{17 + \lfloor 19/2 \rfloor} = 3^{26}$ (Galois minimum $3^{36}$).
+\end{itemize}
+\end{example}
+
+\begin{example}[Smaller block controls on $3455$ and $31$]\label{ex:3455-31}
+\begin{enumerate}
+  \item Over the standard base $F_*$ on $3455$, the $4$-flag block $(7775, 11663, 17495, 26243)$ has valuation rank $6 = N + 2$ outside $\Sigma_0$ and no interior states (all $8$ states are boundary states). The all-admitted mask $\mathtt{1111}$ has rank $4$ (degree $27$, Galois $243$), the actual-record mask $\mathtt{1101}$ ($N_{\mathrm{rec}} = 3$, general floor $\ge 27$) has exact computed rank $6$ giving minimum degree $81$ (Galois $3^7$, attained by Proposition~\ref{prop:symplectic-min} with an $F$-abelian twist), and the labelled $4$-flag family has exact minimum degree $3^7 = 2187$ (Galois $3^{10}$). (In \texttt{results/\allowbreak joined-\allowbreak flag-\allowbreak chain.\allowbreak md}, Theorem~C(3), the exact alignment bill across all $11$ active primes of this $4$-flag block is $35.9616$ at alignment $(\mathrm{out}, \mathrm{in}, \mathrm{out}, \mathrm{out})$, strictly above the naive rank bound $33.8535$; Paper~08~\cite[\S4]{Leen2026Paper08} computes the distinct three-record bill $34.3626$ at levels $13, 14, 15$.)
+  \item On $31$, the mixed-row $5$-flag block at odd times $21$--$25$ has the single strict-interior prime $719 = y_{23}$ ($719 \equiv 2 \pmod 3$). Theorem~\ref{thm:native-boundary} removes all prime ideals above $719$ simultaneously inside the original native compositum $Y_I$ for the block sum $\Psi$. By contrast, $719$ is active in the four individual flags at odd times $21, 22, 24, 25$ (note that the $2^{10}$ flag at odd departure index $23$ has owners $y_{21}, y_{22}, y_{24}, y_{25}$ and active primes $83, 479, 11, 1619$, so $719$ is inactive there), and in particular $719$ is active at the $2^{11}$ record flag ($S_o = 9 \cdot 719$, weight $w = 50$), making $719$ mandatory for the weighted fibre $K_{52}$ of Example~\ref{ex:31-83} with $k = 52 - 50 - 1 = 1$ and normalized bill $\ge 52/81$.
+\end{enumerate}
+\end{example}
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{0.31\linewidth}rrrr@{}}
+\toprule
+Observable on block & Rank of $\Omega$ & Min.\ degree $[E:F]$ & Min.\ Galois degree & $17$-flag ($2^{20}-1$) \\
+\midrule
+Normalized block sum $\Psi = \sum_{i=a}^b \psi_i$ & $\le 4$ ($4$ if retained) & $\le 27$ ($27$) & $\le 243$ ($243$) & $27$ / $243$ \\
+Actual-record sum $\Psi_l$ ($N_{\mathrm{rec}} \ge 1$) & $\ge 2\lceil N_{\mathrm{rec}}/2\rceil$ & $\ge 3^{\lceil N_{\mathrm{rec}}/2\rceil+1}$ & $\ge 3^{2\lceil N_{\mathrm{rec}}/2\rceil+1}$ & $3^9$ / $3^{17}$ \\
+Ordinary point sum $\sum_{i=a}^b m_i Q_{i,+}$ (row $22$) & — & $3^N$ (point field) & $3^N$ (abelian) & $3^{17}$ \\
+All $N$ labelled flags $\{E_{\psi_i}/B\}$ & $N$ forms on $\F_3^{N+2}$ & $3^{N+\lfloor(N+2)/2\rfloor}$ & $3^{2N+2}$ & $3^{26}$ / $3^{36}$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact separation of carrier degrees across the four aggregation levels on a block of $N \ge 2$ consecutive admitted flags (under $T$-independence of the $N+2$ state classes).}
+\label{tab:controls}
+\end{table}
+
+\section{Evidence Grade, Declared Inputs, and Open Target}\label{sec:status}
+
+\subsection*{Evidence grade and scoped independent reviews}
+Unlike Papers~15 and~16, the results of this companion are \emph{written deductions} at their declared native and classical inputs, not Lean~4 formalizations. Their finite valuation controls were checked by exact Python scripts (\texttt{src/\allowbreak crossing\_\allowbreak source\_\allowbreak point.\allowbreak py}, \texttt{src/\allowbreak joined\_\allowbreak flag\_\allowbreak chain.\allowbreak py}, and the sibling-worktree mask-rank script \texttt{boundary\_\allowbreak sanity.\allowbreak py} cited in \texttt{results/\allowbreak joined-\allowbreak boundary-\allowbreak transport.\allowbreak md}~\S7.2), and the deductions carry the following exact scoped review provenance in the companion research repository (commit \texttt{c50b14b}):
+\begin{itemize}
+  \item \emph{Two-displacement lower bound and support boundary} (Theorem~\ref{thm:two-disp}): \texttt{results/\allowbreak weighted-\allowbreak inertia-\allowbreak displacement.\allowbreak md} \S\S1--4 (SHA-256 \texttt{bb12cc8d.\allowbreak .\allowbreak .\allowbreak }, two scoped independent PASS verdicts covering \S\S1--3 and \S4).
+  \item \emph{Global comparison-point transfer} (Proposition~\ref{prop:budget}(3)): \texttt{results/\allowbreak weighted-\allowbreak fibre-\allowbreak discriminant.\allowbreak md} \S4 (reviewed at \texttt{ab8b42f4.\allowbreak .\allowbreak .\allowbreak }). \emph{Logarithmic savings budget} (Proposition~\ref{prop:budget}(1)--(2)): elementary summation deduction from~\eqref{eq:two-disp} in \texttt{results/\allowbreak weighted-\allowbreak inertia-\allowbreak displacement.\allowbreak md} \S5 (outside the two earlier \S\S1--4 receipts; verified inline and in the manuscript fidelity review).
+  \item \emph{Chain identities} (Theorem~\ref{thm:chain}): \texttt{results/\allowbreak joined-\allowbreak flag-\allowbreak chain.\allowbreak md} Theorem~A (scoped written review recorded in \texttt{sources/\allowbreak README.\allowbreak md}).
+  \item \emph{General symplectic bounds, labelled-family degree $3^{N+\lfloor(N+2)/2\rfloor}$, ordinary-point contrast, and record-mask floor} (Proposition~\ref{prop:symplectic-min}, Theorem~\ref{thm:labelled}): \texttt{results/\allowbreak joined-\allowbreak boundary-\allowbreak transport.\allowbreak md} \S\S1--7.5 (Sol reviews at \texttt{237e5624.\allowbreak .\allowbreak .\allowbreak } and \texttt{9e65d17c.\allowbreak .\allowbreak .\allowbreak }).
+  \item \emph{Native boundary carrier inside $Y_I$, strict and cube-neutral} (Theorem~\ref{thm:native-boundary}): \texttt{results/\allowbreak joined-\allowbreak flag-\allowbreak chain.\allowbreak md} \S9 (fresh Astra review at \texttt{7df616f1.\allowbreak .\allowbreak .\allowbreak }) and \S10 (fresh Sol/xhigh review at \texttt{c22b3ab7.\allowbreak .\allowbreak .\allowbreak }).
+\end{itemize}
+
+\subsection*{Declared native and classical inputs}
+Every theorem above is conditional only on the declared native structure of~\cite{Leen2026Paper06,Leen2026Paper08}—the single-mark paid Tate lattice $D = (c-1)V$ (\cite[Proposition~2.2]{Leen2026Paper06}), the finite-$F$ class-$2$ exponent-$3$ native marked representation $\rho : G_F \twoheadrightarrow \Gamma$ with $\rho(G_B) \subseteq Z$ and global $F$-abelian valuation-normalization input (\cite[Theorem~1.3(1)]{Leen2026Paper08}), the native degree-$243$ full pair-division covers and their $\Q$-rational centres, the good N\'eron models outside $\Sigma_0$, and the fixed-gap inner-ratio and charge-plane incidence capacities—together with standard classical theorems in algebraic number theory and arithmetic geometry (Nakayama's lemma, discriminant--different formula~\cite{Neukirch1999}, Kummer theory, and purity of the branch locus, SGA~1 Exp.~X Theorem~3.1~\cite{SGA1} / Stacks Project Tag~\texttt{0BMB}~\cite{Stacks0BMB}).
+
+\subsection*{Exact open target}
+Part~I proves that a single ordinary division of the literal weighted prefix $X_J$ at its natural depth $2t_J$ charges every active good prime (at least $52/81$, approaching $2/3$ with a logarithmic savings budget), while Part~II shows that the degree-$27$ native telescoping compression applies only to the constant first-division scalar sum $\Psi$, not to the labelled family (degree $3^{N+\lfloor(N+2)/2\rfloor}$), the ordinary point sum (degree $3^N$), or the actual-record mask (degree $\ge 3^{\lceil N_{\mathrm{rec}}/2\rceil + 1}$). The exact open problem is to establish an opposing \emph{restrictive upper bound} on the same fixed escaping source—either:
+\begin{enumerate}
+  \item a cofinal outside-panel discriminant upper bound below $\frac{2}{3\log 3}\log J(\log\log J - O_{F,\Sigma}(1))$ (or a fixed fractional saving $e_J \ge \varepsilon > 0$ on horizons $J$ of divergent harmonic sum) for a finite carrier of the original weighted fibre $K_{2t_J} = B(R_{2t_J})$ (or of a global comparison point $X_J - P \in [3^{2t_J}]\cP(BL)$); or
+  \item an affordable source-defined faithful carrier bounding the degree or good-prime discriminant of the full labelled family (or a rich family of binary probes) below the lower bounds of Theorem~\ref{thm:labelled} and Paper~08~\cite{Leen2026Paper08}.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{Leen2026Paper06}
+D.~Leen,
+\emph{Overlapping Kummer data and independent division towers at Collatz first crossings},
+Preprint, \url{https://github.com/dleen/math/blob/main/preprints/06-overlapping-kummer-towers/paper.pdf}, 2026.
+
+\bibitem{Leen2026Paper08}
+D.~Leen,
+\emph{Exact ramification capacity and Heisenberg carrier bills for class-two division flags},
+Preprint, \url{https://github.com/dleen/math/blob/main/preprints/08-heisenberg-carrier-capacity/paper.pdf}, 2026.
+
+\bibitem{Neukirch1999}
+J.~Neukirch,
+\emph{Algebraic Number Theory},
+Grundlehren der mathematischen Wissenschaften, vol.~322, Springer, 1999.
+
+\bibitem{SGA1}
+A.~Grothendieck,
+\emph{Rev\^etements \'etales et groupe fondamental (SGA~1)},
+Lecture Notes in Mathematics, vol.~224, Springer, 1971.
+
+\bibitem{Stacks0BMB}
+The Stacks Project Authors,
+\emph{Stacks Project, Lemma 58.21.4 (Purity of the branch locus), Tag 0BMB},
+\url{https://stacks.math.columbia.edu/tag/0BMB}.
+\end{thebibliography}
+
+\end{document}

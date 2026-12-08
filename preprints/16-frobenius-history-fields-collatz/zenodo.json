@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "title": "Frobenius History Fields and an Exact Criterion for Reaching 1",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-07",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "To every positive integer n we attach its Frobenius history series W_n(z) = sum_{j >= 0 : T^j(n) odd} z^{2^j T^j(n)} in F_2((z)) and embedded history field K_n = F_2(z, W_n) over K = F_2(z), together with the fixed Artin-Schreier element A(z) = sum_{j >= 0} z^{2^j} satisfying A^2 + A = z. We prove unconditionally (formally verified in Lean 4 at research commit c50b14b, discharging all classification hypotheses of earlier detector modules): (1) W_n is algebraic over K iff the shortcut orbit of n is eventually periodic, with exact minimal polynomial Y^{2^p} + Y + B_{n,t,p}(z) and degree [K_n : K] = 2^p for least eventual period p; (2) A in K_n iff K_n cap K_1 != K iff n reaches 1 under the ordinary unaccelerated Collatz map. We establish a sharp finite decision test for any supplied nonzero polynomial relation P(z, W_n) = 0 (at most floor(log_2(2 deg_z P)) shortcut steps for n > 1), prove 2^t <= h_min < 2^{t+1} for the first shortcut hit clock t, and establish three global structural theorems: field intersection K_n cap K_m != K iff Meet(n, m), the prime edge-ideal presentation of the abstract quotient algebra A_graph = K[X_n : n >= 1]/I_edge embedding into F_2((z)), and the involutive component-flip classification of End_K(A_graph) = Aut_K(A_graph) giving the exact two-automorphism criterion for the Collatz conjecture.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Collatz conjecture",
+      "Artin-Schreier extensions",
+      "Frobenius series",
+      "characteristic two",
+      "Laurent series",
+      "algebraic independence",
+      "Lean 4"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/tree/main/preprints/16-frobenius-history-fields-collatz",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      }
+    ]
+  }
+}
