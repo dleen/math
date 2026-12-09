@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "title": "Two-Level Weight Connectivity, Linear Lowering Crossings in Relative Langlands Duality, and Orbit-Dimension Stability for Vogan Varieties",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-08",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "A two-level connectivity theorem for weight graphs in characteristic zero identifies every positive-to-negative simple lowering in the untwisted Ben-Zvi–Sakellaridis–Venkatesh §4.3 color module. On the actual integral lattice the proof gives integral monoid membership and linear root-space surjectivity for all proper dual subgroups in scope, with arbitrary interior weight multiplicities. It proves symplecticity, maximality of dominant color translates, and color multiplicity one, and credits the antecedents of Fu and Sakellaridis–Wang. A companion section computes Vogan-orbit dimension as an adjoint rank and proves Working Hypothesis 13.4(a2) of Cunningham–Hazeltine–Liu–Lo–Ray–Xu–Schürmann for connected reductive groups and the disconnected orthogonal groups in their framework. Exact rational checks verify strict Pyasetskii transfer inequalities for split dual groups SO₆ and SO₅.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "relative Langlands duality",
+      "spherical varieties",
+      "weight multiplicities",
+      "root operators",
+      "Vogan varieties",
+      "ABV-packets",
+      "Pyasetskii duality"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/tree/main/preprints/29-two-level-weight-structure-bzsv",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      }
+    ]
+  }
+}

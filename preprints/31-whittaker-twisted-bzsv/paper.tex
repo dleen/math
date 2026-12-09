@@ -1,0 +1,966 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,hyperref}
+\emergencystretch=2.5em
+\hypersetup{hidelinks,pdfauthor={David Leen},
+  pdftitle={Abstract Two-Level Weight Cuts and the Whittaker-Twisted Ben-Zvi--Sakellaridis--Venkatesh Conjecture}}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\title[Two-level weight cuts and Whittaker-twisted coefficients]{Abstract Two-Level Weight Cuts and the Whittaker-Twisted Ben-Zvi--Sakellaridis--Venkatesh Conjecture}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+A finite set of weights with a local simple-reflection rule and a strict
+separator determines a cut in the irreducibles it generates. The weights on
+the two adjacent levels of this cut are extremal lines, with no restriction on
+interior multiplicities. For distinguished Whittaker induction a regular
+matrix coefficient on the inducing variety gives the inequality between
+old colors and the added simple coroots. We deduce all three parts of
+Ben-Zvi--Sakellaridis--Venkatesh Conjecture~4.3.16 and symplecticity for the
+Whittaker-twisted coefficient of Definition~4.3.7. For the extension in
+\S4.4, boundary valuations supply additional starting weights for the signed
+integral support, and restriction counts coincident colors with their labels.
+Explicit matrix coefficients and exact character calculations give examples
+with higher even spheres, folded roots, and boundary terms. A separate
+calculation gives the cuts of the six block restrictions of a half-spin
+representation considered by Gan and Wang.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Ben-Zvi, Sakellaridis, and Venkatesh (BZSV) attach a representation $S_X$ to
+a polarized hyperspherical datum and predict its symplectic form, signed
+weight support, and simple-root crossing maps
+\cite[Def.~4.3.7 and Conj.~4.3.16]{BZSV}. We use the numbering of version~1
+and work over algebraically closed fields of characteristic zero. The word
+\emph{twisted} refers to the additive torsor on the input. Our statements
+concern the algebraic representation $S_X$.
+
+Sakellaridis and Wang proved the crystal result used in BZSV
+Lemma~4.3.17 for the equal-dual-group case \cite[Thm.~7.1.9]{SW}.
+Preprint~29 proves the untwisted \S4.3 theorem on the integral lattice
+by two-level connectivity \cite[\S\S1--3]{Leen29}.
+
+Fu proves symplecticity and uniqueness up to equivariant isometry for
+the ordinary cotangent coefficient, including the \S4.4 boundary
+extension \cite[Thm.~3.4]{Fu}. On a separating homogeneous central
+torus cover Fu also proves maximality and color multiplicity one.
+The deposit treats minuscule crossings and descending Weyl paths
+\cite[\S\S5, 7]{Fu}. Its appendix discusses predecessor results
+for selected character polarizations. Whittaker charts can occur
+on the output side of the ordinary comparison.
+
+Theorem~\ref{th:abstract} isolates the two-level argument on a root
+datum. For the Whittaker-twisted input, Theorem~\ref{th:twisted} proves
+the \S4.3--\S4.4 statements for the group of BZSV Proposition~4.2.3.
+A regular coefficient $F_\alpha$ gives the needed Cartan inequality
+between each old color and each added coroot.
+Theorem~\ref{th:examples} gives geometric and half-spin calculations.
+
+\section{An abstract weight cut}\label{sec:cut}
+
+Let $K$ be a connected reductive group, $T$ a maximal torus, and
+$L=X^*(T)$. Choose simple roots $a_i\in L$ and simple coroots
+$h_i\in X_*(T)$. Let $Q_+=\sum_i\N a_i$, with $0\in\N$, and
+write $u^+$ for the dominant representative of the Weyl orbit of $u$.
+For a module $V$ and a set $E$ of weights let $V_E=\bigoplus_{b\in E}V_b$.
+Let $C\subset L$ be finite, with subsets $C_i$ and an additive real
+functional $p$ on $L$. Assume the following.
+\begin{enumerate}
+\item $C=\bigcup_i C_i$.
+\item For $b\in C$, the inequality $\pair b{h_i}>0$ is equivalent to
+$b\in C_i$. In that case $\pair b{h_i}=1$ and $a_i-b\in C_i$.
+\item $p(b)>0$ for $b\in C$ and $p(a_i)>0$ for every $i$.
+\end{enumerate}
+We call $C_i$ the mover set for $i$. The strict inequalities defining $p$
+have integral coefficients, so any real solution can be replaced by a
+rational solution and then scaled to an integral one.
+
+\begin{maintheorem}\label{th:abstract}
+Under these hypotheses put $\mathcal D=\{b^+:b\in C\}$.
+Every element of $\mathcal D$ is maximal for the integral dominance order
+$\lambda\geq\nu$ if $\lambda-\nu\in Q_+$. In
+$S=\bigoplus_{\lambda\in\mathcal D}V(\lambda)$ every $b\in C$ occurs on
+one extremal line. The module $S$ has a $K$-invariant nondegenerate
+alternating form. Its weight multiset splits into parts $\mathfrak B^+$
+and $\mathfrak B^-$ of strictly positive and strictly negative $p$,
+respectively, with
+\[
+  \supp\mathfrak B^+\subset C+Q_+,\qquad
+  \supp\mathfrak B^-\subset -(C+Q_+),\qquad
+  \mathfrak B^-=-\mathfrak B^+ .
+\]
+Write $S^+$ for the positive part. With a left action, any nonzero
+$f_i\in\mathfrak k_{-a_i}$ maps $S^+$ into $S^+$ away from $S_{C_i}$
+and induces an isomorphism
+\[
+        f_i:S_{C_i}\xrightarrow{\ \sim\ }S_{-C_i},
+        \qquad S_b\xrightarrow{\ \sim\ }S_{b-a_i}
+        \quad (b\in C_i).
+\]
+Equivalently, with the right weight convention $v\cdot t=b(t)v$, a nonzero
+$e_{+a_i}\in\mathfrak k_{+a_i}$ acts by
+\[
+   v\longmapsto v\cdot e_{+a_i},\qquad
+   S_{C_i}\xrightarrow{\ \sim\ }S_{-C_i},
+   \qquad S_b\xrightarrow{\ \sim\ }S_{b-a_i}\quad (b\in C_i).
+\]
+Here too the image of each other positive weight space is contained in
+$S^+$.
+\end{maintheorem}
+
+\begin{remark}[Action convention]\label{rem:right}
+For $x\in\mathfrak k_a$ and $v$ of right weight $b$, associativity gives
+\[
+ (v\cdot x)\cdot t
+  =(v\cdot t)\cdot\Ad(t^{-1})x
+  =(b-a)(t)(v\cdot x).
+\]
+In particular the right action of $e_{+a_i}$ lowers $b$ to $b-a_i$.
+One can pass between the displayed conventions by the pinned
+anti-automorphism that fixes $T$ and interchanges the positive and negative
+simple root groups. It preserves weight labels. Thus the left negative-root
+formula in BZSV (4.13) and the right positive-root calculation in BZSV
+\S4.7 express the same crossing map. We use left root operators in the
+proof.
+\end{remark}
+
+\begin{lemma}\label{lem:strings}
+In a finite-dimensional module the lowering from $V_u$ to $V_{u-a_i}$
+and raising in reverse both have rank
+$\min(\dim V_u,\dim V_{u-a_i})$. Lowering is injective if
+$\pair u{h_i}\geq 1$, surjective if $\pair u{h_i}\leq 1$, and an
+isomorphism at equality.
+\end{lemma}
+\begin{proof}
+The sum along $u+\Z a_i$ is a module for the simple-root
+$\mathfrak{sl}_2$. Its torus grades are the $\mathfrak{sl}_2$ weights
+on that coset. Put $m=\pair u{h_i}$. If $m\geq 1$, every irreducible
+string through $m$ contains $m-2$. If $m\leq 1$, every string through
+$m-2$ contains $m$. In a string containing both, each root operator
+between the two lines is nonzero. Summing over the strings proves the result.
+\end{proof}
+
+\begin{lemma}\label{lem:levels}
+Set $H(u)=\pair u{\rho_K^\vee}$, where $2\rho_K^\vee$ is the sum of
+positive coroots. In an irreducible, the graph of weights at two nonempty
+levels $t,t-1$ is connected by simple root operators.
+\end{lemma}
+\begin{proof}
+Since $H(a_i)=1$, each simple lowering moves down one level. Fix two
+weights of height $t$ and a nonzero vector in the first weight space.
+The Lie algebra acts irreducibly because $K$ is connected in characteristic
+zero. Hence the enveloping algebra takes this vector to a vector with
+nonzero component in the second space. Expand the operator in words in
+simple root vectors and Cartan elements. Commute the Cartan elements
+to the right, where they act by scalars on the initial vector. Only words
+with equal numbers of raises and lowers can contribute at height $t$.
+
+In each balanced word, order the factors into $e_{i_1}f_{j_1}\cdots
+e_{i_s}f_{j_s}$ by interchanging adjacent factors of opposite kinds and
+preserving the order within each kind. The correction at each swap is
+zero or a single Cartan element replacing the two root vectors. Commuting
+that element to the right leaves balanced terms of strictly shorter
+root-vector length. Induction expresses the original matrix coefficient
+using alternating words, including the empty word. A term with nonzero
+coefficient, read from the right, traverses only the two levels. By
+Lemma~\ref{lem:strings}, the existence of an edge can be tested with either
+operator. Each vertex on the lower level has a raising edge, since the
+common kernel of the simple raises is the highest line and the higher
+level is occupied. This connects every vertex.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:abstract}]
+The case $C=\varnothing$ gives the zero module. Otherwise fix $b\in C$
+and work in $V(b^+)$. For an extremal weight $u$, lowering in direction
+$i$ is possible precisely if $\pair u{h_i}>0$. Positive pairing gives a
+nonzero map by Lemma~\ref{lem:strings}. For a nonpositive pairing,
+$u-a_i$ has larger norm than $u$ for a positive Weyl-invariant inner
+product. Every weight lies in the convex hull of the Weyl orbit of $u$,
+so the larger norm excludes $u-a_i$. The raising criterion is the reverse.
+
+Put $t=H(b)$. A mover at $b$ ensures that level $t-1$ is occupied.
+Every edge down from an extremal color $d$ reaches the extremal weight
+$s_i d=d-a_i=-(a_i-d)$ with $a_i-d\in C_i$. Similarly, from the negative
+of an extremal color $d$, every edge up reaches $a_i-d$ for some mover
+$i$ of $d$. By Lemma~\ref{lem:levels}, the whole level $t$ consists of
+extremal color lines and the whole level $t-1$ of negatives of such lines,
+where the two levels may use different subsets of $C$.
+At heights above $t$ there is always a step down, since the common
+lowering kernel is the lowest line. Below $t-1$ the highest-line argument
+gives a step up. Heights in a constituent differ by integers, so these
+steps reach the indicated levels. They give exactly the asserted integral
+containments. Positivity of $p$ on the seeds and on the simple roots
+identifies the signs on every level.
+
+If a color $d$ occurs anywhere in $V(b^+)$, its mover $i$ gives a
+nonzero lowering to $-(a_i-d)$. The source and target have opposite
+$p$-signs. Their consecutive heights must therefore be $t,t-1$.
+It follows that $d$ is extremal and $d^+=b^+$. Each color can occur only
+in its own constituent, with multiplicity one. The involution
+$d\mapsto a_i-d$ of $C_i$ now proves the asserted isomorphism for a
+fixed $f_i$, and all other lowerings preserve the positive part.
+
+To see the antichain assertion, suppose distinct dominant translates
+satisfy $\lambda>\nu$. Starting at the weight $\mu=\lambda$ of $V(\lambda)$,
+write $\mu=\nu+\delta$, with $\delta=\sum_i n_i a_i\in Q_+$.
+If $\delta\ne 0$, dominance of $\nu$ gives
+$(\mu,\delta)=(\nu,\delta)+\|\delta\|^2>0$. Some $i$ with $n_i>0$
+has $(\mu,a_i)>0$, so lowering gives $\mu-a_i$. Iteration reaches
+$\nu$. Weyl invariance then puts a color with dominant translate $\nu$
+in $V(\lambda)$, contradicting the preceding paragraph.
+
+For any mover of $b$, the weight $-s_i b=a_i-b$ belongs to $C$.
+Thus contragredience permutes the constituents with their central
+characters. Pair distinct dual constituents by alternating evaluation.
+In a self-dual constituent, negation exchanges the signs and reverses
+height. The minimum positive height $t$ is therefore the negative of the
+maximum negative height $t-1$, so $t=1/2$.
+
+For the sign of the invariant form on a self-dual constituent, let $n$
+be the pinned lift of the longest Weyl element. Then
+$n^2=(2\rho_K^\vee)(-1)$. Indeed the lift of a reduced word and of its
+reverse coincide by the braid relations. In their product the squares
+of the simple lifts conjugate to the evaluations at $-1$ of the
+coroots in the inversion sequence, namely all the positive coroots.
+Their product is central, since each simple root pairs to two with
+$2\rho_K^\vee$. For a highest vector $v$ an invariant perfect bilinear
+form $B$ has $B(v,nv)\ne 0$, since the lowest line is its weight dual.
+Invariance gives $B(v,nv)=B(nv,n^2v)$. The symmetry sign is thus the
+eigenvalue $(-1)^{2H(b)}=-1$ of $n^2$, which one may compute on the
+extremal color line because $n^2$ is central. Schur's lemma now gives
+alternation. Self-duality also proves equality of the two weight
+multisets under negation.
+\end{proof}
+
+The mover hypothesis is essential. In $\GL_2$ a singleton consisting of
+the determinant weight and with all $C_i$ empty satisfies the pairing
+and separation conditions. It produces a one-dimensional representation
+with no nondegenerate alternating form.
+
+\section{Whittaker induction and old color orders}\label{sec:geom}
+
+We recall the geometric data to which the cut applies. In the distinguished
+polarization of \cite[\S\S3.5--3.7, 4.1]{BZSV}, a reductive subgroup $H$
+centralizes a triple $(h,e,f)$, the symplectic slice has an $H$-stable
+Lagrangian splitting, and $\mathfrak g(1)=0$ for the grading by $h$.
+Write $W$ for the chosen Lagrangian and $L_0=Z_G(h)$ for the inducing
+Levi. Choose $B\subset G$ and positives using the parabolic opposite
+to the inducing parabolic $P^-=L_0U^-$. We choose the sign of the
+grading so that the radical of $P^-$ has positive degrees. With
+$\psi:U^-\to\Ga$ induced by $f$, the varieties and torsor are
+\[
+ X_L=W\times^H L_0,\qquad
+ X=X_L\times^{P^-}G,\qquad
+ \Psi=W\times^{H\ker\psi}G .
+\]
+The inducing variety is smooth affine spherical with connected
+open Borel stabilizer. Write $X_L^\bullet$ for its open Levi orbit
+and $X^\bullet$ for the induced open $G$-orbit. The canonical input
+of \cite[(4.9)]{BZSV} uses the affine closure of $X_L^\bullet$ in
+inducing the pair. The \S4.3 statement uses that canonical input,
+the eigenvolume of \S4.1, and the freeness and direct-summand
+hypothesis of Definition~4.3.7. The general \S4.4 construction uses
+the separating cover of the homogeneous inducing orbit and the boundary
+divisors of the given $X$.
+
+Use the BZSV torus $A_X$, so that $X^*(A_X)$ is the rational
+$B$-eigencharacter lattice and
+$X^*(\check A_X)=X_*(A_X)$ is its dual. We write $K=\check G_{X,\Psi}$
+for the based group of \cite[Prop.~4.2.3]{BZSV}. Its simple coroots
+$h_i$ are the normalized spherical roots of $X_L$ together with the
+ambient simple roots $\alpha\in\Delta_G\setminus\Delta_{L_0}$.
+The dual simple roots $a_i$ are on the dual lattice just specified. The
+old roots are the restrictions of the associated positive ambient
+coroots used in the Knop--Schalke construction \cite[\S\S6, 9]{KS}.
+In a folded pair either associated coroot gives the restriction.
+For an added simple coroot $\alpha$, the root is the image of
+$\alpha^\vee$. The argument uses this based group also in the
+non-wavefront case, where BZSV leave its comparison to the Weyl group
+of the torsor open.
+
+An ordinary color is a $B$-stable prime divisor of the homogeneous open
+orbit. Its weight $b_D$ is defined by
+\[
+       \pair{b_D}{\chi}=\ord_D(f_\chi),
+       \qquad f_\chi(xb)=\chi(b)f_\chi(x)\quad (b\in B).
+\]
+These signs agree with the functions $c$ and $\det/a$ in BZSV
+Example~4.3.9. An even-sphere label is one of the two colors of a
+type~$T$ localization or the single label of a higher even-sphere
+localization. The latter localizations, after reduction by the parabolic
+radical, have semisimple types
+$\SO_{2n}\backslash\SO_{2n+1}$ ($n\geq 2$) and
+$\SL_3\backslash G_2$ \cite[Def.~4.3.4 and Rem.~4.3.6]{BZSV}.
+The weight of the single higher label at $j$ is $a_j/2$ by BZSV
+(4.11). The mover sets consist of the two color weights for each
+type~$T$ root, the singleton for each higher even sphere, and the empty
+set at every other node. A type~$T$ color can belong to more than
+one mover set. We count all labels in the descended coefficient.
+
+\begin{maintheorem}\label{th:twisted}
+For a distinguished polarized hyperspherical datum $(X,\Psi)$ as above,
+the Whittaker-twisted coefficient has the following properties.
+\begin{enumerate}
+\item Under the hypotheses of BZSV Definition~4.3.7, the even-sphere
+weights with their geometric movers satisfy the hypotheses of
+Theorem~\ref{th:abstract} for $K$ on $X_*(A_X)$. In particular
+$\mathcal D_X^{\max}=\mathcal D_X$, the coefficient $S_X$ is symplectic,
+and all three numbered assertions of Conjecture~4.3.16 hold. Its
+integral support lies in $\pm(C+Q_+)$, one color weight plus a
+nonnegative integral sum of simple roots in each positive weight.
+\item For the \S4.4 coefficient, let $E=\mathcal D^G(X)$ be the set
+of valuations of $G$-stable prime divisors. Let $C$ be the set of
+even-sphere weights with the geometric labels retained for counting.
+The coefficient is symplectic. For a common strict separator its
+positive weights lie in $(C\cup E)+Q_+$ and its negative weights
+lie in the negative of that set. Each color weight has multiplicity
+equal to the number of labels over it. The only positive-to-negative
+simple-root maps are the color crossings. For direction $i$ they give
+an isomorphism from the positive mover spaces to their opposite
+spaces, with rank equal to the number of labels moved by $i$.
+\end{enumerate}
+\end{maintheorem}
+
+\subsection{A regular coefficient for each added coroot}\label{sec:coefficient}
+
+Fix $\alpha\in\Delta_G\setminus\Delta_{L_0}$ and choose
+$0\ne v_{-\alpha}\in\mathfrak g_{-\alpha}\subset
+\mathfrak u^{-,\mathrm{ab}}$. The line is $B_L=B\cap L_0$-stable
+with character $-\alpha$. Adding a positive Levi root to $-\alpha$
+gives mixed signs in the simple-root basis, so the unipotent
+radical of $B_L$ fixes the line. The omitted roots have degree two
+in the distinguished even grading: the nonzero simple weighted
+Dynkin labels of a triple in the dominant grading are $2$.
+In particular the commutator of the radical, which has degrees at
+least four, does not affect this degree-two vector.
+
+The $L_0$-span of the vector detects $d\psi$. To verify this, use the
+nondegenerate invariant form identifying $f$ with the functional on the
+radical. The lowering operator $\operatorname{ad}(f)$ in the defining
+triple is injective on $\mathfrak g(2)$ by the string calculation.
+Choose $y\in\mathfrak g(0)$ with
+\[
+        (f,[v_{-\alpha},y])=([f,v_{-\alpha}],y)\ne0.
+\]
+Such a $y$ exists because the form is nondegenerate on degree zero.
+The bracket lies in the $L_0$-span of $v_{-\alpha}$, so
+$d\psi$ is nonzero on some group translate of the vector.
+
+The map $l\mapsto d\psi(\Ad(l)v_{-\alpha})$ is regular on $L_0$ and
+left $H$-invariant because $H$ fixes $d\psi$. It descends through the
+smooth homogeneous quotient $L_0\to H\backslash L_0$. Pullback by the
+bundle projection gives the nonzero regular function
+\begin{equation}\label{eq:coefficient}
+       F_\alpha([w,l])=d\psi(\Ad(l)v_{-\alpha})\qquad ([w,l]\in X_L).
+\end{equation}
+In particular, on $X_L^\bullet=H_{w_0}\backslash L_0$ for $w_0$
+in the open orbit of the fiber, it is the pullback along
+$H_{w_0}l\mapsto Hl$. This orbit contains the generic points of
+all its Levi colors. Regularity just on the open Borel orbit would not
+give information at those points. The function also pulls back regularly
+to a homogeneous separating cover.
+
+Right point translation satisfies $F_\alpha(xb)=(-\alpha)(b)F_\alpha(x)$
+on the Levi chart. The inducing chart in $X$ over the open cell
+of $P^-\backslash G$ is $X_L\times U^+$, where $U^+$ is the radical
+of the opposite parabolic. Its $B$-eigenfunctions come from $X_L$:
+$U^+$ translates freely and the torus acts on the Levi eigencharacter.
+Thus $\alpha\in X^*(A_X)$. Each old color meets this chart in the
+product of a Levi color with $U^+$, and the order is computed in the
+Levi factor. Sphericity makes rational eigenfunctions of the same
+character proportional. Consequently every old color satisfies
+\begin{equation}\label{eq:main}
+      \boxed{\ \pair{b_D}{\alpha}=-\ord_D(F_\alpha)\leq 0.\ }
+\end{equation}
+
+\subsection{Mover incidences in the enlarged datum}\label{sec:movers}
+
+For an old ambient simple node, the parabolic generated by $B$
+and its negative simple root group acts on the inducing chart.
+Reduction by the free radical gives the Levi localization, preserving
+the old rank-one type and its color incidences. The colors
+outside the chart are inverse images of codimension-one Schubert
+boundaries in $P^-\backslash G$, with irreducible fibers. For an omitted
+node $\alpha$, the negative simple root group lies in $U^-$
+and fixes the fiber on $X$. Its rank-one localization is of type~$U$.
+On $\Psi$ the same group translates the torsor generically by a
+nonzero additive character, since its differential on a point in
+the inducing chart is $F_\alpha$. In the terminology of BZSV
+\S4.3.3 it is type $(U,\psi)$.
+
+For the higher even spheres the relevant supports are those of the
+ordinary spherical roots of the underlying homogeneous variety
+\cite[Rem.~4.3.6]{BZSV}. Ordinary parabolic induction leaves these roots
+in the Levi and keeps their supports \cite[\S11]{KS}. The parabolics
+on those supports localize inside the chart and their radical
+quotients give the old Levi localizations. Thus an added node
+contributes no even-sphere label.
+
+Apply Luna's axioms (A1)--(A3) in the inducing spherical system
+\cite[\S2]{PVS}. On the spherically closed representative of an old
+spherical-root ray, a positive pairing with a type~$T$ color is
+necessarily one, and the representative is then an ambient simple root.
+The two type~$T$ colors on that ray exhaust its positive pairings with
+type~$T$ colors. Passing from the spherically closed representative to
+the BZSV root preserves signs, and on a type~$T$ ray the BZSV root is the
+ambient simple root itself. BZSV (4.10) gives the sum $a_i$ of the two
+weights. The new directions satisfy \eqref{eq:main}.
+For a higher even sphere at $j$ the weight $a_j/2$ pairs to one with
+$h_j$ and is its own partner. Its pairing with every other $h_i$ is
+nonpositive by the off-diagonal Cartan inequalities in the enlarged
+based datum. This applies also to the $\SL_3\backslash G_2$ case.
+These are the first two hypotheses of Theorem~\ref{th:abstract}.
+
+\subsection{The eigenvolume separator}\label{sec:separator}
+
+Let $L(X)$ be the standard Levi of the parabolic preserving the open
+Borel orbit. This Levi is used for the modular character. The
+induction Levi is $L_0$. With $2\rho_G$ and $2\rho_{L(X)}$ the respective
+sums of positive roots, the eigenvolume equation \cite[(4.6)]{BZSV} gives
+\[
+      p_X=\eta+2\rho_G-2\rho_{L(X)}\in X^*(A_X),
+\]
+where $\eta$ is a character of $G$ and vanishes on ambient coroots.
+The modular difference pairs to zero with the simple coroots of $L(X)$.
+On every other simple coroot its value is at least two, since that
+coroot pairs nonpositively with each positive root of $L(X)$.
+Each dual simple root has a positive ambient coroot lift as above.
+The simple coroots of $L(X)$ vanish on $X^*(A_X)$, so a lift
+supported entirely there would restrict to zero. It follows that
+$p_X(a_i)>0$ for every $i$.
+
+For the type~$T$ colors the calculation in BZSV \S4.6, equation (4.18),
+gives $p_X(b_D)=1$. For a higher even sphere, $p_X(a_j/2)>0$ already
+follows from the preceding paragraph. The localized modular values are
+$2n-1$ in the orthogonal sphere and $5$ in the exceptional sphere.
+Indeed, in $B_n$ the spherical root is the short root $e_1$ in
+orthogonal coordinates, and its half-coroot is $e_1$. The first
+coordinate of $2\rho$ is $2n-1$. In $G_2$, with short and long simple
+roots $s,\ell$, the spherical root is $2s+\ell$, with coroot
+$2s^\vee+3\ell^\vee$. Its coroot height is five. The Levi terms in
+the localized modular calculation pair to zero in each case
+\cite[\S4.6]{BZSV}. This establishes the strict separator, and
+Theorem~\ref{th:abstract} proves Part~(1) of Theorem~\ref{th:twisted}.
+Its signed support in particular implies membership in the monoids of
+BZSV Conjecture~4.3.16. Remark~\ref{rem:right} gives both forms of the
+crossing statement.
+
+\section{The separating cover and boundary terms}\label{sec:boundary}
+
+Apply BZSV Lemma~4.4.1 to $X_L^\bullet$, then induce as in \S4.4.6
+and pull back the additive torsor. Write $Y_L\to X_L^\bullet$ for the
+homogeneous cover under a central extension $L_0'\to L_0$ with kernel
+a torus $Z$, and $Y$ for the induced cover. Use the two dual groups
+$K_Y$ and $K$ and the restriction
+\[
+     r:X^*(\check A_Y)\longrightarrow X^*(\check A_X).
+\]
+The inclusion $K\subset K_Y$ has torus quotient
+\cite[Lem.~4.4.1 and \S4.4.6]{BZSV}. The derived root operators agree,
+and $r(a_i^Y)=a_i$. The new roots come from the same ambient simple
+directions. For the old roots this restriction follows from the
+associated-coroot description.
+
+\subsection{Descent of the even-sphere labels}
+
+For an ordinary color, the torus torsor over the homogeneous open orbit
+is smooth with geometrically integral fibers. The inverse image of the
+prime is a single reduced prime, and a local parameter pulls back with
+order one. Conversely the covering Borel contains $Z$, so its stable
+primes descend. This identifies the orders on the downstairs
+eigenfunctions. Rank-one localization under the corresponding simple
+parabolics preserves the mover of each type~$T$ label, as can also be
+seen from the quotient description below.
+
+For a higher even sphere, work in the inducing Levi, which contains the
+support of the localization by \S\ref{sec:movers}. Let $P_I$ be the
+standard Levi-side parabolic on the support $I$, with unipotent radical
+$U_I$, and let $P_I'$ be its preimage in $L_0'$, with radical $U_I'$.
+The projection identifies $U_I'$ with $U_I$ and
+$(P_I'/U_I')/Z$ with $P_I/U_I$ as acting groups, with the same adjoint root groups. Choose $x\in X_L^\circ$ and a lift
+$y\in Y_L^\circ$. Let $J_I$ and $J_I'$ be the images of their stabilizers
+in $P_I/U_I$ and $P_I'/U_I'$, respectively. The localized spaces
+after quotienting by the unipotent radicals are the homogeneous spaces
+\[
+ (X_L^\circ P_I)/U_I=J_I\backslash(P_I/U_I),\qquad
+ (Y_L^\circ P_I')/U_I'=J_I'\backslash(P_I'/U_I').
+\]
+Every element of the downstairs stabilizer lifts to the upstairs
+stabilizer after adjusting by $Z$, which acts transitively on the
+fibers. Thus the image of $J_I'Z$ is $J_I$ and
+\[
+    \bigl(J_I'\backslash(P_I'/U_I')\bigr)/Z
+          \simeq J_I\backslash(P_I/U_I).
+\]
+In particular, after absorbing the central covering torus, the
+semisimple localization is the same sphere on either side. This
+identifies the upstairs and downstairs higher labels with the same
+root index $j$. Formula (4.11) gives $b_j^Y=a_j^Y/2$ upstairs, so
+\[
+                 r(b_j^Y)=a_j/2=b_j .
+\]
+This transport uses the localized based roots. The formal differences
+of higher-codimension orbits used for rational structures in BZSV
+\S4.8 play no role in the prime-divisor calculation.
+
+\subsection{A common separator}
+
+The stable divisors of $X$ are induced from the $L_0$-stable divisors
+of $X_L$. Their orders are antidominant on old spherical roots by
+invariant valuation theory. They vanish on the added simple coroots
+by BZSV Lemma~4.4.7. This vanishing can also be seen in
+\eqref{eq:coefficient}: an $L_0$-stable prime projects onto the
+homogeneous base $H\backslash L_0$, so its generic point lies above
+the nonvanishing locus of $F_\alpha$. Thus $\lambda\in E$ is an
+integral antidominant weight and can be used as a lowest weight.
+When an eigenvolume is available on $X$, BZSV \S4.6 gives
+$p_X(\lambda)=1$ at each stable prime, by cancellation of the simple
+pole of the toric logarithmic top form.
+
+We give a common separator even when the eigenvolume is supplied
+only upstairs. The underlying polarized $X$ is quasi-affine
+\cite[\S3.7]{BZSV}. A prime divisor in a quasi-affine variety has a
+nonzero global regular function vanishing on it, by taking a
+nonzero equation of its closure in an affine embedding. For an
+ordinary color one takes its closure in $X$. In either case the
+vanishing ideal is $B$-stable. Local finiteness of the $B$-action
+and triangularization give a regular $B$-eigenfunction in that
+ideal. Its weight is dominant for $G$, with nonnegative order on
+every prime. This supplies a strictly positive witness for each
+type~$T$ color and each boundary valuation.
+
+The regular $B$-eigencharacters span the rational eigencharacter
+space. Indeed, for a rational eigenfunction $f$, the regular denominator
+ideal $\{g\in k[X]:gf\in k[X]\}$ is nonzero by quasi-affineness and
+is $B$-stable. An eigenline in it gives $f$ as the quotient of two
+regular eigenfunctions. Every $a_i$ is the restriction of a positive
+ambient coroot and is nonzero on the eigencharacter space. Dominance
+implies that all regular eigencharacters are nonnegative on $a_i$,
+so at least one is strictly positive. Summing finitely many witnesses
+gives $p$ strictly positive on all $a_i$, the type~$T$ orders,
+and $E$. For each higher even sphere
+\[
+        p(b_j)=p(a_j)/2>0,\qquad
+        (p\circ r)(b_j^Y)=p(a_j)/2>0.
+\]
+Thus $p\circ r$ is a valid separator on the cover, including the
+higher labels, without assigning vanishing ideals to formal
+higher-codimension orbit differences.
+
+\subsection{Restriction, support, and multiplicity}
+
+In the notation of BZSV (4.15), with the boundary modules formed
+for the downstairs group, the definition is
+\begin{equation}\label{eq:boundary}
+   S_X=\Res^{K_Y}_{K} S_Y\ \oplus\
+           \bigoplus_{\lambda\in E}(V_\lambda\oplus V_\lambda^*),
+\end{equation}
+where $V_\lambda$ denotes the irreducible of \emph{lowest} weight
+$\lambda$. Theorem~\ref{th:abstract} on $Y$ applies with $p\circ r$.
+It gives the color support after restriction, since $r$ sends
+upstairs simple roots to downstairs simple roots. By lowest-weight
+generation the boundary weights of $V_\lambda$ lie in
+$\lambda+Q_+$ and are all positive. Its dual is wholly negative.
+The invariant form on $S_Y$ restricts to an invariant form for $K$,
+and each boundary pair has the alternating evaluation form. The two
+halves of a boundary pair are $K$-invariant, so it contributes no crossing.
+
+For the multiplicity calculation, let $b$ be a downstairs color
+and choose a mover $i$ of one of its labels. Then $\pair b{h_i}=1$
+and $b-a_i$ is the negative of a color. Any occurrence of $b$
+lowers isomorphically to this negative weight by
+Lemma~\ref{lem:strings}. It cannot come from a boundary pair.
+Every upstairs weight restricting to $b$ also pairs to one with the
+corresponding upstairs coroot, and its lowered target has negative
+$(p\circ r)$-value. Thus it lies on an upstairs color line by
+Theorem~\ref{th:abstract}. Conversely every upstairs label above
+$b$ supplies such a line. The Cartan pairings agree under restriction,
+so all labels over the same weight have the same mover sets. For a
+fixed $i$ the upper crossing is an isomorphism on the direct sum of
+lines with that mover. Restriction groups together coincident weights
+and keeps all those lines. This proves the rank and multiplicity in
+Part~(2) of Theorem~\ref{th:twisted}, in either action convention.
+
+The identification of constituent labels on the separating cover can
+also be read off from the bipartite graph of signed labels. For each
+mover $i$, join the positive label of weight $b$ to the negative label
+of weight $-(a_i^Y-b)$. Every edge is a simple reflection of an
+extremal weight in a single summand. Conversely, the two occupied
+cut levels of a summand are connected by Lemma~\ref{lem:levels}.
+Hence its positive labels are exactly the positive vertices of one
+component. The graph depends only on the paired geometric labels,
+which the localizations preserve. The restriction of a highest weight
+is the dominant translate of the restricted color because restriction
+intertwines the simple reflections. An upstairs irreducible restricts
+irreducibly since the derived Lie algebra is unchanged and the
+center acts by a scalar on it. Thus the same graph counts summands
+on a common refinement of separating covers, including summands
+that acquire coincident highest weights downstairs.
+
+\section{Explicit geometric and character calculations}\label{sec:examples}
+
+\begin{maintheorem}\label{th:examples}
+For the polarized data of Table~\ref{tab:geom}, the coefficients and
+simple crossing ranks are as displayed. In the six block restrictions
+of either half-spin representation of $\Spin_{12}$ the specified
+half-height cut has the sizes and simple crossing ranks of
+Table~\ref{tab:spin}.
+\end{maintheorem}
+
+\begin{table}[!ht]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Ambient group and datum & Coefficient & Crossing ranks\\
+\midrule
+$\GL_4,\ (3,1)$ & $\mathrm{std}\oplus\mathrm{std}^*$ for $\SL_4$ & $0,2,0$\\
+$\GL_4,\ (3,1)$ with a dilation line & preceding coefficient and a torus pair & $0,2,0$\\
+$\GL_6,\ (3,3)$ & $\bigwedge^3\mathrm{std}$ for $\SL_6$ & $2,0,2,0,2$\\
+$\SO_7,\ (3,1^4)$ & $\mathrm{std}$ for $\Sp_4$ & $0,1$\\
+$\Sp_6,\ (3,3)$ & $0$ (dual type $G_2$) & $0,0$\\
+$\SO_8,\ (4,4)$, one very-even choice & $0$ (dual type $B_3$) & $0,0,0$\\
+principal $G_2$ & $0$ & $0,0$\\
+principal $G_2$ times $\SL_3\backslash G_2$ &
+ $\mathrm{std}$ on the sphere's $\SL_2$ & $0,0,1$\\
+\bottomrule
+\end{tabular}
+\caption{Geometric examples. Nodes are ordered as in the calculations below.}
+\label{tab:geom}
+\end{table}
+
+\subsection{Two type-\texorpdfstring{$A$}{A} models}
+
+In the homogeneous models below take the symplectic slice to be zero.
+The flag calculations check sphericity and connectedness of the generic
+Borel stabilizer. Together with the indicated even triples these give
+the distinguished hyperspherical inputs of BZSV \S\S3.5--3.7.
+Normalize invariant trace pairings as convenient, since a nonzero
+scalar on $F_\alpha$ leaves every order unchanged.
+
+For $(3,1)$ in $\GL_4$ take $h=\operatorname{diag}(-2,0,0,2)$,
+$L_0=\GL_1\times\GL_2\times\GL_1$, and
+$H=\{\operatorname{diag}(t,t,s,t)\}$. The functional on the lower
+radical is $\operatorname{tr}((E_{12}+E_{24})Z)$ on a Lie algebra
+element $Z$. With $l=(a,M,d)$, evaluation on $E_{21}$ and $E_{43}$
+gives
+\[
+              M_{11}/a,\qquad -dM_{21}/\det M .
+\]
+On the middle first-column flag the open condition is
+$M_{11}M_{21}\ne0$. A diagonal matrix preserving that generic line
+is scalar. The generic Borel stabilizer is therefore the scalar
+torus, giving the sum-zero eigencharacter lattice in $\Z^4$.
+The two functions above, together with the unit $d/a$, have weights
+$e_2-e_1,e_4-e_3,e_4-e_1$, an integral basis of that lattice.
+The two matrix entries cut distinct reduced colors; the old minimal
+parabolic moves both, with rank-one type~$T$. Their orders are
+$e_2,-e_3$ in the dual lattice $\Z^4/\Z\mathbf 1$. In the standard
+ambient node order their pairings are $(-1,1,0)$ and $(0,1,-1)$.
+Both old orders freely span a direct summand. The old root and the
+two added roots give type $A_3$ on the $\SL_4$ weight lattice. The
+two dominant translates are the highest weights of the standard and
+its dual. The separator $(3,1,-1,-3)$ is positive on the two colors
+and on all simple roots. The middle node has two crossings.
+
+Taking the product with $\mathbb A^1$ under an independent dilation
+torus adds the valuation of the origin in the new coordinate. Its
+cotangent pair has weights $+1,-1$ there. Every original color and
+root has zero in that coordinate, so the new positive weight cannot
+belong to the original color-and-root monoid. The old crossings are
+unchanged. The central collapse from
+$\Gm\backslash\GL_2$ to a torus quotient of $\mathrm{PGL}_2$ in BZSV
+Example~4.3.9 gives another control. The standard and its dual
+restrict to two copies of the standard of $\SL_2$. The common
+positive color weight has multiplicity two and its lowering has rank two.
+
+For $(3,3)$ in $\GL_6$ use three successive two-planes with identity
+links, $L_0=\GL_2^3$ and $H=\operatorname{diag}\GL_2$. Distinct
+first-column flag lines form the open configuration: a projective
+linear transformation can carry any ordered triple of distinct
+lines to any other, and its stabilizer on such a triple is trivial.
+The generic stabilizer in $H$ is the scalar torus, so the eigenlattice
+is again the sum-zero character lattice. Each collision of two flags
+is a reduced divisor, with equation $[ij]$, the determinant of their
+first columns. The minimal parabolic at flag $i$ varies that flag
+on a projective line and encounters the two other flags at the
+two exceptional points. This gives type~$T$. Write
+$r_i=e_{2i-1}-e_{2i}$ for the three old dual simple roots. The
+three type~$T$ pair-sum equations give
+\[
+                    2b_{ij}=r_i+r_j-r_k
+          \qquad(\{i,j,k\}=\{1,2,3\}).
+\]
+The half-integral coordinates represent integral weights in the
+sum-zero section of $\Z^6/\Z\mathbf1$. The semi-invariants
+$[ij]/\det M_i$, where $M_i$ is the $i$-th matrix block, are
+regular and have order one on their own collision and zero on
+the others. Thus the color weights freely generate a direct
+summand. For adjacent blocks $A,B$ the new coefficient is
+\[
+              (A^{-1}B)_{21}=[AB]/\det A.
+\]
+Its order is one at the corresponding collision and zero at the
+other two. All $b_{ij}$ have three entries $+1/2$ and three entries
+$-1/2$, giving the single dominant translate $\omega_3$ for $\SL_6$.
+The exterior-cube weights are the centered indicator vectors of
+the three-element subsets. Each has multiplicity one. Wedge product
+into the determinant is alternating and perfect in degree three.
+There are two crossings at each odd node in the standard order
+and none at the even nodes, by the incidences. A partition $(3,2)$
+in $\GL_5$ has defining grades $-2,-1,0,1,2$. There are four
+degree-one matrix units, which excludes it from the
+distinguished even construction here.
+
+\subsection{A higher orthogonal sphere}
+
+For $\SO_7$ take $L_0=\Gm\times\SO_5$ and $H=\SO_4$, fixing
+a norm-one vector $w_0$ in the middle block. The outer isotropic
+lines and $w_0$ form the three-string. The Levi quotient is a
+torus times the norm-one quadric. For a highest isotropic vector
+$v_+$ the omitted root coefficient at $(a,M)$ is
+\[
+        a^{-1}(w_0,Mv_+)=a^{-1}(M^{-1}w_0,v_+).
+\]
+This follows by evaluating on the root map from the outer line to
+$v_+$ and its orthogonal mate. In coordinates $xv+yu+z^2=1$ on
+the quadric, the coordinate $v$ cuts a reduced prime: at $v=0$
+the remaining equation is the smooth irreducible surface
+$yu+z^2=1$ times the free $x$-line. On $v\ne0$ the radical of the
+isotropic-line parabolic translates the three transverse coordinates.
+The line torus scales $v$ primitively and the residual Borel of
+$\SO_3$ is connected. This gives a connected generic Borel
+stabilizer and an eigenlattice with basis the external torus
+character and the character of $v$.
+
+In these coordinates the dual simples are $e_1-e_2,2e_2$,
+the first added and the second old, as in BZSV
+Example~4.3.13. The sole even-sphere weight $e_2$ is primitive
+and has pairings $(-1,1)$. The separator $(5,3)$ is positive on
+both roots and the weight. The dominant translate is $e_1$ and
+its $\Sp_4$ representation has the four weights $\pm e_1,\pm e_2$.
+Only the old root crosses, from $e_2$ to $-e_2$. This gives a
+higher even-sphere crossing in a proper dual subgroup.
+
+\subsection{Folded and principal controls}
+
+For $\Sp_6,(3,3)$ use a chain of two-planes with symplectic middle
+plane. The inducing Levi is $\GL_2\times\Sp_2$ and $H$ the diagonal
+$\SL_2$. Gan and Wang treat the adjoint symplectic model and its
+exceptional theta correspondence in
+\cite[\S9.2.2, Theorem$^\prime$~9.5]{GW}.
+For $\SO_8,(4,4)$ use grades $(-3,-3,-1,-1)$ on the chosen isotropic
+half. The Levi is $\GL_2^2$ and $H$ is the diagonal $\SL_2$.
+The alternating form on the four-string tensored with the alternating
+form on the multiplicity plane gives the symmetric form. This
+specifies the very-even choice used in the table.
+
+For each of these two models the open configuration is a pair
+of distinct flags with torus stabilizer in the diagonal $\SL_2$.
+The single collision is moved by both old simple nodes. Modulo
+central directions the homogeneous space is of diagonal group
+type, with one ordinary spherical root equal to the sum of those
+two nodes. Both rank-one flag localizations have a single
+exceptional point and there are no even-sphere labels. In the
+usual ambient coordinates the old nodes are $1,3$. Node $2$ is
+added and its coefficient is the minor $(A^{-1}B)_{21}$ above.
+Its nonzero order concerns the ordinary collision. In the
+orthogonal case the added node $4$ acts on the exterior-square
+dual of the last plane, with coefficient $(\det B)^{-1}$, a unit.
+
+Using ambient simples $\alpha_i$, choose $\alpha_1^\vee$ for
+the old dual root lift and $\alpha_i^\vee$ for the added ones.
+Pair them with $\alpha_1+\alpha_3$ and the added coroots
+$\alpha_i$. With root rows and coroot columns the matrices are
+\[
+ \begin{pmatrix}2&-1\\-3&2\end{pmatrix},
+ \qquad
+ \begin{pmatrix}2&-1&0\\-2&2&-1\\0&-1&2\end{pmatrix},
+\]
+respectively, with the old node first. These give dual types $G_2$
+and $B_3$. The color coefficient is zero in each case.
+
+For principal $G_2$ the Levi is a torus and $H=1$. Normalize the
+character to have differential one on both negative simple
+generators. Then $F_\alpha(t)=t^{-\alpha}$ is a unit and there
+are no colors. In the product with $\SL_3\backslash G_2$ these
+functions pull back from the principal factor. The other factor
+is the exceptional even sphere in the seven-dimensional
+norm-one quadric model. Its rank-one eigenlattice is generated
+by the primitive short fundamental weight: that weight occurs
+in the linear coordinates and spans the rational eigencharacter
+ray. The open stabilizer in the Borel projects to the kernel of
+this primitive character in the torus and has a connected
+unipotent kernel. Hence it is connected. The single sphere weight
+$a/2$ is primitive, has separator value five, and gives the
+standard of $\SL_2$. The only crossing is its one-dimensional
+lowering. The order of the nodes is the two principal nodes
+followed by the sphere node.
+
+\subsection{The six half-spin restrictions}\label{sec:spin}
+
+Gan and Wang \cite[\S9.4.1]{GW} consider the half-spin representation
+on the image of the block map
+$\Spin(12-j)\times\Spin(j)\to\Spin_{12}$ for $0\leq j\leq 5$.
+We use the character pulled back along this map. In six
+orthogonal planes the weights are the sign vectors
+$\tfrac12(s_1,\ldots,s_6)$, with $s_q=\pm1$ and fixed parity of
+the number of minus signs. Each has multiplicity one. For an
+even split retain the six coordinates in block order. For an
+odd split discard the last coordinate, from the plane joining
+the two remaining lines. Each sign vector on the retained
+coordinates has a unique extension of the chosen parity.
+This gives the tensor of odd spin modules in the odd split.
+In the even split it gives the half-spin tensor summands whose
+block parities add to the chosen parity. For the block of
+dimension two the two characters are the two central sign lines.
+
+In each block order the simple roots by successive coordinate
+differences followed by the terminal root, when present.
+For $B_k$ the terminal root is $e_k$ and for $D_k$ it is
+$e_{k-1}+e_k$. Use the functional $\rho^\vee$ of the block root
+system, augmented for $j=2$ by $+1$ on the orthogonal coordinate
+of $\Spin(2)$. Its coefficient list $c=(c_q)$ in a $B_k$ block
+is $(k,k-1,\ldots,1)$, and in a $D_k$ block it is
+$(k-1,\ldots,1,0)$. All simple roots evaluate to one.
+The sum of the coefficients for $j=0,\ldots,5$ is
+$15,15,11,11,7,9$, respectively. Therefore all weight values
+are half-integers in $1/2+\Z$. The crossing source has value
+$1/2$ and the target has value $-1/2$.
+
+Take as model colors the weights of value $1/2$. A mover in
+direction $i$ is exactly the condition $\pair b{h_i}=1$: the
+sign weights have simple coroot pairings in $\{-1,0,1\}$ and
+the simple lowering acts exactly in the asserted case. Every
+constituent has a lowest weight of negative value because the
+semisimple part of the functional is $\rho^\vee$. For $j=2$
+the semisimple lowest value is $-5$ in either half-spin of
+$\Spin(10)$, and the shift has magnitude $1/2$. Thus each
+model color has a mover. The partner $a_i-b=-s_i b$ is again
+a sign weight of value $1/2$. Negation preserves the original
+parity since there are six coordinates. Theorem~\ref{th:abstract}
+also applies to these cuts. The alternating form is the
+restriction of that of the $D_6$ half-spin module, whose
+self-dual highest weight has odd pairing with $2\rho^\vee$.
+
+For the finite counts, let $h_{iq}$ be the coordinates of the
+$i$-th simple coroot in the same orthogonal basis. For each
+parity count sign tuples satisfying
+\[
+      \sum_q c_qs_q=1\quad\text{for the cut},\qquad
+      \sum_q c_qs_q=1,\quad\sum_q h_{iq}s_q=2
+      \quad\text{for the rank at }i .
+\]
+Use the given parity in the even split and all five-coordinate tuples in
+the odd split. The coroot equations use $s_i-s_{i+1}$ for a difference,
+$s_{k-1}+s_k$ at a $D_k$ terminal root, and $2s_k$ at a $B_k$ terminal root.
+Each source has a distinct target by Lemma~\ref{lem:strings}, giving
+Table~\ref{tab:spin}. Identifying these cuts with geometric colors in
+the Gan--Wang family requires the corresponding polarizations and orders.
+
+\begin{table}[!ht]
+\centering
+\small
+\begin{tabular}{@{}cccll@{}}
+\toprule
+$j$ & Block dimensions & Cut size & Even parity ranks & Odd parity ranks\\
+\midrule
+0 & $12+0$ & 3 & $2,0,2,0,0,2$ & $2,0,2,0,2,0$\\
+1 & $11+1$ & 3 & $2,0,2,0,2$ & $2,0,2,0,2$\\
+2 & $10+2$ & 4 & $2,0,2,0,2$ & $2,0,2,2,0$\\
+3 & $9+3$  & 4 & $2,0,2,2,2$ & $2,0,2,2,2$\\
+4 & $8+4$  & 6 & $4,0,2,2,2,2$ & $4,0,2,2,2,2$\\
+5 & $7+5$  & 5 & $2,2,2,2,2$ & $2,2,2,2,2$\\
+\bottomrule
+\end{tabular}
+\caption{Half-spin cuts and crossing ranks for the block restrictions.}
+\label{tab:spin}
+\end{table}
+
+\subsection{Exact verification}
+
+The companion script \texttt{verify/verify\_twisted.py} checks the matrix
+identities over integer polynomial rings. It uses Python 3.12 with
+assertions enabled. Freudenthal recursion advances one simple-root
+height at a time, bounded by the highest-weight norm. The script checks
+the Weyl dimension, compares the full character with the standard,
+exterior, or sign character, and constructs an integral simple-root
+path from a seed to every positive weight.
+
+It checks dual multiplicities and invariant-form signs, then computes
+the source set, target set, and rank of each crossing. For a fixed node
+one can normalize the nonzero arrows on the multiplicity-one strings
+to one. The adjoint $A_2$ control obtains a rank-one lowering from the
+two-dimensional zero-weight space via $[E_{21},-]$. The central
+restriction control verifies rank two at the common $\SL_2$ weight.
+
+\begin{thebibliography}{99}
+
+\bibitem{BZSV}
+D. Ben-Zvi, Y. Sakellaridis, and A. Venkatesh,
+\emph{Relative Langlands duality},
+\href{https://arxiv.org/abs/2409.04677v1}{arXiv:2409.04677v1}, 2024.
+
+\bibitem{Fu}
+H. Fu,
+\emph{The ordinary forward comparison in geometric relative Satake},
+\href{https://hexagonmath.org/2612.00365v1}{Hexagon 2612.00365v1},
+December 3, 2026.
+
+\bibitem{GW}
+W. T. Gan and B. P. J. Wang,
+\emph{Generalised Whittaker models as instances of relative Langlands duality},
+Adv. Math. \textbf{463} (2025), 110129.
+Numbering follows \href{https://arxiv.org/abs/2309.08874v2}{arXiv:2309.08874v2}.
+
+\bibitem{KS}
+F. Knop and B. Schalke,
+\emph{The dual group of a spherical variety},
+Trans. Moscow Math. Soc. \textbf{78} (2017), 187--216.
+\href{https://arxiv.org/abs/1702.08264v3}{arXiv:1702.08264v3}.
+
+\bibitem{Leen29}
+D. Leen,
+\emph{Two-Level Weight Connectivity, Linear Lowering Crossings in Relative
+Langlands Duality, and Orbit-Dimension Stability for Vogan Varieties},
+\href{https://github.com/dleen/math/tree/main/preprints/29-two-level-weight-structure-bzsv}{Preprint 29},
+December 2026.
+
+\bibitem{PVS}
+G. Pezzini and B. Van Steirteghem,
+\emph{Combinatorial characterization of the weight monoids of smooth affine
+spherical varieties},
+Trans. Amer. Math. Soc. \textbf{372} (2019), 2875--2919.
+\href{https://arxiv.org/abs/1510.04266v2}{arXiv:1510.04266v2}.
+
+\bibitem{SW}
+Y. Sakellaridis and J. Wang,
+\emph{Intersection complexes and unramified $L$-factors},
+J. Amer. Math. Soc. \textbf{35} (2022), 799--910.
+\href{https://doi.org/10.1090/jams/990}{doi:10.1090/jams/990}.
+
+\end{thebibliography}
+\end{document}

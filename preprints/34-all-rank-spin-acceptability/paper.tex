@@ -1,0 +1,429 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\emergencystretch=2.5em
+\raggedbottom
+\hypersetup{hidelinks,pdftitle={All-Rank Acceptability for Spin(n), GSpin(n), and Exceptional Groups},pdfauthor={David Leen}}
+
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem*{theorema}{Theorem A}
+\newtheorem*{theoremb}{Theorem B}
+\newtheorem*{theoremc}{Theorem C}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\GSpin}{\mathrm{GSpin}}
+\newcommand{\Pin}{\mathrm{Pin}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\OO}{\mathrm{O}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Tr}{\operatorname{Tr}}
+
+\title[All-Rank Acceptability]{All-Rank Acceptability for $\Spin(n)$, $\GSpin(n)$,\\ and Exceptional Groups}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{December 2026}
+
+\begin{document}
+\begin{abstract}
+For a fixed morphism to compact $\Spin(n)$ or $\GSpin(n)$, we classify its elementwise conjugate partners by a quotient of parity and sign groups in every dimension $n\ge3$. For reductive closures in characteristic zero, actual conjugacy uses the odd Jordan blocks at the two real signs, while semisimple comparison uses their eigenvalue presence. Stable discrete unacceptable compact spin Weil parameters exist over every dyadic field in dimensions at least seven and over every nonarchimedean local field in dimension eight. At odd residue cardinality $q$, dimension $2^a+1$ for $a\ge3$ admits such a parameter precisely when $q\not\equiv1\pmod{2^a}$. In types $F_4,E_6,E_7,E_8$, explicit Weil parameters agree up to conjugacy on every pair and disagree on a triple. A split $\SO_{10}$ example gives weakly equivalent parameters with a common infinitesimal parameter $\lambda$ and distinct one-dimensional $H_\lambda$-orbits in $V_\lambda$. Their nonzero vectors lie in the same ambient $\SO_{10}$ nilpotent orbit, exchanged by a proper Weyl element that changes $\lambda$.
+\end{abstract}
+\maketitle
+
+\section{Statements and conventions}
+
+Two morphisms $r,r'$ with common source $\Gamma$ are \emph{locally conjugate} if $r(\gamma)$ and $r'(\gamma)$ are conjugate in the target for every $\gamma\in\Gamma$. They are \emph{globally conjugate} if one conjugator works for all $\gamma$. A morphism is \emph{unacceptable} if its local class contains more than one global class.
+
+Let $V$ be a Euclidean space of dimension $n\ge3$. Use the Clifford convention $e_i^2=-1$ and the twisted adjoint projection $\Pin(V)\to\OO(V)$. Write $\pi$ for the vector projection on $\Spin(V)$ and on the compact group
+\[
+ \GSpin(V)=(U(1)\times\Spin(V))/\langle(-1,-1)\rangle.
+\]
+The multiplier is $\nu([z,s])=z^2$. Fix a unit vector $e$ and let $\theta=\operatorname{Int}(e)$, acting trivially on scalars. For $r$ into either group put $v=\pi r$ and define
+\begin{equation}\label{eq:LD}
+ r_{b,\ell}=(-1)^\ell\theta^b r,\qquad
+ D(r)=\{(\dim B\bmod2,\det(v|_B)): B\subset V\text{ invariant}\}.
+\end{equation}
+Here $b\in\F_2$ and $\ell\in\Hom(\Gamma,\F_2)$. In parity-sign pairs a determinant is recorded in bits, with $-1$ represented by $1$. Let $L(r)$ consist of pairs satisfying Table~\ref{tab:local} at every $\gamma$.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{ccl}
+\toprule
+$b$ & $\ell(\gamma)$ & Required signs in $v(\gamma)$\\
+\midrule
+0&0&None\\
+0&1&Both $+1$ and $-1$\\
+1&0&$+1$\\
+1&1&$-1$\\
+\bottomrule
+\end{tabular}
+\caption{The local conjugacy test. In the compact case a sign is present if it is an eigenvalue.}
+\label{tab:local}
+\end{table}
+
+\begin{theorema}
+The map $(b,\ell)\mapsto[r_{b,\ell}]$ induces a bijection from $L(r)/D(r)$ to the global conjugacy classes in the local class of $r$, taking zero to $[r]$. For continuous morphisms take continuous characters. In odd dimension the parity coordinate drops out, leaving the locally allowed signs modulo determinants of invariant subspaces.
+
+Over an algebraically closed field of characteristic zero the same result holds among morphisms with reductive Zariski closures, using nondegenerate subspaces in $D(r)$. For actual local conjugacy a sign in Table~\ref{tab:local} is present precisely when its primary space has an odd Jordan block. For comparison of semisimple parts it is present precisely when it is an eigenvalue.
+\end{theorema}
+
+For a local field $F$, the compact spin Weil parameters considered below are continuous $r:W_F\to\Spin(n)$ with no Deligne factor. A parameter is \emph{discrete} if its centralizer is finite and \emph{stable} if its centralizer is the target center. For nonarchimedean $F$ write $p$ for its residue characteristic and $q$ for the size of its residue field.
+
+\begin{theoremb}
+Table~\ref{tab:existence} gives the stated existence and nonexistence results for stable discrete unacceptable compact $\Spin(n)$ Weil parameters. In the two rows with an odd factor $m$, the congruence condition is sufficient.
+\end{theoremb}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Field & Dimension & Existence\\
+\midrule
+Every $F$ & $3\le n\le6$ & No\\
+$\R$ or $\C$ & All $n\ge3$ & No\\
+$p=2$ & $n\ge7$ & Yes, in both characteristics\\
+$p$ odd & $n=7$ & No\\
+$p$ odd & $n=8$ & Yes, every $q$\\
+$p$ odd & $n=2^a+1$, $a\ge3$ & Yes iff $q\not\equiv1\pmod{2^a}$\\
+$p$ odd & $n=2^a m+1$, $a\ge3$, odd $m>1$ &
+   Yes if $q\not\equiv1\pmod{2^a}$\\
+$p$ odd & $n=2^a m+2$, $a\ge3$, odd $m\ge1$ &
+   Yes if $q\not\equiv1\pmod{2^a}$\\
+\bottomrule
+\end{tabular}
+\caption{Existence of stable discrete unacceptable compact spin Weil parameters. Other odd-residue cases are open here.}
+\label{tab:existence}
+\end{table}
+
+\begin{theoremc}
+For each connected simple complex group of type $F_4,E_6,E_7,E_8$, and in its compact form, there are two morphisms on $\F_3^3$ conjugate on every ordered pair but on no ordered basis. Over $\Q_3(\zeta_3)$ they give weakly equivalent split Weil parameters with globally inequivalent infinitesimal parameters.
+
+Over $\Q_5$ there are weakly equivalent split $\SO_{10}$ Weil--Deligne parameters with a common infinitesimal parameter $\lambda$ and distinct one-dimensional $H_\lambda$-orbits in $V_\lambda$. The closures of these orbits meet only at zero. Their nonzero vectors lie in the same ambient $\SO_{10}$ nilpotent orbit, exchanged by a proper Weyl element that alters $\lambda$.
+\end{theoremc}
+
+The distinction between dimensions eight and nine at $q\equiv1\pmod8$ already occurs in the vector modules. Two inequivalent four-spaces are available in dimension eight. In dimension nine stability and odd-residue self-duality force a line and an irreducible eight-space, and the obstruction uses the actual spin order of tame inertia. In the $\SO_{10}$ control, the proper Weyl element shows why ambient nilpotent conjugacy does not decide the orbit for a fixed $\lambda$.
+
+Chenevier--Gan give the dimension-seven type classification and the odd-residue exclusion in the $p$-adic case \cite{CG}. Their determinant description in odd dimension and the dimension-eight calculation in Preprint~27 \cite{P27} are antecedents of Theorem~A. Preprint~27 also supplies the mixed-characteristic dyadic realization in dimension seven and studies type~II and triality. The Weil existence theorem here concerns $\Spin(n)$, including dyadic fields of both characteristics. Preprint~29 \cite{P29} proves an orbit-dimension formula and gives strict adjoint-transfer controls. Theorem~C gives a separate fixed-$\lambda$ control with equal dimensions, and uses the exceptional subgroup classification of An--Dietrich--Litterick \cite{ADL}. For the broader compact acceptability classification, including the acceptable type $G_2$, see Yu \cite{Yu}.
+
+\section{The local conjugacy fiber}\label{sec:fiber}
+
+\subsection{The Pin centralizer}
+For $h\in Z_{\OO(V)}(v(\Gamma))$ choose a Pin lift $\widetilde h$. Its determinant bit is its Pin parity. For each $\gamma$, the commutator with $r(\gamma)$ is a sign since the vector projections commute and the scalar factors commute in $\GSpin$. These signs form a character because they are central. The resulting parity-and-commutator map is a homomorphism, independent of the choice of lift and constant on each component of the vector centralizer. If $h$ reverses an invariant subspace $B$ and fixes $B^\perp$, a lift is the Clifford product of an orthonormal basis of $B$. Conjugation by $r(\gamma)$ transforms this product by $\det(v(\gamma)|_B)$. Thus $h$ realizes the pair specified by $B$ in \eqref{eq:LD}.
+
+The real isotypic components give centralizer factors $\OO(m)$, $U(m)$ and $\Sp(m)$ according to the real division algebra of endomorphisms. Indeed, the centralizer acts on each multiplicity space by the isometries of its induced positive form. Only the real factors are disconnected, and a reflection in such a factor reverses one irreducible copy. A product of these component representatives reverses the direct sum of the selected copies. The image is therefore exactly $D(r)$.
+
+Every Pin element of parity $b$ is of the form $u e^b$ with $u\in\Spin(V)$. Consequently the global stabilizer of $[r]$ under the pairs is precisely the image just computed. For a single element the only disconnected factors come from the real eigenspaces at $+1$ and $-1$, giving generators $(1,0)$ and $(1,1)$ when present. Their span gives Table~\ref{tab:local}. The same centralizer argument applies to the compact similitude group because conjugation by its scalars is trivial.
+
+\subsection{Exhausting the fiber}
+A local partner has the same vector character on $\Gamma$. On the compact closure of the joint vector image the two characters still agree. Compact character theory gives isomorphic complexifications. Write a complex intertwiner as $T_1+iT_2$ with $T_1,T_2$ real. The polynomial $\det(T_1+tT_2)$ is nonzero at $t=i$, so some real linear combination is invertible. Polar decomposition gives an orthogonal intertwiner. Lift its proper part to Spin, using $\theta$ for an improper part. After alignment, the maps differ by a character in the vector kernel. In Spin this kernel is $\{\pm1\}$. In $\GSpin$ local conjugacy also fixes the multiplier, and $\theta$ preserves it, so the residual scalar belongs to $\{\pm1\}$ there as well. This needs no square-root character of the multiplier on $\Gamma$.
+
+Parity and sign pairs act on global classes and on their local equivalence classes. The local stabilizer is $L(r)$ by the table, so it is a subgroup. Its action on the fiber is transitive by the preceding argument, and its global stabilizer is $D(r)$. For a continuous source the table makes every locally admissible sign trivial near the identity, where the vector map has no eigenvalue $-1$. In odd dimension the full volume supplies $(1,0)\in D(r)$, and every compact oriented vector matrix has a fixed vector. This proves the compact assertions of Theorem~A.
+
+\subsection{Specified twists by the full center}
+For $n=2m$ write $\omega=e_1\cdots e_{2m}$. It projects to $-I$ and $\omega^2=(-1)^m$, so the spin center is $\{1,-1,\omega,-\omega\}$. For a specified central twist $z:\Gamma\to Z(G)$ in $\GSpin$, first require $\nu z=1$. This reduces the test to the spin center. A twist acting nontrivially on vectors can still represent a class in Theorem~A via a vector intertwiner.
+
+If $n\equiv2\pmod4$, the twist is $\omega^k$ for one character $k:\Gamma\to\Z/4$. At exponent zero there is no condition, and at exponent two use the sign-only test from Table~\ref{tab:local}. At either odd exponent one needs both signs and equality of the entire vector spectrum, with multiplicities, with its negative. To prove necessity, iterate a conjugator from $g$ to $\omega^k g$ to obtain one from $g$ to $-g$. Projection gives the spectral condition. Conversely the real rotation-plane decomposition gives an orthogonal intertwiner from $x=\pi(g)$ to $-x$ when spectra match. A reflection on a real eigenline corrects the parity if needed. A spin lift then sends $g$ to one of the two lifts of $-x$ with its multiplier, and the sign test interchanges them. The order-four exponent is one homomorphism even though the local test distinguishes its parities.
+
+If $4\mid n$, the two central bits are independent. To track the sheet at a volume twist, put $g$, up to scalar, in a torus with coordinates in plane turns $u\in\R^m/\Lambda$, where
+\[
+ \Lambda=\{a\in\Z^m:\textstyle\sum_i a_i\equiv0\pmod2\}.
+\]
+Each full turn lifts to $-1$, and a positive half turn in each oriented plane gives $\omega$. For $z=(-1)^\ell\omega^k$, the necessary and sufficient condition is the existence of a permutation and even sign change $w$ with
+\begin{equation}\label{eq:winding}
+ wu-u-\tfrac{k}{2}{\bf1}-\ell(1,0,\ldots,0)\in\Lambda .
+\end{equation}
+This is torus conjugacy by the type $D_m$ Weyl group, including $D_2$ and points on Weyl walls. It holds in every even dimension, with the central exponent interpreted in its actual center. In $4\mid n$ the square of a volume twist is the identity, so iterating the conjugator gives no sign-only condition.
+
+For the global test let $\eta=\pi z$, a scalar vector character. Require a proper orthogonal intertwiner $h:v\to\eta v$. For any proper choice, lift it and form the residual sign
+\[
+ c=(zr)(\operatorname{Int}(\widetilde h)r)^{-1}.
+\]
+Global implementation is equivalent to $(0,c)\in D(r)$. Two proper intertwiners differ by a proper element of the vector centralizer, and the commutator map accounts exactly for that change. This proves choice independence.
+
+\subsection{Reductive closures and Jordan blocks}\label{sec:jordan}
+Let $k$ be algebraically closed of characteristic zero and use the split algebraic groups. Reductive Zariski closure makes each vector module semisimple. Equality of their traces identifies the semisimple modules. For example, in the finite-dimensional image algebra on their direct sum, the radical kills both modules, hence vanishes. The traces on the simple matrix factors then recover their multiplicities. On each self-dual isotypic part the invariant symmetric form is the tensor of the form on a simple module with a symmetric or alternating multiplicity form. On nonselfdual pairs it is a dual pairing. These forms are unique up to equivariant isometry over $k$, so a vector intertwiner can be chosen orthogonal. The centralizer factors are respectively $\OO(m)$, $\Sp(m)$ and $\GL(m)$, and the orthogonal multiplicity reflections are the only component generators. Their reversals are on nondegenerate copies, yielding exactly the stated $D(r)$. Parity and the commutator sign are constant on algebraic components because the finite Pin cover gives a discrete commutator independent of the choices of sheets. The alignment and multiplier arguments of the compact proof now apply over $k$.
+
+For the local test write $x=su$ in multiplicative Jordan form. A Pin lift centralizing $x$ in projection commutes with the unique unipotent lift of $u$. Its sign is thus computed on $s$. On $Z_{\OO(V)}(s)$ the two bits are the total determinant bit and the determinant bit on the $-1$-eigenspace. The reciprocal nonsign eigenvalues give dual spaces with connected general linear centralizers, and reflections in the two sign eigenspaces give exactly the two generators in the table. Centralizing $u$ imposes a further restriction on the two sign spaces independently.
+
+On either sign space put $N=\log u$, which is skew adjoint, and for $d\ge1$ define the chain multiplicity space
+\[
+ P_d=\ker N^d/(\ker N^{d-1}+N\ker N^{d+1}).
+\]
+The pairing $(v,N^{d-1}w)$ descends to $P_d$ and is symmetric for odd $d$ and alternating for even $d$. To see nondegeneracy, if $N^{d-1}v\perp\ker N^d$, then $N^{d-1}v=N^dy$ for some $y$. Applying $N$ gives $y\in\ker N^{d+1}$, and $v-Ny\in\ker N^{d-1}$. Conversely both summands in the denominator lie in the radical. For an isometry $h$ commuting with $N$ one has
+\[
+ \det h=\prod_{d\ge1}\det(h|_{P_d})^d .
+\]
+In fact the successive quotients $\ker N^j/\ker N^{j-1}$ have the filtration by the images of $N^{d-j}\ker N^d$ for $d\ge j$, with successive quotients identified with $P_d$ by $N^{d-j}$. Thus each chain multiplicity contributes once per position in the chain. An improper isometry requires an odd block. Conversely, for odd $d$ with $P_d\ne0$, choose $v$ with $(v,N^{d-1}v)\ne0$. Its chain has a nondegenerate anti-triangular Gram matrix. Reversing that chain and fixing its orthogonal complement commutes with $N$ and has determinant $-1$. This proves the odd-block test. If only the semisimple parts are compared, one applies the same argument to $s$ alone, and its blocks all have size one. Trace equality still holds on the full source because the unipotent part does not change a trace. This completes Theorem~A.
+
+Here is an explicit single-element distinction in $\SO_6(\C)$. On a nondegenerate two-space and a hyperbolic four-space, take
+\begin{equation}\label{eq:so6}
+ A=I_2\oplus\operatorname{diag}(-J,-J^{-T}),\qquad
+ J=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\end{equation}
+The dual action preserves the hyperbolic pairing, and $A$ has determinant one. The $+1$ blocks are $[1,1]$ and the $-1$ blocks are $[2,2]$. For either spin lift $g$ of $A$, the $+1$ primary space gives $(1,0)$ and the $-1$ primary space gives no generator. Thus $g$ is conjugate to $\theta(g)$, whereas $g$ and $-g$ are nonconjugate. The semisimple part has both signs and does pass the negative-lift test.
+
+For a specified odd exponent of a $C_4$ central twist one replaces spectral symmetry by matching all Jordan block lists at $\alpha$ and $-\alpha$, and requires an odd block at each sign. Necessity again follows by iteration and projection. For sufficiency a linear intertwiner $T$ from $x$ to $-x$ exists by Jordan form. Then $T^*T$ commutes with $x$ and has an invertible polynomial square root, obtained by interpolating the truncated square-root series at its nonzero eigenvalues. The inverse square root corrects $T$ to an isometry. The odd-block test supplies the parity correction and identifies the two sheets, as in the compact argument. For a volume twist of order two, first match the vector Jordan forms and decide whether the resulting isometry can be made proper using the same centralizer determinant test. Then compare the lifted sign modulo the sign-only local stabilizer. In semisimple comparison apply these tests to the semisimple parts throughout.
+
+\subsection{Connected vector closure and the need for semisimplicity}
+In odd dimension a reductive-closure morphism whose vector closure is connected has only one global class in the fiber, even for semisimple comparison with other reductive-closure morphisms. Indeed a nontrivial residual sign has a negative coset dense in the connected vector closure: the two coset closures are translates of the closure of the kernel, and a connected algebraic group is irreducible. The local condition forces $\det(1+v)=0$ on the negative coset, contradicting its value at the identity. The vector map for odd $\GSpin$ is the adjoint quotient. Thus connected vector closure eliminates the quadratic twist on the full source in the setting of Kret--Shin \cite[Prop.~4.6(1) and Ex.~4.7]{KS}.
+
+Complete reducibility matters even for actual conjugacy. In a root subgroup $x:\mathbb G_a\hookrightarrow\Spin_3=\SL_2$ over $\C$, take the maps on $\Z^2$ given by $x(m+n\sqrt2)$ and $x(m+2n\sqrt2)$. Every nonzero source point gives two nonidentity unipotents, conjugate by the diagonal torus. A global conjugator fixes $x(1)$, hence its logarithm and the entire root subgroup pointwise, contradicting the second generator. Parity is inner in odd dimension, and a negative sign changes the semisimple part of a unipotent, so no parity-sign transform accounts for this partner. In higher rank a Pin conjugator fixing $x(1)$ also fixes the root subgroup pointwise by the logarithm argument, giving the same failure. For comparison of semisimple parts alone, even the trivial map and a nontrivial unipotent-valued map agree locally.
+
+\section{Stable Weil parameters}\label{sec:weil}
+
+\subsection{Stability, finiteness and the low dimensions}
+The identity component of the orthogonal vector centralizer lifts to a positive-dimensional spin centralizer whenever the vector component has positive dimension, since the commutator sign on the identity component is trivial. The multiplicity groups in Section~\ref{sec:fiber} therefore give discreteness precisely when $V=\bigoplus_i B_i$ with pairwise inequivalent absolutely irreducible real orthogonal constituents, each of multiplicity one. In that case let
+\begin{equation}\label{eq:columns}
+ A:\F_2^{\{i\}}\longrightarrow \F_2\oplus H^1(W_F,\F_2),
+ \qquad e_i\longmapsto(\dim B_i\bmod2,\det B_i).
+\end{equation}
+All cohomology of Weil and Galois groups uses continuous cochains. Every orthogonal vector centralizer element is a block reversal, and \eqref{eq:columns} computes its parity and commutator. The spin centralizer has order $2|\ker A|$. Stability means that $\ker A$ is zero in odd dimension and is the span of the total reversal in even dimension. Indeed the central lifts in even dimension are exactly the lifts of $I,-I$. The sign-only stabilizer is $\{\ell:(0,\ell)\in\operatorname{im}A\}$.
+
+Discrete compact parameters over nonarchimedean fields have finite image. A preimage of a no-small-subgroups neighborhood in the target contains an open inertia subgroup, whose image must be trivial. A power of the Frobenius image centralizes the resulting finite inertia image, and also commutes with Frobenius. This power belongs to the finite centralizer, so Frobenius has finite order as well. We use the finite-quotient correspondence between $W_F$ and $G_F$ \cite{Serre,Tate}.
+
+In dimensions $3,4,5,6$ the spin groups are $SU(2),SU(2)^2,\Sp(2),SU(4)$ \cite{LM}. In $SU(d)$, equality of defining characters yields a unitary intertwiner on the compact joint closure, and rescaling it gives determinant one. In $\Sp(2)$ identify the underlying complex unitary modules in the same way. Each has an invariant antiunitary quaternionic structure. Such structures are unitarily equivalent on the common module: on paired nonselfdual isotypic parts a unitary identification on one multiplicity space determines the one on its partner, and on a self-dual isotypic part the multiplicity space has a real or quaternionic structure, according to the type of the simple module. In either case orthonormal bases adapted to the structure give equivalence. The corrected intertwiner belongs to $\Sp(2)$. Products are treated factorwise.
+
+For $W_{\C}=\C^\times$ the irreducible complex unitary modules are lines. The index-two subgroup $\C^\times$ of $W_{\R}$ has character orbits of size at most two. For an orbit of size two a weight vector and its translate span an invariant plane, since the square of the coset representative acts by a scalar. For an invariant character one uses an eigenline for the coset representative. Thus in the archimedean case each absolutely irreducible block has dimension at most two. Local reciprocity bounds the sign rank by one, so \eqref{eq:columns} allows at most two blocks in odd dimension and at most three in even dimension. Stability forces $n\le6$, which proves the archimedean row.
+
+\subsection{The odd-dimensional constituent lemma}
+\begin{lemma}\label{lem:oddconst}
+At odd residue characteristic an irreducible self-dual complex Weil module of finite image and odd dimension is a line.
+\end{lemma}
+
+\begin{proof}
+Restriction to the wild inertia image $P$ has equal multiplicities along a single orbit of irreducibles, by irreducibility of the full module. This orbit has odd size. Duality commutes with the group action and is an involution, so it fixes every member, since it fixes one member of a transitive orbit. On an odd-order group the squaring map is bijective. The Frobenius--Schur indicator of any nontrivial irreducible is therefore its average character, zero. No such irreducible is self-dual and $P$ acts trivially. Apply the orbit argument to the cyclic tame inertia image. A self-dual inertia character has order at most two and is invariant under automorphisms, so inertia acts by scalars. A Frobenius eigenline is invariant under the entire image.
+\end{proof}
+
+At odd $p$ the sign rank is two by reciprocity: valuation and residue units each contribute one to $F^\times/F^{\times2}$. In odd dimension every proper nonempty sum of stable blocks has nontrivial determinant. Otherwise its even-dimensional choice between itself and its complement would give a nonzero kernel vector in \eqref{eq:columns}. If there are at least three blocks, group them into three nonzero sums. Their determinants are all nontrivial with product one, so they span the sign group. All are globally implemented by Theorem~A, ruling out unacceptability. One block is impossible by Lemma~\ref{lem:oddconst} for $n>1$. Two blocks require exactly one odd block, hence the necessary shape
+\begin{equation}\label{eq:shape}
+ V=\chi\oplus U,\qquad \dim U=n-1,\qquad
+ U\text{ absolutely irreducible orthogonal},\qquad \det U=\chi\ne1 .
+\end{equation}
+Conversely this shape, whenever it lifts, is stable with global sign group $\{1,\chi\}$. For an independent sign $\lambda$, unacceptability is equivalent to a $-1$ eigenvalue on $U$ at every element with $\chi=+1,\lambda=-1$. Off $\ker\chi$ the line supplies $-1$, and in odd oriented dimension $+1$ is automatic. Replacing $\lambda$ by $\lambda\chi$ leaves the specified coset unchanged.
+
+If $\dim U>2$, wild inertia must act nontrivially on $U$ in a witness. Otherwise the cyclic tame inertia weights form one Frobenius orbit. A quadratic or trivial weight forces scalar inertia and a Frobenius eigenline. In the remaining case the weights come in distinct reciprocal pairs, and a tame generator has no real sign on $U$ and determinant one. Thus $\chi$ is unramified, and an independent sign is ramified and negative on a tame generator. This violates the coset test in \eqref{eq:shape}. In dimension seven, the source-group type classification of Chenevier--Gan \cite[Cor.~4.15 and Def.-Prop.~7.3]{CG} and its stability argument in \cite[\S2]{P27} force type IIIb. Its six-space is induced from an orthogonal three-space over the quadratic subgroup. The three-space has irreducible complexification, since induction of a proper submodule would give a proper submodule of the six-space. The subgroup is the Weil group of a quadratic local extension of odd residue characteristic. Lemma~\ref{lem:oddconst} rules out the three-space. This proves the odd-residue dimension-seven exclusion also in equal characteristic.
+
+\subsection{Lifting and the eigenvalue test}
+For an oriented finite orthogonal representation of $G_F$, the obstruction to a continuous spin lift is the pullback $w_2(V)\in H^2(G_F,\F_2)$ of the spin double cover \cite{LM}. Any lift has finite image since the vector image is finite and the kernel has order two. For an even-dimensional summand $U$ of dimension $d$ and determinant $\chi$, changing $U$ to $\delta U$ for a quadratic character $\delta$ preserves the determinant and adds
+\begin{equation}\label{eq:obstruction}
+ (d-1)\delta\chi+\tbinom d2\delta^2
+\end{equation}
+to $w_2(V)$. Add $\delta$ to each formal Stiefel--Whitney root of $U$ to obtain the formula. The cross terms from other summands are unchanged. For $4\mid d$ this is $\delta\chi$. In characteristic different from two, the Hilbert pairing of quadratic characters is perfect with one-bit target $\Br(F)[2]=H^2(G_F,\mu_2)$ \cite{Serre}. Thus for nontrivial $\chi$ a choice of $\delta$ kills the obstruction. In characteristic two the Artin--Schreier sequence gives $H^2(G_F,\F_2)=0$, since the additive separable closure is cohomologically trivial in positive degrees by normal bases and passage to the limit. These are lift tests on the field.
+
+We record the construction of the odd-residue monomial modules. Let $K/F$ be a tame Galois extension, with residue field $k'$ and uniformizer $u$ transformed by Teichmüller multiples. Write $U_i(K)=1+\mathfrak p_K^i$ for the principal-unit filtration. The subgroup $\langle u\rangle\mu_{|k'|-1}U_2(K)$ of $K^\times$ is invariant. Reciprocity realizes its quotient $P=U_1(K)/U_2(K)\simeq (k',+)$ as a Galois group over $K$, with an extension over $F$. On $P$ a tame automorphism with residue action $\sigma$ and $u$-multiplier $c$ acts by $x\mapsto c\,\sigma(x)$ in residue coordinates. On dual weights, use the absolute trace pairing with an additive character of $\F_p$. The induced action has the same residue automorphism and the inverse multiplier. If the tame group is a $2$-group, the extension splits by Schur--Zassenhaus. The chosen normal orbits below then give monomial representations: $P$ acts by its characters on complex weight lines, and the complement permutes them. A transitive orbit closed under opposition $b\mapsto-b$ yields a real form by conjugating opposite lines, with an invariant positive form. Its complexification is irreducible since every invariant subspace is a sum of distinct weight lines. Conjugate phases cancel in the determinant, which is the permutation sign.
+
+For a weighted permutation cycle of length $l$, its characteristic polynomial is $X^l-\prod_i z_i$, where $z_i$ are the phases around the cycle. A cycle containing a weight and its opposite contains the opposites of all its weights, since the permutation commutes with opposition. It has even length and phase product one, for every wild translate. It supplies both signs, and still does so after a common quadratic scalar twist. In the shape \eqref{eq:shape}, a witness giving both signs on $U$ in the specified coset survives any spin-lifting twist on that block. One can append a single trivial line. The three columns of \eqref{eq:columns} become $(1,\chi),(0,\chi),(1,0)$, with kernel the total reversal and sign-only image $\{1,\chi\}$. The positive eigenvalue requirement persists and the negative test is unchanged. The lift extends by the standard spin inclusion.
+
+\subsection{Dimension eight in odd residue characteristic}\label{sec:spin8}
+Suppose first $q\equiv3\pmod4$. In $\F_{q^2}$ choose $c$ of norm $-1$ and $a$ with $a^{q-1}=c^4$, which is possible since $c^4$ has norm one. Use their Teichmüller lifts. Let $K$ be given over the unramified quadratic field by $u^4=a\pi_F$, an Eisenstein equation. Take $t(u)=iu$ for a primitive fourth root $i$, and $f(u)=cu$ with arithmetic Frobenius on the coefficients. The equation is preserved, $f^2=t^2$ and $ftf^{-1}=t^{-1}$, giving the tame group $Q_8$. Its central involution acts on the first-unit dual by negation. Every nontrivial subgroup of $Q_8$ contains that involution, so any nonzero weight has a regular orbit of size eight. The corresponding real space $U$ is oriented because a nonidentity regular permutation has cycles $4+4$ or $2+2+2+2$.
+
+There is a spin lift already on the finite semidirect product. On $Q_8$, the real regular module is the sum of four sign lines and the four-space of left quaternion multiplication, as checked by the characters at $1,-1,\pm i,\pm j,\pm k$. The four lines are a trivial line and conjugation on the imaginary quaternions. This conjugation lifts by $Q_8\subset\Sp(1)=\Spin(3)$; left multiplication lifts by $q_0\mapsto(q_0,1)$ in $\Sp(1)^2=\Spin(4)$. The two lifts on orthogonal summands commute in Spin and give the desired lift on $Q_8$, transported to $U$ by an orthogonal change of basis and Pin conjugation. Above the odd-order group $P$ the central double cover has a unique odd-order complement by Schur--Zassenhaus and centrality. Its uniqueness makes it invariant under conjugation by the lifted tame generators, giving the full lift. Absolute irreducibility implies stability and $D(r)=0$. Choose the unramified sign, negative on $f$. Every label permutation in that coset is a nonidentity quaternion, and each of its cycles contains opposition. This sign is local and nonglobal by Theorem~A.
+
+Now suppose $q\equiv1\pmod4$. Use $u^4=\pi_F$ over the unramified quadratic field, with Frobenius fixing $u$, so the tame group is $C_4\times C_2$. In the first-unit dual use the two disjoint orbits $\mu_4$ and $b\mu_4$ for $b\ne0$ with $b^q=-b$. Label them so that $t$ advances both by one while $f$ advances them by zero and two respectively. The resulting four-spaces $B,C$ are inequivalent absolutely irreducibles, since their restrictions have different weight sets. Both have determinant $\chi(t)=-1,\ \chi(f)=+1$. Formula \eqref{eq:columns} gives stability and sign-only stabilizer $\{1,\chi\}$. On $t^jf$ the two steps are $j,j+2\bmod4$. At least one is nonzero, and any nonzero step on four labels generates a subgroup containing opposition. Thus the unramified sign is again a local nonglobal witness.
+
+The lift in this case uses the tame Weil relation. Let $a,b'$ be odd Pin lifts of the four-cycles on $B,C$, chosen identically in the two models with the same opposition pairing. They anticommute. The even elements $T=ab'$ and $H=(b')^2$ lift the prescribed actions of $t$ and $f$. They commute, and $T^4=a^4(b')^4=1$ since the fourth powers are identical scalar signs. Thus $HTH^{-1}=T^q$. The tame Weil group has pro-prime-to-$p$ cyclic inertia and infinite cyclic Frobenius quotient acting by the $q$-power relation. Sending its generators to $T,H$ gives a continuous lift of the vector action. Its Frobenius image need not square to one: here $(b')^4=-1$ by the reflection axis and quarter-turn plane of a four-cycle. To combine with wild inertia, map $W_F$ to the fiber product of $P\rtimes(C_4\times C_2)$ with the tame Weil group over $C_4\times C_2$. Lift the wild coordinate using the unique odd-order lift of $P$ and multiply by the tame lift. The action on the wild lifts is the prescribed one by uniqueness, so multiplication gives a morphism. Its finite image yields a Galois lift by the finite-quotient correspondence. This proves the dimension-eight row, including $q\equiv1\pmod8$.
+
+\subsection{Dyadic fields in all dimensions}\label{sec:dyadic}
+First let $d\ge3$ be odd. Let $N/F$ be unramified of degree $d$, let $K/F$ be quadratic of character $\alpha$, and put $M=KN$. Write $\tau,\sigma$ for the commuting generators of $\Gal(M/K),\Gal(M/N)$ respectively. In mixed characteristic choose $K=F(\sqrt a)$ for a squareclass $[a]\notin\{[1],[-1]\}$. In equal characteristic take $K/F$ unramified. We show that $H^1(G_M,\F_2)$ contains a simple $\F_2[C_d]$-submodule $E$ on which $\tau$ has order $d$, with $\sigma E\ne E$.
+
+In mixed characteristic put $e=[F:\Q_2]$. A finite extension $J/\Q_2$ has squareclass rank $[J:\Q_2]+2$. Valuation and $2$-power roots of unity each contribute one, and principal units modulo torsion contribute the degree by the logarithm on sufficiently deep units. For $s\mid d$ the dimensions fixed by $\tau^s$ on the squareclasses of $N,M$ are $es+2,2es+2$, by restriction and norm along odd extensions. The cyclic action in characteristic two is semisimple as $d$ is odd. Möbius inversion gives the exact-order-$d$ subspaces dimensions $e\varphi(d)$ and $2e\varphi(d)$ respectively. Restriction from $N$ identifies the first with the $\sigma$-fixed part of the second: inflation--restriction puts the kernel and cokernel in the cohomology of the quadratic quotient in degrees one and two, on which $\tau$ acts trivially. Projection to the exact-order-$d$ subspace is exact since $d$ is odd and $d>1$. A simple isotypic part of order $d$ therefore contains a vector not fixed by $\sigma$. This part is a vector space over the corresponding simple factor field of $\F_2[C_d]$, with $\sigma$ linear over that field. The field-line of that vector cannot be invariant under $\sigma$, since a scalar of order dividing two in characteristic two is one. It is a suitable $E$.
+
+In equal characteristic the Artin--Schreier classes $[b/\pi_F]$ for residue coefficients $b$ embed the residue coefficient space into $H^1(G_M,\F_2)$, since a pole of order one cannot occur as the leading pole of $y^2-y$. A residue normal basis identifies this space over the base residue field with a regular $C_d\times C_2$ module. Over $\F_2$ it is a sum of such regular modules. The involution interchanges two regular $C_d$ copies, so an order-$d$ simple submodule of one copy gives $E$ as required.
+
+Adjoining the solutions for $E$ over $M$ by Kummer or Artin--Schreier theory gives a Galois extension over $K$ with group $E^\vee\rtimes C_d$, split by coprime orders. Use the $d$ transforms of a nonzero weight of $E$ to define a signed permutation $d$-space $B$. Their sum is fixed by $\tau$ in a nontrivial simple module, hence zero. The signs have determinant one and all shift cycles are of odd length, so $B$ is oriented. Distinct weights and transitive permutation give absolute irreducibility. Over $M$ the kernel of $B$ determines $E$ because the weights span $E$, so the quadratic conjugate is inequivalent. Hence $R=\Ind_{G_K}^{G_F}B$ is absolutely irreducible: on $G_K$ it is a sum of two distinct irreducibles interchanged by the other coset. Its determinant is $\alpha$. In the other coset the block swap contributes $(-1)^d=-1$, and the internal determinants multiply to $\det B(g^2)=1$.
+
+Take $V=\alpha\oplus(\varepsilon R)$ with a quadratic $\varepsilon$ independent of $\alpha$. Off $G_K$ the line supplies $-1$. On $G_K$ with $\varepsilon=-1$ each of the two odd-dimensional blocks has determinant $-1$, hence eigenvalue $-1$. Thus $\varepsilon$ is a witness. In mixed characteristic \eqref{eq:obstruction} gives
+\[
+  w_2(V)=w_2(R)+\alpha^2+\varepsilon\alpha+\varepsilon^2 ,
+\]
+using $2d\equiv2\pmod4$. The variable part is Hilbert pairing with the squareclass of $-a$: $(u,u)=(u,-1)$ by the norm of $\sqrt u$. This functional is nonzero and its fibers have size $2^{e+1}\ge4$, so one can kill the obstruction while avoiding $1,\alpha$. In characteristic two the obstruction vanishes and independent signs exist, for example from Artin--Schreier classes of distinct odd pole orders. This gives stable unacceptable lifts in $2d+1$ and, by one-line extension, $2d+2$.
+
+For the remaining dyadic construction take $4\mid d$, $d\ge8$, and put
+\[
+ R_0=\F_2[X]/(X^d-1),\qquad M_0=(X-1)^2R_0.
+\]
+Over the unramified degree-$d$ field $F_d$, the first-unit quotient is a sum of regular binary cyclic modules by a residue normal basis. Project one regular factor onto $M_0$ by multiplication by $(X-1)^2$, and kill the base uniformizer and Teichmüller units in the reciprocity quotient. The kernel is invariant. The Galois extension over $F$ has group $M_0\rtimes C_d$. For the splitting use a lift of the reciprocity class of $\pi_F$ in the relative Weil group, projecting to an arithmetic residue generator. Its $d$-th power is its transfer to the subgroup for $F_d$, by the cyclic coset transversal. Under reciprocity transfer corresponds to the inclusion $F^\times\to F_d^\times$, where $\pi_F$ has been killed. The resulting lift has order $d$ in the finite quotient.
+
+Let $U$ be the signed permutation $d$-space with words $M_0$ and shift $X$. Its coordinate characters are distinct. If a coordinate equaled its translate by $0<j<d$, shift invariance would imply $(X^j-1)M_0=0$. Thus $(X^d-1)/(X-1)^2$ would divide $X^j-1$ and hence $X^{\gcd(d,j)}-1$, whose degree is at most $d/2<d-2$. The label action is transitive, yielding absolute irreducibility. The words have even parity and the shift has odd sign, so $\chi=\det U$ is unramified quadratic. The quotient $M_0/(X-1)^3R_0$ defines a nontrivial character $\lambda$ invariant under shift, extended trivially over the cyclic complement. It is independent of $\chi$.
+
+On the coset $\chi=+1,\lambda=-1$ write the matrix as $mX^s$ with $s$ even and $v_{X-1}(m)=2$. The latter valuation on a representative is well defined since the modulus has valuation at least four. For $k=\gcd(d,s)$ (including $k=d$ if $s=0$), the cycle product bits are the coefficients of $m\bmod (X^k-1)$, since each cycle is a residue class modulo $k$. They cannot all be one: the all-ones word has valuation $2^{v_2(k)}-1$, which is below the modulus valuation and differs from two. If the common cycle length $d/k$ is odd, then $4\mid k$ and the reduction cannot be zero either. Thus an even positive-product cycle supplies both signs when $d/k$ is even, and cycles of both products supply the two signs when $d/k$ is odd. For $V=\chi\oplus U$, a mixed-characteristic lift follows by the correction $\delta\chi$ from \eqref{eq:obstruction}, and both signs survive. In characteristic two the obstruction vanishes. The lift and its one-line extension give dimensions $d+1,d+2$. Together the two constructions cover all $n\ge7$ in residue characteristic two.
+
+\subsection{Odd residue in dimensions \texorpdfstring{$2^a+1$ and $2^a+2$}{2\string^a + 1 and 2\string^a + 2}}\label{sec:powerexist}
+Write $D=2^a$ with $a\ge3$. First suppose $q\not\equiv\pm1\pmod D$. Let $e=\operatorname{ord}_D(q)$ and $K=F_e(u)$, where $F_e/F$ is unramified of degree $e$ and $u^D=\pi_F$. Apply the first-unit construction to the orbit of the weights $\zeta^i$ for $\zeta$ of order $D$. Choose generators acting on labels modulo $D$ by $t:i\mapsto i+1$ and $f:i\mapsto qi$. Opposition translates by $D/2$. Let $U$ denote the real $D$-space, $\chi=\det U$ and $\lambda$ the unramified sign. The two signs are independent since $\chi(t)=-1$.
+
+In the $\lambda$-negative coset the label map is $h(i)=Qi+j$ with $Q=q^s$ for some odd $s$, which can be taken positive. The sign of multiplication by $Q$ is $(-1)^{(Q-1)/2}$: on the even and odd halves it acts by two copies of multiplication modulo $D/2$, with an extra translation by $(Q-1)/2$ on the odd half. Translation by $j$ contributes $(-1)^j$.
+
+If $q\equiv1\pmod4$, then $Q\not\equiv1\pmod D$ because $e$ is a nontrivial power of two. There is a moved label $i$ with $v=v_2(h(i)-i)<a$. In
+\[
+ h^{2^r}(i)-i=(h(i)-i)(1+Q+\cdots+Q^{2^r-1})
+\]
+the second factor has valuation $r$: successively doubling factors the geometric sum by $1+Q^{2^j}$, each of valuation one. Taking $r=a-1-v$ reaches opposition.
+
+If $q\equiv3\pmod4$ and $\chi=+1$, then $j$ is odd, so the initial displacement is odd. Now the geometric sum for $r\ge1$ has valuation $v_2(Q+1)+r-1$, since every subsequent factor has valuation one. Odd $s$ gives $v_2(Q+1)=v_2(q+1)\le a-1$. Taking $r=a-v_2(q+1)$ reaches opposition. In either case the paired cycle supplies the required signs for every wild translate.
+
+For $q\equiv-1\pmod D$ use a different orbit. Put $M=D/2$ and take unramified degree $D$ with $u^M=\pi_F$. In $\F_{q^D}$ choose $\zeta$ of order $M$ and $b$ with $b^{q^2-1}=\zeta$. This is solvable since the norm of $\zeta\in\F_{q^2}$ to that subfield from $\F_{q^D}$ is $\zeta^{D/2}=1$. On $b_i=b^{q^i}$, Frobenius acts by $i\mapsto i+1$ and has orbit length $D$: its square acts on $b$ with orbit length $M$, and $D$ is a power of two. Its $D/2$ power negates every weight, because $(f^2)^{M/2}(b)=\zeta^{M/2}b$. Multiplication by $\zeta$ advances the even labels by two and retreats by two on the odd labels, since $q\equiv-1\pmod M$. It acts by two $M$-cycles, hence $\chi$ is unramified. The tame sign $\lambda(t)=-1,\lambda(f)=+1$ exists by the tame relation. At $t^jf^{2k}$ with $j$ odd, the steps within the two sets of $M$ labels are $k+j$ and $k-j$. Their difference $2j$ is nonzero modulo $M\ge4$. A nonzero step generates a subgroup containing the unique involution of those labels, which is opposition. The affine test from the preceding cases can fail here, as the verifier demonstrates for $q=7$.
+
+In all cases $V=\chi\oplus U$. Correct $w_2$ by the Hilbert pairing using $4\mid D$ and $\chi\ne1$. This preserves the determinant and the two eigenvalues in the required coset. The lift can also be seen directly on the tame Weil group. Let $T,H$ be spin lifts of the oriented tame generators. The defect $HTH^{-1}T^{-q}$ is a sign. For the volume $\Omega$ of $U$, $\Omega^2=1$ and its commutator with a lift is $\chi$ there. In the affine case replacing $H$ by $\Omega H$ reverses the defect since $\chi(t)=-1$. In the alternate case replacing $T$ by $\Omega T$ reverses it since $\chi(f)=-1$, $\chi(t)=+1$ and $q$ is odd. These changes twist $U$ by an unramified or a tame ramified quadratic sign, respectively. The inertia lift has $2$-power order and the positive defect gives the tame relation. The unique odd-order wild lifts combine with it as in Section~\ref{sec:spin8}. Stability follows from \eqref{eq:columns}, and the independent sign from the cycle test gives unacceptability. One-line extension proves existence also in $D+2$.
+
+\subsection{Exclusion in \texorpdfstring{$D+1$ when $q\equiv1\pmod D$}{D + 1 when q is 1 modulo D}}\label{sec:powerexclude}
+Suppose a counterexample in dimension $D+1$ exists. By \eqref{eq:shape} write $V=\chi\oplus U$ with $\dim U=D$ and take an independent local witness $\lambda$. Both signs factor through the finite spin image $G$: in particular the negative of the identity cannot be conjugate to the identity. Let $P$ be the wild inertia image. Its irreducible degrees are powers of the odd prime $p$, and the degree of a constituent of $U|_P$ divides $D$ by the single-orbit decomposition with constant multiplicities. Thus all weights are lines as $P$-representations. No weight is trivial, since there is one orbit and wild action is nontrivial by the earlier tame exclusion.
+
+Weights occur in opposite pairs. If their common multiplicity is $m$, a pair contributes one real $2m$-space with its complex structure. Permuting such spaces is proper, and a complex-linear isomorphism is proper. Exchange of a weight with its opposite acts antilinearly and has sign $(-1)^m$. Thus $m$ even would make $\chi$ trivial. Since $m\mid D$, it follows that $m=1$. There are $D$ distinct lines, and $\chi$ is the sign of their permutation because opposite phases cancel.
+
+A Sylow $2$-subgroup $S$ of $G$ embeds in $G/P$ and acts transitively on the $D$ lines. Indeed choose a Sylow subgroup containing a Sylow subgroup of a point stabilizer. Its orbit then has size the $2$-part of the full index, namely $D$. Sylow conjugacy gives the assertion for every $S$. The intersection of the embedded $S$ with tame inertia is cyclic, say generated by $t$, possibly the identity, and the quotient of $S$ by this subgroup is cyclic. Conjugation on $t$ raises it to $q^u$ for some nonnegative residue exponent $u$, by the tame relation in $G/P$ and injectivity on $S$. The permutation order of $t$ divides $D$, since a $2$-element acting on $D$ letters has no longer cycle. Thus $q\equiv1\pmod D$ makes the permutation image of $S$ abelian. A faithful transitive abelian permutation group is regular, because a point stabilizer in it fixes every point. The sign $\chi$ is nontrivial on $S$ by odd index. A translation in a regular group of order $D$ has odd sign only when it has order $D$, since all its cycles have the same length. Thus the permutation image is cyclic with generator a $D$-cycle, represented by $h\in S$. Opposition commutes with this cycle and has order two, so equals the permutation of $h^{D/2}$.
+
+We need the order of $t$ in Spin. Let $e$ be its permutation order. If $e>1$, each cycle of $t$ contains opposition, so its phase product is one. The vector order on $V$ is then $e$. For $e\le D/2$ the spin order divides $2e\mid D$. If $e=D$, the eigenvalues on $U$ are all $D$-th roots once, and the determinant line contributes a second $-1$. Beside one fixed axis the plane angles can be chosen up to signs as $2\pi k/D$ for $1\le k\le D/2$. The $D$-th power of either lift is $(-1)^{1+\cdots+D/2}=1$ since $4\mid D/2$. If $e=1$, $t$ is diagonal on the lines and opposite phases are inverse. Conjugation by $h^{D/2}$ inverts the vector action of $t$, but also raises $t$ to $q^u$. As $q^u+1$ has $2$-adic valuation one, the vector order divides two and the spin order divides four. This proves $t^D=1$ in all cases. The inertia subgroup in $S$ is therefore central since $q\equiv1\pmod D$, and $S$ is abelian because the quotient is cyclic.
+
+The characters $\chi,\lambda$ remain independent on $S$ since it surjects onto their elementary abelian quotient. The cyclic permutation image has only one nontrivial sign, namely $\chi$. Thus there is $b$ in the permutation kernel with $\lambda(b)=-1$. It acts diagonally on $U$, and commutation with the transitive monomial operator $h$ makes this diagonal scalar. Reality forces the scalar to be $\pm1$. The determinant line is positive on $b$, so the local sign test forces the scalar on $U$ to be $-1$. Both possible spin lifts are signed volumes of $U$. Conjugation by $h$ negates the volume since $\chi(h)=-1$, contradicting commutativity of $S$. This proves the exclusion in $D+1$.
+
+\subsection{Odd factors}
+Let $m$ be odd. Enlarge the unramified degree $e$ of the applicable power-of-two construction by the factor $m$. Let $c_0,\ldots,c_{m-1}$ be a normal basis of $\F_{q^m}/\F_q$ in Frobenius order and replace the original weights $b_i\in\F_{q^e}$ by $b_i c_j$ in $\F_{q^{em}}$. They are distinct: equality would put the ratio of the $c_j$ in $\F_{q^e}\cap\F_{q^m}=\F_q$, forcing equality of the indices by the normal basis property. Opposition acts on the first label only. Inertia acts there as before and Frobenius also advances the new label. The $e$-th power of Frobenius fixes the old labels and cycles the new ones transitively, so the enlarged orbit is transitive.
+
+The first-unit extension still splits even if $p\mid m$. The cyclic tame inertia subgroup of order $D$ or $D/2$ acts on the additive first-unit space $P$ by a nontrivial scalar, hence has zero invariants and zero higher cohomology by coprime order. The group-extension cohomology spectral sequence gives $H^2(A,P)=0$ for the enlarged tame group $A$. This removes the extension obstruction. The determinant of the enlarged permutation is the old one because $m$ is odd and rotations of the new labels are even permutations. On a chosen old paired cycle, a power sends the old label to its opposite. Multiplying the exponent by the odd period of the new label fixes the new label and still reaches the old opposite. Thus the sign test survives. The twist correction on the $Dm$-space and one-line extension now prove the sufficient rows of Table~\ref{tab:existence}.
+
+The obstruction in Section~\ref{sec:powerexclude} uses a transitive Sylow action on $D$ letters and the spin inertia order. It gives the converse for $D+1$. In odd dimensions $11,13,15$, for example, at odd residue characteristic \eqref{eq:shape} and the wild-action test give the necessary shapes $1+10,1+12,1+14$ and the exact witness-coset condition on a lift. The arithmetic existence question in those cases remains open here. This completes Theorem~B.
+
+\section{Tuple conjugacy and the fixed infinitesimal parameter}\label{sec:exceptional}
+
+\subsection{An exceptional triple obstruction}
+Let $J$ be a connected simple complex group of one of the four types in Table~\ref{tab:exceptional}, and take $A\simeq\F_3^3$ from the indicated row of An--Dietrich--Litterick \cite[Prop.~6.1, Table~3 and Rem.~6.2]{ADL}.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Type or form & Subgroup label in \cite{ADL} & Class of all $26$ nonidentity elements\\
+\midrule
+$F_4$ & $3^3$ & $3C$\\
+$E_{6,\mathrm{sc}}$ & $3^3$ & $3C$\\
+$E_{6,\mathrm{ad}}$ & $(3^3)_b$ & $3C$\\
+Both forms of $E_7$ & $3^3$ & $3C$\\
+$E_8$ & $(3^3)_b$ & $3B$\\
+\bottomrule
+\end{tabular}
+\caption{Rank-three elementary abelian subgroups with normalizer action $\SL_3(3)$.}
+\label{tab:exceptional}
+\end{table}
+
+The normalizer quotient by the full centralizer in each row is isomorphic to $\SL_3(3)$ and acts faithfully on $A$. It acts with determinant one since elementary transvections generate and each is a commutator using a third index. The orders then identify the image with the whole determinant-one subgroup. The two forms of $E_6$ have separate rows, and for $E_7$ the central kernel of order two gives unique lifts of the odd-order subgroups. These statements hold also in the compact forms. Put the finite subgroup in a maximal compact and write a complex conjugator of compact tuples by polar decomposition. Its positive factor centralizes the source tuple, since conjugation takes unitary matrices to unitary matrices in a faithful unitary model. The compact factor therefore implements the same conjugation.
+
+Let $i:A\hookrightarrow J$ be inclusion. For an ordered pair with span $U$, $\dim U\le2$, extend $-I_U$ by an automorphism of a complementary space of determinant $(-1)^{\dim U}$. This is a determinant-one map and hence is implemented by the normalizer. A conjugator between $i$ and $i\circ(-I)$ on an ordered basis would induce $-I$ on $A$, with determinant $-1$. No such conjugator exists. The obstruction is sharp at tuple size three.
+
+For $F=\Q_3(\zeta_3)$, the cube-class rank of $F^\times$ is four: valuation contributes one, $3$-power torsion contributes one since $\mu_3\subset F$, and the free principal units contribute $[F:\Q_3]=2$. Reciprocity gives a quotient $W_F\twoheadrightarrow A$. Inflating the two embeddings and taking trivial Deligne $\SL_2$ retains the pair and triple assertions. Their infinitesimal parameters are inequivalent because the Deligne factor is trivial. Every algebraic $J$-representation has two pullbacks with equal characters on the finite group $A$, so the pullbacks are isomorphic. To test weak equivalence in the full split $L$-group, as in \cite[Def.~13.2]{CHL}, decompose any finite-dimensional representation into $J$-isotypic factors $V_\mu\otimes M_\mu$. The common Weil projection acts on $M_\mu$, and the intertwiner for $V_\mu$ tensored with the identity on $M_\mu$ commutes with that action. Taking the direct sum proves weak equivalence, even when the commuting Weil action on $M_\mu$ is nonsemisimple.
+
+\subsection{Two one-dimensional orbits for split \texorpdfstring{$\SO_{10}$}{SO(10)}}
+Over $\Q_5$ let $\alpha,\beta$ be independent quartic characters on valuation and residue units. Their joint image is $C_4^2$. Write $\nu=|\cdot|$, let $H(U)=U\oplus U^\vee$ carry its evaluation pairing, and set the dual component of the first parameter to
+\begin{equation}\label{eq:so10phi}
+ \phi_1=H(\alpha)\oplus H(\beta)\oplus H(\alpha\beta)
+              \oplus H(\nu^{1/2}\boxtimes\mathrm{Std}_{\SL_2}).
+\end{equation}
+The action has determinant one. It is algebraic on $\SL_2$, has finite inertia and semisimple Weil values. Its full parameter has the standard Weil projection. Define the infinitesimal parameter by evaluating the dual component on the graph of $w\mapsto\operatorname{diag}(\nu^{1/2}(w),\nu^{-1/2}(w))$ in $W_F\times\SL_2$. The five torus coordinates are
+\[
+ (\alpha,\beta,\alpha\beta,\nu,1).
+\]
+Let $j$ swap the last isotropic axis and its dual, and fix the other eight axes. This improper isometry fixes $\lambda$ pointwise. Put $\phi_2=j\phi_1j^{-1}$ with the same Weil projection.
+
+Define $H_\lambda=Z_{\SO_{10}}(\lambda)$ and
+\[
+ V_\lambda=\{X\in\mathfrak{so}_{10}(\C):
+               \operatorname{Ad}(\lambda(w))X=\nu(w)X\text{ for all }w\}.
+\]
+The ten weight lines for $\lambda$ have distinct characters except for the two trivial lines of the last plane. Its orthogonal centralizer is scalings on the first four hyperbolic pairs and $\OO(2,\C)$ on the last plane. Each of the first four scalings has determinant one, so $H_\lambda$ is precisely the torus. Among the roots $\pm e_i\pm e_j$, the norm exponent forces $+e_4$ and the remaining finite factor must be trivial. Therefore
+\begin{equation}\label{eq:so10vogan}
+ V_\lambda=\mathfrak g_{e_4-e_5}\oplus\mathfrak g_{e_4+e_5}.
+\end{equation}
+On the defining two-space the raising operator in \eqref{eq:so10phi} takes the fifth axis to the fourth, with its dual action on the paired axes. It spans the first root line of \eqref{eq:so10vogan}. Conjugation by $j$ gives the second. A nonzero root character of a complex torus is surjective onto $\C^\times$, so each $H_\lambda$-orbit is its punctured line. The orbits are distinct and one-dimensional, and their closures meet only at zero. A simultaneous $\SO_{10}$ conjugator of the parameters would centralize the common $\lambda$ and carry one root line to the other, which is impossible for the torus.
+
+In the ambient group the proper Weyl element that changes the signs of $e_1$ and $e_5$ interchanges the two roots in \eqref{eq:so10vogan}. It is represented by swapping the first and last hyperbolic pairs' axes with their respective duals, a product of two reflections. It changes the first coordinate of $\lambda$ from $\alpha$ to $\alpha^{-1}$, and $\alpha$ has order four. Thus the nonzero vectors are in a single ambient $\SO_{10}$ nilpotent orbit, although the proper Weyl element exchanging the punctured lines does not preserve $\lambda$.
+
+For every $w$ one of $\alpha(w),\beta(w),(\alpha\beta)(w)$ is real, since two odd quartic exponents have even sum. Swapping axes on that hyperbolic plane commutes with $\phi_1(w,g)$ for every $g\in\SL_2$. Its product with $j$ is proper and gives elementwise conjugacy. More generally the two dual-component morphisms factor through the reductive group $C_4^2\times\mathbb G_m\times\SL_2$ via the two quartic characters and $\nu^{1/2}$. The finite-character-plane argument applies at every point of this group. In each algebraic $\SO_{10}$ representation the two pullbacks to this group have equal traces and are semisimple, hence are isomorphic. Tensoring the resulting intertwiners with the identity on the Weil multiplicity spaces as above proves weak equivalence for the full split $L$-group. This proves the fixed-$\lambda$ control and completes Theorem~C.
+
+\subsection{Transporters for an ambient conjugacy class}
+For $J\subset H$ and $r:\Delta\to J$, the locally $J$-conjugate fiber inside the ambient $H$-class is
+\[
+ C_H(r)\backslash
+ \{hJ\in(H/J)^{r(\Delta)}:
+            hJ\in C_H(r(s))J/J\ \text{for all }s\in\Delta\}.
+\]
+Indeed, $hJ$ represents $h^{-1}rh$. Being fixed means that the image lies in $J$, and the single-element membership condition is the existence of a $J$-conjugator there. Right $J$ and left $C_H(r)$ are exactly the two identifications of representatives. Equivalently, for parameters with the same Weil projection, the ratio $\psi(s)\phi(s)^{-1}$ is a cocycle for conjugation by $\phi$. Global conjugacy means it is a coboundary and local conjugacy means its cyclic restrictions are trivial. After alignment on the infinitesimal graph the remaining conjugator belongs to its centralizer. In a faithful $d$-dimensional matrix model the linear simultaneous-intertwiner space is cut out by at most $d^2$ source elements: add one lowering its dimension until the full intersection is reached. One must still impose membership in the specified conjugating group.
+
+\section{Exact verification}\label{sec:verification}
+
+The accompanying script uses the Python~3.12 standard library. Run it from the source directory with assertions enabled.
+\begin{verbatim}
+python3.12 -B verify/verify_all.py
+\end{verbatim}
+The script checks the parity-and-sign table by finite Weyl orbits in dimensions $3$ through $12$, diagonal-code fibers, and the full-spectrum order-four test on a finer grid, which rejects $48$ false shortcuts. The Clifford checks multiply ordered blades indexed by $I,J$ to obtain the blade $I\mathbin{\triangle}J$ with sign
+\[
+ (-1)^{|I\cap J|+\#\{(i,j)\in I\times J:i>j\}} .
+\]
+This counts repeated generators and swaps. The script retains signs when rescaling by positive common factors. It verifies the dimension-eight tame relations and orbit and centralizer data for both residue classes modulo four, enumerating wild translates at $q=3,5,7,13,17$. It checks the affine and alternate cycles in the power-of-two constructions and binary code conditions in three dyadic dimensions. In dimension nine the $168$ failures at $q=7$ belong to the deliberate test of the discarded affine model. The alternate model passes all eight required permutation cosets. Finally the script checks all $729$ ordered pairs for the $\SL_3(3)$ action, and all $40$ roots and $1920$ Weyl elements for the torus computation in $\SO_{10}$. The uniform claims use the proofs above and their class field theory and subgroup classification inputs.
+
+\begin{thebibliography}{99}
+
+\bibitem{ADL}
+J.~An, H.~Dietrich, and A.~J.~Litterick,
+\href{https://doi.org/10.1090/tran/9140}{\emph{Elementary abelian subgroups: from algebraic groups to finite groups}},
+Trans. Amer. Math. Soc. \textbf{377} (2024), no.~12, 8335--8380.
+\href{https://arxiv.org/abs/2303.02364}{arXiv:2303.02364}.
+
+\bibitem{CG}
+G.~Chenevier and W.~T.~Gan,
+\href{https://doi.org/10.1007/s42543-023-00083-3}{\emph{$\Spin(7)$ is unacceptable}},
+Peking Math. J. \textbf{8} (2025), no.~4, 601--639.
+Numbering from \href{https://arxiv.org/abs/2303.15897v1}{arXiv:2303.15897v1} (2023).
+
+\bibitem{CHL}
+C.~Cunningham, A.~Hazeltine, B.~Liu, C.-H.~Lo, M.~Ray, B.~Xu, and J.~Sch\"urmann,
+\emph{Geometrization of Kottwitz--Shelstad transfer and Vogan's conjecture on local Arthur packets},
+\href{https://arxiv.org/abs/2611.03342v1}{arXiv:2611.03342v1} (2026).
+
+\bibitem{KS}
+A.~Kret and S.~W.~Shin,
+\href{https://doi.org/10.4171/JEMS/1179}{\emph{Galois representations for general symplectic groups}},
+J. Eur. Math. Soc. \textbf{25} (2023), no.~1, 75--152.
+
+\bibitem{LM}
+H.~B.~Lawson, Jr. and M.-L.~Michelsohn,
+\emph{Spin geometry},
+Princeton Mathematical Series, vol.~38, Princeton University Press, Princeton, NJ, 1989.
+
+\bibitem{P27}
+D.~Leen,
+\href{https://github.com/dleen/math/blob/main/preprints/27-dyadic-spin7-spin8-acceptability/paper.pdf}{\emph{Dyadic Parameters for $\Spin(7)$ and Elementwise Conjugacy in $\Spin(8)$}},
+Preprint~27 (2026).
+
+\bibitem{P29}
+D.~Leen,
+\href{https://github.com/dleen/math/blob/main/preprints/29-two-level-weight-structure-bzsv/paper.pdf}{\emph{Two-Level Weight Connectivity, Linear Lowering Crossings in Relative Langlands Duality, and Orbit-Dimension Stability for Vogan Varieties}},
+Preprint~29 (2026).
+
+\bibitem{Serre}
+J.-P.~Serre,
+\emph{Local fields}, translated by M.~J.~Greenberg,
+Graduate Texts in Mathematics, vol.~67, Springer-Verlag, New York, 1979.
+\href{https://doi.org/10.1007/978-1-4757-5673-9}{doi:10.1007/978-1-4757-5673-9}.
+
+\bibitem{Tate}
+J.~Tate,
+\emph{Number theoretic background},
+in \emph{Automorphic forms, representations and $L$-functions}, Part~2,
+Proc. Sympos. Pure Math., vol.~33, Amer. Math. Soc., Providence, RI, 1979, 3--26.
+
+\bibitem{Yu}
+J.~Yu,
+\href{https://doi.org/10.1007/s42543-021-00038-6}{\emph{Acceptable compact Lie groups}},
+Peking Math. J. \textbf{5} (2022), no.~2, 427--446.
+
+\end{thebibliography}
+\end{document}

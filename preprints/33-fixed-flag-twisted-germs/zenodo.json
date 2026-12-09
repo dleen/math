@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "title": "Fixed-Flag Twisted Character Germs, Bi-Torsor Wavefront Collapse, and the GL₅ Speh Quotient for Every Odd Residual Characteristic",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-08",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "A fixed-isotropic-flag identity expresses normalized induced twisted character germs using ordinary outer characters, twisted middle characters, and the absolute tangent determinant. It proves Liu–Shahidi Conjectures 1.2 and 1.3 for the admissible pure-pair families over characteristic-zero local fields of every odd residual characteristic. For the GL₅ Speh quotient U(ρ, 2) × 1, a split Springer fibre gives the exact standard-module subregular coefficient −2d(ρ)/d(St₂). A split Bessel calculation and localized transfer separate the standard and tempered subregular germs and give the singleton partition [3,1,1] for the quotient.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "twisted character germs",
+      "fixed isotropic flags",
+      "wavefront sets",
+      "Arthur parameters",
+      "Speh representations",
+      "endoscopic transfer",
+      "Springer fibres"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/tree/main/preprints/33-fixed-flag-twisted-germs",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      }
+    ]
+  }
+}

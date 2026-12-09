@@ -1,0 +1,351 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\emergencystretch=2.5em
+\raggedbottom
+\hypersetup{hidelinks,pdfauthor={David Leen},
+  pdftitle={Two-Sided Sharpening of Chenevier's Hypersurface Constant via Reshaped Weil Windows, Rankin--Selberg Positivity, and Level-One Symplectic Witnesses}}
+
+\newtheorem*{theorema}{Theorem A}
+\newtheorem*{theoremb}{Theorem B}
+\newtheorem*{theoremc}{Theorem C}
+\newtheorem*{theoremd}{Theorem D}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\HW}{\mathrm{HW}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sinc}{\operatorname{sinc}}
+
+\title[Chenevier's Hypersurface Constant]{Two-Sided Sharpening of Chenevier's Hypersurface Constant via Reshaped Weil Windows, Rankin--Selberg Positivity, and Level-One Symplectic Witnesses}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{December 2026}
+\subjclass[2020]{11G40, 11F70, 14J70, 60F05}
+\keywords{hypersurfaces over the integers, Weil explicit formula, Rankin--Selberg, Hodge numbers, symplectic cusp forms}
+
+\begin{document}
+\begin{abstract}
+Let $R=n(d-2)/d$ for a degree-$d$ hypersurface in $\mathbb P^{n-1}$. For odd $n$, standard Hasse--Weil analytic hypotheses and purity obstruct hypersurface Hodge data with $R\le772$. Compatible level-one isobaric automorphy strengthens the obstruction to $R\le859$ in odd parity and excludes $555\le R\le751$ in even parity. This uses a joint standard and Rankin--Selberg explicit formula with the full pole multiplicity for repeated constituents. For actual hypersurfaces smooth over $\Z$, the standard Hasse--Weil hypothesis and point counts give $R>1100$ in odd parity and $R>907$ in even parity. In the opposite direction we construct $\Pi_{925,1874,6}$ from 513 symplectic supports. Its ratio $865800/937$ is the exact minimum for a specified family of published suppliers. It gives a motivic upper bound conditional on realization of the constituents. Exact integer arithmetic and Arb enclosures certify the finite calculations and the uniform intervals.
+\end{abstract}
+\maketitle
+
+\section{Statements and normalizations}
+
+Fix integers $n,d\ge3$ and put $R=n(d-2)/d$, $v=R/3$ and $\epsilon=n\bmod 2$. For $i\equiv n\pmod 2$ with $|i|\le n-2$, let
+\begin{equation}\label{eq:hodge}
+ h(i)=[t^{(n-i)d/2-n}](1+t+\cdots+t^{d-2})^n,\qquad
+ \beta=\frac{(d-1)^n+(-1)^n(d-1)}{d},\qquad \mu(i)=h(i)/\beta .
+\end{equation}
+Use zero for negative coefficient indices and for $i$ outside the indicated lattice and range. The Jacobian ring description gives the primitive middle Hodge multiplicities $h(i)$ at doubled unitary weight $i$ (Hodge difference $i$), with $h(-i)=h(i)$ and total rank $\beta$ \cite[\S2]{Ch}. The even full middle cohomology adds a Lefschetz class at $i=0$. Here $C_{\rm hyp}$ is the infimum of $R$ over odd $n$ for which such middle Hodge data can be realized by a pure effective motive with algebraic coefficients and everywhere good reduction.
+
+For odd $n$, the standard analytic hypotheses on pure conductor-one data mean that the unitary-normalized completed standard and dual functions have local factors of the given Hodge type and are entire and bounded in vertical strips. Their functional equation is $\Lambda(s,M)=\omega\Lambda(1-s,M^\vee)$ with $|\omega|=1$. Purity means that every normalized finite reciprocal root has absolute value one, under the complex embedding used for the $L$-functions. For geometric cohomology, $\HW(Z)$ has the meaning of \cite[\S1.2]{Ch}. The full completed function satisfies the conductor-one functional equation, and its quotient by $\xi(s)^{r_Z}$ is entire and bounded in vertical strips. Here $\xi(s)=\Gamma_{\R}(s)\zeta(s)$, $r_Z=0$ in odd parity, and in even parity $r_Z$ is the rank of rational middle algebraic cycle classes, including Lefschetz.
+
+\begin{theorema}
+Suppose $n$ is odd. If a pure effective motive over $\Q$ with coefficients in $\overline{\Q}$, good reduction everywhere and the Hodge multiplicities \eqref{eq:hodge} satisfies the standard and dual analytic hypotheses above, then $R>772$.
+\end{theorema}
+
+\begin{theoremb}
+Suppose pure primitive Hodge and Frobenius data as in \eqref{eq:hodge} admit a compatible unitary isobaric realization on $\GL_\beta/\Q$, unramified at every finite prime. Compatibility requires the normalized Frobenius polynomials at every finite prime and a real Weil parameter of the given Hodge type at infinity. The cuspidal constituents may have arbitrary multiplicities and may have nonregular weights. If $n$ is odd, then $R>859$. If $n$ is even and $R\ge555$, then $R>751$.
+\end{theoremb}
+
+\begin{theoremc}
+Let $Z\subset\mathbb P^{n-1}_{\Z}$ be a degree-$d$ hypersurface smooth over $\Z$ and assume $\HW(Z)$. Then $R>907$ for even $n$ and $R>1100$ for odd $n$.
+\end{theoremc}
+
+In odd parity, $\Pi_{n,d,f}$ is Chenevier's set of isobaric sums of regular algebraic, self-dual symplectic level-one cuspidals of ranks at most $2f$ and with weight multiplicities $h(i)$ \cite[\S\S1.3, 7]{Ch}. A support $F$ lists the positive odd doubled weights of a constituent. Let $\mathcal S$ consist of the positive symplectic listings of Chenevier--Ta\"ibi through rank $16$, the positive symplectic listings in Ta\"ibi's complete archive through rank $12$, the supports in Chenevier's Table~3, and all the singleton and exceptional-first pair suppliers of his Table~2 and its accompanying lemma. Section~\ref{sec:witness} specifies the family and its normalization.
+
+\begin{theoremd}
+One has $\Pi_{925,1874,6}\ne\varnothing$. The ratio
+\[
+ C_* =\frac{865800}{937}=924.0128068303\ldots
+\]
+is the minimum of $R$ over odd $n$ and $d\ge3$ for which the positive Hodge vector can be supplied by $\mathcal S$. The lower bound for this minimum holds even for nonnegative real support multiplicities. If each constituent used in the witness is realized by a motive with the prescribed Hodge type and good reduction everywhere, after the appropriate Tate twist, then $C_{\rm hyp}\le C_*$.
+\end{theoremd}
+
+For Chenevier's Question E, Theorems A and B give $772\le C_{\rm hyp}$ under standard analytic hypotheses and $859\le C_{\rm hyp}$ under compatible automorphy, respectively. Theorem D uses algebraic coefficients for the motivic implication, corresponding to Question C of \cite{Ch}. A rational Satake polynomial condition as in Question D requires a further argument. The odd bound in Theorem C exceeds $C_*$ because actual hypersurfaces supply an additional finite-prime constraint. The even bound concerns the other parity and lies below $C_*$.
+
+\section{Weil windows and the standard inequality}
+
+\subsection{Positivity and archimedean evaluation}
+
+For $|u|\le1/2$ set $h_a(u)=\cos(\pi u)+a\cos(3\pi u)$ and extend it by zero. Define
+\[
+ g_a(x)=\frac{\int_{\R}h_a(u)h_a(u+x)\,du}{\|h_a\|_2^2},\qquad
+ H(t)=\frac{g_a(t/L)}{\cosh(t/2)}.
+\]
+The support is $[-L,L]$, with zero at the endpoints. For every coefficient used here $h_a\ge0$, since on its defining interval it equals $\cos(\pi u)(1-3a+4a\cos^2(\pi u))$. Thus $0\le H\le1$ by Cauchy--Schwarz. The zero extension of $h_a$ has an $L^2$ weak derivative. Its autocorrelation is $C^2$, as the second derivative is the negative autocorrelation of that derivative.
+
+Use $\widehat H(\xi)=\int H(t)e^{-2\pi i t\xi}\,dt$ and $\Phi_H(s)=\widehat H((1/2-s)/(2\pi i))$. On $|\Im\xi|=1/(4\pi)$,
+\[
+ \Re\widehat H(\xi)=
+ \frac{L\,|\widehat{h_a}(L\Re\xi)|^2}{\|h_a\|_2^2}\ge0.
+\]
+Integration by parts gives uniform decay of $\widehat H$ as $|\Re\xi|\to\infty$ in the strip. The harmonic minimum principle on increasing rectangles implies $\Re\Phi_H(s)\ge0$ for $0\le\Re s\le1$. In particular the sign holds without a zero-location assumption inside the strip. For $a=0$, $g_a(x)=(1-x)\cos(\pi x)+\sin(\pi x)/\pi$ for $0\le x\le1$. At $L=\log2$ this recovers the window in \cite[\S3.4]{Ch}.
+
+Write $\mathcal J_H$ for the gamma contribution in the normalization of \cite[\S3.2]{Ch}, and let $J_H(i)=\mathcal J_H(\Gamma_{\C}(s+i/2))$ for $i\ge0$. The regularized integral in that section gives
+\begin{equation}\label{eq:J}
+ J_H(i)=\log(2\pi L)+\gamma+
+ \int_0^1\frac{g_a(x)e^{-iLx/2}(Lx)/\sinh(Lx)-1}{x}\,dx .
+\end{equation}
+Here $i$ in the exponent is the real weight index. Subtracting the formulas at $i$ and $i-4$ gives
+\[
+ J_H(i)=J_H(i-4)-2L\int_0^1 g_a(x)e^{-(i-2)Lx/2}\,dx \quad (i\ge4).
+\]
+The integral also gives $-L/2\le J_H'(i)\le0$. Put
+$\delta_H=\int_0^\infty H(t)/(2\cosh(t/2))\,dt$.
+Gamma duplication and the real gamma integral give
+\begin{equation}\label{eq:real}
+ 2\mathcal J_H(\Gamma_{\R}(s))=J_H(0)+\delta_H,\qquad
+ 2\mathcal J_H(\Gamma_{\R}(s+1))=J_H(0)-\delta_H .
+\end{equation}
+Since $J_H(0)-J_H(2)=\int_0^\infty H(t)e^{-t/2}\,dt\ge\delta_H$,
+both real contributions are nonnegative for the standard even windows, where $J_H(2)>0$ is checked below.
+
+\subsection{Standard and geometric prime charges}
+
+For a prime power $Q=p^k$ put $c_Q(H)=2H(\log Q)\log p/\sqrt Q$. Let $x_Q$ be the real part of the unitary-normalized primitive Frobenius trace divided by $\beta$. Remove the trivial factors in the completed standard function. In even geometric cohomology this removes the Lefschetz class and $r'=r_Z-1$ other classes. For automorphic data let $r'$ be the multiplicity of the trivial constituent in the primitive isobaric sum. In odd parity $r'=0$ and always $r'\le h(0)$.
+
+Taking the real part of the conductor-one explicit formula after this removal and multiplying by $2/\beta$ gives
+\begin{equation}\label{eq:standard}
+ E_*^H+\sum_Q c_Q(H)(x_Q-r'/\beta)\le0,\qquad
+ E_*^H=\sum_{i\ne0}\mu(i)J_H(|i|).
+\end{equation}
+The zero contribution has the required sign by strip positivity. The terms at weight zero left after removing trivial factors are nonnegative by \eqref{eq:real}. For a standard and dual pair the two prime sums are averaged, which gives the real trace in \eqref{eq:standard} because the normalized reciprocal roots are unitary. This is the conductor-one form of the formula used in \cite[\S3.3]{Ch}. For ordinary odd pure data, $|x_Q|\le1$, and for $(L,a)=(0.85,-0.04)$ the finite charge is the single worst-case term $c_2(H)$.
+
+For actual $Z$, let $T_Q$ be the unnormalized primitive Frobenius trace over $\mathbb F_Q$ and let $S_Q=1+Q+\cdots+Q^{n-2}$. The trace formula and the ambient projective point count give
+\begin{equation}\label{eq:geometry}
+ -S_Q\le (-1)^{n-2}T_Q=\# Z(\mathbb F_Q)-S_Q\le Q^{n-1}.
+\end{equation}
+As $S_Q\le Q^{n-1}$, this gives $|x_Q|\le Q^{n/2}/\beta$. For $Q=2,3$ it is at most $6(\sqrt3/2)^n$, using $\beta\ge (d-1)^n/(2d)$ and the decrease of $d/(d-1)^n$ for $d\ge3$. On the geometric verification intervals $n>555$, and the total charge at these two primes from $x_Q$ is less than $10^{-20}$, using $H\le1$. For larger prime powers the bound is $|x_Q|\le1$. In the even case the subtraction of $r'/\beta$ is charged on \emph{all} active prime powers.
+
+\section{Gaussian comparison and interval bounds}
+
+For the parity lattice of $\mu$, let
+$\gamma_v^\epsilon(i)=e^{-i^2/(2v)}/m_\epsilon(v)$,
+where $m_\epsilon(v)$ is its normalizing sum. Characteristic functions in this section use $e^{ixt}$ at a lattice point $t$. On $[-\pi/2,\pi/2]$ use the norm
+$\|f\|_\star=\int |f(x)|\,dx/|x|$.
+The Fourier decomposition of \cite[\S\S5.2--5.6, 6.1]{Ch} yields, for $v\ge90$,
+\begin{equation}\label{eq:eta}
+ \|\widehat\mu-\widehat\gamma_v^\epsilon\|_\star
+ \le B(v):=\frac1{15v}+\frac{64}{945v^2}+10^{-12}.
+\end{equation}
+In that decomposition the main term is bounded by the first two terms divided by $1+(-1)^n/(d-1)^{n-1}$. The residual bound is $17n(7/8)^n$. Since $n>3v\ge270$, their combined extra cost is less than $10^{-12}$. The same Fourier reduction bounds the $J_H$ functional on differences of probability measures by $C_\epsilon\|H\|_\infty$ times the star norm, with $C_1=1/2$ and $C_0=\pi/4$. The comparison applies also to the tensor measures used below, which have finite first moments.
+
+Let $\Theta_\epsilon^H(v)$ be the $J_H(|i|)$ expectation for this discrete Gaussian and $\Theta_0^{H,*}(v)$ the even expectation conditional on $i\ne0$. They decrease with $v$. In each case differentiation is proportional to the covariance of $J_H(|i|)$ with $i^2$, which is nonpositive. For $v_0\le v\le v_1$ let $q_0=\sqrt{2/(\pi v_0)}$. The bounds used for $E_*^H$ are
+\begin{equation}\label{eq:F}
+ F=
+ \begin{cases}
+ \Theta_1^H(v_1)-B(v_0)/2,&\epsilon=1,\\
+ (1-q_0)\Theta_0^{H,*}(v_1)-\pi B(v_0)/4-10^{-12},&\epsilon=0.
+ \end{cases}
+\end{equation}
+For the even line, $\mu(0)\le\sqrt{2/(\pi v)}$ by \cite[\S4]{Ch}. Poisson summation gives
+\[
+ \left|\frac{m_\epsilon(v)}{\sqrt{\pi v/2}}-1\right|
+ \le \frac{2e^{-\pi^2v/2}}{1-e^{-\pi^2v/2}}.
+\]
+Thus the central Gaussian term $J_H(0)\gamma_v^0(0)$ offsets $J_H(0)\mu(0)$ up to $10^{-12}$, using the checked $0<J_H(0)<5$. The noncentral Gaussian mass is at least $1-q_0$, and the conditional expectation at the right endpoint is positive in the even intervals. This gives \eqref{eq:F} and also $r'/\beta\le q_0$.
+
+For the numerical bounds, all terminating decimals used as inputs denote exact rationals. Evaluate the four initial cases of \eqref{eq:J} by complex ball quadrature away from $0$. For $0\le x\le2^{-38}$ the derivative of $g_a(x)e^{-iLx/2}(Lx)/\sinh(Lx)$ has absolute value at most $3\pi+3L/2+L<100$ for $i=0,1,2,3$. Here $|g_a'|\le\|h_a'\|_2/\|h_a\|_2\le3\pi$ and $0\le\coth t-1/t\le1$ for $t\ge0$. The omitted integral therefore lies in $[-100,100]2^{-38}$. All other $J_H(i)$ are evaluated by the recurrence. In the Gaussian sums the terms with $|i|\ge200$ are bounded by integration from $199$, using $|J_H(i)|\le5+4i$ for positive $i$ and the decreasing exponential. The code encloses the numerator and the normalizing denominator separately.
+
+\section{Rankin--Selberg with repeated constituents}
+
+Write $\pi=\boxplus_j m_j\pi_j$ for distinct level-one unitary cuspidals. Put $z_Q=\tr(c_p(\pi)^k)/\beta$. The Rankin--Selberg formula for $\pi\times\pi^\vee$ is the sum of the formulas for the constituent pairs, with coefficients $m_jm_k$. The pair theory supplies conductor one, continuation, the functional equation and the strip bounds in the explicit formula \cite[\S2.3]{CT}. The poles at $0$ and $1$ each have total coefficient $m=\sum_jm_j^2$. The compatible real Weil parameters restrict to pure angular characters of $\C^\times$. This excludes nonzero imaginary norm shifts between constituents in the pole calculation. With pure finite parameters the tensor trace is $\beta^2|z_Q|^2$.
+
+Each copy of each constituent with largest doubled weight $i$ uses at least one of the $h(i)$ slots. Consequently
+\begin{equation}\label{eq:pole}
+ \sum_{j:\,\max(\pi_j)=i}m_j^2
+ \le\Big(\sum_{j:\,\max(\pi_j)=i}m_j\Big)^2
+ \le h(i)^2.
+\end{equation}
+The low motivic-weight classification of Chenevier--Lannes \cite[Theorem F]{CL} permits the sets
+\[
+ A_1=\{11,15,17,19,21,23,25,\ldots\},\qquad
+ A_0=\{0,22,24,26,\ldots\}
+\]
+of possible maxima for odd and even weights, respectively. The real Weil parameters enforce symmetry of exponents for each constituent. Thus the largest doubled weight equals its motivic weight, and the classification applies even to nonregular constituents. In the even case $0$ accounts for the trivial copies. By parity-lattice Fourier inversion and \eqref{eq:eta}, $\|\mu-\gamma_v^\epsilon\|_\infty\le B(v)/2$. Using $\sum_i(\mu(i)+\gamma_v^\epsilon(i))=2$ gives
+\begin{equation}\label{eq:P}
+ \frac{m}{\beta^2}\le\sum_{i\in A_\epsilon}\mu(i)^2\le
+ \sum_{i\in A_\epsilon}\gamma_v^\epsilon(i)^2+B(v).
+\end{equation}
+On each interval use the prefactor $2(1+10^{-99})/(\pi v_0)$ and exponent $-i^2/v_1$ for the Gaussian squares in \eqref{eq:P}. The Poisson estimate justifies the prefactor. Sum through $i\le200$ and bound the omitted squares by the integral from $199$. Let $P$ denote this upper bound with $B(v_0)$ added.
+
+In the tensor explicit formula use a window $G$. The doubled weight law of the tensor parameter is $\mu*\mu$, by symmetry. If $j\in W_\R$ represents the nonidentity coset of $W_\C$, the normalized archimedean functional has a correction at central weight of
+$\delta_G|\tr(j\mid\pi_\infty)|^2/\beta^2\ge0$
+relative to the $J_G$ expectation. Indeed \eqref{eq:real} supplies the sign difference at weight zero, which is the trace of $j$ on the tensor, since $j$ interchanges the nonzero weights.
+
+The star-norm comparison for $\mu*\mu$ versus $\gamma_v^\epsilon*\gamma_v^\epsilon$ costs at most $2B(v)$ by multiplying characteristic functions of modulus at most one. Completing the square at even index $k$ shows that the latter law is proportional to
+\[
+ e^{-k^2/(4v)}\sum_{i\equiv\epsilon\ (2)}e^{-(i-k/2)^2/v}.
+\]
+The second factor is $\sqrt{\pi v}/2$ times $1+e_k$ with
+$|e_k|\le 2e^{-\pi^2v/4}/(1-e^{-\pi^2v/4})$ by Poisson summation. Renormalization divides by the Gaussian mean of $1+e_k$. In $185\le v\le287$, the resulting $J_G$ error is below $10^{-15}$, for instance by combining that bound with $|J_G(i)|\le5+4|i|$ and the Gaussian tail. In this variance range the Gaussian absolute mean of that bound is below $10^4$. An archimedean lower bound is therefore
+\begin{equation}\label{eq:U}
+ U_G=\Theta_0^G(2v_1)-\pi B(v_0)/2-10^{-15}.
+\end{equation}
+
+The standard window $H$ gives $-\sum_Q c_Q(H)\Re z_Q\ge D$, where
+$D=F$ in odd parity and $D=F-q_0\sum_Q c_Q(H)$ in even parity. Every active $Q$ for $H$ has $c_Q(G)>0$. With $D>0$, Cauchy--Schwarz gives
+\[
+ \sum_Q c_Q(G)|z_Q|^2\ \ge\
+ \frac{D^2}{\displaystyle\sum_{Q:\,c_Q(H)>0}c_Q(H)^2/c_Q(G)}.
+\]
+At each pole the test transform is $\Phi_G(1)=\Phi_G(0)=2L_G\int_0^1g_{a_G}(x)\,dx$. Multiplying the tensor explicit formula by $2/\beta^2$ and using strip positivity now gives the necessary condition
+\begin{equation}\label{eq:joint}
+ U_G+\frac{D^2}{\displaystyle\sum_{Q:\,c_Q(H)>0}c_Q(H)^2/c_Q(G)}
+       -2\Phi_G(1)P\le0 .
+\end{equation}
+The square term uses the magnitude of the negative standard prime sum. The pole term accounts for repeated constituents, including repetitions of the trivial representation.
+
+\section{Proofs of Theorems A--C}
+
+Use Chenevier's sign theorem for the original $(\log2,0)$ window \cite[\S\S3, 6]{Ch}. In odd parity it excludes $R<661.168$ under the hypotheses of Theorem A by the standard and dual formula. In even geometry Chenevier's theorem, including its cubic-surface argument, excludes $R\le555.6408$. Under compatible automorphy in odd parity the standard analytic inputs follow from the isobaric constituents, with no trivial factors in odd parity. In even parity the verification starts at $R=555$. The cubic surface has purely central primitive Hodge weights, illustrating the need to specify a range for the even Hodge-data obstruction.
+
+Table~\ref{tab:lower} gives the full set of sweeps. For a standard sweep the margin is $F-\sum c_Q(H)$. For geometry it is $F-\sum_{Q\ge4}c_Q(H)-10^{-20}$, with the additional $q_0\sum c_Q(H)$ subtracted in even parity. Tensor sweeps use the left side of \eqref{eq:joint} with $(L_G,a_G)=(5.5,-0.13)$. Subintervals have length two in $R$ except where the step column specifies one. The right endpoint is included throughout. The positive margins contradict \eqref{eq:standard} or \eqref{eq:joint} as appropriate and prove Theorems A--C.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{llrrrl}
+\toprule
+Test & Parity & Range of $R$ & $(L,a)$ & Step & Margin $>$\\
+\midrule
+Standard & odd & $[661,685]$ & $(\log2,-0.13)$ & 2 & $0.00153$\\
+Standard & even & $[555,575]$ & $(\log2,-0.13)$ & 2 & $0.00136$\\
+Purity at $2$ & odd & $[661,770]$ & $(0.85,-0.04)$ & 2 & $0.00093$\\
+Purity at $2$ & odd & $[770,772]$ & $(0.85,-0.04)$ & 1 & $0.000035$\\
+Tensor & odd & $[770,855]$ & $(1.15,0.07)$ & 2 & $0.01003$\\
+Tensor & odd & $[855,859]$ & $(1.20,0.08)$ & 1 & $0.00108$\\
+Tensor & even & $[555,750]$ & $(1.25,0.07)$ & 2 & $0.00212$\\
+Tensor & even & $[750,751]$ & $(1.25,0.07)$ & 1 & $0.00060$\\
+Geometry & even & $[555,900]$ & $(1.52,-0.04)$ & 2 & $0.00253$\\
+Geometry & even & $[900,907]$ & $(1.55,-0.04)$ & 1 & $0.00010$\\
+Geometry & odd & $[661,1100]$ & $(1.70,-0.04)$ & 2 & $0.0208$\\
+\bottomrule
+\end{tabular}
+\caption{Uniform enclosure schedule. The last column rounds each certified minimum margin down.}
+\label{tab:lower}
+\end{table}
+
+As a direct control, for $d=3$ the polynomial in \eqref{eq:hodge} is $(1+t)^n$. Integer binomial coefficients and their tensor convolution give a tensor archimedean expectation in $(-0.063848,-0.063847)$ at $n=2577$, $R=859$. The joint margin still exceeds $0.00403$. At $n=2250$, $R=750$, the direct joint margin exceeds $0.00548$. Both controls compare the exact primitive and tensor distributions and the pole bound from their exact bins with the Gaussian bounds used for the uniform argument.
+
+\section{The symplectic witness and exact minimum}\label{sec:witness}
+
+\subsection{Suppliers and the integer witness}
+
+For odd $n$, a support $F$ contributes one slot in each positive bin in $F$ per copy. Thus a representation in $\Pi_{n,d,f}$ can be assembled from a known family of supports of cardinality at most $f$ as soon as
+\begin{equation}\label{eq:supply}
+ \sum_{F\ni i} m_F=h(i)\quad(i>0),\qquad m_F\in\Z_{\ge0}.
+\end{equation}
+This is \cite[Lemma 7.1]{Ch}. Pick a single available cuspidal for each used support and repeat it $m_F$ times. The supplier's positive tabulated count suffices, however large $m_F$ may be.
+
+The finite part of $\mathcal S$ uses the rank-at-most-$16$ and rank-at-most-$12$ symplectic listings in \cite{CTdata,Tdata} and the 44 supports in \cite[Table 3]{Ch}. The listings count regular algebraic self-dual symplectic cuspidals on the relevant $\GL_{2|F|}$. We double the positive half-integral entries. The table census counts $2{,}654{,}881$ positive rows before deduplication and separately includes the 44 supports. The infinite part uses every positive odd singleton except $1,3,5,7,9,13$, and the following pairs $(a,b)$ with exceptional $a$ and $b>a$ \cite[Table 2]{Ch}.
+\begin{center}
+\begin{tabular}{c|cc}
+ $a$ & $b\equiv1\pmod4$ & $b\equiv3\pmod4$\\
+ \hline
+ $1$ & $b\ge37$ & $b=67$ or $b\ge75$\\
+ $3$ & $b\ge41$ & $b\ge27$\\
+ $5$ & $b\ge21$ & $b\ge31$\\
+ $7$ & $b\ge25$ & $b\ge19$\\
+ $9$ & $b\ge21$ & $b\ge23$\\
+ $13$ & $b\ge21$ & $b\ge23$
+\end{tabular}
+\end{center}
+
+At $(n,d)=(925,1874)$ the bundled witness gives positive multiplicities on 513 distinct supports of sizes at most six. It stores the nonsingleton multiplicities, and the singleton multiplicities are the residuals in \eqref{eq:supply}.
+
+\begin{samepage}
+For $k=(n-i)d/2-n\ge0$, the independently checked inclusion--exclusion value is
+\begin{equation}\label{eq:inc}
+ h(i)=\sum_{j=0}^{\lfloor k/(d-1)\rfloor}
+ (-1)^j\binom{n}{j}\binom{n-1+k-j(d-1)}{n-1}.
+\end{equation}
+\end{samepage}
+For the other check, let $A_k=[t^k](1+\cdots+t^{d-2})^n$. Taking its polynomial's logarithmic derivative yields $A_0=1$ and
+\begin{align*}
+ k A_k={}&(k+n-1)A_{k-1}
+ +(k-(n+1)(d-1))A_{k-d+1}\\
+ &+(n(d-2)+d-k)A_{k-d},
+\end{align*}
+where negative subscripts give zero. Both methods use unbounded integers and agree in every one of the 462 positive bins. Symmetry and the rank check recover the full primitive Hodge vector. The source manifest verifies every selected support. This proves the claimed nonemptiness. The ratio of this witness is smaller than the published cubic example $2773/3$ of \cite[Theorem B]{Ch}.
+
+\subsection{A separating functional for all smaller ratios}
+
+Give weights $1,3,\ldots,109$ the following integer prices in order, and every larger odd weight price 29:
+\[
+\begin{array}{rrrrrrrrrrr}
+-10 & -7 & -5 & -4 & -3 & 0 & 0 & 1 & 2 & 4 & 5\\
+6 & 7 & 8 & 9 & 10 & 11 & 12 & 12 & 13 & 13 & 13\\
+15 & 15 & 15 & 16 & 15 & 16 & 15 & 16 & 17 & 17 & 17\\
+17 & 18 & 18 & 18 & 18 & 18 & 19 & 18 & 19 & 19 & 19\\
+20 & 19 & 20 & 19 & 20 & 20 & 20 & 10 & 10 & 10 & 10
+\end{array}
+\]
+Extend the prices evenly to negative weights and denote them by $y_i$. For every $F\in\mathcal S$ the verifier checks
+\begin{equation}\label{eq:columns}
+ \sum_{i\in F} y_i\ge0,\qquad
+ \sum_{i\in F}i^2\ge121|F|.
+\end{equation}
+The finite rows are checked as supplied. For the singleton and pair tails beyond 109 the inequalities follow from the tail price, the distinctness of the weights and the increasing squares. In particular the negative prices sum to $-29$.
+
+Any nonnegative combination producing $h$ has nonnegative mean price and second moment at least 121, by \eqref{eq:columns}. For the symmetric Hodge law, $\operatorname{Var}(I)\le v+2/3$ for odd $n$ \cite[\S4]{Ch}. Hence feasibility requires $R\ge361$. To exclude smaller ratios than $C_*$ it suffices to check the odd integers $363\le n<3C_*$ and the integers $d\ge3$ with $361\le R<C_*$. The first inequality in $R$ gives
+$d\ge\lceil 2n/(n-361)\rceil$. The second gives the strict upper bound $d<2n/(n-C_*)$ when $n>C_*$. When $n\le C_*$, the check includes arbitrarily large $d$ via the endpoint $1/d=0$.
+
+\subsection{Fourier enclosure uniformly in inverse degree}
+
+Put $K=1024$, $J=230$, $b=29$, $u=1/d$, and $U=1+(-1)^n/(d-1)^{n-1}$. For the price on positive odd $i\le109$, write
+\[
+ b_j=\frac2K\sum_{i=1,3,\ldots,109}(y_i-b)\cos(\pi i j/K),\qquad
+ A_j=\frac{\sinc((1-u)\pi j/K)}{\sinc(u\pi j/K)} .
+\]
+Here $\sinc x=\sin(x)/x$ with value 1 at zero. Extracting the centered coefficients in \eqref{eq:hodge} on a $Kd$-point root-of-unity grid gives the mean price as
+\begin{equation}\label{eq:fourier}
+ b+\frac1U\sum_{j=0}^{Kd-1} b_j A_j^n.
+\end{equation}
+The centered single-factor Fourier transform divided by $d-1$ is $A_j$, the coefficient phases at $i$ and $-i$ give the cosine, and $d\beta/(d-1)^n=U$. There is no aliasing at the sampled coefficient indices since $(R+109)/2<K$. The product $b_jA_j^n$ pairs under $j\mapsto Kd-j$ by the Hodge parity.
+
+For $j\le J$ the lobe is positive and increases with $u\in[0,1/3]$, by sinc monotonicity. Along the first lobe $A_j$ decreases in $j$, by the logarithmic derivative of the sine ratio. After the first zero and up to the Nyquist frequency, $|A_j|\le1/2$ follows from $(d-1)\sin(\pi/(d-1))\ge2$. Orthogonality gives $\sum_j |A_j|^2=Kd/(d-1)\le3K/2$. Thus after keeping $j=0$ and twice the terms $1\le j<J$, the absolute error in the numerator of \eqref{eq:fourier} is at most
+\[
+ \frac{2}{K}\sum_i|y_i-b|\ \frac{3K}{2}\ \max(A_J,1/2)^{\,n-2}.
+\]
+The inequality applies uniformly in $d$, including intervals with $u=0$ as an endpoint. Evaluate each retained lobe and the tail bound on the endpoint degrees with outward rounding. Splitting unresolved intervals at integer degrees gives 2,981 evaluations. The largest accepted upper endpoint is less than $-7.06\cdot10^{-8}$. This contradicts the first inequality of \eqref{eq:columns} for every smaller feasible ratio and proves Theorem D.
+
+\section{Reproduction and scope}
+
+The accompanying \texttt{verify/} directory uses Python 3.12 and python-flint 0.9.0 for Arb and GMP arithmetic. The lower-bound and tensor scripts perform the interval sweeps and the direct cubic controls. The upper verifier checks an existing manifest by default and writes it only with an explicit option. Its compressed input stores the nonsingleton multiplicities. The compact supplier data retain every positive table support in original row order, using compressed differences of combinatorial ranks. The certificate also retains the counts at the cited witness rows and all of Table~3. The full audit compares every decoded support and the cited counts with the pinned primary data. The README gives the replay commands and data provenance.
+
+The catalog minimum concerns precisely $\mathcal S$. A new upper witness below $C_*$ would have to use an additional supplier or a motivic construction outside this family. The finite-prime improvement for geometry uses smooth reduction and the ambient projective space at the same primes as the standard explicit formula.
+
+\begin{thebibliography}{9}
+
+\bibitem{Ch}
+G. Chenevier, \emph{On smooth projective hypersurfaces over $\Z$},
+preprint, \href{https://arxiv.org/abs/2611.41105v1}{arXiv:2611.41105v1}, 2026.
+
+\bibitem{CL}
+G. Chenevier and J. Lannes,
+\emph{Automorphic Forms and Even Unimodular Lattices},
+Ergebnisse der Mathematik und ihrer Grenzgebiete, vol.~69, Springer, 2019.
+
+\bibitem{CT}
+G. Chenevier and O. Ta\"ibi,
+\emph{Discrete series multiplicities for classical groups over $\Z$ and level $1$ algebraic cusp forms},
+Publ. Math. Inst. Hautes Études Sci. \textbf{131} (2020), 261--323.
+\href{https://arxiv.org/abs/1907.08783}{arXiv:1907.08783}.
+
+\bibitem{CTdata}
+G. Chenevier and O. Ta\"ibi,
+\emph{Level one algebraic cusp forms of classical groups},
+\href{https://otaibi.perso.math.cnrs.fr/levelone/}{companion tables}, \S4.
+
+\bibitem{Tdata}
+O. Ta\"ibi, \emph{Level one automorphic forms and modular forms},
+\href{https://otaibi.perso.math.cnrs.fr/dimtrace/}{complete regular self-dual cuspidal tables}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,462 @@
+{
+  "1": {
+    "name": "sphermod",
+    "first_line": 1853,
+    "last_line": 2093,
+    "tex": "\\begin{table}[htbp]\n\\caption{Primitive spherical modules}\n\\label{sphermod}\n\\hrule\n\n\\vskip5pt\n\\baselineskip30pt\n\\leavevmode\n\\begin{texdraw}\n\\strichRU(0,1)\n\\strichRO(1,0)\n\\labelO(0,1)[0]{m\\ge1}\n\\labelOO(0,1.4)[0]{\\sl(m)}\n\\labelO(2,1)[0]{n\\ge2}\n\\labelOO(2,1.4)[0]{\\sl(n)}\n\\punkt(1,0)\n\\kreis(0,1)\n\\kreis(2,1)\n\\end{texdraw}\n\n\n\n\n\n\n\n\n\n\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichU(0,1)\n\\labelR(0,1)[.2]{\\sl(n)}\n\\labelRR(0,.6)[.2]{n\\ge2}\n\\labelR(0,0)[0]{\\omega_1^2}\n\\kreis(0,1)\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichU(0,1)\n\\labelR(0,1)[.2]{\\sl(n)}\n\\labelRR(0,.6)[.2]{n\\ge4}\n\\labelR(0,0)[0]{\\omega_2}\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichU(0,1)\n\\labelR(0,1)[.2]{\\sp(2n)}\n\\labelRR(0,.6)[.2]{n\\ge2}\n\\punkt(0,0)\n\\kreis(0,1)\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichU(0,1)\n\\labelR(0,1)[0]{\\sp(4)}\n\\labelR(0,0)[0]{\\omega_2}\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichRU(0,1)\n\\strichRO(1,0)\n\\labelO(0,1)[0]{n\\ge2}\n\\labelOO(0,1.4)[0]{\\sp(2n)}\n\\labelO(2,1)[0]{\\sl(2)}\n\\punkt(1,0)\n\\kreis(0,1)\n\\kreis(2,1)\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichRU(0,1)\n\\strichRO(1,0)\n\\labelOO(0,1.4)[0]{\\sp(2n)}\n\\labelO(0,1)[0]{n\\ge3}\n\\labelO(2,1)[0]{\\sl(3)}\n\\punkt(1,0)\n\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichRU(0,1)\n\\strichRO(1,0)\n\\labelO(0,1)[0]{\\sp(4)}\n\\labelO(2,1)[0]{n\\ge3}\n\\labelOO(2,1.4)[0]{\\sl(n)}\n\\punkt(1,0)\n\\kreis(0,1)\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichU(0,1)\n\\labelR(0,1)[.2]{\\so(n)}\n\\labelRR(0,.6)[.2]{n\\ge7}\n\\punkt(0,0)\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichU(0,1)\n\\labelR(0,1)[0]{\\so(7)}\n\\labelR(0,0)[0]{\\omega_3}\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichU(0,1)\n\\labelR(0,1)[0]{\\so(9)}\n\\labelR(0,0)[0]{\\omega_4}\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichU(0,1)\n\\labelR(0,1)[0]{\\so(10)}\n\\labelR(0,0)[0]{\\omega_5}\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichU(0,1)\n\\labelR(0,1)[0]{\\ssG_2}\n\\labelR(0,0)[0]{\\omega_1}\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichU(0,1)\n\\labelR(0,1)[0]{\\ssE_6}\n\\labelR(0,0)[0]{\\omega_1}\n\\end{texdraw}\n\n\\hskip0pt plus 1fill\\\n\n\\vskip10pt\n\\hrule\n\n\\vskip5pt\n\n\\leavevmode\\noindent\n\\begin{texdraw}\n\\strichRU(0,1)\n\\strichRO(1,0)\n\\strichRU(2,1)\n\\labelO(0,1)[0]{m\\ge1}\n\\labelOO(0,1.4)[0]{\\sl(m)}\n\\kreis(0,1)\n\n\\punkt(1,0)\n\\labelO(2,1)[0]{n\\ge3}\n\\labelOO(2,1.4)[0]{\\sl(n)}\n\\labelRR(3,0)[.2]{\\omega_1}\n\\labelR(3,0)[-.2]{\\omega_{n{-}1}}\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichRO(0,0)\n\\strichRU(1,1)\n\\labelO(1,1)[0]{n\\ge4}\n\\labelOO(1,1.4)[0]{\\sl(n)}\n\\labelR(0,0)[0]{\\omega_2}\n\\labelRR(2,0)[.2]{\\omega_1}\n\\labelR(2,0)[-.2]{\\omega_{n{-}1}}\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichRO(0,0)\n\\strichRU(1,1)\n\\labelO(1,1)[0]{n\\ge2}\n\\labelOO(1,1.4)[0]{\\sp(2n)}\n\\kreis(1,1)\n\\punkt(0,0)\n\\punkt(2,0)\n\n\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichRO(0,0)\n\\strichRU(1,1)\n\\labelO(1,1)[0]{\\so(8)}\n\\labelR(0,0)[0]{\\omega_3}\n\\labelR(2,0)[0]{\\omega_4}\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\n\n\\begin{texdraw}\n\\strichRU(0,1)\n\\strichRO(1,0)\n\\strichRU(2,1)\n\\strichRO(3,0)\n\\labelLL(0,1)[.4]{\\sl(m)}\n\\labelL(0,1)[0]{\\sp(2m)}\n\\labelLL(0,1)[-.4]{m\\ge1}\n\\kreis(0,1)\n\\labelO(2,1)[0]{\\sl(2)}\n\\kreis(2,1)\n\\labelRR(4,1)[.4]{\\sl(n)}\n\\labelR(4,1)[0]{\\sp(2n)}\n\\labelRR(4,1)[-.4]{n\\ge1}\n\\kreis(4,1)\n\\punkt(1,0)\n\\punkt(3,0)\n\\end{texdraw}\n\n\\hskip0pt plus 1fill\\\n\n\\vskip5pt\n\n\\hrule\n\\end{table}",
+    "rows": [
+      {
+        "name": 1,
+        "first_line": 1861,
+        "last_line": 1871,
+        "tex": "\\begin{texdraw}\n\\strichRU(0,1)\n\\strichRO(1,0)\n\\labelO(0,1)[0]{m\\ge1}\n\\labelOO(0,1.4)[0]{\\sl(m)}\n\\labelO(2,1)[0]{n\\ge2}\n\\labelOO(2,1.4)[0]{\\sl(n)}\n\\punkt(1,0)\n\\kreis(0,1)\n\\kreis(2,1)\n\\end{texdraw}"
+      },
+      {
+        "name": 2,
+        "first_line": 1885,
+        "last_line": 1891,
+        "tex": "\\begin{texdraw}\n\\strichU(0,1)\n\\labelR(0,1)[.2]{\\sl(n)}\n\\labelRR(0,.6)[.2]{n\\ge2}\n\\labelR(0,0)[0]{\\omega_1^2}\n\\kreis(0,1)\n\\end{texdraw}"
+      },
+      {
+        "name": 3,
+        "first_line": 1895,
+        "last_line": 1900,
+        "tex": "\\begin{texdraw}\n\\strichU(0,1)\n\\labelR(0,1)[.2]{\\sl(n)}\n\\labelRR(0,.6)[.2]{n\\ge4}\n\\labelR(0,0)[0]{\\omega_2}\n\\end{texdraw}"
+      },
+      {
+        "name": 4,
+        "first_line": 1904,
+        "last_line": 1910,
+        "tex": "\\begin{texdraw}\n\\strichU(0,1)\n\\labelR(0,1)[.2]{\\sp(2n)}\n\\labelRR(0,.6)[.2]{n\\ge2}\n\\punkt(0,0)\n\\kreis(0,1)\n\\end{texdraw}"
+      },
+      {
+        "name": 5,
+        "first_line": 1914,
+        "last_line": 1918,
+        "tex": "\\begin{texdraw}\n\\strichU(0,1)\n\\labelR(0,1)[0]{\\sp(4)}\n\\labelR(0,0)[0]{\\omega_2}\n\\end{texdraw}"
+      },
+      {
+        "name": 6,
+        "first_line": 1922,
+        "last_line": 1931,
+        "tex": "\\begin{texdraw}\n\\strichRU(0,1)\n\\strichRO(1,0)\n\\labelO(0,1)[0]{n\\ge2}\n\\labelOO(0,1.4)[0]{\\sp(2n)}\n\\labelO(2,1)[0]{\\sl(2)}\n\\punkt(1,0)\n\\kreis(0,1)\n\\kreis(2,1)\n\\end{texdraw}"
+      },
+      {
+        "name": 7,
+        "first_line": 1935,
+        "last_line": 1943,
+        "tex": "\\begin{texdraw}\n\\strichRU(0,1)\n\\strichRO(1,0)\n\\labelOO(0,1.4)[0]{\\sp(2n)}\n\\labelO(0,1)[0]{n\\ge3}\n\\labelO(2,1)[0]{\\sl(3)}\n\\punkt(1,0)\n\n\\end{texdraw}"
+      },
+      {
+        "name": 8,
+        "first_line": 1947,
+        "last_line": 1955,
+        "tex": "\\begin{texdraw}\n\\strichRU(0,1)\n\\strichRO(1,0)\n\\labelO(0,1)[0]{\\sp(4)}\n\\labelO(2,1)[0]{n\\ge3}\n\\labelOO(2,1.4)[0]{\\sl(n)}\n\\punkt(1,0)\n\\kreis(0,1)\n\\end{texdraw}"
+      },
+      {
+        "name": 9,
+        "first_line": 1959,
+        "last_line": 1964,
+        "tex": "\\begin{texdraw}\n\\strichU(0,1)\n\\labelR(0,1)[.2]{\\so(n)}\n\\labelRR(0,.6)[.2]{n\\ge7}\n\\punkt(0,0)\n\\end{texdraw}"
+      },
+      {
+        "name": 10,
+        "first_line": 1968,
+        "last_line": 1972,
+        "tex": "\\begin{texdraw}\n\\strichU(0,1)\n\\labelR(0,1)[0]{\\so(7)}\n\\labelR(0,0)[0]{\\omega_3}\n\\end{texdraw}"
+      },
+      {
+        "name": 11,
+        "first_line": 1976,
+        "last_line": 1980,
+        "tex": "\\begin{texdraw}\n\\strichU(0,1)\n\\labelR(0,1)[0]{\\so(9)}\n\\labelR(0,0)[0]{\\omega_4}\n\\end{texdraw}"
+      },
+      {
+        "name": 12,
+        "first_line": 1984,
+        "last_line": 1988,
+        "tex": "\\begin{texdraw}\n\\strichU(0,1)\n\\labelR(0,1)[0]{\\so(10)}\n\\labelR(0,0)[0]{\\omega_5}\n\\end{texdraw}"
+      },
+      {
+        "name": 13,
+        "first_line": 1992,
+        "last_line": 1996,
+        "tex": "\\begin{texdraw}\n\\strichU(0,1)\n\\labelR(0,1)[0]{\\ssG_2}\n\\labelR(0,0)[0]{\\omega_1}\n\\end{texdraw}"
+      },
+      {
+        "name": 14,
+        "first_line": 2000,
+        "last_line": 2004,
+        "tex": "\\begin{texdraw}\n\\strichU(0,1)\n\\labelR(0,1)[0]{\\ssE_6}\n\\labelR(0,0)[0]{\\omega_1}\n\\end{texdraw}"
+      },
+      {
+        "name": 15,
+        "first_line": 2014,
+        "last_line": 2027,
+        "tex": "\\begin{texdraw}\n\\strichRU(0,1)\n\\strichRO(1,0)\n\\strichRU(2,1)\n\\labelO(0,1)[0]{m\\ge1}\n\\labelOO(0,1.4)[0]{\\sl(m)}\n\\kreis(0,1)\n\n\\punkt(1,0)\n\\labelO(2,1)[0]{n\\ge3}\n\\labelOO(2,1.4)[0]{\\sl(n)}\n\\labelRR(3,0)[.2]{\\omega_1}\n\\labelR(3,0)[-.2]{\\omega_{n{-}1}}\n\\end{texdraw}"
+      },
+      {
+        "name": 16,
+        "first_line": 2031,
+        "last_line": 2039,
+        "tex": "\\begin{texdraw}\n\\strichRO(0,0)\n\\strichRU(1,1)\n\\labelO(1,1)[0]{n\\ge4}\n\\labelOO(1,1.4)[0]{\\sl(n)}\n\\labelR(0,0)[0]{\\omega_2}\n\\labelRR(2,0)[.2]{\\omega_1}\n\\labelR(2,0)[-.2]{\\omega_{n{-}1}}\n\\end{texdraw}"
+      },
+      {
+        "name": 17,
+        "first_line": 2043,
+        "last_line": 2053,
+        "tex": "\\begin{texdraw}\n\\strichRO(0,0)\n\\strichRU(1,1)\n\\labelO(1,1)[0]{n\\ge2}\n\\labelOO(1,1.4)[0]{\\sp(2n)}\n\\kreis(1,1)\n\\punkt(0,0)\n\\punkt(2,0)\n\n\n\\end{texdraw}"
+      },
+      {
+        "name": 18,
+        "first_line": 2057,
+        "last_line": 2063,
+        "tex": "\\begin{texdraw}\n\\strichRO(0,0)\n\\strichRU(1,1)\n\\labelO(1,1)[0]{\\so(8)}\n\\labelR(0,0)[0]{\\omega_3}\n\\labelR(2,0)[0]{\\omega_4}\n\\end{texdraw}"
+      },
+      {
+        "name": 19,
+        "first_line": 2069,
+        "last_line": 2086,
+        "tex": "\\begin{texdraw}\n\\strichRU(0,1)\n\\strichRO(1,0)\n\\strichRU(2,1)\n\\strichRO(3,0)\n\\labelLL(0,1)[.4]{\\sl(m)}\n\\labelL(0,1)[0]{\\sp(2m)}\n\\labelLL(0,1)[-.4]{m\\ge1}\n\\kreis(0,1)\n\\labelO(2,1)[0]{\\sl(2)}\n\\kreis(2,1)\n\\labelRR(4,1)[.4]{\\sl(n)}\n\\labelR(4,1)[0]{\\sp(2n)}\n\\labelRR(4,1)[-.4]{n\\ge1}\n\\kreis(4,1)\n\\punkt(1,0)\n\\punkt(3,0)\n\\end{texdraw}"
+      }
+    ]
+  },
+  "2": {
+    "name": "newtab2",
+    "first_line": 2095,
+    "last_line": 2348,
+    "tex": "\\begin{table}[htbp]\n\\caption{Reduced spherical triples $(\\fg,\\fh,V)$, $\\fg\\ne\\fh$, $V\\ne0$}\n\\label{newtab2}\n\\hrule\n\\vskip5pt\n\\baselineskip50pt\n\\leavevmode\n\\begin{texdraw}\n\\strichRO(0,1)\n\\strichRU(1,2)\n\\strichU(2,1)\n\\punkt(2,0)\n\\labelUu(0,1)[0]{\\sl(m)}\n\\labelUU(0,.6)[0]{m \\ge 2}\n\\labelO(1,2)[0]{\\sl(m{+}n)}\n\\labelR(2,1)[.3]{\\sl(n)}\n\\labelRR(2,.5)[.3]{n\\ge 3}\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichRO(0,1)\n\\strichRU(1,2)\n\\strichRU(2,1)\n\\strichRO(3,0)\n\\punkt(3,0)\n\\kreis(4,1)\n\\labelUu(0,1)[0]{\\sl(m)}\n\\labelUU(0,.6)[0]{m \\ge 1}\n\\labelO(1,2)[0]{\\sl(m{+}2)}\n\\labelU(2,1)[-.4]{\\sl(2)}\n\\labelR(4,1)[.5]{\\sl(n)}\n\\labelRR(4,.5)[.5]{\\sp(2n)}\n\\labelRR(4,0)[.5]{n \\ge 1}\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichU(0,2)\n\\strichRU(0,1)\n\\strichRO(1,0)\n\\punkt(1,0)\n\\kreis(2,1)\n\\labelO(0,2)[0]{\\sl(m{+}1)}\n\\labelUu(0,1)[-.6]{\\sl(m)}\n\\labelUU(0,.6)[-.6]{m \\ge 3}\n\\labelR(2,1)[.3]{\\sl(n)}\n\\labelRR(2,.5)[.3]{n\\ge 1}\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichU(0,2)\n\\strichU(0,1)\n\\labelR(0,2)[0]{\\sl(n{+}1)}\n\\labelR(0,1)[0.3]{\\sl(n)}\n\\labelRR(0,0.6)[.3]{n \\ge 4}\n\\labelR(0,0)[0]{\\omega_2}\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichRU(0,2)\n\\strichRO(1,1)\n\\strichU(1,1)\n\\punkt(1,0)\n\\labelO(0,2)[0]{\\sl(n)}\n\\labelO(2,2)[0]{\\sl(n)}\n\\labelR(1,1)[-.3]{\\sl(n)}\n\\labelRR(1,.5)[-.3]{n \\ge 2}\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichU(0,2)\n\\strichU(0,1)\n\\punkt(0,0)\n\\labelR(0,2)[0]{\\sl(2n)}\n\\labelR(0,1)[0.3]{\\sp(2n)}\n\\labelRR(0,.5)[0.3]{n \\ge 2}\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichU(0,2)\n\\strichU(0,1)\n\\punkt(0,0)\n\\labelR(0,2)[0]{\\so(2n)}\n\\labelR(0,1)[0.3]{\\sl(n)}\n\\labelRR(0,.5)[0.3]{n \\ge 4}\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichU(0,2)\n\\strichU(0,1)\n\\labelR(0,2)[0]{\\so(n{+}1)}\n\\labelR(0,1)[0.3]{\\so(n)}\n\\labelRR(0,0.6)[0.3]{n=7,8,10}\n\\labelR(0,0)[0]{{\\rm spinrep.}}\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichU(0,2)\n\\strichU(0,1)\n\\labelR(0,2)[0]{\\so(10)} \n\\labelR(0,1)[0]{\\so(8)} \n\n\\labelR(0,0)[0]{{\\rm spinrep.}}\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichU(0,2)\n\\strichU(0,1)\n\\punkt(0,0)\n\\labelR(0,2)[0]{\\ssG_2}\n\\labelR(0,1)[0]{\\sl(3)}\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichRO(0,1)\n\\strichRU(1,2)\n\\strichU(2,1)\n\\punkt(2,0)\n\\labelUu(0,1)[0]{\\sp(2m)}\n\\labelUU(0,.5)[0]{m\\ge1}\n\\labelO(1,2)[0]{\\sp(2m{+}2n)}\n\\labelR(2,1)[0.3]{\\sp(2n)}\n\\labelRR(2,.5)[0.3]{n\\ge1}\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichRO(0,1)\n\\strichRU(1,2)\n\\strichRO(2,1)\n\\strichRU(3,2)\n\\strichU(4,1)\n\\punkt(4,0)\n\\labelUu(0,1)[0]{\\sp(2m)}\n\\labelUU(0,.5)[0]{m\\ge0}\n\\labelO(1,2)[-.1]{\\sp(2m{+}2)}\n\\labelU(2,1)[0]{\\sl(2)}\n\\labelO(3,2)[0.1]{\\sp(2n{+}2)}\n\\labelR(4,1)[0.3]{\\sp(2n)}\n\\labelRR(4,.5)[0.3]{n\\ge2}\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichRO(0,1)\n\\strichRU(1,2)\n\\strichRO(2,1)\n\\strichRU(3,2)\n\\move(2 1)\\rlvec(2 -1)\n\\move(4 0)\\rlvec(2 1)\n\\punkt(4,0)\n\\kreis(6,1)\n\\labelUu(0,1)[0]{\\sp(2l)}\n\\labelUU(0,.5)[0]{l\\ge0}\n\\labelO(1,2)[0]{\\sp(2l{+}2)}\n\\labelU(2,1)[-.4]{\\sl(2)}\n\\labelO(3,2)[.2]{\\sp(2m{+}2)}\n\\labelR(4,1)[.4]{\\kern-5pt\\sp(2m)}\n\\labelRR(4,.5)[.4]{m\\ge0}\n\\labelR(6,1)[.5]{\\sl(n)}\n\\labelRR(6,.5)[.5]{\\sp(2n)}\n\\labelRR(6,0)[.5]{n\\ge1}\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichRO(0,1)\n\\strichRU(1,2)\n\\strichRO(2,1)\n\\strichRU(3,2)\n\\strichRU(4,1)\n\\strichRO(5,0)\n\\punkt(5,0)\n\\kreis(6,1)\n\\labelUu(0,1)[0]{\\sp(2m)}\n\\labelUU(0,.5)[0]{m\\ge0}\n\\labelO(1,2)[0]{\\sp(2m{+}2)}\n\\labelU(2,1)[0]{\\sl(2)}\n\\labelO(3,2)[0]{\\sp(4)}\n\\labelU(4,1)[-.4]{\\sl(2)}\n\\labelRR(6,1.5)[0]{\\sl(n)}\n\\labelR(6,1)[0]{\\sp(2n)}\n\\labelRR(6,.5)[0]{n\\ge1}\n\\end{texdraw}\n\n\\hskip0pt plus 1fil\n\n\\begin{texdraw}\n\\strichU(0,1)\n\\strichRO(0,1)\n\\strichRU(1,2)\n\\strichRU(2,1)\n\\strichRO(3,0)\n\\punkt(0,0)\n\\punkt(3,0)\n\\kreis(4,1)\n\\labelL(0,1)[.3]{\\sp(2m)}\n\\labelLL(0,.5)[.3]{m\\ge2}\n\\labelO(1,2)[0]{\\sp(2m{+}2)}\n\\labelU(2,1)[-.4]{\\sl(2)}\n\\labelRR(4,1.5)[0]{\\sl(n)}\n\\labelR(4,1)[0]{\\sp(2n)}\n\\labelRR(4,.5)[0]{n\\ge1}\n\\end{texdraw}\n\n\\hskip20pt plus 1fil\n\n\\begin{texdraw}\n\\strichRU(0,1)\n\\strichRO(1,0)\n\\strichRO(2,1)\n\\strichRU(3,2)\n\\strichRU(4,1)\n\\strichRO(5,0)\n\\kreis(0,1)\n\\punkt(1,0)\n\\punkt(5,0)\n\\kreis(6,1)\n\\labelLL(0,1.5)[0]{\\sl(m)}\n\\labelL(0,1)[0]{\\sp(2m)}\n\\labelLL(0,.5)[0]{m\\ge1}\n\\labelO(2,1)[-0.4]{\\sl(2)}\n\\labelO(3,2)[0]{\\sp(4)}\n\\labelO(4,1)[0.4]{\\sl(2)}\n\\labelRR(6,1.5)[0]{\\sl(n)}\n\\labelR(6,1)[0]{\\sp(2n)}\n\\labelRR(6,.5)[0]{n\\ge1}\n\\end{texdraw}\n\n\\vskip5pt\n\\hrule\n\\end{table}",
+    "rows": [
+      {
+        "name": 1,
+        "first_line": 2102,
+        "last_line": 2112,
+        "tex": "\\begin{texdraw}\n\\strichRO(0,1)\n\\strichRU(1,2)\n\\strichU(2,1)\n\\punkt(2,0)\n\\labelUu(0,1)[0]{\\sl(m)}\n\\labelUU(0,.6)[0]{m \\ge 2}\n\\labelO(1,2)[0]{\\sl(m{+}n)}\n\\labelR(2,1)[.3]{\\sl(n)}\n\\labelRR(2,.5)[.3]{n\\ge 3}\n\\end{texdraw}"
+      },
+      {
+        "name": 2,
+        "first_line": 2116,
+        "last_line": 2130,
+        "tex": "\\begin{texdraw}\n\\strichRO(0,1)\n\\strichRU(1,2)\n\\strichRU(2,1)\n\\strichRO(3,0)\n\\punkt(3,0)\n\\kreis(4,1)\n\\labelUu(0,1)[0]{\\sl(m)}\n\\labelUU(0,.6)[0]{m \\ge 1}\n\\labelO(1,2)[0]{\\sl(m{+}2)}\n\\labelU(2,1)[-.4]{\\sl(2)}\n\\labelR(4,1)[.5]{\\sl(n)}\n\\labelRR(4,.5)[.5]{\\sp(2n)}\n\\labelRR(4,0)[.5]{n \\ge 1}\n\\end{texdraw}"
+      },
+      {
+        "name": 3,
+        "first_line": 2134,
+        "last_line": 2145,
+        "tex": "\\begin{texdraw}\n\\strichU(0,2)\n\\strichRU(0,1)\n\\strichRO(1,0)\n\\punkt(1,0)\n\\kreis(2,1)\n\\labelO(0,2)[0]{\\sl(m{+}1)}\n\\labelUu(0,1)[-.6]{\\sl(m)}\n\\labelUU(0,.6)[-.6]{m \\ge 3}\n\\labelR(2,1)[.3]{\\sl(n)}\n\\labelRR(2,.5)[.3]{n\\ge 1}\n\\end{texdraw}"
+      },
+      {
+        "name": 4,
+        "first_line": 2149,
+        "last_line": 2156,
+        "tex": "\\begin{texdraw}\n\\strichU(0,2)\n\\strichU(0,1)\n\\labelR(0,2)[0]{\\sl(n{+}1)}\n\\labelR(0,1)[0.3]{\\sl(n)}\n\\labelRR(0,0.6)[.3]{n \\ge 4}\n\\labelR(0,0)[0]{\\omega_2}\n\\end{texdraw}"
+      },
+      {
+        "name": 5,
+        "first_line": 2160,
+        "last_line": 2169,
+        "tex": "\\begin{texdraw}\n\\strichRU(0,2)\n\\strichRO(1,1)\n\\strichU(1,1)\n\\punkt(1,0)\n\\labelO(0,2)[0]{\\sl(n)}\n\\labelO(2,2)[0]{\\sl(n)}\n\\labelR(1,1)[-.3]{\\sl(n)}\n\\labelRR(1,.5)[-.3]{n \\ge 2}\n\\end{texdraw}"
+      },
+      {
+        "name": 6,
+        "first_line": 2173,
+        "last_line": 2180,
+        "tex": "\\begin{texdraw}\n\\strichU(0,2)\n\\strichU(0,1)\n\\punkt(0,0)\n\\labelR(0,2)[0]{\\sl(2n)}\n\\labelR(0,1)[0.3]{\\sp(2n)}\n\\labelRR(0,.5)[0.3]{n \\ge 2}\n\\end{texdraw}"
+      },
+      {
+        "name": 7,
+        "first_line": 2184,
+        "last_line": 2191,
+        "tex": "\\begin{texdraw}\n\\strichU(0,2)\n\\strichU(0,1)\n\\punkt(0,0)\n\\labelR(0,2)[0]{\\so(2n)}\n\\labelR(0,1)[0.3]{\\sl(n)}\n\\labelRR(0,.5)[0.3]{n \\ge 4}\n\\end{texdraw}"
+      },
+      {
+        "name": 8,
+        "first_line": 2195,
+        "last_line": 2202,
+        "tex": "\\begin{texdraw}\n\\strichU(0,2)\n\\strichU(0,1)\n\\labelR(0,2)[0]{\\so(n{+}1)}\n\\labelR(0,1)[0.3]{\\so(n)}\n\\labelRR(0,0.6)[0.3]{n=7,8,10}\n\\labelR(0,0)[0]{{\\rm spinrep.}}\n\\end{texdraw}"
+      },
+      {
+        "name": 9,
+        "first_line": 2206,
+        "last_line": 2213,
+        "tex": "\\begin{texdraw}\n\\strichU(0,2)\n\\strichU(0,1)\n\\labelR(0,2)[0]{\\so(10)} \n\\labelR(0,1)[0]{\\so(8)} \n\n\\labelR(0,0)[0]{{\\rm spinrep.}}\n\\end{texdraw}"
+      },
+      {
+        "name": 10,
+        "first_line": 2217,
+        "last_line": 2223,
+        "tex": "\\begin{texdraw}\n\\strichU(0,2)\n\\strichU(0,1)\n\\punkt(0,0)\n\\labelR(0,2)[0]{\\ssG_2}\n\\labelR(0,1)[0]{\\sl(3)}\n\\end{texdraw}"
+      },
+      {
+        "name": 11,
+        "first_line": 2227,
+        "last_line": 2237,
+        "tex": "\\begin{texdraw}\n\\strichRO(0,1)\n\\strichRU(1,2)\n\\strichU(2,1)\n\\punkt(2,0)\n\\labelUu(0,1)[0]{\\sp(2m)}\n\\labelUU(0,.5)[0]{m\\ge1}\n\\labelO(1,2)[0]{\\sp(2m{+}2n)}\n\\labelR(2,1)[0.3]{\\sp(2n)}\n\\labelRR(2,.5)[0.3]{n\\ge1}\n\\end{texdraw}"
+      },
+      {
+        "name": 12,
+        "first_line": 2241,
+        "last_line": 2255,
+        "tex": "\\begin{texdraw}\n\\strichRO(0,1)\n\\strichRU(1,2)\n\\strichRO(2,1)\n\\strichRU(3,2)\n\\strichU(4,1)\n\\punkt(4,0)\n\\labelUu(0,1)[0]{\\sp(2m)}\n\\labelUU(0,.5)[0]{m\\ge0}\n\\labelO(1,2)[-.1]{\\sp(2m{+}2)}\n\\labelU(2,1)[0]{\\sl(2)}\n\\labelO(3,2)[0.1]{\\sp(2n{+}2)}\n\\labelR(4,1)[0.3]{\\sp(2n)}\n\\labelRR(4,.5)[0.3]{n\\ge2}\n\\end{texdraw}"
+      },
+      {
+        "name": 13,
+        "first_line": 2259,
+        "last_line": 2278,
+        "tex": "\\begin{texdraw}\n\\strichRO(0,1)\n\\strichRU(1,2)\n\\strichRO(2,1)\n\\strichRU(3,2)\n\\move(2 1)\\rlvec(2 -1)\n\\move(4 0)\\rlvec(2 1)\n\\punkt(4,0)\n\\kreis(6,1)\n\\labelUu(0,1)[0]{\\sp(2l)}\n\\labelUU(0,.5)[0]{l\\ge0}\n\\labelO(1,2)[0]{\\sp(2l{+}2)}\n\\labelU(2,1)[-.4]{\\sl(2)}\n\\labelO(3,2)[.2]{\\sp(2m{+}2)}\n\\labelR(4,1)[.4]{\\kern-5pt\\sp(2m)}\n\\labelRR(4,.5)[.4]{m\\ge0}\n\\labelR(6,1)[.5]{\\sl(n)}\n\\labelRR(6,.5)[.5]{\\sp(2n)}\n\\labelRR(6,0)[.5]{n\\ge1}\n\\end{texdraw}"
+      },
+      {
+        "name": 14,
+        "first_line": 2282,
+        "last_line": 2300,
+        "tex": "\\begin{texdraw}\n\\strichRO(0,1)\n\\strichRU(1,2)\n\\strichRO(2,1)\n\\strichRU(3,2)\n\\strichRU(4,1)\n\\strichRO(5,0)\n\\punkt(5,0)\n\\kreis(6,1)\n\\labelUu(0,1)[0]{\\sp(2m)}\n\\labelUU(0,.5)[0]{m\\ge0}\n\\labelO(1,2)[0]{\\sp(2m{+}2)}\n\\labelU(2,1)[0]{\\sl(2)}\n\\labelO(3,2)[0]{\\sp(4)}\n\\labelU(4,1)[-.4]{\\sl(2)}\n\\labelRR(6,1.5)[0]{\\sl(n)}\n\\labelR(6,1)[0]{\\sp(2n)}\n\\labelRR(6,.5)[0]{n\\ge1}\n\\end{texdraw}"
+      },
+      {
+        "name": 15,
+        "first_line": 2304,
+        "last_line": 2320,
+        "tex": "\\begin{texdraw}\n\\strichU(0,1)\n\\strichRO(0,1)\n\\strichRU(1,2)\n\\strichRU(2,1)\n\\strichRO(3,0)\n\\punkt(0,0)\n\\punkt(3,0)\n\\kreis(4,1)\n\\labelL(0,1)[.3]{\\sp(2m)}\n\\labelLL(0,.5)[.3]{m\\ge2}\n\\labelO(1,2)[0]{\\sp(2m{+}2)}\n\\labelU(2,1)[-.4]{\\sl(2)}\n\\labelRR(4,1.5)[0]{\\sl(n)}\n\\labelR(4,1)[0]{\\sp(2n)}\n\\labelRR(4,.5)[0]{n\\ge1}\n\\end{texdraw}"
+      },
+      {
+        "name": 16,
+        "first_line": 2324,
+        "last_line": 2344,
+        "tex": "\\begin{texdraw}\n\\strichRU(0,1)\n\\strichRO(1,0)\n\\strichRO(2,1)\n\\strichRU(3,2)\n\\strichRU(4,1)\n\\strichRO(5,0)\n\\kreis(0,1)\n\\punkt(1,0)\n\\punkt(5,0)\n\\kreis(6,1)\n\\labelLL(0,1.5)[0]{\\sl(m)}\n\\labelL(0,1)[0]{\\sp(2m)}\n\\labelLL(0,.5)[0]{m\\ge1}\n\\labelO(2,1)[-0.4]{\\sl(2)}\n\\labelO(3,2)[0]{\\sp(4)}\n\\labelO(4,1)[0.4]{\\sl(2)}\n\\labelRR(6,1.5)[0]{\\sl(n)}\n\\labelR(6,1)[0]{\\sp(2n)}\n\\labelRR(6,.5)[0]{n\\ge1}\n\\end{texdraw}"
+      }
+    ]
+  },
+  "3": {
+    "name": "rules",
+    "first_line": 2350,
+    "last_line": 2410,
+    "tex": "\\begin{table}[htbp]\n\\caption{Inference Rules}\n\\label{rules}\n\\hrule\n\\vskip5pt\n\n\\leavevmode\n\\bdiadraw\n\\strichU(0,1)\n\\labelR(0,0)[0]{V}\n\\kreis(0,1)\n\\labelO(0,1)[0]{\\sl(2)}\n\\ediadraw\n\n\\hskip0pt\\hskip10pt\\raise10pt\\hbox{$\\Longrightarrow$}\\hskip10pt\n\n\\bdiadraw\n\\strichU(0,1)\n\\strichRO(0,1)\n\\strichRU(1,2)\n\\labelR(0,0)[0]{V}\n\\labelL(0,1)[0]{\\sl(2)}\n\\labelO(1,2)[0]{\\sp(2m+2)}\n\\labelR(2,1)[0]{\\sp(2m)}\n\\labelRR(2,.6)[0]{m\\ge1}\n\\ediadraw\n\n\\hskip50pt\n\n\\bdiadraw\n\\strichU(0,1)\n\\kreis(0,1)\n\\labelO(0,1)[0]{\\sp(4)}\n\\labelR(0,0)[0]{\\omega_1}\n\\ediadraw\n\n\\hskip0pt\\hskip10pt\\raise10pt\\hbox{$\\Longrightarrow$}\\hskip10pt\n\n\\bdiadraw\n\\strichU(0,1)\n\\strichU(0,2)\n\\labelR(0,1)[0]{\\sl(4)}\n\\labelRR(0,0)[.2]{\\omega_1}\n\\labelR(0,0)[-.2]{\\omega_3}\n\\labelR(0,2)[0]{\\so(7)}\n\\ediadraw\n\n\\hskip0pt\\hskip10pt\\raise10pt\\hbox{$\\isom$}\\hskip10pt\n\n\\bdiadraw\n\\strichU(0,1)\n\\strichU(0,2)\n\\labelR(0,1)[0]{\\so(6)}\n\\labelRR(0,0)[.2]{\\omega_2}\n\\labelR(0,0)[-.2]{\\omega_3}\n\\labelR(0,2)[0]{\\so(7)}\n\\ediadraw\n\n\\vskip5pt\n\\hrule\n\\end{table}"
+  },
+  "4": {
+    "name": "KraemerTab",
+    "first_line": 2414,
+    "last_line": 2470,
+    "tex": "\\begin{table}[htbp]\n  \\caption{Table of all primitive spherical pairs $(\\fg,\\fh)$ with\n  $\\fg$ simple. A ``$*$'' means that $\\fs$ is non-trivial in which case\n  $\\fs=\\ft^1$. The third column lists the principal subalgebra $\\fl$ of\n  the pair and in some cases an indication of its embedding into\n  $\\fh$. The last column contains marks for reference in the proof of\n  Proposition~\\ref{ActualComp}.}\n\\label{KraemerTab}\n\n\\baselineskip14pt\n{\\thickmuskip\\medmuskip\\medmuskip\\thinmuskip\\thinmuskip0mu\n\\halign{$#$\\hfil\\quad\\quad&$#$\\hfil\\quad\\quad&$#$\\hfil\\quad\\quad\n&$#$\\hfil\\quad\\quad&$#$\\hfil\\cr\n\\fg&\\fh&\\fl\\cr\n\\noalign{\\smallskip\\hrule\\smallskip}\n\\sl(m+n)&\\*\\sl(m)\\times\\sl(n)&\\gl(m-n)\\times\\ft^{n-1}&m\\ge n\\ge1&\\bullet\\cr\n\\sl(2n)&\\sp(2n)&\\sl(2)^n&n\\ge 2&\\bullet\\cr\n\\sl(2n+1)&\\*\\sp(2n)&\\ft^1&n\\ge2&b\\cr\n\\sl(n)&\\so(n)&0&n\\ge3&b\\cr\n\\noalign{\\smallskip\\hrule\\smallskip}\n\\sp(2m+2n)&\\sp(2m)\\times\\sp(2n)&\\sp(2m-2n)\\times\\sl(2)^n&m\\ge n\\ge1&\\bullet\\cr\n\\sp(2n+2)&\\*\\sp(2n)&\\sp(2n-2)&n\\ge1&+\\cr\n\\sp(2n)&\\*\\sl(n)&0&n\\ge2&b\\cr\n\\noalign{\\smallskip\\hrule\\smallskip}\n\\so(m+n)&\\so(m)\\times\\so(n)^\\dagger&\\so(m-n)&\\llap{\\Big\\{}\n    \\vcenter{\\ialign{$#$\\hfill\\cr m\\ge n\\ge1\\cr m+n\\ge7\\cr}}&\\circ\\cr\n\\so(2n)&\\*\\sl(n)&\\llap{\\Big\\{}\\vcenter{\\ialign{$#$\\hfill&;\\ $#$\\hfill\\cr\n    \\sl(2)^m&n=2m\\cr\\sl(2)^m\\times\\ft^1&n=2m+1\\cr}}&n\\ge4&\\bullet\\cr\n\\so(2n+1)&\\*\\sl(n)&0&n\\ge3&b\\cr\n\\so(7)&\\ssG_2&\\sl(3)&&b\\cr\n\\so(8)&\\ssG_2&\\sl(2)&&b\\cr\n\n\n\\so(9)&\\so(7)^\\ddagger&\\sl(3)&&b\\cr\n\\so(10)&\\*\\so(7)^\\ddagger&\\sl(2)&&b\\cr\n\\noalign{\\smallskip\\hrule\\smallskip}\n\\ssG_2&\\ssA_2&\\ssA_1&&\\bullet\\cr\n\\ssG_2&\\ssA_1\\times\\ssA_1&0&&b\\cr\n\\ssF_4&\\ssB_4&\\ssB_3&&x\\cr\n\\ssF_4&\\ssC_3\\times\\ssA_1&0&&b\\cr\n\\ssE_6&\\ssC_4&0&&b\\cr\n\\ssE_6&\\ssF_4&\\ssD_4&&x\\cr\n\\ssE_6&\\*\\ssD_5&\\ssA_3\\times\\ft^1&&x\\cr\n\\ssE_6&\\ssA_5\\times\\ssA_1&\\ft^2\\inn\\ssA_5&&b'\\cr\n\\ssE_7&\\*\\ssE_6&\\ssD_4&&b\\cr\n\\ssE_7&\\ssA_7&0&&b\\cr\n\\ssE_7&\\ssD_6\\times\\ssA_1&\\ssA_1^3\\inn\\ssD_6&&b'\\cr\n\\ssE_8&\\ssD_8&0&&b\\cr\n\\ssE_8&\\ssE_7\\times\\ssA_1&\\ssD_4\\inn\\ssE_7&&b'\\cr\n\\noalign{\\smallskip\\hrule\\smallskip}}}\n\n\\noindent\n${}^\\dagger$Read $*\\so(m)$ if $n=2$.\\hfill\\break\n\\noindent\n${}^\\ddagger$Embedding via $\\so(7)=\n\\mf{spin}(7)\\into\\so(8)\\into\\so(8+\\epsilon)$.\\hfill\\break\n\\end{table}",
+    "rows": [
+      {
+        "name": 1,
+        "first_line": 2429,
+        "last_line": 2429,
+        "tex": "\\sl(m+n)&\\*\\sl(m)\\times\\sl(n)&\\gl(m-n)\\times\\ft^{n-1}&m\\ge n\\ge1&\\bullet\\cr"
+      },
+      {
+        "name": 2,
+        "first_line": 2430,
+        "last_line": 2430,
+        "tex": "\\sl(2n)&\\sp(2n)&\\sl(2)^n&n\\ge 2&\\bullet\\cr"
+      },
+      {
+        "name": 3,
+        "first_line": 2431,
+        "last_line": 2431,
+        "tex": "\\sl(2n+1)&\\*\\sp(2n)&\\ft^1&n\\ge2&b\\cr"
+      },
+      {
+        "name": 4,
+        "first_line": 2432,
+        "last_line": 2432,
+        "tex": "\\sl(n)&\\so(n)&0&n\\ge3&b\\cr"
+      },
+      {
+        "name": 5,
+        "first_line": 2434,
+        "last_line": 2434,
+        "tex": "\\sp(2m+2n)&\\sp(2m)\\times\\sp(2n)&\\sp(2m-2n)\\times\\sl(2)^n&m\\ge n\\ge1&\\bullet\\cr"
+      },
+      {
+        "name": 6,
+        "first_line": 2435,
+        "last_line": 2435,
+        "tex": "\\sp(2n+2)&\\*\\sp(2n)&\\sp(2n-2)&n\\ge1&+\\cr"
+      },
+      {
+        "name": 7,
+        "first_line": 2436,
+        "last_line": 2436,
+        "tex": "\\sp(2n)&\\*\\sl(n)&0&n\\ge2&b\\cr"
+      },
+      {
+        "name": 8,
+        "first_line": 2438,
+        "last_line": 2439,
+        "tex": "\\so(m+n)&\\so(m)\\times\\so(n)^\\dagger&\\so(m-n)&\\llap{\\Big\\{}\n    \\vcenter{\\ialign{$#$\\hfill\\cr m\\ge n\\ge1\\cr m+n\\ge7\\cr}}&\\circ\\cr"
+      },
+      {
+        "name": 9,
+        "first_line": 2440,
+        "last_line": 2440,
+        "tex": "\\so(2n)&\\*\\sl(n)&\\llap{\\Big\\{}\\vcenter{\\ialign{$#$\\hfill&;\\ $#$\\hfill\\cr"
+      },
+      {
+        "name": 10,
+        "first_line": 2442,
+        "last_line": 2442,
+        "tex": "\\so(2n+1)&\\*\\sl(n)&0&n\\ge3&b\\cr"
+      },
+      {
+        "name": 11,
+        "first_line": 2443,
+        "last_line": 2443,
+        "tex": "\\so(7)&\\ssG_2&\\sl(3)&&b\\cr"
+      },
+      {
+        "name": 12,
+        "first_line": 2444,
+        "last_line": 2444,
+        "tex": "\\so(8)&\\ssG_2&\\sl(2)&&b\\cr"
+      },
+      {
+        "name": 13,
+        "first_line": 2447,
+        "last_line": 2447,
+        "tex": "\\so(9)&\\so(7)^\\ddagger&\\sl(3)&&b\\cr"
+      },
+      {
+        "name": 14,
+        "first_line": 2448,
+        "last_line": 2448,
+        "tex": "\\so(10)&\\*\\so(7)^\\ddagger&\\sl(2)&&b\\cr"
+      },
+      {
+        "name": 15,
+        "first_line": 2450,
+        "last_line": 2450,
+        "tex": "\\ssG_2&\\ssA_2&\\ssA_1&&\\bullet\\cr"
+      },
+      {
+        "name": 16,
+        "first_line": 2451,
+        "last_line": 2451,
+        "tex": "\\ssG_2&\\ssA_1\\times\\ssA_1&0&&b\\cr"
+      },
+      {
+        "name": 17,
+        "first_line": 2452,
+        "last_line": 2452,
+        "tex": "\\ssF_4&\\ssB_4&\\ssB_3&&x\\cr"
+      },
+      {
+        "name": 18,
+        "first_line": 2453,
+        "last_line": 2453,
+        "tex": "\\ssF_4&\\ssC_3\\times\\ssA_1&0&&b\\cr"
+      },
+      {
+        "name": 19,
+        "first_line": 2454,
+        "last_line": 2454,
+        "tex": "\\ssE_6&\\ssC_4&0&&b\\cr"
+      },
+      {
+        "name": 20,
+        "first_line": 2455,
+        "last_line": 2455,
+        "tex": "\\ssE_6&\\ssF_4&\\ssD_4&&x\\cr"
+      },
+      {
+        "name": 21,
+        "first_line": 2456,
+        "last_line": 2456,
+        "tex": "\\ssE_6&\\*\\ssD_5&\\ssA_3\\times\\ft^1&&x\\cr"
+      },
+      {
+        "name": 22,
+        "first_line": 2457,
+        "last_line": 2457,
+        "tex": "\\ssE_6&\\ssA_5\\times\\ssA_1&\\ft^2\\inn\\ssA_5&&b'\\cr"
+      },
+      {
+        "name": 23,
+        "first_line": 2458,
+        "last_line": 2458,
+        "tex": "\\ssE_7&\\*\\ssE_6&\\ssD_4&&b\\cr"
+      },
+      {
+        "name": 24,
+        "first_line": 2459,
+        "last_line": 2459,
+        "tex": "\\ssE_7&\\ssA_7&0&&b\\cr"
+      },
+      {
+        "name": 25,
+        "first_line": 2460,
+        "last_line": 2460,
+        "tex": "\\ssE_7&\\ssD_6\\times\\ssA_1&\\ssA_1^3\\inn\\ssD_6&&b'\\cr"
+      },
+      {
+        "name": 26,
+        "first_line": 2461,
+        "last_line": 2461,
+        "tex": "\\ssE_8&\\ssD_8&0&&b\\cr"
+      },
+      {
+        "name": 27,
+        "first_line": 2462,
+        "last_line": 2462,
+        "tex": "\\ssE_8&\\ssE_7\\times\\ssA_1&\\ssD_4\\inn\\ssE_7&&b'\\cr"
+      }
+    ]
+  },
+  "5": {
+    "name": "BrionTab",
+    "first_line": 2474,
+    "last_line": 2579,
+    "tex": "\\begin{table}[htbp] \n  \\caption{Table of all primitive spherical pairs $(\\fg,\\fh)$ with\n  $\\fg$ not simple. The ``$*$'' indicates $\\fs\\ne0$ and its embedding\n  into $\\fg$. The second column lists the principal subalgebra\n  $\\fl$ of the pair. Again, the last column contains marks for reference in\n  the proof of Lemma~\\ref{ActualComp}.}\n\\label{BrionTab}\n{\\lineskip5pt\\thickmuskip\\medmuskip\\medmuskip\\thinmuskip\\thinmuskip0mu\n\\halign{$#$\\quad\\hfill&$#$\\quad\\hfill&$#$\\hfill\\cr\n(\\fg,\\ \\fh)&\\fl&\\cr\n\\noalign{\\smallskip\\hrule\\smallskip}\n\\bdiadraw \n\\strichRU(0,1)\n\\strichRO(1,0)\n\\labelO(0,1)[0]{\\fg}\n\\labelO(2,1)[0]{\\fg}\n\\labelU(1,0)[0]{\\fg}\n\\ediadraw\n\\scriptstyle\\fg\\hbox{ \\small{simple}}\n   &\\hbox{max.~torus}&\\circ\\cr\n\\bdiadraw\n\\strichRU(0,1)\n\\strichRO(1,0)\n\\Lstern(1,0)\n\\labelO(0,1)[0]{\\sl(n{+}1)}\n\\labelO(2,1)[0]{\\sl(n)}\n\\labelU(1,0)[0]{\\sl(n)}\n\\ediadraw\\scriptstyle n\\ge2\n   &0&b\\cr\n\\bdiadraw\n\\strichRU(0,1)\n\\strichRO(1,0)\n\\labelO(0,1)[0]{\\so(n{+}1)}\n\\labelO(2,1)[0]{\\so(n)}\n\\labelU(1,0)[0]{\\so(n)}\n\\ediadraw\\scriptstyle n\\ge5\n   &0&b\\cr\n\\bdiadraw\n\\strichRO(0,0)\n\\strichRU(1,1)\n\\strichRO(2,0)\n\\labelU(0,0)[0]{\\sp(2n)}\n\\labelO(1,1)[0]{\\sp(2n{+}4)}\n\\labelU(2,0)[0]{\\sp(4)}\n\\labelO(3,1)[0]{\\sp(4)}\n\\ediadraw\\scriptstyle n\\ge1\n   &\\sp(2n-4)&b'\\cr\n\\bdiadraw\n\\strichRO(0,0)\n\\strichRU(1,1)\n\\strichRO(2,0)\n\\strichRU(3,1)\n\\labelU(0,0)[0]{\\sl(m)}\n\\labelO(1,1)[-.1]{\\sl(m{+}2)}\n\\labelU(2,0)[0]{\\sl(2)}\n\\labelO(3,1)[.1]{\\sp(2n{+}2)}\n\\labelU(4,0)[0]{\\sp(2n)}\n\\Mstern(1,1)\n\\ediadraw\\lijst{m\\ge1\\cr n\\ge0\\cr}\n   &\\gl(m-2)\\times\\sp(2n-2)&x\\cr\n\\bdiadraw\n\\strichRO(0,0)\n\\strichRU(1,1)\n\\strichRO(2,0)\n\\strichRU(3,1)\n\\labelU(0,0)[0]{\\sp(2m)}\n\\labelO(1,1)[-.2]{\\sp(2m{+}2)}\n\\labelU(2,0)[0]{\\sl(2)}\n\\labelO(3,1)[.2]{\\sp(2n{+}2)}\n\\labelU(4,0)[0]{\\sp(2n)}\n\\ediadraw\\lijst{m\\ge0\\cr n\\ge0\\cr}\n   &\\sp(2m-2)\\times\\ft^1\\times\\sp(2n-2)&\\bullet\\cr\n\\bdiadraw\n\\strichRO(0,0)\n\\strichRU(1,1)\n\\strichRO(2,0)\n\\strichRU(3,1)\n\\strichRO(4,0)\n\\strichRU(5,1)\n\\labelU(0,0)[0]{\\sp(2m)}\n\\labelO(1,1)[0]{\\sp(2m{+}2)}\n\\labelU(2,0)[0]{\\sl(2)}\n\\labelO(3,1)[0]{\\sp(4)}\n\\labelU(4,0)[0]{\\sl(2)}\n\\labelO(5,1)[0]{\\sp(2n{+}2)}\n\\labelU(6,0)[0]{\\sp(2n)}\n\\ediadraw\\lijst{m\\ge0\\cr n\\ge0\\cr}\n   &\\sp(2m-2)\\times\\sp(2n-2)&b'\\cr\n\\bdiadraw\n\\strichRO(0,0)\n\\move(1 1)\\rlvec(4 -1)\n\\strichRO(2,0)\n\\move(3 1)\\rlvec(2 -1)\n\\strichRO(4,0)\n\\strichU(5,1)\n\\labelU(0,0)[0]{\\sp(2l)}\n\\labelO(1,1)[-.2]{\\sp(2l{+}2)}\n\\labelU(2,0)[0]{\\sp(2m)}\n\\labelO(3,1)[0]{\\sp(2m{+}2)}\n\\labelU(4,0)[-.2]{\\sp(2n)}\n\\labelO(5,1)[.2]{\\sp(2n{+}2)}\n\\labelU(5,0)[.2]{\\sl(2)}\n\\ediadraw\\lijst{l\\ge0\\cr m\\ge0\\cr n\\ge0\\cr}\n   &\\sp(2l-2)\\times\\sp(2m-2)\\times\\sp(2n-2)&b'\\cr\n\\noalign{\\smallskip\\hrule\\smallskip}}}\n\\end{table}",
+    "rows": [
+      {
+        "name": 1,
+        "first_line": 2485,
+        "last_line": 2493,
+        "tex": "\\bdiadraw \n\\strichRU(0,1)\n\\strichRO(1,0)\n\\labelO(0,1)[0]{\\fg}\n\\labelO(2,1)[0]{\\fg}\n\\labelU(1,0)[0]{\\fg}\n\\ediadraw\n\\scriptstyle\\fg\\hbox{ \\small{simple}}\n   &\\hbox{max.~torus}&\\circ\\cr"
+      },
+      {
+        "name": 2,
+        "first_line": 2494,
+        "last_line": 2502,
+        "tex": "\\bdiadraw\n\\strichRU(0,1)\n\\strichRO(1,0)\n\\Lstern(1,0)\n\\labelO(0,1)[0]{\\sl(n{+}1)}\n\\labelO(2,1)[0]{\\sl(n)}\n\\labelU(1,0)[0]{\\sl(n)}\n\\ediadraw\\scriptstyle n\\ge2\n   &0&b\\cr"
+      },
+      {
+        "name": 3,
+        "first_line": 2503,
+        "last_line": 2510,
+        "tex": "\\bdiadraw\n\\strichRU(0,1)\n\\strichRO(1,0)\n\\labelO(0,1)[0]{\\so(n{+}1)}\n\\labelO(2,1)[0]{\\so(n)}\n\\labelU(1,0)[0]{\\so(n)}\n\\ediadraw\\scriptstyle n\\ge5\n   &0&b\\cr"
+      },
+      {
+        "name": 4,
+        "first_line": 2511,
+        "last_line": 2520,
+        "tex": "\\bdiadraw\n\\strichRO(0,0)\n\\strichRU(1,1)\n\\strichRO(2,0)\n\\labelU(0,0)[0]{\\sp(2n)}\n\\labelO(1,1)[0]{\\sp(2n{+}4)}\n\\labelU(2,0)[0]{\\sp(4)}\n\\labelO(3,1)[0]{\\sp(4)}\n\\ediadraw\\scriptstyle n\\ge1\n   &\\sp(2n-4)&b'\\cr"
+      },
+      {
+        "name": 5,
+        "first_line": 2521,
+        "last_line": 2533,
+        "tex": "\\bdiadraw\n\\strichRO(0,0)\n\\strichRU(1,1)\n\\strichRO(2,0)\n\\strichRU(3,1)\n\\labelU(0,0)[0]{\\sl(m)}\n\\labelO(1,1)[-.1]{\\sl(m{+}2)}\n\\labelU(2,0)[0]{\\sl(2)}\n\\labelO(3,1)[.1]{\\sp(2n{+}2)}\n\\labelU(4,0)[0]{\\sp(2n)}\n\\Mstern(1,1)\n\\ediadraw\\lijst{m\\ge1\\cr n\\ge0\\cr}\n   &\\gl(m-2)\\times\\sp(2n-2)&x\\cr"
+      },
+      {
+        "name": 6,
+        "first_line": 2534,
+        "last_line": 2545,
+        "tex": "\\bdiadraw\n\\strichRO(0,0)\n\\strichRU(1,1)\n\\strichRO(2,0)\n\\strichRU(3,1)\n\\labelU(0,0)[0]{\\sp(2m)}\n\\labelO(1,1)[-.2]{\\sp(2m{+}2)}\n\\labelU(2,0)[0]{\\sl(2)}\n\\labelO(3,1)[.2]{\\sp(2n{+}2)}\n\\labelU(4,0)[0]{\\sp(2n)}\n\\ediadraw\\lijst{m\\ge0\\cr n\\ge0\\cr}\n   &\\sp(2m-2)\\times\\ft^1\\times\\sp(2n-2)&\\bullet\\cr"
+      },
+      {
+        "name": 7,
+        "first_line": 2546,
+        "last_line": 2561,
+        "tex": "\\bdiadraw\n\\strichRO(0,0)\n\\strichRU(1,1)\n\\strichRO(2,0)\n\\strichRU(3,1)\n\\strichRO(4,0)\n\\strichRU(5,1)\n\\labelU(0,0)[0]{\\sp(2m)}\n\\labelO(1,1)[0]{\\sp(2m{+}2)}\n\\labelU(2,0)[0]{\\sl(2)}\n\\labelO(3,1)[0]{\\sp(4)}\n\\labelU(4,0)[0]{\\sl(2)}\n\\labelO(5,1)[0]{\\sp(2n{+}2)}\n\\labelU(6,0)[0]{\\sp(2n)}\n\\ediadraw\\lijst{m\\ge0\\cr n\\ge0\\cr}\n   &\\sp(2m-2)\\times\\sp(2n-2)&b'\\cr"
+      },
+      {
+        "name": 8,
+        "first_line": 2562,
+        "last_line": 2577,
+        "tex": "\\bdiadraw\n\\strichRO(0,0)\n\\move(1 1)\\rlvec(4 -1)\n\\strichRO(2,0)\n\\move(3 1)\\rlvec(2 -1)\n\\strichRO(4,0)\n\\strichU(5,1)\n\\labelU(0,0)[0]{\\sp(2l)}\n\\labelO(1,1)[-.2]{\\sp(2l{+}2)}\n\\labelU(2,0)[0]{\\sp(2m)}\n\\labelO(3,1)[0]{\\sp(2m{+}2)}\n\\labelU(4,0)[-.2]{\\sp(2n)}\n\\labelO(5,1)[.2]{\\sp(2n{+}2)}\n\\labelU(5,0)[.2]{\\sl(2)}\n\\ediadraw\\lijst{l\\ge0\\cr m\\ge0\\cr n\\ge0\\cr}\n   &\\sp(2l-2)\\times\\sp(2m-2)\\times\\sp(2n-2)&b'\\cr"
+      }
+    ]
+  },
+  "theorem_and_rule_explanations": "\\section{The classification} \\label{sec:fullclassif}\n\n\\begin{theorem}\n\n(1) Every primitive spherical triple $(\\fg,\\fh,V)$ with $V\\ne0$ is\n    contained in Table~\\ref{sphermod} or~\\ref{newtab2} or can be\n    obtained from an item in these tables by applying the inference\n    rules (Table~\\ref{rules}), possibly several times.\n\n(2) If $(\\fg,\\fh,0)$ is a primitive spherical triple then $(\\fg,\\fh)$\n    is contained in either Table~\\ref{KraemerTab} or Table~\\ref{BrionTab}.\n\nMoreover, every triple in these tables is spherical.\n\\end{theorem}\n\nPart (2) of the theorem is just added for completeness since it\nrestates the classifications of Kr\\\"amer, Brion, and\nMikityuk. Table~\\ref{sphermod} restates the classification of spherical\nmodules by Kac, Benson\\_Ratcliff, and Leahy. New are\nTables~\\ref{newtab2} and~\\ref{rules}.\n\n\\medskip\\noindent\n{\\bf Explanation of the inference rules:} They were introduced to keep\nthe table at a moderate size. Expanding all items using these rules\nwould result in 30+ more cases. A circled vertex\n$\\begin{texdraw}\n\\punkt(0,0)\n\\kreis(0,0)\n\\end{texdraw}$\nshould remind the\nreader that an application of an inference rule is possible at that vertex.\n\n\\subsection{}The first rule means that every $(\\sl(2),\\sl(2))$\\_summand of\n$(\\fg,\\fh)$ can be replaced by $(\\sp(2m+2),\\sl(2)+\\sp(2m))$ with\n$m\\ge1$.\n\n\\subsection{}The second rule states that if $(\\fg,\\fh)$ contains the\nsummand $(\\sp(4),\\sp(4))$ and, as an $\\sp(4)$\\_module, $V$ contains\nonly the trivial or the defining representation then that summand can\nbe replaced by $(\\so(7),\\sl(4))$ (with embedding\n$\\sl(4)\\isom\\so(6)\\into\\so(7)$). Moreover, the representation\n$(\\sp(4),\\omega_1)$ can be replaced by either extension\n$(\\sl(4),\\omega_1)$ or $(\\sl(4),\\omega_3)$. Since there is an element\nof $\\so(7)$ which induces the outer automorphism of $\\sl(4)$ this\nchoice is only relevant if $\\sp(4)$ acts non\\_trivially on more than\none component of $V$. There is exactly one such case and it yields\n$$\n\\begin{texdraw}\n\\strichRO(0,0)\n\\strichU(1,2)\n\\strichRU(1,1)\n\\labelO(1,2)[0]{\\so(7)}\n\\labelR(1,1)[.2]{\\sl(4)}\n\\labelU(0,0)[0]{\\omega_1}\n\\labelU(2,0)[0]{\\omega_1}\n\\end{texdraw}\n\\qquad\\raise20pt\\hbox{\\rm and}\\qquad\n\\begin{texdraw}\n\\strichRO(0,0)\n\\strichU(1,2)\n\\strichRU(1,1)\n\\labelO(1,2)[0]{\\so(7)}\n\\labelR(1,1)[.2]{\\sl(4)}\n\\labelU(0,0)[0]{\\omega_1}\n\\labelU(2,0)[0]{\\omega_3}\n\\end{texdraw}\n$$\n\n\\begin{example} Applying both rules to the same diagram:\n\\medskip\n\n\\begin{texdraw}\n\\strichRU(0,1)\n\\strichRO(1,0)\n\\strichRO(2,1)\n\\strichRU(3,2)\n\\strichRU(4,1)\n\\strichRO(5,0)\n\\kreis(0,1)\n\\punkt(1,0)\n\\punkt(5,0)\n\\kreis(6,1)\n\\labelO(0,1)[0]{\\sp(4)}\n\\labelO(2,1)[-0.4]{\\sl(2)}\n\\labelO(3,2)[0]{\\sp(4)}\n\\labelO(4,1)[0.4]{\\sl(2)}\n\\labelO(6,1)[0]{\\sl(2)}\n\\end{texdraw}\n\\quad$\\raise10pt\\hbox{$\\Longrightarrow$}$\\quad\n\\begin{texdraw}\n\\strichRU(0,1)\n\\strichRO(1,0)\n\\strichRO(2,1)\n\\strichRU(3,2)\n\\strichRU(4,1)\n\\strichRO(5,0)\n\\strichU(0,2)\n\\labelO(0,2)[0]{\\so(7)}\n\\punkt(1,0)\n\\punkt(5,0)\n\\strichRO(6,1)\n\\strichRU(7,2)\n\\labelO(7,2)[0]{\\sp(2m{+}2)}\n\\labelR(8,1)[0]{\\sp(2m)}\n\\labelRR(8,0.6)[0]{m\\ge1}\n\\labelL(0,1)[0]{\\sl(4)}\n\\labelO(2,1)[-0.4]{\\sl(2)}\n\\labelO(3,2)[0]{\\sp(4)}\n\\labelO(4,1)[0.4]{\\sl(2)}\n\\labelO(6,1)[-0.4]{\\sl(2)}\n\\end{texdraw}\n\n\\end{example}\n\nAnother measure we took to cut down on the length of the table was\nallowing borderline cases: whenever an $\\fh_j$ is $0$, i.e.,\n$\\fh_j=\\sl(n)$, $n\\le1$ or $\\sp(2n)$, $n\\le0$ then that vertex and\nall adjacent edges are to be omitted. For that reason,\nTable~\\ref{BrionTab} contains at first sight fewer entries than\nthe tables of Brion and Mikityuk. Incidentally, the table of Kr\\\"amer\ncontains a couple of redundancies which we removed, e.g.,\n$(\\so(8),\\sp(4)+\\sl(2))$ is, using triality, just\n$(\\so(8),\\so(5)+\\so(3))$.\n\n",
+  "classification_input": "arXiv:math/0505102v2 (classif_xxx2.tex)"
+}

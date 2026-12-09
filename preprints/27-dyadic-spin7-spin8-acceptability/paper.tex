@@ -1,0 +1,472 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\emergencystretch=2.5em
+\raggedbottom
+\hypersetup{hidelinks,pdftitle={Dyadic Parameters for Spin(7) and Elementwise Conjugacy in Spin(8)},pdfauthor={David Leen}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{theorema}{Theorem A}
+\newtheorem*{theoremb}{Theorem B}
+\newtheorem*{theoremc}{Theorem C}
+\newtheorem*{theoremd}{Theorem D}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\Pin}{\mathrm{Pin}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\OO}{\mathrm{O}}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\id}{\mathrm{id}}
+
+\title[Dyadic Parameters and Elementwise Conjugacy]{Dyadic Parameters for $\Spin(7)$\\and Elementwise Conjugacy in $\Spin(8)$}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove that discrete stable unacceptable $\Spin(7)$ parameters of characteristic-zero local Weil groups exist exactly over dyadic fields. For arbitrary source groups, only type IIIb can be both discrete and stable. Over every dyadic field, discrete type II parameters also exist, with unbounded finite image. Over $\Q_2$ we give defining polynomials for the vector data of a stable type IIIb parameter whose spin image has order $384$, and realize its image by exact real spinor matrices. For $\Spin(8)$ we parametrize the locally conjugate partners of any morphism by a quotient of sign and parity groups. The three eight-dimensional characters suffice as functions on the source, although their values on one element do not separate classes. A subgroup of order $72$ is absolutely irreducible on all three eight-dimensional modules and admits unacceptable pairs given by a sign twist, a surjective central twist and an exterior Pin conjugation. Exact finite checks also give a toral control at denominators $4,6,8$.
+\end{abstract}
+\maketitle
+
+\section{Statements and normalizations}
+
+All orthogonal and spin groups are compact real groups. Two morphisms from the same group are \emph{locally conjugate} if their values are conjugate on every element. A morphism is \emph{unacceptable} if it has a locally conjugate partner outside its global conjugacy class. It is \emph{discrete} if its centralizer is finite and \emph{stable} if its centralizer equals the target center. For local fields we use continuous morphisms from the Weil group $W_F$. The types in dimension seven are those of Chenevier--Gan \cite{CG}, with the numbering of their first arXiv version.
+
+\begin{theorema}
+For any source group, no discrete unacceptable morphism into $\Spin(7)$ of type I, II or IIIa is stable. Every discrete stable unacceptable morphism is of type IIIb. For a characteristic-zero local field $F$, a discrete stable unacceptable morphism $W_F\to\Spin(7)$ exists if and only if $F$ is a finite extension of $\Q_2$.
+\end{theorema}
+
+\begin{theoremb}
+For a characteristic-zero local field $F$, a discrete unacceptable morphism $W_F\to\Spin(7)$ of type II exists if and only if $F$ is a finite extension of $\Q_2$. In that case there are such morphisms of arbitrarily large finite image. For every integer $m\ge4$ the construction gives a vector image containing an element of order at least $2^{m+1}$.
+\end{theoremb}
+
+\begin{theoremc}
+Over $\Q_2$, the polynomials in Section~\ref{sec:explicit7}, together with the quadratic twist of squareclass $-2$, give the vector data of a discrete stable unacceptable type IIIb morphism into $\Spin(7)$. Its vector image has order $192$, its spin image is the full inverse image of order $384$, and its ambient spin centralizer is $\{\pm1\}$. The image has the exact real $8\times8$ spinor generators in \eqref{eq:spinor7}.
+\end{theoremc}
+
+Let $r:\Gamma\to\Spin(8)$ and $v=\pi_V r$ on the vector module $V$. Let $\theta$ be conjugation by a fixed unit vector in $\Pin(8)$. For $p\in\F_2$ and $\lambda\in\Hom(\Gamma,\{\pm1\})$, write $r_{p,\lambda}=\lambda\theta^p r$. Let $L(r)$ consist of pairs passing Table~\ref{tab:local} on every element of $\Gamma$, and put
+\[
+ D(r)=\{(\dim B\bmod2,\det(v|_B)): B\subseteq V
+                   \text{ is a real invariant subspace}\}.
+\]
+
+\begin{samepage}
+\begin{theoremd}
+For arbitrary $\Gamma$, the conjugacy classes of all morphisms locally conjugate to $r$ are parametrized by $L(r)/D(r)$ via $(p,\lambda)\mapsto[r_{p,\lambda}]$. Equality of the three character functions for $V,S^+,S^-$ is equivalent to local conjugacy. Their three values at one element do not separate conjugacy classes.
+
+There is a stable subgroup $H\simeq\F_3^2\rtimes Q_8$ of order $72$ in $\Spin(8)$, absolutely irreducible on $V,S^+,S^-$, whose inclusion has an unacceptable sign twist, an unacceptable twist onto the full center, and an exterior Pin partner inequivalent to every central twist. For source $(\Z/n)^2$ with $n=4,6,8$, when both generator images lie in a common spin torus and the two standard generators twist by $-1,\omega$, every locally conjugate such pair is globally conjugate.
+\end{theoremd}
+\end{samepage}
+
+Theorem A supplies the dyadic existence direction complementary to \cite[Prop.~8.6]{CG}, and Theorem B supplies the direction complementary to \cite[Prop.~8.4(b)]{CG}. Chenevier--Gan already give abstract tetrahedral type IIIb examples \cite[Rem.~7.8]{CG}. The local realization and lifting argument are needed to make such examples into Weil parameters. Unacceptability of $\Spin(8)$ already follows by the standard embedding of $\Spin(7)$ \cite[Cor.~4.8]{CG}. Theorem D gives the full partner set for a fixed morphism and an example whose vector representation is irreducible.
+
+\section{Stability and the dyadic type IIIb construction}\label{sec:stable}
+
+\subsection{Sign twists and the stability obstruction}
+Write $\pi:\Spin(n)\to\SO(n)$ for the vector cover. We use the real Clifford algebra with $e_i^2=-1$. For a real invariant subspace $B$, let $b$ be the product of an orthonormal basis of $B$. Conjugation of $b$ by $r(\gamma)$ multiplies it by $\det(\pi r(\gamma)|_B)$, since the product of an orthonormal basis transforms by its orientation sign. The Pin projection of $b$ reverses $B$ and fixes its orthogonal complement. In particular its lift is in Spin when $\dim B$ is even. If $n$ is odd and $0<\dim B<n$ with determinant character one, replace $B$ by its complement if needed to make it even. The resulting $b$ commutes with the image and has nonidentity vector projection. This proves the stability obstruction used in \cite[Lem.~8.7(i)]{CG}.
+
+For $n=7$ write $Y(r)$ for the characters appearing as vector lines and $X(r)$ for the sign characters giving globally conjugate twists. We use $X(r)=\{\det(\pi r|_B): B\text{ invariant}\}$ from \cite[Prop.~3.6]{CG}. We also use that $g$ and $-g$ are conjugate exactly when $\pi(g)$ has eigenvalue $-1$ \cite[Lem.~3.10]{CG}. The sufficiency has an explicit lift. In odd dimension an oriented orthogonal matrix has eigenvalue $+1$. The Clifford product of orthogonal unit vectors with eigenvalues $+1$ and $-1$ then conjugates $g$ to $-g$.
+
+A type I morphism has a two-dimensional isotypic plane of a real character by \cite[Cor.~5.14]{CG}. Its rotations, extended by the identity, centralize the vector image. The connected lift of this rotation group centralizes the spin image, since each commutator with a fixed image element takes values in the discrete kernel $\{\pm1\}$. Thus type I is never discrete. For type IIIa the vector module is $\chi\oplus Q\oplus S$ with $\dim Q=2$, $\det Q=\chi$ and $\dim S=4$ by \cite[Def.-Prop.~7.3(a)]{CG}. Hence $\det S=1$ and the stability obstruction applies.
+
+For discrete type II, choose the line $\chi$ with respect to which the restricted pair over $\Gamma_0=\ker\chi$ is unacceptable. The restriction is type I by \cite[Lem.~6.3(ii)]{CG}. Its unique nontrivial line character $\delta_0$ has multiplicity two. Its isotypic plane is $\Gamma$-invariant by normality and uniqueness. The group $\Gamma_0$ acts there by scalars. If an element outside $\Gamma_0$ acted by a rotation, all plane rotations would centralize the vector image, contradicting discreteness by the connected lift argument. The element therefore acts by a reflection. Its eigenspaces are $\Gamma$-lines with characters $\beta,\chi\beta$, both extending $\delta_0$. Together with the original $\chi$-line, they give a three-dimensional subspace of determinant one. This is the reflection argument of \cite[Prop.~6.8]{CG}, using uniqueness of the \emph{nontrivial} line character. The determinant-one subspace excludes stability.
+
+The type classification of \cite[Cor.~4.15, Defs.~5.1, 6.1 and 7.2, and Def.-Prop.~7.3]{CG} now leaves only type IIIb. For the archimedean fields, reciprocity gives sign rank at most one for $W_F$, whereas unacceptability in $\Spin(7)$ requires rank at least two \cite[Cor.~5.7 and \S8]{CG}. The same exclusion applies to Theorem B.
+
+For odd residue characteristic the sign rank is two \cite[(16)]{CG}. Following \cite[Prop.~8.6]{CG}, suppose there is a stable unacceptable parameter. If a stable vector module has at least three irreducible summands, group them into three nonzero invariant spaces. Their determinant characters are nontrivial by stability, and are distinct because their product is one. They generate a rank-two subgroup of $X(r)$. An unacceptable sign-twist witness exists by \cite[Prop.~3.1]{CG} and is outside $X(r)$, forcing rank at least three. The determinants are continuous, and the locally conjugate twist is trivial near the identity by the $-1$ eigenvalue criterion.
+
+The stable type IIIb vector module must therefore consist of its line and an irreducible induced six-space. Its inducing real three-space over the index-two Weil subgroup is irreducible, since inducing any proper submodule would give a proper submodule of the six-space. A discrete compact Weil parameter has finite image. Indeed, its inertia image is finite by the no-small-subgroups property of Lie groups applied to the profinite inertia group. A power of the Frobenius image centralizes that finite group and commutes with the Frobenius image itself, hence lies in the finite centralizer of the parameter. This gives finiteness. Twisting the real three-space by its determinant now gives a finite irreducible rotation group over a quadratic extension of $F$. The irreducible finite rotation groups in dimension three are $A_4,S_4,A_5$ by the classical classification, since cyclic and dihedral rotation groups preserve a line. All three have trivial normal $p$-subgroup for odd $p$, so wild inertia would have trivial image. Tame inertia would then give a cyclic normal subgroup with cyclic quotient, which none of these groups has.
+
+\subsection{Tetrahedral induction over a dyadic field}
+Let $F/\Q_2$ have degree $d$. For a finite extension $C/\Q_2$, set $V_C=C^\times/C^{\times2}$. Its dimension over $\F_2$ is $[C:\Q_2]+2$. Indeed, the valuation contributes one, the cyclic group of roots of unity of $2$-power order contributes one, and the torsion-free part of the principal units has $\Z_2$-rank $[C:\Q_2]$ by the logarithm on sufficiently deep units. The prime-to-two residue units contribute zero.
+
+Choose $[a]\notin\{[1],[-1]\}$ in $V_F$, put $K=F(\sqrt a)$, let $N/F$ be unramified cubic, and put $M=KN$. Write $\alpha$ for the sign of $K/F$, $\sigma$ for the involution of $M/N$, and $\tau$ for a generator of $\Gal(M/K)$. For the cyclic cubic action let the superscript $\mathrm{nt}$ denote the summand on which $1+\tau+\tau^2$ vanishes. It is a vector space over $\F_4$, with scalar multiplication by $\tau$ a generator of $\F_4^\times$. For a cyclic cubic extension $D/C$, restriction identifies $V_C$ with $V_D^{\langle\tau\rangle}$. Injectivity follows by norm since the degree is odd, and the norm of an invariant class restricts to its cube, which equals the class. Subtraction of the fixed-space dimensions gives
+\[
+ \dim_{\F_4} V_M^{\mathrm{nt}}=2d,\qquad
+ \dim_{\F_4} V_N^{\mathrm{nt}}=d .
+\]
+Inflation--restriction for $M/N$, with coefficients $\mu_2=\{\pm1\}$, identifies the kernel and cokernel of $V_N\to V_M^\sigma$ with the first cohomology and a subgroup of the second cohomology of $\Gal(M/N)$, respectively. The cubic action on these two cohomology groups is trivial, because it commutes with $\sigma$ and fixes the coefficients. Taking the nontrivial cubic summand is exact, by the projector $1-(1+\tau+\tau^2)$ in characteristic two. Thus $(V_M^{\mathrm{nt}})^\sigma\simeq V_N^{\mathrm{nt}}$. An $\F_4$-line invariant under $\sigma$ would be fixed pointwise, since $\F_4^\times$ has order three. Therefore a nonfixed vector spans a line $D$ with $D\ne\sigma D$.
+
+Adjoin to $M$ the square roots of the classes in $D$, obtaining $L$. Kummer theory and $\tau$-invariance give an extension of $C_3$ by the Klein four-group with the faithful cubic action on the latter. A Sylow three-subgroup splits this extension, so $\Gal(L/K)\simeq A_4$. Let $W_0$ be the rotational tetrahedral three-space, inflated to $G_K=\Gal(\overline F/K)$. It can be realized by the even coordinate signs and cyclic permutations on three axes. The three weights of the even signs are distinct over $\C$ and are permuted transitively by the three-cycle, proving absolute irreducibility. The $\sigma$-conjugate of $W_0$ has a different kernel because $D\ne\sigma D$. Consequently
+\[
+ R=\Ind_{G_K}^{G_F} W_0
+\]
+is absolutely irreducible. On $G_K$ the two inequivalent irreducibles are its two constituents, and the other coset interchanges them. This also proves the assertion on restriction to the Weil group, since the Galois representations considered here have finite image and $W_F$ maps onto every finite quotient of $G_F$.
+
+The determinant of $R$ is $\alpha$. On $G_K$ both blocks are oriented. An element $s\notin G_K$ swaps the two odd-dimensional blocks, and the product of the two internal determinants is $\det W_0(s^2)=1$. For a sign character $\varepsilon$ consider $E_7=\alpha\oplus(\varepsilon R)$. We use continuous cohomology, with degree-one and degree-two classes written additively. The obstruction to a spin lift of an oriented orthogonal representation is its second Stiefel--Whitney class, the pullback of the spin central extension \cite{LM}. The Whitney formula and the splitting principle applied to the six formal degree-one roots of $R$ give
+\begin{equation}\label{eq:w2iii}
+ w_2(E_7)=w_2(R)+\alpha^2+5\varepsilon\alpha+15\varepsilon^2.
+\end{equation}
+In degree two the coefficients are taken modulo two. Kummer theory identifies $H^1(G_F,\mu_2)$ with $V_F$ and local reciprocity sends $u\in V_F$ to the character $(\,\cdot\,,u)_F$. Under the local invariant $H^2(G_F,\mu_2)=\Br(F)[2]\simeq\{\pm1\}$, cup products are Hilbert symbols \cite{Serre}. The identity $(u,u)_F=(u,-1)_F$ follows from $(u,-u)_F=1$, since $-u$ is a norm from $F(\sqrt u)$. Thus the variable part of \eqref{eq:w2iii} has sign $(u,-a)_F$. This functional is nonzero by nondegeneracy and $[a]\ne[-1]$. Each fiber has $2^{d+1}\ge4$ elements. We can annul the obstruction with $\varepsilon\notin\{1,\alpha\}$. A continuous splitting of the pulled back extension gives a continuous lift $r$ with finite image, since its projection is finite and the kernel has order two.
+
+The block permutation on the six-space is $\alpha=\det(\varepsilon R)$, and each three-block determinant on $G_K$ is $\varepsilon|_{G_K}$. Thus, in the block coordinates of \cite[Th.~7.7]{CG}, the lift lies in the full inverse image $\mathcal I$ of the block subgroup. The common block determinant has two extensions there, differing by the block permutation sign. Their pullbacks are $\varepsilon$ and $\alpha\varepsilon$. For the unacceptability check, $X(r)=\{1,\alpha\}$ by the irreducible decomposition and the determinant formula. On $W_K$ the determinant of either three-block implements the restricted twist. Off $W_K$ the line $\alpha$ supplies the eigenvalue $-1$. Consequently $\varepsilon r$ is locally conjugate to $r$ and globally inequivalent, and the induced three-space description gives type IIIb by \cite[Prop.~7.1 and Def.-Prop.~7.3(b)]{CG}.
+
+The orthogonal centralizer consists of independent scalar signs on the line and the absolutely irreducible six-space. The special-orthogonal candidates are $1$ and $1\oplus(-I_6)$. The second lifts to the two signs of the six-volume, whose commutator character is $\det(\varepsilon R)=\alpha\ne1$. Thus exactly the scalars $\{\pm1\}$ centralize the lift. This proves Theorem A.
+
+\section{Discrete type II with unbounded finite image}\label{sec:typeii}
+
+In the type II stability argument the extensions $\beta,\chi\beta$ of $\delta_0$ also give the odd-residue-characteristic exclusion. The twist witness $\eta$ restricts to a character outside $X(r|_{\ker\chi})$, so its restriction is independent of $\delta_0$. Therefore $\chi,\beta,\eta$ are independent, which is impossible for sign rank two. This is \cite[Prop.~8.4(b)]{CG}. Section~\ref{sec:stable} also excludes the archimedean case.
+
+Fix a dyadic field $F$ and an integer $m\ge4$. Choose $[d]\notin\{[1],[-1]\}$, and then choose $[e]\notin\langle[d]\rangle$ such that $(e,-d)_F=-1$. The fiber of the nontrivial Hilbert functional has at least four elements and hence cannot lie in $\langle[d]\rangle$. Let $\delta,\eta$ be the sign characters of $d,e$. Put
+\[
+ E=F(\sqrt d),\quad E_1=F(\sqrt e),\quad
+ E_2=F(\sqrt{de}),\quad J=F(\sqrt d,\sqrt e).
+\]
+Let $h$ generate $\Gal(J/E)$ and let $s$ generate $\Gal(J/E_1)$.
+
+\subsection{The character and its order}
+Take $A^+$ and $A^-$ to be the norm-one subgroups of sufficiently deep principal units of $E_1/F$ and $E_2/F$, respectively. The logarithm identifies them with full $\Z_2$-lattices in the trace-zero directions $F\sqrt e$ and $F\sqrt{de}$. Each is free of rank $[F:\Q_2]$ over $\Z_2$. The automorphism $h$ inverts both groups, and $s$ fixes $A^+$ and inverts $A^-$. The multiplication map
+\[
+ E^\times\times A^+\times A^-\longrightarrow J^\times
+\]
+is injective. If a product is one, its $E^\times$ factor is in the logarithm domain, and the three logarithms lie in the direct sum $E\oplus F\sqrt e\oplus F\sqrt{de}$. Its image has finite index. The direct sum of the logarithm lattices, using also sufficiently deep units in $E$, contains an open lattice in $J$. Moreover the image contains the nonzero valuation lattice of $E^\times$.
+
+Prescribe the trivial character on $E^\times$ and characters of exact order $2^m$ on both $A^\pm$. Their product on the displayed subgroup has an open kernel of finite index in $J^\times$. Pass to the finite abelian quotient by that kernel and extend the character to the quotient. Such extensions exist by adjoining one cyclic quotient generator at a time and choosing a root of its prescribed power in the circle. The $2$-primary part of the extended character, denoted by $c$, has the same prescribed restrictions. It satisfies $c^h=c^{-1}$ because $u h(u)\in E^\times$. For the order bound, every norm-one $u\in E_i^\times$ has the form
+\[
+ u=v/v'=v^2/\Nm_{E_i/F}(v),\qquad v\in E_i^\times,
+\]
+where $v'$ is the quadratic conjugate. This is Hilbert 90, or follows by taking $v=1+u$ when $u\ne-1$ and a nonzero trace-zero $v$ otherwise. Thus $c(u)=c(v)^2$. If $c(u)$ has order $2^m$, then $c(v)$ has order $2^{m+1}$. In particular requiring the total order of $c$ to be $2^m$ would prevent the prescribed restrictions.
+
+\subsection{The oriented vector module and its lift}
+Regard the finite character $c$ as a Galois character via local class field theory \cite{Serre}. We write induction and restriction by field, and use the same notation for the resulting Weil representations. Let $W=\Ind_J^E c$ and $U=\Ind_E^F W$. On the quadratic subgroup for $J/E$, $W$ has weights $c,c^{-1}$, and an element of the other coset interchanges the two weight spaces. By transfer, the determinant of $W$ is the sign of $J/E$ times the character corresponding to $c|_{E^\times}=1$. In detail, the determinant of an induced matrix is the permutation sign times the product of the scalar entries, the latter evaluated on the transfer to the index-two subgroup. Local reciprocity identifies that transfer with $E^\times\hookrightarrow J^\times$. Hence $\det W=\eta|_E$. An off-subgroup matrix with entries $a,b$ off the diagonal has determinant $-ab=-1$ and square $abI=I$. In a unitary basis the weights are realized by rotations of a real plane, and the coset matrix can be normalized by phases to interchange the two conjugate weight vectors. It acts as a reflection of that plane. This gives an orthogonal real model of $W$.
+
+On $G_J$ the four weights of $U_\C$ are
+\[
+ c,\quad c^{-1},\quad c^s,\quad (c^s)^{-1}.
+\]
+They are distinct. On $A^+$ the characters $c$ and $c^s$ agree and have order $2^m$, and on $A^-$ they are inverse and have order $2^m$. Thus neither an equality between $c$ and its inverse nor either equality $c^s=c^{\pm1}$ is possible. Transitivity on the four weights gives absolute irreducibility of $U$. On the index-two subgroup the block determinants are both $\eta$. Off it, their product is $\eta(g^2)=1$ and the even-dimensional block swap has determinant one. Thus $\det U=1$.
+
+For $[k]$ outside $\langle[d],[e]\rangle$, write $\kappa$ for its sign. Form the oriented real module
+\[
+ E_7=\kappa\oplus\delta\oplus\kappa\delta\oplus U.
+\]
+The first three lines have determinant one and second class $\kappa^2+\kappa\delta+\delta^2$. In the signs of the local invariant,
+\[
+ w_2(E_7)=(k,-d)_F\,(d,-1)_F\,w_2(U).
+\]
+The Hilbert functional at $-d$ is nontrivial on $\langle[d],[e]\rangle$ because of the choice of $e$. Both signs therefore occur on every coset, including one outside that plane, which exists since the squareclass rank is at least three. Choose $k$ there to annul the obstruction and lift to $r$. The four inequivalent absolutely irreducible real pieces occur with multiplicity one, so the orthogonal centralizer is finite and $r$ is discrete. Its image is finite by construction, and the vector image contains an element of order at least $2^{m+1}$ since its restriction to $W_J$ sees $c(v)$.
+
+\subsection{The restriction test for type II}
+Put $K=F(\sqrt k)$, so $K\cap J=F$. On $W_K$ the $\kappa$-line is fixed, the two $\delta$-lines form a scalar plane, and the induced four-space splits into two planes which are interchanged with character $\delta|_K$. The perpendicular six-space is oriented. Identify these three planes with $F_1,F_2,F_3$ of \cite[Prop.~5.11]{CG}, with the scalar plane as $F_3$. This coordinate identification can be realized by an isometry in $\SO(7)$ by choosing the sign on the fixed line, and the isometry lifts to Spin. The scalar sign on $F_3$ equals the permutation sign on $\{F_1,F_2\}$. The proposition identifies $\mathcal G$ with the full inverse image of this block subgroup, so $r(W_K)\subseteq\mathcal G$ for every lift in these coordinates. Its character $\mathrm d$ is $\delta|_K$. On $W_{KE}$ both of the other planes have determinant $\eta$, since the conjugate of $\eta|_E$ is itself. The character $\upsilon$ of $\mathcal G$ thus restricts on $W_K$ to $\eta|_K$ or $(\delta\eta)|_K$. Both extend to $W_F$, and both are independent of $\mathrm d$ because $K\cap J=F$.
+
+On $W_{KJ}$ the two nonscalar planes rotate and the scalar plane is trivial. In the spin preimage of this rotation torus use the coordinates $x,y$ of the two defining complex planes $P_1,P_2$ of \cite[Prop.~5.11 and its proof]{CG}. Their weights are $x^{\pm1},y^{\pm1}$, and the vector weights on the two planes are $(xy)^{\pm1},(x/y)^{\pm1}$. One may thus identify $x^2,y^2$ on $W_{KJ}$, up to inversion and exchange, with the restrictions of $cc^s,c/c^s$. The former equals $c^2$ on $A^+$ and the latter equals $c^2$ on $A^-$. Each has order at least $2^{m-1}$ on $W_J$. Restricting to $W_{KJ}$, of index two in $W_J$, divides the order by at most two, since the restricted image has index at most two in the full image. This is restriction in the Weil group, corresponding to composition with the norm in local reciprocity. The two squared weights therefore have order at least $2^{m-2}$. Each defining-plane image has an element of order at least $2^{m-1}\ge8$, excluding the order-eight dihedral group, whose exponent is four. A quadratic twist relating $P_1$ and $P_2$ would identify their squared weight pairs on $W_{KJ}$, giving $(cc^s)^{\pm1}=c/c^s$ there and forcing $c^2$ or $(c^s)^2$ to be trivial. Both have order at least $2^{m-1}$ after that restriction, already from the prescribed order on $A^+$ and index two.
+
+Proposition~5.10 of \cite{CG} now gives the unacceptable restricted pair, and Corollary~6.4 gives type II. We can also identify the twist $\eta$ directly. On $W_K$, whenever $\eta=-1$, a scalar line has eigenvalue $-1$ if $\delta=-1$, and a dihedral plane is a reflection if $\delta=1$. Off $W_K$ the $\kappa$-line supplies $-1$. This proves local conjugacy for the twist $\eta$ on $W_F$. The four weights remain distinct on $W_{KJ}$, since their pairwise quotients are among $c^{\pm2},(c^s)^{\pm2},(cc^s)^{\pm1},(c/c^s)^{\pm1}$, all just shown nontrivial there. The $W_K$-action permutes them transitively, as $K\cap J=F$. The restricted four-space is therefore still absolutely irreducible. The invariant-subspace determinants on $W_K$ form precisely $\{1,\delta|_K\}$, which misses $\eta|_K$. Thus the restricted pair is globally inequivalent and so is the pair over $W_F$. Finally the only vector line characters over $W_F$ are $\kappa,\delta,\kappa\delta$, excluding type I. This proves Theorem B.
+
+\section{A polynomial witness over \texorpdfstring{$\Q_2$}{Q2}}\label{sec:explicit7}
+
+\subsection{The tetrahedral field}
+Take $t=\zeta_9$, $z=t^3$, $K=\Q_2(z)$, and $M=\Q_2(t)$. These are unramified extensions of degrees two and six because $2$ has orders two and six modulo $3$ and $9$, respectively. We may take $a=-3$, $\tau(t)=t^4$ and $\sigma(t)=t^{-1}$. For indices modulo three put $t_i=\tau^i(t)=z^it$, $u_i=1+2t_i$, and $b_i=u_i/u_{i+1}$. Then $\prod_i b_i=1$ and the classes of the $b_i$ and their $\sigma$-conjugates give the two cubic lines needed in the construction. More precisely, the leading residues of the $b_i$ are
+\[
+ \overline{(b_i-1)/2}=(1+\bar z)\bar z^{\,i}\bar t.
+\]
+They are the three nonzero elements of $\F_4\bar t$, and those for the conjugates span $\F_4\bar t^{-1}$. These lines are distinct since $\bar t^2$ has order nine and is not in $\F_4^\times$. On $1+2\mathcal O_M$ the leading-residue map is additive under multiplication. A square in this subgroup has zero leading residue, because its square root reduces to one and lies in $1+2\mathcal O_M$ (the field $M$ is unramified). Thus the leading residues prove that the two Kummer planes are independent.
+
+Set $L=M(\sqrt{b_0},\sqrt{b_1})$. Choose $s_i^2=b_i$ with $s_0s_1s_2=1$. The four even-sign sums are distinct because the $s_i$ have distinct nontrivial $\Gal(L/M)$-weights. The group of even sign changes acts regularly on the sums. With an order-three lift of $\tau$, take $s_i=\tau^i s_0$ and change all three signs if their product is negative. It fixes $s_0+s_1+s_2$ and cyclically permutes the other three sums. The action on the four sums is faithful, so their splitting field over $K$ is $L$. If $B=\sum b_i$ and $C=\sum_{i<j} b_i b_j$, expansion of their monic polynomial gives $X^4-2BX^2-8X+B^2-4C$. Using $t^6+t^3+1=0$ and
+\[
+ (1+2t_i)^{-1}=(1-2t_i+4t_i^2)(1+8z^2)/57
+\]
+gives the quartic
+\begin{equation}\label{eq:quartic}
+ X^4+\frac{126+144z}{19}X^2-8X+\frac{-75+240z}{361}.
+\end{equation}
+
+A polynomial over $\Q_2$ defining $L$ as a root field is
+\begin{equation}\label{eq:normpoly}
+ P(X)=
+ \Nm_{M/\Q_2}\big((X-t)^4-2(b_0+b_1)(X-t)^2+(b_0-b_1)^2\big).
+\end{equation}
+Its root $t+s_0+s_1$ has residue $\bar t$ because $\bar s_0=\bar s_1=1$. The field of this root contains $t$, by uniqueness of the Hensel lift of $\bar t$ satisfying $X^9=1$. Over $M$ the four conjugates of $s_0+s_1$ are distinct by independence of the two Kummer characters, so the root generates $L$. As $[L:\Q_2]=24$, the polynomial is irreducible. The $K$-subgroup preserves $L$ and the other coset sends it to $\sigma L$, so the splitting field is $L\,\sigma L$. The primitive integer coefficients of $P$ are given in Table~\ref{tab:poly}. They can be obtained by multiplying the six factors in \eqref{eq:normpoly} with the substitutions $t\mapsto t^j$, $j=1,2,4,5,7,8$, and reducing modulo $t^6+t^3+1$ after each multiplication.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rr@{\qquad}rr@{\qquad}rr}
+\toprule
+$i$&$P_i$&$i$&$P_i$&$i$&$P_i$\\
+\midrule
+0&385935897&9&$-12501840800$&18&59299418\\
+1&1092267144&10&$-11806698732$&19&21296112\\
+2&8766148176&11&$-4789082784$&20&12324540\\
+3&22054190436&12&$-217726789$&21&2825908\\
+4&43478902356&13&410187792&22&1481544\\
+5&39395674488&14&499048116&23&0\\
+6&35815756162&15&442842928&24&130321\\
+7&6197247936&16&127190736&&\\
+8&$-9646540020$&17&30531024&&\\
+\bottomrule
+\end{tabular}
+\caption{Coefficients of $130321P(X)$ in ascending degrees.}
+\label{tab:poly}
+\end{table}
+
+\subsection{The spin lift and its image}
+We first lift the untwisted tetrahedral block $W_0$ to $\Spin(3)$ over $G_K$. On $G_M$ its three sign lines have classes $x=[b_0]$, $y=[b_1]$, and $x+y$, so its second class there is $x^2+xy+y^2$. Put $h_i=(b_i-1)/2$. Products $\bar h_i\bar h_j$ lie in $\F_4\bar t^2$, which has relative trace zero because $1+\bar z^2+\bar z^4=0$. In particular their absolute traces to $\F_2$ vanish. In $M(\sqrt{b_i})$ put $\varpi_i=\sqrt{1+2h_i}-1$. For $w\in M$,
+\[
+ \Nm(1+\varpi_i w)=1-2w-2h_i w^2 .
+\]
+Modulo the residue ideal, $h_iw^2+w+h_j=0$ becomes $y^2+y=\bar h_i\bar h_j$ upon setting $y=\bar h_i\bar w$. It has a solution because $y\mapsto y^2+y$ has trace-zero image of codimension one. The derivative is a unit, so Hensel's lemma gives a root in $\mathcal O_M$. Thus $b_j$ is a norm and $(b_i,b_j)_M=1$. This annuls the second class on $G_M$, hence on $G_K$ by restriction and corestriction for the odd degree $[M:K]=3$.
+
+The two commuting $\Spin(3)$ groups in $\Spin(7)$ attached to the triples receive the two blocks of the induced lift. The vector block swap with the spare line negated has four negative eigenvalues. Its spin lift given by the volume of that negative four-space has square $+1$. Conjugation by it exchanges the two spin factors in matched bases. These facts give a homomorphism from $(\Spin(3)\times\Spin(3))\rtimes C_2$ into $\Spin(7)$, where $C_2$ swaps factors. The coset permutation and two transition matrices of the induced lifted $W_0$ obey the semidirect-product law, so their composition gives a lift of $\alpha\oplus R$. Therefore the constant part of \eqref{eq:w2iii} vanishes. Since $1^2-3\cdot 1^2=-2$, we have $(-2,3)_2=1$, and the squareclass $[-2]$ differs from $[1]$ and $[-3]$. The twist $\varepsilon=(\,\cdot\,,-2)_2$ leaves the obstruction zero. Hence \eqref{eq:normpoly} and $X^2+2$ determine the vector data, followed by the spin lift just proved to exist.
+
+Over $G_K$ the untwisted block image is the fiber product $A_4\times_{C_3}A_4$, of order $48$, because $L\cap\sigma L=M$ by Kummer independence. Choose the same cubic generator in the two blocks, using their common quotient. Its conjugation on each Klein group has no nontrivial fixed elements. Commutators with it therefore give the entire product of the two Klein groups, and the abelianization of the fiber product is $C_3$. In particular, the nontrivial quadratic $\varepsilon|_{G_K}$ is independent of this quotient. It contributes the common scalar $-1$ on both triples, doubling the projected image over $G_K$ to order $96$. This also shows that the field of the vector kernel is the splitting field of $P(X)(X^2+2)$, since $\varepsilon$ is detected by the block determinant on $G_K$ and $G_K$ itself is detected by the spare line.
+
+Choose a representative $g\in G_{\Q_2}$ of $\sigma$ in $\Gal(M/\Q_2)$. In induced coordinates one off-diagonal block of $R(g)$ is the identity and the other is $W_0(g^2)$, in the Klein group because $g^2$ fixes $M$. The independent Klein groups absorb the latter factor, and the common scalar absorbs $\varepsilon(g)$. Thus the group contains the pure swap with negative spare line. The vector projection has order $192$. It contains a rotation negating two axes in one triple, and either of its spin lifts has square $-1$. Any lift of the vector representation therefore contains the kernel of the spin cover and has the full $384$-element inverse image.
+
+\subsection{Exact generators in the real spinor module}
+Order the axes as the line, the left triple and the right triple. In the even Clifford algebra use the lifts
+\begin{equation}\label{eq:spinor7}
+ \begin{gathered}
+ -e_2e_3,\qquad -e_5e_6,\qquad C_{234} C_{567},\\
+ \frac{e_1(e_2-e_5)(e_3-e_6)(e_4-e_7)}{\sqrt8},
+ \qquad -e_2e_3e_4e_5e_6e_7,\\
+ C_{ijk}=(1+e_i e_j-e_i e_k+e_j e_k)/2 .
+ \end{gathered}
+\end{equation}
+Here $C_{ijk}$ lifts the cycle $(i\,j\,k)$, as is seen from the reflection normals $e_i-e_j,e_i-e_k$ in that order. The other projections are the two within-triple sign changes, the signed swap and the common sign. The cycles rotate the sign changes within each triple and generate its Klein group. It follows that these five projections generate the vector image, and the square of the first lift supplies the negative spin scalar. In these generators the character $\varepsilon$ is negative precisely on the common sign. Exactly $96$ vector elements have negative sign. The eigenvector Clifford conjugator in Section~\ref{sec:stable} applies to both lifts of each such element. The ambient conjugator and centralizer assertions follow from $X(r)$ and the centralizer calculation there.
+
+For the exact real matrices in \eqref{eq:spinor7}, replace $e_i$ by the signed permutation matrix $E_i$ on the ordered basis $f_0,\ldots,f_7$ given by
+\[
+ E_i f_0=f_i,\qquad E_i f_i=-f_0,\qquad
+ E_i f_j=f_k,\quad E_j f_i=-f_k
+\]
+for cyclic rotations $(i,j,k)$ of the seven triples
+\[
+ (1,2,3),\ (1,4,5),\ (1,7,6),\ (2,4,6),\
+ (2,5,7),\ (3,4,7),\ (3,6,5).
+\]
+This specifies all entries, and \eqref{eq:spinor7} gives the five matrices in factored form. The table gives $E_i^2=-I$ and $E_iE_j=-E_jE_i$ by applying both products to each basis column. To compute their Frobenius inner products, multiply the transpose of one even blade matrix by the other. This gives their symmetric-difference blade up to sign. If this blade is nonempty, conjugation by a generator in its support negates it since its degree is even. Its trace is therefore zero. The $64$ even blade matrices have squared Frobenius norm eight and are linearly independent. This proves faithfulness on the even Clifford algebra, and the orthogonal unit generators give the real spinor model. The exact matrix and conjugator checks are described in Section~\ref{sec:reproduce}. This proves Theorem C.
+
+\section{Local and global conjugacy in \texorpdfstring{$\Spin(8)$}{Spin(8)}}\label{sec:partners}
+
+\subsection{Separating characters and the local test}
+Let $V,S^+,S^-$ denote the real vector and half-spin modules. Orient the Clifford basis so that $\omega=e_1\cdots e_8$ acts trivially on $S^+$. The center is $\{1,-1,\omega,-\omega\}$, and the nontrivial kernels of the three covers of $\SO(8)$ afforded by the modules are $-1,\omega,-\omega$, respectively. Diagram triality permutes the three modules. The automorphism $\theta$ given by conjugation by a unit vector in $\Pin(8)$ is an involution, fixes the vector character and exchanges the two half-spin characters \cite[Ch.~I]{LM}.
+
+The four fundamental characters of the simply connected group of type $D_4$ are those of $V,\Lambda^2 V,S^+,S^-$ \cite[\S20]{FH}. They separate conjugacy classes. Indeed, a product of fundamental characters for the fundamental-weight expansion of a dominant weight has that highest weight with multiplicity one and has only lower highest weights in the remaining constituents. Induction in the dominance order expresses every irreducible character as a polynomial in the four fundamental characters. Irreducible characters separate classes in a compact group, by density of their linear span in continuous class functions. For any linear operator given by a group element $g$, the trace on the exterior square is
+\begin{equation}\label{eq:adjoint}
+ \chi_{\Lambda^2 V}(g)=\tfrac12\big(\chi_V(g)^2-\chi_V(g^2)\big),
+\end{equation}
+by summing the pairwise products of the eigenvalues. Applied also at $\gamma^2$, equality of the vector character functions on $\Gamma$ therefore supplies the fourth character, proving the group-level assertion.
+
+On the lift of the oriented vector torus with angles $t_1,\ldots,t_4$ given by the Clifford product of the four plane rotors, the half-spin weight formulas are
+\begin{equation}\label{eq:halftraces}
+ \chi_{S^+}+\chi_{S^-}=\prod_{j=1}^4 2\cos(t_j/2),\qquad
+ \chi_{S^+}-\chi_{S^-}=\prod_{j=1}^4 2i\sin(t_j/2).
+\end{equation}
+These follow by expanding the products over the sixteen half-angle weights, using the parity of the four signs to separate the two half-spin modules. Both formulas change sign on the other sheet. For vector angles $(0,\pi,0,\pi)$ and $(0,\pi,\pi/2,\pi/2)$ the two half-spin traces and the vector trace vanish on both spin sheets. The vector traces of the squares are $8$ and $0$, so the exterior-square traces are $-4$ and $0$. Thus the two elements cannot be conjugate even though their three eight-dimensional trace values coincide.
+
+In comparing $g$ with $-g$, $\theta(g)$ or $-\theta(g)$ the vector and exterior-square characters are already equal. The three comparisons negate both half-spin traces, swap them, and swap and negate them, respectively. By \eqref{eq:halftraces}, equality in these comparisons holds exactly under the conditions of Table~\ref{tab:local}. In particular the two half-spin modules of $r$ are isomorphic exactly when every vector matrix has eigenvalue $+1$. For a specified central twist and an element on which it takes a nonidentity value $z$, apply triality so that $z$ is the vector kernel element. The first row for the corresponding sign comparison says precisely that the two eight-dimensional characters on which $z$ acts by $-1$ vanish there. This gives a local test for each element even when the twist is surjective onto the center.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{ccl}
+\toprule
+$(p,\lambda(\gamma))$ & Partner value for $g=r(\gamma)$ & Condition on $\pi_V(g)$\\
+\midrule
+$(0,+1)$ & $g$ & None\\
+$(0,-1)$ & $-g$ & Both $+1$ and $-1$ occur\\
+$(1,+1)$ & $\theta(g)$ & $+1$ occurs\\
+$(1,-1)$ & $-\theta(g)$ & $-1$ occurs\\
+\bottomrule
+\end{tabular}
+\caption{Elementwise test defining $L(r)$.}
+\label{tab:local}
+\end{table}
+
+\subsection{The quotient of parity and sign pairs}
+Let $r'$ be locally conjugate to $r$. Their vector characters agree and the two real vector representations have an orthogonal intertwiner. For an arbitrary group, take the compact closure of the joint vector image in $\OO(8)\times\OO(8)$. The characters agree on the closure by continuity, and compact character theory gives an invertible complex intertwiner. With the real models, its real and imaginary parts are real intertwiners. A real linear combination is invertible because the determinant polynomial of those two parts is nonzero at its complex parameter. Polar decomposition gives a real orthogonal intertwiner. If it is improper, compose it with the fixed reflection underlying $\theta$ so that the proper part lifts to Spin. After that Spin conjugation, the vector maps agree with one of $v,\pi_V\theta r$, and the two lifts of the same vector map differ by a unique sign character. This proves the exhaustiveness of the forms $r_{p,\lambda}$.
+
+The abelian group of all $(p,\lambda)$ acts on morphisms by these operations and preserves both global and local equivalence. Thus $L(r)$ is the stabilizer of the local class. The global stabilizer consists of those $(p,\lambda)$ for which some Pin element of parity $p$ centralizes $v$ in projection and induces the commutator character $\lambda$ on $r$. Indeed, an equality
+\[
+ u\,\theta^p(r(\gamma))\,u^{-1}=\lambda(\gamma)r(\gamma),
+ \qquad u\in\Spin(8),
+\]
+gives the Pin element $u e^p$ for the fixed unit vector $e$. The converse follows by writing the Pin element in that form. Along a path in the orthogonal centralizer, the lifted parity and commutator sign are continuous with discrete values, so both are constant. Choices of lift differ by a central scalar.
+
+In the real isotypic decomposition of $V$, the orthogonal multiplicity groups are $\OO(m)$, $\mathrm U(m)$ and $\mathrm{Sp}(m)$, according to the real, complex or quaternionic endomorphism algebra of an irreducible summand. This follows by making the real isotypic summands orthogonal and taking the unitary group of the multiplicity form over the corresponding real division algebra. Only the orthogonal factors can be disconnected. In each such factor a multiplicity reflection acts by $-I$ on one irreducible copy and by $I$ on all other copies. Hence every component of the centralizer has a representative reversing a sum $B$ of invariant irreducible copies. Its Pin lift is the volume of $B$, of parity $\dim B\bmod2$, with commutator sign $\det(v|_B)$ by the Clifford volume identity. Conversely the volume of every invariant $B$ gives such a pair. The global stabilizer is exactly $D(r)$. The orbit of the global class under $L(r)$ is therefore parametrized by $L(r)/D(r)$. For a continuous $r$ on a topological source, every sign in $L(r)$ is continuous, since in a neighborhood of the identity the vector matrix has no $-1$ eigenvalue.
+
+The sign-only stabilizer uses the determinants of \emph{even}-dimensional invariant subspaces. Also, the component description shows that an improper vector centralizer exists precisely when the vector representation has an odd-dimensional real irreducible summand, which automatically has real endomorphism type. For a specified twist $\omega^\chi(-1)^\ell$, with $\chi,\ell$ written in bits, a global spin conjugator must lift a proper intertwiner between $v$ and $(-1)^\chi v$. If a proper intertwiner exists, lift it and compare the remaining sign with the even-dimensional determinant subgroup. A different lift or proper intertwiner changes the test only by that subgroup. The parity in the quotient accounts as well for a general pair whose vector maps have only improper intertwiners.
+
+\section{The irreducible subgroup of order \texorpdfstring{$72$}{72}}\label{sec:example8}
+
+\subsection{The orthogonal representation and spin splitting}
+Let $A=\F_3^2$. Use column vectors for its dual, and let
+\[
+ i=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ j=\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+Then $i^2=j^2=-I$ and $ij=-ji$. The eight matrices $\pm I,\pm i,\pm j,\pm ij$ are distinct and form $Q\simeq Q_8$. Each order-four element squares to $-I$, so no nonidentity element of $Q$ fixes a nonzero vector. Thus $Q$ acts regularly on the eight nonzero dual vectors. Give $A$ the contragredient action and form $H=A\rtimes Q$. On the eight complex basis lines indexed by $v\ne0$, $a\in A$ acts by $\zeta_3^{v^ta}$ and $q$ sends the $v$-basis vector to the $qv$-basis vector. The contragredient action gives the required semidirect-product relation. Complex conjugation interchanges opposite labels, defining a real eight-space. Orthogonality comes from the unitary diagonal and permutation matrices. The representation is faithful, since an element acting trivially must fix all labels and then all translation weights. The distinct weights and their transitive permutation prove absolute irreducibility. Translation determinants are one by pairing opposite weights. The permutations on eight labels are even since $-I$ has four two-cycles and every order-four element has two four-cycles. Thus the real representation lands in $\SO(8)$.
+
+Take the oriented real planes with representatives
+\[
+ v_1=(1,0)^t,\quad v_2=(0,1)^t,\quad v_3=(1,1)^t,\quad v_4=(1,2)^t .
+\]
+In each plane use a real axis followed by an imaginary axis. Its orientation reverses when $qv_k$ is the negative of the chosen representative. The full preimage $\widetilde H$ in $\Spin(8)$ has order $144$. The preimage above $A$ is abelian, as the translations and both lifts lie in the common rotation torus. Each translation has a unique lift of order dividing three, so these lifts form a subgroup isomorphic to $A$. This subgroup is preserved by lifts of $Q$ by uniqueness.
+
+The spin lifts $I,J$ of $i,j$ satisfy
+\begin{equation}\label{eq:quaternion}
+ I^2=J^2=(IJ)^2=e_2e_4e_6e_8 .
+\end{equation}
+Here is an explicit calculation. On the four real axes each of $i,j,ij$ acts as a double transposition. A lift on the real axes is the product of the two unit difference normals, with square $-1$. On the imaginary axes the signed transpositions of $i,j,ij$, respectively, are
+\[
+ \begin{array}{c|c|c}
+    & (u,v)\text{ pairs} & \text{signs of }e_u\mapsto e_v\\
+ \hline
+ i  & (2,4),(6,8)&-,+\\
+ j  & (2,6),(4,8)&+,+\\
+ ij & (2,8),(4,6)&+,-
+ \end{array}
+\]
+On a pair $(u,v)$ with sign $s$ the rotor is $(1+s e_u e_v)/\sqrt2$ and its square is $s e_u e_v$. The two imaginary rotors commute with each other and with the even lift on the real axes. For $i,ij$ the sign product is negative and the listed imaginary indices have even ordering. For $j$ the sign product is positive and the ordering is odd. Thus the square on the imaginary axes is always $-e_2e_4e_6e_8$. Multiplying with the square on the real axes gives \eqref{eq:quaternion}, since both lifts of a given projection have the same square. The common square $C=e_2e_4e_6e_8$ has order two and commutes with $I,J$, since it is the square of each. The relations give $IJ=CJI$, and every word reduces to $C^a I^b J^c$ with $a,b,c\in\{0,1\}$. The subgroup projects onto the order-eight quaternion group, so it projects isomorphically. Combining it with the translation lifts gives the desired subgroup of order $72$ in $\Spin(8)$, which we continue to denote by $H$. The calculations below apply also to the full preimage $\widetilde H$.
+
+\subsection{The three characters and the centralizer}
+Every translation fixes a pair of opposite labels. If $q\ne1$, the action of $aq$ on each label cycle of length $l=|q|$ has phase product one. Indeed $1+q+\cdots+q^{l-1}=0$ on the dual since $q-1$ is invertible there. The characteristic polynomial on that cycle is therefore $X^l-1$. In particular both signs occur, and the vector trace is zero. By Table~\ref{tab:local} and \eqref{eq:halftraces}, the half-spin traces agree throughout $H$ and $\widetilde H$, and both vanish on the elements projecting off $A$.
+
+On either half-spin module $S$, equality of the half-spin traces and \eqref{eq:halftraces} give
+\[
+ |\chi_S(g)|^2=\det\big(I+\pi_V(g)\big)/4 .
+\]
+The expression is $64$ over the vector identity. A nonzero translation fixes exactly one real plane and rotates the other three by angles $\pm2\pi/3$, giving determinant $4$ and thus squared trace one. The expression vanishes off $A$. The character inner product is $(64+8)/72=1$ on $H$, and the same mean on $\widetilde H$ since the squares are unchanged on the other sheet. This proves absolute irreducibility of both real half-spin modules. The vector centralizer in $\OO(8)$ is $\{\pm I\}$ by absolute irreducibility, and both fibers above it are central in $\Spin(8)$. Thus the inclusion is stable.
+
+\subsection{Sign, full-center and exterior partners}
+Any nontrivial sign of $Q$ inflates to a sign on $H$ supported off $A$ and gives a locally conjugate twist by Table~\ref{tab:local}. A global conjugator for a sign twist lies over the vector centralizer, so is central and cannot implement a nontrivial sign. This gives an unacceptable sign twist.
+
+Write the characters of $Q$ by their bits at $i,j$. For bits $\chi,\ell$ the twist is $\omega^\chi(-1)^\ell$. There are sixteen such maps, all locally conjugate by the central test because the three traces vanish off $A$ and the twists are trivial on $A$. Normalize a vector intertwiner $D_\chi$ by giving it the sign $(-1)^{\chi(q)}$ on label $qv_1$. This commutes with the translations and intertwines $q$ with its $\chi$-twist by the character law. The signs agree on opposite labels since $\chi(-I)=0$, so the intertwiner is real and acts by signs on whole planes. It is proper. Every orthogonal intertwiner of the two vector maps is $\pm D_\chi$ by absolute irreducibility, and the two choices have identical actions after lifting, because lifts of $-I$ are central.
+
+Let $S_\chi$ be the set of planes with negative sign and $b_\chi$ the product of their oriented bivectors. This lifts $D_\chi$. The label bits of $v_1,v_2,v_3,v_4$ are respectively $00,10,01,11$ under the action of $Q^{\mathrm{ab}}$. Thus $S_{01}=\{3,4\}$, $S_{10}=\{2,4\}$ and $S_{11}=\{2,3\}$. Conjugation by $r(q)$ carries $b_\chi$ to the product for $q(S_\chi)$, with sign $(-1)^{N_q(S_\chi)}$ counting the negatives among images of its plane representatives. The plane bivectors commute. For a nonzero $\chi$ the products indexed by $S_\chi$ and its complement both square to one, and their product is $\omega$. The set $q(S_\chi)$ is $S_\chi$ when $\chi(q)=0$ and its complement otherwise. It follows that
+\[
+ b_\chi r(q)b_\chi^{-1}r(q)^{-1}
+   =(-1)^{N_q(S_\chi)}\omega^{\chi(q)} .
+\]
+The negatives among all four plane representatives occur on $\{1,4\}$ for $i$ and on $\{3,4\}$ for $j$, as follows by multiplying their matrices by the four columns $v_k$. This proves Table~\ref{tab:twists}. The residual sign is trivial on translations and on the spin kernel, either by the same conjugation rule or by the odd order of translations and centrality of the kernel. The table therefore gives the unique global choice of $\ell$ for each $\chi$.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{cc}
+\toprule
+$(\chi(i),\chi(j))$ & Globally implemented $(\ell(i),\ell(j))$\\
+\midrule
+$00$&$00$\\
+$01$&$10$\\
+$10$&$11$\\
+$11$&$01$\\
+\bottomrule
+\end{tabular}
+\caption{Global conjugacy for the sixteen specified central twists.}
+\label{tab:twists}
+\end{table}
+
+In particular $\chi=10$, $\ell=01$ defines an unacceptable surjective central twist. The choice $\chi=10$, $\ell=11$ is also surjective and is globally implemented. Two distinct nonzero linear forms on $Q^{\mathrm{ab}}$ give a surjective twist, so six twists are surjective, with three globally implemented. All nine nontrivial rank-one twists are unacceptable. Since each $\chi$ has a global implementation for exactly one $\ell$, the conjugacy classes of the central twists have sign-only representatives. This comparison distinguishes the image of a particular twist from the conjugacy class of its target morphism.
+
+The exterior reflection partner $\theta r$ is locally conjugate to $r$ since every vector matrix has a fixed vector. Its vector map is related to $v$ by an improper intertwiner. Any central twist globally equivalent to $\theta r$ would give an improper intertwiner from $v$ to $(-1)^\chi v$. Every sign character on $H$ is trivial on $A$ and factors through $Q^{\mathrm{ab}}$. On the full preimage a candidate central twist is also trivial on the spin kernel, by evaluating the equivalence on its central elements. The only orthogonal intertwiners for those signs are the proper $\pm D_\chi$. This proves inequivalence to every central twist and also gives an unacceptable pair in $\SO(8)$ by projecting the exterior pair. For the order-$72$ inclusion the global stabilizer $D(r)$ is trivial, since its only invariant subspaces are zero and $V$. Both parities and all four signs pass the local test, so the quotient has eight classes. It has the same size on the full preimage, since signs passing the local test must be trivial on the spin kernel.
+
+\section{A finite toral control}\label{sec:toral}
+
+Write the spin torus in turns, so it is $\R^4/D_4$ with
+\[
+ D_4=\{a\in\Z^4:\textstyle\sum_j a_j\equiv0\pmod2\}.
+\]
+Each full plane turn gives $-1$, so the net scalar is trivial precisely for even total winding. The central shifts are represented by $0$, $(1,0,0,0)$, $(\tfrac12,\tfrac12,\tfrac12,\tfrac12)$, and their sum. Label these $0,1,2,3$ in the same order. The Weyl group $\mathcal W$ consists of the $192$ permutations of the four axes of turns with an even number of sign changes. Its action fixes every central shift modulo $D_4$.
+
+For even $n$, the $n$-torsion, modulo the two spin sheets, is represented by $x/n$ with
+\[
+ G_n=\{x\in\{0,\ldots,n-1\}^4:\textstyle\sum_j x_j\equiv0\pmod2\}.
+\]
+Indeed $n(x/n)\in D_4$ is the torsion condition, and adding $n$ to one numerator coordinate interchanges sheets without changing the condition. The following test is independent of these lifts by the Weyl action on the center. Define $T_z(x)$ as the set of Weyl elements $w$ such that $w(x/n)-x/n$ is the central class $z$. For $d=wx-x$, compute that class as follows. If all entries of $d$ are divisible by $n$, the class is $\sum d_j/n$ modulo two. If all entries are congruent to $n/2$, the class is $2+\big(\sum(d_j-n/2)/n\bmod2\big)$. Other differences have no central class. These are exactly the two possibilities by subtracting the representatives of $0$ and $\omega$ and testing the remaining integer vector modulo $D_4$.
+
+For a pair $(x,y)$ of images of the source generators, a local match for the word $(a,b)$ exists precisely when
+\[
+ T_{(a\bmod2)+2(b\bmod2)}\big((ax+by)\bmod n\big)
+ \ne\varnothing.
+\]
+For a single element of the torus, conjugacy is exactly Weyl equivalence. For global equivalence the test is $T_1(x)\cap T_2(y)\ne\varnothing$. To see that it suffices to use a single Weyl element in the global test, let $g$ conjugate the two generator images to the two twisted values. The original torus and its $g$-conjugate both contain the target tuple and are maximal tori of the identity component of its centralizer. They are connected subgroups of that centralizer, and maximality follows from maximality in $\Spin(8)$. A conjugation inside the identity component matches them and fixes the tuple. Multiplying $g$ by that conjugator yields a torus normalizer element. The converse is immediate.
+
+To enumerate Table~\ref{tab:toral}, for each $x\in G_n$ with $T_1(x)$ nonempty and each $y\in G_n$ with $T_2(y)$ nonempty, check the displayed local condition for all $0\le a,b<n$. Increment the local count by one for each passing pair and the global count by one if the intersection is nonempty. The implementation takes one $x$ per Weyl orbit and weights each increment by its orbit size. Simultaneous Weyl action preserves the tests and permutes the loop over $y$, so the weighted count is unchanged. It also checks whether a match can be made modulo a fixed central direction $z\ne0$ by intersecting $T_1(x)\cup T_{1\oplus z}(x)$ with $T_2(y)\cup T_{2\oplus z}(y)$, where $\oplus$ denotes addition in the center. Every passing pair in the table matches globally and thus passes in all three directions.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rrr}
+\toprule
+$n$ & Ordered projected pairs passing locally & Passing globally\\
+\midrule
+4&664&664\\
+6&24&24\\
+8&2968&2968\\
+\bottomrule
+\end{tabular}
+\caption{Toral control for the twist sending the two generators to $-1,\omega$.}
+\label{tab:toral}
+\end{table}
+
+Sections~\ref{sec:partners}--\ref{sec:toral} prove Theorem D.
+
+\section{Exact verification}\label{sec:reproduce}
+
+The accompanying scripts use the Python~3.12 standard library. From the source directory run the following commands.
+\begin{verbatim}
+cd verify
+python3.12 -B clifford.py
+python3.12 -B polynomial.py
+python3.12 -B spin7.py
+python3.12 -B spin8.py
+for n in 4 6 8; do
+  python3.12 -B torus.py "$n"
+done
+\end{verbatim}
+The spin checks import the Clifford arithmetic of \texttt{clifford.py}. The polynomial script expands in the basis $1,t,\ldots,t^5$, checks the residue planes and the nine Hilbert residue traces, and writes the primitive coefficients to \texttt{polynomials.json}.
+
+The product of blades indexed by $I,J$ has subset $I\mathbin{\triangle}J$ and sign
+\[
+ (-1)^{|I\cap J|+\#\{(i,j)\in I\times J:i>j\}}.
+\]
+The sign counts swaps and squares of generators. The scripts store coefficients $a+b\sqrt3$ as integer pairs up to positive common scale, retaining spin signs. The signed-permutation lift fixes one axis image at a time by reflection in the difference of its current and desired images. Previously matched images are perpendicular to the normal. Positive normalization of the product of normals gives the unit lift.
+
+The dimension-seven script closes the five generators, tracks the two sheets and finds orthogonal eigenvectors of opposite signs by following signed cycles. It exhausts the ambient centralizer by computing the joint diagonal weights and imposing the generator permutation constraints on diagonal signs. It checks all $64^2$ even-blade inner products and writes the compact matrices and the sparse left-regular matrices to \texttt{cl7-spinor-matrices.json} and \texttt{cl7-matrices.json}, respectively.
+
+The dimension-eight script tests both sheets above the $72$ vector elements and closes four generators of the complement. Only the scalar and volume coefficients enter the half-spin traces. Any other nontrivial even blade is negated by conjugation by an even two-blade with one index in its support and one outside, so it has trace zero. The scalar and volume act by the signs for the two half-spin modules specified in Section~\ref{sec:partners}. The script checks the character norms, all sixteen central comparisons and the single-element collision. Finally \texttt{torus.py} evaluates the transporters of Section~\ref{sec:toral}.
+
+\begin{thebibliography}{9}
+
+\bibitem{CG}
+G.~Chenevier and W.~T.~Gan,
+\href{https://doi.org/10.1007/s42543-023-00083-3}{\emph{$\Spin(7)$ is unacceptable}},
+Peking Math. J. \textbf{8} (2025), no.~4, 601--639.
+Numbering from
+\href{https://arxiv.org/abs/2303.15897v1}{arXiv:2303.15897v1} (2023).
+
+\bibitem{FH}
+W.~Fulton and J.~Harris,
+\emph{Representation theory. A first course},
+Graduate Texts in Mathematics, vol.~129, Springer-Verlag, New York, 1991.
+\href{https://doi.org/10.1007/978-1-4612-0979-9}{doi:10.1007/978-1-4612-0979-9}.
+
+\bibitem{LM}
+H.~B.~Lawson, Jr. and M.-L.~Michelsohn,
+\emph{Spin geometry},
+Princeton Mathematical Series, vol.~38, Princeton University Press, Princeton, NJ, 1989.
+
+\bibitem{Serre}
+J.-P.~Serre,
+\emph{Local fields},
+translated by M.~J.~Greenberg,
+Graduate Texts in Mathematics, vol.~67, Springer-Verlag, New York, 1979.
+\href{https://doi.org/10.1007/978-1-4757-5673-9}{doi:10.1007/978-1-4757-5673-9}.
+
+\end{thebibliography}
+\end{document}

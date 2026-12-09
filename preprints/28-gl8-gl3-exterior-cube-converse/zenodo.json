@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "title": "Exterior-Cube Pole Bounds for GL(8), Converse Characterization of Ad(GL(3)), and Proper Twisted Endoscopic Transfer to PGSO(8)",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-08",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "For a determinant-one isobaric sum of distinct unitary orthogonal cuspidal representations of GL(8), the exterior-cube pole order at one is at most the number of summands. The classification covers all 22 partitions and six shapes attain equality. The shapes 2+2+2+2, 2+3+3, and 2+6 have standalone unconditional weak adjoint converses. In shape 4+4 we reconstruct the projective image H36 = C3^2 semidirect C4 unconditionally. Automorphy follows from Lapid's criterion with unrestricted weak adjoint lifting. The proper-source statement in Gan's deferred Proposition 7.6 covers proper parabolic and proper ordinary elliptic sources in G2, SL(3), and SO(4) for split PGSO(8) with triality. The proof includes the full Weil actions and Spin-valued matching through ordinary similitude endoscopy. With Gan's reduction and the weighted fundamental lemma it removes the finite-place discrete-series hypothesis and gives the GL(3) exponent bound 1/4 - 1/130 at almost all unramified places. A common compact parameter with the pole-invariant correspondence gives the 3+5 converse. Three exact Python verifiers cover the finite character and root-data checks.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "exterior cube",
+      "adjoint lifting",
+      "automorphic representations",
+      "triality",
+      "twisted endoscopy",
+      "Satake parameters",
+      "Ramanujan bounds"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/tree/main/preprints/28-gl8-gl3-exterior-cube-converse",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      }
+    ]
+  }
+}

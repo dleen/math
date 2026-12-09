@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "title": "Two-Sided Sharpening of Chenevier’s Hypersurface Constant via Reshaped Weil Windows, Rankin–Selberg Positivity, and Level-One Symplectic Witnesses",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-08",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "For R = n(d-2)/d, standard and dual Hasse–Weil analytic hypotheses with purity imply R > 772 for odd n. Compatible level-one isobaric automorphy strengthens the odd bound to R > 859 and gives R > 751 in the even range R ≥ 555, with arbitrary cuspidal multiplicities. For actual hypersurfaces smooth over the integers, HW(Z) and finite-field point counts give R > 907 for even n and R > 1100 for odd n. A level-one symplectic isobaric witness at (n,d) = (925,1874) matches all 462 positive Hodge multiplicities using 513 supports. The exact ratio 865800/937 is minimal over the specified published supplier family, as certified by 2,654,881 positive table rows and 2,981 Fourier interval evaluations. Its implication for the motivic upper bound is conditional on realization of the constituents.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "smooth projective hypersurfaces",
+      "Hasse–Weil L-functions",
+      "Weil explicit formula",
+      "Rankin–Selberg positivity",
+      "Hodge multiplicities",
+      "level-one symplectic cusp forms"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/tree/main/preprints/32-hypersurface-constant-sharpening",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      }
+    ]
+  }
+}

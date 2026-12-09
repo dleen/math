@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "title": "Dyadic Parameters for Spin(7) and Elementwise Conjugacy in Spin(8)",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-08",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "Discrete stable unacceptable Weil-group morphisms into compact Spin(7) exist exactly over the dyadic local fields of characteristic zero, and every discrete stable unacceptable morphism is of type IIIb. Discrete type II parameters exist over all dyadic fields with unbounded finite image. Over Q_2, explicit defining polynomials for the vector data, a quadratic twist and a spin lift give an order-384 image whose ambient centralizer is the center. For compact Spin(8), a quotient of parity and sign groups classifies all locally conjugate partners of an arbitrary source morphism. A subgroup of order 72 is absolutely irreducible on the vector and both half-spin modules and has unacceptable partners given by a sign twist, a surjective central twist and exterior Pin conjugation. Python scripts reproduce the exact finite calculations, including a toral control at denominators 4, 6 and 8.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Spin groups",
+      "local-global conjugacy",
+      "dyadic fields",
+      "Weil parameters",
+      "triality",
+      "Clifford algebras"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/tree/main/preprints/27-dyadic-spin7-spin8-acceptability",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      }
+    ]
+  }
+}

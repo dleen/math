@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "title": "Abstract Two-Level Weight Cuts and the Whittaker-Twisted Ben-Zvi–Sakellaridis–Venkatesh Conjecture",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-08",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "A local rule for a finite set of weights determines an integral cut in the irreducibles it generates, with extremal lines on the cut and arbitrary interior multiplicities. For distinguished Whittaker induction a regular matrix coefficient controls the pairing of old colors with added simple coroots. This proves all three numbered assertions of Ben-Zvi–Sakellaridis–Venkatesh Conjecture 4.3.16 and symplecticity for the twisted coefficient. In the §4.4 extension the signed support includes stable boundary valuations and restriction adds the multiplicities of coincident colors. Explicit examples and exact checks include higher even spheres, folded root data, and the six Gan–Wang half-spin restrictions with specified cuts.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "relative Langlands duality",
+      "Whittaker induction",
+      "spherical varieties",
+      "weight multiplicities",
+      "root operators",
+      "half-spin representations"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/tree/main/preprints/29-two-level-weight-structure-bzsv",
+        "relation": "cites",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "identifier": "https://github.com/dleen/math/blob/main/preprints/31-whittaker-twisted-bzsv/verify/verify_twisted.py",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      }
+    ]
+  }
+}

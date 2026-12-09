@@ -1,0 +1,41 @@
+Python 3.12.16 with python-flint 0.9.0
+
+$ python3.12 -B verify/weil.py
+Weil window normalization, reflection, support and boundary controls pass
+
+$ python3.12 -B verify/hodge.py
+Hodge coefficient formulas agree on four small parity controls
+
+$ python3.12 -B verify/lower.py
+support log2 parity 1 R <= 685 minimum certified margin ([0.00153530111132080154558747491998 +/- 1.55e-33], 683)
+support log2 parity 0 R <= 575 minimum certified margin ([0.00136123536495476854289098888341 +/- 5.48e-34], 573)
+odd purity and HW R <= 770 minimum certified margin ([0.000932427025791510447826745912395 +/- 2.52e-34], 769)
+even geometric HW R <= 900 minimum certified margin ([0.00253771520329848565185632941257 +/- 2.76e-34], 899)
+odd automorphic tensor R <= 855 minimum certified margin ([0.0100392710229232490009838193833 +/- 1.57e-33], 854)
+even automorphic tensor R <= 750 minimum certified margin ([0.00212659907946659041366204663185 +/- 2.60e-33], 749)
+odd purity and HW extension R <= 772 minimum certified margin ([3.53722094238060891651806600754e-5 +/- 4.45e-35], 771)
+even geometric HW extension R <= 907 minimum certified margin ([0.000101199408184912516679354796636 +/- 3.69e-34], 906)
+odd geometric HW R <= 1100 minimum certified margin ([0.0208262426024951434005012987475 +/- 2.25e-32], 1099)
+odd automorphic tensor extension R <= 859 minimum certified margin ([0.00108762076689134292767890261937 +/- 1.68e-33], 858)
+even automorphic tensor extension R <= 751 minimum certified margin ([0.000607956763400775325992623011116 +/- 4.45e-34], 750)
+
+$ python3.12 -B verify/check_tensor.py
+cubic 2577 standard [0.055661185 +/- 4.05e-10] tensor [-0.063847532 +/- 8.13e-10] pole ratio <= [0.005482631714 +/- 4.68e-13] margin [0.00403274 +/- 2.16e-9]
+cubic 2250 standard [0.048073778 +/- 7.66e-10] tensor [0.000307338 +/- 4.09e-10] pole ratio <= [0.003616761010 +/- 1.71e-13] margin [0.00548545 +/- 3.53e-9]
+
+$ python3.12 -B verify/verify_upper.py
+Expanded profile SHA-256 5f469f23a6e3ec47bca0d2faf4f4447d2d5d82910190f90ae8318f9147e54d29
+Ratio 865800/937 bins 462 genus 6 supports 513
+Suppliers {'Table2': 10, 'Table3': 22, 'rapport_irr_sympl_10.txt': 17, 'rapport_irr_sympl_12.txt': 1, 'rapport_irr_sympl_8.txt': 3, 'singleton': 456, 'sympl_10.txt': 3, 'sympl_12.txt': 1}
+Exact Hodge recurrence, inclusion-exclusion, rank and source manifest verified
+
+$ python3.12 -B verify/minimum.py
+Positive table rows 2654881
+Chenevier Table 3 supports 44
+intervals evaluated 2981 largest certified upper enclosure ([-7.06632050651023746468126773834e-8 +/- 2.29e-38], 925, 1867, 1873)
+
+$ python3.12 -B verify/minimum.py --originals /tmp/paper-32a-chyp
+Positive table rows 2654881
+Chenevier Table 3 supports 44
+Pinned originals independently checked row by row
+intervals evaluated 2981 largest certified upper enclosure ([-7.06632050651023746468126773834e-8 +/- 2.29e-38], 925, 1867, 1873)

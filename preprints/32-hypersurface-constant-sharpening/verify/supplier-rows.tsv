@@ -1,0 +1,83 @@
+row	Table3	1	89	7
+row	Table3	2	1,7,81	17
+row	Table3	3	1,7,9,63	1
+row	Table3	4	3,5,9,17,41	1
+row	Table3	5	7,19	1
+row	Table3	6	1,5,83	4
+row	Table3	7	1,3,15,65	1
+row	Table3	8	1,5,13,17,43	2
+row	Table3	9	5,21	1
+row	Table3	10	5,9,17,25	1
+row	Table3	11	1,7,9,67	1
+row	Table3	12	1,7,9,17,45	1
+row	Table3	13	1,85	14
+row	Table3	14	3,9,17,27	1
+row	Table3	15	1,3,15,69	2
+row	Table3	16	1,7,9,17,49	3
+row	Table3	17	1,87	2
+row	Table3	18	3,9,15,29	1
+row	Table3	19	1,7,9,71	3
+row	Table3	20	1,7,9,15,51	1
+row	Table3	21	1,89	16
+row	Table3	22	3,7,17,29	1
+row	Table3	23	3,5,7,73	1
+row	Table3	24	1,3,13,17,53	1
+row	Table3	25	3,15,23	1
+row	Table3	26	1,9,15,35	1
+row	Table3	27	1,7,9,75	5
+row	Table3	28	1,5,9,17,55	2
+row	Table3	29	3,13,25	1
+row	Table3	30	1,9,13,41	1
+row	Table3	31	1,5,9,77	1
+row	Table3	32	1,5,9,17,59	7
+row	Table3	33	5,9,27	1
+row	Table3	34	1,7,15,41	1
+row	Table3	35	1,7,13,19,31	1
+row	Table3	36	1,5,9,15,23,33	1
+row	Table3	37	1,15,29	1
+row	Table3	38	1,5,13,57	1
+row	Table3	39	1,7,13,17,37	2
+row	Table3	40	1,3,9,17,23,37	1
+row	Table3	41	1,5,79	3
+row	Table3	42	1,5,13,61	3
+row	Table3	43	1,7,13,15,39	1
+row	Table3	44	1,5,9,15,17,47	2
+table	sympl_2.txt	9
+table	rapport_irr_sympl_2.txt	45
+table	sympl_4.txt	34
+table	rapport_irr_sympl_4.txt	1184
+table	sympl_6.txt	129
+table	rapport_irr_sympl_6.txt	20326
+table	sympl_8.txt	378
+table	rapport_irr_sympl_8.txt	247959
+row	rapport_irr_sympl_8.txt	89533	1,5,9,81	2
+row	rapport_irr_sympl_8.txt	176449	1,5,7,95	1
+row	rapport_irr_sympl_8.txt	209948	1,3,9,99	1
+table	sympl_10.txt	960
+row	sympl_10.txt	42	1,9,15,19,27	1
+row	sympl_10.txt	53	1,7,15,21,27	1
+row	sympl_10.txt	329	1,9,13,19,29	1
+table	rapport_irr_sympl_10.txt	2343812
+row	rapport_irr_sympl_10.txt	3555	3,7,9,17,35	1
+row	rapport_irr_sympl_10.txt	114385	1,3,13,15,59	1
+row	rapport_irr_sympl_10.txt	138052	1,5,9,15,61	1
+row	rapport_irr_sympl_10.txt	196820	1,5,7,17,65	1
+row	rapport_irr_sympl_10.txt	273591	1,3,9,17,69	1
+row	rapport_irr_sympl_10.txt	319876	1,5,9,13,71	2
+row	rapport_irr_sympl_10.txt	372231	1,3,9,17,73	4
+row	rapport_irr_sympl_10.txt	431063	1,5,7,15,75	2
+row	rapport_irr_sympl_10.txt	570846	1,3,9,15,79	2
+row	rapport_irr_sympl_10.txt	744446	1,3,7,17,83	1
+row	rapport_irr_sympl_10.txt	845641	1,5,7,13,85	2
+row	rapport_irr_sympl_10.txt	957587	1,3,7,17,87	3
+row	rapport_irr_sympl_10.txt	1080925	1,3,9,13,89	1
+row	rapport_irr_sympl_10.txt	1216697	1,3,7,17,91	11
+row	rapport_irr_sympl_10.txt	1365635	1,3,7,15,93	1
+row	rapport_irr_sympl_10.txt	1707140	1,3,7,15,97	3
+row	rapport_irr_sympl_10.txt	2113555	1,3,7,15,101	9
+table	sympl_12.txt	1823
+row	sympl_12.txt	630	1,7,9,17,23,29	2
+table	rapport_irr_sympl_12.txt	32826
+row	rapport_irr_sympl_12.txt	13577	3,5,9,15,17,37	1
+table	sympl_14.txt	2546
+table	sympl_16.txt	2850

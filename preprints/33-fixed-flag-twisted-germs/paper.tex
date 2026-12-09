@@ -1,0 +1,359 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,hyperref}
+\emergencystretch=2.5em
+\hypersetup{hidelinks,pdfauthor={David Leen},pdftitle={Fixed-Flag Twisted Character Germs, Bi-Torsor Wavefront Collapse, and the GL5 Speh Quotient for Every Odd Residual Characteristic}}
+
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\GSp}{\mathrm{GSp}}
+\newcommand{\St}{\mathrm{St}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\IGr}{\operatorname{IGr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\flip}{\mathrm{flip}}
+\newcommand{\WF}{\mathfrak{p}^{m}}
+\newcommand{\pA}{\underline{p}}
+
+\title[Fixed-flag twisted character germs]{Fixed-Flag Twisted Character Germs, Bi-Torsor Wavefront Collapse, and the $\GL_5$ Speh Quotient for Every Odd Residual Characteristic}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{December 2026}
+
+\begin{document}
+\begin{abstract}
+For an inverse-adjoint twist of a general linear group over a characteristic-zero local field of odd residual characteristic, we express the induced twisted character germ as a sum over rational fixed isotropic flags, with a twisted character on the residual middle block. With a trivial middle block the formula is a sum of ordinary induced characters at the square. At the pinned Liu--Shahidi expansion point this proves their bi-torsor wavefront singleton and dimension bound for all admissible pure pairs in even degree and pairs with a trivial singleton in odd degree. A separate symmetric expansion in split even degree has two maximal-plane summands, while the corresponding nonsplit expansion vanishes. For the $\GL_5$ quotient $U(\rho,2)\times 1$, the subregular coefficient of the standard module is $-2d(\rho)/d(\St_2)$ on the unique rational orbit with split Springer fibre. A split Bessel coefficient and localized endoscopic transfer distinguish the standard and tempered subregular germs and give the quotient's wavefront partition $[3,1,1]$ for every odd residual characteristic.
+\end{abstract}
+\maketitle
+
+\section{Main results and conventions}
+
+Let $F/\mathbb Q_p$ be finite, with $p$ odd, and normalize $|\cdot|_F$ by the residue-field cardinality. Representations are complex and smooth, and induction and ordinary Jacquet restriction are normalized. We write $\times$ for parabolic induction on general linear groups and $i_Q^H$ for parabolic induction on a connected isometry group. For an extension with intertwiner $A$, the twisted character distribution is $f\mapsto\tr(\pi(f)A)$. The corresponding character function is denoted by $\Theta_{\pi,A}$.
+
+Fix a nontrivial additive character of $F$. Use invariant nondegenerate bilinear forms on the Lie algebras to take Fourier transforms, with self-dual Haar measures. Use the same forms to identify the Lie algebras with their duals and give rational nilpotent orbits the measures associated to their Kirillov symplectic forms. The zero orbit has mass one. Thus $c_{\mathcal O}$ denotes the coefficient of $\widehat\mu_{\mathcal O}$ in a character function evaluated in exponential coordinates, using the ordinary Harish-Chandra expansion or the twisted expansion of Clozel~\cite[Thm.~3]{Clozel}. By $\WF$ we mean the dominance-maximal geometric partitions of rational orbits with nonzero coefficients. In type $D$ this convention forgets the two labels on a very even partition. Write $\nu=|\det|_F$.
+
+\subsection{Fixed isotropic flags}
+Let $(V,B)$ be nondegenerate symmetric or alternating of dimension $N=2r+m$. Write $g^*$ for the adjoint, $\theta_B(g)=(g^*)^{-1}$ and $H=\operatorname{Isom}(V,B)^\circ$. In the twisted space of inverse-transpose automorphisms, a reference form of the same symmetry with a rational isotropic $r$-plane specifies the extension. The point specified by $B$ can be taken as the reference whenever it admits such a plane. With Gram matrices $J_B$ and $J_{\mathrm{ref}}$ in a common basis, $\theta_B$ as a point denotes $J_B^{-1}J_{\mathrm{ref}}\theta_{\mathrm{ref}}$ in that twisted space. Its action by conjugation is inverse adjoint for $B$.
+
+Choose the flag parabolic of type $(r,r+m)$ for the reference form, omitting repeated or trivial steps. In its Witt coordinates the residual space has dimension $m$ and the right outer basis is dual to the left one. Put $\iota(c)={}^{t}c^{-1}$. For finite-length admissible $\sigma$ on $\GL_r(F)$ and finite-length admissible $\tau$ on $\GL_m(F)$ with involutive inverse-adjoint intertwiner $A$, extend
+\[
+ I=\sigma\times\tau\times(\sigma\circ\iota)
+\]
+by interchanging the two outer tensor factors and applying $A$ to the middle. When $B$ admits the flag, transport the middle action to the isometric residual spaces of $B$ using Witt bases. For $m=0$ use the trivial middle factor and action.
+
+\begin{maintheorem}[Fixed-flag twisted character germ]\label{th:flags}
+For $h\in H(F)$ sufficiently close to $1$, on the regular locus where the eigenvalues of $h^2$ on $V$ are distinct, let $\mathcal F_r(h)$ be the set of $h$-invariant totally isotropic $r$-planes over $F$. For $U\in\mathcal F_r(h)$, put $a_U=h|_U$, $b_U=h|_{U^\perp/U}$, and $T_U=T_U\IGr_r(V)$. Write $\theta_{0,U}$ for the middle inverse adjoint and $A_U$ for the transported intertwiner. Then
+\begin{equation}\label{eq:flags}
+ \Theta_{I,\flip\otimes A}(h\theta_B)
+  =\sum_{U\in\mathcal F_r(h)}
+  \frac{\Theta_\sigma(a_U^2)\,\Theta_{\tau,A_U}(b_U\theta_{0,U})}
+       {|\det_F(1-h^2\mid T_U)|_F}.
+\end{equation}
+With trivial middle data the identity becomes
+\begin{equation}\label{eq:ordinary}
+ \Theta_{I,\flip}(h\theta_B)
+  =\sum_{[U]\in H(F)\backslash\IGr_r(V)(F)}
+       \Theta_{i_{Q_U}^H(\sigma\boxtimes 1)}(h^2),
+ \qquad Q_U=\operatorname{Stab}_H(U).
+\end{equation}
+In split symmetric dimension $2r>0$ at maximal isotropic rank there are two summands in \eqref{eq:ordinary}, one for each connected-group orbit, with the same inducing data transported by a full isometry. At a symmetric point with nonsplit even orthogonal stabilizer and $m=0$, the germ vanishes.
+\end{maintheorem}
+
+For irreducible $\sigma$, the inverse-transpose twist $\sigma\circ\iota$ is isomorphic to the smooth contragredient $\sigma^\vee$ by the Gelfand--Kazhdan theorem~\cite{GK}. The finite-length distinction is essential. For the reducible $\GL_2$ principal series $\nu^{1/2}\times\nu^{-1/2}$, inverse-transpose preserves its isomorphism class whereas smooth contragredient reverses the nonsplit Steinberg--trivial extension. Indeed, inverse-transpose exchanges the two Borels and inverts both characters. Conjugating back by the long Weyl element restores the original ordered inducing data. Smooth duality is contravariant and reverses the submodule and quotient of this length-two series.
+
+\subsection{Bi-torsor wavefront partitions}
+Write an Arthur parameter for a general linear group as a sum of terms $\rho_i\boxtimes S_{a_i}^D\boxtimes S_{b_i}^A$, with $S_j$ the $j$-dimensional irreducible of $\mathrm{SL}_2(\mathbb C)$, and $D,A$ denoting the Deligne and Arthur factors. Its Arthur partition $\pA(\xi)$ contains the part $b_i$ with multiplicity $a_i\dim\rho_i$. Let $\operatorname{Std}\psi$ denote the standard lift of a parameter of a quasi-split classical group in Liu--Shahidi~\cite{LS}. A pure pair here is $\xi\oplus\xi^\vee$ in even standard degree, or $\xi\oplus 1\oplus\xi^\vee$ in odd standard degree. Admissible means that this sum is the standard lift of an actual parameter of the specified source group. Write $\lambda=\pA(\xi)^t$, use rowwise addition of partitions with zero padding, and denote type $J$ collapse by $(\cdot)_J$, the largest type-$J$ partition dominated by the argument.
+
+\begin{maintheorem}[Pure-pair bi-torsor singleton]\label{th:pair}
+For every admissible pure pair and every odd $p$, in the pinned chart of \cite[\S1]{LS},
+\[
+ \WF(\widetilde\pi_\psi)
+  =\bigl\{(\pA(\operatorname{Std}\psi)^t)_{G^\theta}\bigr\}
+  =
+  \begin{cases}
+    \{(2\lambda+[1])_B\},&\text{source }\Sp_{2n},\\
+    \{2\lambda\},&\text{source split }\SO_{2n+1}\text{ or split }\SO_{2n}.
+  \end{cases}
+\]
+For quasi-split nonsplit even special orthogonal source of nontrivial discriminant, there is no full-degree pure pair. This proves Conjectures~1.2 and~1.3 of \cite{LS} on the admissible pure-pair families for all odd $p$.
+\end{maintheorem}
+
+\subsection{The rank-two Speh quotient}
+Let $\rho$ be an irreducible two-dimensional symplectic Weil representation and use the same symbol for the corresponding supercuspidal of $\GL_2(F)$. Put $\sigma=\nu^{1/2}\rho$. The standard module $M=\sigma\times 1\times(\sigma\circ\iota)$, with its flip extension, has tempered submodule $T=\St(\rho,2)\times 1$ and Speh quotient $S=U(\rho,2)\times 1$. Use the induced extensions on $T$ and $S$. Let $d(\rho)$ and $d(\St_2)$ be formal degrees for the same Haar measure on $\GL_2(F)/F^\times$, where $\St_2$ is the ordinary Steinberg with trivial central character.
+
+\begin{maintheorem}[The $\GL_5$ Speh quotient]\label{th:speh}
+At the pinned split $\SO_5$ point, let $X$ represent a rational orbit $\mathcal O$ of shape $[3,1,1]$. Put $L=\operatorname{im}X^2$ and write $X=e\wedge v$ in the skew-operator identification with $e$ spanning $L$. Let $D_X=\bar v^\perp$ in $L^\perp/L$, where $\bar v$ denotes the image of $v$. Then
+\begin{equation}\label{eq:coefficient}
+ c_{\mathcal O}(M,\flip)
+  =-2\frac{d(\rho)}{d(\St_2)}\,\mathbf 1_{D_X\ \mathrm{split}} .
+\end{equation}
+Exactly one rational orbit of this shape has split $D_X$. The homogeneous dimension-six germs of $M$ and $T$ differ in the inherited extensions, and the dimension-eight germ of $S$ vanishes. Consequently, for the parameter $\psi=1\oplus(\rho\boxtimes S_2^A)$ of $\Sp_4$ with trivial Deligne factor, the bi-torsor representation on $S$ satisfies
+\[
+                     \WF(\widetilde\pi_\psi)=\{[3,1,1]\}.
+\]
+This is Conjecture~1.3 of \cite{LS} for this parameter at every odd $p$.
+\end{maintheorem}
+
+\section{Proof of Theorem~\ref{th:flags}}
+
+\subsection{Rational fixed flags and the Levi character}
+The involution acts on parabolics of the given type by sending $(U,W)$ to $(W^\perp,U^\perp)$. Thus $h\theta_B$ has square acting by $h^2$. Take $h$ in a sufficiently small pro-$p$ congruence subgroup. Since $2$ is invertible in $\mathbb Z_p$, the closed cyclic subgroups generated by $h$ and $h^2$ agree. Flag stabilizers are closed, so a fixed flag for $h\theta_B$ is fixed by $h$ and by $\theta_B$ separately. It has the form $(U,U^\perp)$ for $U\in\mathcal F_r(h)$. This also identifies the $h$- and $h^2$-fixed points in the isotropic Grassmannian. The distinct-eigenvalue condition is open dense near $1$ and makes the rational fixed-flag set finite.
+
+Witt extension identifies all rational isotropic $r$-planes under the full isometry group and gives compatible residual forms. In the orthogonal case with $m>0$, a reflection in a nonisotropic vector of the residual space stabilizes the plane and corrects the determinant of an extending isometry. For $m=0$ all elements of a full stabilizer have determinant $+1$, since the two diagonal blocks act dually on $U$ and $V/U$. Thus the split even orthogonal case has two rational $H(F)$-orbits, exchanged by any isometry of determinant $-1$. Acting by such an isometry commutes with the twisted point and transports the same inducing operators. A nonsplit even orthogonal form has Witt index less than $r$ when $N=2r$, so there are no fixed flags.
+
+A self-dual flag determines a twisted parabolic. Its Levi projection of $h$ in Witt coordinates is $(a_U,b_U,\iota(a_U))$. On the outer tensor factors the twisted operator at $(a,c)\theta_B$ acts as $(\sigma(a)\otimes\sigma(\iota(c)))\flip$. For compactly supported smooth tests in those coordinates, the integrated operators are finite rank by admissibility. The trace identity $\tr((D\otimes E)\flip)=\tr(DE)$ and convolution give the pullback of the ordinary character under $(a,c)\mapsto a\iota(c)$. This map is a submersion and the character equality holds as a function on the regular product locus. The middle factor gives the twisted trace of $\tau$ with the transported operator $A_U$. Changing Witt coordinates transports both the middle element and the intertwiner, preserving this character value.
+
+\subsection{Parabolic descent and absolute tangent determinants}
+Use Lemaire~\cite[\S7.3, Cor.~3]{Lemaire} with trivial twisting character. Its conjugates of the twisted Levi modulo Levi conjugation, counted with the Weyl cosets of the formula, correspond to fixed rational parabolics. To see the indexing, a fixed parabolic gives a conjugate into the twisted parabolic, and each such element has a Levi representative unique up to Levi conjugacy in that parabolic. For a Levi representative $x$ the map on the unipotent radical $N_P$,
+\[
+     u\longmapsto x^{-1}u^{-1}xu ,
+\]
+is bijective when $1-\Ad(x)$ has no kernel on $\mathfrak n_P=\Lie(N_P)$. This follows on the successive vector-group quotients of the unipotent filtration and gives the unique unipotent conjugation into the Levi. Conversely a conjugate into the twisted Levi fixes the corresponding flag. The centralizer of $x$ fixes the flag: it commutes with $x^2$, which on this locus has distinct eigenvalues, so it preserves every sum of its eigenlines. This identifies the Weyl-coset counting with one term per flag.
+
+For the normalization, use compatible Haar measures in the Iwasawa decomposition of \cite[\S5.9]{Lemaire}, with the compact factor of mass one, and use the same centralizer measure for the Levi and ambient orbital integrals as in \cite[\S7.2]{Lemaire}. The normalized descent multiplies the unipotent change-of-variables Jacobian by the square root of the twisted modulus. More explicitly, for $D=\Ad(x)|_{\mathfrak n_P}$ the modulus is $|\det D|_F$ and the Jacobian is $|\det(1-D^{-1})|_F$. For a Haar measure on $N_P$, the latter determinant is the Jacobian at every point by the successive unipotent quotients. The opposite radical is dual under the trace pairing. Hence
+\begin{align*}
+ |\det D|_F^{1/2}|\det(1-D^{-1})|_F
+   &=\bigl(|\det(1-D)|_F\,|\det(1-D^{-1})|_F\bigr)^{1/2}\\
+   &=|\det(1-\Ad(x)\mid\mathfrak{gl}(V)/\mathfrak l_P)|_F^{1/2},
+\end{align*}
+where $\mathfrak l_P$ is the Levi Lie algebra. The character formula uses the inverse of this quantity. Here $|\det D|_F=1$, since the Levi action near the reference point has unit eigenvalues and the involution has eigenvalues $\pm1$. The square-root ratio is therefore the absolute determinant on the flag tangent $\mathfrak{gl}(V)/\mathfrak p$. This argument accounts for the modulus even if the character is computed through unipotent integration.
+
+At a self-dual flag, $h$ and the duality involution commute on the flag tangent. Its positive eigenspace is $T_U$: taking invariants on $\mathfrak{gl}(V)/\mathfrak p_U$ is exact, and the invariant quotient is $\Lie(H)/\Lie(Q_U)$. On the negative eigenspace the twisted factor is $1+h$ in tangent notation. All eigenvalues of the tangent action of $h$ are close to $1$, giving $|\det(1+h)|_F=1$ on both eigenspaces since $p$ is odd. It follows that the twisted determinant reduces to $|\det(1-h)|_F=|\det(1-h^2)|_F$ on $T_U$. Multiplication by the Levi character gives \eqref{eq:flags}. The support statement in Lemaire's corollary gives zero when no fixed rational parabolic exists, including the nonsplit maximal-plane case.
+
+Apply the ordinary induced character formula to each connected isotropic flag orbit at $h^2$. Its tangent determinant is the same, with trivial weight on the residual isometry group. This proves \eqref{eq:ordinary}. The regular set used here is open dense with complement of measure zero, so the identities determine the locally integrable character germs. More generally, one can use an ordinary middle representation in \eqref{eq:ordinary} whenever its character at $b^2$ equals the twisted middle character at $b\theta_0$ on the corresponding middle germ.
+
+\begin{remark}[The middle weight]
+For the symplectic point in $\GL_4$, take $r=1$, $\sigma=1$, and $\tau=1\times1$ on $\GL_2$ with the paired flip. Induction in stages and the full fixed-flag formula give the character of Borel induction on $\Sp_4$ at $h^2$. Omitting the middle weight would give induction from the isotropic-line parabolic with trivial data. On a regular split exponential ray their respective fixed-point sums have eight terms of degree $-4$ and four terms of degree $-3$ in the ray parameter. In particular they have distinct germs.
+\end{remark}
+
+\section{Proof of Theorem~\ref{th:pair}}
+
+\subsection{From a character identity to induced orbits}
+The standard representation of a pure pair is $\pi_\xi\times\pi_\xi^\vee$, with the trivial degree-one middle factor in odd degree. The block representations are products of unitary Speh representations. Tadi\'c's irreducibility theorem~\cite{Tadic} makes these full inductions irreducible, so a change from the flip to the chosen bi-torsor extension multiplies the character by a nonzero scalar. Liu--Shahidi's general linear formula gives the geometric wavefront partition $\lambda$ of $\pi_\xi$~\cite[Thm.~1.1]{LS}.
+
+For $X$ sufficiently small, $h=\exp X$ gives $h^2=\exp(2X)$. For a nonzero scalar $a\in F$ and a nilpotent orbit $\mathcal O$ of dimension $d$, the symplectic measure and Fourier convention give
+\begin{equation}\label{eq:scaling}
+          \widehat\mu_{\mathcal O}(aX)
+           =|a|_F^{-d/2}\widehat\mu_{a\mathcal O}(X).
+\end{equation}
+Indeed, pullback of the Kirillov form under multiplication by $a$ multiplies that form by $a$. In particular multiplication by $2$ permutes rational orbits with no absolute scaling factor. In the twisted semisimple descent, the transverse determinant is a unit near the pinned point, because $1-\theta_B$ on the negative tangent is multiplication by $2$. We use the pullback of the character function itself.
+
+For a parabolic $Q$ of $H$ with Levi $J$ and radical Lie algebra $\mathfrak u_Q$, parabolic induction of characters transports the Fourier transforms of nilpotent measures by induction of orbital measures~\cite[\S2]{CK}. In this formula a rational Levi orbit $\mathcal O_J$ has its measure induced on the image of
+\[
+ H\times^Q(\mathcal O_J+\mathfrak u_Q)\longrightarrow \Lie(H).
+\]
+The dense geometric orbit is the Lusztig--Spaltenstein induced orbit and has dimension $\dim\mathcal O_J+2\dim\mathfrak u_Q$. Over a rational Levi representative, its intersection with the translated unipotent fibre is nonempty Zariski open in an affine space. Since $F$ is infinite, it has rational points and full measure in that fibre. Induced measures have positive multiplicities on their rational open pieces. The maximal coefficients of $\pi_\xi$ are nonnegative by M\oe glin--Waldspurger~\cite{MW87}, with at least one nonzero. Thus their induced orbit occurs. Lower geometric orbits in the Levi lie in the closure of the maximum, and their induced orbits lie in the closure of its induction. For split connected-flag orbits in type $D$ apply this separately to each summand. Their top terms have the same sign in \eqref{eq:ordinary}.
+
+\subsection{Collapse and the choice of expansion point}
+The classical Lusztig--Spaltenstein partition rule for a Levi $\GL_r\times H_0$ is the collapse of the row sum $2\lambda+\mu$ in the target type, where $\mu$ is the middle orbit partition~\cite[\S7.2]{CM}. A trivial one-dimensional orthogonal block contributes $\mu=[1]$. A missing block contributes the empty partition. The resulting orbit partition is $(2\lambda+[1])_B$ in odd orthogonal degree and $2\lambda$ in symplectic degree, since the latter has only even parts. For an actual split symmetric even point the same rule gives $(2\lambda)_D$. When $2\lambda$ is very even in the split even case, the two maximal-plane components give the two geometric $\SO_{2r}$-orbits exchanged by a determinant-$-1$ isometry. Their partition is the same.
+
+The ordinary transpose is $2\lambda$ or $2\lambda+[1]$. Indeed the Arthur partition of the lift is the multiset union of the two copies of $\pA(\xi)$ and, in odd degree, one part of size one. Transposition sends multiset union to rowwise sum. The pinned stabilizers of \cite[\S1]{LS} specialize the calculation as follows.
+\[
+\begin{array}{l@{\qquad}c@{\qquad}c@{\qquad}c}
+\toprule
+\text{Source group}&\text{Standard lift}&\text{Pinned stabilizer}^{\circ}
+ &\text{Maximal partition}\\
+\midrule
+\Sp_{2n}&\GL_{2n+1}&\text{split }\SO_{2n+1}&(2\lambda+[1])_B\\
+\text{split }\SO_{2n+1}&\GL_{2n}&\Sp_{2n}&2\lambda\\
+\text{split }\SO_{2n}&\GL_{2n}&\Sp_{2n}&2\lambda\\
+\bottomrule
+\end{array}
+\]
+These are the collapses required by Conjecture~1.3, and the singleton gives the dimension inequality of Conjecture~1.2. For these families the proof removes both split bounds $p>6n$ and $p>6n+3$ in \cite[Thm.~1.9]{LS}. The tempered cases cited there in Remark~1.4 include quasi-split nonsplit even orthogonal source groups.
+
+For $\SO_{2n}^\alpha$ with nontrivial discriminant character $\chi_\alpha$, the standard lift has determinant $\chi_\alpha$, whereas $\det(\xi\oplus\xi^\vee)=1$. A genuine middle block, when present, must supply $\chi_\alpha$. Its twisted coefficients on the pinned symplectic chart are additional input to any wavefront calculation from \eqref{eq:flags}. At a symmetric twisted point with connected stabilizer the actual nonsplit $\SO_{2n}^\alpha$, the Witt index is $n-1$. The $r=n$ germ vanishes by Theorem~\ref{th:flags}. For $r\le n-1$ the fixed-flag formula includes the residual middle character at that point.
+
+\section{The standard-module coefficient in Theorem~\ref{th:speh}}
+
+The adjacent twists of $\rho$ give a length-two standard module on $\GL_4(F)$. Normalized induction is exact and its degree-one factor is on a distinct cuspidal line. By the segment classification~\cite{Zel} this gives
+\begin{equation}\label{eq:spehsequence}
+         0\longrightarrow T\longrightarrow M\longrightarrow S\longrightarrow0.
+\end{equation}
+The two irreducible constituents are inequivalent and self-dual. The flip therefore restricts to $T$ and descends to $S$.
+
+\subsection{Formal degree and the induced zero orbit}
+The central character of $\rho$ is trivial because its Weil parameter is symplectic. Apply Huntsinger's formal-degree identity~\cite[Prop.~1]{Huntsinger} on $\mathrm{PGL}_2(F)$, of split rank one. For a square-integrable representation the value of its pseudo-coefficient at the identity is its formal degree, so
+\[
+            c_{\{0\}}(\sigma)
+             =c_{\{0\}}(\rho)
+             =-\frac{d(\rho)}{d(\St_2)} .
+\]
+The same coefficient applies on $\GL_2(F)$: locally the scalar direction is a product factor with constant character, and the symplectic orbit measure on the semisimple direction is the one for $\mathrm{PGL}_2(F)$. The unramified twist is trivial near the identity. One can also check the denominator and sign from the principal series with constituents $1$ and $\St_2$. Induction from the torus contributes only the regular orbit, while $c_{\{0\}}(1)=1$, so $c_{\{0\}}(\St_2)=-1$.
+
+In $H=\SO_5$ let $Q$ stabilize an isotropic plane. Its radical has dimension three. Under \eqref{eq:ordinary}, the regular Levi orbit induces dimension eight and the zero orbit induces dimension six. The dimension-six geometric orbit is $[3,1,1]$, from the collapse of $2[1,1]+[1]=[3,2]$. The zero-orbit inducing measure is the pushforward by the moment map from $T^*(H/Q)$, with its canonical symplectic measure. In local coordinates this is the dual base--fibre Haar measure, and fibrewise Fourier inversion gives precisely this normalization in the induction formula. On the open preimage of the induced orbit the moment map is \'{e}tale and pulls the Kirillov form back to the cotangent form. On fundamental $H$-vectors both pairings equal the moment-map pairing with the Lie bracket, and these vectors span the tangent there. Each rational sheet therefore contributes one copy of the symplectic measure. Lower strata have cotangent measure zero.
+
+\subsection{The subregular fibre}
+A rank-two skew operator is a decomposable bivector. For shape $[3,1,1]$, the plane $\operatorname{im}X$ has radical $L=\operatorname{im}X^2$, and $X=e\wedge v$ with $v\in L^\perp$ and $B(\bar v,\bar v)\ne0$. The fibre of the cotangent moment map consists of totally isotropic planes $U$ satisfying the radical conditions
+\[
+        XU=0,\qquad X(V)\subset U^\perp,\qquad X(U^\perp)\subset U .
+\]
+If $U$ does not contain $L$, then $U\cap\operatorname{im}X=0$, since the only isotropic line in $\operatorname{im}X$ is $L$. The third condition then gives $U^\perp=\ker X$ by dimension, hence $U=\operatorname{im}X$, contradicting isotropy. With $L\subset U$, the three conditions reduce to $U/L$ being an isotropic line in $D_X=\bar v^\perp\subset L^\perp/L$. The binary isotropic-line variety has two geometric points. The cotangent map on the preimage of the induced orbit has full-rank differential: equivariance maps the orbit directions surjectively onto the tangent of the target orbit, and the two dimensions agree. Thus it is \'{e}tale there. Over $F$ the fibre has two rational points when $D_X$ is split and none when $D_X$ is anisotropic.
+
+Write the split ternary space as $L^\perp/L\simeq \mathbb H\oplus\langle b\rangle$, with $\mathbb H$ a hyperbolic plane. The determinant criterion in dimension two gives split $D_X$ exactly when $B(\bar v,\bar v)$ has square class $b$. The group $H(F)$ is transitive on isotropic lines $L$. In the line Levi, scalings on $L$ and isometries of determinant one on the ternary factor give one orbit per represented norm square class. Indeed, after scaling, equal nonzero norms are carried to one another by Witt extension, and a reflection in the nondegenerate complement corrects the determinant. The line-Levi element scaling $e$ by $2$ and fixing the ternary factor also shows that $2X$ is rationally conjugate to $X$. Thus \eqref{eq:scaling} preserves the split coefficient exactly. Counting the two rational sheets and multiplying by $c_{\{0\}}(\sigma)$ proves \eqref{eq:coefficient}.
+
+\section{The separating test and completion of Theorem~\ref{th:speh}}
+
+\subsection{Whittaker and Aubert signs}
+Use the pinned inverse-transpose automorphism on $\GL_5$. Its invariant nondegenerate Whittaker character restricts to the Levi as a product of outer characters transported by the automorphism. Choose the two transported Whittaker functionals so that their tensor product is fixed by the flip. Whittaker induction on the open Bruhat cell is equivariant: a signed antidiagonal representative of the long Weyl element is fixed, and the substitution by the involution preserves the chosen character and the Haar measure on the cell's unipotent subgroup. The resulting Whittaker functional on $M$ has sign $+1$. Exactness of the Whittaker functor and genericity of $T$ give the same sign for $T$.
+
+For the quotient sign, use the discrete-to-anti-discrete twisted Aubert identity of Liu--Lo--Shahidi~\cite[Lem.~8.4]{LLS}. The only proper standard involution-stable Levi with nonzero Jacquet module of $T$ has block sizes $(2,1,2)$. The other proper possibilities have at least two degree-one blocks, incompatible with cuspidal support $(2,2,1)$. At $(2,1,2)$ the geometric lemma forces the degree-one factor into the middle, and the two-block Jacquet module of $\St(\rho,2)$ has the positive twist followed by the negative twist. In normalized Frobenius reciprocity the embedding $T\hookrightarrow M$ identifies that Jacquet module with the inducing data equivariantly for the involution. The twisted Aubert signs of the full group and this Levi are $+1$ and $-1$, respectively. Thus the twisted Aubert character on $T$ is $\Theta_T-\Theta_M=-\Theta_S$ with the inherited actions. In that identity the sign on the Whittaker extension of $S$ is $(-1)^2\beta(\phi_\psi)=-1$: the ordinary Langlands parameter $\phi_\psi$ has minimal Levi the Siegel Levi of $\Sp_4$, whose split centre has dimension one. Hence the inherited action on $S$ is the Whittaker-normalized extension.
+
+\subsection{Stable character and the split Bessel coefficient}
+Put $K=\Sp_4(F)$ and $\phi=1\oplus (\rho\boxtimes S_2^D)$. Its tempered packet consists of $\pi_a,\pi_c$, with $\pi_a$ the generic discrete-series submodule of $i_{\mathrm{Siegel}}^K(\sigma)$ and $\pi_c$ nongeneric supercuspidal. To identify these representations, take the spin parameter $\rho\oplus S_2^D$ with similitude one. Its exterior square, modulo the invariant line, is $\phi$. The similitude packet is XIa and XIa$^*$ in Roberts--Schmidt's notation~\cite[\S2.2]{RS}. Their restrictions give the $K$-packet by Gee--Ta\"ibi~\cite[\S8.3, (8.3.1)]{GT}. Both restrictions are nonempty and the component group of $\phi$ has order two, so each restriction is irreducible. Genericity is detected on the same unipotent subgroup.
+
+The quotient $\pi_b$ of $i_{\mathrm{Siegel}}^K(\sigma)$ is the restriction of XIb, and is the Aubert dual of $\pi_a$. Indeed, restriction commutes with normalized induction and ordinary Jacquet restriction here: each standard parabolic of the similitude group times $K$ is the full similitude group, with the same unipotent radical as its intersection with $K$. The relative ranks in the Aubert signs agree. The Siegel induction has one irreducible quotient, and restricting the length-two XIa/XIb sequence identifies it. The corrected stable Aubert identity~\cite[Prop.~5.6]{LLS} is
+\[
+    D_K(\Theta_{\pi_a}+\Theta_{\pi_c})
+      =\beta(\phi_\psi)\eta_\psi ,
+\]
+where $\eta_\psi$ is the stable distribution whose twisted transfer is the Whittaker-normalized character of $S$. The signs on $\pi_a$ and $\pi_c$ are $-1$ and $+1$ from the split centre dimensions $1$ and $0$ of their cuspidal-support Levis. With $\beta(\phi_\psi)=-1$ this gives
+\begin{equation}\label{eq:stable}
+                        \eta_\psi=\Theta_{\pi_b}-\Theta_{\pi_c}.
+\end{equation}
+
+Choose a split nondegenerate symmetric binary form defining a character of the Siegel radical. Let $\mathcal E_{\mathrm{split}}$ be the rational orbit of shape $[2,2]$ corresponding to this character in the Fourier convention above. Its Jacobson--Morozov grading is even, with positive part the Siegel radical, so the degenerate Whittaker multiplicity is the dimension of the associated twisted Jacquet module. Restriction from the similitude group leaves the unipotent subgroup and character unchanged. Roberts--Schmidt~\cite[Prop.~3.5.1 and Thm.~6.2.2]{RS} compute the module by the $P_3$-filtration: for the nongeneric representation its split dimension counts the $\tau_{\GL(1)}^{P_3}$ constituents in the indicated quotient. The quotient for XIb consists of one such constituent, while for supercuspidal XIa$^*$ it contributes zero. Thus the dimensions are $1$ and $0$. These are dimensions of the twisted Jacquet modules themselves, before taking any torus-equivariant functionals.
+
+The classical partitions on $\mathfrak{sp}_4$ form the chain $[4]>[2,2]>[2,1,1]>[1^4]$ of dimensions $8,6,4,0$. Both representations in \eqref{eq:stable} are nongeneric for every Whittaker datum: any such functional on the restriction would be a Whittaker functional on the original similitude representation. Thus all their regular coefficients vanish. M\oe glin--Waldspurger~\cite{MW87} identify the maximal coefficients with the degenerate-model dimensions for odd residual characteristic. Applied at the rational orbit $\mathcal E_{\mathrm{split}}$ this gives
+\begin{equation}\label{eq:bessel}
+                    c_{\mathcal E_{\mathrm{split}}}(\eta_\psi)=1-0=1.
+\end{equation}
+Reversing the sign of the binary form, if required by the sign in the Jacquet character, preserves its split isometry class.
+
+\subsection{Transfer of homogeneous germs at the pinned point}
+Write $\mathfrak b=\mathfrak{so}_5(F)$ and $\mathfrak c=\mathfrak{sp}_4(F)$. Oi~\cite[\S3 and Prop.~4.1, cases (1)--(2)]{Oi}, using Ganapathy--Varma~\cite[Lem.~6.6.4]{GV}, gives compatibility of semisimple descent at the pinned point and nonstandard $B_2/C_2$ Lie-algebra matching at every odd $p$. We describe the regular tests used here to specify how that local result enters the germ calculation.
+
+In signed torus coordinates, the norm sends $e^{\pm x_i}$ to $e^{\pm 2x_i}$, so the exponential Lie charts match $y_i=2x_i$. For $c(Z)=(1+Z/2)(1-Z/2)^{-1}$ the Cayley charts in \cite{Oi} are $c(X)$ and $c(Y/2)^2$. Conversion from exponentials uses $c^{-1}(\exp X)$ and $2c^{-1}(\exp(Y/2))$, preserving the same coordinate matching. Centralizers are unchanged under these analytic changes. On a sufficiently small chart the group and Lie discriminants agree in absolute value. In these coordinates their root factors use $x_i\pm x_j,x_i$ or $y_i\pm y_j,2y_i$, with $|2|_F=1$. The twisted transverse determinant is a unit as above. Use compatible Haar measures in descent so that the evaluation of the descended test is against $X\mapsto\Theta_S(\exp X\theta_B)$. In a local submersion chart one can implement the descent by a transverse test of integral one. Any common nonzero constant in the measure comparison can be incorporated in the matching tests.
+
+Matching here is equality of stable orbital integrals on corresponding regular semisimple classes~\cite[\S\S1.7, 3.8--3.11]{Wald}. Compactly supported regular tests admit matches with compact regular support in either direction. Indeed, the map to the regular stable adjoint quotient is a submersion, and every rational regular point of the quotient has a rational representative by the Kostant section on each split side. In a local chart around such a representative one lifts any locally constant quotient function by multiplying with a test in the orbit directions of orbital integral one. With support restricted to the chosen local branch, this yields the specified stable orbital integrals on a compact open subset of the quotient. For a general compactly supported regular test, the stable orbital integrals are locally constant with compact support in the regular quotient. A finite disjoint refinement by these compact open subsets produces a match. This use of matching requires only tests supported in the regular set.
+
+For a matched pair $(f_B,f_C)$, replace both tests by $f_B(X/t^2)$ and $f_C(Y/t^2)$. Centralizers and quotient orbital measures are unchanged under scaling, and any normalized discriminant factors scale identically because both Lie algebras have dimension ten and rank two. The scaled pair therefore still matches. For small $t\in F^\times$ it lies in the exponential charts and admits a twisted lift by semisimple descent. By endoscopic transfer for $\eta_\psi$, the evaluations agree. The exponential Haar Jacobian has absolute value one on these small charts.
+
+For a character or stable distribution $R$, denote its dimension-$d$ germ, extended as a homogeneous distribution to the Lie algebra, by $R_d$. The Jacobson--Morozov cocharacter shows that $t^2\mathcal O=\mathcal O$ for each rational nilpotent orbit. By \eqref{eq:scaling}, the scaled test has evaluation $|t|_F^{20-d}R_d(f)$. Comparing distinct powers as $t$ tends to zero gives
+\begin{equation}\label{eq:homog}
+                      \Theta_{S,d}(f_B)=\eta_{\psi,d}(f_C).
+\end{equation}
+In dimension eight the right-hand side is zero by nongenericity. Since every regular $f_B$ has a regular match and the nilpotent Fourier transforms are linearly independent and locally integrable, the dimension-eight piece of $S$ is zero.
+
+Choose regular $f_C$ whose pairing with $\widehat\mu_{\mathcal E_{\mathrm{split}}}$ is one and with the other dimension-six transforms is zero. Such a test exists: the transforms are independent and restriction to the regular set preserves independence because the singular set has measure zero. The pairing on their finite-dimensional span therefore attains its full dual. For a regular match $f_B$, equations \eqref{eq:spehsequence}, \eqref{eq:bessel}, and \eqref{eq:homog} give
+\begin{equation}\label{eq:difference}
+                  \Theta_{M,6}(f_B)-\Theta_{T,6}(f_B)=1.
+\end{equation}
+Equation \eqref{eq:coefficient} gives the full dimension-six coefficient vector of $M$. Equation \eqref{eq:difference} provides a separating linear functional on the difference of the two vectors, hence detects a nonzero coefficient of $S$ on at least one rational orbit of shape $[3,1,1]$. Identifying that individual rational coefficient would require a finer comparison.
+
+In $\mathfrak{so}_5$ the classical partitions form the chain $[5]>[3,1,1]>[2,2,1]>[1^5]$, of dimensions $8,6,4,0$. The only geometric maximum for $S$ is $[3,1,1]$. The Arthur partition $[2,2,1]$ has transpose $[3,2]$ and $B$-collapse $[3,1,1]$. This proves Theorem~\ref{th:speh}.
+
+\section{Scope and finite checks}
+
+The fixed-point calculation specializes the induced-character machinery of Lemaire, which builds on Clozel's fixed-point approach. Its ingredients here are the absolute tangent comparison, the rational flag components, and the residual twisted weight. The group-to-Lie transfer in the rank-two calculation uses regular tests and compares homogeneous distributions, as in the broader use of transfer and descent in wavefront questions~\cite[\S2]{AC}. The split rational coefficient in \eqref{eq:bessel} is the additional occurrence input for the signed character. A computation of a maximal orbit for just one packet member gives no signed coefficient without controlling the other contribution.
+
+The companion standard-library verifier enumerates two-planes over $\mathbb F_3,\mathbb F_5,\mathbb F_7$. It checks the alternating, split symmetric and nonsplit symmetric flag counts, and checks fixed flags for a unipotent isometry in dimension five. It counts the subregular Springer fibres on every nonisotropic ternary line over these fields. It also verifies the two rank-two partition chains and dimensions, and paired transposes and collapses through $\GL_{15}$. These finite calculations check the stated flag, fibre and partition examples. The character and transfer arguments take place over characteristic-zero local fields.
+
+\begin{thebibliography}{99}
+
+\bibitem{AC}
+H. Atobe and D. Ciubotaru,
+\emph{Endoscopic transfer and the wavefront upper bound conjecture},
+\href{https://arxiv.org/abs/2602.22504v2}{arXiv:2602.22504v2}, 2026.
+
+\bibitem{CK}
+D. Ciubotaru and J.-L. Kim,
+\emph{The wavefront set: bounds for the Langlands parameter},
+Math. Ann. \textbf{393} (2025), 1827--1861.
+\href{https://doi.org/10.1007/s00208-025-03278-4}{doi:10.1007/s00208-025-03278-4}.
+
+\bibitem{Clozel}
+L. Clozel,
+\emph{Characters of non-connected, reductive $p$-adic groups},
+Canad. J. Math. \textbf{39} (1987), 149--167.
+\href{https://doi.org/10.4153/CJM-1987-008-3}{doi:10.4153/CJM-1987-008-3}.
+
+\bibitem{CM}
+D. H. Collingwood and W. M. McGovern,
+\emph{Nilpotent Orbits in Semisimple Lie Algebras},
+Van Nostrand Reinhold, New York, 1993.
+
+\bibitem{GT}
+T. Gee and O. Ta\"ibi,
+\emph{Arthur's multiplicity formula for $\GSp_4$ and restriction to $\Sp_4$},
+J. \'Ec. polytech. Math. \textbf{6} (2019), 469--535.
+\href{https://www.numdam.org/item/JEP_2019__6__469_0/}{Numdam}.
+
+\bibitem{GK}
+I. M. Gelfand and D. A. Kazhdan,
+\emph{Representations of the group $\GL(n,K)$ where $K$ is a local field},
+in \emph{Lie Groups and Their Representations}, Halsted Press, 1975, 95--118.
+
+\bibitem{GV}
+R. Ganapathy and S. Varma,
+\emph{On the local Langlands correspondence for split classical groups over local function fields},
+J. Inst. Math. Jussieu \textbf{16} (2017), 987--1074.
+\href{https://doi.org/10.1017/S147474801500033X}{doi:10.1017/S147474801500033X}.
+
+\bibitem{Huntsinger}
+R. C. Huntsinger,
+\emph{Vanishing of the leading term in Harish-Chandra's local character expansion},
+Proc. Amer. Math. Soc. \textbf{124} (1996), 2229--2234.
+\href{https://doi.org/10.1090/S0002-9939-96-03183-8}{doi:10.1090/S0002-9939-96-03183-8}.
+
+\bibitem{Lemaire}
+B. Lemaire,
+\emph{Caractères tordus des représentations admissibles},
+\href{https://arxiv.org/abs/1007.3576v3}{arXiv:1007.3576v3}.
+
+\bibitem{LLS}
+B. Liu, C.-H. Lo, and F. Shahidi,
+\emph{On anti-tempered local Arthur packets and a lemma of Arthur}.
+\hfill\break
+\href{https://arxiv.org/abs/2405.17407v2}{arXiv:2405.17407v2}, 2024.
+
+\bibitem{LS}
+B. Liu and F. Shahidi,
+\emph{On Jiang's wavefront sets conjecture for representations in local Arthur packets},
+\href{https://arxiv.org/abs/2603.13465v2}{arXiv:2603.13465v2}, 2026.
+
+\bibitem{MW87}
+C. M\oe glin and J.-L. Waldspurger,
+\emph{Modèles de Whittaker dégénérés pour des groupes $p$-adiques},
+Math. Z. \textbf{196} (1987), 427--452.
+\href{https://doi.org/10.1007/BF01200363}{doi:10.1007/BF01200363}.
+
+\bibitem{Oi}
+M. Oi,
+\emph{Depth preserving property of the local Langlands correspondence for quasi-split classical groups in a large residual characteristic},
+\href{https://arxiv.org/abs/1804.10901v2}{arXiv:1804.10901v2}.
+
+\bibitem{RS}
+B. Roberts and R. Schmidt,
+\emph{Some results on Bessel functionals for $\GSp(4)$},
+Doc. Math. \textbf{21} (2016), 467--553.
+\href{https://arxiv.org/abs/1501.00221}{arXiv:1501.00221}.
+
+\bibitem{Tadic}
+M. Tadi\'c,
+\emph{Classification of unitary representations in irreducible representations of general linear group (non-Archimedean case)},
+Ann. Sci. Éc. Norm. Supér. \textbf{19} (1986), 335--382.
+\href{https://doi.org/10.24033/asens.1510}{doi:10.24033/asens.1510}.
+
+\bibitem{Wald}
+J.-L. Waldspurger,
+\emph{L'endoscopie tordue n'est pas si tordue},
+Mem. Amer. Math. Soc. \textbf{194} (2008), no.~908.
+\href{https://webusers.imj-prg.fr/~jean-loup.waldspurger/endoscopietordue.pdf}{Author's copy}.
+
+\bibitem{Zel}
+A. V. Zelevinsky,
+\emph{Induced representations of reductive $p$-adic groups. II. On irreducible representations of $\GL(n)$},
+Ann. Sci. Éc. Norm. Supér. \textbf{13} (1980), 165--210.
+\href{https://doi.org/10.24033/asens.1387}{doi:10.24033/asens.1387}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "title": "All-Rank Acceptability for Spin(n), GSpin(n), and Exceptional Groups",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-08",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "A quotient of parity and sign groups classifies the elementwise conjugacy fiber for compact Spin(n) and GSpin(n) in all dimensions n ≥ 3. For reductive closures in characteristic zero the actual-conjugacy test uses odd Jordan blocks at +1 and −1. Stable discrete unacceptable compact spin Weil parameters exist over dyadic fields in dimensions at least seven and over all nonarchimedean fields in dimension eight. At odd residue cardinality q, the existence test in dimension 2^a + 1, a ≥ 3, is q ≢ 1 modulo 2^a. In exceptional types F4, E6, E7 and E8, weakly equivalent Weil parameters are conjugate on every pair and fail on a triple. A split SO(10) example has two distinct one-dimensional H_λ-orbits in V_λ for a common infinitesimal parameter λ. Their nonzero vectors are in one ambient SO(10) nilpotent orbit, exchanged by a proper Weyl element that moves λ. Python code reproduces the finite checks.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Spin groups",
+      "GSpin groups",
+      "local-global conjugacy",
+      "Weil parameters",
+      "exceptional groups",
+      "Vogan varieties"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/tree/main/preprints/34-all-rank-spin-acceptability/verify",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "https://github.com/dleen/math/blob/main/preprints/27-dyadic-spin7-spin8-acceptability/paper.pdf",
+        "relation": "cites",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "identifier": "https://github.com/dleen/math/blob/main/preprints/29-two-level-weight-structure-bzsv/paper.pdf",
+        "relation": "cites",
+        "resource_type": "publication-preprint"
+      }
+    ]
+  }
+}
