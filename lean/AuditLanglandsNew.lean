@@ -1,3 +1,4 @@
+import Langlands.DyadicSpinAcceptability
 import Langlands.ExteriorCubeConverse
 import Langlands.TwoLevelWeightBZSV
 import Langlands.WhittakerTwistedBZSV
@@ -6,13 +7,39 @@ import Langlands.FixedFlagTwistedGerms
 import Langlands.AllRankSpinAcceptability
 
 /-!
-# Axiom Audit for Newly Formalized Langlands Preprints (Papers 28, 29, 31, 32, 33, 34)
+# Axiom Audit for Newly Formalized Langlands Preprints (Papers 27, 28, 29, 31, 32, 33, 34)
 
 Every audited theorem depends strictly on Lean's standard axioms
 `{propext, Classical.choice, Quot.sound}` (or a subset thereof).
 Deep automorphic, geometric, or p-adic inputs appear only as explicit hypothesis
 structures/parameters, never as custom axioms.
 -/
+
+-- Paper 27: Dyadic Parameters for Spin(7) and Elementwise Conjugacy in Spin(8)
+#print axioms DyadicSpinAcceptability.Spin7.clifford_square
+#print axioms DyadicSpinAcceptability.Spin7.clifford_anticommute
+#print axioms DyadicSpinAcceptability.Spin7.clifford_volume
+#print axioms DyadicSpinAcceptability.Spin7.spin_order
+#print axioms DyadicSpinAcceptability.Spin7.vector_order
+#print axioms DyadicSpinAcceptability.Spin7.local_conjugacy
+#print axioms DyadicSpinAcceptability.Spin7.no_global_twist
+#print axioms DyadicSpinAcceptability.Polynomial.exact_quartic
+#print axioms DyadicSpinAcceptability.Polynomial.degree24_norm_identity
+#print axioms DyadicSpinAcceptability.Structure.discrete_stable_typeIIIb
+#print axioms DyadicSpinAcceptability.Structure.stable_weil_iff_dyadic
+#print axioms DyadicSpinAcceptability.Structure.dyadic_typeII_unbounded
+#print axioms DyadicSpinAcceptability.Spin8.parity_sign_exhaustion
+#print axioms DyadicSpinAcceptability.Spin8.locallyConjugate_iff_characters
+#print axioms DyadicSpinAcceptability.Spin8.CliffordModel.inclusion_range_order
+#print axioms DyadicSpinAcceptability.Spin8.CliffordModel.three_values_collision
+#print axioms DyadicSpinAcceptability.Spin8.CliffordModel.absolutely_irreducible
+#print axioms DyadicSpinAcceptability.Spin8.CliffordModel.sign_partner
+#print axioms DyadicSpinAcceptability.Spin8.CliffordModel.surjective_center_partner
+#print axioms DyadicSpinAcceptability.Spin8.CliffordModel.exterior_partner
+#print axioms DyadicSpinAcceptability.Spin8.CliffordModel.exterior_inequivalent_to_central
+#print axioms DyadicSpinAcceptability.Torus.denominator_four
+#print axioms DyadicSpinAcceptability.Torus.denominator_six
+#print axioms DyadicSpinAcceptability.Torus.denominator_eight
 
 -- Paper 28: Exterior-Cube Pole Bounds for GL₈, Ad(GL₃) Converse, and PGSO₈ Transfer
 #print axioms Langlands.ExteriorCubeConverse.shapeSet_card

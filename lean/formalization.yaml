@@ -4,7 +4,7 @@ version: "v0.5"
 
 project:
   name: "dleen/math Lean 4 formalizations"
-  description: "Standalone Lean 4 (v4.36.0) formalizations accompanying 41 manuscripts in dleen/math (40 tractable manuscripts plus conditional Paper 30 audited separately in AuditConditionalAbc.lean)."
+  description: "Standalone Lean 4 (v4.36.0) formalizations accompanying 42 manuscripts in dleen/math (all 41 tractable manuscripts plus conditional Paper 30 audited separately in AuditConditionalAbc.lean)."
   authors: ["David Leen"]
   license: "Apache-2.0"
 
@@ -218,6 +218,12 @@ sources:
     id: ../preprints/collatz-brownian-motion/paper.pdf
     type: article
     module: DleenCollatz.BrownianMotion
+
+  - title: "Dyadic Parameters for Spin(7) and Elementwise Conjugacy in Spin(8)"
+    authors: ["David Leen"]
+    id: ../preprints/27-dyadic-spin7-spin8-acceptability/paper.pdf
+    type: article
+    module: Langlands.DyadicSpinAcceptability
 
   - title: "Exterior-Cube Pole Bounds for GL₈, Converse Characterization of Ad(GL₃), and Proper Twisted Endoscopic Transfer to PGSO₈"
     authors: ["David Leen"]
