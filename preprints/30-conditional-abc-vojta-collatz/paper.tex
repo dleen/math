@@ -1,0 +1,353 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,hyperref}
+\emergencystretch=2.5em
+\raggedbottom
+\hypersetup{hidelinks,pdftitle={Conditional abc and Vojta Consequences for Collatz Orbits and Cycles: Circuit Base Collapse, Visible Prime Floors, Gap-Chain Doubling, and Finite-Horizon Barriers},pdfauthor={David Leen}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\cube}{\operatorname{cube}}
+
+\title[Conditional $abc$ and Vojta Bounds for Collatz]{Conditional $abc$ and Vojta Consequences for Collatz Orbits and Cycles: Circuit Base Collapse, Visible Prime Floors, Gap-Chain Doubling, and Finite-Horizon Barriers}
+\author{David Leen}
+\email{daleen@gmail.com}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We establish a self-contained suite of Lean~4--verified theorems (41 audited declarations across three modules, zero \texttt{sorry}, zero \texttt{native\_\allowbreak decide}, standard axioms only, audited separately from unconditional suites in \texttt{AuditConditionalAbc.\allowbreak lean}) determining what the effective rational $abc$ inequality and multi-term Vojta inequalities actually imply---and provably fail to imply---for orbits and cycles of the Syracuse Collatz map. Every conditional result below takes the rational $abc$ inequality (\texttt{NaturalInequalityAt} or the explicit tower form \texttt{AbcInequality}) or a stated $(r+2)$-term Vojta inequality explicitly as a hypothesis; no proof of $abc$ or Vojta is claimed.
+(1)~\emph{Two-run circuit base collapse and radical floors:} Applying $abc$ to the exact two-run circuit transition $u \cdot 3^p + (2^\ell - 1) = 2^{q+\ell} m$ cancels $d = \gcd(u \cdot 3^p, 2^\ell - 1) \mid m$ from the radical, collapsing the two-run rise slope from $1 + \log_2 3 \approx 2.585$ (and Matveev's $1 + \log_2 3 - 2^{-48}$) down to $1 + (1 + \alpha)\varepsilon$ ($\alpha = \log_2 3$) and lowering the per-circuit height growth base from $\alpha \approx 1.58496$ to $\beta(\varepsilon) = \sqrt{\alpha + (\alpha^2 - 1)\varepsilon} \to \sqrt{\log_2 3} \approx 1.25895 < 1.3$. This propagates uniformly to all-start clock excess, open-circuit $K$-bounds, and positive window emptiness, yields bounded-radical cycle and escape exclusion (\texttt{abc\_\allowbreak no\_\allowbreak bounded\_\allowbreak radical\_\allowbreak escape}), and gives a sharp conic three-circuit height bound. An exact extremal sequence certifies that pairwise/block $abc$ alone hits a hard floor at $\sqrt{\alpha} > 1$.
+(2)~\emph{Complete elimination of the cycle cube-power loophole:} Using the elementary identity $\rad(m)^3 \cube(m)^2 \mid m^3$ and the fact that each cycle vertex enters two steps ($2 \cdot \frac{2}{3} = \frac{4}{3} > 1$, making cubes the exact threshold), we prove for \emph{every} positive odd Syracuse cycle of period $r$ and minimum $M$---without any near-extremal or bounded-height hypothesis---that the cube debt obeys $B_3(C) \le \frac{3(1+2\varepsilon)}{4(1+\varepsilon)} B(C) + \frac{3}{4}r(\log 6 + \log K)$, forcing at least $\frac{1 - 2\varepsilon}{16(1+\varepsilon)}\log M - \frac{3}{16}(\log 6 + \log K)$ (explicitly $\frac{1}{22}\log M - O(1)$ under \texttt{AbcInequality}) distinct visible non-cubic prime divisors ($3 \nmid v_p(x_i)$).
+(3)~\emph{Multi-circuit Vojta hierarchy and linear-drift barrier:} Unrolling $r$ consecutive circuits yields an exact $(r+2)$-term positive identity canceling all $2r$ prime-power exponents from the radical; under the $(r+2)$-term Vojta inequality, the per-circuit growth base collapses to $\alpha^{1/(r+1)} + \varepsilon \to 1^+$. However, linear log-height escape $H_j = H_0 + cj$ survives every fixed finite-$r$ inequality (and the same equations hold for $5x+1$).
+(4)~\emph{Height-1 gap-chain doubling and $p \ge 5$ integrality sensitivity:} For compressed height-1 integer cycle transitions $2^Q m' = 3^{L+1}m + u$ ($|u| \in \{1,2,3\}$), the exact transition gcd is $|u|$; multiplying $abc$ over all $E$ transitions and applying AM--GM yields $2^s 3^{(1+2\varepsilon)r} \le K_\varepsilon^E (X/E)^{(1+2\varepsilon)E}$, strictly doubling the unconditional gap-chain constant from $1$ to $2 + 2\varepsilon$ (and extending verbatim to positive second-order mixed differences with $|F_{j,m}| \le 8$). On rational laps of reduced odd denominator $\chi > 1$, clearing denominators incurs an extra factor $\chi^{1+2\varepsilon}\rad(\chi)^{1+\varepsilon}$ per transition, showing this bound genuinely exploits global $p \ge 5$ integrality even though finite-horizon controls confirm it does not close the $0.23338$-bit bulk height-1 entropy gap.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction, Conditional Scope, and Notation}
+
+A recurring question in arithmetic dynamics is what the $abc$ conjecture---or its higher-dimensional generalization, Vojta's conjecture---actually implies for the Collatz conjecture. Naive single-step applications of $abc$ to $3x + 1 = 2^k y$ are size-vacuous because $\rad(3x \cdot 1 \cdot 2^k y) \le 6xy$ grows quadratically in $x$, while applying $abc$ directly to the cycle denominator $2^s - 3^r = D$ yields $\rad(D) \gg_\varepsilon 2^{s/(1+\varepsilon)}$, which is weaker than unconditional Rhin--Baker--Chudnovsky lower bounds on $D$ itself whenever $D$ is already squarefree or nearly so.
+
+The purpose of this paper is to identify the \emph{exact} equations of the Syracuse Collatz map on which $abc$ and multi-term Vojta inequalities produce nontrivial structural savings---namely, two-run circuit transitions, whole-cycle cubic-part cancellations, $r$-circuit telescoping identities, and compressed height-$1$ gap chains---and simultaneously to certify the \emph{exact barriers} preventing any fixed-horizon $abc$ or Vojta inequality from resolving Collatz divergence or bulk height-$1$ cycles.
+
+\subsection{Explicit Conditional Framework and Formalization Boundary}
+
+For $m \in \N$, let $\rad(m) := \prod_{p \mid m} p$ denote its squarefree radical (\texttt{natural\allowbreak Radical}). For real $\varepsilon > 0$ and $K > 0$, we say that \texttt{NaturalInequalityAt}$(\varepsilon, K)$ holds if for all positive coprime integers $a, b$ with $a + b = c$,
+\begin{equation}\label{eq:abc-at}
+  c \le K \cdot \rad(abc)^{1 + \varepsilon}.
+\end{equation}
+Define the iterated base-$2$ tower $\mathrm{tower}(0, x) := x$, $\mathrm{tower}(h+1, x) := 2^{\mathrm{tower}(h, x)}$. We write \texttt{AbcInequality} for the effective tower-3 rational $abc$ statement
+\begin{equation}\label{eq:abc-stmt}
+  \forall n \in \N,\qquad \texttt{NaturalInequalityAt}\!\left(\frac{1}{n+1},\; \mathrm{tower}(3, 12n + 90)\right).
+\end{equation}
+\emph{Assurance boundary:} Throughout this paper, \eqref{eq:abc-at} and \eqref{eq:abc-stmt} (and in Section~\ref{sec:vojta}, an explicit $(r+2)$-term Vojta hypothesis) appear strictly as explicit theorem hypotheses. We do not assert or assume any proof of $abc$ or Vojta. In the accompanying Lean~4 repository, all three modules backing this paper (\texttt{Langlands.\allowbreak AbcCircuitBounds}, \texttt{Langlands.\allowbreak AbcCycleCubeAndVojta}, and \texttt{Langlands.\allowbreak AbcHeight1GapChain}) are kept strictly outside the unconditional \texttt{CollatzSuites} target and audited independently in \texttt{lean/AuditConditionalAbc.\allowbreak lean} (41 declarations, Lean~\texttt{v4.\allowbreak 36.\allowbreak 0}, zero \texttt{sorry}, zero \texttt{native\_\allowbreak decide}, standard axioms \texttt{\{propext, Classical.\allowbreak choice, Quot.\allowbreak sound\}} only).
+
+\subsection{Syracuse Steps and Circuit Decomposition}
+
+For an odd positive integer $x$, let $v(x) := v_2(3x+1) \ge 1$ and define the odd Syracuse map $S(x) := (3x+1)/2^{v(x)}$. Following Paper~12~\cite{Leen2026Paper12}, every odd $y \ge 1$ admits a unique $2$-adic circuit decomposition: write
+\[
+  y + 1 = 2^p u \qquad (p = v_2(y+1) \ge 1,\; u \text{ odd}),
+\]
+called the \emph{rise step} $p = p(y)$ and \emph{circuit parameter} $u = u(y)$. After $p$ consecutive $v_2 = 1$ odd steps, the orbit reaches $y' := u \cdot 3^p - 1$ (which is even, and satisfies $3(u\cdot 3^p - 1)$ on the odd side, or equivalently $u \cdot 3^p - 1 = 2^\ell z$ with $\ell = \ell(y) \ge 1$ and $z = \mathrm{circuitNext}(y)$ odd). Thus one \emph{circuit} $y \mapsto z = \mathrm{circuitNext}(y)$ consists of a rise of $p \ge 1$ consecutive odd steps of $2$-adic valuation $1$, followed by a single drop of valuation $\ell + 1 \ge 2$ (equivalently, $y' = u \cdot 3^p - 1 = 2^\ell z$). Write $\alpha := \log_2 3 \approx 1.5849625\ldots$, and define the cumulative rise and clock over $m$ circuits by
+\[
+  P(y, m) := \sum_{j=0}^{m-1} p(\mathrm{circuitNext}^j(y)),
+  \qquad
+  L(y, m) := \sum_{j=0}^{m-1} \ell(\mathrm{circuitNext}^j(y)),
+\]
+with total clock $K(y, m) := P(y, m) + L(y, m)$.
+
+\section{Two-Run Circuit Base Collapse, Radical Floors, and Conic Rigidity}\label{sec:circuits}
+
+Unconditionally, one circuit can multiply $\log_2(y+1)$ by at most $\alpha = \log_2 3$, because $z = (u \cdot 3^p - 1)/2^\ell < (y+1)(3/2)^p$ while $p \le \log_2(y+1)$, giving $p + q \le (1 + \alpha)\log_2(y+1)$ for two consecutive rises $p = p(y)$ and $q = p(\mathrm{circuitNext}(y))$. In~\cite{Leen2026Paper12}, Matveev's linear forms in logarithms shaves this two-run slope slightly to $1 + \alpha - 2^{-48}$. Under $abc$, the two-run equation undergoes an exact gcd cancellation that collapses the slope all the way to $1 + O(\varepsilon)$.
+
+\subsection{Exact Two-Run GCD Cancellation and $\sqrt{\log_2 3} + \varepsilon$ Base Collapse}
+
+For any odd $y \ge 1$ with $u = u(y)$, $p = p(y)$, $\ell = \ell(y)$, $z = \mathrm{circuitNext}(y)$, $q = p(z)$, and $m = u(z)$, combining $u \cdot 3^p - 1 = 2^\ell z$ with $z + 1 = 2^q m$ eliminates $z$ to yield the exact \emph{two-run circuit transition equation}:
+\begin{equation}\label{eq:two-run}
+  u \cdot 3^p + (2^\ell - 1) = 2^{q + \ell} m.
+\end{equation}
+The decisive arithmetic feature of~\eqref{eq:two-run} is that $d := \gcd(u \cdot 3^p, 2^\ell - 1)$ is odd (since $2^\ell - 1$ is odd), divides $2^{q+\ell} m$, and therefore divides $m$. Dividing~\eqref{eq:two-run} by $d$ produces a coprime triple $(A, B, C)$ with $A = u \cdot 3^p / d$, $B = (2^\ell - 1)/d$, $C = 2^{q+\ell}(m/d)$, whose radical satisfies
+\[
+  \rad(ABC) \le 6 \, u \cdot \frac{2^\ell - 1}{d} \cdot \frac{m}{d} \le \frac{6 \, u \, m \, 2^\ell}{d^2}.
+\]
+More directly, since $d \mid 2^\ell - 1$ and $d \mid m$, every prime factor of $u \cdot 3^p / d$ divides $3u$, every prime factor of $(2^\ell - 1)/d$ divides $(2^\ell - 1)/d$, and every prime factor of $2^{q+\ell}(m/d)$ divides $2(m/d)$, so $\rad(ABC) \le 6 u \cdot ((2^\ell - 1)/d) \cdot (m/d) \le 6 u m 2^\ell / d^2$ (absorbing $d$ from both $B$ and $C$!). Applying~\eqref{eq:abc-at} and canceling $d$ yields a bound completely independent of $d$.
+
+For $\varepsilon > 0$ and $K \ge 1$, define
+\begin{gather*}
+  \beta(\varepsilon) := \sqrt{\alpha + (\alpha^2 - 1)\varepsilon}, \qquad C_{\mathrm{abc}}(\varepsilon, K) := \log_2 K + (1 + \varepsilon)\log_2 6, \\ B_{\mathrm{abc}}(\varepsilon, K) := \frac{(\alpha - 1)\, C_{\mathrm{abc}}(\varepsilon, K)}{\beta(\varepsilon)^2 - 1}.
+\end{gather*}
+Notice that $\beta(\varepsilon) \to \sqrt{\alpha} = \sqrt{\log_2 3} \approx 1.258953 < 1.584963 = \alpha$ as $\varepsilon \downarrow 0$, and explicitly $\beta(1/21) < 13/10$ (\texttt{abc\_\allowbreak base\_\allowbreak lt\_\allowbreak 13\_\allowbreak 10}).
+
+\begin{theorem}[Two-run circuit base collapse and all-start propagations; Lean~4 verified]\label{thm:abc-circuits}
+Assume \texttt{NaturalInequalityAt}$(\varepsilon, K)$ with $0 < \varepsilon \le 1/2$ and $K \ge 1$ (for~(1) and~(7), $K > 0$ and $\varepsilon > 0$ suffice). Let $y \ge 1$ be odd, with $u = u(y)$, $p = p(y)$, $\ell = \ell(y)$, $z = \mathrm{circuitNext}(y)$, $q = p(z)$, and $m = u(z)$. Then (formalized in \texttt{Langlands.\allowbreak AbcCircuitBounds}):
+\begin{enumerate}
+  \item \textbf{Exact two-run cofactor bound (\texttt{abc\_\allowbreak twoRun\_\allowbreak cofactor\_\allowbreak bound}):}
+  \[
+    2^q \le K \cdot 6^{1+\varepsilon} \cdot u^{1+\varepsilon} \cdot m^\varepsilon \cdot 2^{\varepsilon \ell}.
+  \]
+  \item \textbf{Two-run slope collapse (\texttt{abc\_\allowbreak twoRun\_\allowbreak slope\_\allowbreak collapse}):}
+  \[
+    p + q \le \bigl(1 + (1 + \alpha)\varepsilon\bigr)\log_2(y + 1) + C_{\mathrm{abc}}(\varepsilon, K).
+  \]
+  \item \textbf{Two-circuit height contraction (\texttt{abc\_\allowbreak twoCircuit\_\allowbreak height\_\allowbreak contraction}):}
+  \[
+    \log_2\bigl(\mathrm{circuitNext}^2(y) + 1\bigr) + B_{\mathrm{abc}}(\varepsilon, K)
+    \le \beta(\varepsilon)^2 \Bigl(\log_2(y + 1) + B_{\mathrm{abc}}(\varepsilon, K)\Bigr).
+  \]
+  \item \textbf{Cumulative circuit rise and Syracuse clock excess (\texttt{abc\_\allowbreak circuit\allowbreak Rise\_\allowbreak le}, \texttt{abc\_\allowbreak syracuse\_\allowbreak clock\_\allowbreak excess}):} For every $m \ge 0$, one has $P(y, m) \le (\log_2(y+1) + B_{\mathrm{abc}}(\varepsilon, K))\sum_{i=0}^{m-1} \beta(\varepsilon)^i$. Writing $g(y, k)$ for the number of indices $j < k$ with $v_2(3 S^j(y) + 1) \ge 2$,
+  \[
+    k + 1 \le \bigl(\log_2(y + 1) + B_{\mathrm{abc}}(\varepsilon, K)\bigr)\,\frac{\beta(\varepsilon)^{g(y, k) + 1} - 1}{\beta(\varepsilon) - 1}.
+  \]
+  Under \texttt{AbcInequality}, this holds for every $n \ge 1$ with $\varepsilon = 1/(n+1)$ and $K = \mathrm{tower}(3, 12n + 90)$ (\texttt{abc\_\allowbreak syracuse\_\allowbreak clock\_\allowbreak excess\_\allowbreak of\_\allowbreak statement}); at $n = 20$ the growth base is strictly below $13/10$.
+  \item \textbf{Open-circuit $K$-bound (\texttt{abc\_\allowbreak open\_\allowbreak circuit\_\allowbreak effective\_\allowbreak K\_\allowbreak bound}):} For any $r \ge 1$ such that $\mathrm{circuitNext}^j(y) \ge y$ for all $1 \le j \le r$ and $3^{P(y,r)} < 2^{K(y,r)}$,
+  \[
+    2^{P(y, r)} < \Bigl(2^{B_{\mathrm{abc}}(\varepsilon, K)}\cdot r \cdot 2^{824}\cdot P(y, r)^{10}\Bigr)^{\frac{\beta(\varepsilon)^r - 1}{\beta(\varepsilon) - 1}}.
+  \]
+  \item \textbf{Positive window emptiness (\texttt{abc\_\allowbreak positive\_\allowbreak window\_\allowbreak emptiness}):} Let $w$ be a positive-integer word of length $k$ with $r$ entries $\ge 2$ and excess $t = \sum w - k$, and let $v$ be odd with $2^{\sum w} v \equiv \mathrm{wordCarry}(w) \pmod{3^k}$ and $v \le M (3/2)^k$ ($M > 0$). Then both $G_r := (\beta(\varepsilon)^{r+1}-1)/(\beta(\varepsilon)-1)$ and $G_t := (\beta(\varepsilon)^{t+1}-1)/(\beta(\varepsilon)-1)$ satisfy
+  \[
+    k + 1 \le \min(G_r, G_t)\cdot\bigl(\log_2(M \cdot 2^t + 1) + B_{\mathrm{abc}}(\varepsilon, K)\bigr).
+  \]
+  \item \textbf{Direct cycle-gap bound (\texttt{abc\_\allowbreak cycle\_\allowbreak gap\_\allowbreak bound}):} Whenever $3^R < 2^K$, $2^K \le K_{\mathrm{abc}}\bigl(6(2^K - 3^R)\bigr)^{1+\varepsilon}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(1) Apply~\eqref{eq:abc-at} to the reduced two-run equation~\eqref{eq:two-run} after dividing by $d = \gcd(u \cdot 3^p, 2^\ell - 1)$:
+\[
+  \frac{2^{q+\ell} m}{d} \le K \left(\frac{6 u m 2^\ell}{d^2}\right)^{1+\varepsilon}
+  \implies 2^q \le K \cdot 6^{1+\varepsilon} u^{1+\varepsilon} m^\varepsilon 2^{\varepsilon\ell} d^{-1-2\varepsilon}
+  \le K \cdot 6^{1+\varepsilon} u^{1+\varepsilon} m^\varepsilon 2^{\varepsilon\ell}.
+\]
+(2) Take $\log_2$ of~(1) and add $p$: since $p + \log_2 u = \log_2(y+1)$ and $m \cdot 2^\ell \le 2^{\ell}(z+1) \le 2 u \cdot 3^p$, the log terms bound $p + q$ by $(1 + (1+\alpha)\varepsilon)\log_2(y+1) + C_{\mathrm{abc}}(\varepsilon, K)$.
+(3) Using $\log_2(\mathrm{circuitNext}^2(y)+1) \le \log_2(y+1) + (\alpha - 1)(p + q)$ and inserting~(2) gives a linear recurrence with factor $1 + (\alpha - 1)(1 + (1+\alpha)\varepsilon) = \alpha + (\alpha^2 - 1)\varepsilon = \beta(\varepsilon)^2$; completing the shift $B_{\mathrm{abc}}(\varepsilon, K)$ yields~(3).
+(4)--(6) Iterate~(3) along even/odd circuit indices (using $\beta(\varepsilon) < \alpha$), combine with the unconditional single-circuit factor $\alpha$ and the Matveev lower bound on $|K(y,r)\log 2 - P(y,r)\log 3|$ from Paper~12 for~(5), and apply the $3$-adic endpoint inversion lemma of Paper~12 for~(6). (7) Applies~\eqref{eq:abc-at} to $3^R + (2^K - 3^R) = 2^K$.
+\end{proof}
+
+\subsection{Sharpness Control: Why Pairwise $abc$ Stops at $\sqrt{\log_2 3}$}
+
+\begin{theorem}[Sharpness floor of pairwise $abc$; Lean~4 verified]\label{thm:sqrt-alpha-sharp}
+Let $\rho := \sqrt{\alpha} = \sqrt{\log_2 3} > 1$, and define sequences $x_j := \rho^j / (1 + \rho)$ and $h_j := 1 + (\alpha - 1)\sum_{t=0}^{j-1} x_t$ for $j \in \N$ (\texttt{abc\_\allowbreak sqrt\_\allowbreak alpha\_\allowbreak sharp\_\allowbreak control}). Then for all $i, j \in \N$:
+\[
+  h_j = \rho^j, \qquad 0 < x_j \le h_j, \qquad i < j \implies x_j + \alpha x_i \le h_j, \qquad x_{j+1} + \alpha x_j = h_{j+1}.
+\]
+\end{theorem}
+
+Thus even if one enforces the full all-pairs two-run $abc$ inequalities $x_j + \alpha x_i \le h_j$ for every $i < j$ simultaneously (taking $\varepsilon \to 0$ and dropping additive constants), the exact exponential profile $h_j = (\sqrt{\log_2 3})^j$ remains feasible. Breaking below $\sqrt{\log_2 3}$ therefore requires genuinely multi-circuit ($r \ge 3$) equations or a non-pairwise mechanism.
+
+\subsection{Radical Floors, Bounded-Radical Exclusion, and Conic Three-Circuit Bounds}
+
+Retaining the exact radicals $\rad(u)$ and $\rad(m)$ in~\eqref{eq:two-run} rather than bounding them by $u$ and $m$ immediately forces radical growth at every record step and rules out bounded-radical escape.
+
+\begin{theorem}[Radical floors and conic three-circuit bound; Lean~4 verified]\label{thm:radical-conic}
+Assume \texttt{Natural\allowbreak Inequality\allowbreak At}$(\varepsilon, K)$ with $\varepsilon > 0$ and $K > 0$ (with $K \ge 1$ in~(5)), as formalized in \texttt{Langlands.\allowbreak Abc\allowbreak Circuit\allowbreak Bounds}:
+\begin{enumerate}
+  \item \textbf{Two-run radical bound (\texttt{RadicalBounds.\allowbreak abc\_\allowbreak twoRun\_\allowbreak radical\_\allowbreak bound}):} For every odd $y$ with $z = \mathrm{circuitNext}(y)$, $u = u(y)$, $m = u(z)$,
+  \[
+    z + 1 \le K \cdot 6^{1+\varepsilon} \bigl(\rad(u)\rad(m)\bigr)^{1+\varepsilon} (y + 1)^{\alpha\varepsilon}.
+  \]
+  \item \textbf{Record-step radical floor (\texttt{RadicalBounds.\allowbreak abc\_\allowbreak record\_\allowbreak step\_\allowbreak radical\_\allowbreak floor}):} If $y \le z = \mathrm{circuitNext}(y)$, then
+  \[
+    (z + 1)^{1 - \alpha\varepsilon} \le K \cdot 6^{1+\varepsilon} \bigl(\rad(u)\rad(m)\bigr)^{1+\varepsilon}.
+  \]
+  \item \textbf{Bounded-radical cycle bound (\texttt{RadicalBounds.\allowbreak abc\_\allowbreak bounded\_\allowbreak radical\_\allowbreak cycle\_\allowbreak bound}):} If $\varepsilon \le 1/2$ and $y_0$ lies on a circuit cycle of period $r \ge 1$ with $\rad(u(\mathrm{circuitNext}^j(y_0))) \le R_{\max}$ for all $j < r$, then every vertex $y_j = \mathrm{circuitNext}^j(y_0)$ obeys $(y_j + 1)^{1 - \alpha\varepsilon} \le K \cdot 6^{1+\varepsilon} R_{\max}^{2(1+\varepsilon)}$.
+  \item \textbf{No bounded-radical escape (\texttt{RadicalBounds.\allowbreak abc\_\allowbreak no\_\allowbreak bounded\_\allowbreak radical\_\allowbreak escape}):} Assuming \texttt{AbcInequality}, if an odd start $y_0$ satisfies $\rad(u(\mathrm{circuitNext}^j(y_0))) \le R_{\max}$ for all $j \ge 0$, then the circuit orbit $\{\mathrm{circuitNext}^j(y_0)\}_{j \ge 0}$ is bounded.
+  \item \textbf{Conic three-circuit identity and bound (\texttt{conic\_\allowbreak threeCircuit\_\allowbreak identities}, \texttt{conic\_\allowbreak threeCircuit\_\allowbreak height\_\allowbreak bound}):} Let $y_1 = \mathrm{circuitNext}(y_0)$, $y_2 = \mathrm{circuitNext}^2(y_0)$, $y_3 = \mathrm{circuitNext}^3(y_0)$. On the exact conic locus $(2^{\ell_0} - 1)(u_1 3^{p_1}) = (u_0 3^{p_0})(2^{\ell_1} - 1)$, one has unconditionally $y_2 + 1 < 2(y_1 + 1)$ and $\ell_1 + p_2 = \ell_0 + p_1$, and conditionally under \texttt{NaturalInequalityAt}$(\varepsilon, K)$ ($K \ge 1$),
+  \[
+    \log_2(y_3 + 1) \le \bigl(\alpha + (\alpha^2 - 1)\varepsilon\bigr)\log_2(y_0 + 1) + (\alpha - 1) C_{\mathrm{abc}}(\varepsilon, K) + 3.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\section{Complete Elimination of the Cycle Cube-Power Loophole and Visible Prime Floors}\label{sec:cube}
+
+In the cubic-field and $3$-Selmer approach to Collatz cycles (cf.\ Paper~05 and Paper~15), a prime divisor $p \mid x_i$ of a cycle vertex is \emph{visible} to the $3$-adic Kummer / cubic radical extension precisely when $3 \nmid v_p(x_i)$. Unconditionally, a hypothetical cycle could hide almost all of its arithmetic height inside perfect cubes $x_i = a_i b_i^3$ (the \emph{cycle cube-power loophole}), leaving few visible primes unless one assumes a near-extremal hypothesis. Under $abc$, this loophole collapses completely for \emph{every} odd Syracuse cycle, with no hypothesis on cycle shape, height, or amplitude.
+
+For $m \in \N$, define its \emph{cube root} and \emph{cube part} by
+\[
+  \mathrm{cubeRoot}(m) := \prod_{p \mid m} p^{\lfloor v_p(m)/3 \rfloor},
+  \qquad
+  \cube(m) := \mathrm{cubeRoot}(m)^3 = \prod_{p \mid m} p^{3\lfloor v_p(m)/3 \rfloor}.
+\]
+The key mechanism is why $m = 3$ (cubes) is the exact algebraic threshold: at every positive $n$,
+\begin{equation}\label{eq:cube-rad}
+  \rad(n)^3 \cdot \cube(n)^2 \mid n^3 \implies \log \rad(n) \le \log n - \frac{2}{3}\log \cube(n),
+\end{equation}
+because for each prime $p \mid n$ with $e = v_p(n) = 3q + r$ ($r \in \{0,1,2\}$), $3 + 6q \le 3(3q + r)$ (equivalently $3 \le 3q + 3r$, which holds since $e \ge 1$ forces $q + r \ge 1$). Around a cycle $x_0, x_1, \dots, x_{r-1}$ ($x_r = x_0$), each vertex $x_i$ enters \emph{two} Syracuse steps ($3x_{i-1} + 1 = 2^{k_{i-1}} x_i$ and $3x_i + 1 = 2^{k_i} x_{i+1}$), so its cube-part savings doubles to $2 \cdot \frac{2}{3} = \frac{4}{3} > 1$ (whereas squares give only $2 \cdot \frac{1}{2} = 1$, sitting strictly on the boundary!).
+
+\begin{theorem}[Whole-cycle cube-debt ceiling and linear visible prime floor; Lean~4 verified]\label{thm:cube-primes}
+Let $x_0, \dots, x_{r-1}$ ($r \ge 1$) be any positive odd Syracuse cycle ($S^r(x_0) = x_0$) with total clock $s := \sum_{i=0}^{r-1} v(x_i)$ and minimum $M \ge 1$ ($M \le x_i$ for all $i < r$). Set
+\begin{gather*}
+  B(C) := \sum_{i=0}^{r-1} \log x_i, \qquad B_3(C) := \sum_{i=0}^{r-1} \log \cube(x_i), \\ P_{\mathrm{vis}}(C) := \bigl\{ p \text{ prime} : \exists i < r,\; p \mid x_i \text{ and } 3 \nmid v_p(x_i) \bigr\}.
+\end{gather*}
+Formalized in \texttt{Langlands.\allowbreak AbcCycleCubeAndVojta}:
+\begin{enumerate}
+  \item \textbf{Pure-$\N$ radical--cube identity} (\texttt{rad\_\allowbreak cube\_\allowbreak mul\_\allowbreak cubePart\_\allowbreak sq\_\allowbreak dvd}, \texttt{log\_\allowbreak natural\allowbreak Radical\_\allowbreak le\_\allowbreak sub\_\allowbreak cubePart}): For every $m \ge 1$, $\rad(m)^3 \cube(m)^2 \mid m^3$ and $\log\rad(m) \le \log m - \frac{2}{3}\log\cube(m)$.
+  \item \textbf{Unconditional cyclic carry-budget bound (\texttt{cycle\_\allowbreak prime\_\allowbreak count\_\allowbreak le\_\allowbreak budget}):} For every prime $p$, writing $S_p := \{i < r : p \mid x_i\}$,
+  \[
+    |S_p|\,\log p \le (s - r)\log 2 + r\log 3.
+  \]
+  \item \textbf{Whole-cycle cube-debt ceiling (\texttt{abc\_\allowbreak cycle\_\allowbreak cube\_\allowbreak debt\_\allowbreak le}, \texttt{abc\_\allowbreak cycle\_\allowbreak visible\_\allowbreak bill\_\allowbreak ge}):} Assume \texttt{NaturalInequalityAt}$(\varepsilon, K)$ with $\varepsilon > 0$, $K \ge 1$. Then
+  \[
+    B_3(C) \le \frac{3(1 + 2\varepsilon)}{4(1 + \varepsilon)}\, B(C) + \frac{3}{4}\, r (\log 6 + \log K),
+  \]
+  and hence the visible height bill $B_{\mathrm{vis}}(C) := B(C) - B_3(C)$ satisfies
+  \[
+    B_{\mathrm{vis}}(C) \ge \frac{1 - 2\varepsilon}{4(1 + \varepsilon)}\, B(C) - \frac{3}{4}\, r (\log 6 + \log K).
+  \]
+  \item \textbf{Linear-in-$\log M$ visible prime floor (\texttt{abc\_\allowbreak cycle\_\allowbreak visible\_\allowbreak primes\_\allowbreak ge}, \texttt{abc\_\allowbreak cycle\_\allowbreak visible\_\allowbreak primes\_\allowbreak of\_\allowbreak statement}):} Under \texttt{NaturalInequalityAt}$(\varepsilon, K)$ with $\varepsilon > 0$, $K \ge 1$,
+  \[
+    \bigl|P_{\mathrm{vis}}(C)\bigr| \ge \frac{1 - 2\varepsilon}{16(1 + \varepsilon)}\,\log M - \frac{3}{16}(\log 6 + \log K).
+  \]
+  In particular, under \texttt{AbcInequality} (instantiated at $n = 9$, $\varepsilon = 1/10$), every positive odd Syracuse cycle with minimum $M$ obeys
+  \[
+    \bigl|P_{\mathrm{vis}}(C)\bigr| \ge \frac{1}{22}\,\log M - \frac{3}{16}\bigl(\log 6 + \log \mathrm{tower}(3, 198)\bigr).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(1) Prime-by-prime exponent check $3 + 6\lfloor e/3\rfloor \le 3e$ for $e \ge 1$.
+(2) If $i_0 < i_1 < \cdots < i_{m-1} < r$ are the vertices divisible by $p$, each gap of $g_a$ odd steps from $x_{i_a}$ to $x_{i_{a+1}}$ satisfies $2^{K_a} x_{i_{a+1}} = 3^{g_a} x_{i_a} + \mathrm{carry}_a$ with $0 < \mathrm{carry}_a \le 3^{g_a} 2^{K_a - g_a}$ and $p \mid \mathrm{carry}_a$; taking products over all $m$ gaps gives $p^m \le \prod_a \mathrm{carry}_a \le 2^{s - r} 3^r$.
+(3) At each step $3 x_i + 1 = 2^{k_i} x_{i+1}$, \eqref{eq:abc-at} and~(1) give
+\[
+  k_i \log 2 + \log x_{i+1} \le (1 + \varepsilon)\Bigl(\log 6 + \log x_i + \log x_{i+1} - \frac{2}{3}\bigl(\log\cube(x_i) + \log\cube(x_{i+1})\bigr)\Bigr) + \log K.
+\]
+Summing over $i = 0, \dots, r-1$ uses cyclic invariance $\sum \log x_{i+1} = \sum \log x_i = B(C)$, drops $s\log 2 \ge 0$, and collects $\frac{4}{3}(1+\varepsilon) B_3(C)$ on the left, yielding the stated ceiling on $B_3(C)$ and floor on $B(C) - B_3(C)$.
+(4) Since $B(C) - B_3(C) = \sum_{i < r} \sum_{p \in P_{\mathrm{vis}}} (v_p(x_i) \bmod 3)\log p \le 2\sum_{p \in P_{\mathrm{vis}}} |S_p|\log p$, combining~(2) with $2^s \le (3 + 1/M)^r \le 4^r$ (so $(s-r)\log 2 + r\log 3 \le r(\log 2 + \log 3) < 2r$) yields $B(C) - B_3(C) \le 4 r |P_{\mathrm{vis}}(C)|$. Dividing~(3) by $4r$ and using $B(C)/r \ge \log M$ produces~(4); setting $\varepsilon = 1/10$ gives $(1 - 1/5)/(16 \cdot 11/10) = 1/22$.
+\end{proof}
+
+Notice that Theorem~\ref{thm:cube-primes}(4) removes both the $1/\log\log M$ factor and the near-extremal restriction $a \ge c + \varepsilon$ from earlier unconditional visible-prime lower bounds, while keeping the proof completely elementary modulo $abc$.
+
+\section{Multi-Circuit Vojta Hierarchy and the Linear-Drift Barrier}\label{sec:vojta}
+
+Theorem~\ref{thm:sqrt-alpha-sharp} shows that two-run ($r=1$) $abc$ hits a hard floor at growth base $\sqrt{\alpha} \approx 1.25895$. Pushing the base arbitrarily close to $1$ requires an exact telescoping identity across $r$ consecutive circuits.
+
+For odd $y \ge 1$ and $0 \le a \le b$, set $P(y; a, b) := \sum_{j=a}^{b-1} p(\mathrm{circuitNext}^j(y))$, $L(y; a, b) := \sum_{j=a}^{b-1} \ell(\mathrm{circuitNext}^j(y))$, and for $0 \le j < r$ define the positive integer
+\[
+  T_{y, r, j} := \bigl(2^{\ell(\mathrm{circuitNext}^j(y))} - 1\bigr)\, 3^{P(y; j+1, r)}\, 2^{P(y; 1, j+1) + L(y; 0, j)}.
+\]
+
+\begin{theorem}[General $r$-circuit telescoping identity, Vojta collapse, and linear-drift barrier; Lean~4 verified]\label{thm:vojta}
+Formalized in \texttt{Langlands.\allowbreak AbcCycleCubeAndVojta}:
+\begin{enumerate}
+  \item \textbf{Exact $(r+2)$-term telescoping identity (\texttt{multiCircuit\_\allowbreak telescoping\_\allowbreak identity}):} For every odd $y \ge 1$ and every $r \ge 1$,
+  \[
+    u(y)\, 3^{P(y; 0, r)} + \sum_{j=0}^{r-1} T_{y, r, j} = u\bigl(\mathrm{circuitNext}^r(y)\bigr)\, 2^{P(y; 1, r+1) + L(y; 0, r)}.
+  \]
+  Crucially, every prime-power exponent $3^{P(y; j+1, r)}$ and $2^{P(y; 1, j+1) + L(y; 0, j)}$ cancels from the joint radical of the $r+2$ terms, leaving only $6 \cdot u(y) \cdot u(\mathrm{circuitNext}^r(y)) \cdot \prod_{j=0}^{r-1} (2^{\ell_j} - 1)$ bounded by $6\, u(y)\, u(\mathrm{circuitNext}^r(y))\, 2^{L(y; 0, r)}$.
+  \item \textbf{Multi-circuit Vojta height collapse (\texttt{vojta\_\allowbreak multiCircuit\_\allowbreak height\_\allowbreak collapse}):} Assume for a fixed odd $y$, $r \ge 1$, $\varepsilon > 0$, $K \ge 1$ that the $(r+2)$-term radical inequality
+  \[
+    u(\mathrm{circuitNext}^r(y))\, 2^{P(y; 1, r+1) + L(y; 0, r)}
+    \le K \Bigl(6\, u(y)\, u(\mathrm{circuitNext}^r(y)) \prod_{j=0}^{r-1} 2^{\ell(\mathrm{circuitNext}^j(y))}\Bigr)^{1+\varepsilon}
+  \]
+  holds. Writing $H_0 := \log_2(y+1)$, $H_r := \log_2(\mathrm{circuitNext}^r(y)+1)$, and $C := \log_2 K + (1+\varepsilon)\log_2 6$,
+  \[
+    P(y; 0, r+1) \le (1+\varepsilon) H_0 + \varepsilon\bigl(H_r + L(y; 0, r) + P(y; 1, r)\bigr) + C.
+  \]
+  In particular, the $(r+1)$-circuit height ratio is bounded by $\alpha + O_r(\varepsilon)$, collapsing the per-circuit growth base to $\alpha^{1/(r+1)} + \varepsilon \to 1^+$ as $r \to \infty$ and $\varepsilon \downarrow 0$.
+  \item \textbf{Linear-drift survival barrier (\texttt{linear\_\allowbreak logHeight\_\allowbreak growth\_\allowbreak survives\_\allowbreak all\_\allowbreak finite\_\allowbreak r}):} For any $H_0 \ge 0$, $c > 0$, $\beta \ge 1$, and $r \ge 1$, the linearly escaping sequence $H(j) := H_0 + c j$ satisfies both $H(j + r) \le \beta H(j) + r c$ for all $j \ge 0$ and $\sup_j H(j) = +\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[The $5x+1$ control and finite-horizon barrier]
+Theorem~\ref{thm:vojta}(3) isolates why no finite-$r$ $abc$ or Vojta inequality alone can prove boundedness of Collatz orbits: a divergent orbit with linear log-height drift $H(j) = H_0 + c j$ has subexponential circuit growth $H(j)^{1/j} \to 1$ and satisfies every multiplicative bound $H(j+r) \le \beta H(j) + C_r$ with $\beta \ge 1$. Moreover, the exact same $(r+2)$-term telescoping identity holds verbatim for the $5x+1$ map (replacing $3$ by $5$), which heuristically has positive drift and escaping orbits. Eliminating linear drift requires the sign- and drift-specific probabilistic/global arithmetic of $3/2 < 2$, not merely finite-horizon Diophantine height bounds.
+\end{remark}
+
+\section{Height-1 Gap-Chain Doubling and $p \ge 5$ Integrality Sensitivity}\label{sec:height1}
+
+We now turn to the integer-cycle regime of \emph{height-$1$ (inversion-free) Collatz cycles}. Let an inversion-free primitive positive integer Collatz cycle have period $r$, total clock $s$ ($3^r < 2^s$), maximum odd value $X$, and $E \ge 1$ compressed nonzero gap-force transitions. Compressing zero-force runs along the cycle yields $E$ positive integer gap states $m_0, \dots, m_{E-1}$ with run lengths $L_k \ge 0$, clock sums $Q_k \ge 1$, and nonzero integer forces $u_k \in \Z \setminus \{0\}$ satisfying
+\begin{equation}\label{eq:gap-cycle}
+  \sum_{k=0}^{E-1} (L_k + 1) = r, \qquad
+  \sum_{k=0}^{E-1} Q_k = s, \qquad
+  \sum_{k=0}^{E-1} 3^{L_k} m_k \le X, \qquad
+  2^{Q_k} m_{k+1} = 3^{L_k + 1} m_k + u_k
+\end{equation}
+(indices modulo $E$, encapsulated in the Lean structure \texttt{Compressed\allowbreak Gap\allowbreak Cycle E}). On a height-$1$ integer cycle, every interior transition has $u_k \in \{\pm 2\}$ and the two anchor transitions have $u_0 \in \{1, 3\}$ and $u_{r-1} \in \{0, -2\}$, so $|u_k| \in \{1, 2, 3\}$ throughout. Unconditionally, bounding $2^{Q_k} m_{k+1} / (3^{L_k + 1} m_k)$ and using AM--GM yields $r \log 3 < E \log(6X/r)$ (constant $1$ on the left). Under $abc$, an exact gcd cancellation doubles the leading constant from $1$ to $2 + 2\varepsilon$.
+
+\begin{theorem}[Height-1 gap-chain $abc$ doubling and second-order extension; Lean~4 verified]\label{thm:gap-chain}
+Formalized in \texttt{Langlands.\allowbreak AbcHeight1GapChain}:
+\begin{enumerate}
+  \item \textbf{Exact small-force transition gcd (\texttt{gcd\_\allowbreak eq\_\allowbreak natAbs\_\allowbreak of\_\allowbreak small\_\allowbreak force}):} Whenever $2^Q m_{\mathrm{out}} = 3^{L+1} m_{\mathrm{in}} + u$ with $Q \ge 1$ and $1 \le |u| \le 3$,
+  \[
+    \gcd\bigl(2^Q m_{\mathrm{out}},\, 3^{L+1} m_{\mathrm{in}}\bigr) = |u|.
+  \]
+  \item \textbf{Single compressed transition $abc$ bounds (\texttt{abc\_\allowbreak compressed\_\allowbreak transition\_\allowbreak general}, \texttt{abc\_\allowbreak compressed\_\allowbreak transition\_\allowbreak small\_\allowbreak force}):} Under \texttt{NaturalInequalityAt}$(\varepsilon, C)$ ($\varepsilon > 0$, $C > 0$), any transition $2^Q m_{\mathrm{out}} = 3^{L+1} m_{\mathrm{in}} + u$ ($m_{\mathrm{in}}, m_{\mathrm{out}} > 0$, $u \neq 0$) with $g := \gcd(2^Q m_{\mathrm{out}}, 3^{L+1} m_{\mathrm{in}})$ satisfies
+  \[
+    2^Q m_{\mathrm{out}} \le C\, |u|\, \Bigl(6\,\frac{|u|}{g}\, m_{\mathrm{in}}\, m_{\mathrm{out}}\Bigr)^{1+\varepsilon}.
+  \]
+  When $Q \ge 1$ and $1 \le |u| \le 3$,~(1) gives $|u|/g = 1$, simplifying to $2^Q m_{\mathrm{out}} \le C |u| (6 m_{\mathrm{in}} m_{\mathrm{out}})^{1+\varepsilon}$.
+  \item \textbf{Whole-cycle $abc$ gap-chain doubling (\texttt{abc\_\allowbreak gap\_\allowbreak chain\_\allowbreak small\_\allowbreak force\_\allowbreak bound}, \texttt{abc\_\allowbreak gap\_\allowbreak chain\_\allowbreak E\_\allowbreak lower}, \texttt{abc\_\allowbreak gap\_\allowbreak chain\_\allowbreak doubling\_\allowbreak of\_\allowbreak statement}):} Let $G$ be a \texttt{Compressed\allowbreak Gap\allowbreak Cycle E} satisfying~\eqref{eq:gap-cycle} with $|u_k| \le 3$ for all $k$. Under \texttt{NaturalInequalityAt}$(\varepsilon, C)$ ($\varepsilon > 0$, $C > 0$), setting $K_\varepsilon := C \cdot 6^{1+\varepsilon} \cdot 3^{2 + 2\varepsilon}$,
+  \[
+    2^s \cdot 3^{(1 + 2\varepsilon) r} \le K_\varepsilon^E \cdot \left(\frac{X}{E}\right)^{(1 + 2\varepsilon) E}.
+  \]
+  In particular, whenever $3^r < 2^s$,
+  \[
+    (2 + 2\varepsilon)\, r \log 3 < E \Bigl((1 + 2\varepsilon)\log(X / E) + \log K_\varepsilon\Bigr),
+  \]
+  strictly doubling the leading constant from $1$ to $2 + 2\varepsilon$ (and instantiated explicitly under \texttt{AbcInequality} at every $\varepsilon = 1/(n+1)$, $C = \mathrm{tower}(3, 12n + 90)$).
+  \item \textbf{General-force / second-order mixed-difference bound (\texttt{abc\_\allowbreak gap\_\allowbreak chain\_\allowbreak general\_\allowbreak bound}):} If $|u_k| \le U_{\max}$ ($U_{\max} \ge 1$) without assuming $|u_k| \le 3$, then
+  \[
+    2^s \cdot 3^{(1 + 2\varepsilon) r} \le \bigl(C\, U_{\max} (6 U_{\max})^{1+\varepsilon} 3^{1 + 2\varepsilon}\bigr)^E \cdot \left(\frac{X}{E}\right)^{(1 + 2\varepsilon) E}.
+  \]
+  This applies verbatim to positive second-order mixed differences $H_{j,m}$ along a height-$1$ cycle, where exact wrap-safe recurrences satisfy $|F_{j,m}| \le 8$ ($U_{\max} = 8$) and total mass $\sum H_{j,m} = z_m - X$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(1) Since $Q \ge 1$ and $L + 1 \ge 1$, the difference $u = 2^Q m_{\mathrm{out}} - 3^{L+1} m_{\mathrm{in}}$ is divisible by $g = \gcd(2^Q m_{\mathrm{out}}, 3^{L+1} m_{\mathrm{in}})$, so $g \mid |u|$. Conversely, if $|u| = 1$ then $g = 1$; if $|u| = 2$ then $2 \mid 2^Q m_{\mathrm{out}}$ forces $2 \mid 3^{L+1} m_{\mathrm{in}}$ so $2 \mid g$; if $|u| = 3$ then $3 \mid 3^{L+1} m_{\mathrm{in}}$ forces $3 \mid 2^Q m_{\mathrm{out}}$ so $3 \mid g$.
+(2) Divide by $g$ and apply~\eqref{eq:abc-at} to the coprime positive triple formed by $\{2^Q m_{\mathrm{out}}/g,\, 3^{L+1} m_{\mathrm{in}}/g,\, |u|/g\}$ (separating the signs $u > 0$ and $u < 0$); since $2^Q m_{\mathrm{out}} \le |u| + 3^{L+1} m_{\mathrm{in}}$ when $u > 0$ and $2^Q m_{\mathrm{out}} < 3^{L+1} m_{\mathrm{in}}$ when $u < 0$, both cases bound $2^Q m_{\mathrm{out}}/g$ by $C\,(6 (|u|/g) m_{\mathrm{in}} m_{\mathrm{out}})^{1+\varepsilon}$, and multiplying by $g \le |u|$ gives~(2).
+(3)--(4) Multiply~(2) over $k \in \mathrm{Fin}\, E$. The product $\prod_k m_{k+1} = \prod_k m_k$ cancels one power of $\prod_k m_k$, leaving $2^s \le (\text{const})^E \prod_k m_k^{1+2\varepsilon}$. Multiplying both sides by $\prod_k (3^{L_k})^{1+2\varepsilon} = 3^{(1+2\varepsilon)(r - E)}$ converts the right-hand side into $\prod_k (3^{L_k} m_k)^{1+2\varepsilon} \le (X/E)^{(1+2\varepsilon)E}$ by AM--GM on $\sum_k 3^{L_k} m_k \le X$. Taking logarithms and using $2^s > 3^r$ gives the doubled bound.
+\end{proof}
+
+\begin{remark}[Genuine $p \ge 5$ integrality sensitivity and remaining bulk height-1 barriers]
+Theorem~\ref{thm:gap-chain} genuinely distinguishes integer cycles from rational laps (confirmed across $1{,}496{,}714$ exact rational/integer assertions in our companion workbench archive, including $3x-1$ and $5x+1$ controls). On a rational lap of reduced odd denominator $\chi > 1$ (coprime to $6$), clearing denominators multiplies every force $u_k$ by $\chi$ while keeping the transition gcd equal to $|u_k|$ (not $\chi |u_k|$), forcing an extra factor $\rad(\chi)^{1+\varepsilon}$ per transition at cleared integer scale $X_N = \chi X$ (and $\chi^{1+2\varepsilon}\rad(\chi)^{1+\varepsilon}$ in the original rational $X$ units).
+
+At the same time, Theorem~\ref{thm:gap-chain} does \emph{not} close the remaining $0.23338$-bit bulk height-$1$ entropy gap ($G(1/2) \approx 0.827744$ versus $3\alpha/8 \approx 0.594361$): for bulk density $E \asymp r$, the lower bound $(2+2\varepsilon)r\log 3 / \log(X/E)$ gives only $E \gg r/\log(X/r)$, which is consistent with $X$ growing polynomially or subexponentially in $r$. Moreover, companion finite-horizon controls establish four concrete obstructions to closing the bulk gap by purely local or fixed-multiplier methods: (a)~exact linear minimization certifies valid positive-width rational laps across \emph{all} $5{,}832$ masks at $(17,27)$, all $5{,}509{,}980{,}288$ masks at $(41,65)$, and all $2^{52}\cdot 3^{126}$ masks at $(306,485)$ (entropy $0.82257 > \alpha/2$); (b)~for any fixed nonzero $M \in \Z[t]/(t^r - 2)$, the independent-block variance floor $\mathbb{E}\|MP\|_t^2 \ge \bigl((c-1)/9 + (r-2c)/4\bigr)\|M(t-1)\|_t^2$ rules out a single fixed integral multiplier compressing bulk masks; (c)~the curvature exponent sits at $a_{\mathrm{bulk}} = 0.52225 > 1/2$, past the $a < 1/2$ wall; and (d)~third differences $D_3$ retain $O(r)$ oscillating carry noise. Closing the bulk height-$1$ gap therefore requires genuinely new integer-specific affine-coupled energy or target-specific anti-concentration modulo $D = 2^s - 3^r$.
+\end{remark}
+
+\section{Lean 4 Verification Map}\label{sec:lean}
+
+All theorems in Sections~\ref{sec:circuits}--\ref{sec:height1} are formalized in Lean~4 (\texttt{v4.\allowbreak 36.\allowbreak 0}, Mathlib \texttt{v4.\allowbreak 36.\allowbreak 0}) with zero \texttt{sorry}, zero \texttt{native\_\allowbreak decide}, and zero custom axioms, audited in \texttt{lean/AuditConditionalAbc.\allowbreak lean} (strictly separate from the unconditional \texttt{AuditCollatzSuites.\allowbreak lean}).
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{0.23\textwidth}p{0.23\textwidth}p{0.48\textwidth}@{}}
+\toprule
+Manuscript Result & Lean 4 Module & Key Audited Declarations \\
+\midrule
+Theorem~\ref{thm:abc-circuits}(1)--(6) & \texttt{Abc\allowbreak Circuit\allowbreak Bounds} & \raggedright\arraybackslash \texttt{abc\_\allowbreak twoRun\_\allowbreak cofactor\_\allowbreak bound}, \texttt{abc\_\allowbreak twoRun\_\allowbreak slope\_\allowbreak collapse}, \texttt{abc\_\allowbreak twoCircuit\_\allowbreak height\_\allowbreak contraction}, \texttt{abc\_\allowbreak base\_\allowbreak lt\_\allowbreak 13\_\allowbreak 10}, \texttt{abc\_\allowbreak syracuse\_\allowbreak clock\_\allowbreak excess}, \texttt{abc\_\allowbreak open\_\allowbreak circuit\_\allowbreak effective\_\allowbreak K\_\allowbreak bound}, \texttt{abc\_\allowbreak positive\_\allowbreak window\_\allowbreak emptiness}, \texttt{abc\_\allowbreak syracuse\_\allowbreak clock\_\allowbreak excess\_\allowbreak of\_\allowbreak statement} \\[3pt]
+Theorem~\ref{thm:abc-circuits}(7) & \texttt{Abc\allowbreak Circuit\allowbreak Bounds} & \raggedright\arraybackslash \texttt{abc\_\allowbreak cycle\_\allowbreak gap\_\allowbreak bound} \\[3pt]
+Theorem~\ref{thm:sqrt-alpha-sharp} & \texttt{Abc\allowbreak Circuit\allowbreak Bounds} & \raggedright\arraybackslash \texttt{abc\_\allowbreak sqrt\_\allowbreak alpha\_\allowbreak sharp\_\allowbreak control} \\[3pt]
+Theorem~\ref{thm:radical-conic}(1)--(4) & \texttt{Abc\allowbreak Circuit\allowbreak Bounds} & \raggedright\arraybackslash \texttt{RadicalBounds.\allowbreak abc\_\allowbreak twoRun\_\allowbreak radical\_\allowbreak bound}, \texttt{abc\_\allowbreak record\_\allowbreak step\_\allowbreak radical\_\allowbreak floor}, \texttt{abc\_\allowbreak bounded\_\allowbreak radical\_\allowbreak cycle\_\allowbreak bound}, \texttt{abc\_\allowbreak no\_\allowbreak bounded\_\allowbreak radical\_\allowbreak escape} \\[3pt]
+Theorem~\ref{thm:radical-conic}(5) & \texttt{Abc\allowbreak Circuit\allowbreak Bounds} & \raggedright\arraybackslash \texttt{conic\_\allowbreak threeCircuit\_\allowbreak identities}, \texttt{conic\_\allowbreak threeCircuit\_\allowbreak height\_\allowbreak bound} \\[3pt]
+Theorem~\ref{thm:cube-primes}(1)--(4) & \texttt{Abc\allowbreak Cycle\allowbreak Cube\allowbreak And\allowbreak Vojta} & \raggedright\arraybackslash \texttt{rad\_\allowbreak cube\_\allowbreak mul\_\allowbreak cubePart\_\allowbreak sq\_\allowbreak dvd}, \texttt{cycle\_\allowbreak prime\_\allowbreak count\_\allowbreak le\_\allowbreak budget}, \texttt{abc\_\allowbreak cycle\_\allowbreak cube\_\allowbreak debt\_\allowbreak le}, \texttt{abc\_\allowbreak cycle\_\allowbreak visible\_\allowbreak bill\_\allowbreak ge}, \texttt{abc\_\allowbreak cycle\_\allowbreak visible\_\allowbreak primes\_\allowbreak ge}, \texttt{abc\_\allowbreak cycle\_\allowbreak visible\_\allowbreak primes\_\allowbreak of\_\allowbreak statement} \\[3pt]
+Theorem~\ref{thm:vojta}(1)--(3) & \texttt{Abc\allowbreak Cycle\allowbreak Cube\allowbreak And\allowbreak Vojta} & \raggedright\arraybackslash \texttt{multiCircuit\_\allowbreak telescoping\_\allowbreak identity}, \texttt{vojta\_\allowbreak multiCircuit\_\allowbreak height\_\allowbreak collapse}, \texttt{linear\_\allowbreak logHeight\_\allowbreak growth\_\allowbreak survives\_\allowbreak all\_\allowbreak finite\_\allowbreak r} \\[3pt]
+Theorem~\ref{thm:gap-chain}(1)--(4) & \texttt{Abc\allowbreak Height1\allowbreak Gap\allowbreak Chain} & \raggedright\arraybackslash \texttt{gcd\_\allowbreak eq\_\allowbreak natAbs\_\allowbreak of\_\allowbreak small\_\allowbreak force}, \texttt{abc\_\allowbreak compressed\_\allowbreak transition\_\allowbreak general}, \texttt{abc\_\allowbreak compressed\_\allowbreak transition\_\allowbreak small\_\allowbreak force}, \texttt{abc\_\allowbreak gap\_\allowbreak chain\_\allowbreak general\_\allowbreak bound}, \texttt{abc\_\allowbreak gap\_\allowbreak chain\_\allowbreak small\_\allowbreak force\_\allowbreak bound}, \texttt{abc\_\allowbreak gap\_\allowbreak chain\_\allowbreak E\_\allowbreak lower}, \texttt{abc\_\allowbreak gap\_\allowbreak chain\_\allowbreak doubling\_\allowbreak of\_\allowbreak statement} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{Leen2026Paper05} D.~Leen, \emph{Independent Cubic Rank Gains and Exponential $3$-Selmer Growth at Consecutive Collatz Records}, Preprint, \url{https://github.com/dleen/math/blob/main/preprints/05-cubic-rank-gains-collatz/paper.pdf} (2026).
+\bibitem{Leen2026Paper12} D.~Leen, \emph{Open-Path First-Crossing Descent and Infinite Schedule Sieving for the Collatz Map}, Preprint, \url{https://github.com/dleen/math/blob/main/preprints/12-effective-collatz-run-bounds/paper.pdf} (2026).
+\bibitem{Leen2026Paper15} D.~Leen, \emph{Cubic Brauer Classes and Weight-One Cusp Forms on Terminating Collatz Trajectories}, Preprint, \url{https://github.com/dleen/math/blob/main/preprints/15-cubic-brauer-weight-one-collatz/paper.pdf} (2026).
+\bibitem{Leen2026Paper20} D.~Leen, \emph{Odd Amplitude, Exact Strip Entropy, and Sparse Defects in Positive Collatz Cycles}, Preprint, \url{https://github.com/dleen/math/blob/main/preprints/20-flat-collatz-cycles-amplitude/paper.pdf} (2026).
+\bibitem{SimonsDeWeger2005} J.~Simons and B.~de~Weger, \emph{Theoretical and computational bounds for $m$-cycles of the $3n+1$-problem}, Acta Arith.\ \textbf{117} (2005), 51--70.
+\end{thebibliography}
+
+\end{document}

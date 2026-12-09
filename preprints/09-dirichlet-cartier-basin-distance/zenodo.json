@@ -3,13 +3,13 @@
     "title": "Range, Basin Distance, and Periodic Obstructions for the Collatz Transfer Operator on Weighted Dirichlet Spaces",
     "upload_type": "publication",
     "publication_type": "preprint",
-    "publication_date": "2026-12-07",
+    "publication_date": "2026-12-08",
     "creators": [
       {
         "name": "Leen, David"
       }
     ],
-    "description": "We develop Hilbert-space operator theory of the shortcut Collatz transfer operator on weighted Dirichlet spaces: exact polynomial range, non-closedness, the supercritical basin-distance identity, and periodic obstructions. New written proofs identify the normalized projection probability pi_eta, show that its visit-cylinder masses converge to m_v/h and residue pushforwards converge weakly to nu/h using Paper 19, and extend M_eta(B)-h/(eta-1) holomorphically to Re eta > 1-gamma using P01 for every 0 < gamma < 5/143. This yields the second-order squared-distance expansion epsilon/h-kappa_B epsilon^2/h^2+O(epsilon^3). At every fixed computable real eta > 1, the distance is computable exactly when the basin is decidable. The new extensions are written deductions, not new Lean verification claims; Paper 21 connects them to density and local-law onsets.",
+    "description": "We develop Hilbert-space operator theory of the shortcut Collatz transfer operator on weighted Dirichlet spaces: exact polynomial range, non-closedness, the supercritical basin-distance identity, finite-support variational duality with exact predecessor-subtree mass-flow optimizer (Lean 4 verified in CartierFiniteFlowDuality, proving non-interchange of S -> infinity and eta -> 1+ and coverage necessity (eta-1)M_S(eta) >= 1/B), and periodic obstructions. New written proofs identify the normalized projection probability pi_eta, show that its visit-cylinder masses converge to m_v/h and residue pushforwards converge weakly to nu/h using Paper 19, and extend M_eta(B)-h/(eta-1) holomorphically to Re eta > 1-gamma using P01 for every 0 < gamma < 5/143. This yields the second-order squared-distance expansion epsilon/h-kappa_B epsilon^2/h^2+O(epsilon^3). At every fixed computable real eta > 1, the distance is computable exactly when the basin is decidable. The new extensions are written deductions, not new Lean verification claims; Paper 21 connects them to density and local-law onsets.",
     "access_right": "open",
     "license": "cc-by-4.0",
     "keywords": [

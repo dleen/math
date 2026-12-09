@@ -2,11 +2,15 @@
 
 David Leen
 
-December 7, 2026 · Preprint · License: CC BY 4.0
+December 8, 2026 · Preprint · License: CC BY 4.0
 
 ## Summary
 
 Develops the Lean-4-verified Hilbert-space operator theory of the shortcut Collatz transfer operator $Q_\eta$ on weighted Dirichlet spaces $\mathcal{D}_\eta$ ($w_\eta(m) = m(1+\log m)^\eta$) and the iterated-log space $\mathcal{D}_*$: exact polynomial-range characterization ($\eta \ge -1$ and $\mathcal{D}_*$), monomial omission, Collatz return equivalence, unconditional non-closedness of range across all $\eta \in \mathbb{R}$, conditional critical trichotomy on $[-1, 1]$, exact supercritical basin distance $\operatorname{dist}_{\mathcal{D}_\eta}(e_1, \overline{\operatorname{ran}(I - Q_\eta)})^2 = (\sum_{n \in B} w_\eta(n)^{-1})^{-1}$ for $\eta > 1$ with Abelian density limit $1/\delta$ and trial-vector criterion, four finite-level periodic obstructions (the $3/4$ stationarity defect, strict finite-level worst-lift endpoint rigidity $\lambda_{\max}(k, 1) < 1$ at $p = 1$, the $\Lambda(2)=1$ second-order obstruction, and the nonuniform periodic variational defect with minimizer $\phi_a = q d_a/\delta$), circle-weight positivity, and rational-IFS exclusions.
+
+## Finite-Support Variational Duality and Predecessor-Subtree Flow (Lean 4 verified)
+
+For every finite support $S \subset \mathbb{N}_+$ containing $\{1, 2\}$, `Langlands.CartierFiniteFlowDuality` (7 audited theorems in `lean/AuditCollatzSuites.lean`) proves the exact finite-support infimum $\inf_{\operatorname{supp}(u) \subseteq S} \|e_1 - (I - Q_\eta)u\|_{\mathcal{D}_\eta}^2 = M_S(\eta)^{-1}$, uniquely realized on $B_S \setminus \{1\}$ by the predecessor-subtree mass-flow vector $\phi_S^*$. Consequently, the limits $S \uparrow \mathbb{N}_+$ and $\eta \downarrow 1$ do not commute, and any $S$-supported trial achieving normalized energy $\le B$ must capture staying mass $(\eta - 1)M_S(\eta) \ge B^{-1}$. Companion numerical diagnostics illustrate why nine non-periodic analytic/Krylov trial families (435 columns at $N = 30{,}000$, $\eta = 1.05$) remain $30.14\%$ above the exact finite optimum and exhibit $314.514\times$ subtree-mass dispersion at identical $(v_2, \bmod 27, \tau, \text{octave})$.
 
 ## Boundary law, regular part, and computability
 
@@ -24,7 +28,7 @@ Bibliographic checks use James C. Hateley's [version 6, Lemma 3.2](https://www.p
 
 ## Lean 4 Verification
 
-Formalized in [`lean/Langlands/DirichletCartierRange.lean`](../../lean/Langlands/DirichletCartierRange.lean), [`lean/Langlands/DirichletCartierSharp.lean`](../../lean/Langlands/DirichletCartierSharp.lean), [`lean/Langlands/CartierBasinDistance.lean`](../../lean/Langlands/CartierBasinDistance.lean), [`lean/Langlands/CartierObstructions.lean`](../../lean/Langlands/CartierObstructions.lean), [`lean/Langlands/CartierFluxCost.lean`](../../lean/Langlands/CartierFluxCost.lean), and [`lean/Langlands/ComponentDensity85.lean`](../../lean/Langlands/ComponentDensity85.lean) (Lean `v4.33.1`, zero `sorry`, zero custom axioms; audited in [`lean/AuditCollatzSuites.lean`](../../lean/AuditCollatzSuites.lean)).
+Formalized in [`lean/Langlands/DirichletCartierRange.lean`](../../lean/Langlands/DirichletCartierRange.lean), [`lean/Langlands/DirichletCartierSharp.lean`](../../lean/Langlands/DirichletCartierSharp.lean), [`lean/Langlands/CartierBasinDistance.lean`](../../lean/Langlands/CartierBasinDistance.lean), [`lean/Langlands/CartierObstructions.lean`](../../lean/Langlands/CartierObstructions.lean), [`lean/Langlands/CartierFluxCost.lean`](../../lean/Langlands/CartierFluxCost.lean), [`lean/Langlands/CartierFiniteFlowDuality.lean`](../../lean/Langlands/CartierFiniteFlowDuality.lean), and [`lean/Langlands/ComponentDensity85.lean`](../../lean/Langlands/ComponentDensity85.lean) (Lean `v4.36.0`, zero `sorry`, zero custom axioms; audited in [`lean/AuditCollatzSuites.lean`](../../lean/AuditCollatzSuites.lean)).
 
 ## Build
 

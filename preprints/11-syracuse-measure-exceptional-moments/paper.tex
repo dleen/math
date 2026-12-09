@@ -42,7 +42,12 @@ $\sqrt m\ll\E_U[H_m^2]\ll m$. For the unrestricted law, Lyapunov
 Weaver established the fair moment-pressure exponents and proved
 $\E_U[f_m^2]\asymp m$.
 We also determine the sharp child density floor for every geometric
-law and give lower-tail and slow-periodic renewal exclusions.
+law, give lower-tail and slow-periodic renewal exclusions—extended by a
+kernel-checked $5$-gap mod-$729$ certificate (zero \texttt{native\_decide})
+to all eventually periodic $3$-adic codings of period mean at most $11/10$,
+a fivefold expansion of the margin past $1$ over mod-$81$ ($51/50$)—and
+identify the $3/2$-plateau obstruction in the two-geometric \texttt{row\_budget}
+approach to tightening $\E_U[H_m^2] \ll m$.
 \end{abstract}
 
 \maketitle
@@ -477,7 +482,7 @@ This supersedes the $O(m^{3/2})$ bound in the Lean suite.
 The clock restriction defining $H_m$ is imposed before summing
 over words in each cylinder. For this subprobability density the
 bracket in Theorem~\ref{thm:second-moment} remains
-$\sqrt m\ll\E_U[H_m^2]\ll m$.
+$\sqrt m\ll\E_U[H_m^2]\ll m$. Moreover, numerical evaluation of the two-geometric \texttt{row\_budget} mechanism used in \texttt{SecondMoment.lean} shows that its mixed-coefficient ratio plateaus monotonically toward $3/2$ along the ray $t = 1.6m$ ($1.028$ at $m=10$, $1.382$ at $m=30$, $1.498$ at $m=100$); thus sharpening \texttt{row\_budget} alone cannot supply the $m^{-1/2}$ factor needed to bridge $O(m)$ down to $O(\sqrt{m})$ (a diagnostic obstruction; exhaustive depth-$13$ computations also confirm sign invariance between $3x+1$ and $3x-1$, with $\E_U[f_{13}^2] = 4.84834$ and $\E_U[H_{13}^2] = 0.39336$).
 
 \begin{proof}[Six-line conditional-Jensen proof of {$\E_U[H_m^2] \gg \sqrt{m}$}]
 Set $k := \lfloor \sqrt{m} \rfloor$, and let $P_k$ be conditional expectation under unit Haar onto depth-$k$ cylinders $C \subset U$. Because membership in a depth-$k$ cylinder depends only on the first $k$ gaps (which always have total clock at least $k$), the remaining $m - k$ independent fair geometric gaps $S_{m-k}$ (mean $2(m-k)$, variance $2(m-k)$) ensure total clock $\ge 2m$ whenever $S_{m-k} \ge 2(m-k) + k$. Pointwise on every depth-$k$ cylinder, $P_k H_m \ge \Pr(S_{m-k} \ge 2(m-k) + k) \, f_k$. Since $k / \sqrt{2(m-k)} \to 1/\sqrt{2}$, the central limit theorem gives $\Pr(S_{m-k} \ge 2(m-k) + k) \ge c_0 > 0$ for all large $m$. Conditional Jensen and~\cite[Theorem~D(b)]{Leen2026P12} then yield
@@ -494,7 +499,7 @@ Set $k := \lfloor \sqrt{m} \rfloor$, and let $P_k$ be conditional expectation un
   \]
   with exact equality attained at depth $m = 1$ for $x \equiv 5, 7 \pmod 9$. At $r = 1/2$ this is the Lean-verified floor $2/7$; at $r = 3/4$ it recovers $324/481 = 2268/3367$ of~\cite{Leen2026P12}.
   \item \textbf{Fair stopping-time negative moment and lower-tail mechanics (Lean 4 verified):} Under the local complement Haar floor \texttt{ComplementHaarFloor} — which holds unconditionally at $r = 1/2$ as a two-line consequence of the finite local relative entropy $K$ of~\cite{Leen2026P12} via binary data processing $a \ge e^{-2(K + \log 2)}$ — the stopping time to a half-density drop admits an explicit negative moment. Moreover, \texttt{LowerTail} and \texttt{ClockIndependence} prove exact short-path lower-tail collapse $H_m = f_m$ below $\frac{4}{3}(3/4)^m$, the equal-clock two-gap shell-breaker (two opposite-mod-$3$ unit ancestors at every clock $T \ge 14$), mod-$9$ trough repulsion, and the depth-invariant failure $\rho(M_{d,\eta}) > 1$ of $1$-step classwise AM--GM for all $d \ge 2$.
-  \item \textbf{Renewal equivalence and mod-$81$ slow-periodic exclusion (Lean 4 verified):} Uniform expansion of the worst-lift operator $F_{k, \beta}$ of~\cite{Leen2026Paper10} at $\beta = \log_2(1 + 3^{p-1})$ is equivalent to $L(p) > \Lambda(p)^{-\log_2 3}$; the sharp retained rate $L_H = 1$ is equivalent to fixed-root recovery $\forall x \in U,\; \limsup D_m(x)^{1/m} \ge 1$ (which implies $\Lambda(p)^{-1} < L(p)$ for all $0 < p < 1$); the largest upper local dimension is attained as a limit; and a kernel-checked mod-$81$ certificate ($333499058914194$ at every unit residue, giving $\sum_{d=4}^{24} \#\mathrm{blocks}(x, d)(3/4)^d > 7/6$) proves that \emph{no} slow-periodic unit (mean gap $\le 51/50$) can be a record root for $L_H < 1$.
+  \item \textbf{Renewal equivalence and mod-$81$ slow-periodic exclusion (Lean 4 verified):} Uniform expansion of the worst-lift operator $F_{k, \beta}$ of~\cite{Leen2026Paper10} at $\beta = \log_2(1 + 3^{p-1})$ is equivalent to $L(p) > \Lambda(p)^{-\log_2 3}$; the sharp retained rate $L_H = 1$ is equivalent to fixed-root recovery $\forall x \in U,\; \limsup D_m(x)^{1/m} \ge 1$ (which implies $\Lambda(p)^{-1} < L(p)$ for all $0 < p < 1$); the largest upper local dimension is attained as a limit; and a kernel-checked mod-$81$ certificate ($333499058914194$ at every unit residue, giving $\sum_{d=4}^{24} \#\mathrm{blocks}(x, d)(3/4)^d > 7/6$) proves that \emph{no} slow-periodic unit (mean gap $\le 51/50$) can be a record root for $L_H < 1$. Theorem~\ref{thm:extended-root-exclusion} below upgrades this via a kernel-checked $5$-gap mod-$729$ certificate ($R_5 = 69/50$) to every eventually periodic unit of period mean $\le 11/10 = 1.10$.
 \end{enumerate}
 \end{theorem}
 
@@ -509,6 +514,26 @@ At depth $m = 1$, $y = 2^{-e_1}(1 + 3 \cdot 2^{-e_2}) \bmod 9$ with $e_1, e_2$ i
   \dfrac{3(1+r^5)}{(1+r)(1+r^2+r^4)}\end{array} .
 \]
 Since $1 + r^5 - r^3 - r^4 = (1-r)(1+r+r^2-r^4) > 0$ and $r > r^3$ for $0 < r < 1$, the minimum is $b(r) = 3 r^3 / (1 + r^2 + r^4)$. By induction on $m \ge 1$, the stationarity recurrence~\eqref{eq:stationarity} expresses $M_r(m+1, x)$ as a convex-positive linear combination of previous-depth and doubled-argument masses, preserving the floor $b(r)$ at every positive depth $m \ge 1$.
+\end{proof}
+
+\begin{theorem}[Extended $5$-gap mod-$729$ periodic-root exclusion; Lean~4 verified]\label{thm:extended-root-exclusion}
+Set $R_5 := 69/50 = 1.38$. For each $x \in U = \Z_3^\times$ and integer $d \in [6, 24]$, let $\mathrm{blocks}_5(x, d)$ denote the set of $5$-gap admissible prefix blocks of excess $d$ compatible with $x \bmod 3^6$ (formalized in \texttt{Langlands.\allowbreak Syracuse\allowbreak Extended\allowbreak Root\allowbreak Exclusion} and \texttt{Syracuse\allowbreak Extended\allowbreak Root\allowbreak CertData}, zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms). Then:
+\begin{enumerate}
+  \item \textbf{Uniform $5$-gap mod-$729$ surplus certificate:} For every unit residue $b \in (\Z/729\Z)^\times$ and every $x \in U$,
+  \[
+    \sum_{d=6}^{24} \#\mathrm{blocks}_5(x, d)\, R_5^{-d} > 1
+  \]
+  (certified in the Lean kernel by $1$-step dynamic programming over base-$3$ radix trees checking the exact integer bound $69^{24} < \mathrm{fiveGapRow}_{69}(b)$ across all $486$ unit classes mod~$729$, with minimum weight $\approx 1.7249$ at $R = 4/3$ and critical threshold $R_{\mathrm{crit}} \approx 1.38126 > 69/50$).
+  \item \textbf{Exponential surplus up to period mean $11/10$:} Let $x \in U$ have an eventually periodic admissible $3$-adic coding whose period block $v$ satisfies $10\,\mathrm{wordClock}(v) \le 11\,|v|$ (mean gap $\le 11/10 = 1.10$, a fivefold expansion of the margin past $1$ over the mod-$81$ cutoff $51/50 = 1.02$). Then there exists $c > 1$ (realizing the surplus base $\frac{3}{4}(69/50)^{9/10} \approx 1.00216 > 1$) such that for all sufficiently large $m$,
+  \[
+    \max\bigl(D_{m,2m}(x),\, D_{m,2m+1}(x)\bigr)^{1/m} \ge c > 1.
+  \]
+  \item \textbf{Record-root exclusion:} No $11/10$-slow-periodic unit $x \in U$ satisfies the upper envelope $\mathrm{fairLongDensity}_j(x) \le \frac{14}{5} L_H^j$ for every $j > 0$; in particular, no eventually periodic unit with period mean $\le 11/10$ can be a record minimum root for $L_H < 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At depth $k = 5$, lifting a $5$-gap block shifts the residue modulo $3^6 = 729$, so the exact block-count weighted sum $\sum_{d=6}^{24} \#\mathrm{blocks}_5(x, d)\, 50^d\, 69^{24-d}$ depends only on $x \bmod 729$ and is verified to strictly exceed $69^{24}$ for every unit class modulo $729$ via the base-$3$ radix tree dynamic program (\texttt{mod729\_five\_gap\_certificate}, \texttt{blocks5\_weight\_lower}). For any eventually periodic coding of mean gap $\le 11/10$, splicing $5$-gap surplus blocks along the periodic tail yields $T$ excess steps with $9m \le 10T + K$ and count growth at least $R_5^T / ((m+1)(2m+1))$ at clock $2m$ or $2m+1$ (\texttt{extended\_slowPeriodic\_count}). Since $(3/4)^{10} (69/50)^9 > 1$, the resulting normalized density grows exponentially at rate $c > 1$ (\texttt{extended\_dense\_rational\_surplus\_exclusion}), contradicting the record-root upper envelope $L_H \le 1$ (\texttt{extended\_slowPeriodic\_not\_record}).
 \end{proof}
 
 \section{Haar density and transfer at the endpoint}\label{sec:endpoint}

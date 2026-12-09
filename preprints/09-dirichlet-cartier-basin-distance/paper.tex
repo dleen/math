@@ -30,10 +30,10 @@
 \begin{document}
 
 \begin{abstract}
-We develop the Hilbert-space operator theory of the shortcut Collatz transfer operator $Q_\eta$ on the weighted Dirichlet space $\cD_\eta = \{\sum_{m \ge 1} a_m z^m : \sum_{m \ge 1} w_\eta(m)|a_m|^2 < \infty\}$ with weights $w_\eta(m) = m(1 + \log m)^\eta$ ($\eta \in \R$), together with the iterated-logarithmic weight $w_*(m) = m / ((1+\log m)(1+\log(1+\log m)))$. The original operator and obstruction results have accompanying formalizations in Lean~4 (\texttt{CartierFluxCost}, \texttt{DirichletCartierRange}, \texttt{DirichletCartierSharp}, \texttt{CartierBasinDistance}, \texttt{CartierObstructions}; zero \texttt{sorry}, zero custom axioms).
+We develop the Hilbert-space operator theory of the shortcut Collatz transfer operator $Q_\eta$ on the weighted Dirichlet space $\cD_\eta = \{\sum_{m \ge 1} a_m z^m : \sum_{m \ge 1} w_\eta(m)|a_m|^2 < \infty\}$ with weights $w_\eta(m) = m(1 + \log m)^\eta$ ($\eta \in \R$), together with the iterated-logarithmic weight $w_*(m) = m / ((1+\log m)(1+\log(1+\log m)))$. The original operator and obstruction results have accompanying formalizations in Lean~4 (\texttt{CartierFluxCost}, \texttt{DirichletCartierRange}, \texttt{DirichletCartierSharp}, \texttt{CartierBasinDistance}, \texttt{CartierFiniteFlowDuality}, \texttt{CartierObstructions}; zero \texttt{sorry}, zero custom axioms).
 (1)~\emph{Exact polynomial range and Collatz equivalence:} unconditionally for all $\eta \ge -1$ (and for $w_*$), a polynomial $p(z) = \sum_{m \ge 1} p_m z^m$ lies in $\ran(I - Q_\eta)$ if and only if $\sum_{m \in C} p_m = 0$ on every grand-orbit component $C$; in particular, no monomial $z^n$ lies in $\ran(I - Q_\eta)$, and $n$ reaches $1$ under the Collatz map if and only if $z^n - z \in \ran(I - Q_\eta)$.
 (2)~\emph{Unconditional non-closedness and critical trichotomy:} $\ran(I - Q_\eta)$ is \emph{never} closed for any $\eta \in \R$ (nor for $w_*$), proved via arbitrarily long balanced unit paths orthogonal to $\ker(I - Q_\eta)$; conditional on positive lower predecessor density for $3$-free targets, $\ran(I - Q_\eta)$ is dense for every $\eta \le 1$, producing a critical trichotomy on $[-1, 1]$.
-(3)~\emph{Exact supercritical basin distance and trial-vector criterion:} for every $\eta > 1$, $\ran(I - Q_\eta)$ is unconditionally \emph{not} dense, and the exact Hilbert-space distance from $z$ to $\overline{\ran(I - Q_\eta)}$ is $\dist_{\cD_\eta}(z, \overline{\ran(I - Q_\eta)})^2 = \bigl(\sum_{n \in B} w_\eta(n)^{-1}\bigr)^{-1}$, where $B$ is the basin of $1$; if $B$ has natural density $\delta > 0$, then $\dist_{\cD_\eta}(z, \overline{\ran(I - Q_\eta)})^2 / (\eta - 1) \to 1/\delta$ as $\eta \downarrow 1$, yielding a quantitative trial-vector criterion for the Collatz conjecture.
+(3)~\emph{Exact supercritical basin distance and trial-vector criterion:} for every $\eta > 1$, $\ran(I - Q_\eta)$ is unconditionally \emph{not} dense, and the exact Hilbert-space distance from $z$ to $\overline{\ran(I - Q_\eta)}$ is $\dist_{\cD_\eta}(z, \overline{\ran(I - Q_\eta)})^2 = \bigl(\sum_{n \in B} w_\eta(n)^{-1}\bigr)^{-1}$, where $B$ is the basin of $1$; if $B$ has natural density $\delta > 0$, then $\dist_{\cD_\eta}(z, \overline{\ran(I - Q_\eta)})^2 / (\eta - 1) \to 1/\delta$ as $\eta \downarrow 1$, yielding a quantitative trial-vector criterion for the Collatz conjecture. For every finite support $S \subset \N_+$ containing $\{1, 2\}$, the finite-support infimum equals $M_S(\eta)^{-1}$ (where $M_S(\eta)$ sums $w_\eta(m)^{-1}$ over orbits staying in $S$ until hitting $1$), uniquely realized on $B_S \setminus \{1\}$ by the predecessor-subtree mass-flow vector $\phi_S^*$; consequently, the limits $S \uparrow \N_+$ and $\eta \downarrow 1$ do not commute, and any $S$-supported trial achieving normalized energy $\le B$ must capture staying mass $(\eta - 1)M_S(\eta) \ge B^{-1}$.
 (4)~\emph{Boundary law, continuation, and computability:} using Paper~19, the normalized reciprocal basin masses converge on visit cylinders to $m_v/h$, and their terminal-residue pushforwards converge weakly to $\nu/h$. P01's quantitative density rate makes $M_\eta(B)-h/(\eta-1)$ holomorphic on $\Re\eta>1-\gamma$ for every $0<\gamma<5/143$, giving the second-order squared-distance expansion. At each fixed computable real $\eta>1$, the distance is computable exactly when the basin is decidable. These extensions are written proofs, not new Lean verification claims.
 (5)~\emph{Four finite-level obstructions and circle-weight rigidity:} we establish the $3/4$ finite-depth stationarity defect (forcing zero fixed points at every finite $3$-adic depth), \emph{strict endpoint rigidity at $p = 1$} for the finite-level mod-$3^k$ worst-lift transfer hierarchy ($\lambda_{\max}(k, 1) < 1$ at every fixed level $k \ge 2$, paired with the mean ceiling $\lambda \le 2^{-p} + \frac{1}{3}(3/2)^p$ and solver-independent uniform-expansion equivalence), the $\Lambda(2) = 1$ second-order mean obstruction, the periodic variational defect $\mathbb{E}_q(\phi - 1)^2 + 1/\delta - 1$ (generalized to nonuniform residue densities $d_a$ with unique minimizer $\phi_a = q d_a / \delta$), strict positivity of continuous circle weights $W \ge 0$ supporting boundedness of $Q$, and countable-union rational-IFS exclusions.
 \end{abstract}
@@ -124,6 +124,73 @@ Let $\eta > 1$, and let $B = C(1)$ be the positive basin of $1$.
 \begin{proof}
 (1) Every component $C \neq B$ gives a vector $\mathbf{1}_C / \sqrt{w_\eta} \in \ran(I - Q_\eta)^\perp$ orthogonal to $e_1$, while $\langle e_1, b_\eta \rangle = 1$ and $\|b_\eta\|^2 = M_\eta(B)$. Hence the projection of $e_1$ onto $\ran(I - Q_\eta)^\perp$ is $b_\eta / M_\eta(B)$, whose squared norm is $M_\eta(B)^{-1}$. (2) Follows from the Abelian theorem $(\eta - 1)\sum_{n \in S} n^{-1}(1 + \log n)^{-\eta} \to \delta(S)$ as $\eta \downarrow 1$. (3) Disjointness gives $\limsup |B_1 \cap [1, N]|/N \le 1 - c_2$, bounding $(\eta - 1)M_\eta(B_1) \le 1 - c_2 + o(1)$. (4) If some $n_0 \ge 1$ failed to reach $1$, \texttt{MazurPositive\allowbreak DensityHyp} would supply a disjoint component $C(n_0)$ of positive lower density $c_2 > 0$, contradicting~(3) against the trial-vector upper bound $\le 1$.
 \end{proof}
+
+\subsection{Finite-Support Variational Duality and Predecessor-Subtree Flow}\label{subsec:finite-flow}
+
+To apply the trial-vector criterion of Theorem~\ref{thm:basin-dist}(4), one must understand what any finitely supported (or truncated) trial vector $u$ can achieve and what structural information the exact minimizer carries. For any finite subset $S \subset \N_+$ containing $\{1, 2\}$, define the \emph{staying basin}
+\[
+  B_S := \bigl\{ m \in S : \exists k \ge 0,\; T^k(m) = 1 \text{ and } \forall j \le k,\; T^j(m) \in S \bigr\},
+\]
+let $\tau_S(m) := \min\{k \ge 0 : T^k(m) = 1\}$ for $m \in B_S$, and define the finite staying reciprocal mass
+\[
+  M_S(\eta) := \sum_{m \in B_S} \frac{1}{w_\eta(m)} \qquad (\eta \in \R).
+\]
+Notice that $1 \in B_S$ whenever $1 \in S$, so $M_S(\eta) \ge w_\eta(1)^{-1} = 1 > 0$ for every $\eta \in \R$.
+
+\begin{theorem}[Exact finite-support variational duality and predecessor-subtree flow; Lean~4 verified]\label{thm:finite-flow-duality}
+Let $S \subset \N_+$ be a finite set with $\{1, 2\} \subseteq S$, and let $\eta \in \R$. Define the \emph{predecessor-subtree mass-flow vector} $\phi_S^* \in \cD_\eta$ supported on $B_S \setminus \{1\} \subseteq S$ by its monomial coordinates
+\[
+  (\phi_S^*)_n := -\frac{1}{M_S(\eta)} \sum_{\substack{m \in B_S \\ \exists\, 0 \le j < \tau_S(m),\; T^j(m) = n}} \frac{1}{w_\eta(m)}
+  \qquad (n \in \N_+),
+\]
+so that its unitary $\ell^2$ coordinate is $\sqrt{w_\eta(n)}\,(\phi_S^*)_n$ (formalized in \texttt{Langlands.\allowbreak Cartier\allowbreak Finite\allowbreak Flow\allowbreak Duality}, zero \texttt{sorry}, zero custom axioms). Then:
+\begin{enumerate}
+  \item \textbf{Exact residual and attained energy:}
+  \[
+    e_1 - (I - Q_\eta)\phi_S^* = \frac{1}{M_S(\eta)} \sum_{m \in B_S} \frac{1}{w_\eta(m)}\, e_m,
+    \qquad
+    \bigl\|e_1 - (I - Q_\eta)\phi_S^*\bigr\|_{\cD_\eta}^2 = \frac{1}{M_S(\eta)}.
+  \]
+  \item \textbf{Exact finite-support variational lower bound and infimum:} Every trial vector $u \in \cD_\eta$ with $\operatorname{supp}(u) \subseteq S$ satisfies
+  \[
+    \bigl\|e_1 - (I - Q_\eta)u\bigr\|_{\cD_\eta}^2 \ge \frac{1}{M_S(\eta)},
+  \]
+  and hence
+  \[
+    \inf_{\substack{u \in \cD_\eta \\ \operatorname{supp}(u) \subseteq S}} \bigl\|e_1 - (I - Q_\eta)u\bigr\|_{\cD_\eta}^2 = \frac{1}{M_S(\eta)}.
+  \]
+  \item \textbf{Non-interchange of limits:} For every fixed finite $S \supseteq \{1, 2\}$,
+  \[
+    \lim_{\eta \downarrow 1} \frac{1}{(\eta - 1) M_S(\eta)} = +\infty.
+  \]
+  \item \textbf{Coverage necessity for finite-support trials:} For every $\eta > 1$ and $B > 0$, if $u \in \cD_\eta$ is supported on $S$ and satisfies $\|e_1 - (I - Q_\eta)u\|_{\cD_\eta}^2 / (\eta - 1) \le B$, then
+  \[
+    (\eta - 1)\, M_S(\eta) \ge \frac{1}{B}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Write each unit basis transport along the unique minimal return path $m \to T(m) \to \cdots \to T^{\tau_S(m)}(m) = 1$ inside $B_S$ as the telescoping sum
+\[
+  e_m - e_1 = \sum_{j=0}^{\tau_S(m)-1} (I - Q_\eta) e_{T^j(m)}.
+\]
+Summing $w_\eta(m)^{-1}(e_m - e_1)$ over $m \in B_S$ and dividing by $M_S(\eta)$ yields
+\[
+  \frac{1}{M_S(\eta)}\sum_{m \in B_S}\frac{1}{w_\eta(m)}\,e_m - e_1 = -(I - Q_\eta)\phi_S^*,
+\]
+giving the residual formula and squared norm $M_S(\eta)^{-2}\sum_{m \in B_S} w_\eta(m)^{-2}\cdot w_\eta(m) = M_S(\eta)^{-1}$.
+
+(2) Let $b_S := \sum_{m \in B_S} w_\eta(m)^{-1} e_m \in \cD_\eta$. For every $n \in S$, either $n \in B_S$ and $T(n) \in B_S$ (using $\{1, 2\} \subseteq S$ at $n = 1$), or $n \notin B_S$ and $T(n) \notin B_S$ (since $n \in S$ and $T(n) \in B_S$ would force $n \in B_S$). Thus $\langle (I - Q_\eta) e_n, b_S \rangle_{\cD_\eta} = \mathbf{1}_{B_S}(n) - \mathbf{1}_{B_S}(T(n)) = 0$ for every $n \in S$. By linearity, $\langle (I - Q_\eta)u, b_S \rangle_{\cD_\eta} = 0$ whenever $\operatorname{supp}(u) \subseteq S$, so $\langle e_1 - (I - Q_\eta)u, b_S \rangle_{\cD_\eta} = \langle e_1, b_S \rangle_{\cD_\eta} = 1$. Cauchy--Schwarz gives $1 \le \|e_1 - (I - Q_\eta)u\|_{\cD_\eta}^2 \|b_S\|_{\cD_\eta}^2 = \|e_1 - (I - Q_\eta)u\|_{\cD_\eta}^2 M_S(\eta)$, and combining with~(1) yields the exact infimum.
+
+(3) Since $S$ is finite, $M_S(\eta) \le \sum_{m \in S} m^{-1}$ is bounded uniformly for $\eta \ge 1$, so $((\eta - 1)M_S(\eta))^{-1} \to +\infty$ as $\eta \downarrow 1$.
+
+(4) Immediate from~(2): $M_S(\eta)^{-1} \le \|e_1 - (I - Q_\eta)u\|_{\cD_\eta}^2 \le B(\eta - 1)$.
+\end{proof}
+
+\begin{remark}[Numerical diagnostics on finite-truncation trial families]\label{rem:finite-flow-diagnostics}
+Theorem~\ref{thm:finite-flow-duality} explains why low-complexity analytic trial vectors struggle to approach the variational optimum even on finite truncations $S = \{1, \dots, N\}$ (these numerical checks are diagnostic illustrations, not Lean-verified theorems). The optimal coordinate $(\phi_S^*)_n$ is proportional to the total reciprocal-weight mass of the entire staying predecessor subtree above $n$, a quantity with extreme local irregularity: at $N = 10^5$, $\eta = 1.05$, the pair $n = 69{,}896$ and $n = 71{,}624$ share identical $2$-adic valuation ($v_2 = 3$), residue modulo $27$ ($20 \bmod 27$), stopping time ($\tau = 94$), and dyadic octave, yet their optimal subtree masses differ by a factor of $314.514\times$. In exact finite-truncation least-squares experiments at $N = 30{,}000$, $\eta = 1.05$, combining nine non-periodic analytic and Krylov trial families (periodic inverse-weight bases through $q = 81$, smooth log/power functions, coupled $(v_2, \bmod 9)$ features, Haar $\log n$ and $\log\log n$ characters, $16$-step drift hybrids, oracle stopping-time features, and $64$-step adjoint Krylov vectors; $435$ columns, numerical rank $338$) still remains $30.14\%$ above the exact finite optimum $M_S(\eta)^{-1}$. Finally, because the integral mass fraction captured by $[1, N]$ at $\eta > 1$ is $1 - (1 + \log N)^{1 - \eta}$, achieving $90\%$ of the asymptotic basin mass at $\eta = 1.05$ already requires $\log\log N \approx 46.05$.
+\end{remark}
 
 \section{Boundary limits and the regular part of the basin mass}\label{sec:boundary}
 The following extensions are deductions from the written source results
