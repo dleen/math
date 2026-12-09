@@ -1,0 +1,1740 @@
+Paper 20 gap-closure verification -- 2026-12-08T10:21:58-08:00
+Working directory: /Users/dleen/code/personal/math/lean
+
+Lean: 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+Mathlib: inputRev=v4.36.0, rev=fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+$ lake build Collatz.FlatCyclesAmplitude
+✔ [18398/18399] Built Collatz.FlatCyclesAmplitude (7.9s)
+Build completed successfully (18399 jobs).
+
+BOUNDED RUN: exit=0, wall=16.42s, peak_tree=6371.4MiB, peak_process=5509.7MiB
+Exit code: 0
+
+Individual amplitude certificate batch (65230 periods):
+✔ [18332/18333] Built Collatz.FlatCycles.FiniteAmplitudeCertificates (884s)
+Build completed successfully (18333 jobs).
+
+Grouped amplitude certificate batch (2654 groups):
+✔ [18348/18349] Built Collatz.FlatCycles.AmplitudeGroupBatch1 (25s)
+Build completed successfully (18349 jobs).
+
+BOUNDED RUN: exit=0, wall=34.46s, peak_tree=7034.6MiB, peak_process=6175.5MiB
+
+
+✔ [18350/18351] Built Collatz.FlatCycles.AmplitudeGroupBatch2 (15s)
+Build completed successfully (18351 jobs).
+
+BOUNDED RUN: exit=0, wall=23.50s, peak_tree=6601.9MiB, peak_process=5745.1MiB
+
+
+✔ [18352/18353] Built Collatz.FlatCycles.AmplitudeGroupBatch3 (15s)
+Build completed successfully (18353 jobs).
+
+BOUNDED RUN: exit=0, wall=24.14s, peak_tree=6463.9MiB, peak_process=5599.1MiB
+
+
+✔ [18354/18355] Built Collatz.FlatCycles.AmplitudeGroupBatch4 (20s)
+Build completed successfully (18355 jobs).
+
+BOUNDED RUN: exit=0, wall=29.56s, peak_tree=6459.5MiB, peak_process=5594.6MiB
+
+
+✔ [18356/18357] Built Collatz.FlatCycles.AmplitudeGroupCertificates (12s)
+Build completed successfully (18357 jobs).
+
+BOUNDED RUN: exit=0, wall=21.27s, peak_tree=6367.1MiB, peak_process=5505.7MiB
+
+
+$ lake env lean Collatz/FlatCycles/AxiomAudit.lean
+MODULE COVERAGE: 66/66
+AUDITED 1635 owned theorem declarations, including private/generated; axioms: [propext, Quot.sound, Classical.choice]
+PRINTING AXIOMS FOR ALL 1160 PUBLIC THEOREM DECLARATIONS
+'Collatz.FlatCycles.CompressedSpacing.mem_separatedSupports._simp_1_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.Entropy.exact_strip_entropy._simp_1_8' depends on axioms: [propext]
+'Collatz.FlatCycles.Certificates.spacing_initial_majorant._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.OddCycle.FloorProfile.phase_localization._simp_1_6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.witteveen_entropy._simp_1_4' depends on axioms: [propext]
+'Collatz.FlatCycles.SalikhovRows.witness1.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.support.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.parityWord_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Entropy.exact_strip_entropy._simp_1_4' depends on axioms: [propext]
+'Collatz.FlatCycles.Strip.positive_increments._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.witness19.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.RotationCount.visit_le_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_12' depends on axioms: [propext]
+'Collatz.FlatCycles.AmplitudeGroups.checkGroups_sound._proof_1_4' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.discrepancy_pair_bound._abel_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.defect_requires_double_step._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.SmallStateBound.bound_at_every_level._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.not_three_dvd._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Descent.step_pos' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.gap_intermediate._proof_1_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.CycleFamily.distinct_weighted_periods_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.certificate13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Descent.rangeCheck_sound._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.period_lt_twice._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.tail_count_lt_octave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.ContinuedFractionCover.link_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.checkPieces_sound._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Certificates.amplitude_base_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.checkVisitsRaw.eq_1' does not depend on any axioms
+'Collatz.FlatCycles.OddCycle.arcCorrection_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.fG_of_le' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.correction_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.witness8.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_39' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.clock_strictMono' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_64' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_oscillation._abel_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.packing_bounds._simp_1_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Certificates.slope_lower' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.spacing_seven_far._proof_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.period_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.ceiling_gap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.clock_div_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.correction._proof_2' depends on axioms: [propext]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_1' depends on axioms: [propext]
+'Collatz.FlatCycles.witteveen_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_36' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_55' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.FloorProfile.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_47' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Strip.decode_surjective._proof_1_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.key_step._simp_1_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_5' depends on axioms: [propext]
+'Collatz.FlatCycles.SalikhovRows.certificate12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.witness10.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_eta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.FloorProfile.phase_localization._simp_1_3' depends on axioms: [propext]
+'Collatz.FlatCycles.FiniteSpacing.scale.eq_1' depends on axioms: [propext]
+'Collatz.FlatCycles.RotationCount.transported_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.three_odd_lt_two_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.packing_bounds._simp_1_8' depends on axioms: [propext]
+'Collatz.FlatCycles.witteveen_entropy._simp_1_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.affine_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Strip.phase_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_prefix_of_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.witteveen_entropy._simp_1_3' depends on axioms: [propext]
+'Collatz.FlatCycles.Spacing.card_dblock_le._proof_1_9' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Tails.amplitudeWindow._proof_3' depends on axioms: [propext]
+'Collatz.FlatCycles.Spacing.seven_dilation._proof_1_8' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_head_bounds._simp_1_4' depends on axioms: [propext]
+'Collatz.FlatCycles.PeriodPacking.CycleFamily.sum_defect_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.equal_prefix_of_factor_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.uniform_block_little_o' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.clockDefect_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.keys_subset_breakKeys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.oscillation.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.small_height_one_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.normalizedDefect_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Certificates.salikhovP._proof_1' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.amplitude_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.cycleNumerator_pos._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Entropy.full_phase_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.far_budget._proof_1_6' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.witness9.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.RotationCount.visits_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.clock_pos._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Descent.reaches_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.period_one._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.instDecidableEqGroup.decEq._proof_1' does not depend on any axioms
+'Collatz.FlatCycles.Spacing.card_dblock_le._proof_1_12' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.normalizedDefect_eq_sum._simp_1_2' depends on axioms: [propext]
+'Collatz.FlatCycles.SalikhovRows.witness24.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.packing_bounds._simp_1_5' depends on axioms: [propext]
+'Collatz.FlatCycles.FiniteAmplitude.checkRange_sound._proof_1_5' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.groupSlopeHi.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Strip.discrepancy_injective._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.weighted_uniform_block_little_o._simp_1_5' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.weighted_critical_bill._simp_1_6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.Spacing.fG_mul_pow_le._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_21' depends on axioms: [propext]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_13' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.card_dblock_le._proof_1_4' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.log_amplitude_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_62' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.p._proof_5' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.exists_FloorProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_44' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.batch4_prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.breaks_subset_breaksList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.card_dblock_le._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Packing.one_class_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.breaks_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_25' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.amplitude_tail_small_defect._simp_1_7' depends on axioms: [propext]
+'Collatz.FlatCycles.Prefix.cardinal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.fac_eq_of_phase._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.rank_lt_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.log_ratio_le_amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.state_gt_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Tails.amplitude_log_envelope._simp_1_4' depends on axioms: [propext]
+'Collatz.FlatCycles.SmallStateBound.bound_at_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.spacing_seven_far._proof_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.fG_one._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Entropy.exact_strip_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.carry_eq_of_card_eq._simp_1_5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.witness12.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.normalizedDefect._proof_2' depends on axioms: [propext]
+'Collatz.FlatCycles.CompressedSpacing.rank_increment_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.normalizedDefect._proof_1' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.floorProfile_of_heightOne._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.key_step._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.EffectiveSalikhovInput.linear_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.compressed_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Certificates.salikhovP._proof_3' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.distinct' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.betaHi.eq_1' does not depend on any axioms
+'Collatz.FlatCycles.SalikhovRows.p._proof_3' depends on axioms: [propext]
+'Collatz.FlatCycles.Spacing.seven_dilation_bases._proof_1_1' depends on axioms: [propext]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_45' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.minState_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.p.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Descent.first_descent._proof_1_4' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.checkGroups.eq_2' depends on axioms: [propext]
+'Collatz.FlatCycles.Spacing.far_budget._proof_1_3' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.EffectiveSalikhovInput.gap_seven._simp_1_1' does not depend on any axioms
+'Collatz.FlatCycles.PrefixCount.fac_eq_iff._simp_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_24' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Certificates.amplitudeWindow.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.packing_bounds._simp_1_3' depends on axioms: [propext]
+'Collatz.FlatCycles.PhaseEncoding.key_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.period_le_twice._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.threshold_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Tails.spacing_log_envelope._simp_1_5' depends on axioms: [propext]
+'Collatz.FlatCycles.Certificates.arc_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.weighted_uniform_block_little_o._simp_1_8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.Certificates.slope_upper._proof_1_1' depends on axioms: [propext]
+'Collatz.FlatCycles.Tails.amplitude_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.seven_dilation_bases' depends on axioms: [propext]
+'Collatz.FlatCycles.MiddleSpacingCover.valid' depends on axioms: [propext]
+'Collatz.FlatCycles.gap_intermediate._proof_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.support_eq_of_compressed._proof_1_6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.CycleFamily.vertex._proof_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.certificate7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.weighted_uniform_block_little_o._simp_1_6' depends on axioms: [propext]
+'Collatz.FlatCycles.AmplitudeGroups.instDecidableEqSlab.decEq._proof_3' does not depend on any axioms
+'Collatz.FlatCycles.OddCycle.FloorProfile.phase_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.RotationArc.rotationSum.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeOctaves.excludes_octave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.log_clock_arc._simp_1_8' depends on axioms: [propext]
+'Collatz.FlatCycles.gap_intermediate._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.log_clock_arc._simp_1_4' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.spacing_seven_far._proof_1_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Descent.reaches_one._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_8' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Certificates.cubic.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.spacing_seven_large._proof_1_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_28' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.discrepancy_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_9' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.state_gt_checked._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.RotationCount.visits_mono_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Entropy.exact_strip_entropy._simp_1_5' depends on axioms: [propext]
+'Collatz.FlatCycles.PeriodPacking.CycleFamily.mk.inj' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_49' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.fGv_spec._proof_1_3' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.instDecidableEqPiece.decEq._proof_7' does not depend on any axioms
+'Collatz.FlatCycles.clock_bound_of_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.witteveen_entropy._simp_1_5' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.FloorProfile.phase_localization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_52' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_61' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_eta_lt_tau._simp_1_4' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.small_state_trivial._proof_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.FloorProfile.state_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.checkCachedWidth.eq_1' does not depend on any axioms
+'Collatz.FlatCycles.AmplitudeGroups.cachedResidues_eq' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.tail_count_lt_octave._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.compressed_factor_count._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.RotationCount.max_mono_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.threshold_count._simp_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.rank_eq_of_key._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.numerator_term_bound_height._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Descent.rangeCheck_sound._proof_1_4' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.FloorProfile.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.SmallStateBound.maximum_attained' depends on axioms: [propext]
+'Collatz.FlatCycles.AmplitudeGroups.breaksList.eq_1' does not depend on any axioms
+'Collatz.FlatCycles.OddCycle.normalizedDefect_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.RotationCount.grid_bin._simp_1_1' depends on axioms: [propext]
+'Collatz.FlatCycles.Descent.first_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.ContinuedFractionData.beta_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_below_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_of_effectiveSalikhov._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.weighted_critical_bill._simp_1_5' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.integer_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Certificates.negative_lobe_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Certificates.salikhov_exponent._proof_1_1' depends on axioms: [propext]
+'Collatz.FlatCycles.PeriodPacking.uniform_block_little_o._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.seven_dilation._proof_1_7' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_below_tail._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Tails.amplitude_log_envelope._simp_1_3' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.discrepancyMaxIndex._proof_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Prefix.injective_on_interval._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.certificate2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_26' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.fG._proof_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_63' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.EffectiveSalikhovInput.ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_29' depends on axioms: [propext]
+'Collatz.FlatCycles.PrefixCount.carrySet_card_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.checkGridVisitsFast_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.OddCycle.packing_bounds._simp_1_6' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.minState_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.clock.eq_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.clock_iterate._abel_1_3' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_9' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.shortcut_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.periodic_of_reaches_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Certificates.negative_lobe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.rational_slope_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.defect_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.realized_phase_prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.seven_dilation._proof_1_3' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Strip.discrepancy.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.checkVisitsFast.eq_1' does not depend on any axioms
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_12' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.checkVisitsRaw_sound._simp_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.packing_bounds._simp_1_4' depends on axioms: [propext]
+'Collatz.FlatCycles.Spacing.far_budget._proof_1_5' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Strip.codeFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.SmallStateBound.state_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.CycleFamily.mk.injEq' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.weighted_uniform_block_little_o._simp_1_3' depends on axioms: [propext]
+'Collatz.FlatCycles.PrefixCount.fac.eq_1' does not depend on any axioms
+'Collatz.FlatCycles.Spacing.linear_lt_pow._proof_1_4' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.certificate15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.shortcut_iterate_one_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Strip.phase.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.key.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.RotationCount.grid_bin._simp_1_3' depends on axioms: [propext]
+'Collatz.FlatCycles.Descent.descendsWithin.eq_2' does not depend on any axioms
+'Collatz.FlatCycles.AmplitudeGroups.headUpper.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Certificates.amplitude_log_certificate._proof_1_1' depends on axioms: [propext]
+'Collatz.FlatCycles.Spacing.fGc_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_26' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.spacing_seven_large._proof_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.FloorProfile.translated_clock_bound._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.OddCycle.reaches_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.checkGroups.eq_1' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.period_lt_twice._proof_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.carry_eq_of_card_eq._proof_1_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.OddCycle.spacing_seven_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.operator.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Tails.amplitude_log_envelope._simp_1_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Tails.amplitude_log_envelope._simp_1_8' depends on axioms: [propext]
+'Collatz.FlatCycles.CompressedSpacing.mem_separatedSupports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_22' depends on axioms: [propext]
+'Collatz.FlatCycles.AmplitudeGroups.checkGroups_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Entropy.anchor_overhead._simp_1_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_16' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.witness18.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.beta_enclosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Certificates.amplitude_window_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_58' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.UnimodularGap.lower_gap._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Descent.step_pos._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.selected_rank_step._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.allowedCountAux_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.FloorProfile.mk.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.RotationCount.allowed_bound_of_breaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.salikhov_height_one_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.fG.eq_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Entropy.anchor_overhead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.selected_rank_gap._proof_1_3' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Entropy.anchor_overhead._simp_1_4' depends on axioms: [propext]
+'Collatz.FlatCycles.FiniteAmplitude.excludes_one._proof_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Packing.residue_six_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Certificates.cubic._proof_2' depends on axioms: [propext]
+'Collatz.FlatCycles.LogEnclosure.log_bounds._simp_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.card_image_le_of_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.certificate18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.ContinuedFractionCover.coefficient_certificate' does not depend on any axioms
+'Collatz.FlatCycles.AmplitudeGroups.instDecidableEqGroup.decEq._proof_2' does not depend on any axioms
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_3' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.fGv_spec._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.CycleFamily.critical_period_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.PrefixCount.one_iff._proof_1_5' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.FloorProfile.arbitrary_height_size' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.checkRange.eq_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.fG_succ' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.ContinuedFractionCover.scan_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_14' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Tails.spacing_log_envelope._simp_1_3' depends on axioms: [propext]
+'Collatz.FlatCycles.SalikhovRows.target.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.affine_gap_iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.spacing_middle_excluded._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.Certificates.initial_casoratian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.discrepancy_sub_le_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.weighted_uniform_block_little_o._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_4' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.spacing_seven_large._proof_1_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.FloorProfile.minimum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Certificates.octave_bases' depends on axioms: [propext]
+'Collatz.FlatCycles.Tails.spacingRanks._proof_2' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.exists_floor_profile._proof_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.card_separatedSupports_le._proof_1_8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.OddCycle.FloorProfile.arbitrary_height_size._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.OddCycle.defect_lt_reciprocal_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.four_majorant' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_eta_lt_tau._simp_1_1' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.clockDefect.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.RotationCount.grid_bin._simp_1_7' depends on axioms: [propext]
+'Collatz.FlatCycles.PrefixCount.phase_div_shift' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_40' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.c2.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.fG_of_le._proof_1_3' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Descent.rangeCheck_sound._proof_1_5' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.clock_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.fG_antitone_gap._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Certificates.octave_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Entropy.rotationSum_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.certificate4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.support_eq_of_compressed._proof_1_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.witteveen_entropy._simp_1_2' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.separated_prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.RotationCount.visits_le_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.CycleFamily.uniform_family_nonzero' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.CycleFamily.distinct_periods_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.Descent.rangeCheck.eq_2' does not depend on any axioms
+'Collatz.FlatCycles.OddCycle.log_product._simp_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_11' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Tails.spacing_log_envelope._simp_1_4' depends on axioms: [propext]
+'Collatz.FlatCycles.FiniteSpacing.clock_eq._proof_1_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.factor_count_sharp._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Descent.shortcut_reaches_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Tails.spacing_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.ContinuedFractionCover.coefficient_certificate._proof_1_1' does not depend on any axioms
+'Collatz.FlatCycles.OddCycle.FloorProfile.height_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.lowerBreak.eq_1' does not depend on any axioms
+'Collatz.FlatCycles.FiniteSpacing.step_encloses._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_20' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.carrySet_mono._simp_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.keys_subset_breakKeys._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.fac_eq_of_phase._proof_1_4' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.cyclic_to_linear_separation._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.card_image_le_of_step._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.key_step._simp_1_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.UnimodularGap.lower_gap._proof_1_4' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.clock_interval._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.shortcut_partial_halving._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Certificates.positive_lobe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.CycleFamily.weighted_defect_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.OddCycle.log_clock_arc._simp_1_5' depends on axioms: [propext]
+'Collatz.FlatCycles.Certificates.salikhovP._proof_5' depends on axioms: [propext]
+'Collatz.FlatCycles.CompressedSpacing.selected_rank_step._proof_1_4' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.scan_excludes._proof_1_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.carry_eq_of_card_eq._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.OddCycle.FloorProfile.phase_localization._simp_1_7' depends on axioms: [propext]
+'Collatz.FlatCycles.RotationCount.max_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.log_clock_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Strip.decode_surjective._proof_1_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.small_gap_count._proof_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.carrySet_card_lt._proof_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.linear_lt_pow._proof_1_3' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.gap_pos' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.mk.sizeOf_spec' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_head_bounds._simp_1_1' depends on axioms: [propext]
+'Collatz.FlatCycles.Entropy.arc_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.FloorProfile.phase_localization._simp_1_5' depends on axioms: [propext]
+'Collatz.FlatCycles.AmplitudeGroups.Piece.mk.sizeOf_spec' does not depend on any axioms
+'Collatz.FlatCycles.OddCycle.weighted_critical_bill._simp_1_4' depends on axioms: [propext]
+'Collatz.FlatCycles.Descent.descendsWithin_sound._proof_1_4' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.one_iff._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Tails.spacingRanks._proof_1' depends on axioms: [propext]
+'Collatz.FlatCycles.Entropy.anchor_overhead._simp_1_2' depends on axioms: [propext]
+'Collatz.FlatCycles.Certificates.salikhovP._proof_4' depends on axioms: [propext]
+'Collatz.FlatCycles.AmplitudeGroups.batch3_prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.witteveen_entropy._simp_1_7' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.spacing_seven_large._proof_1_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.realizedKeys_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Tails.spacingRanks._proof_3' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.exists_normalized_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Certificates.amplitude_derivative_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.card_dblock_le._simp_1_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.period_lt_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.fG_antitone_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.carry_eq_of_card_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_53' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.weighted_critical_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.witness20.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.near_slope_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_28' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Strip.decode_surjective._proof_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.fG_mul_pow_le._proof_1_3' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.discrepancy_min_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.log_four_majorant._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.normalizedDefect.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.RotationCount.grid_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.seven_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Prefix.congruent_of_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.clock_add' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.block_eq_of_support_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.RotationCount.near_rational_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Certificates.spacingWindow.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.certificate10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.ContinuedFractionData.betaUpper.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Entropy.anchor_overhead._simp_1_1' depends on axioms: [propext]
+'Collatz.FlatCycles.Entropy.uniform_eligible_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.u.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.phase_div_shift._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.nontrivial_period_ge_three._proof_1_4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.PrefixCount.carrySet_mono._proof_1_3' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.witness11.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_15' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_32' depends on axioms: [propext]
+'Collatz.FlatCycles.AmplitudeGroups.instDecidableEqGroup.decEq._proof_5' does not depend on any axioms
+'Collatz.FlatCycles.Tails.amplitude_log_envelope._simp_1_2' depends on axioms: [propext]
+'Collatz.FlatCycles.FiniteSpacing.near_spacing_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_23' depends on axioms: [propext]
+'Collatz.FlatCycles.Certificates.amplitude_log_certificate' depends on axioms: [propext]
+'Collatz.FlatCycles.Spacing.card_dblock_le._proof_1_10' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.Slab.mk.injEq' depends on axioms: [propext]
+'Collatz.FlatCycles.PeriodPacking.weighted_uniform_block_little_o._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.log_clock_arc._simp_1_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.certificate24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.tail_count_lt_octave._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.one_iff._proof_1_3' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Strip.decode_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_41' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.exclude_amplitude_packet._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.log_two_three_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Strip.decode.congr_simp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.card_separatedSupports_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_5' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Certificates.grid_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.sum_rpow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Strip.decode_surjective._proof_1_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.ceilingGap_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.grouped_amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.phase_div_le_succ._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.linear_lt_pow._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.gap_realizes_shortcut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.witness5.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_head_bounds._simp_1_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.block_eq_of_support_eq._proof_1_4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.OddCycle.residue_six._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.RotationCount.reduced_rational_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.Slab.mk.inj' does not depend on any axioms
+'Collatz.FlatCycles.Spacing.linear_lt_pow._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.criticalExponent_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.CycleFamily.family_nonzero' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_tail_small_defect._simp_1_3' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.amplitude_octave_periods._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Entropy.exact_strip_entropy._simp_1_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.clock_eq._proof_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.three_pow_lt_two_pow._proof_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.factor_count_sharp._proof_1_3' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.defect_le_headUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.card_image_le_of_step._proof_1_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.Certificates.amplitude_window_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.RotationArc.rightArc_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Descent.fastStep.eq_1' does not depend on any axioms
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_19' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Tails.spacing_log_envelope._simp_1_6' depends on axioms: [propext]
+'Collatz.FlatCycles.SalikhovRows.u._proof_1' depends on axioms: [propext]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_2' depends on axioms: [propext]
+'Collatz.FlatCycles.CompressedSpacing.selected_rank_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_oscillation._abel_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_18' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.CycleFamily.mk.sizeOf_spec' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.realized_factor_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.nontrivial_period_ge_three._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.excludes_one._proof_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.gap_intermediate._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.card_dblock_le._simp_1_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.checkRange_sound._proof_1_4' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.FloorProfile.translated_clock_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_31' depends on axioms: [propext]
+'Collatz.FlatCycles.PeriodPacking.CycleFamily.vertex_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.PrefixCount.carry_eq_of_card_eq._proof_1_7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.instDecidableEqPiece.decEq._proof_5' does not depend on any axioms
+'Collatz.FlatCycles.OddCycle.amplitude_tail_small_defect._simp_1_6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.RotationArc.rightArcVisitCount.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.residue_six' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.carrySet_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.allowedCountResidues_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.card_separatedSupports_le._proof_1_7' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.certificate9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.support_eq_of_compressed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_small_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.ContinuedFractionData.betaLower.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.double_step_prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.checkVisitsCached.eq_1' does not depend on any axioms
+'Collatz.FlatCycles.Strip.Word._proof_1' depends on axioms: [propext]
+'Collatz.FlatCycles.Certificates.grid_powers' depends on axioms: [propext]
+'Collatz.FlatCycles.Entropy.exact_strip_entropy._simp_1_7' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.spacing_seven_large._proof_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.spacing_middle_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.spacing_seven_large._proof_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.period_one._proof_1_4' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.allowedCountAux.eq_1' does not depend on any axioms
+'Collatz.FlatCycles.OddCycle.FloorProfile.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.certificate20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Strip.wordEquivCode._proof_1' depends on axioms: [propext]
+'Collatz.FlatCycles.FiniteSpacing.excludes_one._proof_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.witness22.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_51' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.RotationCount.grid_bins_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Strip.discrepancy_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Tails.amplitudeWindow._proof_4' depends on axioms: [propext]
+'Collatz.FlatCycles.Certificates.spacing_window_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.support_subset_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Oscillation32.log_slope_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.FloorProfile.phase_localization._simp_1_2' depends on axioms: [propext]
+'Collatz.FlatCycles.Spacing.fGv_spec._proof_1_5' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Oscillation32.log_slope_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.le_maxState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.FloorProfile.phase_localization._simp_1_1' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.actual_factor_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Descent.rangeCheck_sound' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.RotationCount.grid_bin._simp_1_2' depends on axioms: [propext]
+'Collatz.FlatCycles.cycleNumerator.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.shortcut_partial_halving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Strip.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.Piece.mk.injEq' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.amplitude_head_bounds._simp_1_2' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.amplitude_tail_small_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.coefficient._proof_2' depends on axioms: [propext]
+'Collatz.FlatCycles.CompressedSpacing.selected_rank_gap._proof_1_4' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Oscillation32.oscillation_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.scan.eq_2' depends on axioms: [propext]
+'Collatz.FlatCycles.Tails.spacingWindow.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_unrestricted_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.correction_le_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.mk.injEq' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.card_separatedSupports_le._simp_1_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_60' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.unrestricted_prefix_count._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.witness2.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.FloorProfile.salikhov_state_size' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.OddCycle.packing_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_22' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.weighted_critical_bill._simp_1_7' depends on axioms: [propext]
+'Collatz.FlatCycles.CompressedSpacing.support_eq_of_compressed._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.OddCycle.log_clock_arc._simp_1_3' depends on axioms: [propext]
+'Collatz.FlatCycles.PeriodPacking.weighted_uniform_block_little_o._simp_1_9' depends on axioms: [propext]
+'Collatz.FlatCycles.Entropy.exact_strip_entropy._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.far_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.certificate6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Strip.wordEquivCode._proof_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.spacing_middle_excluded._proof_1_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.Entropy.anchor_overhead._simp_1_7' depends on axioms: [propext]
+'Collatz.FlatCycles.SalikhovRows.certificate11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.unrestricted_prefix_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Entropy.uniform_visit_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.RotationCount.visits_le_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Descent.descendsWithin.eq_1' does not depend on any axioms
+'Collatz.FlatCycles.FiniteSpacing.clock_eq._proof_1_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.fG_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.support_eq_of_compressed._proof_1_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.CycleFamily.nonzero' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.AmplitudeOctaves.octave_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.fG_one' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.clockDefect_eq_normalizedDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Tails.spacing_log_envelope._simp_1_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_tail_small_defect._simp_1_4' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.amplitude_eta_lt_tau._simp_1_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.spacing_seven_far._proof_1_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.parityWord_ones._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.betaLo.eq_1' does not depend on any axioms
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_33' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.certificate19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.selected_rank_gap._proof_1_5' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.p._proof_4' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.reciprocal_defect_le_ratio._simp_1_5' depends on axioms: [propext]
+'Collatz.FlatCycles.RotationCount.rational_phaseBin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.cachedResidues_eq._simp_1_2' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.period_one._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.gap_intermediate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.fG._proof_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.compressed_factor_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.allowedCountResidues.eq_2' does not depend on any axioms
+'Collatz.FlatCycles.OddCycle.amplitude_below_tail._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_31' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.discrepancy_pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.instDecidableEqPiece.decEq._proof_4' does not depend on any axioms
+'Collatz.FlatCycles.clock_bound_of_height_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.normalizedDefect_eq_sum._simp_1_3' depends on axioms: [propext]
+'Collatz.FlatCycles.Spacing.card_dblock_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.positive' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.endpointList.eq_1' does not depend on any axioms
+'Collatz.FlatCycles.Tails.amplitudeWindow._proof_5' depends on axioms: [propext]
+'Collatz.FlatCycles.LogEnclosure.term_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.checkPieces_sound._proof_1_5' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.witness23.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.ceilingGap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.numerator_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.p._proof_1' depends on axioms: [propext]
+'Collatz.FlatCycles.AmplitudeGroups.Piece.mk.inj' does not depend on any axioms
+'Collatz.FlatCycles.Spacing.separated_prefix_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.discrepancy_arc_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.clock.eq_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.Mantissa.mk.inj' does not depend on any axioms
+'Collatz.FlatCycles.Spacing.cyclic_to_linear_separation._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.CycleFamily.critical_uniform_block_little_o' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_eta_lt_tau._simp_1_2' depends on axioms: [propext]
+'Collatz.FlatCycles.PhaseEncoding.zero_mem_breaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.seven_dilation._proof_1_5' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Certificates.slope_upper' depends on axioms: [propext]
+'Collatz.FlatCycles.AmplitudeOctaves.window_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.witness6.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.spacing_seven_large._proof_1_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.carry_eq_of_card_eq._simp_1_4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_24' depends on axioms: [propext]
+'Collatz.FlatCycles.FiniteSpacing.scan_excludes._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.instDecidableEqGroup.decEq._proof_4' does not depend on any axioms
+'Collatz.FlatCycles.SalikhovRows.certificate3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.not_three_dvd._abel_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.rank_lt_length._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.fG_antitone_gap._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Certificates.spacingRanks.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.narrow_amplitude_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.card_separatedSupports_le._simp_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.Spacing.far_budget._proof_1_8' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.dblock.eq_1' does not depend on any axioms
+'Collatz.FlatCycles.ContinuedFractionCover.link_gap_exact._proof_1_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.threshold_optimization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_eta_lt_tau._simp_1_7' depends on axioms: [propext]
+'Collatz.FlatCycles.Spacing.seven_dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Entropy.log_count_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.FloorProfile.toHeightOneProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.discrepancy_pair_bound._abel_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.spacing_seven_far._proof_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.factor_count_sharp._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.witness15.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Tails.amplitude_log_envelope._simp_1_6' depends on axioms: [propext]
+'Collatz.FlatCycles.SalikhovRows.witness21.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_59' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_29' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.ContinuedFractionCover.link_gap_exact._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.Descent.periodic_small_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.seven_dilation._proof_1_9' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.seven_dilation._proof_1_11' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.block_eq_of_support_eq._simp_1_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.checkRange_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.card_dblock_le._proof_1_7' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.certificate21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.log_four_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_18' depends on axioms: [propext]
+'Collatz.FlatCycles.AmplitudeOctaves.span_of_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.FloorProfile.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.dblock_eq_iff._simp_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.normalizedDefect_eq_sum._simp_1_1' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.spacing_seven_large._proof_1_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Certificates.three_log_constant._proof_1_1' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.canonical_salikhov_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.FloorProfile.discrepancy_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_15' depends on axioms: [propext]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_19' depends on axioms: [propext]
+'Collatz.FlatCycles.Certificates.salikhovU.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.CycleFamily.distinct' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.ceilingGap_eq_fract_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.scan_excludes._proof_1_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.spacing_seven_far._proof_1_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.certificate1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.step_encloses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Certificates.salikhovU._proof_1' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.small_state_trivial._proof_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.keys_subset_breakKeys._proof_1_3' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Certificates.arc_slope_powers._proof_1_1' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.clock_add._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.seven_growth._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Certificates.spacing_tail_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.period_one' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.card_dblock_le._proof_1_8' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.checkSlabs.eq_2' depends on axioms: [propext]
+'Collatz.FlatCycles.Tails.no_amplitude_tail_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.batch1_prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.FloorProfile.maximum_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_6' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.defect_requires_double_step' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.witness13.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.checkValidFast.eq_1' depends on axioms: [propext]
+'Collatz.FlatCycles.RotationCount.grid_bin._simp_1_4' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.arbitrary_height_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.fG.eq_def' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.spacing_seven_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.seven_dilation._proof_1_6' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.clock_eq._proof_1_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.gap_intermediate._proof_1_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Tails.spacing_log_envelope._simp_1_8' depends on axioms: [propext]
+'Collatz.FlatCycles.Oscillation32.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.certificate23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.rank_lt_length._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.fG_monotone._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.allowedCountAux.eq_2' does not depend on any axioms
+'Collatz.FlatCycles.OddCycle.odd' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.witness3.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.excludes_one._proof_1_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_37' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Tails.amplitudeWindow._proof_1' depends on axioms: [propext]
+'Collatz.FlatCycles.RotationCount.moving_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.instDecidableEqSlab.decEq._proof_1' does not depend on any axioms
+'Collatz.FlatCycles.AmplitudeGroups.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.discrepancy_le_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.critical_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.carry_eq_of_card_eq._proof_1_6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.groupSlopeLo.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.RotationArc.leftArcVisitCount.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_8' depends on axioms: [propext]
+'Collatz.FlatCycles.ContinuedFractionCover.cover_checked._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.AmplitudeOctaves.grid_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.UnimodularGap.lower_gap._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.reciprocal_defect_le_ratio._simp_1_4' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.period.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.clock_interval._proof_1_3' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_34' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.FloorProfile.phase_localization._simp_1_4' depends on axioms: [propext]
+'Collatz.FlatCycles.Spacing.fGstep.eq_1' depends on axioms: [propext]
+'Collatz.FlatCycles.RotationCount.allowed_eq_visits._simp_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.ContinuedFractionCover.scan.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.parityWord_ones._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Descent.step_pos._proof_1_3' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.CycleFamily.state_mass_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.support_eq_of_compressed._proof_1_5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.Group.mk.sizeOf_spec' does not depend on any axioms
+'Collatz.FlatCycles.Descent.rangeCheck.eq_1' does not depend on any axioms
+'Collatz.FlatCycles.OddCycle.period_one._proof_1_3' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Certificates.salikhov_integrand_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.instDecidableEqSlab.decEq._proof_2' does not depend on any axioms
+'Collatz.FlatCycles.shortcut_iterate_one_le_two._proof_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.exists_floor_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.clock_denominator_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Tails.amplitudeWindow.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_7' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.deltaLo.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Certificates.spacing_tail_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_tail_small_defect._simp_1_5' depends on axioms: [propext]
+'Collatz.FlatCycles.LogEnclosure.dyadicSum.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Tails.amplitudeWindow._proof_2' depends on axioms: [propext]
+'Collatz.FlatCycles.PeriodPacking.weighted_uniform_block_little_o._simp_1_4' depends on axioms: [propext]
+'Collatz.FlatCycles.SalikhovRows.witness14.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_tail_small_defect._simp_1_1' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.discrepancyMinIndex._proof_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Certificates.coarse_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.group_count_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.RotationCount.grid_bin._simp_1_5' depends on axioms: [propext]
+'Collatz.FlatCycles.Entropy.exact_strip_entropy._simp_1_10' depends on axioms: [propext]
+'Collatz.FlatCycles.FiniteSpacing.scan_excludes._proof_1_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Entropy.exists_arc_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.checkVisitsRaw_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Certificates.arc_length_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.checkRange.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.selected_rank_step._proof_1_3' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_eta_lt_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.affine_clock._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.ContinuedFractionData.logThreeHalvesFloor.eq_1' does not depend on any axioms
+'Collatz.FlatCycles.Packing.one_class_bound._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.checkVisitsCached_sound._simp_1_4' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.SmallStateBound.all_small_bounds._proof_1_1' depends on axioms: [propext]
+'Collatz.FlatCycles.CompressedSpacing.double_step_factor_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.OddCycle.product_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_50' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.separatedSupports.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.salikhov_amplitude_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.one_iff._proof_1_6' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_infinite_tail._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.normalized_lift._proof_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.weighted_uniform_block_little_o._simp_1_7' depends on axioms: [propext]
+'Collatz.FlatCycles.FiniteAmplitude.checkRange_sound._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_23' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.spacing_seven_large._proof_1_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.checkGroups_sound._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.seven_dilation._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.ContinuedFractionData.logTwoFloor.eq_1' does not depend on any axioms
+'Collatz.FlatCycles.cycleNumerator_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_10' depends on axioms: [propext]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_20' depends on axioms: [propext]
+'Collatz.FlatCycles.PeriodPacking.coefficient_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.clock_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.threshold_count._simp_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.farWindow.eq_1' does not depend on any axioms
+'Collatz.FlatCycles.PrefixCount.one_iff._proof_1_4' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.fG_antitone_gap._proof_1_3' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.log_clock_arc._simp_1_6' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.pairwise_amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.initial_encloses' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.spacing_seven_large._proof_1_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_27' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.realizedBudget_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.checkVisitsFast_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.FloorProfile.mk.sizeOf_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.arcCorrection_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.allowed.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Entropy.exact_strip_entropy._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.block_eq_of_support_eq._simp_1_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.rank_monotone' depends on axioms: [propext]
+'Collatz.FlatCycles.SmallStateBound.bound_at_every_level._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.card_separatedSupports_le._proof_1_4' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.reciprocal_defect_le_ratio._simp_1_1' depends on axioms: [propext]
+'Collatz.FlatCycles.AmplitudeGroups.Group.mk.inj' does not depend on any axioms
+'Collatz.FlatCycles.Spacing.fG_of_le._proof_1_4' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Descent.descendsWithin_sound._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.AmplitudeOctaves.excludes_octave._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.certificate14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.numerator_term_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.instDecidableEqPiece.decEq._proof_2' does not depend on any axioms
+'Collatz.FlatCycles.OddCycle.packing_bounds._simp_1_2' depends on axioms: [propext]
+'Collatz.FlatCycles.Spacing.seven_dilation._proof_1_4' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.defect_requires_double_step._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.support_eq_of_compressed._proof_1_4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.log_clock_arc._abel_1_9' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.normalizedDefect_eq_sum._simp_1_6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.witteveen_entropy._simp_1_1' depends on axioms: [propext]
+'Collatz.FlatCycles.Certificates.spacing_characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Entropy.exact_strip_entropy._proof_1_3' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.budget_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.floor_profile_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.period_ge_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.discrepancy_arc_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.fG_mul_pow_le' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.far_budget._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.RotationCount.maxVisits_of_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.c0.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.RotationCount.phaseBin_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.instDecidableEqGroup.decEq._proof_6' does not depend on any axioms
+'Collatz.FlatCycles.Tails.spacing_log_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Certificates.salikhov_u_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.RotationArc.leftArc_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.UnimodularGap.lower_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.spacing_seven_far._proof_1_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.normalizedDefect_eq_sum._simp_1_5' depends on axioms: [propext]
+'Collatz.FlatCycles.Tails.amplitude_log_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.piece_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_octave_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.fac_eq_of_phase._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.clock_interval._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.packing_bounds._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.card_dblock_le._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.all_groups_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Descent.fastStep_eq._simp_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_head_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.fGv_spec._proof_1_4' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_6' depends on axioms: [propext]
+'Collatz.FlatCycles.FiniteSpacing.excludes_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_21' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.period_lt_twice._proof_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Descent.descendsWithin_sound' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.RotationArc.rightArcVisitCount_sub_expected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.Spacing.headD_eq_getD_zero' depends on axioms: [propext]
+'Collatz.FlatCycles.AmplitudeGroups.group_count_certificate._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.all_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.cycleNumerator_succ._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_16' depends on axioms: [propext]
+'Collatz.FlatCycles.Certificates.salikhov_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.CycleFamily.cycle_nonzero' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.shortcut_halve_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.phase_prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.checkSlabs.eq_1' depends on axioms: [propext]
+'Collatz.FlatCycles.CompressedSpacing.card_separatedSupports_le._proof_1_5' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_head_bounds._simp_1_7' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.reciprocal_defect_le_ratio._simp_1_2' depends on axioms: [propext]
+'Collatz.FlatCycles.Spacing.linear_lt_pow' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.compressed_mem._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.log_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.far_budget._proof_1_4' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.all_groups_checked._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.OddCycle.weighted_critical_bill._simp_1_1' depends on axioms: [propext]
+'Collatz.FlatCycles.irrational_log_two_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.card_image_le_of_determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_54' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.checkCachedWidth.eq_2' does not depend on any axioms
+'Collatz.FlatCycles.OddCycle.spacing_seven_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.fastScale.eq_1' does not depend on any axioms
+'Collatz.FlatCycles.Entropy.eligible_count_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.card_separatedSupports_le._simp_1_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_tail_small_defect._simp_1_2' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.exclude_amplitude_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.three_pow_lt_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Certificates.positive_lobe_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.breaks_card_le._proof_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.small_gap_count._proof_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.all_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_10' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.correction._proof_1' depends on axioms: [propext]
+'Collatz.FlatCycles.cycleNumerator_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.tail_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.clock_pos' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_46' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.fG.eq_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.ContinuedFractionCover.finite_period_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Descent.first_descent._proof_1_3' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.RotationCount.rational_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_32' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.selected_rank_step._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_57' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Certificates.amplitude_window_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.spacing_seven_of_middle_cover._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.allowedCountResidues.eq_1' does not depend on any axioms
+'Collatz.FlatCycles.AmplitudeOctaves.window_clock._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_7' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.discrepancy_lt_of_amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.scale.eq_1' depends on axioms: [propext]
+'Collatz.FlatCycles.AmplitudeGroups.Group.mk.injEq' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.mk.inj' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.log_defect_min_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_56' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.realizedBudget_le_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.one_iff._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.log_clock_arc._simp_1_2' depends on axioms: [propext]
+'Collatz.FlatCycles.FiniteSpacing.initial_encloses._proof_1_1' depends on axioms: [propext]
+'Collatz.FlatCycles.CompressedSpacing.floor_eq_column_add_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.OddCycle.discrepancy.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Entropy.exists_arc_width._simp_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.small_gap_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.phase_div_shift._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Certificates.spacing_initial_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.clock_add_period_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_27' depends on axioms: [propext]
+'Collatz.FlatCycles.PhaseEncoding.keys_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.Mantissa.mk.sizeOf_spec' does not depend on any axioms
+'Collatz.FlatCycles.RotationArc.leftArcVisitCount_sub_expected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_eta_lt_tau._simp_1_3' depends on axioms: [propext]
+'Collatz.FlatCycles.PrefixCount.dblock_eq_iff._simp_1_3' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.FloorProfile.mk.injEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.shortcut_iterate_one_le_two._proof_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.residues.eq_1' does not depend on any axioms
+'Collatz.FlatCycles.OddCycle.nontrivial_period_ge_three._proof_1_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.PrefixCount.fac_eq_of_phase._proof_1_3' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.cyclic_double_step_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.far_budget._proof_1_7' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_4' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.UnimodularGap.lower_gap_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.instDecidableEqMantissa.decEq._proof_3' does not depend on any axioms
+'Collatz.FlatCycles.Certificates.slope_lower._proof_1_1' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.discrepancy_natCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.seven_dilation._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.SmallStateBound.leastClock_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Prefix.injective_on_interval._proof_1_3' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.checkSlabs_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Certificates.three_log_constant' depends on axioms: [propext]
+'Collatz.FlatCycles.AmplitudeGroups.instDecidableEqPiece.decEq._proof_3' does not depend on any axioms
+'Collatz.FlatCycles.OddCycle.spacing_seven_large._proof_1_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.batch2_prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.phase_div_le_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.FloorProfile.height_one._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.LogEnclosure.log_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Entropy.anchor_overhead._simp_1_3' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.periodic_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.witness4.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.criticalExponent._proof_1' depends on axioms: [propext]
+'Collatz.FlatCycles.AmplitudeOctaves.octave_budgets._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.OddCycle.spacing_seven_large._proof_1_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.cyclic_to_linear_separation' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_individual_periods._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.CycleFamily.ceiling_gap_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.Strip.phase_pos._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.period_le_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.fG_mul_pow_le._proof_1_5' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.witness17.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Descent.step_pos._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Tails.logTwo._proof_1' depends on axioms: [propext]
+'Collatz.FlatCycles.CompressedSpacing.selected_rank_step._proof_1_6' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.clock_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Descent.reaches_one._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.RotationCount.allowed_eq_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.Mantissa.mk.injEq' depends on axioms: [propext]
+'Collatz.FlatCycles.AmplitudeGroups.checkPieces.eq_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.mem_separatedSupports._simp_1_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.scale_pos' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.small_period_of_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.key_step._proof_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.CycleFamily.vertex._proof_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.card_dblock_le._proof_1_3' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.fG_mul_pow_le._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_43' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Certificates.cubic._proof_1' depends on axioms: [propext]
+'Collatz.FlatCycles.PrefixCount.fac_eq_iff' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.SmallStateBound.leastClock_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_30' depends on axioms: [propext]
+'Collatz.FlatCycles.PrefixCount.dblock_eq_iff' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.carrySet.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.selected_rank_gap._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Strip.decode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.ContinuedFractionCover.scan.eq_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Certificates.grid_powers._proof_1_1' depends on axioms: [propext]
+'Collatz.FlatCycles.AmplitudeOctaves.window_clock._proof_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeOctaves.excludes_octave._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_35' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.selected_rank_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_infinite_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.p._proof_2' depends on axioms: [propext]
+'Collatz.FlatCycles.normalized_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.weighted_uniform_block_little_o' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.OddCycle.floorProfile_of_heightOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.instDecidableEqMantissa.decEq._proof_4' does not depend on any axioms
+'Collatz.FlatCycles.OddCycle.not_three_dvd' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.criticalExponent._proof_2' depends on axioms: [propext]
+'Collatz.FlatCycles.PrefixCount.factor_count_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_head_bounds._simp_1_5' depends on axioms: [propext]
+'Collatz.FlatCycles.CompressedSpacing.floor_eq_column_add_rank._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_eta_lt_tau._simp_1_5' depends on axioms: [propext]
+'Collatz.FlatCycles.ContinuedFractionCover.cover_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_3' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.clock_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Prefix.injective_on_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Strip.decode._proof_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.arcCorrection.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Certificates.salikhov_bit_constant' depends on axioms: [propext]
+'Collatz.FlatCycles.Packing.residue_six_packing._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.selected_rank_step._proof_1_5' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.certificate8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.scan_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_38' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.fac_eq_iff._simp_1_3' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Certificates.arc_slope_powers' depends on axioms: [propext]
+'Collatz.FlatCycles.AmplitudeGroups.Slab.mk.sizeOf_spec' does not depend on any axioms
+'Collatz.FlatCycles.OddCycle.clock_add._abel_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.checkPiece.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_25' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.height_one_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.normalizedDefect_eq_sum._simp_1_7' depends on axioms: [propext]
+'Collatz.FlatCycles.FiniteSpacing.near_spacing_excluded._proof_1_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.numerator_term_bound_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Prefix.injective_on_interval._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.fG_mul_pow_le._proof_1_4' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Entropy.anchor_overhead._simp_1_5' depends on axioms: [propext]
+'Collatz.FlatCycles.SalikhovRows.c3.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.ContinuedFractionCover.scan_sound._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.OddCycle.reciprocal_defect_le_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Descent.first_descent._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Strip.positive_increments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_42' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.instDecidableEqPiece.decEq._proof_6' does not depend on any axioms
+'Collatz.FlatCycles.PeriodPacking.coefficient_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_head_bounds._simp_1_3' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.amplitude_tail_small_defect._proof_1_8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.certificate17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.clock_add._proof_1_3' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.EffectiveSalikhovInput.gap_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.UnimodularGap.lower_gap._proof_1_3' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.FloorProfile.discrepancy_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.Descent.fastStep_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.certificate22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.clock_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Certificates.salikhovP.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PeriodPacking.coefficient._proof_1' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.weighted_critical_bill._simp_1_2' depends on axioms: [propext]
+'Collatz.FlatCycles.PeriodPacking.CycleFamily.defect_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.c1.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.budget_le_breakBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.checkPieces_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.near_spacing_excluded._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.OddCycle.weighted_critical_bill._simp_1_3' depends on axioms: [propext]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_of_effectiveSalikhov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Descent.first_descent._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.card_dblock_le._proof_1_11' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.compressed_mem._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.ContinuedFractionCover.scan_sound._proof_1_4' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_octave_periods._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.fac_eq_of_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeOctaves.grid_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.instDecidableEqPiece.decEq._proof_1' does not depend on any axioms
+'Collatz.FlatCycles.AmplitudeOctaves.excludes_octave._proof_1_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_17' depends on axioms: [propext]
+'Collatz.FlatCycles.numerator_term_bound._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.scan.eq_1' depends on axioms: [propext]
+'Collatz.FlatCycles.Spacing.seven_dilation._proof_1_10' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.card_image_le_of_step._proof_1_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.allowedCountAux_eq._proof_1_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.ContinuedFractionCover.link_gap_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.equation' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Strip.width_one_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Spacing.fGv_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.SmallStateBound.all_small_bounds' depends on axioms: [propext]
+'Collatz.FlatCycles.AmplitudeGroups.instDecidableEqGroup.decEq._proof_3' does not depend on any axioms
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_17' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.cyclic_double_step_bound._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.OddCycle.clock_add_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.RotationCount.visit_le_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.small_state_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.witness16.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_13' depends on axioms: [propext]
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_11' depends on axioms: [propext]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_48' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.AmplitudeGroups.checkValidFast_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.FloorProfile.state_size_at_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.OddCycle.reciprocal_defect_le_ratio._simp_1_7' depends on axioms: [propext]
+'Collatz.FlatCycles.AmplitudeGroups.checkVisitsCached_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PrefixCount.carrySet_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.all_individual_certificates._proof_1_30' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Spacing.fG_one._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.RotationArc.rotationSum_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Entropy.exact_strip_entropy._simp_1_6' depends on axioms: [propext]
+'Collatz.FlatCycles.Entropy.visits_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteAmplitude.excludes_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Entropy.uniform_visit_error._simp_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.certificate16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Certificates.salikhovP._proof_2' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.spacing_seven_of_middle_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.clock_eq._proof_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.LogEnclosure.log_bounds._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.OddCycle.nontrivial_period_ge_three._proof_1_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.SalikhovRows.witness7.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.rank_eq_of_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.UnimodularGap.lower_gap._proof_1_5' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.factor_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.reciprocal_defect_le_ratio._simp_1_3' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.log_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.normalizedDefect_eq_sum._simp_1_4' depends on axioms: [propext]
+'Collatz.FlatCycles.Certificates.salikhov_exponent' depends on axioms: [propext]
+'Collatz.FlatCycles.Spacing.fG_zero' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.Certificates.grid_coprime' does not depend on any axioms
+'Collatz.FlatCycles.FiniteSpacing.block_encloses._proof_1_14' depends on axioms: [propext]
+'Collatz.FlatCycles.PeriodPacking.CycleFamily.weighted_critical_uniform_block_little_o' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.near_spacing_excluded._proof_1_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.OddCycle.reciprocal_defect_le_ratio._simp_1_6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.FlatCycles.Tails.spacing_log_envelope._simp_1_2' depends on axioms: [propext]
+'Collatz.FlatCycles.Oscillation32.left_arc_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.RotationCount.grid_bin._simp_1_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.budget_le_keys_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_individual_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.FiniteSpacing.instDecidableEqMantissa.decEq._proof_2' does not depend on any axioms
+'Collatz.FlatCycles.SalikhovRows.certificate5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.card_separatedSupports_le._proof_1_6' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.SmallStateBound.maximum_attained._proof_1_1' depends on axioms: [propext]
+'Collatz.FlatCycles.FiniteSpacing.instDecidableEqMantissa.decEq._proof_1' does not depend on any axioms
+'Collatz.FlatCycles.OddCycle.nontrivial_period_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.Tails.amplitude_log_envelope._simp_1_5' depends on axioms: [propext]
+'Collatz.FlatCycles.OddCycle.spacing_seven_small._proof_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.keys_subset_breakKeys._proof_1_1' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.CompressedSpacing.selected_rank_gap._proof_1_2' depends on axioms: [propext, Quot.sound]
+'Collatz.FlatCycles.PhaseEncoding.upperBreak.eq_1' does not depend on any axioms
+'Collatz.FlatCycles.AmplitudeGroups.checkPieces.eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.OddCycle.amplitude_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.FlatCycles.gap_realizes_shortcut._proof_1_1' depends on axioms: [propext, Quot.sound]
+Collatz.FlatCycles.OddCycle.amplitude_below_tail {R : ℕ} [NeZero R] (C : Collatz.FlatCycles.OddCycle R) (hR : R ≠ 1)
+  (hfinite : R < 2 ^ 2380) : 243 / 100 < C.amplitude
+Collatz.FlatCycles.OddCycle.amplitude_of_effectiveSalikhov {R : ℕ} [NeZero R] (C : Collatz.FlatCycles.OddCycle R)
+  (H : Collatz.FlatCycles.EffectiveSalikhovInput) (hR : R ≠ 1) : 243 / 100 < C.amplitude
+Collatz.FlatCycles.PeriodPacking.CycleFamily.critical_uniform_block_little_o.{u_1} {ι : Type u_1}
+  (F : Collatz.FlatCycles.PeriodPacking.CycleFamily ι)
+  (H : Collatz.FlatCycles.PeriodPacking.PooledSummability Collatz.FlatCycles.PeriodPacking.criticalExponent) (ε : ℝ) :
+  ε > 0 →
+    ∃ Q,
+      ∀ (q : ℕ),
+        Q ≤ q →
+          ∀ (p : ℤ),
+            IsCoprime (↑q) p →
+              |Real.log 3 / Real.log 2 - ↑p / ↑q| < 1 / ↑q ^ 2 →
+                ∀ (a : ℕ),
+                  ↑(Collatz.FlatCycles.PeriodPacking.blockPeriods (Set.range F.oddCount) a q).card ≤
+                    ε *
+                      ↑q ^
+                        (Collatz.FlatCycles.PeriodPacking.criticalExponent /
+                          (1 + Collatz.FlatCycles.PeriodPacking.criticalExponent))
+Collatz.FlatCycles.PeriodPacking.CycleFamily.weighted_critical_uniform_block_little_o.{u_1} {ι : Type u_1}
+  (F : Collatz.FlatCycles.PeriodPacking.CycleFamily ι) {W : ℝ}
+  (H : Collatz.FlatCycles.PeriodPacking.PooledSummability Collatz.FlatCycles.PeriodPacking.criticalExponent)
+  (hW : 1 ≤ W) (lo : ι → ℕ) (hlo : ∀ (i : ι), 0 < lo i)
+  (hmem : ∀ (i : ι) (j : ZMod (F.oddCount i)), lo i ≤ (F.cycle i).state j ∧ ↑((F.cycle i).state j) ≤ W * ↑(lo i))
+  (ε : ℝ) :
+  ε > 0 →
+    ∃ Q,
+      ∀ (q : ℕ),
+        Q ≤ q →
+          ∀ (p : ℤ),
+            IsCoprime (↑q) p →
+              |Real.log 3 / Real.log 2 - ↑p / ↑q| < 1 / ↑q ^ 2 →
+                ∀ (a : ℕ),
+                  q ≤ a →
+                    ↑(Collatz.FlatCycles.PeriodPacking.blockPeriods (Set.range F.oddCount) a q).card ≤
+                      4 +
+                        ε *
+                            ↑q ^
+                              (Collatz.FlatCycles.PeriodPacking.criticalExponent /
+                                (1 + Collatz.FlatCycles.PeriodPacking.criticalExponent)) *
+                          ↑a ^
+                            ((Collatz.FlatCycles.PeriodPacking.criticalExponent - 1) /
+                              (1 + Collatz.FlatCycles.PeriodPacking.criticalExponent))
+Collatz.FlatCycles.EffectiveSalikhovInput.linear_form (self : Collatz.FlatCycles.EffectiveSalikhovInput) (K R : ℕ) :
+  0 < R → R ≤ K → K ≤ 2 * R → 1 / (2 * 171108 ^ 3 * ↑R ^ (32 / 7)) ≤ |↑K * Real.log 2 - ↑R * Real.log 3|
+Collatz.FlatCycles.MiddleSpacingCover.valid (self : Collatz.FlatCycles.MiddleSpacingCover) (R K : ℕ) :
+  65537 ≤ R →
+    R < 2 ^ 20088 →
+      R ≤ K →
+        K ≤ 2 * R →
+          3 ^ R < 2 ^ K →
+            2 ^ K < 2 * 3 ^ R →
+              ∃ n M,
+                4 * R * 2 ^ K ≤ 3 * 2 ^ n * (2 ^ K - 3 ^ R) ∧
+                  (n + 1) * R ≤ M * K ∧
+                    M *
+                        min (Collatz.FlatCycles.Spacing.fGc 7 M)
+                          (Collatz.FlatCycles.Spacing.fGc (6 * (K - R) / R + 1) ((M - 1) * (K - R) / R + 2)) <
+                      R
+Collatz.FlatCycles.OddCycle.spacing_seven_of_middle_cover {R : ℕ} [NeZero R] (C : Collatz.FlatCycles.OddCycle R)
+  (H : Collatz.FlatCycles.EffectiveSalikhovInput) (F : Collatz.FlatCycles.MiddleSpacingCover) {i : ZMod R}
+  {d : ZMod R → ℕ} (h0 : d 0 = 0) (hd : ∀ (j : ZMod R), d j ≤ 1) (hp : ∀ j < R, C.clock i j + d ↑j = j * C.period / R)
+  (hsep : Collatz.FlatCycles.Spacing.CyclicSeparated 7 d) : R = 1
+Collatz.FlatCycles.AmplitudeGroups.excludes {R : ℕ} [NeZero R] (C : Collatz.FlatCycles.OddCycle R) (hR : R ≠ 1)
+  (hamp : C.amplitude ≤ 243 / 100) {start : ℕ} {dl dh : ℚ} {G : Collatz.FlatCycles.AmplitudeGroups.Group}
+  (hv : Collatz.FlatCycles.AmplitudeGroups.Valid start dl dh G) (hloR : start ≤ R) (hhiR : R ≤ G.last)
+  (hloD : ↑dl < C.normalizedDefect) (hhiD : C.normalizedDefect ≤ ↑dh) : False
+Collatz.FlatCycles.AmplitudeGroups.grouped_amplitude {R : ℕ} [NeZero R] (C : Collatz.FlatCycles.OddCycle R) (hR : R ≠ 1)
+  (hlo : 65537 ≤ R) (hhi : R < 2 ^ 60) : 243 / 100 < C.amplitude
+Collatz.FlatCycles.AmplitudeGroups.checkValidFast_sound {start : ℕ} {dl dh : ℚ}
+  {G : Collatz.FlatCycles.AmplitudeGroups.Group}
+  (hcheck : Collatz.FlatCycles.AmplitudeGroups.checkValidFast start dl dh G = true) :
+  Collatz.FlatCycles.AmplitudeGroups.Valid start dl dh G
+
+BOUNDED RUN: exit=0, wall=18.90s, peak_tree=6255.6MiB, peak_process=5581.2MiB
+Exit code: 0
+
+Source scan and cleanup:
+- 66 owned Lean modules; 657 explicit source theorem declarations.
+- 101 new public source theorems; 145 new private source theorems.
+- Zero sorry/admit/native_decide/custom-axiom tokens in owned Lean source.
+- Zero leftover #print axioms commands in owned Lean source.
+- Temporary AxiomAudit.lean, Check.lean, Check2.lean, CheckAudit.lean deleted.
+- All 1635 owned theorem declarations passed the transitive axiom allowlist.
+- All 1160 public theorem declarations had #print axioms executed.
+- Allowed dependency set: propext, Classical.choice, Quot.sound.
+
+Exact remaining mathematical inputs:
+- EffectiveSalikhovInput has no supplied inhabitant; all-period amplitude is conditional on it.
+- MiddleSpacingCover has no supplied inhabitant; the 31797-group spacing middle cover remains open.
+- PooledSummability has no supplied inhabitant; period-series and uniform conclusions display it.
+- CycleFamily wrappers require a supplied disjoint family; no canonical all-cycle enumeration is constructed.
+
+Evaluation notes:
+The memory-heavy group build was killed at the user's request. Earlier exploratory builds were also interrupted.
+The mathematical Valid predicate and theorems excludes/grouped_amplitude are unchanged.
+Certificate evaluation now uses pure List/Nat loops and denominator-cleared arithmetic, with proved soundness.
+Time and memory watchdogs stopped diagnostic probes before they could grow without bound.
+Python replays are auxiliary; no replay output is a logical premise.
+
+All 32 changed files:
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/AmplitudeAssembly.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/AmplitudeBounds.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/AmplitudeCounting.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/AmplitudeFastCheck.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/AmplitudeGroupBatch1.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/AmplitudeGroupBatch2.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/AmplitudeGroupBatch3.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/AmplitudeGroupBatch4.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/AmplitudeGroupCertificates.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/AmplitudeGroupCover.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/AmplitudeGroups.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/AmplitudeOctaves.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/AmplitudePreparation.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/AmplitudeTail.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/BreakBudget.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/ContinuedFractionCertificates.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/ContinuedFractionCover.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/ContinuedFractionData.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/FiniteAmplitude.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/FiniteAmplitudeCertificates.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/GridGap.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/HeightSize.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/LogEnclosure.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/Oscillation32.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/REPORT.md
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/RationalGrid.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/RealizedPhase.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/ResidueVisits.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/UniformPeriodPacking.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/VERIFICATION.txt
+/Users/dleen/code/personal/math/lean/Collatz/FlatCycles/Wobble.lean
+/Users/dleen/code/personal/math/lean/Collatz/FlatCyclesAmplitude.lean
+
+SHA-256 of the 66 audited Lean source files:
+519227434fef6628b32e616b33c223b07a8c92548af7b86cc91d8471fc4b81b4  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/ActualPrefixes.lean
+f89802971dd7fcc69d7035afe8d762cb2dae734b2f8881e12e07f1834c87e494  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/AmplitudeAssembly.lean
+e6457266b663050b5ea47c63fd3cfd8b5bd633902e118109a36d76f556ee53ea  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/AmplitudeBounds.lean
+302bd869a5531c126fa1c242fa6d2a63e340b26554f759090e4212e34423a8ee  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/AmplitudeCounting.lean
+a31a1f6b2377da5599327c52c8183e314658e6cdac8e323e347c882c08688e46  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/AmplitudeFastCheck.lean
+3ccc0cb9068873e189bcc3ac62f0bf8393ca0f939296f3af1c8589e5d321db8e  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/AmplitudeGroupBatch1.lean
+cbc83c6b91e923f8bc6f22086f23b8f87d7cee4ea0735e100b65302ea7a26d2d  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/AmplitudeGroupBatch2.lean
+4fbe328ab493f1ea97c91811420232372d30807cea03d9007f60afe3feb2671f  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/AmplitudeGroupBatch3.lean
+cff551923d6e65d2f2e6ef42256b6e7bf3d49e37aa3b755c729dee6355eb942f  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/AmplitudeGroupBatch4.lean
+bb4ffcaa194a6dbd1c5f4aa083a5c7f3a2b6fa736416c806d23cad6df2a59e5f  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/AmplitudeGroupCertificates.lean
+82a8aee723aaa17ff6b7a5a0181f1b7da6f2a753fd654129487da97a9b97cf3b  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/AmplitudeGroupCover.lean
+89773f6bd32ddeadad79782ed9a6e0c2bb9ceb9e4aa082499a8054cdcced3625  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/AmplitudeGroups.lean
+00672348f186b4267981ae5d0a9fec4d53bbca80aafc7dd765655f6a39c51107  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/AmplitudeOctaves.lean
+32f5668511a8efc234d118b8d3ebc806603c83581ed952fc02917d581500b159  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/AmplitudePreparation.lean
+c71a35c34847d3146513c129904865b45c4b7f2619e70f6a328573f967e79878  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/AmplitudeTail.lean
+caf32ae9d2d0ffb9b44caa14c14d4f2d7189800c64de7d3abb3b3d8ef4910dd0  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/Assembly.lean
+b3adf561a8658da4b1e10441b0fd2583bed8ca727aa1c06c1fa41654bb2d5b12  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/BreakBudget.lean
+f3ef76e5c5150be5ca885bb1d3efd4fd8efcddeb553efed30607e63b73aed45c  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/Certificates.lean
+fe12bdd6dbd034a5a7ea2ab4779806385f6a8cfb0646aaa19d2c790f682463d3  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/Clocks.lean
+0005c8d9a261a3e495844a4d3ac8515c1853a3d400822a5a12983910b6858486  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/CompressedSpacing.lean
+5100830cce2f83af4440cc235e778fa26c6aaab01983346bf5c825262f63f784  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/ContinuedFractionCertificates.lean
+07bd8b049920dd6f799aa50bab2ded5fd3fb2b14b0136204c3261556e196cea9  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/ContinuedFractionCover.lean
+c9ba56a57eb92c35491076678aca72950bec331293eab025107f5de02ee63f43  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/ContinuedFractionData.lean
+cb5bb5a4bd6fba8b2dd433d3e08db18abdda25b93208545b3e0f4039c10ee6a9  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/Cycle.lean
+b87ec9dc6dfe2532d0d6d596ab282b414e9c2cfe4396c1d9e3ecd219145202a2  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/CycleCounts.lean
+4d95feea5dd3cb9c25b5a3e9ca589183cc89af5929a9994cc7f65fef47306047  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/Descent.lean
+44605787105913f14cb4db491560d7da0dd739d9a79174493b44d88e5babe443  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/DescentCore.lean
+dde96b64d07d7e645f6cf392ef849469222fa4b9ab1fd05711fbc5cf8261c833  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/Dynamics.lean
+cf087cc64da6cd4bb97b17ad9a93d36e305f282975e951f9d941047f8b1654e2  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/Entropy.lean
+266269ea82ad6ccf516ae2ceb3bc3940de0fc9b0b2e392fd0001b1482bb353d8  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/FiniteAmplitude.lean
+38e30dc05a835eef74d28c8d9595f3fb046fdf5e452f6ee7f2a39a53ece97b4c  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/FiniteAmplitudeCertificates.lean
+39145d67060b7b2bbd3924a6305efda1e7ef9cb000cbfc764b345b15e84f237a  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/FiniteSpacing.lean
+bad398bdc7b157db8b1c789d6aeb96a549397ce89c7c46e021733534f256ce08  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/FiniteSpacingCertificates.lean
+d76840265d268f5e27e8d8c52b6a88808d0b7c24585a72a9fc6d8f6f56ff71a0  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/GridGap.lean
+6f04f7e78c1600120dd2a89118c7196f5c601077b4fd112c9f30d482e2783b35  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/HeightSize.lean
+35a3c57ca84a22db597e3a15bd6b3d8fcf47382916976073bcd33f7fbfa02079  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/LogEnclosure.lean
+47f6bdf1c9491ffbc615e405eaed009f2bdfe70e792ebe26650ca97866397c40  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/LogSlope.lean
+9085aa7cce903d939b71d263f24fdf47b1ad6ae610a3430425dd384b0f923741  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/NormalizedProfile.lean
+e9aec4213faba919d071efcf425143a102c81219880b7ccda7b80f369c3dcad9  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/Numerator.lean
+e3044b215bb06dc6cb966b0aa112b77ed95a7a31d0969cf0aa1abda767508bc3  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/Oscillation32.lean
+80282b4820932b902742fc6bd2b690202d72add5e5add79df010874644736d57  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/Packing.lean
+4b7512478614e46fea9d7c066a28b4d54a1161a6c1fcea616af6f6a9da6273b9  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/PeriodPacking.lean
+f17f8a0386126f5213389f292b8b829aa37e36121edf32f9b4ff24cdbb2dbe66  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/PeriodThresholds.lean
+448c7c190520ae7de47fea36d4933a31c6b4775845422765d4735efb48d379df  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/PhaseBreaks.lean
+158e5817bcbfe12db5c0b070a236af7f1482f88642d41d289b2bf5458b1fb853  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/PhaseEncoding.lean
+2e55bb87cb0142a1aca520c97c05069c5928cd7084242e088ca38d54bbab5a76  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/PrefixCount.lean
+c6def732cd17f7639e477c2f6b77323b73b3ea01b92e37d5465884fdc656e441  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/Profiles.lean
+8b6231e6011bdb352adcfc0bd854e3fb9c625b87c747371b8330abbef4e780fc  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/RationalGrid.lean
+b6987b05fe0626b3f55d1c88c65c67798937093e08af4876a91e71e974fc2cdf  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/RealizedPhase.lean
+d7a278721c155b33b87a587c9c7d202c516c28154a3680678ee8cec4d971e6d5  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/ResidueVisits.lean
+5ab8a6a7bfa7ddab17303ca8c44dfaabfe9d543012d0bc811b949bf1f1bc8530  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/RotationArc.lean
+04af433a9118989e052a9cb3e2a583a10d76f6b0caa47b6baa3e9912f89c216a  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/RotationCount.lean
+cbc5115d24118a940a4117fc2fe3be627467ec4945f88b0207c10edbc22f24f4  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/SalikhovRows.lean
+02f4678d6a54cdc053cab4f7889da0c19d07b164e25e4ac8206d3b687ba6c259  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/SalikhovTransfer.lean
+438283d632a0fb449703c12a59bb8514e7f9b83814c7a58ff211aaf44caeb3cc  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/Size.lean
+1c225ebbaaec484dcd2f3f966a13dcde6a87fd5f983612b83e8bb0c354763bf4  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/SmallStateBound.lean
+4e3e64b907ef7aa7feee617452c2f7eb5dc027d02429885146ebfe3b4db3b22f  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/Spacing.lean
+e6a24d0396c3a3c89b132290acb09c703d90547a281b347feb8c0510851c1c7c  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/SpacingAssembly.lean
+f93249b4a9d32a2d689ada4eaa13d638be14dc99275e6bbde741c3903f6e6948  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/SpacingFar.lean
+f04edf9f40c044957a42f27ad00cfe9cd887decf2c59eadcc24a704cddc8c007  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/SpacingTail.lean
+97b663f30710ec58e99020ce9d1b3527aab0327e4831c59cfdd9d0da5abe8842  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/Strip.lean
+24a9c00e761dd5ba049d4f249330a305be7bb7ee885e6a0f794bd5b0ea4fc267  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/Tails.lean
+5dd00f8d996b331698a007ded26ceaffff37454dab42da86c06d5a0ec64c28e5  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/UniformPeriodPacking.lean
+85233f400f4a9d7d2aef9bdc4a91eca9368f38f924bb5d3370730c6cb188763e  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/UnimodularGap.lean
+dde194bc2a1b3a60db8523f2b5bfda8857cabe785dd5ea28c02a7092f8f20f95  /Users/dleen/code/personal/math/lean/Collatz/FlatCycles/Wobble.lean
+c920db44daa434cccc86f2d37c1089a4dfb13d3cd4d6459279cb15225098ceb2  /Users/dleen/code/personal/math/lean/Collatz/FlatCyclesAmplitude.lean
+
+Temporary audit source (retained as text for reproducibility; the .lean file was deleted):
+import Collatz.FlatCyclesAmplitude
+import Lean.Util.CollectAxioms
+
+open Lean Elab Command
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+
+run_cmd do
+  let env ← getEnv
+  let expected : Array Name := #[
+    `Collatz.FlatCycles.AmplitudeGroupBatch4,
+    `Collatz.FlatCycles.AmplitudeGroupBatch3,
+    `Collatz.FlatCycles.AmplitudeGroupBatch2,
+    `Collatz.FlatCycles.AmplitudeGroupBatch1,
+    `Collatz.FlatCycles.AmplitudeFastCheck,
+    `Collatz.FlatCycles.ActualPrefixes,
+    `Collatz.FlatCycles.AmplitudeAssembly,
+    `Collatz.FlatCycles.AmplitudeBounds,
+    `Collatz.FlatCycles.AmplitudeCounting,
+    `Collatz.FlatCycles.AmplitudeGroupCertificates,
+    `Collatz.FlatCycles.AmplitudeGroupCover,
+    `Collatz.FlatCycles.AmplitudeGroups,
+    `Collatz.FlatCycles.AmplitudeOctaves,
+    `Collatz.FlatCycles.AmplitudePreparation,
+    `Collatz.FlatCycles.AmplitudeTail,
+    `Collatz.FlatCycles.Assembly,
+    `Collatz.FlatCycles.BreakBudget,
+    `Collatz.FlatCycles.Certificates,
+    `Collatz.FlatCycles.Clocks,
+    `Collatz.FlatCycles.CompressedSpacing,
+    `Collatz.FlatCycles.ContinuedFractionCertificates,
+    `Collatz.FlatCycles.ContinuedFractionCover,
+    `Collatz.FlatCycles.ContinuedFractionData,
+    `Collatz.FlatCycles.Cycle,
+    `Collatz.FlatCycles.CycleCounts,
+    `Collatz.FlatCycles.Descent,
+    `Collatz.FlatCycles.DescentCore,
+    `Collatz.FlatCycles.Dynamics,
+    `Collatz.FlatCycles.Entropy,
+    `Collatz.FlatCycles.FiniteAmplitude,
+    `Collatz.FlatCycles.FiniteAmplitudeCertificates,
+    `Collatz.FlatCycles.FiniteSpacing,
+    `Collatz.FlatCycles.FiniteSpacingCertificates,
+    `Collatz.FlatCycles.GridGap,
+    `Collatz.FlatCycles.HeightSize,
+    `Collatz.FlatCycles.LogEnclosure,
+    `Collatz.FlatCycles.LogSlope,
+    `Collatz.FlatCycles.NormalizedProfile,
+    `Collatz.FlatCycles.Numerator,
+    `Collatz.FlatCycles.Oscillation32,
+    `Collatz.FlatCycles.Packing,
+    `Collatz.FlatCycles.PeriodPacking,
+    `Collatz.FlatCycles.PeriodThresholds,
+    `Collatz.FlatCycles.PhaseBreaks,
+    `Collatz.FlatCycles.PhaseEncoding,
+    `Collatz.FlatCycles.PrefixCount,
+    `Collatz.FlatCycles.Profiles,
+    `Collatz.FlatCycles.RationalGrid,
+    `Collatz.FlatCycles.RealizedPhase,
+    `Collatz.FlatCycles.ResidueVisits,
+    `Collatz.FlatCycles.RotationArc,
+    `Collatz.FlatCycles.RotationCount,
+    `Collatz.FlatCycles.SalikhovRows,
+    `Collatz.FlatCycles.SalikhovTransfer,
+    `Collatz.FlatCycles.Size,
+    `Collatz.FlatCycles.SmallStateBound,
+    `Collatz.FlatCycles.Spacing,
+    `Collatz.FlatCycles.SpacingAssembly,
+    `Collatz.FlatCycles.SpacingFar,
+    `Collatz.FlatCycles.SpacingTail,
+    `Collatz.FlatCycles.Strip,
+    `Collatz.FlatCycles.Tails,
+    `Collatz.FlatCycles.UniformPeriodPacking,
+    `Collatz.FlatCycles.UnimodularGap,
+    `Collatz.FlatCycles.Wobble,
+    `Collatz.FlatCyclesAmplitude
+  ]
+  let missing := expected.filter fun n => !env.header.moduleNames.contains n
+  unless missing.isEmpty do
+    throwError "Missing owned imports: {missing}"
+  let mut allNames : Array Name := #[]
+  let mut publicNames : Array Name := #[]
+  for (n, ci) in env.constants.toList do
+    if ci.isTheorem then
+      if let some idx := env.getModuleIdxFor? n then
+        let mn := env.header.moduleNames[idx.toNat]!
+        if expected.contains mn then
+          allNames := allNames.push n
+          if n.toString.startsWith "Collatz.FlatCycles." then
+            publicNames := publicNames.push n
+  allNames := allNames.qsort Name.quickLt
+  publicNames := publicNames.qsort Name.quickLt
+  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  let mut observed : Array Name := #[]
+  for n in allNames do
+    let axs ← collectAxioms n
+    for ax in axs do
+      unless allowed.contains ax do
+        throwError "FORBIDDEN AXIOM {ax} in {n}"
+      unless observed.contains ax do observed := observed.push ax
+  logInfo m!"MODULE COVERAGE: {expected.size}/{expected.size}"
+  logInfo m!"AUDITED {allNames.size} owned theorem declarations, including private/generated; axioms: {observed}"
+  logInfo m!"PRINTING AXIOMS FOR ALL {publicNames.size} PUBLIC THEOREM DECLARATIONS"
+  for n in publicNames do
+    elabCommand (← `(#print axioms $(mkIdent n)))
+
+#check Collatz.FlatCycles.OddCycle.amplitude_below_tail
+#check Collatz.FlatCycles.OddCycle.amplitude_of_effectiveSalikhov
+#check Collatz.FlatCycles.PeriodPacking.CycleFamily.critical_uniform_block_little_o
+#check Collatz.FlatCycles.PeriodPacking.CycleFamily.weighted_critical_uniform_block_little_o
+#check Collatz.FlatCycles.EffectiveSalikhovInput.linear_form
+#check Collatz.FlatCycles.MiddleSpacingCover.valid
+#check Collatz.FlatCycles.OddCycle.spacing_seven_of_middle_cover
+
+#check Collatz.FlatCycles.AmplitudeGroups.excludes
+#check Collatz.FlatCycles.AmplitudeGroups.grouped_amplitude
+#check Collatz.FlatCycles.AmplitudeGroups.checkValidFast_sound
+
+Other verified components and unchanged spacing dependency rebuilds:
+
+.amplitude-assembly-ready.log
+✔ [18374/18375] Built Collatz.FlatCycles.AmplitudeAssembly (12s)
+Build completed successfully (18375 jobs).
+
+BOUNDED RUN: exit=0, wall=20.26s, peak_tree=6377.4MiB, peak_process=5516.7MiB
+
+.spacing-tail-ready.log
+✔ [18324/18325] Built Collatz.FlatCycles.SpacingTail (19s)
+Build completed successfully (18325 jobs).
+
+BOUNDED RUN: exit=0, wall=26.28s, peak_tree=6458.9MiB, peak_process=5606.2MiB
+
+.finite-spacing-ready.log
+✔ [18326/18327] Built Collatz.FlatCycles.FiniteSpacing (15s)
+Build completed successfully (18327 jobs).
+
+BOUNDED RUN: exit=0, wall=22.94s, peak_tree=6420.6MiB, peak_process=5562.2MiB
+
+.spacing-cert-ready.log
+✔ [18328/18329] Built Collatz.FlatCycles.FiniteSpacingCertificates (183s)
+Build completed successfully (18329 jobs).
+
+BOUNDED RUN: exit=0, wall=190.89s, peak_tree=7462.6MiB, peak_process=6610.9MiB
+
+.spacing-assembly-ready.log
+✔ [18330/18331] Built Collatz.FlatCycles.SpacingAssembly (14s)
+Build completed successfully (18331 jobs).
+
+BOUNDED RUN: exit=0, wall=24.74s, peak_tree=6390.4MiB, peak_process=5524.8MiB
+
+Fixed import baseline:
+Nat.add_comm (n m : ℕ) : n + m = m + n
+
+BOUNDED RUN: exit=0, wall=8.38s, peak_tree=6168.7MiB, peak_process=5494.4MiB
+
+Fast checker: 2520 groups use the proved 41-grid budget; 134 use exact cached List/Nat visits. Four sequential certificate modules bound memory.

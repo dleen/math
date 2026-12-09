@@ -39,7 +39,7 @@ theorem reaches_one_of_rank_descent
       have hmpos' : 0 < shortcutStep m := shortcutStep_pos hmpos
       rcases ih (f (shortcutStep m)) hlt (shortcutStep m) hmpos' rfl with ⟨k, hk⟩
       exact ⟨k + 1, by simpa [Function.iterate_succ_apply] using hk⟩
-  exact Nat.strong_induction_on (p := p) (f n) hmain n hnpos rfl
+  exact Nat.strong_induction_on (motive := p) (f n) hmain n hnpos rfl
 
 /-- A shortcut step equals one ordinary step on even inputs. -/
 theorem step_eq_shortcut_of_even {n : ℕ} (hn : Even n) :
@@ -50,7 +50,7 @@ theorem step_eq_shortcut_of_even {n : ℕ} (hn : Even n) :
 theorem step_sq_eq_shortcut_of_odd {n : ℕ} (hn : Odd n) :
     (step^[2]) n = shortcutStep n := by
   have hstep : step n = 3 * n + 1 := by
-    rw [step, if_neg (Nat.not_even_iff_odd.mpr hn)]
+    rw [step, ite_eq_right (Nat.not_even_iff_odd.mpr hn)]
   have heven : Even (3 * n + 1) := by
     rcases hn with ⟨k, hk⟩
     rw [hk]

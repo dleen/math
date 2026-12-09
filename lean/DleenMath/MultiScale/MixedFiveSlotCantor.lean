@@ -55,11 +55,11 @@ noncomputable def cantorReal (N : ℕ) (a : ℕ → Bool) : ℝ :=
   ∑' k : ℕ, digitTerm N a k
 
 /-- The base-`2^N` Cantor set inside `ℝ`. -/
-def cantorSetReal (N : ℕ) : Set ℝ :=
+noncomputable def cantorSetReal (N : ℕ) : Set ℝ :=
   Set.range (cantorReal N)
 
 /-- The base-`2^N` Cantor set inside `𝕋 = ℝ / ℤ`. -/
-def cantorSet (N : ℕ) : Set CircleT :=
+noncomputable def cantorSet (N : ℕ) : Set CircleT :=
   ((↑) : ℝ → CircleT) '' cantorSetReal N
 
 /-- `120°`-rotation invariance (`K + 1/3 = K`), forced by dyadic ray decay `a_{2^j m} → 0` (`3 ∣ m`). -/
@@ -1071,9 +1071,10 @@ theorem hausdorffMeasure_cantorSet_ge {N : ℕ} (hN : 2 ≤ N) :
   have hsum_F' : ∑ n ∈ F', ((Metric.ediam (t n)).toReal) ^ ((N : ℝ))⁻¹ < (1 : ℝ) / 8 := by
     have hfin : (∑ n ∈ F', ⨆ (_ : (t n).Nonempty), Metric.ediam (t n) ^ ((N : ℝ))⁻¹) <
         ENNReal.ofReal ((1 : ℝ) / 8) :=
-      lt_of_le_of_lt (ENNReal.sum_le_tsum F') hlt
+      lt_of_le_of_lt (sum_le_tsum F') hlt
     have hne_i : ∀ n ∈ F', (⨆ (_ : (t n).Nonempty), Metric.ediam (t n) ^ ((N : ℝ))⁻¹) ≠ ⊤ := fun n _ =>
-      ne_top_of_le_ne_top hsum_ne_top (ENNReal.le_tsum n)
+      ne_top_of_le_ne_top hsum_ne_top
+        (le_tsum (fun n => ⨆ (_ : (t n).Nonempty), Metric.ediam (t n) ^ ((N : ℝ))⁻¹) n)
     have h1 := ENNReal.toReal_strict_mono ENNReal.ofReal_ne_top hfin
     rw [ENNReal.toReal_ofReal (by norm_num), ENNReal.toReal_sum hne_i] at h1
     refine lt_of_eq_of_lt ?_ h1

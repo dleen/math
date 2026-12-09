@@ -144,13 +144,13 @@ end ForwardCore
 
 section Circle
 
-private def gridInterval (N i : ℕ) : Set ℝ :=
+private noncomputable def gridInterval (N i : ℕ) : Set ℝ :=
   Icc ((i : ℝ) / N) (((i : ℝ) + 1) / N)
 
-private def realGrid (N : ℕ) (cells : Finset ℕ) : Set ℝ :=
+private noncomputable def realGrid (N : ℕ) (cells : Finset ℕ) : Set ℝ :=
   ⋃ i ∈ cells, gridInterval N i
 
-private def circleGrid (N : ℕ) (cells : List ℕ) : Set UnitAddCircle :=
+private noncomputable def circleGrid (N : ℕ) (cells : List ℕ) : Set UnitAddCircle :=
   ((↑) : ℝ → UnitAddCircle) '' realGrid N cells.toFinset
 
 private theorem isClosed_circleGrid (N : ℕ) (cells : List ℕ) :
@@ -319,7 +319,7 @@ private def cells144 : List ℕ :=
     132, 133, 134, 135, 136, 137, 138, 139]
 
 /-- The closed grid-144 circle witness. -/
-def B144 : Set UnitAddCircle := circleGrid 144 cells144
+noncomputable def B144 : Set UnitAddCircle := circleGrid 144 cells144
 
 private theorem cells144_interior : ∀ i ∈ cells144, 0 < i ∧ i + 1 < 144 := by
   intro i hi
@@ -349,7 +349,7 @@ private def cells288 : List ℕ :=
     268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279]
 
 /-- The closed grid-288 circle witness. -/
-def B288 : Set UnitAddCircle := circleGrid 288 cells288
+noncomputable def B288 : Set UnitAddCircle := circleGrid 288 cells288
 
 private theorem cells288_interior : ∀ i ∈ cells288, 0 < i ∧ i + 1 < 288 := by
   intro i hi

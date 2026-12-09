@@ -150,17 +150,17 @@ theorem prune_knife_runs (r s : ℕ → ℕ) (t : ℕ → ℤ) (G : ℤ) (m : �
       subst hj'
       have hmod : (m - 1 + 1) % m = 0 := by
         rw [Nat.sub_add_cancel hm, Nat.mod_self]
-      simp only [ha, hδ, hmod, if_pos rfl]
+      simp only [ha, hδ, hmod, ite_eq_left rfl]
       rw [Nat.sub_add_cancel hm]
       linarith [hwrap]
     · -- j < m − 1: an interior run
       have hj' : j + 1 < m := hmid
       have hmod : (j + 1) % m = j + 1 := Nat.mod_eq_of_lt hj'
       have hne : j ≠ m - 1 := by omega
-      simp only [ha, hδ, hmod, if_neg hne]
+      simp only [ha, hδ, hmod, ite_eq_right hne]
       exact hstep j hj'
   have hneg : δ (m - 1) < 0 := by
-    simp only [hδ, if_pos rfl]
+    simp only [hδ, ite_eq_left rfl]
     linarith
   have hknife := prune_knife a r δ t m hchain htm (Nat.sub_lt hm one_pos) hneg
   -- rewrite the exponent of 2: Σ a_j = Σ (r_j + s_j)
@@ -193,7 +193,7 @@ theorem prune_knife_runs (r s : ℕ → ℕ) (t : ℕ → ℤ) (G : ℤ) (m : �
   intro j hj
   have hjm : j < m - 1 := mem_range.mp hj
   have hne : j ≠ m - 1 := by omega
-  have hδj : δ j = 2 ^ s j - 1 := by simp only [hδ, if_neg hne]
+  have hδj : δ j = 2 ^ s j - 1 := by simp only [hδ, ite_eq_right hne]
   have haj : (∑ k ∈ range j, a k) = ∑ k ∈ range j, (s k + r (k + 1)) := by
     refine sum_congr rfl fun k hk => ?_
     have hk' : k + 1 < m := by

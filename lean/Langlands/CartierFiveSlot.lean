@@ -572,19 +572,19 @@ theorem not_nonempty_finite_fiveSlotSurvivor {F : Set CircleT} (hF : F.Finite)
     obtain ⟨α, hαs, hαmax⟩ := s.exists_max_image (fun x => padicValNat 2 (addOrderOf x)) hs_ne
     have hα : α ∈ F := hF.mem_toFinset.mp hαs
     have hv2_pos : 0 < padicValNat 2 (addOrderOf α) := by
-      obtain ⟨y, hy, hy_notodd⟩ := hnotodd
-      have hy_even : Even (addOrderOf y) := Nat.not_odd_iff_even.mp hy_notodd
+      obtain ⟨y, hy, hy_even⟩ := hnotodd
       have hy_pos : 0 < addOrderOf y := addOrderOf_pos_iff.mpr (hfin y hy)
       have hy_dvd : 2 ∣ addOrderOf y := even_iff_two_dvd.mp hy_even
       have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-      have hy_v2 : 1 ≤ padicValNat 2 (addOrderOf y) :=
-        one_le_padicValNat_of_dvd hy_pos.ne' hy_dvd
+      have hy_v2 : 1 ≤ padicValNat 2 (addOrderOf y) := by
+        rw [Nat.padicValNat_def]; exact one_le_multiplicity_of_dvd hy_pos.ne' hy_dvd
       have := hαmax y (hF.mem_toFinset.mpr hy)
       omega
     have hα_pos : 0 < addOrderOf α := addOrderOf_pos_iff.mpr (hfin α hα)
     have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
     have h2dvd : 2 ∣ addOrderOf α := by
-      have := pow_padicValNat_dvd (p := 2) (n := addOrderOf α)
+      have : 2 ^ padicValNat 2 (addOrderOf α) ∣ addOrderOf α := by
+        rw [Nat.padicValNat_def]; exact pow_multiplicity_dvd 2 (addOrderOf α)
       exact dvd_trans (dvd_pow_self 2 hv2_pos.ne') this
     have hα_even : Even (addOrderOf α) := even_iff_two_dvd.mpr h2dvd
     obtain ⟨w, hw⟩ := exists_two_nsmul α
@@ -595,7 +595,8 @@ theorem not_nonempty_finite_fiveSlotSurvivor {F : Set CircleT} (hF : F.Finite)
       obtain ⟨k, hk⟩ := h2dvd
       exact ⟨k, by omega⟩
     have hv2_w : padicValNat 2 (addOrderOf w) = padicValNat 2 (addOrderOf α) + 1 := by
-      rw [hw_ord, padicValNat.mul (by decide) hα_pos.ne', padicValNat.self (by decide), add_comm]
+      rw [hw_ord, Nat.padicValNat_def, Nat.padicValNat_def,
+        Nat.multiplicity_mul (by decide) hα_pos.ne', Nat.multiplicity_self (by decide), add_comm]
     have h3w_ord : addOrderOf (3 • w) = addOrderOf w / Nat.gcd (addOrderOf w) 3 := by
       have hpos : 0 < addOrderOf w / Nat.gcd (addOrderOf w) 3 :=
         Nat.div_pos (Nat.le_of_dvd (by omega) (Nat.gcd_dvd_left _ _))
@@ -629,7 +630,8 @@ theorem not_nonempty_finite_fiveSlotSurvivor {F : Set CircleT} (hF : F.Finite)
       have hg_dvd3 : Nat.gcd (addOrderOf w) 3 ∣ 3 := Nat.gcd_dvd_right _ 3
       have hg_pos : 0 < Nat.gcd (addOrderOf w) 3 := Nat.gcd_pos_of_pos_right _ (by decide)
       have hg_v2 : padicValNat 2 (Nat.gcd (addOrderOf w) 3) = 0 := by
-        apply padicValNat.eq_zero_of_not_dvd
+        rw [Nat.padicValNat_def]
+        apply multiplicity_eq_zero_of_not_dvd
         intro h2g
         have := dvd_trans h2g hg_dvd3
         omega
@@ -641,17 +643,20 @@ theorem not_nonempty_finite_fiveSlotSurvivor {F : Set CircleT} (hF : F.Finite)
         have : addOrderOf (3 • w) = 0 := by omega
         rw [this, zero_mul] at hmul; omega
       have := congrArg (padicValNat 2) hmul
-      rw [padicValNat.mul h3w_pos.ne' hg_pos.ne', hg_v2, add_zero, hv2_w] at this
+      rw [Nat.padicValNat_def, Nat.multiplicity_mul h3w_pos.ne' hg_pos.ne',
+        ← Nat.padicValNat_def, ← Nat.padicValNat_def, hg_v2, add_zero, hv2_w] at this
       exact this
     have h4_3w : 4 ∣ addOrderOf (3 • w) := by
       have h2sq : 2 ^ 2 ∣ 2 ^ padicValNat 2 (addOrderOf (3 • w)) :=
         Nat.pow_dvd_pow 2 (by omega)
-      exact dvd_trans h2sq pow_padicValNat_dvd
+      have hdv : 2 ^ padicValNat 2 (addOrderOf (3 • w)) ∣ addOrderOf (3 • w) := by
+        rw [Nat.padicValNat_def]; exact pow_multiplicity_dvd 2 _
+      exact dvd_trans h2sq hdv
     have h3w_fin : IsOfFinAddOrder (3 • w) := by
       rw [← addOrderOf_pos_iff]
       by_contra h0; push Not at h0
       have h0' : addOrderOf (3 • w) = 0 := by omega
-      rw [h0', padicValNat_zero_right _] at hv2_3w; omega
+      rw [h0', Nat.padicValNat_def, multiplicity_zero_right] at hv2_3w; omega
     have h0 : slot 0 w ∈ F := by simpa [slot, hw] using hα
     obtain ⟨j, hjne, hjmem⟩ := hsurv w 0 h0
     have hj_le : padicValNat 2 (addOrderOf (slot j w)) ≤ padicValNat 2 (addOrderOf α) :=
@@ -677,7 +682,8 @@ theorem not_nonempty_finite_fiveSlotSurvivor {F : Set CircleT} (hF : F.Finite)
   have hw_fin : IsOfFinAddOrder w := addOrderOf_pos_iff.mp (by omega)
   have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
   have hv3_w : padicValNat 3 (addOrderOf w) = padicValNat 3 (addOrderOf α) + 1 := by
-    rw [hw_ord, padicValNat.mul (by decide) hα_pos.ne', padicValNat.self (by decide), add_comm]
+    rw [hw_ord, Nat.padicValNat_def, Nat.padicValNat_def,
+      Nat.multiplicity_mul (by decide) hα_pos.ne', Nat.multiplicity_self (by decide), add_comm]
   have h2w_ord : addOrderOf (2 • w) = addOrderOf w := by
     rw [addOrderOf_eq_iff (by omega : 0 < addOrderOf w)]
     refine ⟨by rw [← mul_smul, mul_comm, mul_smul, addOrderOf_nsmul_eq_zero, smul_zero],

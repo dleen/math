@@ -803,4 +803,108 @@ theorem periodic_profile_variational_defect_ge {q : ℕ} [NeZero q] (φ : ZMod q
   · rintro rfl
     simp [meanSqSubOne, mean]
 
+
+/-- Nonuniform periodic variational defect for residue-class basin densities `d : ZMod q → ℝ`
+with total density `δ = ∑ a, d a`. -/
+noncomputable def nonuniformVariationalDefect {q : ℕ} [NeZero q] (d : ZMod q → ℝ)
+    (φ : ZMod q → ℝ) : ℝ :=
+  let δ := ∑ a : ZMod q, d a
+  (1 / (q : ℝ)) * (∑ a : ZMod q, φ a ^ 2) - (2 / δ) * (∑ a : ZMod q, d a * φ a) + 1 / δ
+
+/-- General (nonuniform) periodic variational defect: when each residue class `B ∩ (a + qℤ)`
+has natural density `d a` with total density `δ = ∑ a, d a > 0`, the normalized squared
+distance of the scaled `q`-periodic profile `φ` to the optimal residual converges as `η ↘ 1`
+to `(1/q) ∑ φ(a)² - (2/δ) ∑ d(a) φ(a) + 1/δ`. -/
+theorem periodic_profile_variational_defect_nonuniform {q : ℕ} [NeZero q]
+    (d : ZMod q → ℝ) (hδ : 0 < ∑ a : ZMod q, d a) (φ : ZMod q → ℝ)
+    (hB : ∀ a : ZMod q, Tendsto
+      (fun N : ℕ => (count (basin ∩ residueClass q a) N : ℝ) / N) atTop
+      (𝓝 (d a))) :
+    Tendsto (fun η => ‖((η - 1 : ℝ) : ℂ) • dirichletProfile η φ - optimalResidual η‖ ^ 2 /
+      (η - 1)) (𝓝[>] 1) (𝓝 (nonuniformVariationalDefect d φ)) := by
+  set δ := ∑ a : ZMod q, d a
+  have hq : (q : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne q)
+  have hres (a : ZMod q) : Tendsto (fun η => normalizedMass η (residueClass q a))
+      (𝓝[>] 1) (𝓝 (1 / (q : ℝ))) := tendsto_normalized_dirichletMass (residueClass_density a)
+  have hb (a : ZMod q) : Tendsto (fun η => normalizedMass η (basin ∩ residueClass q a))
+      (𝓝[>] 1) (𝓝 (d a)) := tendsto_normalized_dirichletMass (hB a)
+  have hbasin : Tendsto (fun η => normalizedMass η basin) (𝓝[>] 1) (𝓝 δ) := by
+    apply (tendsto_finsetSum Finset.univ (fun a _ => hb a)).congr'
+    filter_upwards [self_mem_nhdsWithin] with η (hη : 1 < η)
+    exact (mass_partition (q := q) hη basin).symm
+  have ht (a : ZMod q) : Tendsto (fun η =>
+      normalizedMass η (residueClass q a) * φ a ^ 2 +
+        normalizedMass η (basin ∩ residueClass q a) *
+          ((φ a - (normalizedMass η basin)⁻¹) ^ 2 - φ a ^ 2)) (𝓝[>] 1)
+      (𝓝 (1 / (q : ℝ) * φ a ^ 2 + d a * ((φ a - δ⁻¹) ^ 2 - φ a ^ 2))) :=
+    ((hres a).mul_const (φ a ^ 2)).add ((hb a).mul
+      (((tendsto_const_nhds.sub (hbasin.inv₀ hδ.ne')).pow 2).sub_const (φ a ^ 2)))
+  have heq : (∑ a : ZMod q, (1 / (q : ℝ) * φ a ^ 2 +
+      d a * ((φ a - δ⁻¹) ^ 2 - φ a ^ 2))) = nonuniformVariationalDefect d φ := by
+    calc
+      _ = ∑ a : ZMod q, (1 / (q : ℝ) * φ a ^ 2 - (2 / δ) * (d a * φ a) + d a / δ ^ 2) := by
+        apply Finset.sum_congr rfl
+        intro a _
+        field_simp [hδ.ne', hq]
+        ring
+      _ = (∑ a : ZMod q, 1 / (q : ℝ) * φ a ^ 2) - (∑ a : ZMod q, (2 / δ) * (d a * φ a)) +
+          (∑ a : ZMod q, d a / δ ^ 2) := by
+        rw [Finset.sum_add_distrib, Finset.sum_sub_distrib]
+      _ = (1 / (q : ℝ)) * (∑ a : ZMod q, φ a ^ 2) - (2 / δ) * (∑ a : ZMod q, d a * φ a) +
+          δ / δ ^ 2 := by
+        rw [← Finset.mul_sum, ← Finset.mul_sum, ← Finset.sum_div]
+      _ = nonuniformVariationalDefect d φ := by
+        dsimp only [nonuniformVariationalDefect]
+        change (1 / (q : ℝ)) * (∑ a : ZMod q, φ a ^ 2) - (2 / δ) * (∑ a : ZMod q, d a * φ a) + δ / δ ^ 2 =
+          (1 / (q : ℝ)) * (∑ a : ZMod q, φ a ^ 2) - (2 / δ) * (∑ a : ZMod q, d a * φ a) + 1 / δ
+        have h1 : δ / δ ^ 2 = 1 / δ := by field_simp [hδ.ne']
+        rw [h1]
+  rw [← heq]
+  apply (tendsto_finsetSum Finset.univ (fun a _ => ht a)).congr'
+  filter_upwards [self_mem_nhdsWithin] with η (hη : 1 < η)
+  exact (normalizedProfile_distance hη φ).symm
+
+/-- Exact square-completion lower bound and unique minimizer for the nonuniform periodic
+variational defect: minimized uniquely at `φ a = q * d a / δ`. -/
+theorem nonuniformVariationalDefect_ge {q : ℕ} [NeZero q] (d : ZMod q → ℝ)
+    (hδ : 0 < ∑ a : ZMod q, d a) (φ : ZMod q → ℝ) :
+    let δ := ∑ a : ZMod q, d a
+    1 / δ - (q : ℝ) / δ ^ 2 * (∑ a : ZMod q, d a ^ 2) ≤ nonuniformVariationalDefect d φ ∧
+      (nonuniformVariationalDefect d φ = 1 / δ - (q : ℝ) / δ ^ 2 * (∑ a : ZMod q, d a ^ 2) ↔
+        φ = fun a => (q : ℝ) * d a / δ) := by
+  intro δ
+  have hq_pos : (0 : ℝ) < (q : ℝ) := Nat.cast_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne q))
+  have hq : (q : ℝ) ≠ 0 := hq_pos.ne'
+  have hident : nonuniformVariationalDefect d φ -
+      (1 / δ - (q : ℝ) / δ ^ 2 * (∑ a : ZMod q, d a ^ 2)) =
+      (1 / (q : ℝ)) * ∑ a : ZMod q, (φ a - (q : ℝ) * d a / δ) ^ 2 := by
+    have hterm : ∀ a : ZMod q,
+        (1 / (q : ℝ)) * (φ a - (q : ℝ) * d a / δ) ^ 2 =
+          (1 / (q : ℝ)) * φ a ^ 2 - (2 / δ) * (d a * φ a) + (q : ℝ) / δ ^ 2 * d a ^ 2 := by
+      intro a; field_simp [hq, hδ.ne']; ring
+    have hrhs : (1 / (q : ℝ)) * ∑ a : ZMod q, (φ a - (q : ℝ) * d a / δ) ^ 2 =
+        (1 / (q : ℝ)) * (∑ a : ZMod q, φ a ^ 2) - (2 / δ) * (∑ a : ZMod q, d a * φ a) +
+          (q : ℝ) / δ ^ 2 * (∑ a : ZMod q, d a ^ 2) := by
+      rw [Finset.mul_sum, Finset.sum_congr rfl fun a _ => hterm a,
+          Finset.sum_add_distrib, Finset.sum_sub_distrib,
+          ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum]
+    rw [hrhs]
+    dsimp only [nonuniformVariationalDefect]
+    ring
+  have hnonneg : 0 ≤ (1 / (q : ℝ)) * ∑ a : ZMod q, (φ a - (q : ℝ) * d a / δ) ^ 2 :=
+    mul_nonneg (by positivity) (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+  refine ⟨by linarith, ?_⟩
+  constructor
+  · intro heq
+    have hz : (1 / (q : ℝ)) * ∑ a : ZMod q, (φ a - (q : ℝ) * d a / δ) ^ 2 = 0 := by linarith
+    have hsum0 : ∑ a : ZMod q, (φ a - (q : ℝ) * d a / δ) ^ 2 = 0 :=
+      (mul_eq_zero.mp hz).resolve_left (by positivity)
+    have ht := (Finset.sum_eq_zero_iff_of_nonneg
+      (fun a (_ : a ∈ Finset.univ) => sq_nonneg (φ a - (q : ℝ) * d a / δ))).mp hsum0
+    funext a
+    exact sub_eq_zero.mp (sq_eq_zero_iff.mp (ht a (Finset.mem_univ a)))
+  · rintro rfl
+    simp only [sub_self, zero_pow (by norm_num : 2 ≠ 0), Finset.sum_const_zero, mul_zero] at hident
+    linarith
+
 end Langlands.CartierObstructions

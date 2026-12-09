@@ -2,6 +2,7 @@ import Langlands.SyracuseMeasureBook.Peak
 import Langlands.SyracuseMeasureBook.Orbit
 import Langlands.SyracuseMeasureBook.Records
 import Mathlib.NumberTheory.Padics.ProperSpace
+import Mathlib.Topology.Algebra.Group.Units
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
 /-! # Retaining unit carries at the last gap

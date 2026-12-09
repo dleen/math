@@ -141,9 +141,9 @@ private lemma backward_one_step {v e : ℕ} (hv : Odd v) (he : 1 ≤ e)
     unfold syracuseVal
     rw [h3u1]
     have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-    rw [padicValNat.mul (by positivity) (by omega),
-        padicValNat.prime_pow,
-        padicValNat.eq_zero_of_not_dvd h2ndvd_v, add_zero]
+    rw [Nat.padicValNat_def, Nat.multiplicity_mul (by positivity) (by omega),
+        Nat.multiplicity_prime_pow,
+        multiplicity_eq_zero_of_not_dvd h2ndvd_v, add_zero]
   have hstep : syracuseStep u = v := by
     unfold syracuseStep
     rw [h3u1, hval, Nat.mul_div_cancel_left v (by positivity)]

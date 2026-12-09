@@ -404,9 +404,9 @@ private lemma polynomial_descent_sample (P : Polynomial ℤ) (hP : 0 < P.natDegr
       exact (Finset.mem_filter.mp hj).2
     have hγ : 0 < γ := (show 0 < (2 : ℝ) ^ e / (4 * hi) by positivity).trans_le hclock.1
     have hfrac : γ ≤ (M : ℝ) ^ (-(1 / 32 : ℝ)) := by
+      have hexp32 : -(1 / 32 : ℝ) - -(1 / 16 : ℝ) = 1 / 32 := by norm_num
       have h := scaled_rpow_le hM0 (s := -(1 / 16 : ℝ)) (t := -(1 / 32 : ℝ))
-        (C := 1 / L) (by
-          rwa [show -(1 / 32 : ℝ) - -(1 / 16) = 1 / 32 by norm_num])
+        (C := 1 / L) (by rw [hexp32]; exact hfreq)
       refine (hclock.2.trans (div_le_div_of_nonneg_right
         ((pow_le_pow_right₀ (by norm_num) heb).trans hblo) hlo.le)).trans ?_
       dsimp only [lo]

@@ -580,6 +580,7 @@ theorem fixed_root_criterion_iff : L_H = 1 ↔ ∀ x : ℤ_[3]ˣ,
     filter_upwards [eventually_gt_atTop 0] with m hm
     linarith only [D_le_fairLong m x,(hx m hm).2]
 
+set_option maxHeartbeats 400000 in
 theorem fixed_root_implies_all_p_expansion (h : L_H = 1) {p : ℝ} (hp : 0 < p) (hp' : p < 1) :
     (meanWeight p)⁻¹ < L p := by
   rw [← (minDensity_root_limit p).liminf_eq]

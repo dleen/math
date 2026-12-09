@@ -65,9 +65,9 @@ namespace DReflection
 parameters; `a = 3`, `d = 1` is the Collatz shortcut map. -/
 def U (a d x : ℤ) : ℤ := if Even x then x / 2 else (a * x + d) / 2
 
-theorem U_of_even {a d x : ℤ} (hx : Even x) : U a d x = x / 2 := if_pos hx
+theorem U_of_even {a d x : ℤ} (hx : Even x) : U a d x = x / 2 := ite_eq_left hx
 
-theorem U_of_not_even {a d x : ℤ} (hx : ¬ Even x) : U a d x = (a * x + d) / 2 := if_neg hx
+theorem U_of_not_even {a d x : ℤ} (hx : ¬ Even x) : U a d x = (a * x + d) / 2 := ite_eq_right hx
 
 theorem two_mul_U_of_even {a d x : ℤ} (hx : Even x) : 2 * U a d x = x := by
   rw [U_of_even hx]
@@ -241,14 +241,14 @@ theorem s2_succ_add_padicValNat (y : ℕ) :
       have hy2 : y = 2 * m := by omega
       subst hy2
       have hodd : ¬ (2 ∣ 2 * m + 1) := by omega
-      rw [s2_two_mul_add_one, s2_two_mul, padicValNat.eq_zero_of_not_dvd hodd]
+      rw [s2_two_mul_add_one, s2_two_mul, Nat.padicValNat_def, multiplicity_eq_zero_of_not_dvd hodd]
     · obtain ⟨m, hm⟩ := hy
       subst hm
       have hstep : 2 * m + 1 + 1 = 2 * (m + 1) := by omega
       have hv : padicValNat 2 (2 * (m + 1)) = 1 + padicValNat 2 (m + 1) := by
-        rw [padicValNat.mul (by norm_num) (by omega)]
-        congr 1
-        exact padicValNat.self (by norm_num)
+        rw [Nat.padicValNat_def, Nat.padicValNat_def,
+          Nat.multiplicity_mul (by norm_num) (by omega),
+          Nat.multiplicity_self (by norm_num)]
       have hih := ih m (by omega)
       rw [hstep, s2_two_mul, hv, s2_two_mul_add_one]
       omega
@@ -297,7 +297,8 @@ theorem s2_reflect {L x y : ℕ} (hx : 0 < x) (h : x + y = 2 ^ L) :
 theorem s2_reflect_odd {L x y : ℕ} (hx : Odd x) (h : x + y = 2 ^ L) :
     s2 x + s2 y = L + 1 := by
   obtain ⟨m, hm⟩ := hx
-  have hv : padicValNat 2 x = 0 := padicValNat.eq_zero_of_not_dvd (by omega)
+  have hv : padicValNat 2 x = 0 := by
+    rw [Nat.padicValNat_def]; exact multiplicity_eq_zero_of_not_dvd (by omega)
   have := s2_reflect (L := L) (x := x) (y := y) (by omega) h
   omega
 
@@ -306,7 +307,7 @@ both signs of the offset, and the reflection identity fails there: Mathlib's
 junk convention gives `v₂(0) = 0`, so the left side is `1`, not `L + 1`. -/
 theorem s2_reflect_at_zero (L : ℕ) :
     s2 0 + s2 (2 ^ L) + padicValNat 2 0 = 1 := by
-  simp [s2_two_pow]
+  simp [s2_two_pow, Nat.padicValNat_def]
 
 theorem s2_reflect_fails_at_zero {L : ℕ} (hL : 0 < L) :
     s2 0 + s2 (2 ^ L) + padicValNat 2 0 ≠ L + 1 := by

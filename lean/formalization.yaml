@@ -1,10 +1,10 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# Catalog of papers in dleen/math with Lean 4 formalizations. Paths are relative to lean/.
-version: "v0.4"
+# Catalog of papers in dleen/math with Lean 4 (v4.36.0) formalizations. Paths are relative to lean/.
+version: "v0.5"
 
 project:
   name: "dleen/math Lean 4 formalizations"
-  description: "Standalone Mathlib-only Lean 4 formalizations accompanying the manuscripts in dleen/math."
+  description: "Standalone Lean 4 (v4.36.0) formalizations accompanying 41 manuscripts in dleen/math (40 tractable manuscripts plus conditional Paper 30 audited separately in AuditConditionalAbc.lean)."
   authors: ["David Leen"]
   license: "Apache-2.0"
 
@@ -13,19 +13,73 @@ sources:
     authors: ["David Leen"]
     id: ../preprints/01-algebraic-base-complexity/paper.pdf
     type: article
-    module: DleenMath.AlgebraicBaseComplexity
+    module: DleenMath.AlgebraicBaseComplexityUnconditional
 
   - title: "Multi-Scale Preimage Rigidity on Compact Abelian Groups: Polynomial-Logarithmic Gauges, Diophantine Genericity, Entropy Dimension, and Mahler Boundaries"
     authors: ["David Leen"]
     id: ../preprints/02-multiscale-preimage-rigidity/paper.pdf
     type: article
-    module: DleenMath.MultiScale.MultiScaleDeepBook
+    module: DleenMath.MultiScale.CriticalMeasure
 
   - title: "Exterior-Commutator Independence and Centered-Height Packing in Division Towers"
     authors: ["David Leen"]
     id: ../preprints/03-elliptic-division-towers/paper.pdf
     type: article
     module: DleenMath.DivisionTowerBook
+
+  - title: "Factor Complexity of Generalized Collatz Maps and Rational-Base Carry Words"
+    authors: ["David Leen"]
+    id: ../preprints/04-generalized-collatz-complexity/paper.pdf
+    type: article
+    module: DleenMath.GeneralizedCollatzComplexity
+
+  - title: "Independent Cubic Rank Gains and Exponential 3-Selmer Growth at Consecutive Collatz Records"
+    authors: ["David Leen"]
+    id: ../preprints/05-cubic-rank-gains-collatz/paper.pdf
+    type: article
+    module: Langlands.Paper05SelmerAndRootNumbers
+
+  - title: "Overlapping Kummer Data and Independent Division Towers at Collatz First Crossings"
+    authors: ["David Leen"]
+    id: ../preprints/06-overlapping-kummer-towers/paper.pdf
+    type: article
+    module: DleenMath.OverlappingKummerTowers
+
+  - title: "Archimedean Clustering and Exponential Growth of Elliptic Division Fields"
+    authors: ["David Leen"]
+    id: ../preprints/07-clustered-points-division-fields/paper.pdf
+    type: article
+    module: DleenMath.ClusteredDivisionFields
+
+  - title: "Exact Ramification Capacity and Heisenberg Carrier Bills for Class-Two Division Flags"
+    authors: ["David Leen"]
+    id: ../preprints/08-heisenberg-carrier-capacity/paper.pdf
+    type: article
+    module: DleenMath.HeisenbergCarrierBills
+
+  - title: "Range, Basin Distance, and Periodic Obstructions for the Collatz Transfer Operator on Weighted Dirichlet Space"
+    authors: ["David Leen"]
+    id: ../preprints/09-dirichlet-cartier-basin-distance/paper.pdf
+    type: article
+    module: Langlands.Paper09Computability
+
+  - title: "First-Passage Descent for Polynomial Collatz Starts at Integer and Prime Parameters"
+    authors: ["David Leen"]
+    id: ../preprints/10-polynomial-collatz-passage-descent/paper.pdf
+    type: article
+    module: Langlands.PadicPullback
+
+  - title: "Exceptional Cylinders, Multifractal Spectrum, and Clock-Resolved Moments of the 3-Adic Syracuse Law"
+    authors: ["David Leen"]
+    id: ../preprints/11-syracuse-measure-exceptional-moments/paper.pdf
+    type: article
+    module: DleenMath.SyracuseSpectrumBridge
+
+  - title: "Open-Path First-Crossing Descent and Infinite Schedule Sieving for the Collatz Map"
+    authors: ["David Leen"]
+    id: ../preprints/12-effective-collatz-run-bounds/paper.pdf
+    type: article
+    module: Langlands.Paper12Completion
 
   - title: "Unconditional Automorphic Descent from GL₇ to G₂ via Residual Spherical Unitarity"
     authors: ["David Leen"]
@@ -39,20 +93,164 @@ sources:
     type: article
     module: DleenMath.ExceptionalUnitarityCertificate
 
-  - title: "Multi-Scale Preimage Rigidity: Forward Core and Smaller Circle Witnesses"
+  - title: "Cubic Brauer Classes and Weight-One Cusp Forms on Terminating Collatz Trajectories"
     authors: ["David Leen"]
-    id: ../preprints/02-multiscale-preimage-rigidity/paper.pdf
+    id: ../preprints/15-cubic-brauer-weight-one-collatz/paper.pdf
     type: article
-    module: DleenMath.MultiScale.ForwardCoreAndThin
+    module: Langlands.BrauerGenericTwoBlock
 
-  - title: "Exact Ramification Capacity and Heisenberg Carrier Bills for Class-Two Division Flags"
+  - title: "Frobenius History Fields and an Exact Criterion for Reaching 1"
     authors: ["David Leen"]
-    id: ../preprints/08-heisenberg-carrier-capacity/paper.pdf
+    id: ../preprints/16-frobenius-history-fields-collatz/paper.pdf
     type: article
-    module: DleenMath.CarrierCapacity
+    module: Langlands.JointAutomorphisms
 
-  - title: "Exceptional Cylinders, Multifractal Spectrum, and Clock-Resolved Moments of the 3-Adic Syracuse Law"
+  - title: "Weighted Prefix Division and Consecutive Flag Telescoping: A Companion to Heisenberg Carrier Capacity"
     authors: ["David Leen"]
-    id: ../preprints/11-syracuse-measure-exceptional-moments/paper.pdf
+    id: ../preprints/17-weighted-division-consecutive-flags/paper.pdf
     type: article
-    module: DleenMath.SyracuseSpectrumBridge
+    module: DleenMath.WeightedDivisionFlags
+
+  - title: "Exact Interval Endpoints for Fractional Parts of ξ(p/q)^n and Near Repetitions"
+    authors: ["David Leen"]
+    id: ../preprints/18-exact-interval-endpoints-near-repetitions/paper.pdf
+    type: article
+    module: DleenMath.IntervalEndpointsNearRepetitions
+
+  - title: "Closed-Support Nullity, Critical Gauge, and Cantor Geometry of the Collatz Terminal Residue Law"
+    authors: ["David Leen"]
+    id: ../preprints/19-terminal-residue-cantor-support/paper.pdf
+    type: article
+    module: DleenCollatz.TerminalResidueCantor
+
+  - title: "Odd Amplitude, Exact Strip Entropy, and Sparse Defects in Positive Collatz Cycles"
+    authors: ["David Leen"]
+    id: ../preprints/20-flat-collatz-cycles-amplitude/paper.pdf
+    type: article
+    module: DleenCollatz.FlatCyclesAmplitude
+
+  - title: "Pointwise Local Limit Laws, Rate Equivalences, and Computability of the Collatz Stopping-Time Histogram"
+    authors: ["David Leen"]
+    id: ../preprints/21-pointwise-clock-laws-computability/paper.pdf
+    type: article
+    module: DleenCollatz.PointwiseClockLaws
+
+  - title: "Polynomial Collatz Negative Drift and Haar Measure Preservation"
+    authors: ["David Leen"]
+    id: ../preprints/22-polynomial-collatz-negative-drift/paper.pdf
+    type: article
+    module: DleenMath.PolynomialCollatzNegativeDrift
+
+  - title: "Whole-Descent Benford Ergodicity and Syracuse Valuation Laws"
+    authors: ["David Leen"]
+    id: ../preprints/23-whole-descent-benford-ergodicity/paper.pdf
+    type: article
+    module: DleenCollatz.WholeDescentBenford
+
+  - title: "Collatz Fibre Equidistribution, Ternary Moduli, Primes and Semiprimes, and Explicit Excursion Exponents"
+    authors: ["David Leen"]
+    id: ../preprints/24-collatz-fibre-equidistribution-primes/paper.pdf
+    type: article
+    module: DleenCollatz.FibreEquidistribution
+
+  - title: "Prescribed Collatz Continuations Beyond the Binary Digit Horizon"
+    authors: ["David Leen"]
+    id: ../preprints/25-prescribed-collatz-continuations-horizon/paper.pdf
+    type: article
+    module: DleenCollatz.PrescribedContinuations
+
+  - title: "Extremal Lattice Skewness in Binary Windows and Square Hankel Nullity"
+    authors: ["David Leen"]
+    id: ../preprints/26-extremal-lattice-skewness-binary-windows/paper.pdf
+    type: article
+    module: DleenMath.LatticeSkewness
+
+  - title: "Exact Rates in Collatz Synchronization"
+    authors: ["David Leen"]
+    id: ../preprints/collatz-synchronization-rates/paper.pdf
+    type: article
+    module: DleenCollatz.SynchronizationRates
+
+  - title: "Quantitative Synchronization of Collatz Trajectories"
+    authors: ["David Leen"]
+    id: ../preprints/gao-tao-coalescence/paper.pdf
+    type: article
+    module: Collatz.ShortcutPair
+
+  - title: "Gao's Dyadic Density-One Coalescence Conjecture"
+    authors: ["David Leen"]
+    id: ../preprints/gao-density-one/paper.pdf
+    type: article
+    module: DleenCollatz.GaoDensityOneQuantitative
+
+  - title: "Extremal Stopping-Time Coefficients for the Collatz Map"
+    authors: ["David Leen"]
+    id: ../preprints/collatz-extremal-coefficients/paper.pdf
+    type: article
+    module: DleenCollatz.ExtremalCoefficients
+
+  - title: "Tilted 3-Adic Syracuse Laws: Absolute Continuity, Dimension and the Limits of L²"
+    authors: ["David Leen"]
+    id: ../preprints/tilted-syracuse-laws/paper.pdf
+    type: article
+    module: DleenCollatz.TiltedSyracuseLaws
+
+  - title: "A Question of Gao on Neighboring Collatz Trajectories"
+    authors: ["David Leen"]
+    id: ../preprints/gao-count-rigidity/paper.pdf
+    type: article
+    module: DleenCollatz.GaoCountRigidity
+
+  - title: "The Mean Relative Maximum of Collatz Trajectories"
+    authors: ["David Leen"]
+    id: ../preprints/collatz-mean-maximum/paper.pdf
+    type: article
+    module: DleenCollatz.MeanMaximum
+
+  - title: "Conditional abc and Vojta Consequences for Collatz Orbits and Cycles: Circuit Base Collapse, Visible Prime Floors, Gap-Chain Doubling, and Finite-Horizon Barriers"
+    authors: ["David Leen"]
+    id: ../preprints/30-conditional-abc-vojta-collatz/paper.pdf
+    type: article
+    module: Langlands.AbcHeight1GapChain
+
+  - title: "Brownian Motion in Collatz Orbits: Scaled Minimum Laws and Donsker Invariance"
+    authors: ["David Leen"]
+    id: ../preprints/collatz-brownian-motion/paper.pdf
+    type: article
+    module: DleenCollatz.BrownianMotion
+
+  - title: "Exterior-Cube Pole Bounds for GL₈, Converse Characterization of Ad(GL₃), and Proper Twisted Endoscopic Transfer to PGSO₈"
+    authors: ["David Leen"]
+    id: ../preprints/28-gl8-gl3-exterior-cube-converse/paper.pdf
+    type: article
+    module: Langlands.ExteriorCubeConverse
+
+  - title: "Two-Level Weight Connectivity, Linear Lowering Crossings in Relative Langlands Duality, and Orbit-Dimension Stability for Vogan Varieties"
+    authors: ["David Leen"]
+    id: ../preprints/29-two-level-weight-structure-bzsv/paper.pdf
+    type: article
+    module: Langlands.TwoLevelWeightBZSV
+
+  - title: "Abstract Two-Level Weight Cuts and the Whittaker-Twisted Ben-Zvi–Sakellaridis–Venkatesh Conjecture"
+    authors: ["David Leen"]
+    id: ../preprints/31-whittaker-twisted-bzsv/paper.pdf
+    type: article
+    module: Langlands.WhittakerTwistedBZSV
+
+  - title: "Two-Sided Sharpening of Chenevier's Hypersurface Constant via Reshaped Weil Windows, Rankin–Selberg Positivity, and Level-One Symplectic Witnesses"
+    authors: ["David Leen"]
+    id: ../preprints/32-hypersurface-constant-sharpening/paper.pdf
+    type: article
+    module: Langlands.HypersurfaceConstant
+
+  - title: "Fixed-Flag Twisted Character Germs, Bi-Torsor Wavefront Collapse, and the GL₅ Speh Quotient for Every Odd Residual Characteristic"
+    authors: ["David Leen"]
+    id: ../preprints/33-fixed-flag-twisted-germs/paper.pdf
+    type: article
+    module: Langlands.FixedFlagTwistedGerms
+
+  - title: "All-Rank Acceptability for Spin(n), GSpin(n), and Exceptional Groups"
+    authors: ["David Leen"]
+    id: ../preprints/34-all-rank-spin-acceptability/paper.pdf
+    type: article
+    module: Langlands.AllRankSpinAcceptability

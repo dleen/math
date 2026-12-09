@@ -43,8 +43,8 @@ theorem hit_time_unique {α : Type*} {f : α → α} {source target : α} {d e :
     (he : (f^[e]) source = target) : d = e :=
   PredecessorDensity.hit_time_unique_of_no_return h hd he
 
-theorem oddPart_factorization (n : ℕ) : 2 ^ padicValNat 2 n * oddPart n = n :=
-  Nat.pow_padicValNat_mul_divMaxPow 2 n
+theorem oddPart_factorization (n : ℕ) : 2 ^ padicValNat 2 n * oddPart n = n := by
+  rw [Nat.padicValNat_def]; exact Nat.pow_multiplicity_mul_divMaxPow 2 n
 
 /-- Exact dictionary with the usual quotient-by-valuation formula. -/
 theorem oddPart_eq_division (n : ℕ) : oddPart n = n / 2 ^ padicValNat 2 n := by
@@ -79,7 +79,7 @@ theorem syracuse_eq_oddPart_of_edge {r a e : ℕ}
 theorem ordinary_iterate_of_edge {r a e : ℕ} (hr : Odd r)
     (h : 3 * r + 1 = 2 ^ e * a) : (Collatz.step^[e + 1]) r = a := by
   rw [Function.iterate_succ_apply, Collatz.step,
-    if_neg (Nat.not_even_iff_odd.mpr hr), h]
+    ite_eq_right (Nat.not_even_iff_odd.mpr hr), h]
   exact TerminalRoot.iterate_dyadic e a
 
 theorem ordinary_reaches_of_edge {r a e : ℕ} (hr : Odd r)

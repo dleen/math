@@ -139,8 +139,8 @@ theorem adjacent_identity (x : ℕ) :
 theorem two_block_control : step 31 = 121 ∧ step 121 = 91 := by
   have valuation (e t : ℕ) (ht : t ≠ 0) (ho : ¬ 2 ∣ t) :
       padicValNat 2 (2 ^ e * t) = e := by
-    rw [padicValNat_base_pow_mul (by norm_num) ht,
-      padicValNat.eq_zero_of_not_dvd ho, Nat.zero_add]
+    rw [Nat.padicValNat_def, multiplicity_base_pow_mul (by norm_num) ht,
+      multiplicity_eq_zero_of_not_dvd ho, Nat.zero_add]
   have hk31 : k 31 = 5 := by
     change padicValNat 2 32 = 5
     rw [show 32 = 2 ^ 5 * 1 by norm_num]

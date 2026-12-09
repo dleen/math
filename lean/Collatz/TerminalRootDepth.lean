@@ -54,7 +54,7 @@ theorem path_iterate {r u : ℕ} {w : List ℕ} (h : OddPath r w u) :
         simp only [List.sum_cons, List.length_cons]
         omega
       rw [htime, Function.iterate_add_apply, Function.iterate_succ_apply,
-        step, if_neg (odd_not_even hu), he, iterate_dyadic, ih]
+        step, ite_eq_right (odd_not_even hu), he, iterate_dyadic, ih]
 
 theorem path_basin {r u : ℕ} {w : List ℕ} (h : OddPath r w u) : Basin r u :=
   ⟨w.sum + 2 * w.length, path_iterate h⟩

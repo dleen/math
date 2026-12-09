@@ -1,14 +1,23 @@
+import Langlands.RecordPivotTheorem
+import Langlands.RecordPivotNoTriple
+import Langlands.RecordPivotPlane
+import Langlands.Paper05SelmerAndRootNumbers
 import Langlands.CartierFluxCost
 import Langlands.DirichletCartierRange
 import Langlands.DirichletCartierSharp
 import Langlands.CartierBasinDistance
 import Langlands.CartierObstructions
 import Langlands.ComponentDensity85
+import Langlands.WorstLiftRigidity
+import Langlands.Paper09Completion
+import Langlands.Paper09Computability
+import Langlands.CartierFiniteFlowDuality
 import Langlands.PassageDescentBook
 import Langlands.PassageDescentBook.WeylAndCorollaries
 import Langlands.PassageDescentBook.PolynomialCorollaries
 import Langlands.PassageDescentBook.Ballot
 import Langlands.TwoSquareSynchronization
+import Langlands.PadicPullback
 import Langlands.SyracuseMeasureBook
 import Langlands.SyracuseMeasureBook.Multifractal
 import Langlands.SyracuseMeasureBook.LowerTail
@@ -24,25 +33,56 @@ import Langlands.SyracuseMeasureBook.Renewal
 import Langlands.SyracuseMeasureBook.Certificate
 import Langlands.SyracuseMeasureBook.Blocks
 import Langlands.SyracuseMeasureBook.Surplus
+import Langlands.SyracuseMeasureBook.Paper11Completion
+import Langlands.SyracuseExtendedRootExclusion
 import Langlands.TwoTorusCircuit
 import Langlands.SimonsTwoCircuit
 import Langlands.OpenCircuitDescent
 import Langlands.FareyOpenDescent
+import Langlands.FareyOpenDescent12
 import Langlands.ConditionalRunEnvelope
 import Langlands.TwoSidedCycleSieve
 import Langlands.UniversalCycleBounds
 import Langlands.SyracuseClockExcess
 import Langlands.SubLog3ClockExcess
+import Langlands.MatveevBridge
+import Langlands.ParadoxicalSegments
 import Langlands.SyracuseTwoRunLTE
 import Langlands.AdelicEndpointInversion
+import Langlands.Paper12Completion
+import Langlands.HistoryUnitCriterion
+import Langlands.HistoryRelationDecision
+import Langlands.HistoryQuarticClock
+import Langlands.UnitSubfield
+import Langlands.JointFieldMeeting
+import Langlands.JointPresentation
+import Langlands.JointAutomorphisms
+import Langlands.JointBrauerOccurrence
+import Langlands.BrauerExample21787
+import Langlands.BrauerLagSupply
+import Langlands.HeckeSeamPacket
+import Langlands.BrauerGenericTwoBlock
+import Langlands.CubicCarrierGap
+import DleenCollatz.TerminalResidueCantor
+import DleenCollatz.FlatCyclesAmplitude
+import DleenCollatz.PointwiseClockLaws
+import DleenCollatz.WholeDescentBenford
+import DleenCollatz.FibreEquidistribution
+import DleenCollatz.PrescribedContinuations
+import DleenCollatz.SynchronizationRates
+import Collatz.GaoCoalescence
+import DleenCollatz.GaoDensityOneQuantitative
+import DleenCollatz.ExtremalCoefficients
+import DleenCollatz.TiltedSyracuseLaws
+import DleenCollatz.GaoCountRigidity
+import DleenCollatz.MeanMaximum
+import DleenCollatz.BrownianMotion
+import DleenCollatz.MazurPositiveDensityBridge
+import DleenCollatz.TaoBridge
 
 /-!
-# Standalone Lean 4 Formalizations for Papers 09–12
+# Standalone Lean 4 Formalizations for Collatz & Langlands Suites
 
-Self-contained Mathlib-only Lean 4 (`v4.33.1`) extraction of the modules
-backing Papers 09 (Dirichlet–Cartier operators & finite-level rigidity),
-10 (polynomial & prime-polynomial first-passage descent), 11 ($3$-adic
-Syracuse measure exceptional cylinders, multifractal spectrum & moments),
-and 12 (open-path FIRST descent & infinite two-sided cycle sieve).
+Self-contained Lean 4 (`v4.36.0`) formalizations backing Papers 05, 09–12,
+15–16, 19–21, 23–25, and Zenodo Papers P05, P07, P09, P11–P14.
 -/
-

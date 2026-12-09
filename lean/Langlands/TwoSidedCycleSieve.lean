@@ -350,8 +350,20 @@ private theorem one_sub_product_le_sum (z : ℕ → ℚ) (n : ℕ)
   induction n with
   | zero => simp
   | succ n ih =>
-    have hp : (∏ i ∈ range n, (1 - z i)) ≤ 1 :=
-      prod_le_one (fun i hi => sub_nonneg.mpr (hz i (Nat.lt_succ_of_lt (mem_range.mp hi))).2) (fun i hi => sub_le_self _ (hz i (Nat.lt_succ_of_lt (mem_range.mp hi))).1)
+    have hp : (∏ i ∈ range n, (1 - z i)) ≤ 1 := by
+      have h0 : ∀ i ∈ range n, 0 ≤ 1 - z i := fun i hi =>
+        sub_nonneg.mpr (hz i (Nat.lt_succ_of_lt (mem_range.mp hi))).2
+      have h1 : ∀ i ∈ range n, 1 - z i ≤ 1 := fun i hi =>
+        sub_le_self _ (hz i (Nat.lt_succ_of_lt (mem_range.mp hi))).1
+      generalize range n = S at h0 h1 ⊢
+      induction S using Finset.induction_on with
+      | empty => simp
+      | @insert a s ha ih =>
+          rw [Finset.prod_insert ha]
+          exact mul_le_one₀ (h1 a (Finset.mem_insert_self a s))
+            (Finset.prod_nonneg fun i hi => h0 i (Finset.mem_insert_of_mem hi))
+            (ih (fun i hi => h0 i (Finset.mem_insert_of_mem hi))
+                (fun i hi => h1 i (Finset.mem_insert_of_mem hi)))
     have he := mul_le_mul_of_nonneg_left hp (hz n (by omega)).1
     rw [prod_range_succ, sum_range_succ]
     linarith [ih (fun i hi => hz i (by omega))]
@@ -374,11 +386,19 @@ private theorem affine_min_polarity_bounds {s : ℕ → Run} {q i : ℕ} {v : �
     affine_cycle_product hv hClose hRun
   have hi' : i ∈ range q := mem_range.mpr hi
   have hp : ∏ j ∈ (range q).erase i, (1 - z j) ≤ 1 := by
-    apply prod_le_one
-    · intro j hj
-      exact sub_nonneg.mpr (hz j (mem_range.mp (mem_of_mem_erase hj))).2.le
-    · intro j hj
-      exact sub_le_self _ (hz j (mem_range.mp (mem_of_mem_erase hj))).1.le
+    have h0 : ∀ j ∈ (range q).erase i, 0 ≤ 1 - z j := fun j hj =>
+      sub_nonneg.mpr (hz j (mem_range.mp (mem_of_mem_erase hj))).2.le
+    have h1 : ∀ j ∈ (range q).erase i, 1 - z j ≤ 1 := fun j hj =>
+      sub_le_self _ (hz j (mem_range.mp (mem_of_mem_erase hj))).1.le
+    generalize (range q).erase i = S at h0 h1 ⊢
+    induction S using Finset.induction_on with
+    | empty => simp
+    | @insert a s ha ih =>
+        rw [Finset.prod_insert ha]
+        exact mul_le_one₀ (h1 a (Finset.mem_insert_self a s))
+          (Finset.prod_nonneg fun j hj => h0 j (Finset.mem_insert_of_mem hj))
+          (ih (fun j hj => h0 j (Finset.mem_insert_of_mem hj))
+              (fun j hj => h1 j (Finset.mem_insert_of_mem hj)))
   have hLower : z i ≤ cycleGap s q := by
     have h := mul_le_mul_of_nonneg_right hp (sub_nonneg.mpr (hz i hi).2.le)
     rw [prod_erase_mul _ _ hi'] at h
@@ -523,7 +543,7 @@ private theorem schedule_sum {R q : ℕ} (hq : 4 ≤ q) (f : Run → ℕ) :
       simp [excludedSchedule, add_comm, add_left_comm, add_assoc]
 
 /-- The odd and shortcut totals are exactly `R` and `bitLength (3^R)`. -/
-theorem excluded_schedule_totals {R q : ℕ} (hR : 8192 ≤ R) (hq : 4 ≤ q)
+theorem excluded_schedule_totals {R q : ℕ} (hR : 4815 ≤ R) (hq : 4 ≤ q)
     (hqR : q ≤ R / 16) :
     oddTotal (excludedSchedule R q) q = R ∧
       stepTotal (excludedSchedule R q) q = excludedClock R := by
@@ -553,7 +573,7 @@ private theorem slope_gt_one {r : Run} (ha : 4 ≤ r.a) (hb : r.b ≤ 2) :
   norm_num at h₁ h₂ ⊢
   linarith
 
-private theorem excluded_expands {R q i : ℕ} (hR : 8192 ≤ R) (hqR : q ≤ R / 16)
+private theorem excluded_expands {R q i : ℕ} (hR : 4815 ≤ R) (hqR : q ≤ R / 16)
     (hi : i + 1 < q) : 1 < runSlope (excludedSchedule R q i) := by
   unfold excludedSchedule
   split_ifs
@@ -585,7 +605,7 @@ private theorem orbit_nonneg {s : ℕ → Run} {v : ℚ} (hv : 0 ≤ v)
     have hh := mul_nonneg (slope_pos (s n)).le ih
     linarith
 
-private theorem excluded_min {R q : ℕ} {v : ℕ → ℚ} (hR : 8192 ≤ R)
+private theorem excluded_min {R q : ℕ} {v : ℕ → ℚ} (hR : 4815 ≤ R)
     (hqR : q ≤ R / 16) (hv : 0 < v 0)
     (hRun : ∀ i, i < q → v (i + 1) =
       runSlope (excludedSchedule R q i) * v i + runCorrection (excludedSchedule R q i)) :
@@ -606,7 +626,7 @@ private theorem excluded_min {R q : ℕ} {v : ℕ → ℚ} (hR : 8192 ≤ R)
     have hl : v i < v (i + 1) := by linarith
     exact hle.trans_lt hl
 
-private theorem excluded_gap {R q : ℕ} (hR : 8192 ≤ R) (hq : 4 ≤ q)
+private theorem excluded_gap {R q : ℕ} (hR : 4815 ≤ R) (hq : 4 ≤ q)
     (hqR : q ≤ R / 16) :
     0 < cycleGap (excludedSchedule R q) q ∧ cycleGap (excludedSchedule R q) q < 1 / 2 := by
   obtain ⟨hOdd, hStep⟩ := excluded_schedule_totals hR hq hqR
@@ -622,7 +642,7 @@ private theorem excluded_gap {R q : ℕ} (hR : 8192 ≤ R) (hq : 4 ≤ q)
 
 /-- There is a unique rational closing start. Its orbit has positive shifted
 starts and has its strict run-start minimum at zero, above one. -/
-theorem excluded_schedule_exists_pos_rat_cycle {R q : ℕ} (hR : 8192 ≤ R)
+theorem excluded_schedule_exists_pos_rat_cycle {R q : ℕ} (hR : 4815 ≤ R)
     (hq : 4 ≤ q) (hqR : q ≤ R / 16) :
     ∃! v : ℚ, runOrbit (excludedSchedule R q) v q = v ∧ 1 < v ∧
       ∀ i, 0 < i → i < q → v < runOrbit (excludedSchedule R q) v i := by
@@ -681,36 +701,52 @@ private theorem polynomial_lt_exponential {R q : ℕ} (hR : 8192 ≤ R) (hqR : q
     _ < 2 ^ (R / 8) := Nat.pow_lt_pow_right (by decide)
       ((dyadic_exponent_bound hj).trans_le hDiv)
 
-private theorem incoming_exponential {R q : ℕ} (hR : 8192 ≤ R) (hq : 4 ≤ q)
+private theorem polynomial_lt_exponential_five {R q : ℕ} (hR : 4815 ≤ R) (hqR : q ≤ R / 16) :
+    2 ^ 824 * q * R ^ 10 < 2 ^ (R / 5) := by
+  by_cases h8 : 8192 ≤ R
+  · exact (polynomial_lt_exponential h8 (by omega)).trans_le
+      (Nat.pow_le_pow_right (by decide) (by omega))
+  · have hRlt : R < 2 ^ 13 := by omega
+    have hqle : q ≤ 2 ^ 9 := by omega
+    have hpow : 963 ≤ R / 5 := by omega
+    calc
+      2 ^ 824 * q * R ^ 10 ≤ 2 ^ 824 * 2 ^ 9 * R ^ 10 :=
+        Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ hqle)
+      _ < 2 ^ 824 * 2 ^ 9 * (2 ^ 13) ^ 10 :=
+        Nat.mul_lt_mul_of_pos_left (Nat.pow_lt_pow_left hRlt (by decide)) (by positivity)
+      _ = 2 ^ 963 := by rw [← pow_mul, ← pow_add, ← pow_add]
+      _ ≤ 2 ^ (R / 5) := Nat.pow_le_pow_right (by decide) hpow
+
+private theorem incoming_exponential {R q : ℕ} (hR : 4815 ≤ R) (hq : 4 ≤ q)
     (hqR : q ≤ R / 16) :
-    (2 : ℚ) ^ (R / 8) < 3 ^ (R / 2) / 2 ^ (excludedClock R - R - q) := by
-  let t := R / 8
-  let r := R % 8
+    (2 : ℚ) ^ (R / 5) < 3 ^ (R / 2) / 2 ^ (excludedClock R - R - q) := by
+  let u := R / 10
+  let s := R % 10
+  let t := R / 5
   let k := R / 2
   let b := excludedClock R - R - q
-  have hR' : 8 * t + r = R := Nat.div_add_mod R 8
+  have hR' : 10 * u + s = R := Nat.div_add_mod R 10
+  have hs_lt : s < 10 := Nat.mod_lt R (by decide)
   have hK := clock_gt R q (by omega)
-  have hk : R - k = 4 * t + (r + 1) / 2 := by dsimp [k, t, r]; omega
-  have hrem : 2 * ((r + 1) / 2) ≤ r + 1 := Nat.mul_div_le _ _
-  have hSmall : (3 : ℚ) ^ ((r + 1) / 2) ≤ 2 ^ (r + 1) := calc
-    _ ≤ (4 : ℚ) ^ ((r + 1) / 2) := pow_le_pow_left₀ (by norm_num) (by norm_num) _
-    _ = (2 : ℚ) ^ (2 * ((r + 1) / 2)) := by rw [pow_mul]; norm_num
-    _ ≤ _ := pow_le_pow_right₀ (by norm_num) hrem
-  have hBlock : (3 : ℚ) ^ (4 * t) ≤ 2 ^ (7 * t) := by
+  have ht : t = 2 * u + s / 5 := by dsimp [t, u, s]; omega
+  have hk : R - k = 5 * u + (s + 1) / 2 := by dsimp [k, u, s]; omega
+  have hSmall : (2 : ℚ) ^ (s / 5) * 3 ^ ((s + 1) / 2) ≤ 2 ^ (s + 2) := by
+    interval_cases s <;> norm_num
+  have hBlock : (3 : ℚ) ^ (5 * u) ≤ 2 ^ (8 * u) := by
     rw [pow_mul, pow_mul]
     exact pow_le_pow_left₀ (by norm_num) (by norm_num) _
-  have hExp : (2 : ℚ) ^ t * 3 ^ (R - k) ≤ 2 ^ (R + 1) := calc
-    2 ^ t * 3 ^ (R - k) = 2 ^ t * (3 ^ (4 * t) * 3 ^ ((r + 1) / 2)) := by
-      rw [hk, pow_add]
-    _ ≤ 2 ^ t * (2 ^ (7 * t) * 2 ^ (r + 1)) :=
-      mul_le_mul_of_nonneg_left (mul_le_mul hBlock hSmall (by positivity) (by positivity))
-        (by positivity)
-    _ = _ := by
-      rw [← pow_add, ← pow_add, show t + (7 * t + (r + 1)) = R + 1 by omega]
+  have hExp : (2 : ℚ) ^ t * 3 ^ (R - k) ≤ 2 ^ (R + 2) := calc
+    2 ^ t * 3 ^ (R - k) = (2 ^ (2 * u) * 3 ^ (5 * u)) * (2 ^ (s / 5) * 3 ^ ((s + 1) / 2)) := by
+      rw [ht, hk, pow_add, pow_add]; ring
+    _ ≤ (2 ^ (2 * u) * 2 ^ (8 * u)) * 2 ^ (s + 2) :=
+      mul_le_mul (mul_le_mul_of_nonneg_left hBlock (by positivity)) hSmall
+        (by positivity) (by positivity)
+    _ = 2 ^ (R + 2) := by
+      rw [← pow_add, ← pow_add, show 2 * u + 8 * u + (s + 2) = R + 2 by omega]
   have h2 : (2 : ℚ) * (2 ^ t * 3 ^ (R - k)) < 2 ^ (R + q) := calc
-    (2 : ℚ) * (2 ^ t * 3 ^ (R - k)) ≤ 2 * 2 ^ (R + 1) :=
+    (2 : ℚ) * (2 ^ t * 3 ^ (R - k)) ≤ 2 * 2 ^ (R + 2) :=
       mul_le_mul_of_nonneg_left hExp (by norm_num)
-    _ = 2 ^ (R + 2) := (pow_succ' (2 : ℚ) (R + 1)).symm
+    _ = 2 ^ (R + 3) := (pow_succ' (2 : ℚ) (R + 2)).symm
     _ < 2 ^ (R + q) := pow_lt_pow_right₀ (by norm_num) (by omega)
   have hUpper : (2 : ℚ) ^ excludedClock R < 2 * 3 ^ R := by
     exact_mod_cast clock_pow_lt R (by omega)
@@ -731,7 +767,7 @@ private theorem incoming_exponential {R q : ℕ} (hR : 8192 ≤ R) (hq : 4 ≤ q
       exact mul_lt_mul_of_pos_right h2 (by positivity)
 
 set_option exponentiation.threshold 1024 in
-private theorem rhin_height {R q : ℕ} (hR : 8192 ≤ R) (hq : 4 ≤ q)
+private theorem rhin_height {R q : ℕ} (hR : 4815 ≤ R) (hq : 4 ≤ q)
     (hqR : q ≤ R / 16) :
     (q : ℚ) / cycleGap (excludedSchedule R q) q ≤ 2 ^ 824 * q * (R : ℚ) ^ 10 := by
   obtain ⟨hOdd, hStep⟩ := excluded_schedule_totals hR hq hqR
@@ -762,7 +798,7 @@ private theorem rhin_height {R q : ℕ} (hR : 8192 ≤ R) (hq : 4 ≤ q)
 
 /-- The incoming run forces a height above the unconditional Rhin bound
 for every positive integer realization of the schedule. -/
-theorem excluded_schedule_no_pos_cycle {R q : ℕ} (hR : 8192 ≤ R)
+theorem excluded_schedule_no_pos_cycle {R q : ℕ} (hR : 4815 ≤ R)
     (hq : 4 ≤ q) (hqR : q ≤ R / 16) (x : ℕ → ℤ) :
     ¬ SignedCycle 1 (excludedSchedule R q) q x := by
   intro h
@@ -802,7 +838,7 @@ theorem excluded_schedule_no_pos_cycle {R q : ℕ} (hR : 8192 ≤ R)
     rw [add_sub_cancel_right]
     exact_mod_cast hJoin
   have hLower := incoming_run_v_ge hJoin' (show (1 : ℚ) ≤ u by exact_mod_cast huPos)
-  have hExp : (2 : ℚ) ^ (R / 8) < v q := by
+  have hExp : (2 : ℚ) ^ (R / 5) < v q := by
     apply (incoming_exponential hR hq hqR).trans_le
     apply le_trans _ hLower
     have hDen : (0 : ℚ) < 2 ^ (excludedClock R - R - q) := by positivity
@@ -810,8 +846,8 @@ theorem excluded_schedule_no_pos_cycle {R q : ℕ} (hR : 8192 ≤ R)
     rw [sub_div]
     have hInv := (div_le_one hDen).2 hDen'
     linarith
-  have hPoly : (2 : ℚ) ^ 824 * q * (R : ℚ) ^ 10 < 2 ^ (R / 8) := by
-    exact_mod_cast polynomial_lt_exponential hR (show q ≤ R by omega)
+  have hPoly : (2 : ℚ) ^ 824 * q * (R : ℚ) ^ 10 < 2 ^ (R / 5) := by
+    exact_mod_cast polynomial_lt_exponential_five hR hqR
   exact (hExp.trans (hHeight.trans_le (rhin_height hR hq hqR))).not_ge hPoly.le
 
 /-- The literal minus cycle through five and the two complementary window

@@ -7,6 +7,7 @@ namespace Langlands.SyracuseMeasureBook
 open Filter Set Topology MeasureTheory MeasureTheory.Measure
 open scoped ENNReal NNReal
 
+set_option maxHeartbeats 400000 in
 /-- At the endpoint there are arbitrarily long compatible prefixes with
 arbitrarily small relative excess. -/
 theorem endpoint_low_excess {r : ℝ} (hr : 1/2 ≤ r) (hr' : r ≤ 8/15)

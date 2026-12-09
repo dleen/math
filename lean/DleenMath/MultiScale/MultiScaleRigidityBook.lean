@@ -264,8 +264,9 @@ private lemma continuousAt_polyLogGauge (k : ℕ) {t : ℝ} (ht : 0 ≤ t) :
     have hformula : ContinuousAt (fun u => u * (1 + max 0 (Real.log (1 / u))) ^ k) t :=
       continuousAt_id.mul ((continuousAt_const.add (continuousAt_const.max hlog)).pow k)
     apply hformula.congr
-    filter_upwards [isOpen_Ioi.mem_nhds h] with u hu
-    exact (if_neg hu.not_ge).symm
+    filter_upwards [isOpen_Ioi.mem_nhds (Set.mem_Ioi.mpr h)] with u hu
+    have hu' : 0 < u := Set.mem_Ioi.mp hu
+    simp [polyLogGauge, hu'.not_ge]
 
 /-- Each small ball fits a depth whose stars-and-bars cost is bounded by the gauge of its radius. -/
 private lemma exists_depth_cost {d : ℕ} (hd : 2 ≤ d) {A : Finset ℕ} (hAne : A.Nonempty)

@@ -778,7 +778,7 @@ theorem rangeLCM_le_three_pow_of_le {i : ℕ} (hi : i ≤ 1806) :
 /-- **Hanson's bound in kernel form**: `lcm(1, ..., n) ≤ 3^n` for every `n`. -/
 theorem rangeLCM_le_three_pow (n : ℕ) : rangeLCM n ≤ 3 ^ n := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       by_cases hn : n ≤ 1806
       · exact rangeLCM_le_three_pow_of_le hn
       · have hDesc : sylvesterRemainder n < n :=

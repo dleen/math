@@ -117,17 +117,19 @@ theorem spectrum_lt_tangent {α : ℝ} (hα : alphaC < α) : spectrum α < 2 * �
   have hd : DifferentiableOn ℝ spectrum (Ioo alphaC α) :=
     fun x hx => (hasDerivAt_spectrum (ell_lt_alphaC.trans hx.1)).differentiableAt.differentiableWithinAt
   obtain ⟨c, hc', hs⟩ := exists_deriv_eq_slope spectrum hα hc hd
-  have hlt := strictAntiOn_deriv_spectrum ell_lt_alphaC (ell_lt_alphaC.trans hc'.1) hc'.1
+  have hlt : deriv spectrum c < deriv spectrum alphaC :=
+    strictAntiOn_deriv_spectrum ell_lt_alphaC (ell_lt_alphaC.trans hc'.1) hc'.1
   rw [deriv_spectrum_alphaC, hs, div_lt_iff₀ (sub_pos.mpr hα), spectrum_alphaC] at hlt
   linarith
 
-set_option exponentiation.threshold 1000 in
 /-- The endpoint of the analytic branch lies strictly below 0.96. -/
 theorem spectrum_one_lt : spectrum 1 < (96 : ℝ) / 100 := by
   have hlt : 17 * Real.log 3 < 27 * Real.log 2 := by
+    have hnat : (3 : ℕ) ^ 17 < 2 ^ 27 := by decide
+    have hreal : ((3 : ℝ) ^ (17 : ℕ)) < (2 : ℝ) ^ (27 : ℕ) := by exact_mod_cast hnat
     simpa only [Real.log_pow, Nat.cast_ofNat] using
-      (Real.strictMonoOn_log (by simp only [mem_Ioi]; positivity : (3 : ℝ) ^ (17 : ℕ) ∈ Ioi 0)
-        (by simp only [mem_Ioi]; positivity : (2 : ℝ) ^ (27 : ℕ) ∈ Ioi 0) (by norm_num))
+      Real.strictMonoOn_log (pow_pos (by norm_num : (0 : ℝ) < 3) 17)
+        (pow_pos (by norm_num : (0 : ℝ) < 2) 27) hreal
   have ha : (1 : ℝ) / ell < 27 / 17 := by
     rw [ell, one_div_div, div_lt_iff₀ log_two_pos]
     linarith
@@ -144,12 +146,29 @@ theorem spectrum_one_lt : spectrum 1 < (96 : ℝ) / 100 := by
     exact (lt_div_iff₀ ell_pos).mpr (by simpa using ell_lt_one)) (by norm_num : (27 : ℝ) / 17 ∈ Ioi 1) ha
   have hp : 25 * (27 * Real.log 27 - 17 * Real.log 17 - 10 * Real.log 10) <
       408 * Real.log 3 := by
-    have hnum : (27 : ℝ) ^ (675 : ℕ) <
-        17 ^ (425 : ℕ) * 10 ^ (250 : ℕ) * 3 ^ (408 : ℕ) := by norm_num
-    have hlog := Real.strictMonoOn_log (by simp only [mem_Ioi]; positivity : (27 : ℝ) ^ (675 : ℕ) ∈ Ioi 0)
-      (by simp only [mem_Ioi]; positivity : (17 : ℝ) ^ (425 : ℕ) * 10 ^ (250 : ℕ) * 3 ^ (408 : ℕ) ∈ Ioi 0) hnum
-    rw [Real.log_mul (by positivity) (by positivity), Real.log_mul (by positivity) (by positivity)] at hlog
-    simp only [Real.log_pow, Nat.cast_ofNat] at hlog
+    have hnat : ((27 : ℕ) ^ 27) ^ 25 < ((17 : ℕ) ^ 17) ^ 25 * ((10 : ℕ) ^ 10) ^ 25 * ((3 : ℕ) ^ 17) ^ 24 := by
+      decide
+    have hnum : ((((27 : ℕ) ^ 27) ^ 25 : ℕ) : ℝ) <
+        ((((17 : ℕ) ^ 17) ^ 25 * ((10 : ℕ) ^ 10) ^ 25 * ((3 : ℕ) ^ 17) ^ 24 : ℕ) : ℝ) :=
+      Nat.cast_lt.mpr hnat
+    have hp1 : (0 : ℝ) < ((((27 : ℕ) ^ 27) ^ 25 : ℕ) : ℝ) := by positivity
+    have hp2 : (0 : ℝ) < ((((17 : ℕ) ^ 17) ^ 25 * ((10 : ℕ) ^ 10) ^ 25 * ((3 : ℕ) ^ 17) ^ 24 : ℕ) : ℝ) := by
+      positivity
+    have hlog := Real.strictMonoOn_log hp1 hp2 hnum
+    have hlhs : Real.log ((((27 : ℕ) ^ 27) ^ 25 : ℕ) : ℝ) = 25 * (27 * Real.log 27) := by
+      rw [Nat.cast_pow, Nat.cast_pow, Real.log_pow, Real.log_pow]
+      norm_num
+    have hrhs : Real.log ((((17 : ℕ) ^ 17) ^ 25 * ((10 : ℕ) ^ 10) ^ 25 * ((3 : ℕ) ^ 17) ^ 24 : ℕ) : ℝ) =
+        25 * (17 * Real.log 17 + 10 * Real.log 10) + 408 * Real.log 3 := by
+      have ha : (0 : ℝ) < ((((17 : ℕ) ^ 17) ^ 25 : ℕ) : ℝ) := by positivity
+      have hb : (0 : ℝ) < ((((10 : ℕ) ^ 10) ^ 25 : ℕ) : ℝ) := by positivity
+      have hc : (0 : ℝ) < ((((3 : ℕ) ^ 17) ^ 24 : ℕ) : ℝ) := by positivity
+      rw [Nat.cast_mul, Nat.cast_mul, Real.log_mul (mul_pos ha hb).ne' hc.ne',
+        Real.log_mul ha.ne' hb.ne',
+        Nat.cast_pow, Nat.cast_pow, Nat.cast_pow, Nat.cast_pow, Nat.cast_pow, Nat.cast_pow,
+        Real.log_pow, Real.log_pow, Real.log_pow, Real.log_pow, Real.log_pow, Real.log_pow]
+      norm_num; ring
+    rw [hlhs, hrhs] at hlog
     linarith
   have hbound : entropy (27 / 17) < (96 / 100 : ℝ) * Real.log 3 := by
     rw [entropy, show (27 / 17 : ℝ) - 1 = 10 / 17 by norm_num,

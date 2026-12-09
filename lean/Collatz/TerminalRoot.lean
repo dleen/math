@@ -109,7 +109,7 @@ theorem root_not_power {k : ℕ} (hk : 2 ≤ k) : ¬ IsPowerOfTwo (root k) := by
   omega
 
 theorem root_step {k : ℕ} (hk : 1 ≤ k) : step (root k) = 4 ^ k := by
-  rw [step, if_neg (odd_not_even (root_odd hk)), root_equation]
+  rw [step, ite_eq_right (odd_not_even (root_odd hk)), root_equation]
 
 theorem basin_trans {u v n : ℕ} (hu : Basin u n) (hv : Basin v u) : Basin v n := by
   obtain ⟨s, hs⟩ := hu

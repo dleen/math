@@ -62,12 +62,14 @@ theorem two_dvd_three_mul_add_one {x : ℕ} (hx : Odd x) : 2 ∣ 3 * x + 1 := by
 theorem syracuseVal_pos {x : ℕ} (hx : Odd x) : 1 ≤ syracuseVal x := by
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   unfold syracuseVal
-  exact one_le_padicValNat_of_dvd (by omega) (two_dvd_three_mul_add_one hx)
+  rw [Nat.padicValNat_def]
+  exact one_le_multiplicity_of_dvd (by omega) (two_dvd_three_mul_add_one hx)
 
 theorem two_pow_mul_syracuseStep (x : ℕ) :
     2 ^ syracuseVal x * syracuseStep x = 3 * x + 1 := by
   unfold syracuseStep syracuseVal
-  exact Nat.mul_div_cancel' pow_padicValNat_dvd
+  rw [Nat.padicValNat_def]
+  exact Nat.mul_div_cancel' (pow_multiplicity_dvd 2 _)
 
 theorem odd_syracuseStep (x : ℕ) : Odd (syracuseStep x) := by
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
@@ -80,7 +82,9 @@ theorem odd_syracuseStep (x : ℕ) : Odd (syracuseStep x) := by
     rw [hq] at hmul
     calc 3 * x + 1 = 2 ^ syracuseVal x * (q + q) := hmul.symm
       _ = 2 ^ (syracuseVal x + 1) * q := by rw [pow_succ]; ring
-  exact pow_succ_padicValNat_not_dvd (by omega : 3 * x + 1 ≠ 0) hdvd
+  unfold syracuseVal at hdvd
+  rw [Nat.padicValNat_def] at hdvd
+  exact pow_succ_multiplicity_not_dvd (by omega : 3 * x + 1 ≠ 0) hdvd
 
 theorem odd_syracuseStep_iter {x : ℕ} (hx : Odd x) (j : ℕ) :
     Odd (syracuseStep^[j] x) := by
@@ -107,7 +111,8 @@ theorem syracuseStep_eq_collatz_step_iter {x : ℕ} (hx : Odd x) :
   rw [Function.iterate_succ_apply]
   have h1 : Collatz.step x = 3 * x + 1 := by
     rw [Collatz.step, if_neg (Nat.not_even_iff_odd.mpr hx)]
-  have hdvd : 2 ^ syracuseVal x ∣ 3 * x + 1 := pow_padicValNat_dvd
+  have hdvd : 2 ^ syracuseVal x ∣ 3 * x + 1 := by
+    unfold syracuseVal; rw [Nat.padicValNat_def]; exact pow_multiplicity_dvd 2 _
   rw [h1, step_iter_div_two_pow hdvd]
   rfl
 
@@ -277,7 +282,7 @@ theorem syracuse_clock_excess_bound {y : ℕ} (hy : Odd y) (k : ℕ) :
     (2 : ℝ) ^ (k + 1) ≤
       (y + 1 : ℝ) ^ (∑ i ∈ Finset.range (syracuseGeTwoCount y k + 1), (Real.logb 2 3) ^ i) := by
   induction k using Nat.strong_induction_on generalizing y with
-  | h k ih =>
+  | ind k ih =>
     let α : ℝ := Real.logb 2 3
     have hα_pos : 0 < α := by
       have hlog2 : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
@@ -459,9 +464,9 @@ theorem clockOne_run_sharp (k : ℕ) :
         have hform : 3 * (2 ^ (k + 1 - j) * 3 ^ j - 1) + 1 = 2 * (2 * q - 1) := by
           rw [h3, hq]
         unfold syracuseVal
-        rw [hform, padicValNat.mul (by norm_num) (by omega),
-          padicValNat.self (by norm_num),
-          padicValNat.eq_zero_of_not_dvd (by omega)]
+        rw [hform, Nat.padicValNat_def, Nat.multiplicity_mul (by norm_num) (by omega),
+          Nat.multiplicity_self (by norm_num),
+          multiplicity_eq_zero_of_not_dvd (by omega)]
       rw [Function.iterate_succ_apply']
       have hmul := two_pow_mul_syracuseStep (syracuseStep^[j] y)
       rw [hval, pow_one] at hmul
@@ -500,9 +505,9 @@ theorem clockOne_run_sharp (k : ℕ) :
       rw [hprev]; omega
     have hval : syracuseVal (syracuseStep^[j] y) = 1 := by
       unfold syracuseVal
-      rw [hform, padicValNat.mul (by norm_num) (by omega),
-        padicValNat.self (by norm_num),
-        padicValNat.eq_zero_of_not_dvd (by omega)]
+      rw [hform, Nat.padicValNat_def, Nat.multiplicity_mul (by norm_num) (by omega),
+        Nat.multiplicity_self (by norm_num),
+        multiplicity_eq_zero_of_not_dvd (by omega)]
     omega
   exact ⟨hy_odd, hr0, hy_add.symm⟩
 
@@ -524,7 +529,7 @@ theorem syracuseNeg_fixed_one (k : ℕ) :
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   have hval1 : syracuseNegVal 1 = 1 := by
     unfold syracuseNegVal
-    norm_num [padicValNat.self]
+    rw [show 3 * 1 - 1 = 2 by rfl, Nat.padicValNat_def, Nat.multiplicity_self (by norm_num)]
   have hstep1 : syracuseNegStep 1 = 1 := by
     unfold syracuseNegStep
     rw [hval1]; norm_num

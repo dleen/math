@@ -68,6 +68,7 @@ theorem fixed_point_orbit_dense :
   obtain ⟨m,hm⟩ := PadicInt.exists_pow_neg_lt 3 hr
   obtain ⟨w,hw,hb,y,_,hy⟩ := exists_bounded_word m x.property
   refine ⟨⟨_,sim_isUnit w⟩,?_,w,fun e he => lt_of_lt_of_le (by decide : 0 < 2) (hb e he).1,rfl⟩
+  rw [Metric.mem_ball]
   apply lt_of_le_of_lt _ hm
   change dist (applySyracuseSim w (-1)) x.val ≤ _
   have h := (wordCompat_iff_residue w x.val (-1)).mp (hy ▸ wordCompat_apply w y)

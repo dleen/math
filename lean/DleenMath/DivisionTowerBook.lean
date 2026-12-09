@@ -1019,16 +1019,16 @@ theorem card_monoidHom_zmod_pi_le {A : Type*} [Group A] [Fintype A] {m : ℕ}
   have hc : Nat.card (A →* Multiplicative (ZMod m)) ≤ Nat.card A := by
     let e := cyclicCharacterEquiv m
     let ρ := (rootsOfUnity m ℂ).subtype.comp e.toMonoidHom
-    let B := Abelianization A
+    let B := Group.Abelianization A
     let : Finite B := inferInstance
     let dualEquiv := (CommGroup.monoidHom_mulEquiv_of_hasEnoughRootsOfUnity B ℂ).some
     have hρ : Function.Injective ρ := Subtype.val_injective.comp e.injective
     calc
       _ ≤ Nat.card B := Nat.card_le_card_of_injective
-        (fun f => dualEquiv (ρ.comp (Abelianization.lift f))) (fun _ _ he =>
-          Abelianization.lift.injective (MonoidHom.ext fun x =>
+        (fun f => dualEquiv (ρ.comp (Group.Abelianization.lift f))) (fun _ _ he =>
+          Group.Abelianization.lift.injective (MonoidHom.ext fun x =>
             hρ (DFunLike.congr_fun (dualEquiv.injective he) x)))
-      _ ≤ _ := Nat.card_le_card_of_surjective (Abelianization.of : A →* B)
+      _ ≤ _ := Nat.card_le_card_of_surjective (Group.Abelianization.of : A →* B)
         QuotientGroup.mk_surjective
   rw [← Nat.card_eq_fintype_card, ← Nat.card_eq_fintype_card,
     Nat.card_congr (monoidHomZmodPiEquiv m d), Nat.card_fun, Nat.card_fin]
@@ -1126,6 +1126,188 @@ theorem clustered_points_exponential_division_degree {r m : ℕ} [NeZero m]
   omega
 
 end Degree
+
+
+section Class2Central
+
+open scoped commutatorElement
+
+/-- **Paper 03, Corollary 2.2 (Class-2 central surjectivity):**
+Let `p` be a prime, `G` a group surjecting via `π : G →* Multiplicative V` onto an `𝔽_p`-vector
+space `V` with central kernel `K = π.ker` embedded via `e : K →* Multiplicative (ι → ZMod p)`.
+Let `ω : ι → (V × V → ZMod p)` be the coordinate commutator forms induced by `⁅g, h⁆ ↦ e(⁅g, h⁆)`.
+If `{ω_j}_{j ∈ ι}` is linearly independent over `ZMod p`, then:
+1. `commutator G = π.ker` (products of commutators fill the entire central kernel `K`),
+2. `Function.Surjective e` (so `K ≃* Multiplicative (ι → ZMod p)`), and
+3. `Nonempty ((G ⧸ commutator G) ≃* Multiplicative V)` (so `G^ab ≅ V`). -/
+theorem class2_central_surjectivity {p : ℕ} [Fact p.Prime]
+    {G V ι : Type*} [Group G] [AddCommGroup V] [Module (ZMod p) V] [Fintype ι]
+    (π : G →* Multiplicative V) (hπ : Function.Surjective π)
+    (e : π.ker →* Multiplicative (ι → ZMod p)) (he_inj : Function.Injective e)
+    (ω : ι → (V × V → ZMod p))
+    (hω_comm : ∀ g h : G, ∀ (hmem : ⁅g, h⁆ ∈ π.ker) (j : ι),
+      Multiplicative.toAdd (e ⟨⁅g, h⁆, hmem⟩) j =
+        ω j (Multiplicative.toAdd (π g), Multiplicative.toAdd (π h)))
+    (hω_indep : LinearIndependent (ZMod p) ω) :
+    commutator G = π.ker ∧
+      Function.Surjective e ∧
+      Nonempty ((G ⧸ commutator G) ≃* Multiplicative V) := by
+  classical
+  -- Step 1: `commutator G ≤ π.ker` since `Multiplicative V` is commutative.
+  have hcomm_mem : ∀ g h : G, ⁅g, h⁆ ∈ π.ker := by
+    intro g h
+    change π (g * h * g⁻¹ * h⁻¹) = 1
+    simp only [map_mul, map_inv]
+    rw [mul_comm (π g) (π h), mul_assoc (π h), mul_inv_cancel, mul_one, mul_inv_cancel]
+  have hcomm_le : commutator G ≤ π.ker := by
+    rw [commutator, Subgroup.commutator_le]
+    intro g _ h _
+    exact hcomm_mem g h
+  -- Step 2: View the image of `commutator G` under `e` as an `AddSubgroup` and `ZMod p`-`Submodule`.
+  let S_add : AddSubgroup (ι → ZMod p) :=
+    { carrier := {y | ∃ c : G, ∃ hc : c ∈ commutator G,
+        Multiplicative.toAdd (e ⟨c, hcomm_le hc⟩) = y}
+      zero_mem' := ⟨1, Subgroup.one_mem _, by change Multiplicative.toAdd (e 1) = 0; rw [map_one, toAdd_one]⟩
+      add_mem' := by
+        rintro a b ⟨c₁, hc₁, rfl⟩ ⟨c₂, hc₂, rfl⟩
+        refine ⟨c₁ * c₂, Subgroup.mul_mem _ hc₁ hc₂, ?_⟩
+        have hsub : (⟨c₁ * c₂, hcomm_le (Subgroup.mul_mem _ hc₁ hc₂)⟩ : π.ker) =
+            ⟨c₁, hcomm_le hc₁⟩ * ⟨c₂, hcomm_le hc₂⟩ := rfl
+        rw [hsub, map_mul, toAdd_mul]
+      neg_mem' := by
+        rintro a ⟨c, hc, rfl⟩
+        refine ⟨c⁻¹, Subgroup.inv_mem _ hc, ?_⟩
+        have hsub : (⟨c⁻¹, hcomm_le (Subgroup.inv_mem _ hc)⟩ : π.ker) =
+            (⟨c, hcomm_le hc⟩ : π.ker)⁻¹ := rfl
+        rw [hsub, map_inv, toAdd_inv] }
+  -- Every `AddSubgroup` of a `ZMod p`-module is closed under `ZMod p`-scalar multiplication.
+  let S_mod : Submodule (ZMod p) (ι → ZMod p) :=
+    { S_add with
+      smul_mem' := by
+        intro r x hx
+        have hsmul : r • x = r.val • x := by
+          funext j
+          simp [ZMod.natCast_zmod_val]
+        rw [hsmul]
+        exact S_add.nsmul_mem hx r.val }
+  -- Step 3: Every evaluation vector `fun j => ω j (u, v)` lies in `S_mod`.
+  have heval_mem : ∀ xy : V × V, (fun j => ω j xy) ∈ S_mod := by
+    rintro ⟨u, v⟩
+    obtain ⟨g, hg⟩ := hπ (Multiplicative.ofAdd u)
+    obtain ⟨h, hh⟩ := hπ (Multiplicative.ofAdd v)
+    refine ⟨⁅g, h⁆, Subgroup.commutator_mem_commutator (Subgroup.mem_top g) (Subgroup.mem_top h), ?_⟩
+    funext j
+    rw [hω_comm g h (hcomm_mem g h) j, hg, hh, toAdd_ofAdd, toAdd_ofAdd]
+  -- Step 4: By Theorem 2.1 (`eval_surjective_iff_linearIndependent`), `S_mod = ⊤`.
+  have hT_surj := (eval_surjective_iff_linearIndependent ω).mpr hω_indep
+  have hS_top : ∀ y : ι → ZMod p, y ∈ S_mod := by
+    intro y
+    obtain ⟨f, hf⟩ := hT_surj y
+    rw [← hf]
+    change Finsupp.linearCombination (ZMod p) (fun xy j => ω j xy) f ∈ S_mod
+    rw [Finsupp.linearCombination_apply]
+    exact S_mod.sum_mem fun xy _ => S_mod.smul_mem (f xy) (heval_mem xy)
+  -- Step 5: Deduce `Function.Surjective e`, `commutator G = π.ker`, and `G ⧸ G' ≃* Multiplicative V`.
+  have he_surj_comm : ∀ y : Multiplicative (ι → ZMod p),
+      ∃ c : G, ∃ hc : c ∈ commutator G, e ⟨c, hcomm_le hc⟩ = y := by
+    intro y
+    obtain ⟨c, hc, hce⟩ := hS_top (Multiplicative.toAdd y)
+    refine ⟨c, hc, ?_⟩
+    exact Multiplicative.toAdd.injective hce
+  have hcomm_eq : commutator G = π.ker := by
+    apply le_antisymm hcomm_le
+    intro k hk
+    obtain ⟨c, hc, hce⟩ := he_surj_comm (e ⟨k, hk⟩)
+    have hck : (⟨c, hcomm_le hc⟩ : π.ker) = ⟨k, hk⟩ := he_inj hce
+    have hck' : c = k := congrArg Subtype.val hck
+    exact hck' ▸ hc
+  have he_surj : Function.Surjective e := by
+    intro y
+    obtain ⟨c, hc, hce⟩ := he_surj_comm y
+    exact ⟨⟨c, hcomm_le hc⟩, hce⟩
+  have hab : Nonempty ((G ⧸ commutator G) ≃* Multiplicative V) := by
+    refine ⟨(QuotientGroup.quotientMulEquivOfEq hcomm_eq).trans
+      (QuotientGroup.quotientKerEquivOfSurjective π hπ)⟩
+  exact ⟨hcomm_eq, he_surj, hab⟩
+
+end Class2Central
+
+section DivisibilityCeiling
+
+/-- **Paper 03, Section 4.1 (Exact arithmetic divisibility-descent ceiling):**
+Given a quadratic canonical height form `Q ≥ 0` on `E`, points `D_1, ..., D_r` with `Q(D_i) ≤ R`,
+lacunary projections `w` below `δ_tors / 2`, a prime/base `p ≥ 2`, uniform height gap `c_h > 0`,
+and bounded divisibility-descent loss `c : ℕ`: setting the exact ceiling
+`n := c + ⌈(1/2) * log_p(2 * r * R / c_h)⌉` satisfies `p^(2 * (n - c)) * c_h ≥ 2 * r * R` with
+no endpoint slack lost, and forces `2^(r - 1) ≤ |G_n|^(2 * g)` (hence
+`2^((r - 1) / (2 * g)) ≤ |G_n|`) under the three arithmetic interface hypotheses of Section 4.1. -/
+theorem abelian_variety_ceiling_degree_bound {E A : Type*} [AddCommGroup E] [Module ℝ E]
+    [Group A] [Fintype A]
+    {r g c p : ℕ} (hr : 0 < r) (hg : 0 < g) (hp : 2 ≤ p)
+    {R c_h : ℝ} (hR : 0 < R) (hch : 0 < c_h)
+    (Q : LinearMap.BilinForm ℝ E) (hQ : ∀ x, 0 ≤ Q x x)
+    (D : Fin r → E) (hD : ∀ i, Q (D i) (D i) ≤ R)
+    (w : Fin r → ℝ) (hw : ∀ i, 0 < w i)
+    (hl : ∀ i (hi : i.val + 1 < r), 2 * w ⟨i.val + 1, hi⟩ ≤ w i)
+    {δtors : ℝ} (hδ : 2 * w ⟨0, hr⟩ ≤ δtors)
+    (κ : (Fin r → Bool) →
+      (A →* Multiplicative (Fin (2 * g) →
+        ZMod (p ^ (c + Nat.ceil ((1 / 2 : ℝ) * Real.logb (p : ℝ) (2 * (r : ℝ) * R / c_h)))))))
+    (hDescent : ∀ ε₁ ε₂, κ ε₁ = κ ε₂ →
+      0 < |subsetSum w ε₁ - subsetSum w ε₂| →
+      |subsetSum w ε₁ - subsetSum w ε₂| < δtors →
+      ∃ Y : E, c_h ≤ Q Y Y ∧
+        (p : ℝ) ^ (2 * Nat.ceil ((1 / 2 : ℝ) * Real.logb (p : ℝ) (2 * (r : ℝ) * R / c_h))) *
+            Q Y Y ≤
+          Q (subsetSum D ε₁ - subsetSum D ε₂) (subsetSum D ε₁ - subsetSum D ε₂)) :
+    let m := Nat.ceil ((1 / 2 : ℝ) * Real.logb (p : ℝ) (2 * (r : ℝ) * R / c_h))
+    2 * (r : ℝ) * R ≤ (p : ℝ) ^ (2 * m) * c_h ∧
+      2 ^ (r - 1) ≤ (Fintype.card A) ^ (2 * g) ∧
+      (2 : ℝ) ^ (((r - 1 : ℕ) : ℝ) / (2 * g : ℝ)) ≤ (Fintype.card A : ℝ) := by
+  intro m
+  have hp1 : (1 : ℝ) < (p : ℝ) := by exact_mod_cast (show 1 < p by omega)
+  have hlogp_pos : 0 < Real.log (p : ℝ) := Real.log_pos hp1
+  have hr_pos : (0 : ℝ) < (r : ℝ) := Nat.cast_pos.mpr hr
+  have hratio_pos : 0 < 2 * (r : ℝ) * R / c_h := by positivity
+  -- Exact ceiling inequality: `2 * r * R ≤ p^(2 * m) * c_h`.
+  have hceil : (1 / 2 : ℝ) * Real.logb (p : ℝ) (2 * (r : ℝ) * R / c_h) ≤ (m : ℝ) :=
+    Nat.le_ceil _
+  have h2m_ge : Real.logb (p : ℝ) (2 * (r : ℝ) * R / c_h) ≤ (2 * m : ℕ) := by
+    push_cast; linarith
+  have hpow_ge : 2 * (r : ℝ) * R / c_h ≤ (p : ℝ) ^ (2 * m) := by
+    have hrpow : 2 * (r : ℝ) * R / c_h ≤ (p : ℝ) ^ ((2 * m : ℕ) : ℝ) :=
+      (Real.logb_le_iff_le_rpow hp1 hratio_pos).mp h2m_ge
+    rwa [Real.rpow_natCast] at hrpow
+  have hgap_const : 2 * (r : ℝ) * R ≤ (p : ℝ) ^ (2 * m) * c_h :=
+    (div_le_iff₀ hch).mp hpow_ge
+  -- Feed into Theorem 3.3 (`clustered_points_exponential_division_degree_general`).
+  have hdeg_nat : 2 ^ (r - 1) ≤ (Fintype.card A) ^ (2 * g) := by
+    refine clustered_points_exponential_division_degree_general (2 * g) hr Q hQ D hR hD w hw hl hδ κ ?_
+    intro ε₁ ε₂ hκ hpos hlt
+    obtain ⟨Y, hYch, hYdiv⟩ := hDescent ε₁ ε₂ hκ hpos hlt
+    have hmul : (p : ℝ) ^ (2 * m) * c_h ≤ (p : ℝ) ^ (2 * m) * Q Y Y :=
+      mul_le_mul_of_nonneg_left hYch (by positivity)
+    exact hgap_const.trans (hmul.trans hYdiv)
+  -- Convert `2^(r - 1) ≤ |A|^(2 * g)` into the real root form `2^((r - 1)/(2 * g)) ≤ |A|`.
+  have hdeg_real : (2 : ℝ) ^ (((r - 1 : ℕ) : ℝ) / (2 * g : ℝ)) ≤ (Fintype.card A : ℝ) := by
+    have h2g_pos : (0 : ℝ) < (2 * g : ℝ) := by positivity
+    have hcard_nn : (0 : ℝ) ≤ (Fintype.card A : ℝ) := Nat.cast_nonneg _
+    have hnat_r : ((2 : ℝ) ^ (r - 1)) ≤ (Fintype.card A : ℝ) ^ (2 * g) := by exact_mod_cast hdeg_nat
+    have hrpow_le : ((2 : ℝ) ^ (r - 1)) ^ (1 / (2 * g : ℝ)) ≤
+        ((Fintype.card A : ℝ) ^ (2 * g)) ^ (1 / (2 * g : ℝ)) :=
+      Real.rpow_le_rpow (by positivity) hnat_r (by positivity)
+    have hL : ((2 : ℝ) ^ (r - 1)) ^ (1 / (2 * g : ℝ)) = (2 : ℝ) ^ (((r - 1 : ℕ) : ℝ) / (2 * g : ℝ)) := by
+      rw [← Real.rpow_natCast (2 : ℝ) (r - 1), ← Real.rpow_mul (by positivity : (0 : ℝ) ≤ 2)]
+      ring_nf
+    have hR' : ((Fintype.card A : ℝ) ^ (2 * g)) ^ (1 / (2 * g : ℝ)) = (Fintype.card A : ℝ) := by
+      rw [← Real.rpow_natCast (Fintype.card A : ℝ) (2 * g), ← Real.rpow_mul hcard_nn]
+      have hne : (2 * g : ℝ) ≠ 0 := h2g_pos.ne'
+      have hexp : ((2 * g : ℕ) : ℝ) * (1 / (2 * g : ℝ)) = 1 := by push_cast; field_simp [hne]
+      rw [hexp, Real.rpow_one]
+    rwa [hL, hR'] at hrpow_le
+  exact ⟨hgap_const, hdeg_nat, hdeg_real⟩
+
+end DivisibilityCeiling
 
 end
 

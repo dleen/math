@@ -33,7 +33,7 @@ theorem no_rational_quadratic_root {K : Type*} [Field K] (y : RatFunc K) :
     exact RatFunc.X_ne_zero
   have hdeg : (y ^ 2).intDegree = y.intDegree + y.intDegree := by
     rw [pow_two, RatFunc.intDegree_mul hy hy]
-  have hfirst := RatFunc.intDegree_add_le hy hsum
+  have hfirst := RatFunc.intDegree_add_le hsum
   rw [h, RatFunc.intDegree_X, hdeg] at hfirst
   have hpos : 0 < y.intDegree := by
     by_contra hnonpos
@@ -46,7 +46,7 @@ theorem no_rational_quadratic_root {K : Type*} [Field K] (y : RatFunc K) :
   have hdiff : (RatFunc.X : RatFunc K) + (-y) ≠ 0 := by
     rw [heq]
     exact hy2
-  have hsecond := RatFunc.intDegree_add_le (neg_ne_zero.mpr hy) hdiff
+  have hsecond := RatFunc.intDegree_add_le hdiff
   rw [heq, hdeg, RatFunc.intDegree_X, RatFunc.intDegree_neg,
     max_eq_right (by omega : (1 : ℤ) ≤ y.intDegree)] at hsecond
   omega

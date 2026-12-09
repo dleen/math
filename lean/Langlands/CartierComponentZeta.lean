@@ -135,7 +135,7 @@ theorem exists_odd_mem_collatzComponent {n : ℕ} (hn : 0 < n) :
     exact ⟨x, hxpos, hxodd, hk ▸ shortcutStep_iter_mem_collatzComponent (self_mem_collatzComponent hn) k⟩
   intro m
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
     intro hm
     by_cases he : Even m
     · have hlt : m / 2 < m := Nat.div_lt_self hm (by norm_num)

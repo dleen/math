@@ -68,9 +68,12 @@ lemma oddCorrection_one_le (n : ℕ) : 1 ≤ oddCorrection n := by
   · exact le_add_of_nonneg_right (by positivity)
 
 lemma correctionProduct_one_le (u L : ℕ) : 1 ≤ correctionProduct u L := by
-  apply Finset.one_le_prod
-  intro i hi
-  exact oddCorrection_one_le _
+  unfold correctionProduct
+  induction Finset.range L using Finset.induction_on with
+  | empty => simp
+  | @insert a s ha ih =>
+      rw [Finset.prod_insert ha]
+      exact one_le_mul_of_one_le_of_one_le (oddCorrection_one_le _) ih
 
 /-- The one-step rational identity includes the additive odd-branch correction. -/
 lemma accelerated_eq_mul_nominal_correction (n : ℕ) (hn : 0 < n) :
@@ -79,13 +82,13 @@ lemma accelerated_eq_mul_nominal_correction (n : ℕ) (hn : 0 < n) :
   · have hnat := Terras.two_mul_accelerated_eq_of_even he
     have hrat : (2 : ℚ) * (Terras.accelerated n : ℚ) = (n : ℚ) := by
       exact_mod_cast hnat
-    simp only [nominalFactor, oddCorrection, if_pos he]
+    simp only [nominalFactor, oddCorrection, ite_eq_left he]
     linarith
   · have hnat := Terras.two_mul_accelerated_eq_of_not_even he
     have hrat : (2 : ℚ) * (Terras.accelerated n : ℚ) = 3 * (n : ℚ) + 1 := by
       exact_mod_cast hnat
     have hnq : (n : ℚ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hn)
-    simp only [nominalFactor, oddCorrection, if_neg he]
+    simp only [nominalFactor, oddCorrection, ite_eq_right he]
     field_simp
     nlinarith
 

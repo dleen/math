@@ -1768,6 +1768,7 @@ private lemma natPowFuel_eq : ∀ (d b e : ℕ), e < 2 ^ d → natPowFuel d b e 
         change b * (b ^ (e / 2) * b ^ (e / 2)) = b ^ e
         rw [← pow_add, ← pow_succ', show e / 2 + e / 2 + 1 = e by omega]
 
+set_option maxRecDepth 4096 in
 private lemma ae_842_ge : (2 : ℝ) ^ (-((421 : ℝ) / 500)) ≤ (557870 : ℝ) / 1000000 := by
   have hnat : 1000000 ^ 500 ≤ 557870 ^ 500 * 2 ^ 421 := by
     rw [← natPowFuel_eq 10 1000000 500 (by decide),
@@ -1784,8 +1785,11 @@ private lemma ae_842_ge : (2 : ℝ) ^ (-((421 : ℝ) / 500)) ≤ (557870 : ℝ) 
       exact_mod_cast hnat
     simpa [one_mul, mul_comm] using hR
   by_contra hlt; push Not at hlt
-  exact not_lt.mpr h500 (pow_lt_pow_left₀ hlt (by norm_num : (0 : ℝ) ≤ 557870 / 1000000) (by decide : 500 ≠ 0))
+  have hpow : ∀ k : ℕ, k ≠ 0 → ((557870 : ℝ) / 1000000) ^ k < ((2 : ℝ) ^ (-((421 : ℝ) / 500))) ^ k :=
+    fun k hk => pow_lt_pow_left₀ hlt (by norm_num) hk
+  exact not_lt.mpr h500 (hpow 500 (by decide))
 
+set_option maxRecDepth 4096 in
 private lemma ao_842_ge : ((3 : ℝ) / 2) ^ ((421 : ℝ) / 500) ≤ (1406919 : ℝ) / 1000000 := by
   have hnat : 3 ^ 421 * 1000000 ^ 500 ≤ 1406919 ^ 500 * 2 ^ 421 := by
     rw [← natPowFuel_eq 10 3 421 (by decide),
@@ -1802,7 +1806,9 @@ private lemma ao_842_ge : ((3 : ℝ) / 2) ^ ((421 : ℝ) / 500) ≤ (1406919 : �
         ((1406919 : ℕ) : ℝ) ^ 500 * ((2 : ℕ) : ℝ) ^ 421 := by exact_mod_cast hnat
     simpa using hR
   by_contra hlt; push Not at hlt
-  exact not_lt.mpr h500 (pow_lt_pow_left₀ hlt (by norm_num : (0 : ℝ) ≤ 1406919 / 1000000) (by decide : 500 ≠ 0))
+  have hpow : ∀ k : ℕ, k ≠ 0 → ((1406919 : ℝ) / 1000000) ^ k < (((3 : ℝ) / 2) ^ ((421 : ℝ) / 500)) ^ k :=
+    fun k hk => pow_lt_pow_left₀ hlt (by norm_num) hk
+  exact not_lt.mpr h500 (hpow 500 (by decide))
 
 /-- **Exact Level-11 Impossibility Theorem at `2s = 421/500 = 0.842`:**
 NO strictly positive mod-`3^11` (`177,147`) function `g` satisfies the `λ = 1` worst-lift

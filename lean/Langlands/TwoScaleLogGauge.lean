@@ -459,7 +459,7 @@ theorem dimH_eq_one_of_multiScale {d : ℕ} (hd : 2 ≤ d) {A : Finset ℕ} (hAn
         have hterm_top : (Metric.ediam (t n)) ^ σ = ⊤ := by
           rw [htop]; exact ENNReal.top_rpow_of_pos hσ0
         have hle_top : (⊤ : ENNReal) ≤ ∑' k, (Metric.ediam (t k)) ^ σ := by
-          rw [← hterm_top]; exact ENNReal.le_tsum n
+          rw [← hterm_top]; exact le_tsum (fun k => (Metric.ediam (t k)) ^ σ) n
         exact not_lt_of_ge hle_top (hsum_lt.trans_le le_top)
       have hdist : dist x hne.some ≤ (Metric.ediam (t n)).toReal := by
         exact Metric.dist_le_diam_of_mem (Metric.isBounded_iff_ediam_ne_top.mpr hdiam_fin)
@@ -1665,7 +1665,7 @@ theorem collatz_reachesOne_of_pure_beurlingCarleson {n : ℕ} (hn : 0 < n)
     have hKne : (singularAngles f).Nonempty := Set.nonempty_iff_ne_empty.mpr hne
     exact pure_fiveSlotSurvivor_not_subset_countable_beurlingCarleson
       (isClosed_singularAngles f) hKne (fiveSlotSurvivor_singularAngles hf) hpure E hBC hsub
-  have hiff := (collatz_cartier_tfae hn).out 0 1
+  have hiff := (collatz_cartier_tfae hn).out 1 2
   exact hiff.mpr ⟨f, hf, hempty⟩
 
 /-! ## Section 4: Unconditional existence of absolutely normal numbers without invariant measures -/

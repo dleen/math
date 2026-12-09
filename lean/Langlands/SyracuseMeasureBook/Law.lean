@@ -93,7 +93,7 @@ noncomputable def syracuseMeasure (r : ℝ) (hr : 0 < r) (hr' : r < 1) : Measure
 
 instance (r : ℝ) (hr : 0 < r) (hr' : r < 1) : IsProbabilityMeasure (syracuseMeasure r hr hr') := by
   have : IsProbabilityMeasure (independentGaps r hr hr') := by unfold independentGaps; infer_instance
-  exact Measure.isProbabilityMeasure_map continuous_gapCode.measurable.aemeasurable
+  exact (Measure.isProbabilityMeasure_map_iff continuous_gapCode.measurable.aemeasurable).mpr inferInstance
 
 private lemma firstGaps_atom {r : ℝ} (hr : 0 < r) (hr' : r < 1) {m : ℕ} (a : Fin m → ℕ) :
     independentGaps r hr hr' (firstGaps m ⁻¹' {a}) = ENNReal.ofReal (tupleWeight r a) := by
@@ -129,10 +129,10 @@ theorem syracuseMeasure_cylinder {r : ℝ} (hr : 0 < r) (hr' : r < 1) (m : ℕ) 
     rw [← hc]; exact eq_comm
   rw [syracuseMeasure,Measure.map_apply continuous_gapCode.measurable (by rw [ternaryCylinder_eq_closedBall]; exact Metric.isClosed_closedBall.measurableSet),
     he,← tsum_measure_preimage_singleton (to_countable P) (fun a _ => (measurableSet_singleton a).preimage
-      (measurable_pi_lambda _ fun i => measurable_pi_apply _))]
+      (Measurable.of_eval fun i => measurable_pi_apply i.val))]
   simp_rw [firstGaps_atom hr hr']
   rw [← ENNReal.ofReal_tsum_of_nonneg (fun a : P => tupleWeight_nonneg hr hr' a.val)
-    ((tupleWeight_sum hr hr' m).summable.subtype P),cylMass_eq_wordProb hr hr',tsum_subtype]
+    ((tupleWeight_sum hr hr' m).summable.subtype (· ∈ P)),cylMass_eq_wordProb hr hr',tsum_subtype]
   congr 1
 
 end

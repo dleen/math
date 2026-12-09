@@ -108,16 +108,20 @@ private lemma nominal_le_iterate_le_exp {n t : ℕ} (hn : 0 < n) :
   · apply mul_le_mul_of_nonneg_left _ (by unfold multiplier; positivity)
     rw [Collatz.FiniteFirstEntrance.correctionProduct, Rat.cast_prod, oddSum, Real.exp_sum]
     rw [Finset.prod_filter]
-    apply Finset.prod_le_prod
-    · intro i _
-      unfold Collatz.FiniteFirstEntrance.oddCorrection
-      split_ifs <;> positivity
-    · intro i _
+    have h0 : ∀ i : ℕ, (0 : ℝ) ≤ (Collatz.FiniteFirstEntrance.oddCorrection (accelerated^[i] n) : ℝ) := fun i => by
+      unfold Collatz.FiniteFirstEntrance.oddCorrection; split_ifs <;> positivity
+    have hle : ∀ i : ℕ, (Collatz.FiniteFirstEntrance.oddCorrection (accelerated^[i] n) : ℝ) ≤
+        if Odd (accelerated^[i] n) then Real.exp (1 / (3 * (accelerated^[i] n : ℝ))) else 1 := fun i => by
       by_cases hi : Even (accelerated^[i] n)
       · simp [Collatz.FiniteFirstEntrance.oddCorrection, hi, Nat.not_odd_iff_even.mpr hi]
       · simpa [Collatz.FiniteFirstEntrance.oddCorrection, hi, Nat.not_even_iff_odd.mp hi,
           add_comm]
           using Real.add_one_le_exp (1 / (3 * (accelerated^[i] n : ℝ)))
+    induction Finset.range t using Finset.induction_on with
+    | empty => simp
+    | @insert a s ha ih =>
+        rw [Finset.prod_insert ha, Finset.prod_insert ha]
+        exact mul_le_mul (hle a) ih (Finset.prod_nonneg fun i _ => h0 i) ((h0 a).trans (hle a))
 
 /-- The first crossing is a halving. Its carry is at most the landing
 height times the sum of the reciprocal odd corrections. -/

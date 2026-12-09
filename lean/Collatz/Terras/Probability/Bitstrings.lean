@@ -87,7 +87,7 @@ theorem card_words_with_numOdd_and_contracting (k r : ℕ) :
       if 3 ^ r < 2 ^ k then Nat.choose k r else 0 := by
   classical
   by_cases h : 3 ^ r < 2 ^ k
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     let e : {w : ParityWord k // numOdd w = r ∧ 3 ^ numOdd w < 2 ^ k} ≃
         {w : ParityWord k // numOdd w = r} :=
       { toFun := fun w => ⟨w.1, w.2.1⟩
@@ -101,7 +101,7 @@ theorem card_words_with_numOdd_and_contracting (k r : ℕ) :
           ext i
           rfl }
     rw [Fintype.card_congr e, card_words_with_numOdd]
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     have hempty : IsEmpty {w : ParityWord k // numOdd w = r ∧ 3 ^ numOdd w < 2 ^ k} := by
       refine ⟨fun w => ?_⟩
       exact h (by simpa [w.2.1] using w.2.2)

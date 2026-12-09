@@ -48,8 +48,10 @@ private lemma num_odd {w : List ℕ} (hw : Positive w) (hne : w ≠ []) : Odd (w
 private lemma peel {a b u v : ℕ} (hu : Odd u) (hv : Odd v)
     (h : 2 ^ a * u = 2 ^ b * v) : a = b ∧ u = v := by
   have val {c : ℕ} (hc : Odd c) (n : ℕ) : padicValNat 2 (2 ^ n * c) = n := by
-    rw [padicValNat_base_pow_mul (by decide) (by grind [Odd]) n,
-      padicValNat.eq_zero_of_not_dvd (by obtain ⟨d, rfl⟩ := hc; omega), Nat.zero_add]
+    have hc0 : c ≠ 0 := by obtain ⟨d, rfl⟩ := hc; omega
+    have hnd : ¬ (2 ∣ c) := by obtain ⟨d, rfl⟩ := hc; omega
+    rw [Nat.padicValNat_def, multiplicity_base_pow_mul (by decide) hc0 n,
+      multiplicity_eq_zero_of_not_dvd hnd, Nat.zero_add]
   have he := congrArg (padicValNat 2) h
   rw [val hu, val hv] at he
   subst b

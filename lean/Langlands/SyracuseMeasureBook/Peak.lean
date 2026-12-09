@@ -416,6 +416,7 @@ theorem cylMass_le_majorant {r : ℝ} (hr : 0 < r) (hr' : r < 1)
     _ = ∑' i, ∑' a, F i a := hs.tsum_comm
     _ ≤ _ := hs.prod.tsum_le_tsum he hB
 
+set_option maxHeartbeats 400000 in
 /-- Sharp exponential order of the largest tilted cylinder, with one constant
 for the whole closed interval of waiting parameters. -/
 theorem cylMass_max_asymp : ∃ C : ℝ, 0 < C ∧ ∀ {r : ℝ}, 1/2 ≤ r → r ≤ 8/15 →

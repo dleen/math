@@ -21,16 +21,16 @@ theorem odd_dyadic_unique {a b j k : ℕ} (ha : Odd a) (hb : Odd b)
     (h : 2 ^ j * a = 2 ^ k * b) : j = k ∧ a = b := by
   have ha0 : a ≠ 0 := by rintro rfl; simp at ha
   have hb0 : b ≠ 0 := by rintro rfl; simp at hb
-  have hpa : padicValNat 2 a = 0 :=
-    padicValNat.eq_zero_of_not_dvd
+  have hpa : multiplicity 2 a = 0 :=
+    multiplicity_eq_zero_of_not_dvd
       ((not_congr even_iff_two_dvd).mp (Nat.not_even_iff_odd.mpr ha))
-  have hpb : padicValNat 2 b = 0 :=
-    padicValNat.eq_zero_of_not_dvd
+  have hpb : multiplicity 2 b = 0 :=
+    multiplicity_eq_zero_of_not_dvd
       ((not_congr even_iff_two_dvd).mp (Nat.not_even_iff_odd.mpr hb))
-  have he := congrArg (padicValNat 2) h
-  rw [padicValNat.mul (pow_ne_zero _ (by decide)) ha0,
-    padicValNat.mul (pow_ne_zero _ (by decide)) hb0,
-    padicValNat.prime_pow, padicValNat.prime_pow, hpa, hpb, add_zero, add_zero] at he
+  have he := congrArg (multiplicity 2) h
+  rw [Nat.multiplicity_mul (pow_ne_zero _ (by decide)) ha0,
+    Nat.multiplicity_mul (pow_ne_zero _ (by decide)) hb0,
+    Nat.multiplicity_prime_pow, Nat.multiplicity_prime_pow, hpa, hpb, add_zero, add_zero] at he
   refine ⟨he, ?_⟩
   rw [he] at h
   exact Nat.eq_of_mul_eq_mul_left (by positivity : 0 < 2 ^ k) h

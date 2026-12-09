@@ -1,11 +1,46 @@
 name = "dleen_math"
 version = "0.1.0"
 defaultTargets = ["DleenMath", "CollatzSuites"]
+allowNonModules = true
 
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.33.1"
+rev = "v4.36.0"
+
+[[require]]
+name = "Matveev"
+git = "https://github.com/jcobosmeta/lean-matveev-theorem"
+rev = "4ecdc9f1dc6bac40a7f61ca41f620b176704e550"
+
+[[require]]
+name = "TaoCollatz"
+git = "https://github.com/gotrevor/tao-collatz"
+rev = "907302e6dcf796ad64261d668b18b12fecdd7096"
+
+[[require]]
+name = "BakerLinearForms"
+git = "https://github.com/carlok/baker-linear-forms-lean"
+rev = "7094a1d2e326250c8cb79ed6dd527f4c73e2a42a"
+
+[[require]]
+name = "SubspaceTheorems"
+git = "https://github.com/dleen/Subspace-Theorems"
+rev = "28bf29e2947ac05cf0e673a2c30be4cd9026d17e"
+
+[[require]]
+name = "BakerLean"
+git = "https://github.com/dleen/BakerLean"
+rev = "88a4a0e13f10f0c2ef7c710878b2b587fa21efa9"
+
+[[require]]
+name = "CollatzPosDens"
+git = "https://github.com/dleen/CollatzPositiveDensity"
+rev = "e5c3ee5a67cb0b9810b8bcdda10b7f708a34974d"
+
+[[lean_lib]]
+name = "MathlibExt"
+globs = ["MathlibExt.+"]
 
 [[lean_lib]]
 name = "DleenMath"
@@ -16,9 +51,17 @@ name = "Collatz"
 globs = ["Collatz.+"]
 
 [[lean_lib]]
+name = "DleenCollatz"
+globs = ["DleenCollatz.+"]
+
+[[lean_lib]]
 name = "Langlands"
 globs = ["Langlands.+"]
 
 [[lean_lib]]
 name = "CollatzSuites"
 roots = ["CollatzSuites"]
+
+[[lean_lib]]
+name = "TauCeti"
+globs = ["TauCeti.+"]

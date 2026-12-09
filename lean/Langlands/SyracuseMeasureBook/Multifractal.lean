@@ -888,7 +888,7 @@ private lemma mass_distribution (μ : Measure ℤ_[3]) [IsProbabilityMeasure μ]
     · simp [h]
     have step m (hm : N ≤ m) (he : Metric.ediam s ≤ ENNReal.ofReal (radius m)) :
         μ (s ∩ T N) ≤ ENNReal.ofReal (radius m)^(d:ℝ) := by
-      exact (measure_mono (fun _ hy => cylinder_iff.mpr ((Metric.edist_le_ediam_of_mem hy.1 hx).trans he))).trans
+      exact (measure_mono (fun y (hy : y ∈ s ∩ T N) => cylinder_iff.mpr ((Metric.edist_le_ediam_of_mem hy.1 hx).trans he))).trans
         (mem_iInter.mp (mem_iInter.mp hT m) hm)
     by_cases hsing : s.Subsingleton
     · rw [Metric.ediam_eq_zero_iff.mpr hsing,ENNReal.zero_rpow_of_pos hd]

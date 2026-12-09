@@ -46,7 +46,7 @@ theorem reaches_powTwo_mul (k M : ℕ) : Reaches (2 ^ k * M) M := by
         rw [Nat.pow_succ]
         ring
       have hs : Collatz.step (2 ^ (k + 1) * M) = 2 ^ k * M := by
-        rw [Collatz.step, if_pos hEven, Nat.pow_succ]
+        rw [Collatz.step, ite_eq_left hEven, Nat.pow_succ]
         simpa [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] using
           (Nat.mul_div_left (2 ^ k * M) (n := 2) (by decide))
       exact (reaches_of_step hs).trans ih

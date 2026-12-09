@@ -3320,7 +3320,7 @@ theorem not_normal_of_mem_rationalSelfSimilar {b : ℕ} {F : Set ℝ}
   have horbit_in_E : ∀ (n : ℕ) (y : ℝ), y ∈ F → (b ^ n * D) • q y ∈ E := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro y hyF
       by_cases hlt : n < kMax
       · exact Set.mem_biUnion (Finset.mem_range.mpr hlt) (Or.inl ⟨q y, ⟨y, hyF, rfl⟩, rfl⟩)

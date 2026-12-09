@@ -325,12 +325,16 @@ theorem literalRhinPolynomial_eval₂_abs_le_cell
   have hFactors :
       (∏ i : Fin 6, |literalRhinFactorReal x i| ^ literalRhinMultiplicity i n) ≤
         ∏ i : Fin 6, (rhinCellMax c i : ℝ) ^ literalRhinMultiplicity i n := by
-    apply Finset.prod_le_prod
-    · intro i hi
-      positivity
-    · intro i hi
-      exact pow_le_pow_left₀ (abs_nonneg _)
-        (literalRhinFactorReal_abs_le_cellMax c x hlx hxr i) _
+    have h0 : ∀ i : Fin 6, 0 ≤ |literalRhinFactorReal x i| ^ literalRhinMultiplicity i n :=
+      fun _ => by positivity
+    have hle : ∀ i : Fin 6, |literalRhinFactorReal x i| ^ literalRhinMultiplicity i n ≤
+        (rhinCellMax c i : ℝ) ^ literalRhinMultiplicity i n := fun i =>
+      pow_le_pow_left₀ (abs_nonneg _) (literalRhinFactorReal_abs_le_cellMax c x hlx hxr i) _
+    induction (Finset.univ : Finset (Fin 6)) using Finset.induction_on with
+    | empty => simp
+    | @insert a s ha ih =>
+        rw [Finset.prod_insert ha, Finset.prod_insert ha]
+        exact mul_le_mul (hle a) ih (Finset.prod_nonneg fun i _ => h0 i) ((h0 a).trans (hle a))
   have hCell := literalRhinCell_product_bound c hc n
   have hCostR : (rhinCellCost c : ℝ) ≤ 20 := by exact_mod_cast hCost
   have hLeftNonneg : 0 ≤ (c.left : ℝ) := by

@@ -378,7 +378,7 @@ theorem polynomial_decay_of_block_contraction {B : ℕ → ℝ} {c h₀ : ℕ} {
     let C := ((h₀:ℝ)+1)^A * B 0
     have bound (n : ℕ) : ((n:ℝ)+1)^A * B n ≤ C := by
       induction n using Nat.strong_induction_on with
-      | h n ih =>
+      | ind n ih =>
         by_cases small : n ≤ h₀
         · have hsmall : (n:ℝ)+1 ≤ (h₀:ℝ)+1 := by exact_mod_cast Nat.add_le_add_right small 1
           exact mul_le_mul (Real.rpow_le_rpow (by positivity) hsmall hA)

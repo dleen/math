@@ -641,7 +641,7 @@ lemma exists_threeFree_in_component {n : ℕ} (hn : 0 < n) :
   have hodd : ∀ m : ℕ, 0 < m → ∃ u : ℕ, 0 < u ∧ Odd u ∧ SameComp u m := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
       intro hm
       by_cases he : Even m
       · rcases he with ⟨t, rfl⟩

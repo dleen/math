@@ -149,7 +149,7 @@ theorem stepNeg_pow_two_mul (k m : ℕ) : stepNeg^[k] (2 ^ k * m) = m := by
 theorem exists_odd_in_negCollatzComponent {n : ℕ} (hn : 0 < n) :
     ∃ x : ℕ, 0 < x ∧ Odd x ∧ x ∈ NegCollatzComponent n := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     rcases Nat.even_or_odd n with he | ho
     · obtain ⟨k, rfl⟩ := he
       have hkpos : 0 < k := by omega

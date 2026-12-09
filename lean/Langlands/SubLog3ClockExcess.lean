@@ -87,19 +87,7 @@ private theorem log_two_lt : Real.log 2 < (7 : ℝ) / 10 := by
   linarith
 
 private theorem log_two_gt : (69 : ℝ) / 100 < Real.log 2 := by
-  have he : Real.exp 1 < (2718282 : ℝ) / 1000000 := by
-    have := Real.exp_one_lt_d9; linarith
-  have h1 : (Real.exp 1) ^ (69 : ℕ) < (2 : ℝ) ^ (100 : ℕ) := by
-    have hpow : (Real.exp 1) ^ (69 : ℕ) < ((2718282 : ℝ) / 1000000) ^ (69 : ℕ) :=
-      pow_lt_pow_left₀ he (by positivity) (by norm_num)
-    have hnum : ((2718282 : ℝ) / 1000000) ^ (69 : ℕ) < (2 : ℝ) ^ (100 : ℕ) := by norm_num
-    linarith
-  have h2 : Real.exp 69 < (2 : ℝ) ^ (100 : ℕ) := by
-    rwa [← Real.exp_nat_mul, mul_one] at h1
-  have hlog := Real.log_lt_log (by positivity) h2
-  rw [Real.log_exp, Real.log_pow] at hlog
-  push_cast at hlog
-  linarith
+  have := Real.log_two_gt_d9; linarith
 
 private theorem log_three_lt : Real.log 3 < (11 : ℝ) / 10 := by
   have he : (271828 : ℝ) / 100000 < Real.exp 1 := by
@@ -568,7 +556,7 @@ For EVERY odd `y` and EVERY `m : ℕ`:
 theorem circuitRise_le_subLog3 (hMat : MatveevThreeLogHyp) {y : ℕ} (hy : Odd y) (m : ℕ) :
     (circuitRise y m : ℝ) ≤ Real.logb 2 ((y : ℝ) + 1) * ∑ i ∈ Finset.range m, γ ^ i := by
   induction m using Nat.strong_induction_on generalizing y with
-  | h m ih =>
+  | ind m ih =>
     match m with
     | 0 => simp [circuitRise]
     | 1 =>
@@ -683,8 +671,12 @@ theorem open_circuit_effective_K_bound_subLog3 (hMat : MatveevThreeLogHyp) {n r 
   have hrise := circuitRise_le_subLog3 hMat hn r
   rw [geom_sum_gamma] at hrise
   have hrhin := open_circuit_rhin_upper hn hr hnd hc
-  have hrhin_r : (n : ℝ) + 1 < (r : ℝ) * (2 : ℝ) ^ (824 : ℕ) * (circuitRise n r : ℝ) ^ (10 : ℕ) := by
-    exact_mod_cast hrhin
+  generalize (824 : ℕ) = e at hrhin ⊢
+  have hrhin_r : (n : ℝ) + 1 < (r : ℝ) * (2 : ℝ) ^ e * (circuitRise n r : ℝ) ^ (10 : ℕ) := by
+    have h : ((n + 1 : ℕ) : ℝ) < ((r * 2 ^ e * (circuitRise n r) ^ 10 : ℕ) : ℝ) :=
+      Nat.cast_lt.mpr hrhin
+    push_cast at h
+    exact h
   have hE_pos : 0 < (γ ^ r - 1) / (γ - 1) := by
     have hγ1 := gamma_gt_one
     have hpow : 1 < γ ^ r := one_lt_pow₀ hγ1 (by omega)

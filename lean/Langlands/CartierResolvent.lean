@@ -710,7 +710,7 @@ theorem coeff_eq_zero_of_hasSum_zero {c : ℕ → ℂ} (hsumm : Summable (fun m 
     ∀ m : ℕ, c m = 0 := by
   intro m
   induction m using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     -- Shift index by `k`: for every `0 < ‖z‖ < 1`, `∑' j, c (k + j) * z ^ j = 0`.
     have hshift : ∀ z ∈ Metric.ball (0 : ℂ) 1, z ≠ 0 →
         HasSum (fun j : ℕ => c (k + j) * z ^ j) 0 := by
@@ -844,21 +844,21 @@ theorem exists_summable_cartier_coeffs {f : ℂ → ℂ} {n : ℕ} (hn : 0 < n)
       -- Map `r` with `r % 3 = 2` injectively to `(2*r - 1)/3`!
       have h2' : Summable (fun k : ℕ => ‖a (2 * k + 1)‖) :=
         hsumm_a.comp_injective (fun x y h => by omega)
-      refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun r => ?_)
-        (by
-          have : Summable (fun r : ℕ => if r % 3 = 2 then ‖a ((2 * r - 1) / 3)‖ else 0) := by
-            have hind : (fun r : ℕ => if r % 3 = 2 then ‖a ((2 * r - 1) / 3)‖ else 0) =
-                Set.indicator {r : ℕ | r % 3 = 2} (fun r => ‖a ((2 * r - 1) / 3)‖) := by
-              ext r; simp only [Set.indicator_apply, Set.mem_ofPred_eq]
-            rw [hind, ← summable_subtype_iff_indicator]
-            have hinj : Function.Injective (fun x : {r : ℕ | r % 3 = 2} => (2 * x.1 - 1) / 3) := by
-              rintro ⟨r₁, hr₁⟩ ⟨r₂, hr₂⟩ heq
-              simp only [Set.mem_ofPred_eq] at hr₁ hr₂
-              dsimp only at heq
-              apply Subtype.ext; dsimp only; omega
-            exact hsumm_a.comp_injective hinj
-          exact this)
-      split_ifs <;> simp
+      have hinj : Function.Injective (fun x : {r : ℕ // r % 3 = 2} => (2 * x.1 - 1) / 3) := by
+        rintro ⟨r₁, hr₁⟩ ⟨r₂, hr₂⟩ heq
+        dsimp only at hr₁ hr₂ heq
+        apply Subtype.ext
+        dsimp only
+        have h1 : 3 * ((2 * r₁ - 1) / 3) = 2 * r₁ - 1 := by omega
+        have h2 : 3 * ((2 * r₂ - 1) / 3) = 2 * r₂ - 1 := by omega
+        omega
+      have hsub : Summable (fun x : {r : ℕ // r % 3 = 2} => ‖a ((2 * x.1 - 1) / 3)‖) :=
+        hsumm_a.comp_injective hinj
+      have hind : Summable (Set.indicator {r : ℕ | r % 3 = 2} (fun r => ‖a ((2 * r - 1) / 3)‖)) :=
+        (summable_subtype_iff_indicator (s := {r : ℕ | r % 3 = 2})
+          (f := fun r => ‖a ((2 * r - 1) / 3)‖)).mp hsub
+      refine hind.congr fun r => ?_
+      by_cases hr : r % 3 = 2 <;> simp [Set.indicator, hr]
     have h3 : Summable (fun r : ℕ => ‖(if r = n then (1 : ℂ) else 0) - (if r = 1 then (1 : ℂ) else 0)‖) :=
       summable_of_ne_finset_zero (s := {n, 1}) fun r hr => by
         simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hr
@@ -1022,7 +1022,7 @@ theorem shortcut_reachesOne_of_summable_cartier {n : ℕ} (hn : 0 < n) {a : ℕ 
     · rintro ⟨_, i, j, hij⟩
       exact ⟨hm, i + 1, j, by simpa [Function.iterate_succ_apply] using hij⟩
   have hsumm_a : Summable a := Summable.of_norm hsumm
-  have hsumm_C : Summable (fun r : C => a r.1) := hsumm_a.subtype C
+  have hsumm_C : Summable (fun r : C => a r.1) := hsumm_a.subtype (· ∈ C)
   have hsumm_2 : Summable (fun r : C => a (2 * r.1)) :=
     hsumm_a.comp_injective (fun x y h => Subtype.ext (by omega))
   have hsumm_odd : Summable (fun r : C => if r.1 % 3 = 2 then a ((2 * r.1 - 1) / 3) else 0) := by
@@ -1101,10 +1101,10 @@ theorem shortcut_reachesOne_of_summable_cartier {n : ℕ} (hn : 0 < n) {a : ℕ 
   have hsum_split : (∑' m : C, a m.1) =
       (∑' m : C, if Even m.1 then a m.1 else 0) + (∑' m : C, if Odd m.1 then a m.1 else 0) := by
     have hse : Summable (fun m : C => if Even m.1 then a m.1 else 0) := by
-      refine Summable.of_norm (Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun m => ?_) (hsumm.subtype C))
+      refine Summable.of_norm (Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun m => ?_) (hsumm.subtype (· ∈ C)))
       split_ifs <;> simp
     have hso : Summable (fun m : C => if Odd m.1 then a m.1 else 0) := by
-      refine Summable.of_norm (Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun m => ?_) (hsumm.subtype C))
+      refine Summable.of_norm (Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun m => ?_) (hsumm.subtype (· ∈ C)))
       split_ifs <;> simp
     rw [← hse.tsum_add hso]
     congr 1; ext m

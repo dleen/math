@@ -654,7 +654,7 @@ theorem shiftedCore_odd_step {n : ℕ} (hn : Odd n) :
 
 theorem fullBlock_a_eq_oddPart (x : ℕ) : FullBlock.a x = ordCompl[2] (x + 1) := by
   rw [FullBlock.a, TargetPredecessorSeed.oddPart_eq_division,
-    Nat.factorization_def (x + 1) Nat.prime_two]
+    Nat.factorization_def (x + 1) Nat.prime_two, Nat.padicValNat_def]
 
 /-- Ternary depth retained separately from the exact odd-ascent clock. -/
 def fullBlockThreeDepth (x : ℕ) : ℕ := (FullBlock.a x).factorization 3
@@ -902,6 +902,7 @@ theorem closing_coast_three_equation {x : ℕ} (hx : Odd x)
   have heq := closing_source_equation (shiftedCore_decomposition (FullBlock.step x)) hpeak
   rw [hc, hcoast] at heq
   norm_num at heq
+  rw [Nat.factorization_def (FullBlock.step x + 1) Nat.prime_two]
   exact ⟨hc, heq⟩
 
 /-- The depth-one last-source guard required by the admitted gap-seven

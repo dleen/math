@@ -695,7 +695,9 @@ theorem literalRhinSquareDensity_continuousOn (n : ℕ) :
         (Int.castRingHom ℝ)).continuousOn.pow 2)
   · exact continuousOn_id.pow (literalRhinSquareScale n + 1)
   · intro x hx
-    exact pow_ne_zero _ (by linarith [hx.1])
+    have hx2 : (2 : ℝ) ≤ x := (Set.mem_Icc.mp hx).1
+    have hne : x ≠ 0 := by linarith
+    exact pow_ne_zero (literalRhinSquareScale n + 1) hne
 
 /-- The common literal-square density is nonnegative throughout the source
 interval. -/
@@ -1219,7 +1221,7 @@ theorem intervalIntegral_eval₂_div_pow_eq_low_central_high
     apply ContinuousOn.intervalIntegrable
     exact (continuousOn_const.mul (continuousOn_id.pow k)).div
       (continuousOn_id.pow (N + 1))
-      (fun x hx ↦ pow_ne_zero _ (ne_of_mem_of_not_mem hx hzero))
+      (fun x hx ↦ pow_ne_zero (N + 1) (show x ≠ 0 from fun h0 ↦ hzero (h0 ▸ hx)))
   let low : ℕ → ℝ → ℝ := fun d x ↦
     (G.coeff (N - d) : ℝ) * x ^ (N - d) / x ^ (N + 1)
   let central : ℝ → ℝ := fun x ↦
@@ -1713,6 +1715,7 @@ private theorem ordered_crosses_of_moment_bounds
   exact ⟨sub_nonneg.mpr hCross₂, sub_nonneg.mpr hCross₁Strict.le,
     sub_pos.mpr hCross₀⟩
 
+set_option maxHeartbeats 1200000 in
 /-- A continuous nonnegative density with positive mass on both sides of `3`
 has the ordered moments used by the determinant argument.  This is the
 abstract analytic part of the square-shift construction; it does not assert

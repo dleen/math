@@ -800,7 +800,7 @@ private lemma card_even_squarePairs {h b : ℕ} (hh : 2 ≤ h) (hb : b % 4 = 0) 
 
 private lemma card_squarePairs_le (h b : ℕ) : (squarePairs h b).card ≤ 2 * 2 ^ h := by
   induction h using Nat.strong_induction_on generalizing b with
-  | h h ih =>
+  | ind h ih =>
     by_cases hh : 3 ≤ h
     · by_cases hb : b % 4 = 0
       · have hrec := (card_even_squarePairs (by omega) hb).trans

@@ -562,9 +562,9 @@ theorem hausdorffMeasure_ne_zero_of_twoScale {d e : ℕ} (hd : 2 ≤ d) (hcop : 
         (∑' n, ⨆ _ : (t n).Nonempty, Metric.ediam (t n) ^ σ).toReal := by
     have hfin : (∑ n ∈ F, ⨆ _ : (t n).Nonempty, Metric.ediam (t n) ^ σ) ≤
         ∑' n, ⨆ _ : (t n).Nonempty, Metric.ediam (t n) ^ σ :=
-      ENNReal.sum_le_tsum F
+      sum_le_tsum F
     have hne_i : ∀ n ∈ F, (⨆ _ : (t n).Nonempty, Metric.ediam (t n) ^ σ) ≠ ⊤ := fun n _ =>
-      ne_top_of_le_ne_top hsum_ne_top (ENNReal.le_tsum n)
+      ne_top_of_le_ne_top hsum_ne_top (le_tsum (fun n => ⨆ _ : (t n).Nonempty, Metric.ediam (t n) ^ σ) n)
     rw [← ENNReal.toReal_sum hne_i]
     exact ENNReal.toReal_mono hsum_ne_top hfin
   have hgeom : ∑ n ∈ F, (1 / 4 : ℝ) * (2 : ℝ)⁻¹ ^ (n + 1) ≤ 1 / 4 := by

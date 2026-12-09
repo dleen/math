@@ -178,7 +178,7 @@ theorem compactGroup_multiScale_covering_bound [MetricSpace G]
       exact ih (D x) (by simpa only [Function.iterate_succ_apply] using hx)
   let C := Submonoid.closure (A : Set (AddMonoid.End G))
   let : IsMulCommutative C :=
-    Submonoid.isMulCommutative_closure _ fun a ha b hb' => AddMonoidHom.ext (hpair a ha b hb')
+    Submonoid.isMulCommutative_closure _ fun a ha b hb' _ => AddMonoidHom.ext (hpair a ha b hb')
   let incl (a : A) : C := ⟨a, Submonoid.subset_closure a.property⟩
   let M := s.sup m
   let p (x : L M) := c M x x

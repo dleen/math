@@ -438,7 +438,7 @@ theorem finite_range_of_eventuallyPeriodic (f : ℕ → ℕ) (n : ℕ)
   have hrep : ∀ k, ∃ l, l < t + d ∧ (f^[k]) n = (f^[l]) n := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
       by_cases hk : k < t + d
       · exact ⟨k, hk, rfl⟩
       · have hs := hshift (k - (t + d))

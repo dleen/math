@@ -500,8 +500,18 @@ theorem card_divisors_le_rpow {ε : ℝ} (hε : 0 < ε) :
   rw [Nat.card_divisors hm.ne', Nat.cast_prod]
   push_cast
   calc
-    _ ≤ ∏ p ∈ m.primeFactors, c p * ((p : ℝ) ^ m.factorization p) ^ ε :=
-      Finset.prod_le_prod (fun _ _ => by positivity) hterm
+    _ ≤ ∏ p ∈ m.primeFactors, c p * ((p : ℝ) ^ m.factorization p) ^ ε := by
+      have h0 : ∀ p ∈ m.primeFactors, (0 : ℝ) ≤ (m.factorization p : ℝ) + 1 := fun _ _ => by positivity
+      generalize m.primeFactors = PF at hterm h0 ⊢
+      induction PF using Finset.induction_on with
+      | empty => simp
+      | @insert a s ha ih =>
+          rw [Finset.prod_insert ha, Finset.prod_insert ha]
+          have h1 := hterm a (Finset.mem_insert_self a s)
+          have h2 := ih (fun p hp => hterm p (Finset.mem_insert_of_mem hp))
+            (fun p hp => h0 p (Finset.mem_insert_of_mem hp))
+          exact mul_le_mul h1 h2 (Finset.prod_nonneg fun p hp => h0 p (Finset.mem_insert_of_mem hp))
+            ((h0 a (Finset.mem_insert_self a s)).trans h1)
     _ ≤ _ := by
       rw [Finset.prod_mul_distrib, Real.finsetProd_rpow _ _ (fun _ _ => by positivity), hprimeProd]
       exact mul_le_mul_of_nonneg_right hC (by positivity)
@@ -1829,7 +1839,7 @@ private lemma polynomial_eventually_leading_bounds (P : Polynomial ℝ) (hP : 0 
     rw [Polynomial.degree_X_pow, Polynomial.degree_eq_natDegree hpne]
   have ht : Filter.Tendsto (fun x => P.eval x / x ^ P.natDegree) Filter.atTop (𝓝 P.leadingCoeff) := by
     simpa only [Polynomial.eval_pow, Polynomial.eval_X, Polynomial.leadingCoeff_X_pow, div_one]
-      using P.div_tendsto_atTop_leadingCoeff_div_of_degree_eq _ hdeg
+      using P.div_tendsto_atTop_leadingCoeff_div_of_degree_eq hdeg
   filter_upwards [ht.eventually_const_le (show P.leadingCoeff / 2 < P.leadingCoeff by linarith),
     ht.eventually_le_const (show P.leadingCoeff < 2 * P.leadingCoeff by linarith),
     Filter.eventually_gt_atTop (0 : ℝ)] with x hlo hhi hx

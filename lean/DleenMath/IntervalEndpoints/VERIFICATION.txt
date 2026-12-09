@@ -1,0 +1,20 @@
+$ lake env lean --version
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib input revision: v4.36.0
+Mathlib commit: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+$ lake build DleenMath.IntervalEndpointsNearRepetitions
+Build completed successfully (18307 jobs).
+
+Owned Lean files: 29
+Public source theorems: 266
+Private source theorems: 1323
+Private finite row checks: 1317
+Compiled theorem declarations audited: 2018
+Axiom union: [propext, Classical.choice, Quot.sound]
+Nonstandard axioms: []
+Forbidden-token occurrences: 0
+Permanent #print axioms commands: 0
+Trailing-whitespace occurrences: 0
+Public #print axioms checks: 266
+Temporary audit files remaining: 0

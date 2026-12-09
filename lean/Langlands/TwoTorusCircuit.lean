@@ -247,13 +247,19 @@ theorem twoTorus_archimedean_lower : 3 ^ C.K < 2 ^ (C.K + C.L) := by
         ∏ j : Fin m, (2 ^ (C.k j) * (C.a j * 3 ^ (C.k j) - 1)) := by
     have hne : (Finset.univ : Finset (Fin m)).Nonempty :=
       ⟨⟨0, C.hm⟩, Finset.mem_univ _⟩
-    exact Finset.prod_lt_prod_of_nonempty
-      (fun j _ => by
-        have hpos : 0 < C.a j * 2 ^ (C.k j) - 1 := by
-          rw [← C.hn_eq j]; exact C.hn_pos j
-        exact Nat.mul_pos (by positivity) hpos)
-      (fun j _ => factor_strict_arch (C.ha_pos j) (C.hk j))
-      hne
+    have hpos_f : ∀ j : Fin m, 0 < 3 ^ (C.k j) * (C.a j * 2 ^ (C.k j) - 1) := fun j => by
+      have hpos : 0 < C.a j * 2 ^ (C.k j) - 1 := by rw [← C.hn_eq j]; exact C.hn_pos j
+      exact Nat.mul_pos (by positivity) hpos
+    have hlt_f : ∀ j : Fin m, 3 ^ (C.k j) * (C.a j * 2 ^ (C.k j) - 1) <
+        2 ^ (C.k j) * (C.a j * 3 ^ (C.k j) - 1) := fun j => factor_strict_arch (C.ha_pos j) (C.hk j)
+    generalize (Finset.univ : Finset (Fin m)) = S at hne ⊢
+    induction S using Finset.induction_on with
+    | empty => exact absurd hne Finset.not_nonempty_empty
+    | @insert a s ha ih =>
+        rw [Finset.prod_insert ha, Finset.prod_insert ha]
+        rcases s.eq_empty_or_nonempty with rfl | hsne
+        · simpa using hlt_f a
+        · exact Nat.mul_lt_mul_of_lt_of_lt (hlt_f a) (ih hsne)
   rw [Finset.prod_mul_distrib, Finset.prod_mul_distrib,
       Finset.prod_pow_eq_pow_sum, Finset.prod_pow_eq_pow_sum] at hprod_lt
   rw [← C.twoTorus_product_identity] at hprod_lt

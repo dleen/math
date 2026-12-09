@@ -1,4 +1,5 @@
 import Langlands.TwoSidedCycleSieve
+import Langlands.FareyOpenDescent
 import Mathlib.Analysis.Convex.Jensen
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
@@ -219,20 +220,26 @@ theorem distinct_odd_prod_le {h : ℕ} {x : ℕ → ℤ}
       rw [← S.map_orderEmbOfFin_univ hCard, prod_map]
       rfl
     _ ≤ ∏ i : Fin h, (((x 0 : ℚ) + (i : ℕ) + 1) / ((x 0 : ℚ) + (i : ℕ))) := by
-      apply prod_le_prod
-      · intro i _
-        have hUi : (0 : ℚ) < u i := by exact_mod_cast (show 0 < u i from
+      have hTerm : ∀ i : Fin h, 0 ≤ 1 + 1 / (u i : ℚ) ∧
+          1 + 1 / (u i : ℚ) ≤ ((x 0 : ℚ) + (i : ℕ) + 1) / ((x 0 : ℚ) + (i : ℕ)) := by
+        intro i
+        have hUiPos : (0 : ℚ) < u i := by exact_mod_cast (show 0 < u i from
           (show 0 < x 0 by omega).trans_le (hMin i))
-        positivity
-      · intro i _
         have hUi : (x 0 : ℚ) + (i : ℕ) ≤ u i := by
           exact_mod_cast (show x 0 + (i.val : ℤ) ≤ u i by
             have h := hRank i.val i.isLt
             change x 0 + 2 * (i.val : ℤ) ≤ u i at h
             omega)
         have hDen : 0 < (x 0 : ℚ) + (i : ℕ) := by positivity
+        refine ⟨by positivity, ?_⟩
         rw [add_div, div_self hDen.ne']
         exact add_le_add_right (one_div_le_one_div_of_le hDen hUi) 1
+      classical
+      refine Finset.induction_on (Finset.univ : Finset (Fin h)) (by simp) (fun a s ha ih => ?_)
+      rw [Finset.prod_insert ha, Finset.prod_insert ha]
+      have hs0 : 0 ≤ ∏ i ∈ s, (1 + 1 / (u i : ℚ)) := Finset.prod_nonneg (fun i _ => (hTerm i).1)
+      have ha' := hTerm a
+      exact mul_le_mul ha'.2 ih hs0 (ha'.1.trans ha'.2)
     _ = _ := (Fin.prod_univ_eq_prod_range (fun i => ((x 0 : ℚ) + i + 1) / ((x 0 : ℚ) + i)) h).trans
       (consecutive_product _ hPos h)
 
@@ -534,5 +541,102 @@ theorem outgoing_run_height_bounds {s : ℕ → Run} {q : ℕ} {x : ℕ → ℤ}
       (fun i hi => hc.run i (by omega)) (fun i hi => hmin i (by omega))
       (fun i hi j hj hij => by omega)
     simpa [stepTotal, oddTotal] using hBlock.2 (x 2) (hc.run 1 (by omega))
+
+
+private theorem farey_820_L :
+    50508 ≤ (FareyOpenDescent.dyadicPow3Lo 20 31867).2 ∧
+    FareyOpenDescent.dyadicOne < (FareyOpenDescent.dyadicPow3Lo 20 31867).1 := by decide
+
+private theorem farey_820_U :
+    (FareyOpenDescent.dyadicPow3Hi 20 15601).2 + 1 = 24727 ∧
+    (FareyOpenDescent.dyadicPow3Hi 20 15601).1 < 2 * FareyOpenDescent.dyadicOne := by decide
+
+private theorem farey_820_C :
+    2 * FareyOpenDescent.dyadicOne ≤
+      54962 * (2 * FareyOpenDescent.dyadicOne - (FareyOpenDescent.dyadicPow3Hi 20 15601).1) := by decide
+
+/-- **Sharpened all-positive Rhin linear-form bound (`2^820 * R^10` for all `R ≥ 1`):**
+Combines `Collatz.RhinExplicit.linFormHyp_rhin10_unitLcm` on `R ≥ 2^15 = 32768` with the
+unimodular tail Farey bracket `(50508/31867, 24727/15601)` (`q_L + q_U = 47468 > 32767`) on
+`1 ≤ R ≤ 32767`. -/
+theorem linFormHyp_rhin10_820_all_positive :
+    Collatz.MussonGap.LinFormHyp 1 820 10 := by
+  intro R K hR hlt
+  by_cases hbig : 2 ^ 15 ≤ R
+  · exact Collatz.RhinExplicit.linFormHyp_rhin10_unitLcm (2 ^ 15) le_rfl R K hbig hlt
+  · have hR_le : R ≤ 32767 := by omega
+    have hL : 2 ^ 50508 < 3 ^ 31867 :=
+      FareyOpenDescent.pow2_lt_pow3_of_dyadic (fuel := 20) (by norm_num) farey_820_L
+    have hU := FareyOpenDescent.pow3_lt_pow2_and_gap_of_dyadic (fuel := 20) (by norm_num) farey_820_U
+    have hU_gap : 2 ^ 24727 ≤ 54962 * (2 ^ 24727 - 3 ^ 15601) := by
+      have hdy : 0 < 2 * FareyOpenDescent.dyadicOne := by unfold FareyOpenDescent.dyadicOne; positivity
+      have hmul : 2 * FareyOpenDescent.dyadicOne * 2 ^ 24727 ≤
+          2 * FareyOpenDescent.dyadicOne * (54962 * (2 ^ 24727 - 3 ^ 15601)) := by
+        calc 2 * FareyOpenDescent.dyadicOne * 2 ^ 24727
+            ≤ 54962 * (2 * FareyOpenDescent.dyadicOne - (FareyOpenDescent.dyadicPow3Hi 20 15601).1) *
+                2 ^ 24727 := Nat.mul_le_mul_right _ farey_820_C
+          _ = 54962 * ((2 * FareyOpenDescent.dyadicOne - (FareyOpenDescent.dyadicPow3Hi 20 15601).1) *
+                2 ^ 24727) := by ring
+          _ ≤ 54962 * (2 * FareyOpenDescent.dyadicOne * (2 ^ 24727 - 3 ^ 15601)) :=
+              Nat.mul_le_mul_left 54962 hU.2
+          _ = 2 * FareyOpenDescent.dyadicOne * (54962 * (2 ^ 24727 - 3 ^ 15601)) := by ring
+      exact Nat.le_of_mul_le_mul_left hmul hdy
+    have hgap := FareyOpenDescent.farey_normalized_gap
+      (pL := 50508) (qL := 31867) (pU := 24727) (qU := 15601) (B := 32767)
+      (by norm_num) hL hU.1 hR hR_le (by norm_num) hlt
+    have h54962 : 2 ^ K ≤ 54962 * (2 ^ K - 3 ^ R) := by
+      have hmul : 2 ^ 24727 * 2 ^ K ≤ 2 ^ 24727 * (54962 * (2 ^ K - 3 ^ R)) := by
+        calc 2 ^ 24727 * 2 ^ K
+            ≤ 54962 * ((2 ^ 24727 - 3 ^ 15601) * 2 ^ K) := by
+              rw [← mul_assoc]
+              exact Nat.mul_le_mul_right (2 ^ K) hU_gap
+          _ ≤ 54962 * (2 ^ 24727 * (2 ^ K - 3 ^ R)) :=
+              Nat.mul_le_mul_left 54962 hgap
+          _ = 2 ^ 24727 * (54962 * (2 ^ K - 3 ^ R)) := by ring
+      exact Nat.le_of_mul_le_mul_left hmul (by positivity)
+    have hR10 : 1 ≤ R ^ 10 := Nat.one_le_pow 10 R (by omega)
+    have h54962_le : 54962 ≤ 2 ^ 820 * R ^ 10 := by
+      have h2_16 : 54962 ≤ 2 ^ 16 := by norm_num
+      have h16_820 : 2 ^ 16 ≤ 2 ^ 820 := Nat.pow_le_pow_right (by norm_num) (by norm_num)
+      exact (h2_16.trans h16_820).trans (Nat.le_mul_of_pos_right _ (by omega))
+    exact h54962.trans (Nat.mul_le_mul_right _ h54962_le)
+
+/-- **Sharpened telescoping Rhin height cap (`2^820`, Paper 12 Theorem 3(3)):**
+Every contracting prefix above the minimum by two satisfies `(x 0 : ℚ) + h < 2^820 * (h - 2) * A^10`. -/
+theorem prefix_drop_rhin_height_bound_820 {h : ℕ} {s : ℕ → Run} {x : ℕ → ℤ}
+    (hh : 3 ≤ h) (hx : 1 ≤ x 0)
+    (hr : ∀ i < h, RealizesRun 1 (s i) (x i) (x (i + 1)))
+    (hmin : ∀ i < h, x 0 ≤ x i)
+    (hdist : ∀ i < h, ∀ j < h, i ≠ j → x i ≠ x j)
+    (hEnd : x 0 + 2 ≤ x h) (hDrop : (3 : ℕ) ^ oddTotal s h < 2 ^ stepTotal s h) :
+    (x 0 : ℚ) + h < 2 ^ 820 * ((h : ℚ) - 2) * (oddTotal s h : ℚ) ^ 10 := by
+  have hA : 1 ≤ oddTotal s h := by
+    exact (Nat.succ_le_iff.mpr (hr 0 (by omega)).1).trans (single_le_sum (f := fun i => (s i).a)
+      (fun _ _ => Nat.zero_le _) (mem_range.mpr (by omega : 0 < h)))
+  have hRhin := linFormHyp_rhin10_820_all_positive (oddTotal s h) (stepTotal s h) hA hDrop
+  have hForm : (2 : ℚ) ^ stepTotal s h ≤
+      2 ^ 820 * (oddTotal s h : ℚ) ^ 10 * (2 ^ stepTotal s h - 3 ^ oddTotal s h) := by
+    have hCast := (Nat.cast_le (α := ℚ)).mpr hRhin
+    simpa only [Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat, Nat.cast_sub hDrop.le] using hCast
+  have hPow : (0 : ℚ) < 2 ^ stepTotal s h := by positivity
+  have hX : 0 < (x 0 : ℚ) := by exact_mod_cast (show 0 < x 0 by omega)
+  have hDen : 0 < (x 0 : ℚ) + h := by positivity
+  have hGap := prefix_drop_gap_bound hh hx hr hmin hdist hEnd
+  rw [runSlope_product, ← div_self hPow.ne', ← sub_div] at hGap
+  have hScaled := mul_lt_mul_of_pos_left ((lt_div_iff₀ hDen).1 hGap)
+    (show (0 : ℚ) < 2 ^ 820 * (oddTotal s h : ℚ) ^ 10 by
+      have : (0 : ℚ) < oddTotal s h := by exact_mod_cast hA
+      positivity)
+  calc
+    _ = (2 ^ stepTotal s h / 2 ^ stepTotal s h) * ((x 0 : ℚ) + h) := by
+      rw [div_self hPow.ne', one_mul]
+    _ ≤ (2 ^ 820 * (oddTotal s h : ℚ) ^ 10 *
+        ((2 ^ stepTotal s h - 3 ^ oddTotal s h) / 2 ^ stepTotal s h)) * ((x 0 : ℚ) + h) := by
+      apply mul_le_mul_of_nonneg_right _ hDen.le
+      rw [← mul_div_assoc]
+      exact (div_le_div_iff_of_pos_right hPow).2 hForm
+    _ < 2 ^ 820 * (oddTotal s h : ℚ) ^ 10 * ((h : ℚ) - 2) := by
+      simpa only [mul_assoc] using hScaled
+    _ = _ := mul_right_comm _ _ _
 
 end Langlands.UniversalCycleBounds

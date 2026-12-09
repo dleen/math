@@ -290,13 +290,20 @@ theorem mCircuit_minBottom_arch_bound {m : ℕ} (C : CircuitCycle m) (j₀ : Fin
   -- Step 1: `∏ (a_j * 3^(k_j) - 1) < 3^K * ∏ a_j` (strict since `m > 0`).
   have hprod_lt :
       ∏ j : Fin m, (C.a j * 3 ^ (C.k j) - 1) < ∏ j : Fin m, (C.a j * 3 ^ (C.k j)) := by
-    have hne : (Finset.univ : Finset (Fin m)).Nonempty := ⟨j₀, Finset.mem_univ _⟩
-    exact Finset.prod_lt_prod_of_nonempty
-      (fun j _ => by rw [C.htop j]; exact Nat.mul_pos (by positivity) (C.hn_pos _))
-      (fun j _ => by
-        have hpos : 1 ≤ C.a j * 3 ^ (C.k j) := Nat.mul_pos (C.ha_pos j) (by positivity)
-        omega)
-      hne
+    have hpos : ∀ j : Fin m, 0 < C.a j * 3 ^ (C.k j) - 1 := fun j => by
+      rw [C.htop j]; exact Nat.mul_pos (by positivity) (C.hn_pos _)
+    have hlt : ∀ j : Fin m, C.a j * 3 ^ (C.k j) - 1 < C.a j * 3 ^ (C.k j) := fun j => by
+      have h1 : 1 ≤ C.a j * 3 ^ (C.k j) := Nat.mul_pos (C.ha_pos j) (by positivity)
+      omega
+    rw [← Finset.mul_prod_erase Finset.univ (fun j => C.a j * 3 ^ (C.k j) - 1) (Finset.mem_univ j₀),
+        ← Finset.mul_prod_erase Finset.univ (fun j => C.a j * 3 ^ (C.k j)) (Finset.mem_univ j₀)]
+    have hle_rest : ∏ j ∈ Finset.univ.erase j₀, (C.a j * 3 ^ (C.k j) - 1) ≤
+        ∏ j ∈ Finset.univ.erase j₀, (C.a j * 3 ^ (C.k j)) :=
+      Finset.prod_le_prod' fun j _ => (hlt j).le
+    have hpos_rest : 0 < ∏ j ∈ Finset.univ.erase j₀, (C.a j * 3 ^ (C.k j) - 1) :=
+      Finset.prod_pos fun j _ => hpos j
+    exact lt_of_le_of_lt (Nat.mul_le_mul_left _ hle_rest)
+      (Nat.mul_lt_mul_of_pos_right (hlt j₀) (lt_of_lt_of_le hpos_rest hle_rest))
   -- Step 2: `n_0 * (a_j * 2^(k_j)) ≤ (n_0 + 1) * (a_j * 2^(k_j) - 1)` for every `j`.
   have hmin_step : ∀ j : Fin m,
       C.n j₀ * (C.a j * 2 ^ (C.k j)) ≤ (C.n j₀ + 1) * (C.a j * 2 ^ (C.k j) - 1) := by
@@ -508,13 +515,21 @@ theorem mCircuit_totalRise_lower_of_minBottom {m : ℕ} (C : CircuitCycle m) (j�
   have hprod_le :
       ∏ t ∈ Finset.range m, (2 : ℝ) ^ (C.k (shiftIdx C.hm j₀ t)) ≤
         ∏ t ∈ Finset.range m, ((C.n j₀ : ℝ) + 1) ^ (α ^ t) := by
-    refine Finset.prod_le_prod (fun _ _ => by positivity) fun t _ => ?_
-    have h2le : (2 : ℝ) ^ (C.k (shiftIdx C.hm j₀ t)) ≤ (C.n (shiftIdx C.hm j₀ t) : ℝ) + 1 := by
-      have h := C.hbottom (shiftIdx C.hm j₀ t)
-      have hnat : 2 ^ (C.k (shiftIdx C.hm j₀ t)) ≤ C.n (shiftIdx C.hm j₀ t) + 1 := by
-        rw [h]; exact Nat.le_mul_of_pos_left _ (C.ha_pos _)
-      exact_mod_cast hnat
-    exact le_trans h2le (hgrow t)
+    have hTerm : ∀ t : ℕ, 0 ≤ (2 : ℝ) ^ (C.k (shiftIdx C.hm j₀ t)) ∧
+        (2 : ℝ) ^ (C.k (shiftIdx C.hm j₀ t)) ≤ ((C.n j₀ : ℝ) + 1) ^ (α ^ t) := by
+      intro t
+      have h2le : (2 : ℝ) ^ (C.k (shiftIdx C.hm j₀ t)) ≤ (C.n (shiftIdx C.hm j₀ t) : ℝ) + 1 := by
+        have h := C.hbottom (shiftIdx C.hm j₀ t)
+        have hnat : 2 ^ (C.k (shiftIdx C.hm j₀ t)) ≤ C.n (shiftIdx C.hm j₀ t) + 1 := by
+          rw [h]; exact Nat.le_mul_of_pos_left _ (C.ha_pos _)
+        exact_mod_cast hnat
+      exact ⟨by positivity, le_trans h2le (hgrow t)⟩
+    refine Finset.induction_on (Finset.range m) (by simp) (fun a s ha ih => ?_)
+    rw [Finset.prod_insert ha, Finset.prod_insert ha]
+    have hs0 : 0 ≤ ∏ t ∈ s, (2 : ℝ) ^ (C.k (shiftIdx C.hm j₀ t)) :=
+      Finset.prod_nonneg (fun t _ => (hTerm t).1)
+    have ha' := hTerm a
+    exact mul_le_mul ha'.2 ih hs0 (ha'.1.trans ha'.2)
   rw [Finset.prod_pow_eq_pow_sum, ← hK_eq,
       ← Real.rpow_sum_of_pos (by positivity : (0 : ℝ) < (C.n j₀ : ℝ) + 1)] at hprod_le
   have hgeom : (∑ t ∈ Finset.range m, α ^ t) = (α ^ m - 1) / (α - 1) := by
@@ -544,11 +559,11 @@ theorem mCircuit_effective_K_bound {m : ℕ} (C : CircuitCycle m) :
   have hmin' : ∀ j : Fin m, C.n j₀ ≤ C.n j := fun j => hmin j (Finset.mem_univ j)
   have hlo := mCircuit_totalRise_lower_of_minBottom C j₀
   have hhi_nat := mCircuit_minBottom_rhin_upper C j₀ hmin'
-  have hhi : ((C.n j₀ : ℝ) + 1) < (m : ℝ) * (2 : ℝ) ^ 824 * (C.K : ℝ) ^ 10 := by
-    have h : ((C.n j₀ + 1 : ℕ) : ℝ) < ((m * 2 ^ 824 * C.K ^ 10 : ℕ) : ℝ) :=
+  generalize (824 : ℕ) = e at hhi_nat ⊢
+  have hhi : ((C.n j₀ : ℝ) + 1) < (m : ℝ) * (2 : ℝ) ^ e * (C.K : ℝ) ^ 10 := by
+    have h : ((C.n j₀ + 1 : ℕ) : ℝ) < ((m * 2 ^ e * C.K ^ 10 : ℕ) : ℝ) :=
       Nat.cast_lt.mpr hhi_nat
-    rw [Nat.cast_add, Nat.cast_one, Nat.cast_mul, Nat.cast_mul, Nat.cast_pow, Nat.cast_pow,
-        Nat.cast_ofNat] at h
+    push_cast at h
     exact h
   exact lt_of_le_of_lt hlo (Real.rpow_lt_rpow (by positivity) hhi hG_pos)
 

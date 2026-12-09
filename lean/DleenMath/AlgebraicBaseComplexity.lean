@@ -140,7 +140,7 @@ theorem powTwoWord_factorComplexity_le (n : ℕ) (hn : 1 ≤ n) :
     by_cases h : n = 1
     · simp [k, h]
     have hn' : 1 < n := by omega
-    have hp : 2 ^ (k - 1) < n := Nat.pow_pred_clog_lt_self (by decide) hn'
+    have hp : 2 ^ (k - 1) < n := Nat.pow_pred_clog_lt_self 2 hn'
     have hk : k ≠ 0 := by
       intro hz
       simp [hz] at hlarge

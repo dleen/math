@@ -52,7 +52,7 @@ private lemma peel_long {v : ℕ} {x : ℤ_[3]} (h : LongCodes v x) :
 
 private lemma orbit_of_long (v : ℕ) (x : ℤ_[3]) (h : LongCodes v x) : x ∈ fixedPointOrbit := by
   induction v using Nat.strong_induction_on generalizing x with
-  | h v ih =>
+  | ind v ih =>
     by_cases hx : x = -1
     · exact ⟨[],by simp [Positive],hx⟩
     have H : ¬ ∀ k : ℕ, wordCompat k (List.replicate k 1) x := by
@@ -100,6 +100,7 @@ private theorem no_cut_eventually {x : ℤ_[3]} (hx : x ∉ fixedPointOrbit) (r 
       by simp [wordClock,Fin.sum_ofFn,ht],by simpa using hc⟩
   simp [cylMass_nv,show n ≤ m by omega,he]
 
+set_option maxHeartbeats 400000 in
 theorem thick_limsup_pos_iff_orbit {r : ℝ} (hr : 1/2 ≤ r) (hr' : r ≤ 8/15) (x : ℤ_[3]) :
     0 < limsup (fun m : ℕ => cylMass r m x / (1-r)^m) atTop ↔ x ∈ fixedPointOrbit := by
   have hr0 : 0 < r := by linarith

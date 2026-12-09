@@ -23,6 +23,33 @@ noncomputable section
 
 open scoped BigOperators
 
+private theorem floorPowerBound_gen
+    (K : ℕ) (M : ℝ) (m e n : ℕ)
+    (hM : 0 < M)
+    (hUpper : 1 ≤ M → K * m ≤ e * n)
+    (hLower : M < 1 → e * n ≤ K * m + K) :
+    (M ^ m) ^ K ≤
+      (if M < 1 then M⁻¹ else 1) ^ K * (M ^ e) ^ n := by
+  by_cases hSmall : M < 1
+  · simp only [hSmall, ite_true]
+    have hPowPos : 0 < M ^ K := pow_pos hM K
+    have hRewrite :
+        M⁻¹ ^ K * (M ^ e) ^ n = (M ^ e) ^ n / M ^ K := by
+      rw [inv_pow, div_eq_mul_inv, mul_comm]
+    rw [hRewrite]
+    apply (le_div_iff₀ hPowPos).2
+    calc
+      (M ^ m) ^ K * M ^ K = M ^ (m * K) * M ^ K := by rw [pow_mul]
+      _ = M ^ (m * K + K) := by rw [pow_add]
+      _ = M ^ (K * m + K) := by rw [Nat.mul_comm]
+      _ ≤ M ^ (e * n) := pow_le_pow_of_le_one hM.le hSmall.le (hLower hSmall)
+      _ = (M ^ e) ^ n := by rw [pow_mul]
+  · have hLarge : 1 ≤ M := le_of_not_gt hSmall
+    simp only [hSmall, ite_false, one_pow, one_mul]
+    rw [← pow_mul, ← pow_mul]
+    apply pow_le_pow_right₀ hLarge
+    simpa only [Nat.mul_comm] using hUpper hLarge
+
 /-- One-factor floor loss at rounding scale `1000`.  The caller supplies the
 upper or lower rounded exponent inequality according to whether the factor
 maximum is at least one. -/
@@ -32,30 +59,8 @@ private theorem floorPowerBound
     (hUpper : 1 ≤ M → 1000 * m ≤ e * n)
     (hLower : M < 1 → e * n ≤ 1000 * m + 1000) :
     (M ^ m) ^ 1000 ≤
-      (if M < 1 then M⁻¹ else 1) ^ 1000 * (M ^ e) ^ n := by
-  by_cases hSmall : M < 1
-  · rw [if_pos hSmall]
-    have hPowPos : 0 < M ^ 1000 := pow_pos hM _
-    have hRewrite :
-        M⁻¹ ^ 1000 * (M ^ e) ^ n = (M ^ e) ^ n / M ^ 1000 := by
-      rw [inv_pow, div_eq_mul_inv, mul_comm]
-    rw [hRewrite]
-    apply (le_div_iff₀ hPowPos).2
-    calc
-      (M ^ m) ^ 1000 * M ^ 1000 = M ^ (m * 1000) * M ^ 1000 := by
-        rw [pow_mul]
-      _ = M ^ (m * 1000 + 1000) := by rw [pow_add]
-      _ = M ^ (1000 * m + 1000) := by
-        congr 2
-        omega
-      _ ≤ M ^ (e * n) :=
-        pow_le_pow_of_le_one hM.le hSmall.le (hLower hSmall)
-      _ = (M ^ e) ^ n := by rw [pow_mul]
-  · have hLarge : 1 ≤ M := le_of_not_gt hSmall
-    rw [if_neg hSmall, one_pow, one_mul]
-    rw [← pow_mul, ← pow_mul]
-    apply pow_le_pow_right₀ hLarge
-    simpa only [Nat.mul_comm] using hUpper hLarge
+      (if M < 1 then M⁻¹ else 1) ^ 1000 * (M ^ e) ^ n :=
+  floorPowerBound_gen 1000 M m e n hM hUpper hLower
 
 /-- Product form of `floorPowerBound`, retaining one finite loss constant for
 all factors whose cell maximum is below one. -/
@@ -75,12 +80,23 @@ private theorem finsetFloorPowerBound
     _ ≤ ∏ i ∈ s,
         (if M i < 1 then (M i)⁻¹ else 1) ^ 1000 *
           (M i ^ e i) ^ n := by
-      apply Finset.prod_le_prod
-      · intro i hi
-        positivity
-      · intro i hi
-        exact floorPowerBound (M i) (m i) (e i) n (hM i hi)
-          (hUpper i hi) (hLower i hi)
+      induction s using Finset.induction_on with
+      | empty => simp
+      | @insert a s ha ih =>
+          rw [Finset.prod_insert ha, Finset.prod_insert ha]
+          have h1 : 0 ≤ (M a ^ m a) ^ 1000 :=
+            pow_nonneg (pow_nonneg (hM a (Finset.mem_insert_self a s)).le _) _
+          have h2 : 0 ≤ ∏ i ∈ s, (M i ^ m i) ^ 1000 :=
+            Finset.prod_nonneg fun i hi =>
+              pow_nonneg (pow_nonneg (hM i (Finset.mem_insert_of_mem hi)).le _) _
+          have h3 : (M a ^ m a) ^ 1000 ≤
+              (if M a < 1 then (M a)⁻¹ else 1) ^ 1000 * (M a ^ e a) ^ n :=
+            floorPowerBound (M a) (m a) (e a) n (hM a (Finset.mem_insert_self a s))
+              (hUpper a (Finset.mem_insert_self a s)) (hLower a (Finset.mem_insert_self a s))
+          have h4 := ih (fun i hi => hM i (Finset.mem_insert_of_mem hi))
+            (fun i hi => hUpper i (Finset.mem_insert_of_mem hi))
+            (fun i hi => hLower i (Finset.mem_insert_of_mem hi))
+          exact mul_le_mul h3 h4 h2 (h1.trans h3)
     _ = (∏ i ∈ s, if M i < 1 then (M i)⁻¹ else 1) ^ 1000 *
         (∏ i ∈ s, M i ^ e i) ^ n := by
       simp only [Finset.prod_mul_distrib, Finset.prod_pow]
@@ -131,13 +147,7 @@ theorem cellProductBound
       _ ≤ C ^ 1000 * ((base * left) ^ 1000) ^ n :=
         mul_le_mul_of_nonneg_left hCellPow (pow_nonneg hC _)
       _ = (C * (base * left) ^ n) ^ 1000 := by
-        rw [mul_pow C ((base * left) ^ n) 1000]
-        congr 1
-        calc
-          ((base * left) ^ 1000) ^ n =
-              (base * left) ^ (1000 * n) := (pow_mul _ _ _).symm
-          _ = (base * left) ^ (n * 1000) := by rw [Nat.mul_comm]
-          _ = ((base * left) ^ n) ^ 1000 := pow_mul _ _ _
+        rw [mul_pow C ((base * left) ^ n) 1000, ← pow_mul, ← pow_mul, Nat.mul_comm]
   exact (pow_le_pow_iff_left₀ hP hTarget
     (by norm_num : (1000 : ℕ) ≠ 0)).mp hPowers
 

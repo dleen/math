@@ -42,6 +42,8 @@ standard axioms `{propext, Classical.choice, Quot.sound}` (or a subset thereof).
 #print axioms DleenMath.DivisionTowerBook.height_open_ball_half_subset_sums
 #print axioms DleenMath.DivisionTowerBook.card_monoidHom_zmod_pi_le
 #print axioms DleenMath.DivisionTowerBook.clustered_points_exponential_division_degree_general
+#print axioms DleenMath.DivisionTowerBook.class2_central_surjectivity
+#print axioms DleenMath.DivisionTowerBook.abelian_variety_ceiling_degree_bound
 
 -- Paper 13: residual spherical unitarity
 #print axioms DleenMath.E7Unitarity.rankOne_symmetric
@@ -142,3 +144,108 @@ standard axioms `{propext, Classical.choice, Quot.sound}` (or a subset thereof).
 #print axioms DleenMath.SyracuseSpectrumBridge.spectrum_tendsto_from_below
 #print axioms DleenMath.SyracuseSpectrumBridge.spectrum_one_lt
 #print axioms DleenMath.SyracuseSpectrumBridge.spectrum_endpoint_gap
+
+-- Paper 2 upgrade: matrix torus, dyadic Frostman, capacities, thin binomial bound, forced loops
+#print axioms DleenMath.MultiScale.FrostmanAndCapacity.torus_matrix_multiScale_covering_bound
+#print axioms DleenMath.MultiScale.FrostmanAndCapacity.torus_matrix_multiScale_dimH_eq_rank
+#print axioms DleenMath.MultiScale.FrostmanAndCapacity.exists_polyLog_frostman_measure
+#print axioms DleenMath.MultiScale.FrostmanAndCapacity.logPotential_bdd_of_polyLog_frostman
+#print axioms DleenMath.MultiScale.FrostmanAndCapacity.rieszPotential_bdd_of_polyLog_frostman
+#print axioms DleenMath.MultiScale.FrostmanAndCapacity.multiScale_unconditional_entropyDimension
+#print axioms DleenMath.MultiScale.FrostmanAndCapacity.vanishing_return_of_weak_tendsto_null
+#print axioms DleenMath.MultiScale.ThinAndForcedLoops.thin_survivor_fibre_card_ge_choose
+#print axioms DleenMath.MultiScale.ThinAndForcedLoops.circle_thin_survivor_cell_count_ge_choose
+#print axioms DleenMath.MultiScale.ThinAndForcedLoops.ff_survivor_cylinder_covering_bound
+#print axioms DleenMath.MultiScale.ThinAndForcedLoops.ff_survivor_uncountable
+#print axioms DleenMath.MultiScale.ThinAndForcedLoops.ff_thin_survivor_cell_count_ge_choose
+#print axioms DleenMath.MultiScale.ThinAndForcedLoops.forced_return_loops_full_cylinder
+#print axioms DleenMath.MultiScale.ThinAndForcedLoops.s7_subsurvivor_measure_ge
+
+-- Paper 01 completion: AlgebraicBaseComplexityExtra
+#print axioms DleenMath.AlgebraicBaseComplexity.decoded_finite_powered_catalogue
+#print axioms DleenMath.AlgebraicBaseComplexity.branching_and_arc_count_le
+#print axioms DleenMath.AlgebraicBaseComplexity.exists_small_complexity_increment
+
+-- Paper 02 completion: CriticalMeasure (H^{h_k}(B) = ∞ and divergence)
+#print axioms DleenMath.MultiScale.CriticalMeasure.General.survivor_arbitrarily_small_critical_caps
+#print axioms DleenMath.MultiScale.CriticalMeasure.General.survivor_infinite_criticalHausdorffMeasure
+#print axioms DleenMath.MultiScale.CriticalMeasure.General.multiScale_infinite_criticalHausdorffMeasure
+#print axioms DleenMath.MultiScale.CriticalMeasure.General.multiScale_infinite_critical_measure_and_divergence
+
+-- Paper 04: Generalized Collatz Complexity
+#print axioms DleenMath.GeneralizedCollatzComplexity.rauzy_complexity_averaging
+#print axioms DleenMath.GeneralizedCollatzComplexity.shortcut_iterate_lt_mul_three_pow
+#print axioms DleenMath.GeneralizedCollatzComplexity.single_clock_shadow_reaches_one
+
+-- Paper 06: Overlapping Kummer Towers
+#print axioms DleenMath.OverlappingKummerTowers.crossing_row_classification
+#print axioms DleenMath.OverlappingKummerTowers.ownerExponentMatrix_minors_unimodular
+#print axioms DleenMath.OverlappingKummerTowers.quadratic_exterior_rank_lower_bound
+#print axioms DleenMath.OverlappingKummerTowers.smith_elementary_divisor_propagation
+
+-- Paper 07: Clustered Points in Division Fields
+#print axioms DleenMath.ClusteredDivisionFields.derived_depth_kummer_descent
+#print axioms DleenMath.ClusteredDivisionFields.common_scalar_cube_factorization
+#print axioms DleenMath.ClusteredDivisionFields.plus_point_collinearity
+#print axioms DleenMath.ClusteredDivisionFields.linear_receiver_dimension_bound
+
+-- Paper 08 completion: Heisenberg Carrier Bills
+#print axioms DleenMath.HeisenbergCarrierBills.heis3_center_eq_commutator
+#print axioms DleenMath.HeisenbergCarrierBills.example_31_bill
+#print axioms DleenMath.HeisenbergCarrierBills.c9_not_bipartite
+#print axioms DleenMath.HeisenbergCarrierBills.c9_independence_number_le_four
+
+-- Paper 17: Weighted Division Consecutive Flags
+#print axioms DleenMath.WeightedDivisionFlags.full_prefix_savings
+#print axioms DleenMath.WeightedDivisionFlags.paper_logarithmic_budget
+#print axioms DleenMath.WeightedDivisionFlags.quadratic_support_log_bound
+
+-- Paper 18: Exact Interval Endpoints and Near Repetitions
+#print axioms DleenMath.IntervalEndpoints.four_thirds_balanced_height_main
+#print axioms DleenMath.IntervalEndpoints.collision_bound_with_sparse_fillings_two
+#print axioms DleenMath.IntervalEndpoints.sparse_boundary_grid_moment_two
+
+-- Paper 22: Polynomial Collatz Negative Drift
+#print axioms DleenMath.NegativeHaarDrift.Completion.same_residue_expansion
+#print axioms DleenMath.NegativeHaarDrift.odd_prime_linear_bound
+
+-- Paper 26: Extremal Lattice Skewness in Binary Windows
+#print axioms DleenMath.LatticeSkewness.primeBaseHankel_nullity
+#print axioms DleenMath.LatticeSkewness.primeBaseHankel_kernel_lower
+
+-- Paper 18 round-2 upgrades: lem:oddcount-two-gaps, Morse products & Mahler certificates
+#print axioms DleenMath.IntervalEndpoints.oddcount_two_gaps
+#print axioms DleenMath.IntervalEndpoints.paired_morse_value_rational_iff
+#print axioms DleenMath.IntervalEndpoints.morse_eventually_plus_integer_excluded
+#print axioms DleenMath.IntervalEndpoints.mahler_minus_coefficient_certificate
+
+-- Paper 26 round-2 upgrades: PrefixBridge, CompositeUpper, MarkerPolynomial, Primitivity, HankelMinimum
+#print axioms DleenMath.LatticeSkewness.prefixEdit_finrank
+#print axioms DleenMath.LatticeSkewness.extremalDistance_upper_of_squarefree
+#print axioms DleenMath.LatticeSkewness.markerPolynomial_separable
+#print axioms DleenMath.LatticeSkewness.distinctWindows_primitive
+#print axioms DleenMath.LatticeSkewness.hankelKernelMinimum_attained
+
+-- Paper 01 UNCONDITIONAL Schmidt Subspace Theorem & Adamczewski-Bugeaud complexity transcendence
+#print axioms DleenMath.AlgebraicBaseComplexity.schmidtProduct_eq_approxProd
+#print axioms DleenMath.AlgebraicBaseComplexity.rawSchmidtSubspaceTheorem
+#print axioms DleenMath.AlgebraicBaseComplexity.rawSchmidt_frequently_linear_relation_unconditional
+#print axioms DleenMath.AlgebraicBaseComplexity.rawSchmidt_eventually_linear_relation_unconditional
+#print axioms DleenMath.AlgebraicBaseComplexity.rawSchmidt_not_eventually_small_of_independent_unconditional
+#print axioms DleenMath.AlgebraicBaseComplexity.tendsto_factorComplexity_div_atTop
+
+-- Effective Laurent 2-log bound & qualitative Baker (BakerLean + BakerLinearForms)
+#print axioms DleenMath.EffectiveTwoLog.linear_form_lower_bound
+#print axioms DleenMath.EffectiveTwoLog.algebraic_linear_form_ne_zero
+#print axioms DleenMath.EffectiveTwoLog.log_three_div_log_two_transcendental
+#print axioms DleenMath.EffectiveTwoLog.two_pow_sub_three_pow_bound
+#print axioms DleenMath.EffectiveTwoLog.two_pow_sub_three_pow_small
+#print axioms DleenMath.EffectiveTwoLog.two_pow_sub_three_pow_at_most_two
+
+-- Paper 18 Nishioka k-Mahler & complexity-transcendence upgrades
+#print axioms DleenMath.IntervalEndpoints.thueMorseSeries_is_twoMahler
+#print axioms DleenMath.IntervalEndpoints.thueMorseSeries_transcendental
+#print axioms DleenMath.IntervalEndpoints.thueMorseProduct_reciprocal_transcendental
+#print axioms DleenMath.IntervalEndpoints.morseProduct_reciprocal_transcendental
+#print axioms DleenMath.IntervalEndpoints.pairedMorseValue_reciprocal_transcendental
+#print axioms DleenMath.IntervalEndpoints.morse_bounded_integer_excluded

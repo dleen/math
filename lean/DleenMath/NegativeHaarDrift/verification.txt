@@ -1,0 +1,1745 @@
+Paper 22 final-state verification
+UTC: 2026-12-08T06:32:52.123413+00:00
+CWD: /Users/dleen/code/personal/math/lean
+
+$ lake env lean --version
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+EXIT CODE: 0
+
+MATHLIB inputRev: v4.36.0
+MATHLIB rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+$ static scan of owned Lean sources
+OWNED LEAN FILES: 19
+SOURCE THEOREM DECLARATIONS: 187
+FORBIDDEN TOKENS / EMBEDDED AXIOM PRINTS: 0
+EXIT CODE: 0
+
+$ lake build DleenMath.PolynomialCollatzNegativeDrift
+Build completed successfully (18287 jobs).
+EXIT CODE: 0
+
+TEMPORARY AUDIT DRIVER /tmp/Paper22Axioms.lean
+import DleenMath.PolynomialCollatzNegativeDrift
+import Lean.Util.CollectAxioms
+open Lean Elab Command
+set_option maxHeartbeats 0
+run_cmd do
+  let env := (← getEnv).setExporting false
+  let ownModules : Array Name := #[
+    `DleenMath.PolynomialCollatzNegativeDrift,
+    `DleenMath.NegativeHaarDrift.Binary,
+    `DleenMath.NegativeHaarDrift.BlockReturn,
+    `DleenMath.NegativeHaarDrift.Digits,
+    `DleenMath.NegativeHaarDrift.Drift,
+    `DleenMath.NegativeHaarDrift.Dynamics,
+    `DleenMath.NegativeHaarDrift.ExactBinary,
+    `DleenMath.NegativeHaarDrift.Linear,
+    `DleenMath.NegativeHaarDrift.OddBlocks,
+    `DleenMath.NegativeHaarDrift.Orbit,
+    `DleenMath.NegativeHaarDrift.Returns,
+    `DleenMath.NegativeHaarDrift.Ternary,
+    `DleenMath.NegativeHaarDrift.TernaryBounds,
+    `DleenMath.NegativeHaarDrift.TernaryGrowth,
+    `DleenMath.NegativeHaarDrift.TernaryIntermediate,
+    `DleenMath.NegativeHaarDrift.TernarySquareBound,
+    `Collatz.F3Twin.Avoidance,
+    `Collatz.F3Twin.FrobeniusTime,
+    `Collatz.F3Twin.Renormalization]
+  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  let mut theoremCount := 0
+  let mut declarationCount := 0
+  let mut used : Array Name := #[]
+  let names := env.constants.toList.map Prod.fst |>.toArray |>.qsort Name.lt
+  for name in names do
+    if let some idx := env.getModuleIdxFor? name then
+      if ownModules.contains env.allImportedModuleNames[idx.toNat]! then
+        declarationCount := declarationCount + 1
+        let some ci := env.find? name | throwError "missing declaration {name}"
+        if ci matches .axiomInfo _ then
+          throwError "new axiom declaration: {name}"
+        let axs ← Lean.collectAxioms name
+        for ax in axs do
+          unless allowed.contains ax do
+            throwError "nonstandard dependency {ax} in {name}"
+          unless used.contains ax do used := used.push ax
+        if ci matches .thmInfo _ then
+          theoremCount := theoremCount + 1
+          logInfo m!"{name}: {axs}"
+  logInfo m!"AUDIT PASSED: {declarationCount} declarations; {theoremCount} theorem declarations"
+  logInfo m!"AXIOM UNION: {used.qsort Name.lt}"
+  logInfo "NONSTANDARD AXIOMS: 0"
+
+$ lake env lean /tmp/Paper22Axioms.lean
+Collatz.F3Twin.D_eq_factored: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.L_iterate: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.L_iterate_three_pow: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.L_iterate_three_pow_of_natDegree_lt: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.R_X_mul_add_C_one: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.R_X_mul_add_C_two: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.R_X_mul_add_C_zero: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.S_add_X_mul: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.S_iterate_ofList_add: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.S_iterate_six_iota: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.S_iterate_six_iota_X_mul_add_C: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.S_iterate_six_mul_iota: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.S_iterate_six_mul_seed: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.S_ofList: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.X_mul_R_of_coeff_zero_eq_one: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.X_mul_R_of_coeff_zero_eq_two: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.X_mul_R_of_coeff_zero_eq_zero: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.X_mul_S_of_coeff_zero_eq_one: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.X_mul_S_of_coeff_zero_eq_two: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.X_mul_S_of_coeff_zero_eq_zero: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.classes_A: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.classes_E: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.classes_G: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.coe_one_add_sigma: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.coe_sigma: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.coeff_divX_iterate: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.coeff_zero_C_add_X_mul: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.coeff_zero_X_mul_add_C: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.coeff_zero_ofList: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.divX_C_add_X_mul: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.divX_X_mul: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.divX_iterate_eq_zero: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.exists_climb_eq_two: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.exists_climb_eq_two_of_g: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.exists_partialSum_eq_two: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.g_periodic: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.iota_X_mul_add_C: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.iota_one: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.ofList_addL: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.one_add_X_sq_pow_three: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.one_add_pow_three_pow: [propext]
+Collatz.F3Twin.one_add_sigma_pow_three_pow: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.onesL_six_A: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.onesL_six_E: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.onesL_six_G: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.partialSum_mul_period: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.stepL_six_A: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.stepL_six_E: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.stepL_six_G: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.sum_Icc_one_eq_sum_range: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.three_eq_zero: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.three_eq_zero_end: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.zmod3_cases: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.K_C_mul: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.K_block: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.K_iterate_C_mul: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.K_iterate_mul_multiplier: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.K_low_block: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.K_low_block_digits: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.K_mul_multiplier: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.L_apply: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.L_one_coeff: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.L_penultimate_state: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.L_pow_char_pow: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.L_pow_char_pow_apply: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.L_pow_char_pow_of_natDegree_lt: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.R_coeff_eq_one_of_linearDigit_eq_two: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.R_degree_monotone: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.R_degree_of_no_two: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.R_degree_tendsto_of_hitsTwo: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.R_natDegree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.R_seed_ne_zero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_degree_lower: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_degree_step: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_degree_tendsto_of_hitsTwo: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_iota_intermediate_degree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_iterate_degree_lower: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_prefix_coeff: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_prefix_degree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_prefix_degree_lower: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_purely_periodic_of_avoid: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_center: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_degree_lower: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_degree_lower_all_times: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_even_embed: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_two_embed: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_C_mul: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_add_X_mul: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_degree_monotone: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_degree_tendsto_of_hitsZero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_eq_K: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_iterate_C_mul: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_iterate_affine: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_iterate_eq_K_of_no_zero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_iterate_natDegree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_iterate_positive: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_natDegree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_run_X_pow: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_seed_degree_tendsto: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.X_mul_L: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.binary_cubic_drift: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.centeredStep_expand_two: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.centeredStep_two: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.choose_cast_ne_zero_of_lt: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount_C_mul: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount_add: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount_affine: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount_zero_of_no_zero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.coeff_center: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.coeff_divX_iterate: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.coeff_expand_two_zero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.digits_block_period: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.divX_X_mul: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.divX_center: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.divX_expand_two: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.divX_iterate_eq_zero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.divX_mul_multiplier: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.embed_natDegree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.exact_drift_neg_iff: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.exists_negative_drift_exponent: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.exists_zero_digit_square: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.expand_multiplier: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.general_field_divergence: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.hitsTwo_R: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.hitsTwo_R_iterate: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.hitsTwo_future_gain: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.hitsZero_W: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.hitsZero_W_iterate: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.hitsZero_future_gain: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.iota_natDegree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.last_digit_zero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.last_two_digits: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.linearDigit_mul_multiplier: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.low_nonzero_block: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.multiplier_coeff_zero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.multiplier_natDegree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.multiplier_ne_zero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.multiplier_one: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.neg_one_pow_ternary_block: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.normalize_block_exponent: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.odd_block_degree_accounting: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.onesL_succ_last: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.p_step_return_nonzero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.p_step_return_zero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.penultimate_digit: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.prime_field_binary_drift_zero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.prime_field_divergence: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.prime_field_drift: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.prime_field_drift_negative: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.single_quadratic_drift: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ternary_K_period: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ternary_dichotomy: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ternary_seed_divergence: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ternary_seed_sqrt_bound: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.three_words_floor: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twinCoordinate_coeff: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twinCoordinate_injective: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twinStep_coordinate: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twinStep_iterate_coordinate: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twinStep_iterate_eq_K_of_no_two: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twinStep_periodic_of_avoid: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_climb_hitsTwo: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_climb_output: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_next_climb_bounded: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_seed_degree_after_square: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_seed_reaches_degree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.two_branch_drift: [propext, Classical.choice, Quot.sound]
+_private.Collatz.F3Twin.FrobeniusTime.0.Collatz.F3Twin.three_eq_zero_poly: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.D._proof_1: [propext]
+Collatz.F3Twin.D.eq_1: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.R.eq_1: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.S.eq_1: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.addL.eq_1: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.addL.eq_2: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.addL.eq_3: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.divX_iterate_eq_zero._proof_1_1: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.exists_climb_eq_two._proof_1_1: [propext, Quot.sound]
+Collatz.F3Twin.exists_partialSum_eq_two._proof_1_1: [propext, Quot.sound]
+Collatz.F3Twin.exists_partialSum_eq_two._proof_1_2: [propext, Quot.sound]
+Collatz.F3Twin.exists_partialSum_eq_two._proof_1_3: [propext, Quot.sound]
+Collatz.F3Twin.exists_partialSum_eq_two._proof_1_4: [propext, Quot.sound]
+Collatz.F3Twin.exists_partialSum_eq_two._proof_1_5: [propext, Quot.sound]
+Collatz.F3Twin.exists_partialSum_eq_two._proof_1_6: [propext, Quot.sound]
+Collatz.F3Twin.iota.eq_1: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.ofList.eq_1: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.ofList.eq_2: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.one_add_pow_three_pow._abel_1_1: [propext]
+Collatz.F3Twin.onesL.eq_1: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.onesL.eq_2: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.sigma._proof_1: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.sigma._proof_2: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.stepL.eq_1: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.stepL.eq_2: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.sum_Icc_one_eq_sum_range._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.Binary.Q_dvd_returnState_add_one: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Binary.Q_monic: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Binary.Q_mul_start: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Binary.Q_natDegree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Binary.returnState_eq_pow: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Binary.returnState_natDegree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Binary.start_natDegree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Binary.start_sixteen_degree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.U_expand: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.U_iterate_expand: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.auxiliary_iterate_degree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.auxiliary_natDegree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.binary_divisor_three: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.drop_C: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.drop_X_pow: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.drop_add: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.drop_expand: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.exact_binary_degree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.residue_coeff_eq_zero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.residue_expand: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.HitsTwo._proof_1: [propext]
+DleenMath.NegativeHaarDrift.HitsTwo.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.HitsZero.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.K.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.K_low_block._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.K_low_block._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.K_low_block._proof_1_3: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.K_low_block._proof_1_4: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.K_low_block_digits._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.K_low_block_digits._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.L._proof_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.L.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.L_one_coeff._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.L_one_coeff._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.L_one_coeff._proof_1_3: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.L_one_coeff._proof_1_4: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.L_one_coeff._proof_1_5: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.L_one_coeff._proof_1_6: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.L_one_coeff._proof_1_7: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.L_one_coeff._proof_1_8: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.R_degree_monotone._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.R_degree_of_no_two._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.R_degree_of_no_two._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.R_degree_tendsto_of_hitsTwo._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.R_natDegree._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.R_natDegree._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.R_natDegree._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.R_natDegree._proof_1_4: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.R_natDegree._proof_1_5: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.R_natDegree._proof_1_6: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.R_seed_ne_zero._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.S_degree_lower._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_degree_lower._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_degree_lower._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_degree_lower._proof_1_4: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_degree_step._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_degree_step._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_degree_step._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_degree_tendsto_of_hitsTwo._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.S_degree_tendsto_of_hitsTwo._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_iota_intermediate_degree._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_iota_intermediate_degree._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_iterate_degree_lower._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_prefix_coeff._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.S_prefix_coeff._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.S_prefix_degree._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_prefix_degree._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_prefix_degree._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_prefix_degree._proof_1_4: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_prefix_degree._proof_1_5: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_prefix_degree_lower._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_prefix_degree_lower._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_purely_periodic_of_avoid._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.T.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_degree_lower._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_degree_lower._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_degree_lower._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_degree_lower._proof_1_4: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_degree_lower_all_times._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_degree_lower_all_times._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_degree_lower_all_times._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_degree_lower_all_times._proof_1_4: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_degree_lower_all_times._proof_1_5: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_even_embed._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.TwinClimbOutput._proof_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.TwinClimbOutput._proof_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_C_mul._simp_1_1: [propext]
+DleenMath.NegativeHaarDrift.W_degree_monotone._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_degree_tendsto_of_hitsZero._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_iterate_eq_K_of_no_zero._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.W_iterate_eq_K_of_no_zero._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.W_iterate_natDegree._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_iterate_natDegree._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_iterate_positive._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_natDegree._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_natDegree._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_natDegree._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_run_X_pow._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.center.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.centeredStep.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.choose_cast_ne_zero_of_lt._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount.eq_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount_C_mul._simp_1_1: [propext]
+DleenMath.NegativeHaarDrift.climbCount_add._proof_1_3: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount_add._proof_1_4: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount_zero_of_no_zero._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount_zero_of_no_zero._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.divX_iterate_eq_zero._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.embed.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.embed_natDegree._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.exists_negative_drift_exponent._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.exists_negative_drift_exponent._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.general_field_divergence._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.haarDrift.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.iota_natDegree._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.last_two_digits._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.linearDigit.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.low_nonzero_block._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.multiplier.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.multiplier_ne_zero._simp_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.neg_one_pow_ternary_block._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.normalize_block_exponent._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.normalize_block_exponent._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.normalize_block_exponent._proof_1_3: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.normalize_block_exponent._proof_1_4: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.normalize_block_exponent._proof_1_5: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.normalize_block_exponent._proof_1_6: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.normalize_block_exponent._proof_1_7: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.normalize_block_exponent._proof_1_8: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.odd_block_degree_accounting._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.odd_block_degree_accounting._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.odd_block_degree_accounting._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.odd_block_degree_accounting._proof_1_4: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.odd_block_degree_accounting._proof_1_5: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.onesL_succ_last._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.penultimate_digit._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.penultimate_digit._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.prime_field_drift_negative._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.sigma._proof_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.sigma._proof_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.sigma.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.single_quadratic_drift._simp_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.single_quadratic_drift._simp_1_2: [propext]
+DleenMath.NegativeHaarDrift.single_quadratic_drift._simp_1_3: [propext]
+DleenMath.NegativeHaarDrift.single_quadratic_drift._simp_1_4: [propext]
+DleenMath.NegativeHaarDrift.single_quadratic_drift._simp_1_5: [propext]
+DleenMath.NegativeHaarDrift.single_quadratic_drift._simp_1_6: [propext]
+DleenMath.NegativeHaarDrift.single_quadratic_drift._simp_1_7: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.single_quadratic_drift._simp_1_8: [propext]
+DleenMath.NegativeHaarDrift.ternary_seed_sqrt_bound._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ternary_seed_sqrt_bound._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ternary_seed_sqrt_bound._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twinCoordinate.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twinStep._proof_1: [propext]
+DleenMath.NegativeHaarDrift.twinStep.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twinStep_iterate_eq_K_of_no_two._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.twinStep_iterate_eq_K_of_no_two._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_climb_hitsTwo._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_climb_hitsTwo._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_climb_hitsTwo._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_climb_hitsTwo._proof_1_4: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_next_climb_bounded._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_next_climb_bounded._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_next_climb_bounded._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_next_climb_bounded._proof_1_4: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_next_climb_bounded._proof_1_5: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_next_climb_bounded._proof_1_6: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_seed_degree_after_square._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_seed_degree_after_square._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_seed_degree_after_square._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_seed_reaches_degree._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_seed_reaches_degree._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.two_branch_drift._simp_1_1: [propext]
+DleenMath.NegativeHaarDrift.two_branch_drift._simp_1_2: [propext]
+DleenMath.NegativeHaarDrift.two_branch_drift._simp_1_3: [propext]
+DleenMath.NegativeHaarDrift.two_branch_drift._simp_1_4: [propext]
+DleenMath.NegativeHaarDrift.two_branch_drift._simp_1_5: [propext]
+DleenMath.NegativeHaarDrift.two_branch_drift._simp_1_6: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.two_branch_drift._simp_1_7: [propext]
+DleenMath.NegativeHaarDrift.Binary.returnState.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Binary.returnState_eq_pow._simp_1_2: []
+DleenMath.NegativeHaarDrift.Binary.returnState_natDegree._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Binary.start.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.U.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.U_expand._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.auxiliary.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.auxiliary_iterate_degree._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.auxiliary_iterate_degree._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.auxiliary_natDegree._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.auxiliary_natDegree._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.drop.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.drop_C._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.residue.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.residue_coeff_eq_zero._proof_1_2: [propext, Quot.sound]
+AUDIT PASSED: 445 declarations; 390 theorem declarations
+AXIOM UNION: [propext, Classical.choice, Quot.sound]
+NONSTANDARD AXIOMS: 0
+EXIT CODE: 0
+
+SOURCE SHA256
+ec38c73ca7cf17be31360a6177c2820104fe528d9c3aaba4873fd7d064939dbd  Collatz/F3Twin/Avoidance.lean
+381bd73e41d920118070bcd24ffc071d12197af091a7e0dac84f2f6e72b420b0  Collatz/F3Twin/FrobeniusTime.lean
+c2a6e8caf792630af64c531613845b1855b36c08c88edceee65a4c27639780c9  Collatz/F3Twin/Renormalization.lean
+9142e021af824699be1e9a342a4b306bc053690bc1bb513d9b45aacbf9a1cb5e  DleenMath/NegativeHaarDrift/Binary.lean
+0071bdeae457416b3494c5f5091524530267394ee0869b149f9ac022964b25dc  DleenMath/NegativeHaarDrift/BlockReturn.lean
+e86eba9f859d5b2d1b3c22c4b512c479d3e4e8af45ed2d8b592acbcadcce8da9  DleenMath/NegativeHaarDrift/Digits.lean
+8da3eff44d43ca1f31b0b8d3a74106a63ec89aa5a2987cae9c36e1156ed73445  DleenMath/NegativeHaarDrift/Drift.lean
+d1cbfb2c7f4f7a90eaec55c4ca46332b30a57474fa6af448b4056f85b2d69de8  DleenMath/NegativeHaarDrift/Dynamics.lean
+e95e2fc49c3b4488e95ea5260f6c1258097cbee47eeb12e49d51a78a370c3e5b  DleenMath/NegativeHaarDrift/ExactBinary.lean
+f4aa874a9e42b4410077acb4417259aae42fda3f3c4ca2cafe1c204410b40893  DleenMath/NegativeHaarDrift/Linear.lean
+1abcb0adee21b9f8a878396d52d7398a5039612563cf95c5e908e9e49842bb51  DleenMath/NegativeHaarDrift/OddBlocks.lean
+4b620c284b7ff411f74f083b0feb024be6a038c616b390c7f5223e79e5ab051d  DleenMath/NegativeHaarDrift/Orbit.lean
+f90857e9ce2f4364c05f39388d6f2c469c9b5e3aa2bd1c2a3e0b867b125fa193  DleenMath/NegativeHaarDrift/Returns.lean
+773d9c166ba5a122569b9147557905d1c5843551a4227e7b507e0569ecf339ee  DleenMath/NegativeHaarDrift/Ternary.lean
+df0e0aaaf256d632cb130e43605d69b2df0943b1f4cda5ac83f37e00b2f3cc03  DleenMath/NegativeHaarDrift/TernaryBounds.lean
+ab4747de21f199c384fb92a6abaddb006939d5514c4e4cb677ab805edf33f5c1  DleenMath/NegativeHaarDrift/TernaryGrowth.lean
+756dfe3838d6c754ea5903ad9495af0661a0aaa70c5d9dbd7b7b82a5a3f38b4f  DleenMath/NegativeHaarDrift/TernaryIntermediate.lean
+f8080ad489ab517de848f8f46ad615bff37aaa234be0dd45f9f18bc473f4da10  DleenMath/NegativeHaarDrift/TernarySquareBound.lean
+1ae9ad41516029c4e27dd50872841674f9b1fe787c27cbc089e5418a4a7d71da  DleenMath/PolynomialCollatzNegativeDrift.lean
+
+READ-ONLY MANUSCRIPT SHA256
+c236ecb43e905a664ced0a1c4fc2dd7e9ba0efa09043ca1e7f471bc16dc034be  /Users/dleen/code/personal/math/preprints/22-polynomial-collatz-negative-drift/paper.tex
+
+
+=== PAPER 22 CONTINUATION: FINAL-STATE VERIFICATION ===
+UTC: 2026-12-08T07:30:40.279519+00:00
+CWD: /Users/dleen/code/personal/math/lean
+
+$ lake env lean --version
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+EXIT CODE: 0
+
+MATHLIB inputRev: v4.36.0
+MATHLIB rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+$ static scan of all owned Lean sources
+OWNED LEAN FILES: 42
+SOURCE THEOREM DECLARATIONS: 392
+FORBIDDEN TOKENS / EMBEDDED AXIOM PRINTS: 0
+EXIT CODE: 0
+
+$ lake build DleenMath.PolynomialCollatzNegativeDrift
+⚠ [18264/18333] Replayed DleenMath.NegativeHaarDrift.BinaryReplay
+warning: DleenMath/NegativeHaarDrift/BinaryReplay.lean:145:44: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.cons_append, ofList, C_1, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: DleenMath/NegativeHaarDrift/BinaryReplay.lean:145:54: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.cons_append, ofList, C_1, mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [18266/18333] Replayed DleenMath.NegativeHaarDrift.ExactRaw
+warning: DleenMath/NegativeHaarDrift/ExactRaw.lean:104:10: This simp argument is unused:
+  PowerSeries.coeff_X_pow_mul'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hp.ne']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: DleenMath/NegativeHaarDrift/ExactRaw.lean:131:0: automatically included section variable(s) unused in theorem `DleenMath.NegativeHaarDrift.ExactRaw.auxiliary_identity`:
+  [CharP k p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharP k p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: DleenMath/NegativeHaarDrift/ExactRaw.lean:175:0: automatically included section variable(s) unused in theorem `DleenMath.NegativeHaarDrift.ExactRaw.auxiliary_natDegree`:
+  [CharP k p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharP k p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [18270/18333] Replayed DleenMath.NegativeHaarDrift.TaggedHistory
+warning: DleenMath/NegativeHaarDrift/TaggedHistory.lean:50:48: Variable name `hinj` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hinj
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: DleenMath/NegativeHaarDrift/TaggedHistory.lean:59:35: Variable name `hi` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hi
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18272/18333] Replayed DleenMath.NegativeHaarDrift.BivariateSeries
+warning: DleenMath/NegativeHaarDrift/BivariateSeries.lean:63:0: automatically included section variable(s) unused in theorem `DleenMath.NegativeHaarDrift.BivariateHistory.isolated_power`:
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [18274/18333] Replayed DleenMath.NegativeHaarDrift.GeneralExact
+warning: DleenMath/NegativeHaarDrift/GeneralExact.lean:55:0: automatically included section variable(s) unused in theorem `DleenMath.NegativeHaarDrift.GeneralExact.U_expand`:
+  [CharP k p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharP k p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: DleenMath/NegativeHaarDrift/GeneralExact.lean:95:0: automatically included section variable(s) unused in theorem `DleenMath.NegativeHaarDrift.GeneralExact.auxiliary_map`:
+  [Fact (Nat.Prime p)]
+  [CharP k p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] [CharP k p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [18276/18333] Replayed DleenMath.NegativeHaarDrift.BivariateTranscendence
+warning: DleenMath/NegativeHaarDrift/BivariateTranscendence.lean:32:18: Variable name `hfi` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hfi
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: DleenMath/NegativeHaarDrift/BivariateTranscendence.lean:105:4: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [18288/18333] Replayed DleenMath.NegativeHaarDrift.Coding
+warning: DleenMath/NegativeHaarDrift/Coding.lean:107:0: automatically included section variable(s) unused in theorem `DleenMath.NegativeHaarDrift.Completion.continuous_itinerary`:
+  [Fintype k]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype k] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: DleenMath/NegativeHaarDrift/Coding.lean:148:0: automatically included section variable(s) unused in theorem `DleenMath.NegativeHaarDrift.Completion.residue_alphabet_card`:
+  [Field k]
+  [TopologicalSpace k]
+  [DiscreteTopology k]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field k] [TopologicalSpace k] [DiscreteTopology k] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [18294/18333] Replayed DleenMath.NegativeHaarDrift.ExactDrift
+warning: DleenMath/NegativeHaarDrift/ExactDrift.lean:16:2: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [oneResidue, head] at hh
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [18298/18333] Replayed DleenMath.NegativeHaarDrift.ExactMap
+warning: DleenMath/NegativeHaarDrift/ExactMap.lean:18:38: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18300/18333] Replayed DleenMath.NegativeHaarDrift.HaarCompletion
+warning: DleenMath/NegativeHaarDrift/HaarCompletion.lean:62:0: automatically included section variable(s) unused in theorem `DleenMath.NegativeHaarDrift.Completion.branch_measurePreserving`:
+  [MeasurableSpace k]
+  [BorelSpace k]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace k] [BorelSpace k] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: DleenMath/NegativeHaarDrift/HaarCompletion.lean:81:0: automatically included section variable(s) unused in theorem `DleenMath.NegativeHaarDrift.Completion.unit_affine_measurePreserving`:
+  [MeasurableSpace k]
+  [BorelSpace k]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace k] [BorelSpace k] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [18302/18333] Replayed DleenMath.NegativeHaarDrift.HaarCylinders
+warning: DleenMath/NegativeHaarDrift/HaarCylinders.lean:45:0: automatically included section variable(s) unused in theorem `DleenMath.NegativeHaarDrift.Completion.compactHaar_residue_singleton`:
+  [MeasurableSpace k⟦X⟧]
+  [BorelSpace k⟦X⟧]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace k⟦X⟧] [BorelSpace k⟦X⟧] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: DleenMath/NegativeHaarDrift/HaarCylinders.lean:64:0: automatically included section variable(s) unused in theorem `DleenMath.NegativeHaarDrift.Completion.cylinder_closed`:
+  [MeasurableSpace k]
+  [BorelSpace k]
+  [MeasurableSpace k⟦X⟧]
+  [BorelSpace k⟦X⟧]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace k] [BorelSpace k] [MeasurableSpace k⟦X⟧] [BorelSpace k⟦X⟧] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: DleenMath/NegativeHaarDrift/HaarCylinders.lean:72:0: automatically included section variable(s) unused in theorem `DleenMath.NegativeHaarDrift.Completion.cylinder_succ`:
+  [Fintype k]
+  [TopologicalSpace k]
+  [DiscreteTopology k]
+  [MeasurableSpace k]
+  [BorelSpace k]
+  [MeasurableSpace k⟦X⟧]
+  [BorelSpace k⟦X⟧]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  k] [TopologicalSpace
+  k] [DiscreteTopology k] [MeasurableSpace k] [BorelSpace k] [MeasurableSpace k⟦X⟧] [BorelSpace k⟦X⟧] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: DleenMath/NegativeHaarDrift/HaarCylinders.lean:105:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: DleenMath/NegativeHaarDrift/HaarCylinders.lean:110:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at he
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: DleenMath/NegativeHaarDrift/HaarCylinders.lean:116:0: automatically included section variable(s) unused in theorem `DleenMath.NegativeHaarDrift.Completion.polynomials_haar_null`:
+  [MeasurableSpace k]
+  [BorelSpace k]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace k] [BorelSpace k] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [18306/18333] Replayed DleenMath.NegativeHaarDrift.OddAverages
+warning: DleenMath/NegativeHaarDrift/OddAverages.lean:59:49: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18314/18333] Replayed DleenMath.NegativeHaarDrift.RawAlgebraic
+warning: DleenMath/NegativeHaarDrift/RawAlgebraic.lean:107:64: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [F, Polynomial.coeff_add, Polynomial.coeff_sub, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow,
+    Polynomial.coeff_X_one, Polynomial.coeff_one, Nat.one_ne_zero, ite_false, show (1 : ℕ) ≠ p by omega, mul_zero,
+    zero_sub, add_zero, Polynomial.coeff_zero] at hh
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: DleenMath/NegativeHaarDrift/RawAlgebraic.lean:115:25: This simp argument is unused:
+  PowerSeries.coe_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [RatFunc.coe_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [18318/18333] Replayed DleenMath.NegativeHaarDrift.StateTags
+warning: DleenMath/NegativeHaarDrift/StateTags.lean:51:18: This simp argument is unused:
+  List.getElem?_range
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [digits, hi] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: DleenMath/NegativeHaarDrift/StateTags.lean:89:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: DleenMath/NegativeHaarDrift/StateTags.lean:89:21: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [18328/18333] Replayed DleenMath.NegativeHaarDrift.TernaryRate
+warning: DleenMath/NegativeHaarDrift/TernaryRate.lean:70:86: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: DleenMath/NegativeHaarDrift/TernaryRate.lean:70:86: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Build completed successfully (18333 jobs).
+EXIT CODE: 0
+
+AUDIT DRIVER (passed to Lean standard input; no audit command is left in a repository Lean file)
+import DleenMath.PolynomialCollatzNegativeDrift
+import Lean.Util.CollectAxioms
+open Lean Elab Command
+set_option maxHeartbeats 0
+run_cmd do
+  let env := (← getEnv).setExporting false
+  let ownModules : Array Name := #[
+    `Collatz.F3Twin.Avoidance,
+    `Collatz.F3Twin.FrobeniusTime,
+    `Collatz.F3Twin.Renormalization,
+    `DleenMath.NegativeHaarDrift.Binary,
+    `DleenMath.NegativeHaarDrift.BinaryReplay,
+    `DleenMath.NegativeHaarDrift.BivariateSeries,
+    `DleenMath.NegativeHaarDrift.BivariateTranscendence,
+    `DleenMath.NegativeHaarDrift.BlockReturn,
+    `DleenMath.NegativeHaarDrift.Coding,
+    `DleenMath.NegativeHaarDrift.Completion,
+    `DleenMath.NegativeHaarDrift.CompletionBridge,
+    `DleenMath.NegativeHaarDrift.Digits,
+    `DleenMath.NegativeHaarDrift.Drift,
+    `DleenMath.NegativeHaarDrift.Dynamics,
+    `DleenMath.NegativeHaarDrift.ExactBinary,
+    `DleenMath.NegativeHaarDrift.ExactDrift,
+    `DleenMath.NegativeHaarDrift.ExactMap,
+    `DleenMath.NegativeHaarDrift.ExactRaw,
+    `DleenMath.NegativeHaarDrift.FrobeniusHistory,
+    `DleenMath.NegativeHaarDrift.GeneralExact,
+    `DleenMath.NegativeHaarDrift.HaarCompletion,
+    `DleenMath.NegativeHaarDrift.HaarCylinders,
+    `DleenMath.NegativeHaarDrift.Linear,
+    `DleenMath.NegativeHaarDrift.OddAverages,
+    `DleenMath.NegativeHaarDrift.OddBlocks,
+    `DleenMath.NegativeHaarDrift.OddIntercept,
+    `DleenMath.NegativeHaarDrift.OddLinear,
+    `DleenMath.NegativeHaarDrift.OddNormalization,
+    `DleenMath.NegativeHaarDrift.Orbit,
+    `DleenMath.NegativeHaarDrift.RawAlgebraic,
+    `DleenMath.NegativeHaarDrift.RawWord,
+    `DleenMath.NegativeHaarDrift.Returns,
+    `DleenMath.NegativeHaarDrift.SharpOdd,
+    `DleenMath.NegativeHaarDrift.StateTags,
+    `DleenMath.NegativeHaarDrift.TaggedHistory,
+    `DleenMath.NegativeHaarDrift.Ternary,
+    `DleenMath.NegativeHaarDrift.TernaryBounds,
+    `DleenMath.NegativeHaarDrift.TernaryGrowth,
+    `DleenMath.NegativeHaarDrift.TernaryIntermediate,
+    `DleenMath.NegativeHaarDrift.TernaryRate,
+    `DleenMath.NegativeHaarDrift.TernarySquareBound,
+    `DleenMath.PolynomialCollatzNegativeDrift]
+  for mod in ownModules do
+    unless env.allImportedModuleNames.contains mod do
+      throwError "owned module not imported: {mod}"
+  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  let mut theoremCount := 0
+  let mut declarationCount := 0
+  let mut used : Array Name := #[]
+  let names := env.constants.toList.map Prod.fst |>.toArray |>.qsort Name.lt
+  for name in names do
+    if let some idx := env.getModuleIdxFor? name then
+      if ownModules.contains env.allImportedModuleNames[idx.toNat]! then
+        declarationCount := declarationCount + 1
+        let some ci := env.find? name | throwError "missing declaration {name}"
+        if ci matches .axiomInfo _ then throwError "new axiom declaration: {name}"
+        let axs ← Lean.collectAxioms name
+        for ax in axs do
+          unless allowed.contains ax do throwError "nonstandard dependency {ax} in {name}"
+          unless used.contains ax do used := used.push ax
+        if ci matches .thmInfo _ then
+          theoremCount := theoremCount + 1
+          logInfo m!"{name}: {axs}"
+  logInfo m!"AUDIT PASSED: {declarationCount} declarations; {theoremCount} theorem declarations"
+  logInfo m!"AXIOM UNION: {used.qsort Name.lt}"
+  logInfo "NONSTANDARD AXIOMS: 0"
+
+$ lake env lean --stdin
+Collatz.F3Twin.D_eq_factored: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.L_iterate: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.L_iterate_three_pow: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.L_iterate_three_pow_of_natDegree_lt: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.R_X_mul_add_C_one: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.R_X_mul_add_C_two: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.R_X_mul_add_C_zero: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.S_add_X_mul: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.S_iterate_ofList_add: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.S_iterate_six_iota: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.S_iterate_six_iota_X_mul_add_C: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.S_iterate_six_mul_iota: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.S_iterate_six_mul_seed: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.S_ofList: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.X_mul_R_of_coeff_zero_eq_one: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.X_mul_R_of_coeff_zero_eq_two: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.X_mul_R_of_coeff_zero_eq_zero: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.X_mul_S_of_coeff_zero_eq_one: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.X_mul_S_of_coeff_zero_eq_two: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.X_mul_S_of_coeff_zero_eq_zero: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.classes_A: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.classes_E: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.classes_G: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.coe_one_add_sigma: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.coe_sigma: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.coeff_divX_iterate: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.coeff_zero_C_add_X_mul: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.coeff_zero_X_mul_add_C: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.coeff_zero_ofList: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.divX_C_add_X_mul: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.divX_X_mul: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.divX_iterate_eq_zero: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.exists_climb_eq_two: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.exists_climb_eq_two_of_g: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.exists_partialSum_eq_two: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.g_periodic: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.iota_X_mul_add_C: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.iota_one: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.ofList_addL: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.one_add_X_sq_pow_three: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.one_add_pow_three_pow: [propext]
+Collatz.F3Twin.one_add_sigma_pow_three_pow: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.onesL_six_A: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.onesL_six_E: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.onesL_six_G: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.partialSum_mul_period: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.stepL_six_A: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.stepL_six_E: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.stepL_six_G: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.sum_Icc_one_eq_sum_range: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.three_eq_zero: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.three_eq_zero_end: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.zmod3_cases: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.K_C_mul: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.K_block: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.K_iterate_C_mul: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.K_iterate_mul_multiplier: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.K_low_block: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.K_low_block_digits: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.K_mul_multiplier: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.L_apply: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.L_one_coeff: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.L_penultimate_state: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.L_pow_char_pow: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.L_pow_char_pow_apply: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.L_pow_char_pow_of_natDegree_lt: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.R_coeff_eq_one_of_linearDigit_eq_two: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.R_degree_monotone: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.R_degree_of_no_two: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.R_degree_tendsto_of_hitsTwo: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.R_natDegree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.R_seed_ne_zero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_degree_lower: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_degree_step: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_degree_tendsto_of_hitsTwo: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_iota_intermediate_degree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_iterate_degree_lower: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_prefix_coeff: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_prefix_degree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_prefix_degree_lower: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_purely_periodic_of_avoid: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_center: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_degree_lower: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_degree_lower_all_times: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_embed_odd_degree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_even_embed: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_prefix_trough: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_prefix_trough_floors: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_seed_block_floor: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_seed_even_degree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_seed_odd_degree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_two_embed: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_C_mul: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_add_X_mul: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_degree_monotone: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_degree_tendsto_of_hitsZero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_eq_K: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_iterate_C_mul: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_iterate_affine: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_iterate_eq_K_of_no_zero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_iterate_natDegree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_iterate_positive: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_iterate_rescale: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_natDegree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_rescale: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_run_X_pow: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_seed_degree_tendsto: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.X_mul_L: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.alpha_mul_prime: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.alpha_range: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.alpha_three: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.binary_cubic_drift: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.block_phase_surplus: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.center_natDegree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.centeredStep_expand_two: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.centeredStep_two: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.choose_cast_ne_zero_of_lt: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount_C_mul: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount_add: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount_affine: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount_first: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount_le: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount_succ_last: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount_trailing: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount_zero_of_no_zero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.coeff_center: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.coeff_divX_iterate: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.coeff_expand_two_zero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.digits_block_period: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.divX_X_mul: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.divX_center: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.divX_expand_two: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.divX_iterate_eq_zero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.divX_mul_multiplier: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.embed_natDegree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.exact_drift_neg_iff: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.exists_negative_drift_exponent: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.exists_zero_digit_square: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.expand_multiplier: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.general_field_divergence: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.hitsTwo_R: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.hitsTwo_R_iterate: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.hitsTwo_future_gain: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.hitsZero_W: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.hitsZero_W_iterate: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.hitsZero_future_gain: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.iota_natDegree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.last_digit_zero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.last_two_digits: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.linearDigit_mul_multiplier: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.low_nonzero_block: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.multiplier_coeff_zero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.multiplier_natDegree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.multiplier_ne_zero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.multiplier_one: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.neg_one_pow_ternary_block: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.normalize_block_exponent: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.normalized_T_degree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.normalized_degree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.normalized_zero_test: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.odd_block_degree_accounting: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.odd_block_linear_bound: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.odd_prime_linear_bound: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.odd_prime_sharp_bound: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.onesL_succ_last: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.p_step_return_nonzero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.p_step_return_zero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.penultimate_digit: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.periodic_sum_deficit: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.periodic_sum_divmod: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.prime_field_binary_drift_zero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.prime_field_divergence: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.prime_field_drift: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.prime_field_drift_negative: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.rescale_coeff: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.rescale_divX: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.rescale_natDegree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.residueSum_lt: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.residueSum_three: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.sharpIntercept_le: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.sharpIntercept_three: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.single_quadratic_drift: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ternary_K_period: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ternary_dichotomy: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ternary_linear_degree_bound: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ternary_seed_divergence: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ternary_seed_sqrt_bound: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.three_words_floor: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twinCoordinate_coeff: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twinCoordinate_injective: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twinStep_coordinate: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twinStep_iterate_coordinate: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twinStep_iterate_eq_K_of_no_two: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twinStep_periodic_of_avoid: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_climb_hitsTwo: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_climb_output: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_next_climb_bounded: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_seed_degree_after_square: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_seed_reaches_degree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twoOrder_pos: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twoOrder_three: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.two_branch_drift: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.two_residue_mod: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.two_residue_periodic: [propext, Classical.choice, Quot.sound]
+_private.Collatz.F3Twin.FrobeniusTime.0.Collatz.F3Twin.three_eq_zero_poly: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.D._proof_1: [propext]
+Collatz.F3Twin.D.eq_1: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.R.eq_1: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.S.eq_1: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.addL.eq_1: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.addL.eq_2: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.addL.eq_3: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.divX_iterate_eq_zero._proof_1_1: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.exists_climb_eq_two._proof_1_1: [propext, Quot.sound]
+Collatz.F3Twin.exists_partialSum_eq_two._proof_1_1: [propext, Quot.sound]
+Collatz.F3Twin.exists_partialSum_eq_two._proof_1_2: [propext, Quot.sound]
+Collatz.F3Twin.exists_partialSum_eq_two._proof_1_3: [propext, Quot.sound]
+Collatz.F3Twin.exists_partialSum_eq_two._proof_1_4: [propext, Quot.sound]
+Collatz.F3Twin.exists_partialSum_eq_two._proof_1_5: [propext, Quot.sound]
+Collatz.F3Twin.exists_partialSum_eq_two._proof_1_6: [propext, Quot.sound]
+Collatz.F3Twin.iota.eq_1: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.ofList.eq_1: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.ofList.eq_2: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.one_add_pow_three_pow._abel_1_1: [propext]
+Collatz.F3Twin.onesL.eq_1: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.onesL.eq_2: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.sigma._proof_1: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.sigma._proof_2: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.stepL.eq_1: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.stepL.eq_2: [propext, Classical.choice, Quot.sound]
+Collatz.F3Twin.sum_Icc_one_eq_sum_range._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.Binary.Q_dvd_returnState_add_one: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Binary.Q_monic: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Binary.Q_mul_start: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Binary.Q_natDegree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Binary.returnState_eq_pow: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Binary.returnState_natDegree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Binary.start_natDegree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Binary.start_sixteen_degree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.V_initial_degree_floor: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.V_initial_return: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.V_iterate_ofList: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.V_ofList: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.V_start_sixteen_floor: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.V_start_sixteen_odd_count: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.V_start_sixteen_return: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.coeff_ofList_last: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.coeff_zero_ofList: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.degree_floor_of_trace: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.divX_ofList: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.oddCount_ofList: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.ofList_QmulL: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.ofList_addL: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.ofList_cubicL: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.ofList_drop_two: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.ofList_sparse: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.ofList_zeros_append: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.replay_degree_floor: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.replay_odd_count: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.replay_return: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.seed16_is_start: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.seed32_is_start: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.seed_Q_identity: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.coeff_history_power: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.coeff_history_power_power: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.coeff_history_power_zero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.coeff_history_zero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.coeff_q_power: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.exact_orbit_history_transcendental: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.finite_field_history_transcendental: [propext,
+ Classical.choice,
+ Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.history_transcendental: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.intDegree_pow: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.intDegree_sum_le: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.isolated_power: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.product_coeff: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.sum_ne_zero_of_unique_degree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.U_inverseBranch: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.U_join: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.U_measurePreserving: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.U_polynomial: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.U_split: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.branch_bijective: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.branch_condition_polynomial: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.branch_difference: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.branch_measurePreserving: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.coeff_low: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.coeff_tail: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.compactHaar_isHaar: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.compactHaar_isProbability: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.compactHaar_residue_singleton: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.continuous_U: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.continuous_branch: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.continuous_head: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.continuous_itinerary: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.continuous_of_coeff: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.continuous_split: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.continuous_tail: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.cylinder_closed: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.cylinder_measure: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.cylinder_succ: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.exact_haar_drift: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.fixed_divisor_measurePreserving: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.haar_isHaar: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.haar_isProbability: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.haar_nullSingleton: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.head_U_measurePreserving: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.head_inverseBranch: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.head_join: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.head_low: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.itinerary_injective: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.itinerary_isHomeomorph: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.itinerary_shift: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.itinerary_surjective: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.join_head_tail: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.lift_difference_divisibility: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.low_head: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.low_head_polynomial: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.low_oneResidue: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.measurePreserving_branches: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.measurePreserving_skew: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.multiplier_isUnit: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.polynomialMultiplier_degree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.polynomials_haar_null: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.powerSeriesCompact: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.realizePrefix_spec: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.residue_alphabet_card: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.residue_zero_ne_one: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.same_head_U_difference: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.same_head_difference: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.same_prefix_divisible: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.same_residue_expansion: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.same_residue_order: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.split_measurePreserving: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.split_surjective: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.tail_X_pow: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.tail_add: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.tail_join: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.tail_low: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.tail_polynomial: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.unit_affine_measurePreserving: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.U_expand: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.U_iterate_expand: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.auxiliary_iterate_degree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.auxiliary_natDegree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.binary_divisor_three: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.drop_C: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.drop_X_pow: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.drop_add: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.drop_expand: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.exact_binary_degree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.residue_coeff_eq_zero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.residue_expand: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.auxiliary_identity: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.auxiliary_iterate_degree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.auxiliary_natDegree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.auxiliary_orbit_digit: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.coeff_pow_char: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.coeff_series: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.digit_between: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.digit_eq_one_iff: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.digit_eq_zero_of_not_dvd: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.digit_mul_succ: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.digit_position: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.digit_zero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.digit_zero_or_one: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.factor_complexity_bound: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.isolated_one: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.no_polynomial_denominator: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.no_two_tail_ones: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.not_eventually_periodic: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.position_bound: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.position_gap: [propext]
+DleenMath.NegativeHaarDrift.ExactRaw.position_ge_index: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.position_strictMono: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.position_succ: []
+DleenMath.NegativeHaarDrift.ExactRaw.position_zero: []
+DleenMath.NegativeHaarDrift.ExactRaw.series_algebraic: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.series_equation: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.series_not_rational: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.stateSeries_coeff: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.stateSeries_constant: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.stateSeries_recursion: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.tail_window_singleton: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.FrobeniusHistory.algebraic_relation: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.FrobeniusHistory.coeff_pow_char_pow: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.FrobeniusHistory.coeff_tagged_pow: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.FrobeniusHistory.isolated_product_coeff: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.FrobeniusHistory.late_collision: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.FrobeniusHistory.linear_degree_tag_transcendental: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.FrobeniusHistory.prime_power_parts_unique: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.FrobeniusHistory.tagged_exponents_injective: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.FrobeniusHistory.tagged_transcendental: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.GeneralExact.U_expand: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.GeneralExact.actual_raw_not_eventually_periodic: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.GeneralExact.actual_raw_series: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.GeneralExact.auxiliary_map: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.GeneralExact.drop_C: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.GeneralExact.drop_X_pow: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.GeneralExact.drop_add: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.GeneralExact.drop_expand: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.GeneralExact.exact_degree: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.GeneralExact.full_residue_factor_bound: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.GeneralExact.numerator_identity: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.GeneralExact.orbit: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.GeneralExact.orbit_prime_field: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.GeneralExact.raw_residue: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.GeneralExact.residue_X_pow: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.GeneralExact.residue_add: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.GeneralExact.residue_coeff_eq_zero: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.GeneralExact.residue_expand: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.HitsTwo._proof_1: [propext]
+DleenMath.NegativeHaarDrift.HitsTwo.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.HitsZero.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.K.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.K_low_block._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.K_low_block._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.K_low_block._proof_1_3: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.K_low_block._proof_1_4: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.K_low_block_digits._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.K_low_block_digits._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.L._proof_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.L.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.L_one_coeff._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.L_one_coeff._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.L_one_coeff._proof_1_3: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.L_one_coeff._proof_1_4: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.L_one_coeff._proof_1_5: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.L_one_coeff._proof_1_6: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.L_one_coeff._proof_1_7: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.L_one_coeff._proof_1_8: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.R_degree_monotone._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.R_degree_of_no_two._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.R_degree_of_no_two._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.R_degree_tendsto_of_hitsTwo._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.R_natDegree._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.R_natDegree._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.R_natDegree._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.R_natDegree._proof_1_4: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.R_natDegree._proof_1_5: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.R_natDegree._proof_1_6: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.R_seed_ne_zero._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.S_degree_lower._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_degree_lower._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_degree_lower._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_degree_lower._proof_1_4: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_degree_step._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_degree_step._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_degree_step._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_degree_tendsto_of_hitsTwo._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.S_degree_tendsto_of_hitsTwo._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_iota_intermediate_degree._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_iota_intermediate_degree._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_iterate_degree_lower._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_prefix_coeff._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.S_prefix_coeff._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.S_prefix_degree._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_prefix_degree._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_prefix_degree._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_prefix_degree._proof_1_4: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_prefix_degree._proof_1_5: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_prefix_degree_lower._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_prefix_degree_lower._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.S_purely_periodic_of_avoid._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.StateTags.degree_tagged_transcendental: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.StateTags.encodingN_stable: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.StateTags.encoding_injective: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.StateTags.orbit_injective: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.StateTags.state_tagged_transcendental: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.StateTags.tag_injective: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.StateTags.tag_prime_to_p: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_degree_lower._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_degree_lower._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_degree_lower._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_degree_lower._proof_1_4: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_degree_lower_all_times._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_degree_lower_all_times._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_degree_lower_all_times._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_degree_lower_all_times._proof_1_4: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_degree_lower_all_times._proof_1_5: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_embed_odd_degree._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_embed_odd_degree._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_embed_odd_degree._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_even_embed._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.T_prefix_trough._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_prefix_trough._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_prefix_trough_floors._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_prefix_trough_floors._proof_1_10: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_prefix_trough_floors._proof_1_11: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_prefix_trough_floors._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_prefix_trough_floors._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_prefix_trough_floors._proof_1_4: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_prefix_trough_floors._proof_1_5: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_prefix_trough_floors._proof_1_6: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_prefix_trough_floors._proof_1_7: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_prefix_trough_floors._proof_1_8: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_prefix_trough_floors._proof_1_9: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_seed_block_floor._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_seed_block_floor._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_seed_block_floor._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_seed_block_floor._proof_1_4: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_seed_block_floor._proof_1_5: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_seed_block_floor._proof_1_6: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_seed_block_floor._proof_1_7: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.T_seed_block_floor._proof_1_8: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.TernaryRateReplay.T_iterate_ofList: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.TernaryRateReplay.T_ofList: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.TernaryRateReplay.degree_5: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.TernaryRateReplay.degree_9: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.TernaryRateReplay.ofList_neg: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.TernaryRateReplay.seed: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.TernaryRateReplay.step_5: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.TernaryRateReplay.step_9: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.TwinClimbOutput._proof_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.TwinClimbOutput._proof_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_C_mul._simp_1_1: [propext]
+DleenMath.NegativeHaarDrift.W_degree_monotone._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_degree_tendsto_of_hitsZero._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_iterate_eq_K_of_no_zero._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.W_iterate_eq_K_of_no_zero._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.W_iterate_natDegree._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_iterate_natDegree._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_iterate_positive._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_natDegree._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_natDegree._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_natDegree._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.W_run_X_pow._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.alpha.congr_simp: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.alpha.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.alpha_mul_prime._simp_1_1: [propext]
+DleenMath.NegativeHaarDrift.alpha_mul_prime._simp_1_2: [propext]
+DleenMath.NegativeHaarDrift.alpha_mul_prime._simp_1_3: [propext]
+DleenMath.NegativeHaarDrift.alpha_mul_prime._simp_1_4: [propext]
+DleenMath.NegativeHaarDrift.alpha_mul_prime._simp_1_5: [propext]
+DleenMath.NegativeHaarDrift.alpha_mul_prime._simp_1_6: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.alpha_mul_prime._simp_1_7: [propext]
+DleenMath.NegativeHaarDrift.center.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.center_natDegree._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.centeredStep.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.choose_cast_ne_zero_of_lt._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount.eq_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount_C_mul._simp_1_1: [propext]
+DleenMath.NegativeHaarDrift.climbCount_add._proof_1_3: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount_add._proof_1_4: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount_first._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount_le._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount_le._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount_succ_last._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount_trailing._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount_zero_of_no_zero._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.climbCount_zero_of_no_zero._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.divX_iterate_eq_zero._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.embed.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.embed_natDegree._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.exists_negative_drift_exponent._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.exists_negative_drift_exponent._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.general_field_divergence._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.haarDrift.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.iota_natDegree._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.last_two_digits._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.linearDigit.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.low_nonzero_block._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.meanClimbs.congr_simp: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.meanClimbs.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.multiplier.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.multiplier_ne_zero._simp_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.neg_one_pow_ternary_block._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.normalize_block_exponent._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.normalize_block_exponent._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.normalize_block_exponent._proof_1_3: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.normalize_block_exponent._proof_1_4: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.normalize_block_exponent._proof_1_5: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.normalize_block_exponent._proof_1_6: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.normalize_block_exponent._proof_1_7: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.normalize_block_exponent._proof_1_8: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.normalized_T_degree._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.normalized_T_degree._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.normalized_T_degree._proof_1_3: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.normalized_zero_test._simp_1_2: [propext]
+DleenMath.NegativeHaarDrift.odd_block_degree_accounting._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.odd_block_degree_accounting._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.odd_block_degree_accounting._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.odd_block_degree_accounting._proof_1_4: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.odd_block_degree_accounting._proof_1_5: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.odd_block_linear_bound._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.odd_prime_linear_bound._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.odd_prime_linear_bound._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.odd_prime_sharp_bound._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.odd_prime_sharp_bound._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.onesL_succ_last._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.penultimate_digit._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.penultimate_digit._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.periodic_sum_deficit._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.periodic_sum_deficit._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.phaseDebt.congr_simp: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.phaseDebt.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.phaseIntercept._proof_1: [propext]
+DleenMath.NegativeHaarDrift.phaseIntercept.congr_simp: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.phaseIntercept.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.prime_field_drift_negative._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.rescale.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.residueSum.congr_simp: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.residueSum.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.residueSum_lt._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.residueSum_lt._proof_1_4: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.residueSum_lt._proof_1_5: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.residueSum_lt._proof_1_6: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.residueSum_lt._proof_1_7: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.sharpIntercept._proof_1: [propext]
+DleenMath.NegativeHaarDrift.sharpIntercept._proof_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.sharpIntercept_three._simp_1_4: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.sharpIntercept_three._simp_1_5: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.sharpIntercept_three._simp_1_6: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.sigma._proof_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.sigma._proof_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.sigma.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.single_quadratic_drift._simp_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.single_quadratic_drift._simp_1_2: [propext]
+DleenMath.NegativeHaarDrift.single_quadratic_drift._simp_1_3: [propext]
+DleenMath.NegativeHaarDrift.single_quadratic_drift._simp_1_4: [propext]
+DleenMath.NegativeHaarDrift.single_quadratic_drift._simp_1_5: [propext]
+DleenMath.NegativeHaarDrift.single_quadratic_drift._simp_1_6: [propext]
+DleenMath.NegativeHaarDrift.single_quadratic_drift._simp_1_7: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.single_quadratic_drift._simp_1_8: [propext]
+DleenMath.NegativeHaarDrift.ternary_seed_sqrt_bound._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ternary_seed_sqrt_bound._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ternary_seed_sqrt_bound._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twinCoordinate.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twinStep._proof_1: [propext]
+DleenMath.NegativeHaarDrift.twinStep.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twinStep_iterate_eq_K_of_no_two._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.twinStep_iterate_eq_K_of_no_two._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_climb_hitsTwo._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_climb_hitsTwo._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_climb_hitsTwo._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_climb_hitsTwo._proof_1_4: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_next_climb_bounded._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_next_climb_bounded._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_next_climb_bounded._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_next_climb_bounded._proof_1_4: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_next_climb_bounded._proof_1_5: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_next_climb_bounded._proof_1_6: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_seed_degree_after_square._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_seed_degree_after_square._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_seed_degree_after_square._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_seed_reaches_degree._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twin_seed_reaches_degree._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twoOrder._proof_1: [propext]
+DleenMath.NegativeHaarDrift.twoOrder.congr_simp: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.twoOrder_pos._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.twoOrder_pos._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.twoOrder_pos._proof_1_3: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.twoOrder_three._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.two_branch_drift._simp_1_1: [propext]
+DleenMath.NegativeHaarDrift.two_branch_drift._simp_1_2: [propext]
+DleenMath.NegativeHaarDrift.two_branch_drift._simp_1_3: [propext]
+DleenMath.NegativeHaarDrift.two_branch_drift._simp_1_4: [propext]
+DleenMath.NegativeHaarDrift.two_branch_drift._simp_1_5: [propext]
+DleenMath.NegativeHaarDrift.two_branch_drift._simp_1_6: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.two_branch_drift._simp_1_7: [propext]
+DleenMath.NegativeHaarDrift.Binary.Q.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Binary.V.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Binary.returnState.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Binary.returnState_eq_pow._simp_1_2: []
+DleenMath.NegativeHaarDrift.Binary.returnState_natDegree._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Binary.start.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.QmulL.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.addL.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.addL.eq_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.addL.eq_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.cubicL.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.degree_floor_of_trace._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.degree_floor_of_trace._proof_1_4: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.degree_floor_of_trace._proof_1_5: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.oddCount.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.oddCount.eq_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.oddCountL.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.oddCountL.eq_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.ofList.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.ofList.eq_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.stepL.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.validTrace.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BinaryReplay.validTrace.eq_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.coeff_history_power_power._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.exact_orbit_history_transcendental._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.history._proof_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.history.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.history_transcendental._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.history_transcendental._proof_1_10: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.history_transcendental._proof_1_11: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.history_transcendental._proof_1_12: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.history_transcendental._proof_1_13: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.history_transcendental._proof_1_14: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.history_transcendental._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.history_transcendental._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.history_transcendental._proof_1_4: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.history_transcendental._proof_1_5: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.history_transcendental._proof_1_6: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.history_transcendental._proof_1_7: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.history_transcendental._proof_1_8: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.history_transcendental._proof_1_9: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.isolated_power._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.isolated_power._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.isolated_power._proof_1_3: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.isolated_power._proof_1_4: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.isolated_power._proof_1_5: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.isolated_power._proof_1_6: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.product_coeff._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.product_coeff._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.sum_ne_zero_of_unique_degree._proof_1_1: [propext,
+ Classical.choice,
+ Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.sum_ne_zero_of_unique_degree._proof_1_2: [propext,
+ Classical.choice,
+ Quot.sound]
+DleenMath.NegativeHaarDrift.BivariateHistory.sum_ne_zero_of_unique_degree._proof_1_3: [propext,
+ Classical.choice,
+ Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.U.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.branch.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.coeff_low._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.compactHaar._proof_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.compactHaar.congr_simp: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.cylinder.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.cylinder_succ._proof_1_5: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.cylinder_succ._proof_1_6: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.cylinder_succ._proof_1_7: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.cylinder_succ._simp_1_2: [propext]
+DleenMath.NegativeHaarDrift.Completion.cylinder_succ._simp_1_3: [propext]
+DleenMath.NegativeHaarDrift.Completion.cylinder_succ._simp_1_4: [propext]
+DleenMath.NegativeHaarDrift.Completion.haar._proof_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.haar._proof_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.haar._proof_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.haar.congr_simp: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.haar_nullSingleton._simp_1: [propext]
+DleenMath.NegativeHaarDrift.Completion.head.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.inverseBranch._proof_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.inverseBranch.congr_simp: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.inverseBranch.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.itinerary.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.itinerary_surjective._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.itinerary_surjective._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.join.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.low.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.low_oneResidue._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.multiplier.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.oneResidue.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.realizePrefix.congr_simp: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.realizePrefix.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.realizePrefix.eq_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.realizePrefix_spec._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.realizePrefix_spec._proof_1_7: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.same_prefix_divisible._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.same_prefix_divisible._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.splitHom._proof_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.splitHom._proof_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.splitHom.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.tail.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.Completion.xNorm.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.U.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.U_expand._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.auxiliary.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.auxiliary_iterate_degree._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.auxiliary_iterate_degree._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.auxiliary_natDegree._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.auxiliary_natDegree._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.drop.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.drop_C._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.residue.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactBinary.residue_coeff_eq_zero._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.auxiliary.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.auxiliary_iterate_degree._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.auxiliary_iterate_degree._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.auxiliary_natDegree._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.auxiliary_natDegree._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.digit.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.digit_between._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.digit_mul_succ._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.digit_mul_succ._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.factor_complexity_bound._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.factor_complexity_bound._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.factor_complexity_bound._proof_1_3: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.factor_complexity_bound._proof_1_4: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.isolated_one._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.isolated_one._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.isolated_one._proof_1_3: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.isolated_one._proof_1_4: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.isolated_one._proof_1_5: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.isolated_one._proof_1_6: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.isolated_one._proof_1_7: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.isolated_one._proof_1_8: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.no_polynomial_denominator._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.no_polynomial_denominator._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.no_polynomial_denominator._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.no_polynomial_denominator._proof_1_4: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.no_polynomial_denominator._proof_1_5: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.no_polynomial_denominator._proof_1_6: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.no_two_tail_ones._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.no_two_tail_ones._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.no_two_tail_ones._proof_1_3: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.no_two_tail_ones._proof_1_4: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.not_eventually_periodic._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.not_eventually_periodic._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.not_eventually_periodic._proof_1_3: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.not_eventually_periodic._proof_1_4: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.not_eventually_periodic._proof_1_5: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.position.eq_1: []
+DleenMath.NegativeHaarDrift.ExactRaw.position.eq_2: []
+DleenMath.NegativeHaarDrift.ExactRaw.position_bound._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.series.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.series_algebraic._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.series_algebraic._simp_1_1: [propext]
+DleenMath.NegativeHaarDrift.ExactRaw.series_not_rational._simp_1_1: [propext]
+DleenMath.NegativeHaarDrift.ExactRaw.series_not_rational._simp_1_2: [propext]
+DleenMath.NegativeHaarDrift.ExactRaw.series_not_rational._simp_1_3: [propext]
+DleenMath.NegativeHaarDrift.ExactRaw.series_not_rational._simp_1_4: [propext]
+DleenMath.NegativeHaarDrift.ExactRaw.series_not_rational._simp_1_5: [propext]
+DleenMath.NegativeHaarDrift.ExactRaw.series_not_rational._simp_1_6: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.series_not_rational._simp_1_7: [propext]
+DleenMath.NegativeHaarDrift.ExactRaw.stateSeries.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.stateSeries_coeff._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.tail_window_singleton._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.tail_window_singleton._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.tail_window_singleton._proof_1_3: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.tail_window_singleton._proof_1_4: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.tail_window_singleton._proof_1_5: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.tail_window_singleton._proof_1_6: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.ExactRaw.tail_window_singleton._proof_1_7: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.FrobeniusHistory.algebraic_relation._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.FrobeniusHistory.isolated_product_coeff._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.FrobeniusHistory.late_collision._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.FrobeniusHistory.late_collision._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.FrobeniusHistory.late_collision._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.FrobeniusHistory.late_collision._proof_1_4: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.FrobeniusHistory.late_collision._proof_1_5: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.FrobeniusHistory.late_collision._proof_1_6: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.FrobeniusHistory.late_collision._proof_1_7: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.FrobeniusHistory.late_collision._proof_1_8: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.FrobeniusHistory.late_collision._proof_1_9: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.FrobeniusHistory.prime_power_parts_unique._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.FrobeniusHistory.prime_power_parts_unique._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.FrobeniusHistory.tagged.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.FrobeniusHistory.tagged_transcendental._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.FrobeniusHistory.tagged_transcendental._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.FrobeniusHistory.tagged_transcendental._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.GeneralExact.U.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.GeneralExact.drop.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.GeneralExact.drop_C._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.GeneralExact.residue.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.GeneralExact.residueFactorComplexity.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.GeneralExact.residue_coeff_eq_zero._proof_1_2: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.StateTags.degree_tagged_transcendental._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.StateTags.digits.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.StateTags.encoding.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.StateTags.encodingN_stable._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.StateTags.encodingN_stable._proof_1_3: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.StateTags.encodingN_stable._proof_1_4: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.StateTags.encoding_injective._proof_1_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.StateTags.encoding_injective._proof_1_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.StateTags.encoding_injective._proof_1_4: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.StateTags.encoding_injective._proof_1_5: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.StateTags.orbit_injective._proof_1_1: [propext, Quot.sound]
+DleenMath.NegativeHaarDrift.TernaryRateReplay.step._proof_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.TernaryRateReplay.step._proof_2: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.TernaryRateReplay.step.eq_1: [propext, Classical.choice, Quot.sound]
+DleenMath.NegativeHaarDrift.TernaryRateReplay.step.eq_2: [propext, Classical.choice, Quot.sound]
+AUDIT PASSED: 1001 declarations; 862 theorem declarations
+AXIOM UNION: [propext, Classical.choice, Quot.sound]
+NONSTANDARD AXIOMS: 0
+EXIT CODE: 0
+
+SOURCE SHA256
+ec38c73ca7cf17be31360a6177c2820104fe528d9c3aaba4873fd7d064939dbd  Collatz/F3Twin/Avoidance.lean
+381bd73e41d920118070bcd24ffc071d12197af091a7e0dac84f2f6e72b420b0  Collatz/F3Twin/FrobeniusTime.lean
+c2a6e8caf792630af64c531613845b1855b36c08c88edceee65a4c27639780c9  Collatz/F3Twin/Renormalization.lean
+9142e021af824699be1e9a342a4b306bc053690bc1bb513d9b45aacbf9a1cb5e  DleenMath/NegativeHaarDrift/Binary.lean
+99e0830e4fb0a3c25661b30aab9bb1666299079440f95f572ab10f0fe7cfb7de  DleenMath/NegativeHaarDrift/BinaryReplay.lean
+519480f3df13dbca02a247d5e87ece324045392ba665816e2406c35aba771145  DleenMath/NegativeHaarDrift/BivariateSeries.lean
+eec547285f113347b2bcceb6933f60b0381366b1613c0499baa87a3b93917850  DleenMath/NegativeHaarDrift/BivariateTranscendence.lean
+0071bdeae457416b3494c5f5091524530267394ee0869b149f9ac022964b25dc  DleenMath/NegativeHaarDrift/BlockReturn.lean
+421d72a3619e49f5103336b0ac32b12f4f53fc43ed79846f26d9f9501b8b72a8  DleenMath/NegativeHaarDrift/Coding.lean
+e44db8c294b4168501db703c1c75a84d09327fd29d8d42bd1a4d44fad7adc851  DleenMath/NegativeHaarDrift/Completion.lean
+01d19192a09c38e6d6dc3ecd8ac78bd3f03a8b6bfe663bfa60f68addb55eb55f  DleenMath/NegativeHaarDrift/CompletionBridge.lean
+e86eba9f859d5b2d1b3c22c4b512c479d3e4e8af45ed2d8b592acbcadcce8da9  DleenMath/NegativeHaarDrift/Digits.lean
+8da3eff44d43ca1f31b0b8d3a74106a63ec89aa5a2987cae9c36e1156ed73445  DleenMath/NegativeHaarDrift/Drift.lean
+d1cbfb2c7f4f7a90eaec55c4ca46332b30a57474fa6af448b4056f85b2d69de8  DleenMath/NegativeHaarDrift/Dynamics.lean
+e95e2fc49c3b4488e95ea5260f6c1258097cbee47eeb12e49d51a78a370c3e5b  DleenMath/NegativeHaarDrift/ExactBinary.lean
+676b32ad7e07ed5f91a6781b665144223e0d6b47edf61e1bb0cb4a0bf5331d3c  DleenMath/NegativeHaarDrift/ExactDrift.lean
+1da320fdc2c2a615e68dd781ca39ec0ccfaf7b5e2e46940b364b85caa2a00be6  DleenMath/NegativeHaarDrift/ExactMap.lean
+9a93b07945eed164bf0d834d16dda00dc3f76d1aefbde33ae9334d028eda42b2  DleenMath/NegativeHaarDrift/ExactRaw.lean
+2b664f52d1b47343d2decd1fe5a5ac667fbd511883353a67e71158eaeb18f2a1  DleenMath/NegativeHaarDrift/FrobeniusHistory.lean
+d18727a3fb120ddad2cdab125993474d9dfcce824fe9c969452d959d72905eb0  DleenMath/NegativeHaarDrift/GeneralExact.lean
+0f2193e905ad96b691a65c30e8a380c8587007c75aca09f483f4212a5374eeea  DleenMath/NegativeHaarDrift/HaarCompletion.lean
+8576f525cadfa1e66dbc29e4920d97987c6d0ff6b0a7acf8e5661cee63ac688c  DleenMath/NegativeHaarDrift/HaarCylinders.lean
+f4aa874a9e42b4410077acb4417259aae42fda3f3c4ca2cafe1c204410b40893  DleenMath/NegativeHaarDrift/Linear.lean
+b8f3d047c8cd2f30996c7412e54b464f71b69ebf23e4e4f15bf4b5e5748f1949  DleenMath/NegativeHaarDrift/OddAverages.lean
+1abcb0adee21b9f8a878396d52d7398a5039612563cf95c5e908e9e49842bb51  DleenMath/NegativeHaarDrift/OddBlocks.lean
+4eb5363cba36848f7917421c1b98b1880c9b77c61450005d3e3c054528297ecd  DleenMath/NegativeHaarDrift/OddIntercept.lean
+1d2ac2dacb83d28ae5dafe629cb5cc22c6ef82a05b85bd0e4c94bf7b37082efa  DleenMath/NegativeHaarDrift/OddLinear.lean
+ee30e61960485a158584390b56d3efc43f9e1f5fcb2492df42e68d97012c59e6  DleenMath/NegativeHaarDrift/OddNormalization.lean
+4b620c284b7ff411f74f083b0feb024be6a038c616b390c7f5223e79e5ab051d  DleenMath/NegativeHaarDrift/Orbit.lean
+ef5b07c0fad1710f5ff1db585461a611e2b45b5cd522acc769670b33ee4a2b08  DleenMath/NegativeHaarDrift/RawAlgebraic.lean
+b1d2c03a64e61082fd9d9065617dd1332e5dd5261c14b285210c2052954fd924  DleenMath/NegativeHaarDrift/RawWord.lean
+f90857e9ce2f4364c05f39388d6f2c469c9b5e3aa2bd1c2a3e0b867b125fa193  DleenMath/NegativeHaarDrift/Returns.lean
+13d06beb310fdc6f2ae0a2a328d19684f63fb735e61097fcb003f6ee2d55398c  DleenMath/NegativeHaarDrift/SharpOdd.lean
+ffb7b7c4655df881c1b8323c9183243e93aef46c926f84794218995d5e96b825  DleenMath/NegativeHaarDrift/StateTags.lean
+ade4fa421135c3003a0cd91f35cdcee0ae9054e38737f73c3a2cb96cece2d443  DleenMath/NegativeHaarDrift/TaggedHistory.lean
+773d9c166ba5a122569b9147557905d1c5843551a4227e7b507e0569ecf339ee  DleenMath/NegativeHaarDrift/Ternary.lean
+df0e0aaaf256d632cb130e43605d69b2df0943b1f4cda5ac83f37e00b2f3cc03  DleenMath/NegativeHaarDrift/TernaryBounds.lean
+ab4747de21f199c384fb92a6abaddb006939d5514c4e4cb677ab805edf33f5c1  DleenMath/NegativeHaarDrift/TernaryGrowth.lean
+756dfe3838d6c754ea5903ad9495af0661a0aaa70c5d9dbd7b7b82a5a3f38b4f  DleenMath/NegativeHaarDrift/TernaryIntermediate.lean
+7cec2d8f26a6960139f9f3299235445079ca08cd5a6f7c4f1a2b30d5606f5f7b  DleenMath/NegativeHaarDrift/TernaryRate.lean
+f8080ad489ab517de848f8f46ad615bff37aaa234be0dd45f9f18bc473f4da10  DleenMath/NegativeHaarDrift/TernarySquareBound.lean
+78bb7fe0688f533ff94623587a7322cd7d0d0913e53f6e8db5d6899171a9773b  DleenMath/PolynomialCollatzNegativeDrift.lean
+
+READ-ONLY MANUSCRIPT SHA256
+c236ecb43e905a664ced0a1c4fc2dd7e9ba0efa09043ca1e7f471bc16dc034be  /Users/dleen/code/personal/math/preprints/22-polynomial-collatz-negative-drift/paper.tex
+
+INVENTORY SCANNER CORRECTION
+The earlier multiline attribute pattern greedily consumed the one-line declaration
+multiplier_one. The compiler audit included it in both runs; no proof was omitted
+from the axiom check. The corrected line-oriented source inventory is:
+OWNED LEAN FILES: 42
+SOURCE THEOREM DECLARATIONS: 393
+FORBIDDEN TOKENS / EMBEDDED AXIOM PRINTS: 0
+ALL SOURCE HASHES MATCH THE FINAL BUILD AND AXIOM AUDIT: yes
+The foundation had 188 explicit source theorems (the earlier report said 187);
+the continuation adds 205. The final compiler audit remains:
+AUDIT PASSED: 1001 declarations; 862 theorem declarations
+AXIOM UNION: [propext, Classical.choice, Quot.sound]
+NONSTANDARD AXIOMS: 0

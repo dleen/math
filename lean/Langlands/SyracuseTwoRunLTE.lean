@@ -138,8 +138,9 @@ private lemma syracuse_two_pow_three_pow_step {a b : ℕ} (ha : 2 ≤ a) :
     unfold syracuseVal
     rw [h3eq]
     have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-    rw [padicValNat.mul (by norm_num) (by omega), padicValNat.self (by norm_num),
-        padicValNat.eq_zero_of_not_dvd hodd_q, add_zero]
+    rw [Nat.padicValNat_def, Nat.multiplicity_mul (by norm_num) (by omega),
+        Nat.multiplicity_self (by norm_num),
+        multiplicity_eq_zero_of_not_dvd hodd_q, add_zero]
   have hstep : syracuseStep (2 ^ a * 3 ^ b - 1) = 2 ^ (a - 1) * 3 ^ (b + 1) - 1 := by
     unfold syracuseStep
     rw [h3eq, hval, pow_one, Nat.mul_div_cancel_left _ (by norm_num)]
@@ -180,7 +181,9 @@ private lemma u1_first_run {k₀ : ℕ} (hk₀ : 1 ≤ k₀) :
     have h4dvd : 2 ^ 2 ∣ 3 * (2 * 3 ^ (k₀ - 1) - 1) + 1 := by
       rw [h3k_eq]; obtain ⟨t, ht⟩ := h2dvd; refine ⟨t, ?_⟩; omega
     have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-    exact (padicValNat_dvd_iff_le (by omega)).mp h4dvd
+    unfold syracuseVal
+    rw [Nat.padicValNat_def]
+    exact (multiplicity_dvd_iff_le (by omega)).mp h4dvd
   exact ⟨hrun, hend, hval⟩
 
 /-- **Exact odd-run killing (`u = 1`):**
@@ -208,9 +211,9 @@ theorem u1_odd_run_kills_second_run {k₀ : ℕ} (hk₀ : Odd k₀) :
     have hfac : 2 * (3 ^ k₀ - 1) = 2 ^ 2 * ((3 ^ k₀ - 1) / 2) := by omega
     rw [hfac]
     have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-    rw [padicValNat.mul (by positivity) (by omega),
-        padicValNat.prime_pow,
-        padicValNat.eq_zero_of_not_dvd hq_odd, add_zero]
+    rw [Nat.padicValNat_def, Nat.multiplicity_mul (by positivity) (by omega),
+        Nat.multiplicity_prime_pow,
+        multiplicity_eq_zero_of_not_dvd hq_odd, add_zero]
   have hy'_eq : syracuseStep^[k₀] (2 ^ k₀ - 1) = (3 ^ k₀ - 1) / 2 := by
     rw [hstep_eq]
     unfold syracuseStep
@@ -222,7 +225,8 @@ theorem u1_odd_run_kills_second_run {k₀ : ℕ} (hk₀ : Odd k₀) :
   have hnext_val : 2 ≤ syracuseVal ((3 ^ k₀ - 1) / 2) := by
     unfold syracuseVal
     have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-    exact (padicValNat_dvd_iff_le (by omega)).mp h4dvd
+    rw [Nat.padicValNat_def]
+    exact (multiplicity_dvd_iff_le (by omega)).mp h4dvd
   exact ⟨hy'_eq, hy'_eq ▸ hnext_val⟩
 
 /-- **Exact `2`-adic Lifting The Exponent (LTE) for `3^k - 1` (`k ≥ 2` even):**
@@ -232,11 +236,16 @@ theorem padicValNat_three_pow_sub_one_even {k : ℕ} (hk_pos : 0 < k) (hk_even :
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   -- Factor `k = 2^s * q` with `s = padicValNat 2 k ≥ 1` and `q` odd.
   set s := padicValNat 2 k
-  have h2s_dvd : 2 ^ s ∣ k := pow_padicValNat_dvd
+  have h2s_dvd : 2 ^ s ∣ k := by
+    change 2 ^ padicValNat 2 k ∣ k
+    rw [Nat.padicValNat_def]
+    exact pow_multiplicity_dvd 2 k
   obtain ⟨q, hq_eq⟩ := h2s_dvd
   have hs_pos : 1 ≤ s := by
     have h2dvd : 2 ∣ k := even_iff_two_dvd.mp hk_even
-    exact one_le_padicValNat_of_dvd hk_pos.ne' h2dvd
+    change 1 ≤ padicValNat 2 k
+    rw [Nat.padicValNat_def]
+    exact one_le_multiplicity_of_dvd hk_pos.ne' h2dvd
   have hq_pos : 0 < q := by
     by_contra h0; have : q = 0 := by omega
     rw [this, mul_zero] at hq_eq; omega
@@ -245,7 +254,9 @@ theorem padicValNat_three_pow_sub_one_even {k : ℕ} (hk_pos : 0 < k) (hk_even :
     have h2q : 2 ∣ q := even_iff_two_dvd.mp (Nat.not_odd_iff_even.mp hnot)
     obtain ⟨r, rfl⟩ := h2q
     have hpow : 2 ^ (s + 1) ∣ k := ⟨r, by rw [hq_eq, pow_succ]; ring⟩
-    have hle : s + 1 ≤ padicValNat 2 k := (padicValNat_dvd_iff_le hk_pos.ne').mp hpow
+    have hle : s + 1 ≤ padicValNat 2 k := by
+      rw [Nat.padicValNat_def]
+      exact (multiplicity_dvd_iff_le hk_pos.ne').mp hpow
     omega
   -- Prove by induction on `t ≥ 1` that `padicValNat 2 (3^(2^t * q) - 1) = t + 2`.
   suffices hmain : ∀ t : ℕ, 1 ≤ t → padicValNat 2 (3 ^ (2 ^ t * q) - 1) = t + 2 by
@@ -263,20 +274,23 @@ theorem padicValNat_three_pow_sub_one_even {k : ℕ} (hk_pos : 0 < k) (hk_even :
     have hmod8 := three_pow_mod_eight_odd hq_odd
     have h3q_pos : 1 ≤ 3 ^ q := Nat.one_le_pow _ _ (by norm_num)
     have hv1 : padicValNat 2 (3 ^ q - 1) = 1 := by
+      rw [Nat.padicValNat_def]
       have h2 : 2 ^ 1 ∣ 3 ^ q - 1 := by omega
       have h4 : ¬ 2 ^ 2 ∣ 3 ^ q - 1 := by omega
-      have hge := (padicValNat_dvd_iff_le (by omega)).mp h2
-      have hlt : ¬ 2 ≤ padicValNat 2 (3 ^ q - 1) := fun h =>
-        h4 ((padicValNat_dvd_iff_le (by omega)).mpr h)
+      have hge := (multiplicity_dvd_iff_le (by omega)).mp h2
+      have hlt : ¬ 2 ≤ multiplicity 2 (3 ^ q - 1) := fun h =>
+        h4 ((multiplicity_dvd_iff_le (by omega)).mpr h)
       omega
     have hv2 : padicValNat 2 (3 ^ q + 1) = 2 := by
+      rw [Nat.padicValNat_def]
       have h4 : 2 ^ 2 ∣ 3 ^ q + 1 := by omega
       have h8 : ¬ 2 ^ 3 ∣ 3 ^ q + 1 := by omega
-      have hge := (padicValNat_dvd_iff_le (by omega)).mp h4
-      have hlt : ¬ 3 ≤ padicValNat 2 (3 ^ q + 1) := fun h =>
-        h8 ((padicValNat_dvd_iff_le (by omega)).mpr h)
+      have hge := (multiplicity_dvd_iff_le (by omega)).mp h4
+      have hlt : ¬ 3 ≤ multiplicity 2 (3 ^ q + 1) := fun h =>
+        h8 ((multiplicity_dvd_iff_le (by omega)).mpr h)
       omega
-    rw [hfac, padicValNat.mul (by omega) (by omega), hv1, hv2]
+    rw [hfac, Nat.padicValNat_def, Nat.multiplicity_mul (by omega) (by omega),
+        ← Nat.padicValNat_def, ← Nat.padicValNat_def, hv1, hv2]
   | succ s hs ih =>
     have hfac : 3 ^ (2 ^ (s + 1) * q) - 1 = (3 ^ (2 ^ s * q) - 1) * (3 ^ (2 ^ s * q) + 1) := by
       have h1 : 1 ≤ 3 ^ (2 ^ s * q) := Nat.one_le_pow _ _ (by norm_num)
@@ -288,36 +302,41 @@ theorem padicValNat_three_pow_sub_one_even {k : ℕ} (hk_pos : 0 < k) (hk_even :
       even_iff_two_dvd.mpr (dvd_mul_of_dvd_left (dvd_pow_self 2 (by omega)) q)
     have hmod4 := three_pow_mod_four_even heven
     have hv_plus : padicValNat 2 (3 ^ (2 ^ s * q) + 1) = 1 := by
+      rw [Nat.padicValNat_def]
       have h2 : 2 ^ 1 ∣ 3 ^ (2 ^ s * q) + 1 := by omega
       have h4 : ¬ 2 ^ 2 ∣ 3 ^ (2 ^ s * q) + 1 := by omega
-      have hge := (padicValNat_dvd_iff_le (by omega)).mp h2
-      have hlt : ¬ 2 ≤ padicValNat 2 (3 ^ (2 ^ s * q) + 1) := fun h =>
-        h4 ((padicValNat_dvd_iff_le (by omega)).mpr h)
+      have hge := (multiplicity_dvd_iff_le (by omega)).mp h2
+      have hlt : ¬ 2 ≤ multiplicity 2 (3 ^ (2 ^ s * q) + 1) := fun h =>
+        h4 ((multiplicity_dvd_iff_le (by omega)).mpr h)
       omega
     have hpos_sub : 3 ^ (2 ^ s * q) - 1 ≠ 0 := by
       have : 3 ^ 1 ≤ 3 ^ (2 ^ s * q) := Nat.pow_le_pow_right (by norm_num) (by
         have : 1 ≤ 2 ^ s := Nat.one_le_pow _ _ (by norm_num); nlinarith)
       omega
-    rw [hfac, padicValNat.mul hpos_sub (by positivity), ih, hv_plus]
+    rw [hfac, Nat.padicValNat_def, Nat.multiplicity_mul hpos_sub (by positivity),
+        ← Nat.padicValNat_def, ← Nat.padicValNat_def, ih, hv_plus]
 
 /-- Universal LTE upper bound on the `u = 1` circuit drop: `2^(v₂(3^k - 1)) ≤ 4 * k` for all `k ≥ 1`. -/
 theorem two_pow_padicValNat_three_pow_sub_one_le {k : ℕ} (hk : 1 ≤ k) :
     2 ^ padicValNat 2 (3 ^ k - 1) ≤ 4 * k := by
   by_cases he : Even k
   · rw [padicValNat_three_pow_sub_one_even (by omega) he, pow_add]
-    have hdvd : 2 ^ padicValNat 2 k ∣ k := pow_padicValNat_dvd
+    have hdvd : 2 ^ padicValNat 2 k ∣ k := by
+      rw [Nat.padicValNat_def]
+      exact pow_multiplicity_dvd 2 k
     have hle : 2 ^ padicValNat 2 k ≤ k := Nat.le_of_dvd (by omega) hdvd
     omega
   · have ho : Odd k := Nat.not_even_iff_odd.mp he
     have hmod8 := three_pow_mod_eight_odd ho
     have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
     have hv1 : padicValNat 2 (3 ^ k - 1) = 1 := by
+      rw [Nat.padicValNat_def]
       have h3pos : 1 ≤ 3 ^ k := Nat.one_le_pow _ _ (by norm_num)
       have h2 : 2 ^ 1 ∣ 3 ^ k - 1 := by omega
       have h4 : ¬ 2 ^ 2 ∣ 3 ^ k - 1 := by omega
-      have hge := (padicValNat_dvd_iff_le (by omega)).mp h2
-      have hlt : ¬ 2 ≤ padicValNat 2 (3 ^ k - 1) := fun h =>
-        h4 ((padicValNat_dvd_iff_le (by omega)).mpr h)
+      have hge := (multiplicity_dvd_iff_le (by omega)).mp h2
+      have hlt : ¬ 2 ≤ multiplicity 2 (3 ^ k - 1) := fun h =>
+        h4 ((multiplicity_dvd_iff_le (by omega)).mpr h)
       omega
     rw [hv1]; omega
 
@@ -351,7 +370,8 @@ theorem u1_no_m_eq_one {k₀ A : ℕ} (hk₀ : 3 ≤ k₀) :
     have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
     have h3odd : Odd (3 ^ k₀) := Odd.pow (by decide)
     have h2dvd : 2 ∣ 3 ^ k₀ - 1 := by obtain ⟨t, ht⟩ := h3odd; omega
-    exact one_le_padicValNat_of_dvd (by
+    rw [Nat.padicValNat_def]
+    exact one_le_multiplicity_of_dvd (by
       have : 3 ^ 3 ≤ 3 ^ k₀ := Nat.pow_le_pow_right (by norm_num) hk₀; omega) h2dvd
   have h2l_le : 2 ^ padicValNat 2 (3 ^ k₀ - 1) ≤ 4 * k₀ :=
     two_pow_padicValNat_three_pow_sub_one_le (by omega)
@@ -400,8 +420,9 @@ theorem u1_no_m_eq_one {k₀ A : ℕ} (hk₀ : 3 ≤ k₀) :
         have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
         have h2 : 2 ^ 1 ∣ 26 := by decide
         have h4 : ¬ 2 ^ 2 ∣ 26 := by decide
-        have hge := (padicValNat_dvd_iff_le (by decide)).mp h2
-        have hlt : ¬ 2 ≤ padicValNat 2 26 := fun h => h4 ((padicValNat_dvd_iff_le (by decide)).mpr h)
+        rw [Nat.padicValNat_def]
+        have hge := (multiplicity_dvd_iff_le (by decide)).mp h2
+        have hlt : ¬ 2 ≤ multiplicity 2 26 := fun h => h4 ((multiplicity_dvd_iff_le (by decide)).mpr h)
         omega
       rw [hv] at heq
       have h16 : 2 ^ 4 < 2 ^ A := by norm_num at heq ⊢; omega
@@ -420,8 +441,9 @@ theorem u1_no_m_eq_one {k₀ A : ℕ} (hk₀ : 3 ≤ k₀) :
         have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
         have h2 : 2 ^ 1 ∣ 242 := by decide
         have h4 : ¬ 2 ^ 2 ∣ 242 := by decide
-        have hge := (padicValNat_dvd_iff_le (by decide)).mp h2
-        have hlt : ¬ 2 ≤ padicValNat 2 242 := fun h => h4 ((padicValNat_dvd_iff_le (by decide)).mpr h)
+        rw [Nat.padicValNat_def]
+        have hge := (multiplicity_dvd_iff_le (by decide)).mp h2
+        have hlt : ¬ 2 ≤ multiplicity 2 242 := fun h => h4 ((multiplicity_dvd_iff_le (by decide)).mpr h)
         omega
       rw [hv] at heq
       have h128 : 2 ^ 7 < 2 ^ A := by norm_num at heq ⊢; omega
@@ -473,7 +495,8 @@ theorem u1_second_run_m_ge_two {k₀ a₁ : ℕ} (hk₀ : 3 ≤ k₀)
     have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
     have hne : 3 ^ k₀ - 1 ≠ 0 := by
       have : 3 ^ 3 ≤ 3 ^ k₀ := Nat.pow_le_pow_right (by norm_num) hk₀; omega
-    rw [padicValNat.mul (by norm_num) hne, padicValNat.self (by norm_num)]
+    rw [Nat.padicValNat_def, Nat.multiplicity_mul (by norm_num) hne,
+        Nat.multiplicity_self (by norm_num), ← Nat.padicValNat_def]
     omega
   rw [hu1, one_mul, hℓ_eq] at hmain
   have hm_ne1 : m ≠ 1 := by

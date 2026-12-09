@@ -129,7 +129,7 @@ private lemma stopped_family {P A : ℕ} (hP : 0<P) (hA : P ≤ A) (ha : 50*A �
       3*A*j+T ≤ wordClock w ∧ wordClock w ≤ 3*A*j+T+(if T=0 then 0 else 24*P) := by
   classical
   induction T using Nat.strong_induction_on generalizing x with
-  | h T ih =>
+  | ind T ih =>
     by_cases hT : T=0
     · subst T
       refine ⟨{[]},by simp,?_⟩

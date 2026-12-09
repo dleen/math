@@ -379,8 +379,9 @@ theorem open_circuit_refined_partial_arch {n r e : ℕ} (hn : Odd n) (hr : 1 ≤
         (circuitParam (circuitNext^[j] n) * 3 ^ circuitRiseStep (circuitNext^[j] n) - 1) <
       ∏ j ∈ Finset.range r,
         (circuitParam (circuitNext^[j] n) * 3 ^ circuitRiseStep (circuitNext^[j] n)) := by
-    apply Finset.prod_lt_prod_of_nonempty
-    · intro j _
+    have hpos : ∀ j ∈ Finset.range r,
+        0 < circuitParam (circuitNext^[j] n) * 3 ^ circuitRiseStep (circuitNext^[j] n) - 1 := by
+      intro j _
       have hj_odd := odd_circuitNext_iter hn j
       have ha1 := (circuitParam_spec hj_odd).2.1
       have h31 : 3 ≤ 3 ^ circuitRiseStep (circuitNext^[j] n) :=
@@ -388,14 +389,29 @@ theorem open_circuit_refined_partial_arch {n r e : ℕ} (hn : Odd n) (hr : 1 ≤
       have hprod3 : 3 ≤ circuitParam (circuitNext^[j] n) * 3 ^ circuitRiseStep (circuitNext^[j] n) := by
         nlinarith
       omega
-    · intro j _
+    have hlt : ∀ j ∈ Finset.range r,
+        circuitParam (circuitNext^[j] n) * 3 ^ circuitRiseStep (circuitNext^[j] n) - 1 <
+        circuitParam (circuitNext^[j] n) * 3 ^ circuitRiseStep (circuitNext^[j] n) := by
+      intro j _
       have hj_odd := odd_circuitNext_iter hn j
-      have ha1 := (circuitParam_spec hj_odd).2.1
-      have h31 : 1 ≤ 3 ^ circuitRiseStep (circuitNext^[j] n) := Nat.one_le_pow _ _ (by norm_num)
       have hprod1 : 1 ≤ circuitParam (circuitNext^[j] n) * 3 ^ circuitRiseStep (circuitNext^[j] n) :=
-        Nat.mul_pos ha1 h31
+        Nat.mul_pos (circuitParam_spec hj_odd).2.1 (Nat.one_le_pow _ _ (by norm_num))
       omega
-    · exact ⟨0, Finset.mem_range.mpr (by omega)⟩
+    have h0 : 0 ∈ Finset.range r := Finset.mem_range.mpr (by omega)
+    rw [← Finset.mul_prod_erase (Finset.range r) _ h0,
+        ← Finset.mul_prod_erase (Finset.range r) _ h0]
+    have hle_rest :
+        ∏ j ∈ (Finset.range r).erase 0,
+          (circuitParam (circuitNext^[j] n) * 3 ^ circuitRiseStep (circuitNext^[j] n) - 1) ≤
+        ∏ j ∈ (Finset.range r).erase 0,
+          (circuitParam (circuitNext^[j] n) * 3 ^ circuitRiseStep (circuitNext^[j] n)) :=
+      Finset.prod_le_prod' fun j hj => (hlt j (Finset.mem_of_mem_erase hj)).le
+    have hpos_rest :
+        0 < ∏ j ∈ (Finset.range r).erase 0,
+          (circuitParam (circuitNext^[j] n) * 3 ^ circuitRiseStep (circuitNext^[j] n) - 1) :=
+      Finset.prod_pos fun j hj => hpos j (Finset.mem_of_mem_erase hj)
+    exact lt_of_le_of_lt (Nat.mul_le_mul_left _ hle_rest)
+      (Nat.mul_lt_mul_of_pos_right (hlt 0 h0) (lt_of_lt_of_le hpos_rest hle_rest))
   have h_prod_3 :
       ∏ j ∈ Finset.range r,
         (circuitParam (circuitNext^[j] n) * 3 ^ circuitRiseStep (circuitNext^[j] n)) =
@@ -897,12 +913,13 @@ private theorem v2Fuel_eq_padicValNat {fuel x : ℕ} (hx : 0 < x) (hf : x < 2 ^ 
       have hy_pos : 0 < y := by omega
       have hy_lt : y < 2 ^ fuel := by rw [pow_succ'] at hf; omega
       rw [Nat.mul_div_cancel_left y (by norm_num), ih hy_pos hy_lt]
-      rw [padicValNat.mul (by norm_num) hy_pos.ne', padicValNat.self (by norm_num), add_comm]
+      rw [Nat.padicValNat_def, Nat.padicValNat_def,
+          Nat.multiplicity_mul (by norm_num) hy_pos.ne', Nat.multiplicity_self (by norm_num), add_comm]
     · have hmod : (x % 2 == 0) = false := by
         have : x % 2 ≠ 0 := by intro h; exact h2 (Nat.dvd_of_mod_eq_zero h)
         simp [this]
       rw [hmod, if_neg Bool.false_ne_true]
-      exact (padicValNat.eq_zero_of_not_dvd h2).symm
+      rw [Nat.padicValNat_def]; exact (multiplicity_eq_zero_of_not_dvd h2).symm
 
 /-- Check that for a single partial-drop loop over `d ∈ [0, m]`, every contracting
 partial drop `3^K < 2^(Sk + d)` has state `top / 2^d < n`. -/
@@ -1278,9 +1295,27 @@ theorem no_r_circuit_cycle_of_open_descent {n K r : ℕ} (hn : Odd n)
               (2 : ℤ) ^ circuitRiseStep (circuitNext^[j] m₀) - 1 := by linarith
         rw [this]; ring
       linarith
-    have hprod_lt := Finset.prod_lt_prod_of_nonempty
-      (fun j _ => Nat.mul_pos (by positivity) (by obtain ⟨t, ht⟩ := odd_circuitNext_iter hm₀_odd j; omega))
-      hstep_lt ⟨0, Finset.mem_range.mpr hr1⟩
+    have hprod_lt :
+        ∏ j ∈ Finset.range r, (3 ^ circuitRiseStep (circuitNext^[j] m₀) * circuitNext^[j] m₀) <
+        ∏ j ∈ Finset.range r, (2 ^ circuitRiseStep (circuitNext^[j] m₀) *
+          (circuitParam (circuitNext^[j] m₀) * 3 ^ circuitRiseStep (circuitNext^[j] m₀) - 1)) := by
+      have h0 : 0 ∈ Finset.range r := Finset.mem_range.mpr hr1
+      rw [← Finset.mul_prod_erase (Finset.range r) _ h0,
+          ← Finset.mul_prod_erase (Finset.range r) _ h0]
+      have hle_rest :
+          ∏ j ∈ (Finset.range r).erase 0,
+            (3 ^ circuitRiseStep (circuitNext^[j] m₀) * circuitNext^[j] m₀) ≤
+          ∏ j ∈ (Finset.range r).erase 0,
+            (2 ^ circuitRiseStep (circuitNext^[j] m₀) *
+              (circuitParam (circuitNext^[j] m₀) * 3 ^ circuitRiseStep (circuitNext^[j] m₀) - 1)) :=
+        Finset.prod_le_prod' fun j hj => (hstep_lt j (Finset.mem_of_mem_erase hj)).le
+      have hpos_rest :
+          0 < ∏ j ∈ (Finset.range r).erase 0,
+            (3 ^ circuitRiseStep (circuitNext^[j] m₀) * circuitNext^[j] m₀) :=
+        Finset.prod_pos fun j _ =>
+          Nat.mul_pos (by positivity) (by obtain ⟨t, ht⟩ := odd_circuitNext_iter hm₀_odd j; omega)
+      exact lt_of_le_of_lt (Nat.mul_le_mul_left _ hle_rest)
+        (Nat.mul_lt_mul_of_pos_right (hstep_lt 0 h0) (lt_of_lt_of_le hpos_rest hle_rest))
     rw [Finset.prod_mul_distrib, Finset.prod_mul_distrib,
         Finset.prod_pow_eq_pow_sum, Finset.prod_pow_eq_pow_sum, ← hprod_eq] at hprod_lt
     have hrew : 2 ^ circuitRise m₀ r * (2 ^ circuitDrop m₀ r * ∏ j ∈ Finset.range r, circuitNext^[j] m₀) =
@@ -1304,7 +1339,7 @@ theorem no_r_circuit_cycle_of_open_descent {n K r : ℕ} (hn : Odd n)
       rw [Function.iterate_succ_apply', ih]
       unfold syracuseStep syracuseVal
       have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-      rw [show 3 * 1 + 1 = 2 ^ 2 by norm_num, padicValNat.prime_pow]
+      rw [show 3 * 1 + 1 = 2 ^ 2 by norm_num, Nat.padicValNat_def, Nat.multiplicity_prime_pow]
       norm_num
   have hn1 : n = 1 := by
     have hstep_n : syracuseStep^[K - j₀] m₀ = n := by
@@ -1324,7 +1359,7 @@ theorem no_r_circuit_cycle_of_open_descent {n K r : ℕ} (hn : Odd n)
         have : syracuseVal 1 = 2 := by
           unfold syracuseVal
           have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-          rw [show 3 * 1 + 1 = 2 ^ 2 by norm_num, padicValNat.prime_pow]
+          rw [show 3 * 1 + 1 = 2 ^ 2 by norm_num, Nat.padicValNat_def, Nat.multiplicity_prime_pow]
         omega
       rw [this, Finset.card_range]
     omega

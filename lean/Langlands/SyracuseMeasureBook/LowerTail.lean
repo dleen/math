@@ -625,10 +625,37 @@ private lemma rho_gt_one {η : ℝ} (hη : 0 < η) : 1 < amgmRho η := by
   have hp : 0 < 68*Real.log (21/20) + 17*Real.log (21/40) +
       68*Real.log (21/5) + 17*Real.log (21/10) +
       5*Real.log (21/17) + 80*Real.log (21/34) := by
-    have h := Real.log_pos (show (1:ℝ) <
-      (21/20)^68*(21/40)^17*(21/5)^68*(21/10)^17*(21/17)^5*(21/34)^80 by norm_num)
-    repeat rw [Real.log_mul (by positivity) (by positivity)] at h
-    simpa only [Real.log_pow, Nat.cast_ofNat] using h
+    have hnat : (20 : ℕ) ^ 68 * 40 ^ 17 * 5 ^ 68 * 10 ^ 17 * 17 ^ 5 * 34 ^ 80 < 21 ^ 255 := by
+      decide
+    have hnum : ((((20 : ℕ) ^ 68 * 40 ^ 17 * 5 ^ 68 * 10 ^ 17 * 17 ^ 5 * 34 ^ 80 : ℕ) : ℝ)) <
+        (((21 : ℕ) ^ 255 : ℕ) : ℝ) := Nat.cast_lt.mpr hnat
+    have hp1 : (0 : ℝ) < ((((20 : ℕ) ^ 68 * 40 ^ 17 * 5 ^ 68 * 10 ^ 17 * 17 ^ 5 * 34 ^ 80 : ℕ) : ℝ)) := by
+      positivity
+    have hp2 : (0 : ℝ) < (((21 : ℕ) ^ 255 : ℕ) : ℝ) := by positivity
+    have hlog := Real.strictMonoOn_log hp1 hp2 hnum
+    have hlhs : Real.log ((((20 : ℕ) ^ 68 * 40 ^ 17 * 5 ^ 68 * 10 ^ 17 * 17 ^ 5 * 34 ^ 80 : ℕ) : ℝ)) =
+        68 * Real.log 20 + 17 * Real.log 40 + 68 * Real.log 5 + 17 * Real.log 10 +
+          5 * Real.log 17 + 80 * Real.log 34 := by
+      have h1 : (0 : ℝ) < ((20 : ℕ) ^ 68 : ℕ) := by positivity
+      have h2 : (0 : ℝ) < ((40 : ℕ) ^ 17 : ℕ) := by positivity
+      have h3 : (0 : ℝ) < ((5 : ℕ) ^ 68 : ℕ) := by positivity
+      have h4 : (0 : ℝ) < ((10 : ℕ) ^ 17 : ℕ) := by positivity
+      have h5 : (0 : ℝ) < ((17 : ℕ) ^ 5 : ℕ) := by positivity
+      have h6 : (0 : ℝ) < ((34 : ℕ) ^ 80 : ℕ) := by positivity
+      rw [Nat.cast_mul, Nat.cast_mul, Nat.cast_mul, Nat.cast_mul, Nat.cast_mul,
+        Real.log_mul (by positivity) h6.ne', Real.log_mul (by positivity) h5.ne',
+        Real.log_mul (by positivity) h4.ne', Real.log_mul (by positivity) h3.ne',
+        Real.log_mul h1.ne' h2.ne',
+        Nat.cast_pow, Nat.cast_pow, Nat.cast_pow, Nat.cast_pow, Nat.cast_pow, Nat.cast_pow,
+        Real.log_pow, Real.log_pow, Real.log_pow, Real.log_pow, Real.log_pow, Real.log_pow]
+      norm_num
+    have hrhs : Real.log (((21 : ℕ) ^ 255 : ℕ) : ℝ) = 255 * Real.log 21 := by
+      rw [Nat.cast_pow, Real.log_pow]; norm_num
+    rw [hlhs, hrhs] at hlog
+    rw [Real.log_div (by norm_num) (by norm_num), Real.log_div (by norm_num) (by norm_num),
+      Real.log_div (by norm_num) (by norm_num), Real.log_div (by norm_num) (by norm_num),
+      Real.log_div (by norm_num) (by norm_num), Real.log_div (by norm_num) (by norm_num)]
+    linarith
   have hm (x : ℝ) (hx : 0 ≤ x) : (2:ℝ)^η*x^η = (2*x)^η :=
     (Real.mul_rpow (by norm_num : (0:ℝ)≤2) hx).symm
   have he : 255*amgmRho η =
