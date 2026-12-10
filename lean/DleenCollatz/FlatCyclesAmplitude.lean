@@ -8,6 +8,7 @@ import DleenCollatz.FlatCycles.HeightSize
 import DleenCollatz.FlatCycles.RealizedPhase
 import DleenCollatz.FlatCycles.AmplitudeAssembly
 import DleenCollatz.FlatCycles.UniformPeriodPacking
+import DleenCollatz.FlatCycles.SalikhovEffective
 
 /-!
 # Paper 20: exact entropy, oscillation, amplitude covers, and period packing
@@ -21,6 +22,15 @@ and actual-cycle parity dictionary are proved in the imported modules.
 `FloorProfile.arbitrary_height_size` complete Lemma `lem:wobble`.
 `RotationCount.reduced_rational_grid` completes Lemma `lem:grid`.
 `OddCycle.realized_phase_prefix_bound` exports the realized-key-only budget.
+
+Unconditional all-period results:
+* `effectiveSalikhovInput_unconditional`: the exact Appendix A estimate
+  `1/(2·171108³·R^(32/7)) ≤ |K log 2 - R log 3|` for every `0<R≤K≤2R`, proved in
+  `SalikhovEffective.lean` from one universal telescoping identity, an explicit
+  antiderivative, the mean value theorem, `lcm(1..N) ≤ 3^N`, and the window
+  determinant recurrence with `W₁ = 6153`.
+* `OddCycle.amplitude_unconditional`: Theorem `thm:amp` at every period.
+* `OddCycle.spacing_seven_unconditional`: Theorem `thm:spacing` at every period.
 
 Verified cycle exclusions and conditional assemblies:
 * `OddCycle.amplitude_below_tail`: amplitude exceeds `243/100` for every
@@ -47,3 +57,21 @@ Verified cycle exclusions and conditional assemblies:
 including the bounded-amplitude sharpening, conditional on the independent
 pooled-summability supplier. That supplier remains open. See `FlatCycles/REPORT.md`.
 -/
+
+namespace Collatz.FlatCycles.OddCycle
+
+variable {R : ℕ} [NeZero R]
+
+/-- Paper 20, Theorem `thm:amp`, unconditionally at every period. -/
+theorem amplitude_unconditional (C : OddCycle R) (hR : R ≠ 1) :
+    (243/100 : ℝ) < C.amplitude :=
+  C.amplitude_of_effectiveSalikhov effectiveSalikhovInput_unconditional hR
+
+/-- Paper 20, Theorem `thm:spacing`, unconditionally at every period. -/
+theorem spacing_seven_unconditional (C : OddCycle R)
+    {i : ZMod R} {d : ZMod R → ℕ} (h0 : d 0 = 0) (hd : ∀ j, d j ≤ 1)
+    (hp : ∀ j < R, C.clock i j+d j = j*C.period/R)
+    (hsep : Spacing.CyclicSeparated 7 d) : R = 1 :=
+  C.spacing_seven_of_effectiveSalikhov effectiveSalikhovInput_unconditional h0 hd hp hsep
+
+end Collatz.FlatCycles.OddCycle

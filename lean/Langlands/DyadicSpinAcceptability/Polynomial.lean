@@ -574,24 +574,124 @@ theorem discrete_stable_typeIIIb (H : Classification Γ G) (r : Γ →* G)
   | IIIa => exact (H.detOne_obstructs_stability r (H.typeIIIa_detOne r ht) hs).elim
   | IIIb => exact ht
 
+/-! ### Local fields by residue characteristic -/
+
+/-- The local fields of the paper, recorded by their residue data: `ℝ`, `ℂ`, or a
+nonarchimedean field with residue field `𝔽_q`, `q = p^f` (`p` prime, `f ≥ 1`; either
+characteristic is allowed). -/
+inductive LocalFieldKind
+  | real
+  | complex
+  | nonarchimedean (p f : ℕ) (hp : p.Prime) (hf : 0 < f)
+
+namespace LocalFieldKind
+
+/-- Residue characteristic, with `0` for the archimedean fields. -/
+def residueChar : LocalFieldKind → ℕ
+  | real => 0
+  | complex => 0
+  | nonarchimedean p _ _ _ => p
+
+/-- Residue cardinality `q = p^f`, with `0` for the archimedean fields. -/
+def residueCard : LocalFieldKind → ℕ
+  | real => 0
+  | complex => 0
+  | nonarchimedean p f _ _ => p ^ f
+
+def IsArchimedean (k : LocalFieldKind) : Prop := k.residueChar = 0
+def IsDyadic (k : LocalFieldKind) : Prop := k.residueChar = 2
+def HasOddResidue (k : LocalFieldKind) : Prop := Odd k.residueChar
+
+theorem isArchimedean_iff (k : LocalFieldKind) :
+    k.IsArchimedean ↔ k = real ∨ k = complex := by
+  cases k with
+  | real => simp [IsArchimedean, residueChar]
+  | complex => simp [IsArchimedean, residueChar]
+  | nonarchimedean p f hp hf =>
+    simp only [IsArchimedean, residueChar, reduceCtorEq, or_self, iff_false]
+    exact hp.ne_zero
+
+/-- **The residue trichotomy** `p = 0 ∨ p = 2 ∨ Odd p`. -/
+theorem residueChar_trichotomy (k : LocalFieldKind) :
+    k.residueChar = 0 ∨ k.residueChar = 2 ∨ Odd k.residueChar := by
+  cases k with
+  | real => exact Or.inl rfl
+  | complex => exact Or.inl rfl
+  | nonarchimedean p f hp hf =>
+    rcases hp.eq_two_or_odd' with h | h
+    · exact Or.inr (Or.inl h)
+    · exact Or.inr (Or.inr h)
+
+/-- Every local field is archimedean, of odd residue characteristic, or dyadic. -/
+theorem cases (k : LocalFieldKind) : k.IsArchimedean ∨ k.HasOddResidue ∨ k.IsDyadic := by
+  rcases k.residueChar_trichotomy with h | h | h
+  · exact Or.inl h
+  · exact Or.inr (Or.inr h)
+  · exact Or.inr (Or.inl h)
+
+/-- The three cases are mutually exclusive. -/
+theorem exclusive (k : LocalFieldKind) :
+    ¬ (k.IsArchimedean ∧ k.IsDyadic) ∧ ¬ (k.IsArchimedean ∧ k.HasOddResidue) ∧
+      ¬ (k.IsDyadic ∧ k.HasOddResidue) := by
+  unfold IsArchimedean IsDyadic HasOddResidue
+  refine ⟨fun ⟨h1, h2⟩ => by omega, fun ⟨h1, h2⟩ => ?_, fun ⟨h1, h2⟩ => ?_⟩
+  · rw [h1] at h2; exact (Nat.not_odd_zero h2)
+  · rw [h1] at h2; exact (Nat.not_odd_iff_even.2 even_two) h2
+
+/-- A nonarchimedean, non-dyadic field has odd residue characteristic. -/
+theorem hasOddResidue_of (k : LocalFieldKind) (ha : ¬ k.IsArchimedean) (hd : ¬ k.IsDyadic) :
+    k.HasOddResidue := by
+  rcases k.cases with h | h | h
+  · exact absurd h ha
+  · exact h
+  · exact absurd h hd
+
+/-- Odd residue characteristic gives odd residue cardinality `q`. -/
+theorem odd_residueCard (k : LocalFieldKind) (h : k.HasOddResidue) : Odd k.residueCard := by
+  cases k with
+  | real => exact absurd h Nat.not_odd_zero
+  | complex => exact absurd h Nat.not_odd_zero
+  | nonarchimedean p f hp hf => exact Odd.pow h
+
+end LocalFieldKind
+
 /-- A continuous Weil parameter is supplied with its continuity proof externally.
 The exclusion inputs isolate archimedean sign rank, the odd type-II rank obstruction,
-and the two steps in the odd type-IIIb rotation argument. -/
+and the two steps in the odd type-IIIb rotation argument.
+
+The base field is the concrete `field : LocalFieldKind`, so the archimedean / odd /
+dyadic trichotomy (`fieldCases`) is a theorem rather than an input.  `signs` is the
+group of continuous quadratic characters of `Γ = W_F` (the topology of `W_F` is not
+modeled); its rank bounds over `ℝ, ℂ` and at odd residue characteristic are local class
+field theory inputs. -/
 structure WeilExclusion (H : Classification Γ G) where
-  archimedean : Prop
-  oddResidue : Prop
-  dyadic : Prop
-  fieldCases : archimedean ∨ oddResidue ∨ dyadic
-  signs : Set (Γ →* Multiplicative (ZMod 2))
-  archSignRank : archimedean → ¬ Nonempty (Fin 4 ↪ signs)
+  field : LocalFieldKind
+  signs : Subgroup (Γ →* Multiplicative (ZMod 2))
+  archSignRank : field.IsArchimedean → ¬ Nonempty (Fin 4 ↪ signs)
   unacceptableSignRank : ∀ r : Γ →* G, Unacceptable r → Nonempty (Fin 4 ↪ signs)
-  oddSignRank : oddResidue → ¬ Nonempty (Fin 8 ↪ signs)
+  oddSignRank : field.HasOddResidue → ¬ Nonempty (Fin 8 ↪ signs)
   typeIIIndependentSigns : ∀ r, H.type r .II → Discrete r →
     Unacceptable r → Nonempty (Fin 8 ↪ signs)
   rotationGroup : (Γ →* G) → Prop
-  oddStableHasRotation : oddResidue → ∀ r, H.type r .IIIb → Discrete r →
+  oddStableHasRotation : field.HasOddResidue → ∀ r, H.type r .IIIb → Discrete r →
     Stable r → Unacceptable r → rotationGroup r
-  oddWildTame : oddResidue → ∀ r, ¬ rotationGroup r
+  oddWildTame : field.HasOddResidue → ∀ r, ¬ rotationGroup r
+
+namespace WeilExclusion
+
+variable {H : Classification Γ G} (W : WeilExclusion H)
+
+/-- The base field is `ℝ` or `ℂ`. -/
+def archimedean : Prop := W.field.IsArchimedean
+/-- The base field has odd residue characteristic. -/
+def oddResidue : Prop := W.field.HasOddResidue
+/-- The base field is dyadic (residue characteristic two). -/
+def dyadic : Prop := W.field.IsDyadic
+
+/-- The field trichotomy, now proved from `LocalFieldKind`. -/
+theorem fieldCases : W.archimedean ∨ W.oddResidue ∨ W.dyadic := W.field.cases
+
+end WeilExclusion
 
 theorem stable_weil_only_dyadic (H : Classification Γ G) (W : WeilExclusion H)
     (r : Γ →* G) (hu : Unacceptable r) (hd : Discrete r) (hs : Stable r) : W.dyadic := by

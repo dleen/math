@@ -117,3 +117,13 @@ structures/parameters, never as custom axioms.
 #print axioms AllRankSpinAcceptability.Exceptional.ordered_pair_conjugacy
 #print axioms AllRankSpinAcceptability.Exceptional.no_ordered_triple_conjugacy
 #print axioms AllRankSpinAcceptability.Vogan.proper_exchange_root_vectors
+
+-- Bridge C: Paper 29 WeightRep -> Paper 31 Constituent & linear crossing isomorphism
+#print axioms Langlands.WhittakerTwistedBZSV.WeightRepBridge.crossing_linear
+#print axioms Langlands.WhittakerTwistedBZSV.WeightRepBridge.crossing_block
+#print axioms Langlands.WhittakerTwistedBZSV.WeightRepBridge.theoremA_ofWeightRep
+
+-- Bridge F: Paper 27 <-> Paper 34 unified conjugacy & fiber quotient
+#print axioms AllRankSpinAcceptability.Spin27Bridge.globallyConjugate_iff
+#print axioms AllRankSpinAcceptability.Spin27Bridge.unacceptable_iff_fiber
+#print axioms AllRankSpinAcceptability.Spin27Bridge.unacceptable_iff_nontrivial_quotient

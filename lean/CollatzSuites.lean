@@ -78,6 +78,8 @@ import DleenCollatz.GaoCountRigidity
 import DleenCollatz.MeanMaximum
 import DleenCollatz.BrownianMotion
 import DleenCollatz.MazurPositiveDensityBridge
+import DleenCollatz.SyracuseMeasureBridge
+import DleenCollatz.MazurPaper09Bridge
 import DleenCollatz.TaoBridge
 
 /-!

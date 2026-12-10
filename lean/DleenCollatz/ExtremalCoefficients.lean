@@ -521,7 +521,7 @@ section DriftCertificate
 If `V : U → ℝ` and `θ : ℝ` satisfy `r(s) - θ + P_V(s) - V(s) ≥ 0` for every state `s : U`,
 and `vMin ≤ V s ≤ vMax` for all `s`, then along ANY path `s : ℕ → U`,
 `∑_{t < k} r(s t) - θ * k ≥ -(vMax - vMin) + ∑_{t < k} (V(s (t + 1)) - P_V(s t))`.
-In particular, if `vMax = vMin` (`Δ = 0`), then `∑_{t < k} r(s t) ≥ θ * k` deterministically! -/
+In particular, when `PV` is the conditional expectation of `V` and the martingale innovation sum has expectation zero (or vanishes, e.g. when `PV = V` and `vMax = vMin`), taking expectations yields `𝔼[∑_{t < k} r(s t)] ≥ θ * k - (vMax - vMin)`. -/
 theorem drift_certificate_telescope
     {U : Type*} (r V PV : U → ℝ) (θ vMin vMax : ℝ)
     (hdrift : ∀ s, 0 ≤ r s - θ + PV s - V s)

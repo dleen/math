@@ -8,7 +8,7 @@ The full balanced-prefix proposition in base 4/3 is complete. The 5/2 transfer b
 
 The collision identification gap is now closed. The genuine sample space is two independently labelled groups of eight words, with cardinality |F|^16. Its congruence-collision count for the full sparse family equals M^b 1 at state 2. The continuous integral on [0,1] equals the exact-collision probability; the literal base-five grid average equals the congruence-collision probability. The K-zero padding injection proves the filling lower bound for every attainable boundary law, and therefore proves its moment estimates with the constants 536/124 and factor 2^288. These probabilities sample words uniformly from a finite admissible family; they do not assert a distribution theorem for bounded integer starts.
 
-**The previous follow-up established the signed repeat, periodic Morse, finite graph, and quadratic support-gap components.** The two-gap quadratic discriminant lemma is now complete. The signed height/exclusion step from 71/100 repetition witnesses, Morse product/paired-value identities, Morse sign periodicity criterion, eventually-plus rational-start branch, and finite Mahler graph/primitive identity are proved. The general two-return transfer/towers, closed-arc endpoints, sharp E>=1 conclusion, full Sturmian/AP gap theorems, full Morse dichotomy/certificate, odd-count theorem, and final beyond-horizon counting theorem remain unfinished. For the explicit counting theorem, the remaining steps include separated sampling, the dyadic-end estimate, phase approximations, block-factorization and placement, and the final Fourier/arc assembly. No new unproved global mathematical input was introduced; the moving-start theorem retains its explicit `SparseCongruenceInput`.
+**The previous follow-up established the signed repeat, periodic Morse, finite graph, and quadratic support-gap components.** The two-gap quadratic discriminant lemma is now complete. The signed height/exclusion step from 71/100 repetition witnesses, Morse product/paired-value identities, Morse sign periodicity criterion, eventually-plus rational-start branch, and finite Mahler graph/primitive identity are proved. The general two-return transfer/towers, closed-arc endpoints, sharp E>=1 conclusion, full Sturmian/AP gap theorems, full Morse dichotomy/certificate, odd-count theorem, and final beyond-horizon counting theorem remain unfinished. For the explicit counting theorem, the remaining steps include separated sampling, the dyadic-end estimate, phase approximations, block-factorization and placement, and the final Fourier/arc assembly. No new unproved global mathematical input was introduced. The moving-start theorem is now unconditional: `SparseCongruenceInput` is proved from the Subspace Theorem (`SparseCongruenceUnconditional.lean`).
 
 All source files for this paper were read: `preprints/18-exact-interval-endpoints-near-repetitions/paper.tex` (2775 lines; the only `.tex` file in the directory). No preprint was edited.
 
@@ -16,9 +16,9 @@ All source files for this paper were read: `preprints/18-exact-interval-endpoint
 
 | Label | Title | Source line | Coverage |
 |---|---|---:|---|
-| `lem:sparse` | Finite sparse congruence | 62 | Explicit hypothesis structure `SparseCongruenceInput`; deliberately not proved. |
-| `thm:moving` | Moving-start $D$-mismatch theorem | 103 | COMPLETE CONDITIONAL ASSEMBLY: `moving_start_of_sparse`, with exactly the logarithmic threshold. The only additional input is `SparseCongruenceInput`. |
-| `cor:changes` | Carry changes | 118 | PARTIAL: `eventually_many_local_changes` proves the local-window consequence; the ratio-to-logarithm limit is not proved. |
+| `lem:sparse` | Finite sparse congruence | 62 | COMPLETE (manuscript hypotheses `(p,q)=1`, `p>q≥2`): `sparseCongruenceInput_unconditional` in `SparseCongruenceUnconditional.lean`, from the integer-vector `S`-adic Subspace Theorem `SubspaceBilu.integer_subspace_theorem` (derived from the proved `rawSchmidtSubspaceTheorem ℚ`). |
+| `thm:moving` | Moving-start $D$-mismatch theorem | 103 | COMPLETE, UNCONDITIONAL: `moving_start_unconditional`, with exactly the logarithmic threshold. The conditional assembly `moving_start_of_sparse` is discharged by `sparseCongruenceInput_unconditional`. |
+| `cor:changes` | Carry changes | 118 | PARTIAL: `eventually_many_local_changes_unconditional` proves the local-window consequence unconditionally; the ratio-to-logarithm limit is not proved. |
 | `cor:gy` | All translates of the Gao--Yip count | 127 | NOT FORMALIZED. |
 | `lem:rotation` | A shift of a rotation word | 146 | The lower and upper discrepancy bounds are proved for successive approximant data given by positive denominators, unimodularity and opposite-signed errors. The link from the continued-fraction API to those data is open. |
 | `thm:endpoints` | Exact closed-arc endpoints | 153 | PARTIAL: bounded-carry shadow, aperiodicity, finite balanced mechanical representations and small-numerator balanced-carry exclusion are proved. Neither complete closed-arc endpoint assertion is proved. |
@@ -76,6 +76,24 @@ All declarations below are in namespace `DleenMath.IntervalEndpoints`. “Step�
 | `moving_start_of_sparse_exp` | thm:moving, conditional assembly with an exponential slope hypothesis. |
 | `moving_start_of_sparse` | thm:moving, conditional assembly at the exact logarithmic threshold. |
 | `eventually_many_local_changes` | cor:changes, local-window consequence only. |
+
+### `SparseCongruenceUnconditional.lean`
+
+| Theorem | Manuscript mapping |
+|---|---|
+| `ultra_exists_mem` | lem:sparse, passage to a subsequence (ultrafilter pigeonhole). |
+| `sUnit_prod` | lem:sparse, product formula for the `S`-unit coordinates. |
+| `padic_first_le` | lem:sparse, local bound for the first form at the primes of `Pq`. |
+| `linearIndependent_cons_tail` | lem:sparse, independence of the local systems. |
+| `prod_split`, `eventually_le_m`, `eventually_lt_pow_m`, `small_lt_rpow` | lem:sparse, bookkeeping of the product inequality `≤ |u| q^{-m} ≤ ‖X‖^{-δ}`. |
+| `sparse_core` | lem:sparse, Subspace step and induction on the number of `S`-unit terms. A fixed relation either bounds `u` or eliminates one term; this replaces the gap-clustering of the manuscript. |
+| `sparseCongruenceInput_unconditional` | lem:sparse, complete. |
+| `moving_start_unconditional` | thm:moving, complete. |
+| `eventually_many_local_changes_unconditional` | cor:changes, local-window consequence, unconditional. |
+
+`SubspaceBiluAdapter.lean` (namespace `DleenMath.SubspaceBilu`) supplies
+`integer_subspace_theorem` (integer-vector `S`-adic Subspace Theorem over `ℚ` with raw local
+values and sup norm, nonprimitive vectors allowed) and `exists_int_relation`.
 
 ### `Canonical.lean`
 
@@ -180,6 +198,8 @@ All declarations below are in namespace `DleenMath.IntervalEndpoints`. “Step�
 - `lean/DleenMath/IntervalEndpointsNearRepetitions.lean`
 - `lean/DleenMath/IntervalEndpoints/Core.lean`
 - `lean/DleenMath/IntervalEndpoints/Moving.lean`
+- `lean/DleenMath/IntervalEndpoints/SparseCongruenceUnconditional.lean`
+- `lean/DleenMath/SubspaceBiluAdapter.lean`
 - `lean/DleenMath/IntervalEndpoints/Canonical.lean`
 - `lean/DleenMath/IntervalEndpoints/Prescribed.lean`
 - `lean/DleenMath/IntervalEndpoints/SparseWords.lean`

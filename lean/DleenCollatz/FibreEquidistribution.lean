@@ -6,6 +6,7 @@ import DleenCollatz.FibreEquidistribution.Ternary
 import DleenCollatz.FibreEquidistribution.Progressions
 import DleenCollatz.FibreEquidistribution.DyadicPrefix
 import DleenCollatz.FibreEquidistribution.Witnesses
+import DleenCollatz.FibreEquidistribution.ShortcutPairBridge
 import DleenCollatz.FibreEquidistribution.Excursions
 import DleenCollatz.FibreEquidistribution.ThinTransfers
 
@@ -44,16 +45,19 @@ to prove either headline fibre equidistribution theorem in full.
   inequalities given a cylinder and depth, the root-node suffix transfer,
   finite cylinder-count summation, and the symbolic fair-walk Ville bound.
   Its `maximum` is proved to dominate every iterate on starts visiting 1.
-* `Progressions` proves the exact dyadic residue counting error and the
-  progression failure bound from the explicit `BalancedAbsorptionInput`
-  supplied by P05/P07. It also proves the strict equivalence of the polynomial
-  threshold with `B0 * sqrt(log 3 / E) < h`.
+* `Progressions` proves the exact dyadic residue counting error, the
+  progression failure bound from `BalancedAbsorptionInput`, and the strict
+  equivalence of the polynomial threshold with `B0 * sqrt(log 3 / E) < h`.
+* `ShortcutPairBridge` constructs `balancedAbsorptionInput_proved` from P07's
+  exact residue count and uniform binary survival bound. It exports the
+  progression failure and event bounds and both finite basin witness criteria
+  with the absorption input discharged.
 * `DyadicPrefix` proves `T^d(r) < 3^J` for `r < 2^d` using the negative
   integer lift of the **positive** map, the exact even-to-odd progression
   reduction, and the reduced-modulus bound `A' <= A^(log_2 3)`.
 * `Witnesses` proves event transfer for every preserved-coordinate event and
-  a finite basin-representative criterion from a filled-interval density
-  margin. These are actual Collatz witnesses, not abstract witness predicates.
+  produces actual Collatz basin representatives from filled-interval density
+  margins, including after dyadic prefix reduction.
 * `ThinTransfers` proves the variance/L1 moment argument with varying finite
   sample spaces from `CorrelationMomentInput`, finite second-moment event
   domination, and optimization of the prime comparison to the cube-root
@@ -72,10 +76,9 @@ The cylinder-count asymptotics needed for every-octave existence and scheduled
 counts, the tilted CLT lower crossing count, and the affine-error and lattice
 counting steps in the actual early-window upper count remain unformalized.
 
-For the global polynomial witness bound the uniform density input and the
-asymptotic floor/ceiling schedules must still be combined with the proved
-finite witness criterion. The finite threshold equivalence alone is not the
-global `O_E(A^(1+E))` result.
+The global `O_E(A^(1+E))` witness bound still requires combining uniform basin
+density and the asymptotic floor/ceiling schedules with the finite witness
+criteria.
 
 The Evans, Brun--Titchmarsh, PNT and RH short-interval results have not been
 instantiated for prime/semiprime samples. `CorrelationMomentInput` records their
@@ -114,6 +117,10 @@ from this inventory.
 ### Progressions
 
 `residue_count_blocks`, `progression_residue_count`, `progression_residue_probability`, `progression_failure_bound`, `polynomial_threshold_iff`.
+
+### ShortcutPairBridge
+
+`progression_failure_bound_unconditional`, `progression_event_difference_unconditional`, `exists_basin_of_filled_density_unconditional`, `basin_witness_of_prefix_density_unconditional`.
 
 ### Ternary
 

@@ -307,3 +307,34 @@ import CollatzSuites
 #print axioms Collatz.PrescribedContinuations.firstParity_arc_certificate
 #print axioms Collatz.PrescribedContinuations.firstParity_five_sixteenths_exact
 #print axioms Collatz.PrescribedContinuations.firstParity_five_sixteenths_upper
+
+-- Paper 20 upgrade: UNCONDITIONAL Effective Salikhov (mu = 32/7) -> all-period thm:amp & thm:spacing
+#print axioms Collatz.FlatCycles.effectiveSalikhovInput_unconditional
+#print axioms Collatz.FlatCycles.OddCycle.amplitude_unconditional
+#print axioms Collatz.FlatCycles.OddCycle.spacing_seven_unconditional
+
+-- Bridge A: Mazur positive density -> Paper 09 unconditional dense range & critical trichotomy
+#print axioms Langlands.DirichletCartierRange.mazurPositiveDensityHyp_proved
+#print axioms Langlands.DirichletCartierRange.range_sub_cartierOp_dense_unconditional
+#print axioms Langlands.DirichletCartierRange.dirichlet_cartier_critical_trichotomy_unconditional
+#print axioms Langlands.CartierBasinDistance.collatz_of_cartier_trial_vectors_unconditional
+
+-- Bridge B: P07 ShortcutPair -> Paper 24 unconditional BalancedAbsorptionInput
+#print axioms Collatz.FibreEquidistribution.progression_failure_bound_unconditional
+#print axioms Collatz.FibreEquidistribution.progression_event_difference_unconditional
+#print axioms Collatz.FibreEquidistribution.exists_basin_of_filled_density_unconditional
+#print axioms Collatz.FibreEquidistribution.basin_witness_of_prefix_density_unconditional
+
+-- Bridge E: Three-way Syracuse measure unification (Paper 11 = P12 = Tao syracZ)
+#print axioms Collatz.SyracuseMeasureBridge.bookLaw_joint_marginal
+#print axioms Collatz.SyracuseMeasureBridge.padicLaw_joint_marginal
+#print axioms Collatz.SyracuseMeasureBridge.bookLaw_charFn_decay
+#print axioms Collatz.SyracuseMeasureBridge.padicLaw_charFn_decay
+#print axioms Collatz.SyracuseMeasureBridge.bookLaw_fine_scale_mixing
+#print axioms Collatz.SyracuseMeasureBridge.padicLaw_fine_scale_mixing
+#print axioms Collatz.SyracuseMeasureBridge.unitReferenceMark_l1_decay
+
+-- Paper 25 upgrade: Certified [17/40, 23/40] on 2,194 of 4,374 classes
+#print axioms Collatz.PrescribedContinuations.firstParitySeventeenFortiethsClasses_card
+#print axioms Collatz.PrescribedContinuations.firstParity_seventeen_fortieths_exact
+#print axioms Collatz.PrescribedContinuations.firstParity_seventeen_fortieths_upper

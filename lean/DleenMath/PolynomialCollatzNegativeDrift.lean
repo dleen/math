@@ -32,6 +32,7 @@ import DleenMath.NegativeHaarDrift.RawWord
 import DleenMath.NegativeHaarDrift.Returns
 import DleenMath.NegativeHaarDrift.SharpOdd
 import DleenMath.NegativeHaarDrift.StateTags
+import DleenMath.NegativeHaarDrift.SymbolicLadder
 import DleenMath.NegativeHaarDrift.TaggedHistory
 import DleenMath.NegativeHaarDrift.Ternary
 import DleenMath.NegativeHaarDrift.TernaryBounds
@@ -47,8 +48,16 @@ This entry point imports the checked polynomial orbits, sparse raw-word
 complexity, raw algebraicity/nonrationality, tagged and bivariate history
 transcendence, odd-prime linear bound, completion coding, local expansion,
 Haar preservation and uniform cylinder law. It also includes the ternary
-dichotomy and bound and the kernel-checked initial cubic binary return.
+dichotomy and bound and the cubic binary ladder for all powers of two
+starting at 16, with the all-time divergence corollary.
 
-`NegativeHaarDrift/COVERAGE.md` records exact manuscript coverage and the
-remaining claims. This entry point does not assert full manuscript coverage.
+`NegativeHaarDrift/COVERAGE.md` records the checked numbered statements and
+the remaining unnumbered supporting statements.
 -/
+
+namespace DleenMath.NegativeHaarDrift
+
+export SymbolicLadder (ladder ladder_floor_forever ladder_divergence start_sixteen_diverges
+  ladder_positive_degree ladder_orbit_injective)
+
+end DleenMath.NegativeHaarDrift

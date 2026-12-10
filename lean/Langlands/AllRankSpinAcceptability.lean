@@ -6,5 +6,6 @@ import Langlands.AllRankSpinAcceptability.Jordan
 import Langlands.AllRankSpinAcceptability.Certificates
 import Langlands.AllRankSpinAcceptability.CliffordCertificates
 import Langlands.AllRankSpinAcceptability.Existence
+import Langlands.AllRankSpinAcceptability.Spin27Bridge
 
 /-! Formal calculations for Preprint 34, All-Rank Acceptability. -/

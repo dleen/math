@@ -1,4 +1,4 @@
-import Langlands.AllRankSpinAcceptability.Fiber
+import Langlands.AllRankSpinAcceptability.Spin27Bridge
 import Mathlib.Algebra.BigOperators.Intervals
 
 /-!
@@ -6,8 +6,13 @@ import Mathlib.Algebra.BigOperators.Intervals
 
 The rank assembly is separated from local class field theory, orthogonal
 representation realization, and comparison to actual Spin conjugacy.
-In the table interface P n denotes existence of the stable discrete
-unacceptable parameter in rank n over the field under consideration.
+
+The table is about the concrete predicate `HasWitness Γ G n`.  It holds when there is a
+`WitnessModel`, an actual morphism `Γ →* G n` with finite centralizer equal to the center
+and a locally conjugate partner outside its global class (Paper 27's
+`Discrete`, `Stable`, `Unacceptable`).  The intended target is `CompactSpin n`.  The base
+field is a `LocalFieldKind`, so the archimedean / odd / dyadic cases and the oddness of
+`q` at odd residue characteristic are proved, not assumed.
 -/
 
 namespace AllRankSpinAcceptability.Existence
@@ -130,43 +135,86 @@ theorem tame_volume_exclusion (D q : ℕ) (hq : q % D = 1) :
     (negated_volume_obstruction M.inertia M.frobenius M.rotation M.volumeLift M.negative
       D (q / D) M.orderBound (h.symm ▸ M.relation) M.normalForm M.volumeNegated)
 
-/-- External realization and exclusion inputs. The power-of-two converse
-uses the actual tame inertia order in Spin. The abstract group calculation
-above verifies the contradiction once that bound and the volume are obtained. -/
-structure LocalFieldInputs (P : ℕ → Prop) (archimedean dyadic : Prop) (q : ℕ) : Prop where
-  lowRank : ∀ n, 3 ≤ n → n ≤ 6 → ¬P n
-  archBound : archimedean → ∀ n, P n → n ≤ 6
-  oddSeven : ¬archimedean → ¬dyadic → ¬P 7
-  dyadicOddBlock : dyadic → ∀ d, 3 ≤ d → Odd d → P (2*d+1)
-  dyadicCodeBlock : dyadic → ∀ d, 8 ≤ d → 4 ∣ d → P (d+1)
-  extendDyadic : dyadic → ∀ n, Odd n → P n → P (n+1)
-  residueOdd : ¬archimedean → ¬dyadic → Odd q
-  spinEightQuaternion : ¬archimedean → ¬dyadic → q % 4 = 3 → P 8
-  spinEightSplit : ¬archimedean → ¬dyadic → q % 4 = 1 → P 8
-  affineRealization : ¬archimedean → ¬dyadic → ∀ a m, 3 ≤ a → Odd m →
-    q % 2^a ≠ 1 → q % 2^a ≠ 2^a - 1 → P (2^a*m+1) ∧ P (2^a*m+2)
-  alternateRealization : ¬archimedean → ¬dyadic → ∀ a m, 3 ≤ a → Odd m →
-    q % 2^a = 2^a - 1 → P (2^a*m+1) ∧ P (2^a*m+2)
-  powerOfTwoSylow : ¬archimedean → ¬dyadic → ∀ a, 3 ≤ a →
-    q % 2^a = 1 → P (2^a+1) → Nonempty (TameVolumeData (2^a) q)
+/-! ### Concrete witnesses and the field inputs -/
+
+open DyadicSpinAcceptability
+
+/-- Compact `Spin(n)`: the spin group of the definite form `∑ xᵢ²` on `ℝⁿ`.  This is the
+intended target family of the existence table. -/
+abbrev CompactSpin (n : ℕ) : Type :=
+  spinGroup (QuadraticMap.weightedSumSquares ℝ (fun _ : Fin n => (1 : ℝ)))
+
+/-- **A witness in rank `n`.**  A stable discrete unacceptable parameter `Γ →* G n`: its
+centralizer is finite (`Discrete`) and equals the center (`Stable`), and some elementwise
+conjugate partner is not globally conjugate (`Unacceptable`).  These are the definitions of
+Paper 27 (`DyadicSpinAcceptability.Structure`).  By `Spin27Bridge.unacceptable_iff_fiber`,
+unacceptability is a nontrivial fiber of global over local classes, the object of
+Theorem A of Paper 34.  For `Γ = W_F` the continuity of `parameter` is supplied externally,
+as in Paper 27. -/
+structure WitnessModel (Γ : Type*) [Group Γ] (G : ℕ → Type*) [∀ n, Group (G n)] (n : ℕ) where
+  parameter : Γ →* G n
+  discrete : Structure.Discrete parameter
+  stable : Structure.Stable parameter
+  unacceptable : Structure.Unacceptable parameter
+
+/-- Existence of a stable discrete unacceptable parameter in rank `n`. -/
+def HasWitness (Γ : Type*) [Group Γ] (G : ℕ → Type*) [∀ n, Group (G n)] (n : ℕ) : Prop :=
+  Nonempty (WitnessModel Γ G n)
+
+/-- The witness has a locally conjugate partner in a different global class. -/
+theorem WitnessModel.fiber_nontrivial {Γ : Type*} [Group Γ] {G : ℕ → Type*}
+    [∀ n, Group (G n)] {n : ℕ} (w : WitnessModel Γ G n) :
+    ∃ x : {x : Spin8.GlobalClasses Γ (G n) //
+        Spin8.forgetGlobal x = Spin8.forgetGlobal (Quotient.mk _ w.parameter)},
+      x.val ≠ Quotient.mk _ w.parameter :=
+  (Spin27Bridge.unacceptable_iff_fiber w.parameter).1 w.unacceptable
+
+/-- External realization and exclusion inputs, for parameters `Γ →* G n` of a local field
+of kind `F` (Paper 27's `LocalFieldKind`; `q = F.residueCard`).  The existence predicate is
+the concrete `HasWitness`, not a free predicate.  The field cases are the genuine residue
+trichotomy of `F`.  The odd-residue rows need `F.HasOddResidue`, and `q` is then provably
+odd.  The power-of-two converse uses the actual tame inertia order in Spin. The abstract
+group calculation above verifies the contradiction once that bound and the volume are
+obtained. -/
+structure LocalFieldInputs (Γ : Type*) [Group Γ] (G : ℕ → Type*) [∀ n, Group (G n)]
+    (F : Structure.LocalFieldKind) : Prop where
+  lowRank : ∀ n, 3 ≤ n → n ≤ 6 → ¬HasWitness Γ G n
+  archBound : F.IsArchimedean → ∀ n, HasWitness Γ G n → n ≤ 6
+  oddSeven : F.HasOddResidue → ¬HasWitness Γ G 7
+  dyadicOddBlock : F.IsDyadic → ∀ d, 3 ≤ d → Odd d → HasWitness Γ G (2*d+1)
+  dyadicCodeBlock : F.IsDyadic → ∀ d, 8 ≤ d → 4 ∣ d → HasWitness Γ G (d+1)
+  extendDyadic : F.IsDyadic → ∀ n, Odd n → HasWitness Γ G n → HasWitness Γ G (n+1)
+  spinEightQuaternion : F.HasOddResidue → F.residueCard % 4 = 3 → HasWitness Γ G 8
+  spinEightSplit : F.HasOddResidue → F.residueCard % 4 = 1 → HasWitness Γ G 8
+  affineRealization : F.HasOddResidue → ∀ a m, 3 ≤ a → Odd m →
+    F.residueCard % 2^a ≠ 1 → F.residueCard % 2^a ≠ 2^a - 1 →
+      HasWitness Γ G (2^a*m+1) ∧ HasWitness Γ G (2^a*m+2)
+  alternateRealization : F.HasOddResidue → ∀ a m, 3 ≤ a → Odd m →
+    F.residueCard % 2^a = 2^a - 1 → HasWitness Γ G (2^a*m+1) ∧ HasWitness Γ G (2^a*m+2)
+  powerOfTwoSylow : F.HasOddResidue → ∀ a, 3 ≤ a →
+    F.residueCard % 2^a = 1 → HasWitness Γ G (2^a+1) →
+      Nonempty (TameVolumeData (2^a) F.residueCard)
 
 /-- Every row of the master table, leaving its field inputs explicit. -/
-theorem master_existence_table {P : ℕ → Prop} {arch dyadic : Prop} {q : ℕ}
-    (L : LocalFieldInputs P arch dyadic q) :
-    (∀ n, 3 ≤ n → n ≤ 6 → ¬P n) ∧
-    (arch → ∀ n, 3 ≤ n → ¬P n) ∧
-    (dyadic → ∀ n, 7 ≤ n → P n) ∧
-    (¬arch → ¬dyadic → ¬P 7) ∧
-    (¬arch → P 8) ∧
-    (¬arch → ¬dyadic → ∀ a, 3 ≤ a → (P (2^a+1) ↔ q % 2^a ≠ 1)) ∧
-    (¬arch → ¬dyadic → ∀ a m, 3 ≤ a → Odd m → 1 < m → q % 2^a ≠ 1 →
-      P (2^a*m+1)) ∧
-    (¬arch → ¬dyadic → ∀ a m, 3 ≤ a → Odd m → q % 2^a ≠ 1 → P (2^a*m+2)) := by
-  have monomial (hAr : ¬arch) (hDy : ¬dyadic) (a m : ℕ) (ha : 3 ≤ a) (hm : Odd m)
-      (hc : q % 2^a ≠ 1) : P (2^a*m+1) ∧ P (2^a*m+2) := by
-    by_cases h : q % 2^a = 2^a - 1
-    · exact L.alternateRealization hAr hDy a m ha hm h
-    · exact L.affineRealization hAr hDy a m ha hm hc h
+theorem master_existence_table {Γ : Type*} [Group Γ] {G : ℕ → Type*} [∀ n, Group (G n)]
+    {F : Structure.LocalFieldKind} (L : LocalFieldInputs Γ G F) :
+    (∀ n, 3 ≤ n → n ≤ 6 → ¬HasWitness Γ G n) ∧
+    (F.IsArchimedean → ∀ n, 3 ≤ n → ¬HasWitness Γ G n) ∧
+    (F.IsDyadic → ∀ n, 7 ≤ n → HasWitness Γ G n) ∧
+    (F.HasOddResidue → ¬HasWitness Γ G 7) ∧
+    (¬F.IsArchimedean → HasWitness Γ G 8) ∧
+    (F.HasOddResidue → ∀ a, 3 ≤ a →
+      (HasWitness Γ G (2^a+1) ↔ F.residueCard % 2^a ≠ 1)) ∧
+    (F.HasOddResidue → ∀ a m, 3 ≤ a → Odd m → 1 < m → F.residueCard % 2^a ≠ 1 →
+      HasWitness Γ G (2^a*m+1)) ∧
+    (F.HasOddResidue → ∀ a m, 3 ≤ a → Odd m → F.residueCard % 2^a ≠ 1 →
+      HasWitness Γ G (2^a*m+2)) := by
+  have monomial (hO : F.HasOddResidue) (a m : ℕ) (ha : 3 ≤ a) (hm : Odd m)
+      (hc : F.residueCard % 2^a ≠ 1) :
+      HasWitness Γ G (2^a*m+1) ∧ HasWitness Γ G (2^a*m+2) := by
+    by_cases h : F.residueCard % 2^a = 2^a - 1
+    · exact L.alternateRealization hO a m ha hm h
+    · exact L.affineRealization hO a m ha hm hc h
   refine ⟨L.lowRank, ?_, ?_, L.oddSeven, ?_, ?_, ?_, ?_⟩
   · intro h n hn hp
     exact L.lowRank n hn (L.archBound h n hp) hp
@@ -178,17 +226,26 @@ theorem master_existence_table {P : ℕ → Prop} {arch dyadic : Prop} {q : ℕ}
     · exact L.extendDyadic h _ (by obtain ⟨k, rfl⟩ := hf; exact ⟨2*k, by omega⟩)
         (L.dyadicCodeBlock h d hd hf)
   · intro h
-    by_cases dy : dyadic
+    by_cases dy : F.IsDyadic
     · exact L.extendDyadic dy 7 (by decide) (L.dyadicOddBlock dy 3 (by decide) (by decide))
-    · by_cases hc : q % 4 = 1
-      · exact L.spinEightSplit h dy hc
-      · have ho := L.residueOdd h dy
-        obtain ⟨k, hk⟩ := ho
-        exact L.spinEightQuaternion h dy (by omega)
-  · intro hAr hDy a ha
-    exact ⟨fun hp hc => tame_volume_exclusion _ _ hc (L.powerOfTwoSylow hAr hDy a ha hc hp),
-      fun hc => by simpa using (monomial hAr hDy a 1 ha (by decide) hc).1⟩
-  · exact fun hAr hDy a m ha hm _ hc => (monomial hAr hDy a m ha hm hc).1
-  · exact fun hAr hDy a m ha hm hc => (monomial hAr hDy a m ha hm hc).2
+    · have hO := F.hasOddResidue_of h dy
+      by_cases hc : F.residueCard % 4 = 1
+      · exact L.spinEightSplit hO hc
+      · obtain ⟨k, hk⟩ := F.odd_residueCard hO
+        exact L.spinEightQuaternion hO (by omega)
+  · intro hO a ha
+    exact ⟨fun hp hc => tame_volume_exclusion _ _ hc (L.powerOfTwoSylow hO a ha hc hp),
+      fun hc => by simpa using (monomial hO a 1 ha (by decide) hc).1⟩
+  · exact fun hO a m ha hm _ hc => (monomial hO a m ha hm hc).1
+  · exact fun hO a m ha hm hc => (monomial hO a m ha hm hc).2
+
+/-- The existence table for compact `Spin(n)` targets. -/
+theorem master_existence_table_compactSpin {Γ : Type*} [Group Γ]
+    {F : Structure.LocalFieldKind} (L : LocalFieldInputs Γ CompactSpin F) :
+    (F.IsDyadic → ∀ n, 7 ≤ n → HasWitness Γ CompactSpin n) ∧
+    (¬F.IsArchimedean → HasWitness Γ CompactSpin 8) ∧
+    (F.IsArchimedean → ∀ n, 3 ≤ n → ¬HasWitness Γ CompactSpin n) :=
+  let h := master_existence_table L
+  ⟨h.2.2.1, h.2.2.2.2.1, h.2.1⟩
 
 end AllRankSpinAcceptability.Existence

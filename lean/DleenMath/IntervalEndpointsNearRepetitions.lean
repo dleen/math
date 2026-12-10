@@ -1,5 +1,6 @@
 import DleenMath.IntervalEndpoints.Core
 import DleenMath.IntervalEndpoints.Moving
+import DleenMath.IntervalEndpoints.SparseCongruenceUnconditional
 import DleenMath.IntervalEndpoints.Canonical
 import DleenMath.IntervalEndpoints.Prescribed
 import DleenMath.IntervalEndpoints.SparseWords
@@ -35,8 +36,9 @@ This entry point includes finite balanced mechanical representations, the
 complete 4/3 balanced-prefix and six-tile height bounds, canonical-error
 arithmetic, and kernel-checked 5/2 collision-transfer bounds. Labelled sparse
 words, their actual collision probabilities and continuous/discrete sixteenth
-Fourier moments are identified, including attainable boundary laws. The moving-start
-theorem remains conditional on `SparseCongruenceInput` (`lem:sparse`).
+Fourier moments are identified, including attainable boundary laws. The finite sparse
+congruence `lem:sparse` is proved from the `S`-adic Subspace Theorem, so the moving-start
+theorem `thm:moving` is unconditional (`moving_start_unconditional`).
 The two-gap quadratic nonvanishing/order lemma is complete. Signed early-repeat
 height/exclusion estimates, convergent Morse products and paired values, the
 Morse sign/calendar periodicity criteria, the eventually-plus rational-start

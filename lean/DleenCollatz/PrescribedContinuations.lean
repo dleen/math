@@ -14,6 +14,7 @@ import DleenCollatz.PrescribedContinuations.BinaryGaps
 import DleenCollatz.PrescribedContinuations.DensityTwoThirds
 import DleenCollatz.PrescribedContinuations.FirstParityHistogram
 import DleenCollatz.PrescribedContinuations.FirstParityHistogramData
+import DleenCollatz.PrescribedContinuations.SeventeenFortiethsCertificate
 import DleenCollatz.PrescribedContinuations.AlternatingSchedules
 import DleenCollatz.PrescribedContinuations.FiniteGrowth
 
@@ -63,7 +64,10 @@ formalization of `25-prescribed-collatz-continuations-horizon/paper.tex`.
 * `FirstParityHistogramData`: the kernel-checked strict arc margins at
   depths 5 through 9, covering every exponent, and the eventual
   `[5/16,11/16]` enclosure at density `2/3` for both signs and both
-  ensembles. The paper's separate `17/40` residue-count claim is open here.
+  ensembles.
+* `SeventeenFortiethsCertificate` verifies the stronger eventual
+  `[17/40,23/40]` enclosure on a common set of exactly 2,194 classes
+  of `m + 1` modulo 4,374 for both signs and both ensembles.
 * `AffineSystems`, `MixedShapes`: integral coprime affine path criteria,
   exact restarts and source uniqueness, the positive fixed-point obstruction,
   exact finite-group translated counts and uniform-majorant obstructions,

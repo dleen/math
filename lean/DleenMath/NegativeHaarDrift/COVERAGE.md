@@ -1,14 +1,8 @@
 # Paper 22 Lean coverage and verification
 
-The universal cubic binary return ladder is **still incomplete**. This entry point
-is not a 100% manuscript certificate. The exact-rate/raw-word construction,
-state-history transcendence, both odd-prime linear bounds, and the main
-Haar/coding claims now have checked proofs.
-
-The continuation added 23 Lean modules and updated the entry point, this report
-and `verification.txt`. There are 42 owned Lean modules in total. The original
-18 non-entry-point Lean modules were preserved. All repository edits stay inside
-the three paths authorized by the user.
+All nine numbered statements in Paper 22 have checked Lean proofs. The
+cubic binary ladder covers every power of two from 16 onward. Its degree floor
+holds along the entire orbit and gives divergence of the degree-77 start.
 
 ## Manuscript catalog
 
@@ -27,7 +21,7 @@ current read-only manuscript snapshot; its hash is in the verification receipt.
 | Lemma 7, `lem:block`, lines 527–540 | Checked | `p_step_return_zero`, `p_step_return_nonzero`, `low_nonzero_block`, `K_low_block_digits`, `W_run_X_pow`, `climbCount_affine`. | The branch order is derived by the initial climb, nonzero digit interval, final climb run and prefix-preservation lemmas; there is no single exported word-equality packaging. |
 | Theorem 8, `thm:rate`, lines 571–590 | Checked | `odd_prime_linear_bound`, `odd_prime_sharp_bound`, `normalized_T_degree`; `ternary_linear_degree_bound`, `TernaryRateReplay.degree_5`, `degree_9`. `alpha`, `residueSum`, `twoOrder`, `sharpIntercept` are the manuscript constants. | Both degree bounds and equality examples are proved. The separate comparison B_p ≥ -C_p is not exported as a named theorem. |
 | Theorem 9, `thm:twin`, lines 658–667 | Checked | `ternary_dichotomy`, `S_degree_tendsto_of_hitsTwo`, `S_purely_periodic_of_avoid`, `ternary_seed_divergence`, `ternary_seed_sqrt_bound`. | None for the stated dichotomy and quantitative bound. |
-| Theorem 10, `thm:ladder`, lines 776–783 | Incomplete | `Binary.Q_mul_start`, `start_natDegree`, `start_sixteen_degree`; `BinaryReplay.V_start_sixteen_return`, `V_start_sixteen_odd_count`, `V_start_sixteen_floor`. | The symbolic 14M return for all M=2^k with k≥5, its 11M odd count and degree floor, and hence the universal ladder/divergence argument remain unproved. The M=16 case is fully kernel checked. |
+| Theorem 10, `thm:ladder`, lines 776–783 | Checked | `Binary.Q_mul_start`, `Binary.start_sixteen_degree`, `SymbolicLadder.ladder`, `ladder_divergence`, `start_sixteen_diverges`. | None for this theorem. The return takes 14M steps, exactly 11M odd, with degree at least 5M - 3 at every time in the segment. |
 
 The polynomial maps are the actual residue-dependent maps, rather than a degree
 sequence substituted for an orbit. `GeneralExact.numerator_identity` proves
@@ -53,18 +47,12 @@ and Borel measurable structure.
   The full-shift/cylinder theorems are instantiated for the exact-rate family;
   their generic all-multiplier coding formulation is not separately exported.
 
-For the cubic ladder, exact integer-bit tests at M=16,32,64,128,256,512,1024 also
-matched the return/count/floor assertions, but these tests are **not Lean proofs**
-and are not a premise of any Lean result. The formal proof currently covers only
-M=16. No theorem with the universal return as an unproved hypothesis is presented
-as the missing theorem.
-
 ## Owned files
 
 - [Collatz/F3Twin/Avoidance.lean](<../../Collatz/F3Twin/Avoidance.lean>): Theorem 9 (`thm:twin`), abstract periodic ternary partial-sum avoidance; ported companion.
 - [Collatz/F3Twin/FrobeniusTime.lean](<../../Collatz/F3Twin/FrobeniusTime.lean>): Theorem 9 (`thm:twin`), Frobenius periodicity of the linear non-climb operator; ported companion.
 - [Collatz/F3Twin/Renormalization.lean](<../../Collatz/F3Twin/Renormalization.lean>): Theorem 9 (`thm:twin`), six-step identity, branch words and seed; ported companion.
-- [DleenMath/NegativeHaarDrift/Binary.lean](<Binary.lean>): Theorem 10 (`thm:ladder`), polynomial starts and their degrees only; no return or divergence theorem.
+- [DleenMath/NegativeHaarDrift/Binary.lean](<Binary.lean>): Theorem 10 (`thm:ladder`), exact polynomial quotient and start degrees.
 - [DleenMath/NegativeHaarDrift/BinaryReplay.lean](<BinaryReplay.lean>): Theorem 10, M=16 only: executable list/polynomial equivalence, kernel replay, actual quotient endpoints, odd count and all intermediate degree floors.
 - [DleenMath/NegativeHaarDrift/BivariateSeries.lean](<BivariateSeries.lean>): Unnumbered bivariate full-state history after Proposition 3: literal history coefficients and clock-exponent isolation.
 - [DleenMath/NegativeHaarDrift/BivariateTranscendence.lean](<BivariateTranscendence.lean>): Unnumbered bivariate full-state history after Proposition 3: degree separation and actual finite-field orbit transcendence.
@@ -95,6 +83,7 @@ as the missing theorem.
 - [DleenMath/NegativeHaarDrift/Returns.lean](<Returns.lean>): Lemma 7 (`lem:block`), affine perturbations, climb runs, binomial digits and the low-block return.
 - [DleenMath/NegativeHaarDrift/SharpOdd.lean](<SharpOdd.lean>): Theorem 8: the literal finite-minimum B_p and its sharper all-time bound.
 - [DleenMath/NegativeHaarDrift/StateTags.lean](<StateTags.lean>): Proposition 3: the literal base-p coefficient encoding, its injectivity, and actual-state/degree history transcendence.
+- [DleenMath/NegativeHaarDrift/SymbolicLadder.lean](<SymbolicLadder.lean>): Theorem 10, symbolic return, exact odd count, all-time degree floor, divergence, and exclusion of constants and cycles.
 - [DleenMath/NegativeHaarDrift/TaggedHistory.lean](<TaggedHistory.lean>): Proposition 3: transcendence for injective prime-to-p state tags and the linear degree-tag specialization.
 - [DleenMath/NegativeHaarDrift/Ternary.lean](<Ternary.lean>): Theorem 9 (`thm:twin`), coordinate conjugacy and pure periodicity.
 - [DleenMath/NegativeHaarDrift/TernaryBounds.lean](<TernaryBounds.lean>): Theorem 9 (`thm:twin`), bounded inter-climb times and quadratic hitting time.
@@ -189,7 +178,7 @@ Theorem 9 (`thm:twin`), six-step identity, branch words and seed; ported compani
 
 ### DleenMath/NegativeHaarDrift/Binary.lean
 
-Theorem 10 (`thm:ladder`), polynomial starts and their degrees only; no return or divergence theorem.
+Theorem 10 (`thm:ladder`), exact polynomial quotient and start degrees.
 
 | Declaration | Line |
 | --- | --- |
@@ -685,6 +674,23 @@ Proposition 3: the literal base-p coefficient encoding, its injectivity, and act
 | `DleenMath.NegativeHaarDrift.StateTags.state_tagged_transcendental` | 75 |
 | `DleenMath.NegativeHaarDrift.StateTags.degree_tagged_transcendental` | 84 |
 
+### DleenMath/NegativeHaarDrift/SymbolicLadder.lean
+
+Theorem 10 (`thm:ladder`). Frobenius scales the prefix identities, then induction
+decreases the scale by four until one of the fixed bottom words applies.
+`BinaryReplay` supplies the initial return at M = 16. The endpoint degrees and
+the degree changes of the actual map determine the exact odd count.
+
+| Declaration | Line |
+| --- | --- |
+| `DleenMath.NegativeHaarDrift.SymbolicLadder.coord_start` | 61 |
+| `DleenMath.NegativeHaarDrift.SymbolicLadder.ladder` | 944 |
+| `DleenMath.NegativeHaarDrift.SymbolicLadder.ladder_floor_forever` | 973 |
+| `DleenMath.NegativeHaarDrift.SymbolicLadder.ladder_divergence` | 1000 |
+| `DleenMath.NegativeHaarDrift.SymbolicLadder.start_sixteen_diverges` | 1013 |
+| `DleenMath.NegativeHaarDrift.SymbolicLadder.ladder_positive_degree` | 1018 |
+| `DleenMath.NegativeHaarDrift.SymbolicLadder.ladder_orbit_injective` | 1025 |
+
 ### DleenMath/NegativeHaarDrift/TaggedHistory.lean
 
 Proposition 3: transcendence for injective prime-to-p state tags and the linear degree-tag specialization.
@@ -792,34 +798,19 @@ Theorem 9 (`thm:twin`), the exact stated square-root lower bound.
 | `DleenMath.NegativeHaarDrift.R_seed_ne_zero` | 8 |
 | `DleenMath.NegativeHaarDrift.ternary_seed_sqrt_bound` | 22 |
 
-Explicit source theorem inventory: **393 declarations** (188 from the foundation, 205 added in the continuation).
+Explicit source theorem inventory: **463 declarations** (393 before the symbolic ladder, 70 in `SymbolicLadder.lean`, including private lemmas).
 
 ## Verification
 
-The final check is a module-scoped `lake build DleenMath.PolynomialCollatzNegativeDrift`.
-No global build was run. Lean and Mathlib are version 4.36.0. The static scan rejects
-forbidden proof tokens and embedded axiom-print commands. A temporary audit passed
-through `lake env lean --stdin` checks that all owned modules were imported, rejects
-new axioms and rejects any transitive dependency outside
-`{propext, Classical.choice, Quot.sound}`. It includes private and generated helpers.
+The ladder was checked on `newlinux` with Lean and Mathlib v4.36.0.
+The scoped axiom audit checks the Paper 22 modules, including private and
+compiler-generated declarations, against `{propext, Classical.choice, Quot.sound}`.
 
-The exact output, including any style-linter warnings, is preserved in
-[verification.txt](verification.txt). Warnings are not suppressed. Successful
-kernel checking applies to the propositions listed above; the universal cubic
-binary ladder and the supporting gaps remain open in this formalization.
+| Check | Result |
+| --- | --- |
+| `lake build DleenMath.OverlappingKummerTowers DleenMath.PolynomialCollatzNegativeDrift` | Exit 0, 18,339 jobs |
+| Paper 22 axiom audit via `lake env lean --stdin` | Exit 0, 1,286 declarations and 1,084 theorem declarations, zero nonstandard axioms |
+| `lake env lean Audit.lean` | Exit 0, all 194 reported footprints within the allowed set |
 
-Latest verified result (see the continuation section and inventory correction in
-`verification.txt`):
-
-```text
-Build completed successfully (18333 jobs).
-AUDIT PASSED: 1001 declarations; 862 theorem declarations
-AXIOM UNION: [propext, Classical.choice, Quot.sound]
-NONSTANDARD AXIOMS: 0
-```
-
-The inventory contains 393 explicit source theorems. The compiler audit also
-covers generated helpers. The original source counter missed the one-line
-`@[simp] theorem multiplier_one`; both compiler audits included it. All 42 Lean
-source hashes still match the final build and audit. The static scan has zero
-forbidden proof tokens and zero embedded axiom-print commands.
+[verification.txt](verification.txt) records the earlier build and audit
+before the symbolic ladder was added.

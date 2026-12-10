@@ -1055,30 +1055,36 @@ theorem smith_elementary_divisor_propagation {k : ℕ} (e : Fin k → ℕ) (h : 
 
 /-- Combined Theorem 1.4 (`thm:D`) induction on ambient dimension `d`:
 Given `N` planes in `V` of dimension `d` over `ZMod 3` with line multiplicity `≤ C_F'`,
-if every nonempty subset of size `N'` in a `d'`-dimensional space (`d' ≥ 3`) admits a hyperplane
+let `Valid d N` record the admissible dimension and family-size pairs.
+If every valid family of size `N'` in a `d'`-dimensional space (`d' ≥ 3`) admits a hyperplane
 `H` containing `N_H ≥ N' / 13` planes and contraction image of dimension `m` with
 `r_∧(full) ≥ r_∧(H) + m` and `2 * (N' - N_H) ≤ C_F' * (3^m - 1)`, then for `N > C_F'`
 the exterior rank satisfies `r_∧ ≥ (1 / 5) * (log_3 (N / C_F'))^2`. -/
 theorem quadratic_exterior_rank_lower_bound
     (CF' : ℕ) (hCF' : 0 < CF')
-    (r : ℕ → ℕ → ℕ)
-    (hbase : ∀ d N, d ≤ 2 → N ≤ CF')
-    (hstep : ∀ d N, 3 ≤ d → CF' < N →
+    (Valid : ℕ → ℕ → Prop) (r : ℕ → ℕ → ℕ)
+    (hbase : ∀ d N, Valid d N → d ≤ 2 → N ≤ CF')
+    (hstep : ∀ d N, Valid d N → 3 ≤ d → CF' < N →
       ∃ (NH m : ℕ),
-        NH ≤ N ∧ N ≤ 13 * NH ∧
+        Valid (d - 1) NH ∧ NH ≤ N ∧ N ≤ 13 * NH ∧
         2 * (N - NH) ≤ CF' * (3 ^ m - 1) ∧
         r (d - 1) NH + m ≤ r d N) :
-    ∀ d N, CF' < N → (Real.logb 3 ((N : ℝ) / (CF' : ℝ))) ^ 2 / 5 ≤ (r d N : ℝ) := by
+    ∀ d N, Valid d N → CF' < N →
+      (Real.logb 3 ((N : ℝ) / (CF' : ℝ))) ^ 2 / 5 ≤ (r d N : ℝ) := by
   intro d
   induction d with
   | zero =>
-    intro N hN; exfalso; have := hbase 0 N (by omega); omega
+    intro N hValid hN
+    have := hbase 0 N hValid (by omega)
+    omega
   | succ d ih =>
-    intro N hN
+    intro N hValid hN
     by_cases hd2 : d + 1 ≤ 2
-    · exfalso; have := hbase (d + 1) N hd2; omega
+    · have := hbase (d + 1) N hValid hd2
+      omega
     · have hd3 : 3 ≤ d + 1 := by omega
-      obtain ⟨NH, m, hNH_le, h13, hm_cap, hr_step⟩ := hstep (d + 1) N hd3 hN
+      obtain ⟨NH, m, hValidH, hNH_le, h13, hm_cap, hr_step⟩ :=
+        hstep (d + 1) N hValid hd3 hN
       have hCF'_pos : (0 : ℝ) < (CF' : ℝ) := Nat.cast_pos.mpr hCF'
       have hN_pos : (0 : ℝ) < (N : ℝ) := Nat.cast_pos.mpr (lt_trans hCF' hN)
       set x : ℝ := (N : ℝ) / (CF' : ℝ)
@@ -1127,7 +1133,7 @@ theorem quadratic_exterior_rank_lower_bound
           have hlog_pos : 0 ≤ Real.logb 3 ((NH : ℝ) / (CF' : ℝ)) :=
             (Real.logb_pos (by norm_num) ((one_lt_div hCF'_pos).mpr (Nat.cast_lt.mpr hNH_gt))).le
           rw [harg, max_eq_left hlog_pos]
-          exact ih NH hNH_gt
+          exact ih NH (by simpa using hValidH) hNH_gt
         · have hNH_le' : NH ≤ CF' := Nat.le_of_not_lt hNH_gt
           have hle0 : Real.logb 3 x - (-Real.logb 3 (1 - t)) ≤ 0 := by
             have hNH_pos : (0 : ℝ) < (NH : ℝ) := by
@@ -1146,6 +1152,27 @@ theorem quadratic_exterior_rank_lower_bound
         have : r d NH + m ≤ r (d + 1) N := by simpa using hr_step
         exact_mod_cast this
       linarith
+
+/-- A numerical model of the induction premises with admissible inputs above the cap.
+The pairs `(N + 1, N)` are valid, and the step removes one plane and one dimension. -/
+theorem quadratic_exterior_rank_lower_bound_example (N : ℕ) (hN : 1 < N) :
+    (Real.logb 3 (N : ℝ)) ^ 2 / 5 ≤ (N : ℝ) := by
+  let Valid (d n : ℕ) : Prop := 2 ≤ d ∧ n ≤ d - 1
+  have hValid : Valid (N + 1) N := by
+    dsimp [Valid]
+    omega
+  have hbase : ∀ d n, Valid d n → d ≤ 2 → n ≤ 1 := by
+    rintro d n ⟨hd, hn⟩ h
+    omega
+  have hstep : ∀ d n, Valid d n → 3 ≤ d → 1 < n →
+      ∃ NH m : ℕ, Valid (d - 1) NH ∧ NH ≤ n ∧ n ≤ 13 * NH ∧
+        2 * (n - NH) ≤ 1 * (3 ^ m - 1) ∧ (d - 1 - 1) + m ≤ d - 1 := by
+    rintro d n ⟨_, hn⟩ hd hn'
+    refine ⟨n - 1, 1, ⟨by omega, by omega⟩, by omega, by omega, ?_, by omega⟩
+    norm_num
+    omega
+  simpa using quadratic_exterior_rank_lower_bound 1 (by decide) Valid
+    (fun d _ => d - 1) hbase hstep (N + 1) N hValid hN
 
 end TheoremD
 

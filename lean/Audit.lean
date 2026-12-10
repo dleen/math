@@ -249,3 +249,17 @@ standard axioms `{propext, Classical.choice, Quot.sound}` (or a subset thereof).
 #print axioms DleenMath.IntervalEndpoints.morseProduct_reciprocal_transcendental
 #print axioms DleenMath.IntervalEndpoints.pairedMorseValue_reciprocal_transcendental
 #print axioms DleenMath.IntervalEndpoints.morse_bounded_integer_excluded
+
+-- Bridge D & Paper 18 unconditional moving-start + Paper 01 coherence reductions
+#print axioms DleenMath.SubspaceBilu.integer_subspace_theorem
+#print axioms DleenMath.IntervalEndpoints.sparseCongruenceInput_unconditional
+#print axioms DleenMath.IntervalEndpoints.moving_start_unconditional
+#print axioms DleenMath.IntervalEndpoints.eventually_many_local_changes_unconditional
+#print axioms DleenMath.AlgebraicBaseComplexity.coherence_of_eventuallyPeriodic
+#print axioms DleenMath.AlgebraicBaseComplexity.subspaceCoherenceInput_iff_aperiodic
+#print axioms DleenMath.AlgebraicBaseComplexity.no_overlap_iff_low_complexity_transcendence_unconditional_integerBase
+
+-- Paper 22 upgrade: full symbolic 2^k-ladder (thm:ladder for all M = 2^k >= 16)
+#print axioms DleenMath.NegativeHaarDrift.SymbolicLadder.ladder
+#print axioms DleenMath.NegativeHaarDrift.SymbolicLadder.ladder_divergence
+#print axioms DleenMath.NegativeHaarDrift.SymbolicLadder.ladder_orbit_injective
