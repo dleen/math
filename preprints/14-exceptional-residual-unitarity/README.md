@@ -46,7 +46,7 @@ $$
                      {L^S_{64}(1+s)L^S_{14}(1+2s)}.
 $$
 
-The Asgari–Shahidi standard transfer gives finite nonzero vector factors at 2 and 3, with $L^S_{14}(2)$ in the numerator. With positive order for zeros, $\operatorname{ord}_{1} L^S_{64}<\operatorname{ord}_{2} L^S_{64}$ gives a nonzero square-integrable Eisenstein residue. At every good place with derived-spin parameter, Theorem E then forces $G_2\times G_2$ containment without Ramanujan. A pole at 1 with holomorphy at 2 suffices. Noncancellation for a bare half-spin pole and the derived-spin restriction remain explicit hypotheses.
+The Asgari–Shahidi standard transfer gives finite nonzero vector factors at 2 and 3, with $L^S_{14}(2)$ in the numerator. With positive order for zeros, $\mathrm{ord}_{1} L^S_{64}<\mathrm{ord}_{2} L^S_{64}$ gives a nonzero square-integrable Eisenstein residue. At every good place with derived-spin parameter, Theorem E then forces $G_2\times G_2$ containment without Ramanujan. A pole at 1 with holomorphy at 2 suffices. Noncancellation for a bare half-spin pole and the derived-spin restriction remain explicit hypotheses.
 
 ## Lean 4 verification and Python replay
 

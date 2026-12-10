@@ -18,7 +18,7 @@ The paper retains uniform short-interval descent on odd progressions, the nomina
 
 ## Hensel and downstream checks
 
-The corrected Proposition 3.1 uses two distinct depths: derivative divisibility by $2^h$ is counted in input classes modulo $2^\ell$. With $e=\deg P'=d-1$ and $v=\nu_2(\operatorname{lc}(P'))$, its source leading-coefficient hypothesis is $h>e(\ell-1)+v$ (natural subtraction conventions as stated in the paper). The resulting bound is $e(\lfloor N/2^\ell\rfloor+1)$. The supplied control $P=X^3$, $h=\ell=6$, $N=64$ has **8** singular inputs, whereas the former false bound gives **4**.
+The corrected Proposition 3.1 uses two distinct depths: derivative divisibility by $2^h$ is counted in input classes modulo $2^\ell$. With $e=\deg P'=d-1$ and $v=\nu_2(\mathrm{lc}(P'))$, its source leading-coefficient hypothesis is $h>e(\ell-1)+v$ (natural subtraction conventions as stated in the paper). The resulting bound is $e(\lfloor N/2^\ell\rfloor+1)$. The supplied control $P=X^3$, $h=\ell=6$, $N=64$ has **8** singular inputs, whereas the former false bound gives **4**.
 
 Source inspection of `poly_derivative_excision_card_le`, `poly_dyadic_startup_bound`, `poly_dyadic_startup_power_bound`, and `polynomial_descent_sample` confirms that their two-depth hypothesis is already retained. Startup chooses $\ell=j+1$, $h=dj+v+1$, with the explicit budget $4q_0(dj+v+1)\le k$; the manuscript now shows why this implies the corrected condition. No Lean source was edited or rebuilt for this writing task.
 

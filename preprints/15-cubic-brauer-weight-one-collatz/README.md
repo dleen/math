@@ -11,7 +11,7 @@ For every finite number field $L$ containing $F_0=\mathbb Q(\zeta_3,\sqrt[3]2,\s
 The selected radicands $q_0,\ldots,q_r$ generate the **literal field** $M=L(\sqrt[3]{q_0},\ldots,\sqrt[3]{q_r})$ with $[M:L]=3^{r+1}$. For Paper 05's fixed curve $E:y^2-18xy+1950y=x^3$, the new written theorem proves
 
 $$
-\operatorname{corank}_{\mathbb Z_3}\operatorname{Sel}_{3^\infty}(E/M)-\operatorname{corank}_{\mathbb Z_3}\operatorname{Sel}_{3^\infty}(E/L)\ge3^{r+1}-1.
+\mathrm{corank}_{\mathbb Z_3}\mathrm{Sel}_{3^\infty}(E/M)-\mathrm{corank}_{\mathbb Z_3}\mathrm{Sel}_{3^\infty}(E/L)\ge3^{r+1}-1.
 $$
 
 The proof clears valuations at $2,3,5$, adjusts the $3$-adic unit by a power of $7$, and uses that all these multipliers are cubes in $L$. Paper 05's root-number proposition and completed global Artin induction give sign $-1$ for every normalized cubic character over $k=\mathbb Q(\zeta_3)$ and its inverse, on every projective line. This does not assert those signs for the unadjusted $q_i$ over $k$. Dokchitser–Dokchitser's unconditional $3$-isogeny parity and rational Selmer control give the corank bound, including for non-Galois $L/k$. This is a Selmer-corank theorem, without an asserted Mordell–Weil rank bound. For $r=0$, one extra delayed site is constructed and discarded; its nonzero Brauer symbol certifies that $q_0$ is a noncube, giving degree $3$ and relative corank at least $2$.
