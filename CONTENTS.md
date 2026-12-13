@@ -1,6 +1,6 @@
 # Mathematics manuscript collection
 
-**51 manuscripts across 10 families** (3 Lean-4-verified standalone monographs in `lean/`, 6 preprints on generalized Collatz complexity, elliptic division towers, and Heisenberg ramification capacity including the Paper 08 companion, 7 Lean-4-backed Collatz preprints — 5 in `lean/` (4 unconditional plus conditional Paper 30 audited separately) and 2 on cubic Brauer classes and Frobenius history fields, 9 preprints on Langlands functoriality, Spin acceptability, twisted endoscopy, hypersurface motives, and relative Langlands duality — 2 Lean-4-backed in `DleenMath` plus Papers 27–29 and 31–34 with exact Python verifiers, 9 Book-sharpened preprints on Diophantine endpoints, Collatz dynamics, and binary-window combinatorics [Papers 18–26], 2 preprints on translated histories and leading digits (Papers 35–36), 2 on arboreal Galois actions and arithmetic tensor approximation (Papers 37–38), and 13 Zenodo preprints with 1 computational supplement).
+**52 manuscripts across 10 families** (3 Lean-4-verified standalone monographs in `lean/`, 6 preprints on generalized Collatz complexity, elliptic division towers, and Heisenberg ramification capacity including the Paper 08 companion, 7 Lean-4-backed Collatz preprints — 5 in `lean/` (4 unconditional plus conditional Paper 30 audited separately) and 2 on cubic Brauer classes and Frobenius history fields, 9 preprints on Langlands functoriality, Spin acceptability, twisted endoscopy, hypersurface motives, and relative Langlands duality — 2 Lean-4-backed in `DleenMath` plus Papers 27–29 and 31–34 with exact Python verifiers, 9 Book-sharpened preprints on Diophantine endpoints, Collatz dynamics, and binary-window combinatorics [Papers 18–26], 2 preprints on translated histories and leading digits (Papers 35–36), 3 on Galois actions, trace tensors and Frobenius specialization (Papers 37–39), and 13 Zenodo preprints with 1 computational supplement).
 
 ## Manuscript map
 
@@ -162,7 +162,7 @@ Paper titles link directly to PDFs; published Zenodo papers also link to their c
 
 > Count the nonzero coefficients at multiples of three after translating a Frobenius history. The count stabilizes on a hit and grows logarithmically on any other cycle. On escape the lower bound has a power of log X approximately 1.115465 at all large cutoffs and 1.299988 along a subsequence, each with a positive power of log log X. A recursive bound for small states also gives power savings for growing ordinary and signed digit budgets on every segment of distinct odd visits.
 
-### Family 10 — Galois actions and arithmetic tensor approximation
+### Family 10 — Galois actions, trace tensors and Frobenius specialization
 
 **37. [Maximal Galois Actions in a Quadratic Correspondence along Affine Words](preprints/37-arboreal-independence/paper.pdf)** · [TeX](preprints/37-arboreal-independence/paper.tex) · [Metadata](preprints/37-arboreal-independence/zenodo.json) · [Exact certificates](preprints/37-arboreal-independence/verify/verify_all.py)
 
@@ -171,6 +171,10 @@ Paper titles link directly to PDFs; published Zenodo papers also link to their c
 **38. [A Product Formula for the Approximation of Trace Tensors](preprints/38-product-formula-trace-tensors/paper.pdf)** · [TeX](preprints/38-product-formula-trace-tensors/paper.tex) · [Metadata](preprints/38-product-formula-trace-tensors/zenodo.json) · [Exact checks](preprints/38-product-formula-trace-tensors/verify/verify_all.py)
 
 > On grouped powers of an integral trace tensor the least normalized Frobenius size and the greatest common divisor attainable after removing a vanishing fraction of slices have the same exponential rate. A single sparse integral remainder attains both. The rate is a field norm times a product of square roots of root discriminants. A mixed-error converse and a finite-window comparison recover growth rates on integer paths.
+
+**39. [The Addition Defect on a Collatz Orbit](preprints/39-frobenius-addition-defect/paper.pdf)** · [TeX](preprints/39-frobenius-addition-defect/paper.tex) · [Metadata](preprints/39-frobenius-addition-defect/zenodo.json) · [Exact checks](preprints/39-frobenius-addition-defect/verify/verify_all.py)
+
+> In Fontaine's period ring the normalized addition defect of $3x+1$ gives rational, first-order and Kummer readings. At every integral Frobenius shift the orbit primitive is polynomial on a hit, D-finite and transcendental on a nonunit eventual cycle, and differentially transcendental on escape. Isolated denominator primes also yield a countable family of differentially algebraically independent observations on escape. A separate identity relating the central transcendence degree to a tower of radical fields assumes the stated logarithm independence hypothesis.
 
 ### Family 5 — Gaussian Stopping Times and Brownian Structure (Zenodo)
 

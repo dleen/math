@@ -6,13 +6,13 @@ Each manuscript lives in its own directory under [`preprints/`](preprints/) with
 
 ## Navigating the collection
 
-The collection currently contains **51 manuscripts across 10 families**: 3 standalone monographs accompanied by Lean 4 formalizations in `lean/`, 6 preprints on generalized Collatz complexity, elliptic division towers, and Heisenberg ramification capacity (including the Paper 08 companion), 7 Lean-4-backed Collatz preprints (5 in `lean/` — 4 unconditional on Dirichlet transfer operators, polynomial descent, $3$-adic Syracuse measures, and open-path run bounds, plus conditional Paper 30 on $abc$/Vojta consequences audited separately — and 2 on cubic Brauer classes / weight-one cusp forms and Frobenius history fields), 9 preprints on Langlands functoriality, Spin acceptability, twisted endoscopy, hypersurface motives, and relative Langlands duality (2 Lean-4-backed in `DleenMath` plus Papers 27–29 and 31–34 with exact Python verifiers), 9 Book-sharpened preprints on Diophantine endpoints, Collatz dynamics, and binary-window skewness (Papers 18–26), 2 preprints on translated histories and leading digits (Papers 35–36), 2 on arboreal Galois actions and arithmetic tensor approximation (Papers 37–38), and 13 Zenodo preprints (plus 1 linked computational supplement).
+The collection currently contains **52 manuscripts across 10 families**: 3 standalone monographs accompanied by Lean 4 formalizations in `lean/`, 6 preprints on generalized Collatz complexity, elliptic division towers, and Heisenberg ramification capacity (including the Paper 08 companion), 7 Lean-4-backed Collatz preprints (5 in `lean/` — 4 unconditional on Dirichlet transfer operators, polynomial descent, $3$-adic Syracuse measures, and open-path run bounds, plus conditional Paper 30 on $abc$/Vojta consequences audited separately — and 2 on cubic Brauer classes / weight-one cusp forms and Frobenius history fields), 9 preprints on Langlands functoriality, Spin acceptability, twisted endoscopy, hypersurface motives, and relative Langlands duality (2 Lean-4-backed in `DleenMath` plus Papers 27–29 and 31–34 with exact Python verifiers), 9 Book-sharpened preprints on Diophantine endpoints, Collatz dynamics, and binary-window skewness (Papers 18–26), 2 preprints on translated histories and leading digits (Papers 35–36), 3 on Galois actions, trace tensors and Frobenius specialization (Papers 37–39), and 13 Zenodo preprints (plus 1 linked computational supplement).
 
 - Use the [manuscript map](CONTENTS.md) to browse all papers, abstracts, Zenodo DOIs, and Lean links.
 - The [`preprints/`](preprints/) directory holds compiled PDFs, LaTeX sources, build commands, and citation entries (plus structured metadata files).
 - The [Lean 4 library](lean/README.md) and [formalization catalogue](lean/formalization.yaml) contain standalone Mathlib-only formalizations for Papers 01–03, 08, 11, 13, and 14 (`DleenMath`, audited in [`lean/Audit.lean`](lean/Audit.lean)) and the self-contained 120-module formalizations for Papers 09–12 (`CollatzSuites`, audited in [`lean/AuditCollatzSuites.lean`](lean/AuditCollatzSuites.lean), plus the separately audited conditional $abc$/Vojta suite for Paper 30 in [`lean/AuditConditionalAbc.lean`](lean/AuditConditionalAbc.lean); `leanprover/lean4:v4.36.0`, zero `sorry`, zero `native_decide`, standard axioms only).
 
-## Galois actions and arithmetic tensor approximation
+## Galois actions, trace tensors and Frobenius specialization
 
 **37. [Maximal Galois Actions in a Quadratic Correspondence along Affine Words](preprints/37-arboreal-independence/paper.pdf)** · [Sources and exact certificates](preprints/37-arboreal-independence/)
 
@@ -21,6 +21,10 @@ For $s$ distinct shortcut words of length at most $m$ at one integer $n$, the au
 **38. [A Product Formula for the Approximation of Trace Tensors](preprints/38-product-formula-trace-tensors/paper.pdf)** · [Sources and exact checks](preprints/38-product-formula-trace-tensors/)
 
 On grouped powers of an integral trace tensor the least normalized Frobenius size and the greatest common divisor attainable after removing a vanishing fraction of slices have the same exponential rate. A single sparse integral remainder attains both. The rate is a field norm times a product of square roots of root discriminants. A mixed-error converse and a finite-window comparison recover growth rates on integer paths.
+
+**39. [The Addition Defect on a Collatz Orbit](preprints/39-frobenius-addition-defect/paper.pdf)** · [Sources and exact checks](preprints/39-frobenius-addition-defect/)
+
+In Fontaine's period ring the normalized addition defect of $3x+1$ gives rational, first-order and Kummer readings. At every integral Frobenius shift the orbit primitive is polynomial on a hit, D-finite and transcendental on a nonunit eventual cycle, and differentially transcendental on escape. Isolated denominator primes also yield a countable family of differentially algebraically independent observations on escape. A separate identity relating the central transcendence degree to a tower of radical fields assumes the stated logarithm independence hypothesis.
 
 ## Translations of Frobenius histories and leading digits
 

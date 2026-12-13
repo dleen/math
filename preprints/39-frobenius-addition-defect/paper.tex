@@ -1,0 +1,1150 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={The Addition Defect on a Collatz Orbit},pdfauthor={David Leen}}
+\raggedbottom
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Ainf}{A_{\mathrm{inf}}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\tdeg}{\operatorname{trdeg}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ttm}[1]{\boldsymbol{[}#1\boldsymbol{]}}
+\newcommand{\spc}[1]{\theta\varphi^{#1}}
+\newcommand{\lin}{\operatorname{span}}
+\title[The addition defect on a Collatz orbit]{The Addition Defect on a Collatz Orbit\\
+Frobenius Specialization and Differential Transcendence}
+\author{David Leen}
+\date{December 12, 2026. Research draft}
+\subjclass[2020]{11S20, 11D61, 11R18, 37P35}
+\keywords{Collatz map, perfectoid fields, Fontaine's period ring, Kummer theory, differential algebra}
+\begin{document}
+\begin{abstract}
+The multiplicative lift to Fontaine's $\Ainf$ does not preserve the
+addition $3x+1$. At two its defect generates the untilt ideal for every
+positive odd $x$. Dividing by the defect at one gives a unit. On one
+side of Frobenius its values are rational, on the other they generate
+radical extensions, and at the original point they measure conormal
+variation. We form a series on the actual odd visits. At every integral
+Frobenius shift the series is polynomial on a hit at one, D-finite and
+transcendental on any other eventual cycle, and differentially
+transcendental on any nonrepeating orbit. The proof uses an
+isolated-prime criterion for differential algebraicity and an
+interpolation argument on the actual shortcut times. Under a separate
+hypothesis on logarithms we identify a central transcendence degree
+with a growth rate of radical extensions. On escape we also prove unconditional differential algebraic
+independence for a countable family of rational observations.
+The trichotomy leaves open which positive orbits occur.
+\end{abstract}
+\maketitle
+
+\section{Three readings of one addition}
+
+Let $x_0$ be a positive odd integer. Iterate
+\begin{equation}\label{law}
+    a_i=3x_i,\qquad g_i=v_2(a_i+1),\qquad
+    x_{i+1}=(a_i+1)/2^{g_i}.
+\end{equation}
+These are the odd visits of the shortcut map, which halves an even
+state and sends an odd $x$ to $(3x+1)/2$. Initial halvings can be
+discarded. We use the term \emph{escape} for a nonrepeating positive
+orbit. Such an orbit leaves every bounded set.
+
+Fix an embedding of $\overline{\Q}$ into $C=\C_2$, the completed
+algebraic closure of $\Q_2$. For positive rational numbers choose
+their compatible positive real $2$-power roots in $\overline{\Q}$
+before using this embedding. Write $\ttm a$ for the Teichmüller lift
+of that system, defined precisely in Section~\ref{s:period}. It is
+multiplicative. The two terms
+\[
+ E_x=\ttm{3x}+1-\ttm{3x+1},\qquad U_x=E_x/E_1
+\]
+belong to $\Ainf=W(\OO_{C^\flat})$, and $U_x$ is a unit.
+At the untilt map $\theta$ both the numerator and denominator vanish.
+The quotient is taken in the ring, before applying $\theta$.
+With Witt Frobenius $\varphi$, write $u_j(x)=\spc{j}(U_x)$ for
+$j\in\Z$. Two readings are elementary:
+\begin{equation}\label{example}
+ u_1(x)=x,\qquad
+ u_{-1}(x)=\frac{1+\sqrt{3x}-\sqrt{3x+1}}{\sqrt3-1}.
+\end{equation}
+The central reading $u_0$ is a ratio of first-order terms. It is
+transcendental over $\Q_2$ at every odd $x>1$.
+
+Put $t_i=\sum_{a<i}g_a$, the actual shortcut times counted from
+the first odd visit. We keep those times as exponents and insert zeros
+at even departures. Use a single series of formal primitives
+\begin{equation}\label{series}
+ \mathcal F(z)=\sum_{i\ge0}\frac{U_{x_i}-1}{3x_i+1}
+                  \frac{z^{t_i+1}}{t_i+1}\ \in\ \Ainf[1/2][[z]],
+ \qquad F_j(z)=\spc j(\mathcal F(z)).
+\end{equation}
+All specializations are coefficientwise. The weight in~\eqref{series}
+has two uses. It reveals the pole at the preimage of zero, and it
+makes the first-order response to changing the roots of two an
+explicit function of the outgoing gap. Taking a primitive tests the
+residue of an eventual lap.
+
+A series is D-finite over $C(z)$ if it satisfies a nontrivial linear
+differential equation over that field. It is differentially algebraic
+if it satisfies a nonzero polynomial equation over $C(z)$ in itself
+and finitely many derivatives. In characteristic zero algebraic series
+are D-finite, and D-finite series are differentially algebraic.
+
+\begin{theorem}[Frobenius trichotomy]\label{t:main}
+For each $j\in\Z$ the same alternatives hold over $C(z)$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Odd orbit & $F_j$\\
+\midrule
+Reaches $1$ & Polynomial\\
+Eventually cycles without $1$ & D-finite and transcendental\\
+Escapes & Differentially transcendental\\
+\bottomrule
+\end{tabular}
+\end{center}
+No logarithmic independence hypothesis is used in this theorem.
+\end{theorem}
+
+Theorem~\ref{t:ind} also gives, on escape, a countable family
+of series algebraically independent together with all derivatives,
+involving only rational functions of the integer states. The differentials at the untilt in
+Section~\ref{s:period} and the derivatives in $z$ in these theorems
+are distinct operations.
+
+For $h\ge1$ put $n=2^h$ and $K_h=\Q(\mu_{2n},2^{1/n},3^{1/n})$.
+The second theorem compares the fields of \emph{the same} edges.
+Let $M_m$ be the matrix with rows $(v_q(x_i))_{q>3}$ for
+$0\le i\le m$, omitting zero columns. Write $s_1,\ldots,s_r$ for
+its positive Smith factors. Use $(a)_+=\max(a,0)$.
+
+\begin{theorem}[Fields of specialization]\label{t:fields}
+For every $m,h\ge1$,
+\begin{align}
+ L_{h,m}&=K_h(u_{-h}(x_i):0\le i<m)
+         =K_h(x_i^{1/n}:0\le i\le m),\label{field}\\
+ \log_2[L_{h,m}:K_h]&=\sum_{\nu=1}^r(h-v_2(s_\nu))_+ .\label{smith}
+\end{align}
+Every place of $K_h$ over two or three splits completely in this
+relative extension. On an escape the degrees tend to infinity with
+$m$ even with $h=1$ fixed. At the positive shifts all values are rational.
+
+At the central shift let $\lambda_a$ be the period of Section~\ref{s:period}
+and $B=\Q(\lambda_2,\lambda_3)$. Under the logarithm hypothesis
+of Section~\ref{s:logs},
+\begin{equation}\label{bridge}
+ \boxed{\displaystyle
+ \tdeg_B B(\lambda_{x_0}, u_0(x_i):0\le i<m)
+       =\lim_{h\to\infty}\frac{\log_2[L_{h,m}:K_h]}{h}
+       =r.}
+\end{equation}
+This last identity is separate from Theorem~\ref{t:main}.
+\end{theorem}
+
+The limit in~\eqref{bridge} fixes the window first. At finite height
+a nontrivial Smith factor can matter. For $25\mapsto19$, the matrix
+on the primes $5,19$ has rows $(2,0),(0,1)$, so the right side of
+\eqref{smith} is $2h-1$. The loss from omitting the initial period
+on the left of~\eqref{bridge} is at most one.
+
+\subsection{Motivation and scope}
+Scholze's account of the proposed global geometry emphasizes the
+possibility of varying addition on a multiplicative object and a
+potential theory of arithmetic differentials~\cite{scholze,mo}.
+We work in the established local theory of perfectoid fields
+\cite{bms,sw}. All period-ring statements below are at the single
+prime two. We use neither a conjectural global shtuka nor any
+identification of this construction with an arithmetic Kodaira--Spencer
+class.
+
+Our earlier history series~\cite{history} records the odd visits in
+the exponents of a characteristic-two series. Here we use an addition
+defect as the \emph{coefficient} in characteristic zero. The separation
+at negative shifts will use an integral polynomial estimate as in
+\cite{forest}. Its divisibility interpretation via trace tensors is
+given in Section~\ref{s:trace}. We make no priority claim.
+
+\section{The first-order quotient in the period ring}\label{s:period}
+
+Use the multiplicative presentation of $\OO_{C^\flat}$ by compatible
+sequences of $2$-power roots in $\OO_C$. For a positive integer $a$
+let $a^\flat=(a,a^{1/2},a^{1/4},\ldots)$ with the choices of
+Section~1, and let $\ttm a=[a^\flat]$. For rational quotients we
+use the localization at $\ker\theta$. The map $\theta$ sends a
+Teichmüller lift to the zeroth entry. For general systems with unit
+zeroth entry, brackets below refer to the chosen entire system.
+In particular let $\epsilon=(1,-1,\zeta_4,\zeta_8,\ldots)$ be a
+compatible system of primitive roots of unity and put
+\[
+ \mu=[\epsilon]-1,\qquad
+ \xi=[\epsilon^{1/2}]+1,\qquad
+ \mu=\xi\,([\epsilon^{1/2}]-1).
+\]
+We use the facts that $\ker\theta=(\xi)$, $\xi$ is a non-zero-divisor
+and $\theta\varphi(\xi)=2$~\cite[\S3]{bms}. In the localization at
+$\ker\theta$, $\mu$ also generates the ideal because the other
+factor has image $-2$. In $\Ainf$ an element is a unit precisely
+when its image under $\theta$ is a unit of $\OO_C$, by reduction of
+the zeroth Witt coordinate to the residue field. The same criterion
+holds for $\theta\varphi$, which squares that residue.
+
+\begin{lemma}\label{l:generator}
+For every odd $x>0$, $E_x$ generates $\ker\theta$. For $j\ne0$ put
+$s=2^j$ with the fixed compatible roots. Then
+\begin{equation}\label{power}
+ u_j(x)=\frac{1+(3x)^s-(3x+1)^s}{1+3^s-4^s}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The sum defining $E_x$ vanishes at $\theta$. Its value at $\theta\varphi$
+is $-6x$, so the image of $E_x/\xi$ there is the unit $-3x$.
+This proves the first assertion. Frobenius on the compatible systems
+gives~\eqref{power}. The denominator is nonzero by strict concavity
+or convexity of the positive power in the original real embedding.
+\end{proof}
+
+Use $\theta$ also on the localization and define
+\begin{equation}\label{lambda}
+ \lambda_a=\theta\left(\frac{\ttm a/a-1}{\mu}\right).
+\end{equation}
+Expansion modulo $\mu^2$ proves $\lambda_{ab}=\lambda_a+\lambda_b$.
+For a system with zeroth entry in $\Z_2^\times$ the value lies in $\frac12\OO_C$, since
+the numerator is divisible by $\xi$ in $\Ainf$ and $\theta(\mu/\xi)=-2$.
+For the system $\epsilon$ it equals one. On $\epsilon^t$ for
+$t\in\Z_2$ it equals $t$, since the resulting additive map is
+bounded, hence continuous. In particular changing a system of roots
+with the same zeroth entry changes~\eqref{lambda} by a member of
+$\Z_2$.
+
+For a positive odd integer $a$ we have
+\begin{equation}\label{logcoord}
+ \lambda_a=b_a\lambda_3+c_a,\qquad
+ b_a=\frac{\log_{(2)}a}{\log_{(2)}3}\in\Z_2,\qquad
+ c_a\in\tfrac12\Z_2 .
+\end{equation}
+Here $\log_{(2)}$ denotes the $2$-adic logarithm killing torsion.
+Indeed $\Z_2^\times=\{\pm1\}\cdot 3^{\Z_2}$ since $-3$ generates
+$1+4\Z_2$ topologically. The powers of $3^\flat$ by $\Z_2$ are
+defined by continuity, as its residue is one. Concretely, at each
+fixed root level the integer powers extend continuously to $\Z_2$
+by the principal-unit property in a finite dyadic field. The periods
+of these powers are $t\lambda_3$ by bounded additivity.
+Represent a possible sign by $\epsilon^{1/2}$, whose zeroth entry
+is $-1$, and then correct the system by a power of $\epsilon$.
+This proves~\eqref{logcoord}.
+
+\begin{lemma}[Independent translations]\label{l:kummer}
+The periods $\lambda_2,\lambda_3$ are algebraically independent over
+$\Q_2$. There is a continuous field automorphism of $C$ fixing $\Q_2$
+and all $\lambda_a$ for positive odd $a$, and translating $\lambda_2$
+by a nonzero constant in $\Z_2$.
+\end{lemma}
+\begin{proof}
+Let $\chi$ be the dyadic cyclotomic character and let $\kappa_a$
+be the Kummer cocycle defined by the ratios of the conjugated roots
+of $a$ to the chosen ones, using $\epsilon$ for exponents. Thus
+$\kappa_a(gh)=\kappa_a(g)+\chi(g)\kappa_a(h)$. For $g$ in
+$H=\ker\chi$ one has
+$g\lambda_a=\lambda_a+\kappa_a(g)$, since $g$ fixes $\mu$.
+
+The image of $H$ under $(\kappa_2,\kappa_3)$ is compact by continuity
+of the cocycles and compactness of $H$. Thus it is a closed additive
+subgroup of $\Z_2^2$, hence a $\Z_2$-module. If its rank were less
+than two, some $A,B\in\Z_2$, not both zero, would make
+$c=A\kappa_2+B\kappa_3$ vanish on $H$. This cocycle would factor
+through the abelian group $\chi(G_{\Q_2})$. Commuting two elements,
+one with cyclotomic value different from one, gives
+$c(g)=d(\chi(g)-1)$ for a fixed $d\in\Q_2$. Multiply through by
+a power of two to arrange $d\in\Z_2$.
+
+For each $m$ take nonnegative integers $a,b$ representing the scaled
+$A,B$ modulo $2^m$. The product of the chosen $2^m$th roots of two and three raised to
+$a,b$, respectively, multiplied by
+$\zeta_{2^m}^{-d}$, is fixed by $G_{\Q_2}$, so belongs to $\Q_2$.
+Valuation implies $2^m\mid a$. The description
+$\Z_2^\times=\{\pm1\}\cdot3^{\Z_2}$ then gives $2^m\mid b$.
+This contradicts the nonzero pair. The image thus contains
+$2^c\Z_2^2$ for some nonnegative integer $c$. A polynomial over
+$\Q_2$ vanishing on the two periods would vanish on their translate
+by this whole grid, hence be zero by the univariate root bound
+twice. Translation in the first coordinate alone gives the last
+claim by~\eqref{logcoord}.
+\end{proof}
+
+
+Put $D=3\lambda_3-8\lambda_2$, which is nonzero by
+Lemma~\ref{l:kummer}. The central formula is
+\begin{equation}\label{central}
+       D u_0(x)=3x\lambda_{3x}-(3x+1)\lambda_{3x+1}.
+\end{equation}
+Indeed this is the quotient of the linear coefficients of $E_x$
+and $E_1$ modulo $\mu^2$ in the localization. We will use two facts
+about this formula.
+
+First the map $a\mapsto\lambda_a$ is injective on the multiplicative
+group of positive rationals. Write $a=2^m v$ with $v$ an odd
+rational unit. Equations~\eqref{logcoord} and Lemma~\ref{l:kummer}
+show that $\lambda_a=0$ forces $m=0$ and $\log_{(2)}v=0$, hence
+$v=1$. Clearing denominators gives the corresponding statement for
+rational linear relations. In particular we can test a rational
+linear relation by comparing prime valuations.
+
+Second, if $u_0(x)$ were algebraic over $\Q_2$, comparing the
+$\lambda_2$ coefficients using Lemma~\ref{l:kummer} gives
+$u_0(x)=g\cdot(3x+1)/8\in\Q$, where $g=v_2(3x+1)$. Algebraic independence
+persists over algebraic extensions. Comparing prime valuations in
+\eqref{central} now shows that $3x$ and $3x+1$ have no prime factors
+outside $2,3$, since they are coprime. Hence $3x=3^b$ and $3x+1=2^g$.
+The latter number is $2$ or $4$ modulo eight, so $g\le2$ and $x=1$.
+Conversely $u_0(1)=1$. This uses no independence conjecture about
+ordinary logarithms.
+
+\section{Inverse Frobenius and radical fields}\label{s:inverse}
+
+\begin{proof}[Proof of~\eqref{field} and~\eqref{smith}]
+Fix $h\ge1$, $n=2^h$. The nonzero denominator in~\eqref{power}
+belongs to $K_h$. Put $\alpha=(3x)^{1/n}$ and
+$\beta=(3x+1)^{1/n}$. Over $K_h$ the element $\alpha-\beta$
+generates the same field as the pair. An automorphism of the joint
+radical extension fixing the difference has
+$(\zeta-1)\alpha=(\eta-1)\beta$ for some $\zeta,\eta\in\mu_n$.
+If either multiplier is one both are. Otherwise $\alpha/\beta$
+belongs to $K_h$, so the automorphism must have $\zeta=\eta$.
+This too forces both to be one since $\alpha\ne\beta$.
+Removing the known roots of two and three gives~\eqref{field}.
+
+The field $K_h$ is unramified at $q>3$, by the discriminants of the
+defining binomials and the cyclotomic field. A positive rational number
+can therefore be an $n$th power there only if every valuation at such
+$q$ is divisible by $n$. Conversely that condition suffices since the
+roots of two and three are present. By the Kummer pairing
+\cite[Thm.~1.1]{kummer} the relative degree equals the size of the
+image of the row group of $M_m$ modulo $n$. Smith reduction gives
+\eqref{smith}.
+
+At two an odd rational unit has the form $\pm3^t$ with $t\in\Z_2$.
+Reduce $t$ modulo $n$, absorbing the remaining factor in a local
+$n$th power. At three use $\Z_3^\times=\{\pm1\}(1+3\Z_3)$, with the
+$n$th power map invertible on principal units. Each completion of
+$K_h$ in question contains the required roots of the sign and of
+two and three, and all their conjugates. Thus every generating
+polynomial splits in each such completion. This proves complete
+relative splitting.
+\end{proof}
+
+\begin{proposition}[A fixed field at depth two]\label{p:pell}
+For a positive odd $x$ prime to three and $h\ge2$,
+\[
+                   u_{-h}(x)\in K_h\quad\Longleftrightarrow\quad x=1 .
+\]
+At $h=1$ there are infinitely many exceptions to this equivalence.
+\end{proposition}
+\begin{proof}
+Put $y=(3x+1)/2^g$ as in~\eqref{law}. Both odd integers are prime
+to three. The field computation on this single edge would make both
+fourth powers, say $x=b^4$, $y=c^4$. Then $g=2$ by reduction modulo
+sixteen, and
+\[
+                     (2c^2)^2-3b^4=1.
+\]
+The classical result of Ljunggren in~\cite[Lem.~4.6]{pell} gives
+$|b|\in\{0,1,2\}$, leaving only $x=1$. The converse is immediate.
+
+For the exception at depth one write
+$A+B\sqrt3=(2+\sqrt3)^{2j+1}$ with $j\ge0$. Here $A$ is even and
+$B$ odd by the recurrence on multiplication by $7+4\sqrt3$.
+Then $3B^2+1=A^2$, and~\eqref{example} lies in $K_1$ at $x=B^2$.
+There are infinitely many distinct such $B$ prime to three. For
+example take exponents $1$ modulo the order of $2+\sqrt3$ in the
+finite unit group modulo three and odd. These edges need not be
+successive edges.
+\end{proof}
+
+\section{Separation along the actual path}\label{s:separate}
+
+Put $d_i=3x_i(3x_i+1)$. The identity
+\begin{equation}\label{unit}
+ \left(1-(\sqrt3-1)u_{-1}(x_i)\right)^2
+     =6x_i+1-2\sqrt{d_i}
+\end{equation}
+exhibits a positive real quadratic unit of norm one. The radicand
+is nonsquare because $3x_i$ and $3x_i+1$ are consecutive positive
+integers.
+
+\begin{theorem}[Short intervals of independent square classes]\label{t:window}
+Select $r\ge1$ distinct edge indices $i_1<\cdots<i_r$. Let
+$T=\sum_{i=i_1}^{i_r-1}g_i$ be their span in shortcut steps.
+If their $d_i$ have dependent rational square classes, then
+\begin{equation}\label{cost}
+             \log x_{i_1}\le C r(1+T)
+\end{equation}
+for an absolute constant $C$. In particular on first reaching a
+sufficiently large odd record $X$, the last
+$\lfloor\frac14\sqrt{\log X}\rfloor$ edges leading to it have
+independent square classes, provided that many edges precede it.
+Logarithms here are natural.
+\end{theorem}
+\begin{proof}
+Restart the time at $i_1$ and call the initial odd state $u$. In the
+following calculation indices are relative to this restart. With
+$t_j=\sum_{i<j}g_i$ write
+\[
+ x_j=3^j2^{-t_j}(u+B_j),\qquad
+ B_j=\sum_{a<j}2^{t_a}/3^{a+1}.
+\]
+The $B_j$ strictly increase and
+\begin{equation}\label{roots}
+ 3x_j(3x_j+1)=(3^{j+1}2^{-t_j})^2(u+B_j)(u+B_{j+1}).
+\end{equation}
+For any nonempty subcollection the earliest left endpoint is
+a simple root of the product as a polynomial in $u$. Consecutive
+edges sharing an intermediate endpoint do not affect this assertion.
+
+Let $l$ be the last selected relative index. Multiply each linear
+factor by $3^{l+1}$ and use $Z=3^{l+1}u$. All roots of the resulting
+monic integer polynomial have absolute value at most
+$3^{l+1}2^T$, since $t_l=T$ and $\sum_{a\ge0}3^{-a-1}=1/2$.
+The change of value is a rational square factor. No bound on the
+gap \emph{after} the last selected index has been used.
+
+We recall the elementary polynomial gap bound
+\cite[Lem.~4.1]{forest}. A monic nonsquare $P\in\Z[Z]$ of degree
+$2b$ and root bound $R\ge2$ cannot take a square value at integers
+$Z>(32R)^{4b}$. Indeed expand
+$z^{2b}P(1/z)$ to the power $1/2$ at zero with constant term one.
+The coefficient of order $i$ has denominator dividing $4^i$ by the
+binomial formula and modulus at most $(3/2)^b(2R)^i$ by Cauchy's
+estimate. The polynomial part $Q$ of $\sqrt{P}$ therefore has
+denominator dividing $4^b$, and for $Z\ge4R$ the tail is at most
+$2(3/2)^b(2R)^{b+1}/Z$. In the stated range this is less than $4^{-b}$.
+An integral square root would equal $Q(Z)$. But the nonzero integer
+polynomial $4^{2b}(P-Q^2)$ has coefficients bounded by
+$16^b((1+R)^{2b}+(b+1)(3R)^{2b})\le(32R)^{3b}$. The ordinary root
+bound rules out such equality.
+
+Applying this to a relation, with $b\le r$, $l\le T$, proves
+\eqref{cost}. For the record assertion put
+$r=\lfloor\frac14\sqrt{\log X}\rfloor$ and restart $r$ edges before
+the record. Then $X/2^r\le u\le X$ since odd steps grow by at most
+two. Also $2^{t_r} X\le4^r u$, whence $t_r\le2r$. Thus $R=12^r$
+suffices for every subproduct. We have $3^r u>(32\cdot12^r)^{4r}$
+eventually, since $4\log(12)/16<1$.
+\end{proof}
+
+\begin{corollary}\label{c:degree}
+On any escape, for every fixed $h\ge1$ the degrees in~\eqref{field}
+are unbounded. More precisely, for any $r$ independent edges in
+Theorem~\ref{t:window} a window including their endpoints satisfies
+$\log_2[L_{h,m}:K_h]\ge h(r-2)$.
+\end{corollary}
+\begin{proof}
+Removing the coordinates at two and three from the square-class
+vectors loses at most two dimensions. The remaining vectors are
+sums of the corresponding endpoint rows modulo two. Thus there are
+at least $r-2$ odd Smith factors in~\eqref{smith}. The record
+hypothesis eventually holds on escape since $x_m\le2^m x_0$.
+\end{proof}
+
+\begin{corollary}[A fixed field admits few visits]\label{c:scarce}
+On any escape, for each fixed number field $K\subset C$ and $h\ge1$,
+\[
+ \#\{i<N:u_{-h}(x_i)\in K\}\ll_{K,x_0,h}\frac{N}{\log(2+N)} .
+\]
+\end{corollary}
+\begin{proof}
+Enlarge $K$ to contain $K_h$. Each admitted visit supplies
+$\sqrt{d_i}$ in $K$ by the single-edge argument. A number field
+has only finitely many quadratic subfields by passing to its finite
+normal closure. Discard the at most $\sqrt N$ visits with
+$x_i<\sqrt N$ by distinctness. For each remaining class two visits
+in it must be separated by $\gg\log N$ shortcut steps, by
+\eqref{cost} with $r=2$. The total clock is at most
+$2N+\log_2 x_0$ by telescoping $2^{g_i}x_{i+1}\le4x_i$.
+\end{proof}
+
+
+\section{Differential equations and the three readings}
+
+Two elementary lemmas explain why the proofs on opposite sides
+of the central point are different.
+
+\begin{lemma}[The coefficient field]\label{l:DA}
+If a formal series $f(z)\in C[[z]]$ is differentially algebraic over
+$C(z)$, all its coefficients lie in a single finitely generated field
+over $\Q$. In particular, if they are algebraic over $\Q$, they lie
+in one number field.
+\end{lemma}
+\begin{proof}
+Clear denominators in a polynomial differential equation
+$P(z,f,\ldots,f^{(r)})=0$, choosing the least order $r$ and then
+least degree in $f^{(r)}$. Its partial derivative with respect to the
+highest variable is nonzero on the solution by characteristic zero
+and minimality. Write $P_j$ for the partials in the derivative variables
+evaluated at the solution. Put
+\[
+ s=\min_{P_j\ne0}(\ord_z P_j-j),\qquad
+ B(N)=\sum_j [z^{s+j}]P_j\, N(N-1)\cdots(N-j+1).
+\]
+Use coefficient zero at a negative index and an empty product of one.
+The falling factorials show $B$ is nonzero. For large $N$ compute
+the equation at the truncation before degree $N$. Linearization
+at $f$ gives its degree $N+s$ coefficient as $-B(N)[z^N]f$.
+Indeed terms of degree higher than $N$ in the omitted tail contribute
+only above $N+s$, and quadratic errors have order at least $2(N-r)$.
+Thus all sufficiently late coefficients are obtained by field
+operations from the preceding ones, finitely many coefficients of
+$P$ and those of $B$. This is the separant argument familiar from
+the study of arithmetic properties of differentially algebraic series
+\cite{kr}. Finally the relative algebraic closure of $\Q$ in a
+finitely generated extension is finite. After choosing a transcendence
+basis, degrees of finite constant extensions are bounded by the degree
+over the rational function field.
+\end{proof}
+
+\subsection{Isolated primes in a differential equation}
+
+We need a denominator restriction which concerns where a prime
+can occur, independently of how large the coefficients are.
+For a rational number, a denominator prime means a prime of
+strictly negative valuation. Say a series $\sum a_n z^n\in\Q[[z]]$
+has \emph{isolated denominator primes} if for every fixed $L$ only
+finitely many primes occur in the denominators of two coefficients
+at distinct indices at distance at most $L$. Zero coefficients
+have no denominator primes. Set $\delta=z\,d/dz$.
+
+\begin{theorem}[Isolated denominators]\label{t:isolated}
+If $f=\sum a_nz^n\in\Q[[z]]$ has isolated denominator primes and
+is differentially algebraic over $C(z)$, there are a nonzero
+$P\in\Z[T]$ and a finite set of primes $S$ such that
+\begin{equation}\label{Sintegers}
+              P(n)a_n\in\Z[S^{-1}]\qquad(n\ge0).
+\end{equation}
+In fact one can take $\deg P$ at most the order of any given
+differential equation for $f$.
+\end{theorem}
+\begin{proof}
+The Euler operator may replace $d/dz$ over $C(z)$ by the triangular
+change of derivatives. Clear denominators. A relation over $C$
+among finitely many differential monomials including powers of $z$
+descends to $\Q$ by row reduction, since all their coefficients
+are rational. Fix an order bound $r$ and among such nonzero relations
+of order at most $r$ choose
+\[
+             R(z,f,\delta f,\ldots,\delta^rf)=0
+\]
+of least total degree in the $r+1$ differential variables $Y_0,\ldots,Y_r$.
+Let $R_j$ denote its partial derivative in $Y_j$.
+
+First consider \emph{any} such equation for a rational series $f$
+with the isolation property. Define its evaluated linearization by
+\begin{equation}\label{linearization}
+ \sum_{j=0}^r R_j(z,f,\ldots,\delta^rf)T^j
+                 =\sum_{l\ge0}Q_l(T)z^l .
+\end{equation}
+We claim that if the $Q_l$ have gcd one, then $f$ itself is integral
+away from finitely many primes. In fact a finite initial group
+$Q_0,\ldots,Q_L$ already has gcd one. Exclude the primes in the
+denominators of $R$, these finitely many polynomials, their B\'ezout
+identity for one, and $a_0,\ldots,a_L$. Also exclude the finitely many
+primes allowed by isolation for distance $L$.
+
+If at another prime $p$ the first bad coefficient is $a_N$,
+then $N>L$ and $a_{N+1},\ldots,a_{N+L}$ are all $p$-integral.
+In degrees $N,\ldots,N+L$ the only potentially nonintegral term
+in the equation at degree $N+l$ is $a_N Q_l(N)$. To see this,
+replace $a_N$ by zero before expanding. The Euler operator does not
+lower degrees, so quadratic terms in $a_N$ start at $2N>N+L$,
+and the coefficient of its linear term uses only the initial
+coefficients through $l<N$. Thus $Q_l(N)\equiv0\bmod p$ for
+$0\le l\le L$, contradicting the B\'ezout identity. This proves the claim.
+
+Return to the minimal-degree relation. The linearization is nonzero
+because some $R_j$ is nonzero and all nonzero partials have smaller
+degree. Let $P$ be the monic gcd of all $Q_l$ over $\Q$, of degree
+$b\le r$. It divides the \emph{unevaluated} polynomial
+$\sum R_j(z,Y)T^j$. Indeed each coefficient of the remainder on division
+by $P(T)$ has smaller total $Y$-degree than $R$ and vanishes on the
+solution. Minimality forces every such coefficient to be zero.
+
+Write $P=\sum_{j=0}^b p_j T^j$. In the coordinates $Y$ form the
+independent linear functions $W_i=\sum_j p_jY_{i+j}$ for
+$0\le i\le r-b$. The polynomial divisibility just proved means
+that the gradient of $R$ in $Y$ is in the span of their coefficient
+vectors over $\Q[z,Y]$, by identifying vectors with polynomials
+of degree at most $r$ in $T$. Complete these functions to a rational
+linear coordinate system. All partials in the added directions vanish,
+so in characteristic zero $R=H(z,W_0,\ldots,W_{r-b})$.
+Consequently $g=P(\delta)f$ solves $H$, and the chain rule says
+that the evaluated linearization of $H$ at $g$ is exactly
+\eqref{linearization} divided by $P(T)$. Its coefficients have gcd
+one. Multiplying $a_n$ by $P(n)$ preserves isolation outside a fixed
+finite set. The claim applied to $g$ gives~\eqref{Sintegers} after
+clearing the coefficients of $P$.
+\end{proof}
+
+The polynomial in~\eqref{Sintegers} can be necessary. For
+$f=-\log(1-z)$, the coefficients $1/n$ have isolated denominator
+primes and $\delta f$ is rational. No constant multiplier clears
+the infinitely many denominator primes.
+
+\subsection{Polynomial clearing is impossible along an escape}
+
+Put $t_0=0$, $t_i=g_0+\cdots+g_{i-1}$. Thus $t_i$ are precisely the
+positions at which the shortcut path departs from an odd state.
+
+\begin{lemma}[No polynomial clearing]\label{l:clearing}
+On an escape there are no nonzero $P\in\Z[T]$ and finite prime set
+$S$ such that
+\begin{equation}\label{clearcondition}
+               \frac{P(t_i)}{3x_i+1}\in\Z[S^{-1}]
+                      \quad\text{for all sufficiently large }i .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Assume otherwise and include two in $S$. Write $d=\deg P$.
+Choose a fixed integer $m$ so large that for $D_0=\lfloor\sqrt{md}\rfloor$
+one has
+\[
+              (D_0+1)^2>md,\qquad m-|S|>3D_0 .
+\]
+We keep $S$ fixed throughout.
+
+Since $t_N\le2N+\log_2 x_0$, one fixed block of $m$ successive
+gaps occurs on a set of positive upper density in the odd indices.
+Indeed at most $m t_{N+m}/H$ starts among the first $N$ have a gap
+above $H$ in this block. Choose $H$ sufficiently large and use the
+finite number of remaining patterns. We may also require
+$x_i\ge\sqrt{t_i}$ since the states are distinct and at most
+$O_{x_0}(\sqrt N)$ among the first $N$ can violate this bound.
+
+For the fixed pattern put $l_j=t_{i+j}-t_i$, $0\le j<m$.
+Use its affine branches to write
+\[
+       A_j(x_i)=2^{l_j}(3x_{i+j}+1)
+\]
+with affine linear $A_j\in\Z[X]$. Their roots are pairwise distinct.
+Indeed a branch starting at $-1/3$ sends it to zero and all further
+branches preserve nonnegativity. In particular the gcd of any two
+values $A_j(x_i)$ is bounded by the absolute value of a fixed nonzero
+integer, by eliminating $x_i$.
+
+Each ideal $(P(T+l_j),A_j(X))$ in $\Q[T,X]$ has colength $d$,
+including multiplicities. The space of polynomials of bidegree at most
+$(D_0,D_0)$ has dimension $(D_0+1)^2$. Thus some nonzero $R$ of that
+bidegree belongs to all the ideals. Multiply by one fixed integer to
+clear denominators in $R$ and in all its ideal expressions, keeping
+the same $S$. At every chosen position~\eqref{clearcondition} implies
+that the part outside $S$ of $A_j(x_i)$ divides $R(t_i,x_i)$.
+
+Each fixed prime in $S$ can take unbounded valuation in at most one
+of the $m$ values at a given position, since all pairwise gcds are
+bounded. More precisely, keep a largest valuation for that prime and
+bound each of the others by the maximum valuation of the pairwise
+resultants. Since $\log|A_j(x_i)|=\log x_i+O(1)$, the log of the
+least common multiple of the parts outside $S$ is at least
+$(m-|S|)\log x_i-O(1)$. Passing from product to lcm costs at most
+the sum of the logs of all pairwise gcds. But a nonzero $R(t_i,x_i)$
+would have logarithmic size at most $3D_0\log x_i+O(1)$.
+Therefore $R(t_i,x_i)=0$ on a set of positive upper density.
+
+This last conclusion is impossible. Choose an irreducible component
+over $\overline\Q$ carrying points of positive upper density.
+In prefixes with at least $\delta_0 N$ such hits list consecutive hits.
+The total shortcut time between them is $O_{x_0}(N)$. Thus infinitely
+many pairs have bounded time separation, and a fixed intervening
+word occurs infinitely often among them. Its map on the two coordinates
+is
+\[
+            (T,X)\mapsto(T+l,\alpha X+\nu),\qquad
+             l>0,\quad\alpha=3^a/2^l\ne1,\quad a\ge1 .
+\]
+The component has infinite intersection with its inverse image,
+so is invariant by B\'ezout. Translate the fixed point of the second
+coordinate to zero. The defining polynomial then satisfies
+$Q(T+l,\alpha X)=cQ(T,X)$ for a nonzero constant $c$.
+Comparison of leading $T$-coefficients at each power $X^j$ forces
+$c=\alpha^j$. Thus only one power occurs and its coefficient is a
+periodic polynomial, hence constant. This leaves only a horizontal
+line, impossible for distinct states.
+\end{proof}
+
+\begin{corollary}[A rational observable]\label{c:observable}
+Suppose $R\in\Q(X)$ has exactly one finite pole, a simple pole
+at $-1/3$, and $b_i$ are arbitrary rational numbers with a common
+denominator. On escape the series
+\[
+                 \sum_{i\ge0}\big(R(x_i)+b_i\big)z^{t_i}
+\]
+is differentially transcendental over $C(z)$.
+\end{corollary}
+\begin{proof}
+If two odd departures are within $L$ shortcut steps then the two
+corresponding denominators $3x_i+1$ divide, up to factors of two,
+values of two nonproportional affine forms at the same integer.
+There are only finitely many intervening words of length at most
+$L$. The resultant argument above proves isolation. At all primes
+outside one fixed finite set, the polynomial part and $b_i$ are
+integral and the numerator constant of the simple fraction in $R$
+is a unit. Hence~\eqref{Sintegers} would imply~\eqref{clearcondition}.
+Theorem~\ref{t:isolated} and Lemma~\ref{l:clearing} prove the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+On a hit all coefficients of $F'_j$ are eventually zero. On a
+nonunit cycle the derivative is eventually periodic in its
+coefficients, including the zero entries within the lap of shortcut
+steps, and so is rational, making the primitive D-finite.
+It has no algebraic primitive if the sum of the derivative coefficients
+on a lap is nonzero. Indeed the rational derivative then has a simple
+pole at $z=1$ with nonzero residue. A derivative of an algebraic
+function cannot have this property. One can take a normalized
+field trace of an algebraic primitive to get a rational primitive,
+which has zero residue after differentiation.
+
+For $j\ne0$ the ratio in~\eqref{power} is strictly increasing in the
+positive real embedding. For $s>1$ both numerator and denominator
+are negative and the numerator decreases, and for $0<s<1$ they are
+positive and the numerator increases. Every nonunit state on the
+cycle therefore contributes positively. For $j=0$ multiply the
+lap sum by $D$ and use~\eqref{central}. The prime-three coordinate
+of the resulting rational combination of periods is
+\[
+              \sum_{i\text{ on lap}}\frac{3x_i-3}{3x_i+1}>0,
+\]
+since no state on a cycle is divisible by three. Hence the lap sum
+cannot vanish by injectivity of the rational period relations.
+
+Now suppose the path escapes. At $j=-h<0$, the coefficients
+of $F_j$ are algebraic numbers and generate fields of unbounded
+degree by Corollary~\ref{c:degree}, since the coefficients differ
+at positions $t_i+1$ from the $u_j(x_i)$ by invertible rational affine
+changes. Adjoining the fixed $K_h$ to a number field would still
+leave a number field. Apply
+Lemma~\ref{l:DA}.
+
+At $j>0$, the coefficients of $F'_j$ on odd departures are values of
+$R(X)=(u_j(X)-1)/(3X+1)$, a rational function with a genuine pole
+at $-1/3$. Indeed $u_j(-1/3)=2/(1+3^s-4^s)\ne1$. Apply
+Corollary~\ref{c:observable} with $b_i=0$. A differentially
+algebraic series has differentially algebraic derivative.
+
+At the centre, let $\sigma$ be the automorphism in
+Lemma~\ref{l:kummer}, translating $\lambda_2$ by $c\ne0$. The
+coefficient of $z^{t_i}$ in $D F'_0$ is
+\[
+       \frac{3x_i}{3x_i+1}(\lambda_3+\lambda_{x_i})
+           -g_i\lambda_2-\lambda_{x_{i+1}}-\frac{D}{3x_i+1}.
+\]
+Consequently
+\begin{equation}\label{extraction}
+ \boxed{\displaystyle
+ \frac{\sigma(D F'_0)-D F'_0}{c}
+       =\sum_{i\ge0}\left(-g_i+\frac8{3x_i+1}\right)z^{t_i} .}
+\end{equation}
+Differentially algebraic series are closed under differentiation,
+addition, constant multiplication and coefficient automorphisms.
+For clarity, a series is differentially algebraic precisely when
+its derivatives generate a field of finite transcendence degree
+over $C(z)$. In one direction take an algebraic dependence, and in
+the other differentiate an equation of minimal order and minimal
+degree in the last derivative, using its nonzero separant to recover
+all higher derivatives. The compositum of two such differential
+fields again has finite transcendence degree. Automorphisms transport
+the equation. Thus differential algebraicity of $F_0$ would
+contradict Corollary~\ref{c:observable} with $b_i=-g_i$.
+\end{proof}
+
+\section{Simultaneous independence of rational observations}\label{s:free}
+
+A denominator prime can be used to test a system of equations rather
+than a single series. This gives a consequence on the original
+shortcut orbit, without period rings. Write $y_0=x_0$ and
+$y_{t+1}=f_{\epsilon_t}(y_t)$, where $\epsilon_t=y_t\bmod 2$ and
+$f_0(Y)=Y/2$, $f_1(Y)=(3Y+1)/2$.
+
+\begin{theorem}[A countable family]\label{t:ind}
+For $a=1,2,\ldots$ put
+\[
+             G_a(z)=\sum_{t\ge0}
+         \frac{(y_t-1)(y_t-2)}{1+3^a y_t}\,z^t .
+\]
+On every nonrepeating positive path these series are differentially
+algebraically independent over $C(z)$. That is, no finite list of
+the series and their derivatives satisfies a nonzero polynomial
+relation over $C(z)$. On every eventually periodic path all $G_a$
+are rational, and on a hit at one they are polynomials.
+\end{theorem}
+
+\begin{proof}
+We first give the joint version of Theorem~\ref{t:isolated}. For a
+finite family of rational series, suppose for each fixed $L$ only
+finitely many primes occur in denominators of coefficients at two
+distinct pairs (series, index) whose indices differ by at most $L$.
+Here equal indices on different series count as distinct pairs.
+If the family is differentially algebraically dependent, at least
+one series admits polynomial clearing as in~\eqref{Sintegers}.
+
+Indeed choose a relation of minimal total jet degree within fixed
+order bounds, over $\Q$ by the same finite-dimensional linear
+argument. Omit series not involved. For each remaining series
+separately, take the monic gcd $P_i$ of the coefficients in $z$
+of the evaluated linearization in its own jet variables. Each
+linearization is nonzero. The remainder argument in the proof of
+Theorem~\ref{t:isolated} applies to each unevaluated gradient.
+The changes of linear coordinates act on disjoint variable blocks.
+Consequently the relation factors simultaneously through the jets
+of $P_i(\delta)f_i$, and each new evaluated linearization has gcd one.
+Choose a common truncation length $L$ supporting B\'ezout witnesses
+for all of them. For any sufficiently large bad prime choose the
+earliest bad coefficient across the transformed family. Its series
+is unique and within the next $L$ positions every other coefficient
+on every series is integral at that prime. The linearization
+argument applied to that single bad pair contradicts the corresponding
+B\'ezout witness. Thus all participating transformed series are
+integral outside a finite set.
+
+For $G_a$, the poles $-3^{-a}$ are disjoint under all positive-length
+branch words. A string of $l>0$ initial halvings sends $-3^{-a}$ to
+$-2^{-l}3^{-a}$, which is no designated pole. The first odd letter,
+if any, sends the current point to a nonnegative number. At the same
+position different $a$ give distinct roots. Thus the required joint
+isolation follows by the finite list of resultants for each fixed
+distance. This concerns a fixed finite list of $a$ at a time.
+
+It remains to exclude polynomial clearing of even one $G_a$. Its
+numerator is nonzero at the pole. Thus clearing would imply
+$(1+3^a y_t)\mid P(t)$ away from a fixed finite set of primes.
+Apply the proof of Lemma~\ref{l:clearing} with all shortcut positions
+in place of odd positions. For clarity, take $m$ consecutive steps
+with one fixed parity pattern on a positive-upper-density set of
+starts, retaining $y_t\ge\sqrt t$ by distinctness. Now the offsets
+are $0,\ldots,m-1$ and the forms are $2^j(1+3^a f_{w_j}(Y))$
+where $w_j$ is the prefix of length $j$. They have distinct roots
+by the pole argument. The identical bidegree and divisor estimates
+force a nonzero polynomial to vanish at the corresponding pairs
+$(t,y_t)$. Two hits on the same component a bounded positive time
+apart give the same invariant curve contradiction. Here the possible
+slopes are $3^u/2^l$ with $0\le u\le l$, still never one.
+This proves the assertion. The periodic and terminating cases follow
+by summing the series.
+\end{proof}
+
+The observation $G_1$ also yields a criterion in elementary terms.
+The formal primitive with derivative $G_1$ and constant term zero
+is algebraic exactly when the path reaches one. On any other cycle
+the summands have positive mean on a lap, and on escape the derivative
+is differentially transcendental. The implication from a positive
+integer initial condition to algebraicity is open.
+
+\section{Central transcendence degree}\label{s:logs}
+
+We isolate the additional input. We use the following statement only
+for finite lists of positive odd primes.
+\begin{quote}
+\textbf{Logarithm hypothesis.} Rationally linearly independent
+$2$-adic logarithms of algebraic numbers are algebraically independent
+over $\overline\Q$.
+\end{quote}
+This is a specialization of the logarithm independence result in
+\cite{logs}. We treat it as an explicit input. No replay of its formal
+proof is part of this paper.
+
+\begin{proof}[Proof of~\eqref{bridge} and the last part of Theorem~\ref{t:fields}]
+The logarithms of any finite list of distinct odd primes are rationally
+independent, by the kernel of the logarithm on rational units and
+unique factorization. Under the hypothesis the numbers $b_q$ of
+\eqref{logcoord}, for distinct primes $q>3$, are algebraically independent
+over $\Q$, by dividing the independent logarithms by $\log_{(2)}3$.
+The periods $\lambda_q$ for these primes are algebraically independent
+over $B$. In fact in any polynomial relation over $\Q$ among these
+periods and $\lambda_2,\lambda_3$, substitute~\eqref{logcoord}.
+By Lemma~\ref{l:kummer} this gives a zero polynomial in two variables
+over $\Q_2$. Fixing any nonzero coefficient in powers of $\lambda_2$
+before substitution, its highest homogeneous part in $\lambda_3$
+and the remaining periods gives a nonzero polynomial in the $b_q$
+by setting the $\lambda_3$ variable to one. This is impossible, and
+the arbitrary constants $c_q$ do not affect the highest part.
+
+By~\eqref{central} the recursion
+\[
+ (3x_i+1)\lambda_{x_{i+1}}
+    =3x_i(\lambda_3+\lambda_{x_i})
+        -(3x_i+1)g_i\lambda_2-Du_0(x_i)
+\]
+identifies the field on the left of~\eqref{bridge} with
+$B(\lambda_{x_i}:0\le i\le m)$. Modulo $B$, these elements are the
+linear forms in the independent $\lambda_q$ with coefficient matrix
+$M_m$. Their transcendence degree is its rank, which agrees with
+the slope in~\eqref{smith}. Removing $\lambda_{x_0}$ costs at most
+one. For a closed lap the loss is zero since the product of the
+recursion multipliers $3x_i/(3x_i+1)$ is strictly below one.
+
+On escape the ranks are unbounded by Corollary~\ref{c:degree}.
+Thus the coefficients of $F_0$ cannot lie in a finitely generated
+field, by~\eqref{bridge}, and Lemma~\ref{l:DA} applies.
+\end{proof}
+
+
+\section{The integral lattice of the first inverse shift}\label{s:trace}
+
+There is a direct relation to the trace tensor product formula
+of~\cite{trace}. It uses units of the actual edges. For a nonempty
+finite list of odd visits let
+\[
+ \omega_i=6x_i+1-2\sqrt{d_i},\quad
+ K=\Q(\omega_i:i\text{ on the list}),\quad
+ A=\Z[\omega_i:i\text{ on the list}] .
+\]
+Equation~\eqref{unit} recovers $\omega_i$ from the first inverse
+shift and the fixed root $\sqrt3$. These algebraic integers satisfy
+$\omega_i^2-(12x_i+2)\omega_i+1=0$.
+
+For $b\in A\setminus\{0\}$ put $T_b(X,Y,Z)=\operatorname{Tr}_{K/\Q}(bXYZ)$
+on an integral basis of $A$. Write $\Lambda_b$ for the limiting
+normalized real size per copy, and $\beta_p(b)$ for the limiting
+$p$-divisibility exponent per copy. More precisely, in the $n$th
+grouped power remove a tensor of slice rank at most $[K:\Q]^n/2$.
+For the real size minimize the Frobenius norm divided by
+$[K:\Q]^{n/2}$ and take the limiting $n$th root. For divisibility
+maximize the minimum entry valuation of the integral remainder and
+divide by $n$ before taking the limit. A slice factors a vector on one
+argument from a matrix on the other two. The input from the written
+proof~\cite[Thm.~1.1]{trace} is
+\[
+ \Lambda_b=|\operatorname{Nm}_{K/\Q} b|^{1/[K:\Q]}
+             |\operatorname{disc} A|^{3/(2[K:\Q])}
+           =\prod_p p^{\beta_p(b)}
+\]
+with exponents given by the corresponding valuations of these two
+factors. Here $\operatorname{disc} A$ concerns the generated order. Passing to a
+maximal order could change the answer.
+
+\begin{theorem}[The clock in the order]\label{t:pressure}
+On a list of $r$ independent edge square classes,
+\begin{align}
+     \log\Lambda_1&=\frac34\sum_i\log(48x_i(3x_i+1)),\label{real}\\
+     \beta_2(1)&=3r+\frac34\sum_i g_i .\label{clock}
+\end{align}
+On \emph{any} consecutive list $0\le i<m$, with
+$b_\pm=\prod_i(1\pm\omega_i)^2$,
+\begin{equation}\label{normratio}
+ \frac{\Lambda_{b_+}}{\Lambda_{b_-}}
+    =\prod_{i<m}\left(1+\frac1{3x_i}\right)
+    =\frac{2^{t_m}x_m}{3^m x_0},\qquad
+ \beta_2(b_+)-\beta_2(b_-)=t_m,
+ \quad t_m=\sum_{i<m}g_i .
+\end{equation}
+\end{theorem}
+\begin{proof}
+By independence the squarefree products of the $\omega_i$ form an
+integral basis of the generated order. Indeed they span by the
+quadratic equations and their number equals the degree. The individual
+trace discriminants are $(12x_i+2)^2-4=48x_i(3x_i+1)$.
+The trace matrix is the Kronecker product since all sign choices
+occur. Its normalized determinant is the product of the square roots
+of the individual discriminants. This proves~\eqref{real}
+and~\eqref{clock}. For the remaining assertions one can simply use
+\[
+       \frac{(1+\omega_i)^2}{(1-\omega_i)^2}
+                =\frac{3x_i+1}{3x_i}
+\]
+inside $K$. Hence the two weighted tensors themselves differ by
+the rational scalar in~\eqref{normratio}. Telescoping~\eqref{law}
+proves the formulas.
+\end{proof}
+
+The ratio calculation alone contains no new estimate on the size of
+an orbit. The discriminant calculation is stronger on independent
+blocks. Theorem~\ref{t:window} supplies such blocks of unbounded
+length before high records on any escape. For comparison, the mean
+logarithm of~\eqref{normratio} tends to $\log(4/3)$ on a hit, to a
+positive number strictly smaller than $\log(4/3)$ on any other cycle,
+and to zero on escape. These last three statements follow immediately
+from the product of positive factors.
+
+\section{Testing two possible routes to a return}\label{s:controls}
+
+\subsection{Interpolation at the positive Frobenius shifts}
+
+For fixed $x$, the rational values in~\eqref{power} at $j\ge1$ approach
+one dyadically. In fact
+\begin{equation}\label{flat}
+ \lim_{j\to\infty}2^{1-j}(u_j(x)-1)=\log_{(2)}x.
+\end{equation}
+There is a stronger obstruction to using these values to interpolate
+through the origin in the \emph{exponent} variable.
+
+\begin{proposition}
+A dyadic analytic germ $G(s)$ at zero with $G(2^j)=u_j(x)$ for
+all sufficiently large $j$ exists exactly when $x=1$.
+\end{proposition}
+\begin{proof}
+The analytic germ
+\[
+ H(s)=\frac{1+\exp(s\log_{(2)}(3x))}
+           {1+\exp(s\log_{(2)}3)}
+\]
+has $H(0)=1$, $H'(0)=\log_{(2)}x/2$. On the indicated powers
+of two, the unit exponentials agree with ordinary powers for large
+$j$. The omitted terms in~\eqref{power}, involving $(3x+1)^{2^j}$
+and $4^{2^j}$, have valuation at least $2^j$. The denominators have
+valuation one for large $j$. Thus the difference from $H(2^j)$ has
+order at least $2^j-2$. This proves~\eqref{flat} and forces any
+interpolating germ to equal $H$, since a nonzero germ of order $b$
+has valuation $bj+O(1)$ on these arguments.
+
+Equality would require, with $s=2^j$,
+\[
+ \left(\frac{3x+1}{4}\right)^s
+              =\frac{1+(3x)^s}{1+3^s}.
+\]
+These are rational numbers. If $x>1$, the left base is strictly less
+than $x$, while the right side is at least $x^s/2$ in the real
+metric. This fails eventually. At one the constant germ works.
+\end{proof}
+
+Thus treating a term below every Taylor order as identically zero
+would assume precisely the property one needs to prove, even on one
+edge of a terminating path.
+
+\subsection{A backward path of terminating starts}
+
+Construct $b_0=1$, $b_1=5$ and
+\[
+ b_{j+1}=(2^{l_j} b_j-1)/3>b_j,\qquad
+ l_j\in\{2,3,4,5\},\qquad 3\nmid b_{j+1}.
+\]
+For $b_j>1$ choose the parity of $l_j$ giving divisibility by three.
+Of the two candidates of that parity at most one gives divisibility
+by nine, since the ratio of the powers of two is four. Both give
+strict increase and an odd integer after division by three.
+Each edge is a genuine positive edge in the direction
+$b_{j+1}\mapsto b_j$. Every starting state reaches one.
+
+In the outward enumeration, for each fixed $h\ge1$ the coefficient
+field generated by the $u_{-h}(b_j)$ still has infinite degree.
+Indeed take arbitrarily many consecutive late vertices and read
+them in the forward direction. The span of $r$ edges is at most
+$5r$, so~\eqref{cost} gives independence by taking the initial
+state large enough for that $r$. Equations~\eqref{field}--\eqref{smith}
+apply to each such segment. The same complete local splitting at
+two and three holds, and Lemma~\ref{l:DA} gives differential
+transcendence of the series indexed in the outward direction.
+
+This example disproves an inference from infinite global degree
+and small local fields to the existence of a forward escape.
+It does not supply a counterexample to Theorem~\ref{t:main}, which
+keeps one forward starting integer.
+
+\subsection{A forward control for finite precision}
+
+Replace only the odd-state transition by $x_{i+1}=6x_i-5$ with
+$x_0=25$. Here $x_i=24\cdot6^i+1$ and $v_2(3x_i+1)=2$, so
+the same clock prescription and the first positive specialization give
+\[
+     F(z)=\sum_{i\ge0}\frac{6^{i+1}}{1+3\cdot6^{i+1}}
+                     \frac{z^{2i+1}}{2i+1}.
+\]
+The real coefficients of $F$ and $F'$ are bounded. Both series have
+integral coefficients tending to zero at two and at three, since
+$v_3(2i+1)\le i+1$ and grows at most logarithmically. Thus their
+reductions to every fixed precision at either prime are polynomials.
+
+Nevertheless $F$ is differentially transcendental. Indeed put
+$D_i=1+3\cdot6^{i+1}$. Then $\gcd(D_i,D_{i+h})\mid 6^h-1$ for
+$h>0$, proving isolation for $F'$. For any finite prime set one
+can keep the valuations of $D_i$ there equal to those of $D_0$
+along an infinite progression. At two and three they are zero.
+At each other specified prime impose $6^i\equiv1$ modulo that
+prime to one power higher than its order in $D_0$. The part of
+$D_i$ outside the set then grows exponentially, precluding division
+of a fixed nonzero polynomial in $2i$. Apply Theorem~\ref{t:isolated}.
+
+This is a control for a proposed inference from local approximation
+to a differential equation. The different transition is essential.
+For the actual orbit no bounded-degree conclusion can be drawn
+merely by exhibiting polynomials at each precision.
+
+\subsection{What remains}
+
+For any fixed integral shift $j$, a proof that $F_j$ is algebraic
+for every positive odd initial integer would settle the conjecture.
+At any one shift a nontrivial algebraic differential equation would
+exclude escape, but would still permit the nonunit periodic case.
+We have no construction forcing either equation. The identities
+of period rings alone are compatible with the alternative cases.
+
+\begin{thebibliography}{99}
+
+\bibitem{bms}
+B.~Bhatt, M.~Morrow and P.~Scholze,
+\href{https://arxiv.org/abs/1602.03148}{\emph{Integral $p$-adic
+Hodge theory}}, Publ. Math. IHÉS \textbf{128} (2018), 219--397.
+
+\bibitem{pell}
+T.~Kagawa, \href{https://www.ritsumei.ac.jp/~kagawa/kagawa.pdf}{\emph{Elliptic
+curves with everywhere good reduction over real quadratic fields}},
+doctoral dissertation, Waseda University, 1998, Lemma~4.6.
+
+\bibitem{kr}
+C.~Krattenthaler and T.~Rivoal, \href{https://arxiv.org/abs/2502.09259}{\emph{Arithmetic
+properties of the Taylor coefficients of differentially algebraic power
+series}}, arXiv:2502.09259.
+
+\bibitem{history}
+D.~Leen, \href{https://github.com/dleen/math/tree/6d8e78b10e1fe160266bb94e1f5c692350e20ece/preprints/16-frobenius-history-fields-collatz}{\emph{Frobenius
+history fields and an exact criterion for reaching 1}}, Preprint 16.
+
+\bibitem{forest}
+D.~Leen, \href{https://github.com/dleen/math/blob/b8e4f6af1853060589caab9f10eab651d05b9b3b/preprints/37-arboreal-independence/paper.pdf}{\emph{Maximal
+Galois actions in a quadratic correspondence along affine words}},
+Preprint 37, Lemma~4.1.
+
+\bibitem{trace}
+D.~Leen, \href{https://github.com/dleen/math/blob/eb0a39c54457ad513d69444df575430eae5524b4/preprints/38-product-formula-trace-tensors/paper.pdf}{\emph{A
+product formula for the approximation of trace tensors}}, Preprint 38,
+Theorem~1.1.
+
+\bibitem{kummer}
+H.~W.~Lenstra, \href{https://websites.math.leidenuniv.nl/algebra/Lenstra-Radical.pdf}{\emph{Galois
+groups of radical extensions}}, Theorem~1.1.
+
+\bibitem{logs}
+OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf}{\emph{The
+conjectures of Leopoldt and Gross--Kuz'min}}, December 11, 2026 edition,
+Theorem~1.1. See also the formal
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/PadicLogarithms/AlgebraicIndependence.lean}{logarithm statement}.
+
+\bibitem{mo}
+P.~Scholze, \href{https://mathoverflow.net/questions/508398/508426}{\emph{On
+the status of shtukas over $\operatorname{Spec}(\Z)$}} and
+\href{https://mathoverflow.net/a/519575}{\emph{On the proposed
+Diophantine applications}}, MathOverflow answers 508426 and 519575.
+
+\bibitem{scholze}
+P.~Scholze, \href{https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf}{\emph{Geometry
+and higher category theory}}, Lecture XIII, especially Conjecture~13.7.
+
+\bibitem{sw}
+P.~Scholze and J.~Weinstein,
+\href{https://people.mpim-bonn.mpg.de/scholze/Berkeley.pdf}{\emph{Berkeley
+lectures on $p$-adic geometry}}, Annals of Mathematics Studies 207,
+Princeton University Press, 2020.
+
+\end{thebibliography}
+\end{document}

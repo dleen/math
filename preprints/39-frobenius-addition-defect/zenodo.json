@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "title": "The Addition Defect on a Collatz Orbit: Frobenius Specialization and Differential Transcendence",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-12",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "In Fontaine's period ring the normalized addition defect of $3x+1$ gives rational, first-order and Kummer readings. At every integral Frobenius shift the orbit primitive is polynomial on a hit, D-finite and transcendental on a nonunit eventual cycle, and differentially transcendental on escape. Isolated denominator primes also yield a countable family of differentially algebraically independent observations on escape. A separate identity relating the central transcendence degree to a tower of radical fields assumes the stated logarithm independence hypothesis.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Collatz map",
+      "Perfectoid fields",
+      "Fontaine period rings",
+      "Kummer theory",
+      "Differential algebra"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/blob/main/preprints/39-frobenius-addition-defect/verify/verify_all.py",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "https://github.com/dleen/math/blob/main/preprints/37-arboreal-independence/paper.pdf",
+        "relation": "cites",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "identifier": "https://github.com/dleen/math/blob/main/preprints/38-product-formula-trace-tensors/paper.pdf",
+        "relation": "cites",
+        "resource_type": "publication-preprint"
+      }
+    ]
+  }
+}
