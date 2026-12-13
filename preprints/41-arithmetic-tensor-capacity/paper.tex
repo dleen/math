@@ -1,0 +1,912 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Arithmetic Tensor Capacity of Galois Extensions, Smith-Spectrum Recovery, and Addition-Ideal Obstructions},pdfauthor={David Leen}}
+\raggedbottom
+\emergencystretch=2em
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\rd}{\operatorname{rd}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CA}{\mathcal C}
+\newcommand{\TA}{\mathcal T}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\calF}{\mathcal F}
+\title[Arithmetic tensor capacity and marked jets]{Arithmetic Tensor Capacity of Galois Extensions,\\
+Smith-Spectrum Recovery, and Addition-Ideal Obstructions}
+\author{David Leen}
+\date{December 13, 2026}
+\subjclass[2020]{11R29, 11R32, 15A69, 13F35, 37P15}
+\keywords{Root discriminants, trace tensors, arboreal Galois groups, Smith normal form, Witt vectors, toric divisors}
+\begin{document}
+\begin{abstract}
+We minimize a trace-tensor approximation rate over number fields
+which recover a given Galois extension after abelian base change.
+The logarithmic optimum is three halves of the minimum logarithmic
+root discriminant. We give a finite formula for tame extensions of
+the rationals. Under rational $abc$ we compute the leading constant
+for growing windows of binary correspondence trees at every fixed
+depth. For split trace tensors, varying the scale of Taylor rows
+recovers every signed Smith exponent, including integral congruences.
+We also determine which addition defects survive in each Witt
+coordinate and the first nonintegral Taylor degree at a moving
+simple pole. The resulting bound for periodic gap words includes
+primes dividing the common divisor of the period and the total gap.
+\end{abstract}
+\maketitle
+
+\section{What a scalar rate records}
+
+An integral basis of a number field gives a three-dimensional array
+of traces of triple products. Its approximation rate determines the
+root discriminant \cite[Theorem~1.1]{trace}. Suppose the field is
+allowed to vary and must supply only the information still missing
+over the maximal abelian extension. Which ramified primes can be
+made cheaper simultaneously?
+
+The first issue is local. At a prime with involutory inertia,
+one can save a fraction of the cost by matching a switch with a
+quadratic character. Several conjugate switches can commute. Even
+then only one conjugate can account for fixed embeddings at that
+prime. The second issue is global. The matches at \emph{different}
+primes must commute. We give the precise optimization in Theorem~A
+and solve it in Theorem~B for a family where a single root switch
+precludes all deeper matches in its tree. At depth four the full
+field has leading coefficient $15$ and the optimum is $107/8$.
+
+On the split algebra the scalar rate measures an index. We let a
+list of observations enter the lattice at a variable scale. The
+successive slopes of the index recover the full relative Smith
+spectrum (Theorem~C). Finally we consider two questions about the
+observations themselves. Which coefficients can products of addition
+relations produce? At what degree must a rational deformation first
+fail integrality? Theorem~D answers these questions in the Witt
+and ordinary Taylor filtrations respectively. These are separate
+filtrations. Only Theorem~B and its asymptotic consequences use $abc$.
+
+\subsection{Normalization}
+For a fixed integral tensor $T$ with three legs of dimension $d$,
+group corresponding legs of its $n$th tensor power and put $N=d^n$.
+A slice factors one leg from the other two. Write $\sigma_{\C}$ for
+complex slice rank divided by $N$, and $v_p$ of an array for the
+minimum entry valuation, with $v_p(0)=+\infty$. Fix $0<\gamma<1$ and put
+\[
+ c_{\infty,n}=\inf_{\sigma_{\C}(Z)\le1-\gamma}
+ \frac{\|T^{\otimes n}-Z\|_F}{\sqrt N},\qquad
+ c_{p,n}=\sup_{\substack{\sigma_{\C}(Z)\le1-\gamma\\ Z\ {\rm integral}}}
+ v_p(T^{\otimes n}-Z).
+\]
+The first infimum uses complex arrays and the Euclidean coefficient norm.
+For the tensors here write $\lambda(T)=\lim c_{\infty,n}^{1/n}$ and
+$\beta_p(T)=\lim c_{p,n}/n$. In fact for a finite étale rational
+algebra of dimension $d$ and a full lattice $A$ of algebraic integers,
+take $T(x,y,z)=\Tr(xyz)$ on three copies of $A$. All observations
+are full and the multiplier is one. With $D=\disc A$ the determinant
+of the trace pairing, the parameter $a$ of \cite[Theorem~1.1]{trace}
+is $|D|^3$. Thus
+\begin{equation}\label{rate}
+ \lambda(T)=\prod_p p^{\beta_p(T)}=|D|^{3/(2d)},\qquad
+ \beta_p(T)=\frac{3v_p(D)}{2d}.
+\end{equation}
+These limits are independent of $\gamma$ and of the integral bases.
+The simultaneous assertion gives $T^{\otimes n}=Z_n+a^{e_n}R_n$
+with integral arrays, $\sigma_{\Q}(Z_n)=o(1)$,
+$e_n=n/(2d)-o(n)$ nonnegative integers and
+$\|R_n\|_F\le\sqrt N\exp(o(n))$. Here $\sigma_{\Q}$ uses rational
+slices. We take these limits for each fixed lattice before varying it.
+All unmarked logarithms are natural.
+
+\section{Carriers over the abelian closure}
+
+Work in one algebraic closure of $\Q$. Write $G_K$ for the absolute
+subgroup fixing $K$. Let $\rho:G_{\Q}\twoheadrightarrow G=\Gal(L/\Q)$
+correspond to a finite Galois extension. A \emph{faithful carrier}
+is a finite number field $E$, possibly nonnormal, such that
+\[
+ L\subseteq E\Q^{\ab},\qquad\text{equivalently}\qquad
+ \rho(G_E\cap G_{\Q^{\ab}})=1.
+\]
+Write $\rd(E)=|\operatorname{Disc}(E)|^{1/[E:\Q]}$ and
+$T_E(x,y,z)=\Tr_{E/\Q}(xyz)$ on $\OO_E$. Define
+\[
+ \CA(L)=\inf_{E\ {\rm faithful}}\log\rd(E),\qquad
+ \TA(L)=\inf_{E\ {\rm faithful}}\log\lambda(T_E).
+\]
+Both infima are finite since $L$ itself qualifies.
+
+For a finite set $\Sigma$ of rational primes put
+$b_\Sigma(E)=\sum_{v\notin\Sigma}d_v(E)\log v$, where
+$d_v(E)=\operatorname{ord}_v(\operatorname{Disc}(E))/[E:\Q]$ and
+$\operatorname{ord}_v(v)=1$.
+Suppose $L$ is tame outside $\Sigma$ and write $S$ for the ramified
+primes there. For $v\in S$ let $x_v$ generate the inertia image,
+$e_v=|x_v|$, $f_v=v-1$, and $m_v=\operatorname{lcm}(e_v,f_v)$.
+Choose $x_v$ by lifting a generator of tame inertia. For an abelian
+subgroup $A\le G$ set
+\begin{equation}\label{average}
+ R_v(A)=\max_{\substack{d\mid f_v,\ h\in A\\h^{f_v/d}=1}}
+ \frac{1}{m_v}\sum_{\substack{0\le r<m_v\\d\mid r}}
+ \frac{\ind_{\{h^{r/d}\in (x_v^r)^G\}}}{|(x_v^r)^G|}.
+\end{equation}
+Here $x^G$ denotes the conjugacy class, and $d$ is positive.
+The $r=0$ term is included.
+
+\begin{main}[Abelian-closure arithmetic tensor capacity]\label{A}
+For every finite Galois $L/\Q$ one has
+\[
+                         \boxed{\TA(L)=\tfrac32\CA(L).}
+\]
+With the preceding tame hypotheses the minimum outside $\Sigma$ is
+\begin{equation}\label{tame}
+ B_\Sigma:=\min_{E\ {\rm faithful}}b_\Sigma(E)
+ =\sum_{v\in S}\log v-
+ \max_{A\le G\ {\rm abelian}}\sum_{v\in S} R_v(A)\log v .
+\end{equation}
+If all nontrivial inertia outside $\Sigma$ has order two, with
+$2\in\Sigma$ or unramified, put $C_v=x_v^G$. Then
+\begin{equation}\label{diagonal}
+ B_\Sigma=\frac12\left(\sum_{v\in S}\log v-
+ \max_{H\le G\ {\rm elementary\ abelian}\ 2\text{-group}}
+ \sum_{\substack{v\in S\\H\cap C_v\ne\varnothing}}\frac{\log v}{|C_v|}\right).
+\end{equation}
+The trivial subgroup is allowed. In both formulas
+\begin{equation}\label{gap}
+ B_\Sigma\le\CA(L)\le B_\Sigma+\sum_{v\in\Sigma}d_v(L)\log v .
+\end{equation}
+In particular, if $L$ is tame at every finite prime, taking
+$\Sigma=\varnothing$ computes both full capacities exactly. The minimum of
+$\sum_{v\notin\Sigma}\beta_v(T_E)\log v$ is $\tfrac32 B_\Sigma$.
+\end{main}
+
+\begin{proof}
+Equation~\eqref{rate} gives both tensor assertions term by term.
+We prove \eqref{tame} by extending the diagonal argument of
+\cite[Theorem~1.1]{carrier} to powers of a tame generator.
+
+Write $\pi:G_{\Q}\to G_{\Q}^{\ab}$ for abelianization. For a carrier,
+$\rho|_{G_E}$ factors through a homomorphism
+$\phi:\pi(G_E)\to G$ by faithfulness. Its image $A$ is abelian.
+For $X=G_{\Q}/G_E$ the local different bound gives
+\begin{equation}\label{orbit}
+ d_v(E)\ \ge\ 1-\frac{\#(I_v\backslash X)}{|X|}.
+\end{equation}
+Indeed a local factor with ramification index $e$ and residue
+degree $f$ contributes $f$ orbits of length $e$ and discriminant
+exponent at least $f(e-1)$, with equality for tame extensions
+\cite[Chapters III--IV]{local}. This allows wild competitors.
+
+Choose $\tau_v\in I_v$ mapping to a topological generator of tame
+inertia and having pro-order prime to $v$. One can project a lift
+in its procyclic closure onto its prime-to-$v$ factor. Its image
+$u_v=\pi(\tau_v)$ has order exactly $v-1$. Indeed in any finite
+abelian quotient, modulo wild inertia a Frobenius lift acts on tame
+inertia by the $v$th power (its action on the prime-to-$v$ roots of
+unity in the tame radical description). Thus the order divides
+$v-1$, since the wild image is a $v$-group. Equality holds on
+$\Q(\zeta_v)$ by total ramification, also for $v=2$ with trivial
+group. Put $x_v=\rho(\tau_v)$.
+
+Write $\langle u_v\rangle\cap\pi(G_E)=\langle u_v^d\rangle$ with
+$d\mid f_v$ the index, and $h=\phi(u_v^d)$. If $\tau_v^r$ fixes
+$gG_E$, then $d\mid r$ and
+\[
+ \rho(g)^{-1}x_v^r\rho(g)=\phi(u_v^r)=h^{r/d}.
+\]
+For Haar-uniform $g$ the sheet is uniform and the conjugate is
+uniform in $(x_v^r)^G$. This gives the summand of \eqref{average}
+as an upper bound for the fixed fraction, with zero for $d\nmid r$.
+The bound is periodic modulo $m_v$. Average over a common multiple
+of $m_v$ and the order on $X$ of $\tau_v$. By orbit counting this
+bounds $\#(\langle\tau_v\rangle\backslash X)/|X|$ by $R_v(A)$.
+Full inertia can only decrease the orbit count. This proves the
+lower bound in \eqref{tame} with one common $A$.
+
+Choose maximizing data $A,(d_v^*,h_v)_{v\in S}$ in
+\eqref{average}--\eqref{tame}. Use the cyclotomic character
+$\chi$ on the product $U=\prod_{v\in S}(\Z/v\Z)^\times$.
+The image $z_v=\chi(\tau_v)$ generates the $v$th factor and is
+trivial elsewhere, since the other fields are unramified there.
+On $U'=\prod_v\langle z_v^{d_v^*}\rangle$ define
+$\psi(z_v^{d_v^*})=h_v$. The order conditions and commutativity
+make this a homomorphism. In the actual joint image
+$\Gamma=(\rho,\chi)(G_{\Q})$ take the subgroup
+\[
+ D=\Gamma\cap\{(\psi(z),z):z\in U'\}.
+\]
+The field fixed by its inverse image is faithful since $\chi$
+is abelian and $\psi(1)=1$. In $\Gamma$ the conjugacy class of
+$(x_v^r,z_v^r)$ equals $(x_v^r)^G\times\{z_v^r\}$ by surjectivity
+onto $G$. Its intersection with $D$ has exactly one point if
+$d_v^*\mid r$ and $h_v^{r/d_v^*}\in(x_v^r)^G$, and none otherwise.
+Counting fixed cosets on $\Gamma/D$ now gives equality in the average.
+Joint inertia is tame cyclic there, generated by $(x_v,z_v)$.
+No new finite prime ramifies outside $S$. At panel primes the
+cyclotomic extension used here is unramified. Unramified base
+extension preserves the local different exponent and ramification
+index, so the joint field has the same normalized exponent as $L$
+there. Passage to a subfield can only decrease it by the discriminant
+tower formula. This proves \eqref{gap}.
+
+For \eqref{diagonal}, take the pro-$2$ component of $\tau_v$ at
+each odd $v\in S$. It still maps to $x_v$. Every moved sheet lies
+in an inertia orbit of length at least two. All fixed sheets require
+the same conjugate of $x_v$ in $H=A[2]$, by the factorization
+through $\phi$. Thus at most
+$\ind_{\{C_v\cap H\ne\varnothing\}}/|C_v|$ of the sheets are fixed.
+Conversely choose $h_v\in H\cap C_v$ when possible and $h_v=1$
+otherwise. The product of the quadratic characters of
+$\Q(\sqrt{(-1)^{(v-1)/2}v})$, each sent into $H$ by mapping its
+nonidentity element to $h_v$, gives $\chi_H:G_{\Q}\to H$. Each
+signed radicand is $1\bmod4$ with absolute discriminant $v$.
+In particular the character introduces no dyadic ramification.
+Intersect the joint image of $(\rho,\chi_H)$ with the diagonal
+$\{(h,h):h\in H\}$. The same fixed-coset argument attains the
+bound, since all moved cycles have length two. This also proves
+\eqref{gap} for this particular minimizer.
+\end{proof}
+
+\subsection{The precise prime-order input}
+For clarity, \cite[Theorem~1.1]{carrier} itself assumes a prime $p$,
+a number field $F\supset\mu_p$, a finite panel $\Sigma$ containing
+the primes above $p$ and primes spanning $\operatorname{Cl}(F)/p$
+by their classes, and a possibly infinite Galois $T/F$ unramified at
+all finite places off the panel. Put $B=TF^{\ab}$. For a continuous
+surjection $\rho:G_F\twoheadrightarrow Q$ onto a finite group, require
+$\rho(G_E\cap G_B)=1$. With $n=[E:F]$ minimize
+$\sum_{v\notin\Sigma}w_v v(\mathfrak d_{E/F})/n$,
+$w_v=\log Nv/[F:\Q]$. Good inertia images must have order $1$ or
+$p$. For the latter set $S$, let $C_v=\rho(\tau_v)^Q$ for a pro-$p$
+lift generating the tame pro-$p$ quotient. The answer is
+\[
+ (1-p^{-1})\left(\sum_{v\in S}w_v-
+ \max_{H\le Q\ {\rm elementary\ abelian}\ p\text{-group}}
+ \sum_{\substack{v\in S\\C_v\cap H\ne\varnothing}}\frac{w_v}{|C_v|}\right).
+\]
+The auxiliary characters are Kummer characters in coordinates of
+$H\simeq\mu_p^r$. Prescribe valuations modulo $p$ at $S$, zero at
+other good places, correct the ideal class modulo $p$ with panel
+primes and divide by a $p$th power of an ideal to obtain a principal
+ideal. A generator gives the desired coordinate since units at good
+places give unramified characters. The panel cost is omitted.
+Our direct application takes $F=T=\Q$, $p=2$. The power average
+\eqref{average} is a separate extension over $\Q$ and requires
+no roots-of-unity hypothesis on the base.
+
+
+\begin{corollary}[Prime order over the rationals]
+Suppose each $e_v=p$ for one prime $p$, with tameness as in
+Theorem~\ref{A}. Then over $\Q$ one has
+\[
+ B_\Sigma=(1-p^{-1})\left(\sum_{v\in S}\log v-
+ \max_{H\le G\ {\rm elementary\ abelian}\ p\text{-group}}
+ \sum_{\substack{v\in S,\ p\mid v-1\\H\cap x_v^G\ne\varnothing}}
+ \frac{\log v}{|x_v^G|}\right).
+\]
+\end{corollary}
+\begin{proof}
+In \eqref{average} a proportion $1/p$ of powers have $p\mid r$
+and contribute at most one each. For $p\nmid r$ the class has
+size $|x_v^G|$ since raising to $r$ is a bijection on order-$p$
+elements. A match forces $p\mid f_v$ by the order condition on $h$,
+and powering back modulo $p$ gives a point of $A[p]\cap x_v^G$.
+Conversely take $d=1$ and $h$ such a point when both tests hold,
+and $h=1$ otherwise. All the bounds are attained. Replacing $A$
+by $A[p]$ leaves every test unchanged. For a match the auxiliary
+map is exactly a character of the cyclic group
+$(\Z/v\Z)^\times$ with image $\langle h\rangle$.
+\end{proof}
+
+\section{Binary forests on an actual window}
+
+Start at a positive integer $y_0=n$ and set $y_{i+1}=f_{y_i\bmod2}(y_i)$,
+where $f_0(X)=X/2$ and $f_1(X)=(3X+1)/2$. At each $y_i$, $0\le i<s$,
+grow a different tree, keeping entire paths, by iterating
+\[
+ (2y-x)(2y-3x-1)=\tfrac18,\qquad
+ y_\pm(x)=x+\tfrac14\pm\tfrac18\sqrt{D(x)},\qquad D(X)=16X^2+16X+6 .
+\]
+Let $L_k(y_i)$ be generated by all coordinates through depth $k$ and
+$L$ their compositum. Thus in \cite{forest} the words are the
+successive prefixes of the actual parity word, including the empty
+word. Put $W_k=\Aut(T_k)$ for the rooted binary tree, $W_0=1$.
+Write $H=\log n$ in this section.
+
+\begin{main}[Optimal cost of a forest]\label{B}
+Assume rational $abc$, namely $c\ll_\eta\rad(abc)^{1+\eta}$ for
+every $\eta>0$ and coprime positive integers $a+b=c$. For fixed
+$k\ge2$, $s\to\infty$ and $s^2=o(H)$,
+\[
+ \boxed{\displaystyle
+ \CA(L)=\left(2^k-1-\sum_{j=0}^{k-2}2^{-(2^j-1)}+o(1)\right)s\log n,
+ \qquad \TA(L)=\tfrac32\CA(L).}
+\]
+\end{main}
+
+The full group $G=W_k^s$ holds eventually without $abc$, since
+$\log_2 n\ge64s\,2^k(s+k)$ eventually, as required by
+\cite[Theorem~1.1]{forest} with $m=s-1$. The actual-window
+assumption also enters the prime estimates below.
+
+\begin{lemma}[Switch classes]\label{switch}
+Let $C_\ell$ be the conjugacy class of the plain switch at a vertex
+of depth $\ell-1$ in $T_k$, $1\le\ell\le k$. Then
+\[
+ |W_j|=2^{2^j-1},\qquad |C_\ell|=2^{\ell-1}|W_{k-\ell}|.
+\]
+For $k\ge2$ the maximum, over all abelian $A\le W_k$, of
+\[
+ D_k(A)=\sum_{\ell=1}^k\frac{2^{\ell-1}}{|C_\ell|}
+                      \ind_{\{A\cap C_\ell\ne\varnothing\}}
+\]
+is $D_k^*=\sum_{j=0}^{k-2}2^{-(2^j-1)}$. An elementary abelian
+subgroup attains it.
+\end{lemma}
+\begin{proof}
+The recursion $W_j=(W_{j-1}\times W_{j-1})\rtimes C_2$ gives the
+order by induction. A conjugate has a unique support vertex at
+depth $\ell-1$. It exchanges the two child subtrees by a rooted
+isomorphism in one direction and its inverse in the other, fixing
+the exterior pointwise. All these possibilities occur by transitivity
+on vertices of a given depth and independent relabelling of one
+child subtree. There are $|W_{k-\ell}|$ choices at each vertex.
+
+Every element of $C_1$ interchanges the two halves, even if the
+isomorphism between them is twisted. It conjugates any element of
+$C_\ell$ for $\ell>1$ to one supported in the opposite half. The
+two supports on leaves are disjoint and nonempty. Thus a subgroup
+meeting $C_1$ and abelian scores exactly $1/|W_{k-1}|$. One missing
+$C_1$ scores at most $\sum_{\ell=2}^k1/|W_{k-\ell}|$. Label the
+vertices by binary strings. The words $1^{\ell-2}0$ for
+$2\le\ell\le k$ are pairwise incomparable under the prefix order.
+Their plain switches have disjoint supports and generate an elementary
+abelian group attaining the latter sum. Its last term is $1$, strictly
+larger than $1/|W_{k-1}|$ for $k\ge2$.
+\end{proof}
+
+For example all $2^{k-1}$ plain bottom switches commute. Their subgroup
+contains the entire bottom class. The saved fraction at a prime of
+that class is still only $2^{1-k}$. For $k=1$ the one switch is
+central and the full compositum is abelian, of carrier cost zero.
+
+\begin{lemma}[Mass and omitted places]\label{mass}
+Under the assumptions of Theorem~\ref{B} there are disjoint sets of
+odd primes with products $M_{i,\ell}$, whose inertia generators lie in
+the classes $C_{i,\ell}$ supported in factor $i$ with class $C_\ell$,
+such that
+\begin{equation}\label{massformula}
+ \sum_{i,\ell}|\log M_{i,\ell}-2^\ell H|=o(sH).
+\end{equation}
+The other ramified odd primes of $L$ have total logarithmic weight
+$o(sH)$. Moreover $d_2(L)=O(1)$.
+\end{lemma}
+\begin{proof}
+We detail the estimates of \cite[Proposition~8.3 and proof of
+Theorem~8.1]{forest}, since the optimizing field can lie outside $L$.
+Set $P_1=D$, $P_{\ell+1}(X)=P_\ell(y_+(X))P_\ell(y_-(X))$.
+Equivalently $P_\ell$ is the product of $D$ over all parents at
+depth $\ell-1$. Let $A_\ell$ be its primitive integral multiple with
+positive leading coefficient. Write $A=\prod_{\ell=1}^k A_\ell$,
+$d=\deg A=2^{k+1}-2$ and $U=\prod_{i<s}A(y_i)$. Indeed
+$\deg P_\ell=2^\ell$ by the two nonzero slopes at infinity.
+Exclude $2,3$ and the fixed primes of the scaling factors and leading
+coefficients. Take the primes of total order one in $U$ outside this
+set, assigned to their unique pair $(i,\ell)$.
+
+We have $\log y_i=H+O(s)$ by the step ratios. Fix a positive block
+length $b$. For each word of $b-1$ steps, the product of $A$ pulled
+back by its $b$ prefixes is squarefree of degree $bd$ by
+\cite[Proposition~3.2]{forest}. Clear powers of two. On an actual block
+the value at its first state is the product of the $b$ values times a
+fixed power of two. By the fixed-polynomial consequence of rational
+$abc$ in \cite[Lemma~8.2]{forest}, with $\eta=1$, the log radical
+is at least $(bd-2)\log y_i-O_{b,k}(1)$, uniformly over the finitely
+many words. Thus the sum of $\log A(y_j)-\log\rad(A(y_j))$ in the
+block is at most $2H+O_{b,k}(s+1)$. Disjoint blocks and a remainder
+costing $O_{b,k}(H+s)$ give an upper limit at most $2/b$ after
+division by $sH$. Let $b$ tend to infinity after taking this limit.
+
+For $i<j$ the intervening word $w$ of length $j-i$ gives
+$y_j=f_w(y_i)$. The polynomials $A(X)$ and $2^{d|w|}A(f_w(X))$
+are coprime by the same proposition. Their nonzero integer resultant
+is a multiple of $\gcd(A(y_i),A(y_j))$. The affine numerator
+coefficients are $O(3^{|w|})$ by iterating the two maps, so the
+fixed-size resultant determinant gives a logarithmic bound
+$O_k(1+j-i)$. A prime repeated at $r$ indices loses $r-1\le\binom r2$
+copies in passing to the joint radical. Hence
+\[
+ \log U-\log\rad(U)=o(sH)+O_k(s^3)=o(sH).
+\]
+Discarding every prime of total order $e\ge2$ loses at most twice
+this quantity since $e\le2(e-1)$. The fixed exclusions of order one
+cost $O_k(1)$. This bounds the sum of the nonnegative differences
+$\log A_\ell(y_i)-\log M_{i,\ell}$. Replacing $\log A_\ell(y_i)$ by
+$2^\ell H$ costs $O_k(s(s+1))$, proving \eqref{massformula}.
+
+At odd primes the child formula preserves integrality. Away from
+the exclusions, a prime outside $U$ therefore sees only square roots
+of units and is unramified. At a retained prime the levels before
+$\ell$ are unramified. In a completion through those levels the
+product of the relevant $D$'s has valuation one, so exactly one
+parent contributes a ramified square root. All other adjunctions,
+including later ones, are unramified over the fields already obtained
+since the corresponding products are units. Inertia has order two
+and fixes descendants on every unaffected branch, by the distinct
+residues of the two children there. Its exchange of the affected
+subtrees is conjugate to the plain switch by Lemma~\ref{switch}.
+This also proves the claimed bound on omitted odd ramification.
+At two all the integer starts have the same local splitting field
+$\Q_2(\sqrt6,\sqrt5)$ in a fixed closure by
+\cite[Theorem~1.2]{forest}, so the normalized exponent is bounded.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{B}]
+Take as panel two and every ramified odd prime omitted in
+Lemma~\ref{mass}. Although this panel varies, the error in
+\eqref{gap} is $o(sH)$, since $G$ is a $2$-group, hence all odd
+ramification is tame with $d_v(L)\le1$. In particular the auxiliary
+quadratics of \eqref{diagonal} preserve the dyadic bound. For any
+elementary abelian $A\le G$ the cost in \eqref{diagonal} is
+\[
+ \frac12\sum_{i,\ell}\log M_{i,\ell}
+ \left(1-\frac{\ind_{\{A\cap C_{i,\ell}\ne\varnothing\}}}{|C_\ell|}\right).
+\]
+Replacing every mass by $2^\ell H$ changes this by at most half
+the left side of \eqref{massformula}, uniformly even after minimizing.
+The class sizes in the product are unchanged. A hit in factor $i$
+implies a hit by the projection of $A$ there, giving an upper bound
+$sD_k^*$ for the total discount in units of $H$. The product of
+the elementary abelian maximizers from Lemma~\ref{switch} attains
+this bound with elements supported in single factors. Since
+$\sum_{\ell=1}^k2^{\ell-1}=2^k-1$, the result follows from
+Theorem~\ref{A}.
+\end{proof}
+
+\section{Recovering a signed Smith spectrum}
+
+Fix $O=\Z_p$, $v=v_p$, $N=d+1\ge1$, and a compact set $K\subset O$
+with at least $N$ distinct points. Put
+\[
+ L=\sum_{x\in K}O\lambda(x),\qquad
+ \lambda(x)=(1,x,\ldots,x^d),\qquad
+ A_d(K)=\{f\in\Q_p[X]_{\le d}: f(K)\subset O\}.
+\]
+This section uses $L$ for a row lattice. It has full rank by
+Vandermonde, and $A_d(K)$ is its dual. For
+$Q=\prod_a(X-a)^{k_a}$ with distinct $a\in O$, positive $k_a$ and
+$s=\sum_a k_a\le N$, let $P$ be the $O$-span of the observation rows
+$[H^j]\lambda(a+H)$, $0\le j<k_a$. These coefficients use divided
+derivatives. The centres may lie outside $K$. The rows are independent
+over $\Q_p$ by the Chinese remainder theorem. Write $b_1\ge\cdots\ge b_s$
+for the signed denominator exponents of the Taylor image of $A_d(K)$,
+with factors $p^{-b_i}O$ after an integral coordinate change.
+
+For a full $O$-lattice $M\subset\Q_p^N$ we specify exactly what
+a split prime threshold means. Choose $h\ge0$ with $p^hM\subset O^N$
+and use
+\[
+ B(x,y,z)=\sum_{j=0}^{N-1}x_jy_jz_j,\qquad
+ \Lambda_h=\Z^N\cap p^h M,\qquad
+ \beta_p(M)=\beta_p(B|_{\Lambda_h^3})-3h.
+\]
+Here $\Z^N$ maps to $O^N$ by the natural inclusion. Since $p^hM$
+contains some $p^m O^N$ with $m\ge0$, reduction modulo $p^m$
+shows that $\Lambda_h$ completes to $p^hM$ and has index
+$[O^N:p^hM]$ in $\Z^N$. Thus this construction also handles genuinely
+$p$-adic marks. For a row basis matrix $B_M$ the split trace pairing
+has determinant the square of the basis determinant. By
+\eqref{rate}, as in \cite[Corollary~9.1]{trace},
+\begin{equation}\label{split}
+ \beta_p(M)=\frac3N\big(v(\det B_M)+Nh\big)-3h
+            =\frac3N v(\det B_M).
+\end{equation}
+In particular the definition is independent of $h$. Negative values
+are normalized thresholds. The unshifted integral theorem of
+\cite{trace} applies to $\Lambda_h$.
+
+\begin{main}[Complete Smith-spectrum recovery]\label{C}
+Write $\Delta=\Delta_N(1)=v(\det B_L)$ and
+$L_t=L+p^tP$ for $t\in\Z$. With $u_+=\max(u,0)$,
+\[
+ \boxed{\displaystyle \beta_p(t):=\beta_p(L_t)
+ =\frac3N\left(\Delta-\sum_{i=1}^s(b_i-t)_+\right).}
+\]
+In particular
+\begin{align*}
+ \#\{i:b_i>t\}&=\frac N3\big(\beta_p(t+1)-\beta_p(t)\big),\\
+ \#\{i:b_i=t\}&=\frac N3\big(2\beta_p(t)-\beta_p(t-1)-\beta_p(t+1)\big).
+\end{align*}
+The assertion holds for any full evaluation lattice and independent
+observation rows with the spectrum taken on its dual.
+\end{main}
+\begin{proof}
+Let $M_r$ be the least determinant valuation of $N-r$ evaluation
+rows and $r$ distinct Taylor rows in the original power basis,
+$M_0=\Delta$. In the notation of \cite[Theorem~8.1, Joint jets]{jets},
+$\Delta_N(1)$ is the minimum of $\sum_{i<j}v(x_j-x_i)$, by
+Vandermonde and the maximal minors. The mixed-minor identity gives
+\[
+ M_r=\Delta-\sum_{i=1}^r b_i .
+\]
+Indeed by multilinearity we may replace the evaluation generators
+by a basis in both directions. Right multiplication by $B_L^{-1}$
+subtracts $\Delta$ from the determinant valuations and makes these
+basis rows coordinate rows. The remaining determinants run over
+the $r$-minors of the Taylor matrix on the dual basis, up to sign.
+Smith reduction, after clearing denominators if necessary, gives
+minimum valuation $-\sum_{i\le r}b_i$.
+
+The top exterior power of $L_t$ is generated by the mixed determinants
+scaled by $p^{tr}$. Its valuation is therefore
+\[
+ \min_{0\le r\le s}(M_r+tr)
+ =\Delta-\max_{0\le r\le s}\sum_{i=1}^r(b_i-t)
+ =\Delta-\sum_i(b_i-t)_+ .
+\]
+This proves the formula by \eqref{split}. A summand $(b_i-t)_+$
+drops by one precisely for $t<b_i$, giving both differences,
+including ties. For an empty list the function is constant.
+\end{proof}
+
+\begin{example}
+Take $p=3$, $N=6$, $K=\{0,1,2,3,4,7,9,18\}$ and $Q=X^2(X-9)$
+as in \cite[Example~8.2]{jets}. The mixed minima are $4,3,3,5$.
+For $t=-3,-2,-1,0,1,2$ the numbers $N\beta_p(t)/3$ are
+$-4,-1,1,3,4,4$. Their slopes are $3,2,2,1,0$, giving
+$(1,0,-2)$. The jump at $-2$ records an integral congruence invisible
+on the half-line $t\ge0$.
+\end{example}
+
+\section{Addition relations and contact at a pole}
+
+We give proofs of the two filtration calculations of
+\cite[Theorems~1--2 and Corollary~3]{addition}. The first takes
+place in characteristic $p$. The second uses ordinary total degree
+over a discrete valuation ring. In each calculation we keep the
+formal variables until after extracting coefficients.
+
+Let $R$ be a commutative $\F_p$-algebra. In the integral monoid
+algebra $A_R=\Z[R^{\rm mult}]$ impose $[0]=0$. Put
+\[
+ J_R=\ker(A_R\longrightarrow R),\quad [a]\longmapsto a,\qquad
+ \Theta:A_R\longrightarrow W(R),\quad [a]\longmapsto [a]_{\rm Teich}.
+\]
+We use $p$-typical Witt vectors with coordinates starting at zero.
+The Teichmüller vector is $(a,0,\ldots)$, and $V$ shifts right,
+inserting a zero. The map $\Theta$ is a ring map by multiplicativity.
+The relations $[a]+[b]-[a+b]$ generate $J_R$ even additively, since
+modulo their additive span the inverse to evaluation is $a\mapsto[a]$.
+
+Independently, over a discrete valuation ring $R$ with normalized
+valuation $v$, take formal parameters $T,Z_1,\ldots,Z_{k-1}$ at
+the origin and $d\in R$ with $0<e=v(d)<\infty$. Write
+\[
+ \calF(T,Z)=\frac{A(T,Z)}{T+d},\qquad A\in R[[T,Z]],\qquad
+ A(-d,Z)=\sum_\beta c_\beta Z^\beta .
+\]
+The restriction is taken in the completion $\widehat R$.
+Let $q$ be the least total degree of a coefficient of $\calF$
+outside $R$, or $+\infty$ if none exists.
+
+\begin{main}[Addition ideals and multivariable contact]\label{D}
+For every commutative $\F_p$-algebra and $j\ge1$,
+$\Theta(J_R^j)\subseteq V^jW(R)$ and, in the raw $j$th coordinate,
+\begin{equation}\label{witt}
+ \boxed{\displaystyle
+ \im\left(J_R^j/J_R^{j+1}\longrightarrow
+ V^jW(R)/V^{j+1}W(R)\right)=R^{p^{j-1}} .}
+\end{equation}
+This is an equality of additive subgroups of $R$.
+In the discrete valuation setting,
+\begin{equation}\label{contact}
+ \boxed{\displaystyle
+ q=\min_{\beta:c_\beta\ne0}
+         \left(|\beta|+\left\lfloor v(c_\beta)/e\right\rfloor\right)}
+\end{equation}
+with empty minimum $+\infty$. It is invariant under integral formal
+coordinate changes fixing the origin with invertible linear part.
+\end{main}
+
+\begin{proof}[Proof of \eqref{witt}]
+Recall the ghost polynomials
+$w_n(x)=\sum_{i=0}^n p^i x_i^{p^{n-i}}$. Witt operations are the
+universal integral polynomial operations making all ghosts ring
+maps. Identities below can be checked in the polynomial ring over
+$\Z$ on the input coordinates, where the triangular ghost system is
+injective, and then specialized. In particular the vectors with
+first $j$ coordinates zero are an additive subgroup, with ordinary
+addition in coordinate $j$, by comparing ghosts through $j$.
+The zeroth coordinate of $\Theta$ is evaluation, so the image of
+$J_R$ lies in $VW(R)$.
+
+For $[a]+[b]-[a+b]$, comparison of the first two ghosts gives
+coordinate one equal to the reduction of the integer polynomial
+\[
+ C_p(a,b)=\frac{a^p+b^p-(a+b)^p}{p}.
+\]
+For $t\in\F_p^\times$ this is
+$-\sum_{i=1}^{p-1}(\binom pi/p)a^i t^{p-i}$ at $(a,t)$.
+Summing over $t$ kills every exponent except $p-1$, whose power
+sum is $-1$ in $\F_p$. The surviving term is $a$, also at $p=2$.
+Thus every first coordinate after the initial zero occurs.
+
+For a product $y=V(u_1)\cdots V(u_j)$ work again over the universal
+integer polynomial ring. Then $y_0=0$ and
+\[
+ w_n(y)=p^j\prod_{\nu=1}^j w_{n-1}(u_\nu)\qquad(n\ge1).
+\]
+Inductively $p\mid y_i$ for $i<j$. Indeed for $1\le n\le j$,
+each lower term $p^i y_i^{p^{n-i}}$ is divisible by $p^{n+1}$
+since $i+p^{n-i}\ge n+1$ for $i<n$. Comparing $p^n y_n$ modulo
+$p^{n+1}$ proves the induction for $n<j$ and at $n=j$ gives
+\[
+ y_j\equiv\prod_\nu w_{j-1}(u_\nu)
+       \equiv\left(\prod_\nu u_{\nu,0}\right)^{p^{j-1}}\pmod p.
+\]
+Specializing proves the containment for products, hence for sums,
+since the Frobenius image is additive. Applying containment also at
+$j+1$ gives the indicated map on quotients. Choose the first
+coordinates after the initial zeros to be $a,1,\ldots,1$ by the
+first step. Their product realizes $a^{p^{j-1}}$.
+\end{proof}
+
+For perfect $R$ every grade is full, consistent with the completed
+monoid algebra description of Cuntz and Deninger \cite{cd}.
+In the uncontracted algebra the basis symbol $[0]$ is an idempotent
+in every positive ideal power, so contracting it leaves the completion
+unchanged. For $R=\F_p[[X_1,\ldots,X_m]]$ the image consists of the
+series supported on multi-indices divisible componentwise by
+$p^{j-1}$, by Frobenius and coefficientwise extraction. The same
+holds for polynomials. In particular $X_1$ is missing at $j=2$ when
+$m\ge1$, although every specialization into $\F_p$ has full images.
+This is an obstruction for the specified graded map. It makes no
+assertion of injectivity or of failure of arbitrary unfiltered lifts.
+
+\begin{proof}[Proof of \eqref{contact}]
+Completion does not change the test since
+$\widehat R\cap\operatorname{Frac}(R)=R$ inside the completed field.
+For each monomial use
+\[
+ T^m-(-d)^m=(T+d)\sum_{i=0}^{m-1}T^i(-d)^{m-1-i}.
+\]
+At each fixed coefficient the resulting sums converge in $\widehat R$
+since $v(d)>0$. Hence $A=(T+d)Q+A(-d,Z)$ with $Q\in\widehat R[[T,Z]]$. The coefficient of $T^iZ^\beta$ in $\calF-Q$ is
+$(-1)^ic_\beta/d^{i+1}$. An integral summand cannot cancel a negative
+valuation. For $c_\beta\ne0$ the first failure occurs at
+$i=\lfloor v(c_\beta)/e\rfloor$, including exact multiples of $e$.
+This proves \eqref{contact}. Integrality through any fixed degree
+is preserved by substitution without constant terms and by the
+inverse substitution, whose coefficients are integral by solving
+successively with the inverse linear matrix. The same argument
+with multiplication and its inverse shows that an integral power
+series unit preserves $q$.
+\end{proof}
+
+\begin{corollary}[Toric content]\label{toric}
+Let $S$ be a finite set of primes, $R_S=\Z[S^{-1}]$,
+$u\in\Z^k$ primitive, $A$ a Laurent polynomial over $R_S$, and
+$a\in(R_S^\times)^k$ with $a^u\ne1$. Complete $U=X^u$ to a
+unimodular character basis $(U,Y_1,\ldots,Y_{k-1})$.
+After multiplying by a Laurent monomial let the restriction at
+$U=1$ be a nonzero polynomial $P(Y)$ of degree at most $W$, with
+coefficient ideal $(g)$ in $R_S$. For $\ell\notin S$ with
+$e_\ell=v_\ell(a^u-1)>0$, the first nonintegral degree at $a$ of
+$A/(X^u-1)$ satisfies
+\[
+ q_\ell\le W+\left\lfloor\frac{v_\ell(g)}{e_\ell}\right\rfloor,
+ \qquad
+ \boxed{\displaystyle\prod_{\substack{\ell\notin S\\\ell\mid a^u-1}}
+ \ell^{e_\ell(q_\ell-W)_+}\ \mid\ g\quad\text{in }R_S .}
+\]
+\end{corollary}
+\begin{proof}
+The character change and its inverse are integral in coordinates
+centred at the unit marks, by the Laurent inverse. The clearing
+monomial is a unit there. Take $T=U-a^u$, $Z=Y-a_Y$,
+$d=a^u-1$, where $a_Y$ denotes the $Y$-coordinates of $a$.
+Translation and its inverse preserve the coefficient ideal of
+$P$ over $\Z_\ell$ and do not increase degree. Some coefficient of
+$P(a_Y+Z)$ of degree at most $W$ has valuation $v_\ell(g)$.
+Apply \eqref{contact} and compare valuations at every such prime.
+The product is finite since $a^u-1\ne0$.
+\end{proof}
+
+For instance $U=X/Y$ at $(176,1)$ has $d=175$. With
+$A=175^2(Y-1)^3+(U-1)$ and $S=\{2,11\}$ one has $W=3$ and
+$q_5=q_7=5$. The product equals the content $175^2$.
+
+\section{Two formal increments on a periodic word}
+
+For the odd accelerated relation $2^{g_i}x_{i+1}=3x_i+1$,
+$g_i\ge1$, write $K_i=\sum_{j<i}g_j$. The corresponding series is
+\[
+ \calF(X,Y)=-\sum_{i\ge0}X^{K_i}Y^{-i-1}
+ \in\Z[Y^{\pm1}][[X]] .
+\]
+For tails with the exponents restarted at zero,
+$X^{g_i}\calF_{i+1}=Y\calF_i+1$ by separating the first term.
+If the gaps repeat with period $r$ and total gap $H$, geometric
+summation gives
+\begin{equation}\label{cycle}
+ \calF(X,Y)=\frac{\sum_{i=0}^{r-1}Y^{r-1-i}X^{K_i}}{X^H-Y^r}.
+\end{equation}
+The following calculation concerns the rational function at $(2,3)$
+from \cite[\S5]{addition}.
+It requires no convergence of the infinite series at odd primes.
+A periodic orbit has $x_0=\calF(2,3)$ by iterating the affine
+recurrence, since $2^H\ne3^r$.
+
+\begin{proposition}[The repeated factor]\label{cyclebound}
+Put $g=\gcd(H,r)$, $a=r/g$, $b=H/g$, $\lambda=2^b-3^a$ and
+\[
+ d_i=aK_i-bi,\qquad W=\max_{0\le i<r}d_i-\min_{0\le i<r}d_i .
+\]
+For every $\ell>3$ dividing $\lambda$, put $e=v_\ell(\lambda)$.
+The first nonintegral total degree of \eqref{cycle} at $(2,3)$ obeys
+\[
+ q_\ell^{(2)}\le W+\left\lfloor\frac{v_\ell(g)}e\right\rfloor .
+\]
+In particular this holds for $\ell\mid g$, whether or not the word
+is a repetition of a shorter one.
+\end{proposition}
+\begin{proof}
+Choose $u,v\in\Z$ with $bu-av=1$. The change
+$X=2t^a w^u$, $Y=3t^b w^v$ has exponent determinant $-1$ and
+takes $(1,1)$ to the mark. Put $z=(2^b/3^a)w$.
+Dividing numerator and denominator by $Y^r$ gives numerator
+$B=\sum_i X^{K_i}Y^{-i-1}$ and denominator $z^g-1$.
+Multiply the function by the integral series
+$1+z+\cdots+z^{g-1}$. This cannot create a failure in a degree
+through which the original series is integral. Hence
+\[
+ q_\ell^{(2)}\le q_\ell\big(B/(z-1)\big).
+\]
+The multiplier need not be a unit. This direction of the inequality
+is essential when $\ell\mid g$.
+
+The simple denominator is a unit times $w-w_0$ with
+$w_0=3^a/2^b$ and $v_\ell(1-w_0)=e$. Multiply $B$ by the unit
+$t^{b-\min d_i}$. The $t$-exponents become $d_i-\min d_i$.
+On $w=w_0$ equal displacements give equal terms because
+$i-i'=am$ and $K_i-K_{i'}=bm$ for an integer $m$, so their
+ratio is $(X^b/Y^a)^m=z^m=1$. Each resulting coefficient is
+therefore a positive multiplicity times an $\ell$-adic unit.
+For each residue of $i\bmod a$ the multiplicities sum to $g$,
+since equal displacements imply the same residue. Thus some
+multiplicity has valuation at most $v_\ell(g)$. Translating $t$
+by one preserves the coefficient ideal and the degree bound $W$.
+Equation~\eqref{contact} in $w-1,t-1$ proves the result.
+\end{proof}
+
+\begin{example}[The $3x+361$ control]
+The accelerated cycle
+\[
+ 79\longrightarrow299\longrightarrow629\longrightarrow281
+ \longrightarrow301\longrightarrow79
+\]
+has gaps $(1,1,3,2,4)$. Use $361\calF$ since each inhomogeneous
+term is now $361$. Here $(H,r,g)=(11,5,1)$, $\lambda=1805=5\cdot361$,
+and the displacements are $0,-6,-12,-8,-9$, giving $W=12$.
+The numerator in \eqref{cycle} is
+$Y^4+XY^3+X^2Y^2+X^5Y+X^7$. The quotient rule at $(2,3)$ gives
+\[
+ 361\calF=79,\qquad
+ 361\partial_X\calF=-\frac{123749}{361},\qquad
+ 361\partial_Y\calF=\frac{110693}{1805}.
+\]
+Thus $q_5^{(2)}=1$ for the scaled function as well as the original,
+since $361$ is a $5$-adic unit. The $X$ derivative alone misses
+the prime at this order. At primes dividing the multiplier one must
+recompute the numerator content.
+\end{example}
+
+\section{Finite checks and scope}
+
+The accompanying \texttt{verify/verify\_all.py} enumerates conjugacy
+classes by generator conjugation. It enumerates abelian subgroups
+without quotienting by conjugacy, including the trivial subgroup.
+The costs below use the limiting per-tree weights $2^{\ell-1}$.
+\begin{center}
+\begin{tabular}{@{}rrrrcc@{}}
+\toprule
+$k$ & Classes & Abelian & Elementary abelian & Discount & Cost\\
+\midrule
+1 & 2 & 2 & 2 & $1$ & $0$\\
+2 & 5 & 9 & 8 & $1$ & $2$\\
+3 & 20 & 323 & 241 & $3/2$ & $11/2$\\
+4 & 230 & $7\,829\,959$ & $6\,539\,547$ & $13/8$ & $107/8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here are the enumeration details. Put $U=W_{k-1}$ and let $H$ be an abelian subgroup of $W_k$. A subgroup
+of $U^2$ with abelian projections $A,B$ is abelian. Its two
+coordinate kernels $D=\{x:(x,1)\in H\}$ and
+$E=\{y:(1,y)\in H\}$ specify a unique isomorphism
+$A/D\to B/E$ by pairing cosets occurring together. Conversely the
+full inverse image of each such graph has these data. The script
+lists the isomorphisms by cyclic bases.
+
+For a root-moving abelian subgroup choose $z=(a,a^{-1}c)$ times
+the root exchange. A base element commuting with $z$ has form
+$(h,a^{-1}ha)$ with $h$ commuting with $c$. Since
+$z^2=(c,a^{-1}ca)$, the base kernel is the graph on an abelian
+$B\le U$ containing $c$. Conversely these data suffice. Changing
+the representative varies $a$ over $Ba$, so fixing the least $a$
+in that coset gives a unique representative of the moving coset
+(and hence fixes $c$). As a second check, if
+$h_k(r)=|\operatorname{Hom}(\F_2^r,W_k)|$, then for $r\ge1$
+\[
+ h_k(r)=h_{k-1}(r)^2+(2^r-1)|U|h_{k-1}(r-1).
+\]
+Indeed for each nonzero root character a chosen vector outside its
+kernel has $|U|$ possible involutive images, and the commuting base
+group is a copy of $U$. Counting maps by their image recovers the
+elementary subgroup counts by triangular inversion. A faithful
+permutation action of an elementary abelian group of rank $j$
+needs at least $2j$ points, since the orbit stabilizer codimensions
+sum to at least $j$ and $2^c\ge2c$.
+
+The checks also compare mixed minors with elimination on scaled
+lattices, use integer ghost lifts modulo $X^4$, and compare pole
+restriction with direct Taylor division. They include every positive
+gap composition of total at most ten at the indicated primes and
+separate cases with $5\mid g$. These finite computations do not
+establish the limiting statements. The results neither force
+periodicity nor rule out a nonunit cycle.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{cd}
+J.~Cuntz and C.~Deninger,
+\href{https://arxiv.org/abs/1311.2774}{\emph{An alternative to Witt vectors}},
+Münster J. of Math. \textbf{7} (2014), 105--114.
+
+\bibitem{carrier}
+D.~Leen, \href{https://github.com/dleen/math/blob/6741b2fd841f4515ef59515b6566f99f889e8643/preprints/08-heisenberg-carrier-capacity/paper.tex}{\emph{Exact Ramification Capacity and Heisenberg Carrier Bills for Class-Two Division Flags}},
+Preprint 8, December 2026.
+
+\bibitem{forest}
+D.~Leen, \href{https://github.com/dleen/math/blob/6741b2fd841f4515ef59515b6566f99f889e8643/preprints/37-arboreal-independence/paper.tex}{\emph{Maximal
+Galois actions in a quadratic correspondence along affine words}},
+Preprint 37, December 2026.
+
+\bibitem{trace}
+D.~Leen, \href{https://github.com/dleen/math/blob/6741b2fd841f4515ef59515b6566f99f889e8643/preprints/38-product-formula-trace-tensors/paper.tex}{\emph{A Product Formula for the Approximation of Trace Tensors}},
+Preprint 38, December 2026.
+
+\bibitem{jets}
+D.~Leen, \href{https://github.com/dleen/collatz-integer-geometry/blob/c5cf04af42db720c881ab5f35841f0521cbc3871/research/foundations/IntegerGeometry.tex}{\emph{Integer geometry of marked affine schemes.
+Finite maps, filtered jets and directions of approach}},
+research draft, December 2026, \S8.
+
+\bibitem{addition}
+D.~Leen, \href{https://github.com/dleen/collatz-integer-geometry/blob/c5cf04af42db720c881ab5f35841f0521cbc3871/research/addition-deformations/TwoVariable.md}{\emph{Addition ideals, Witt filtrations and multivariable toric deformations}},
+research note, \S\S3--5. See also the
+\href{https://github.com/dleen/collatz-integer-geometry/blob/c5cf04af42db720c881ab5f35841f0521cbc3871/research/addition-deformations/check_deformations.py}{finite checks}.
+
+\bibitem{local}
+J.-P.~Serre, \emph{Local Fields}, Graduate Texts in Mathematics 67,
+Springer, 1979, Chapters III--IV.
+\end{thebibliography}
+\end{document}

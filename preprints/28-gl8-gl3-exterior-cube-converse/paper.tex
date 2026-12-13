@@ -1,6 +1,6 @@
 \documentclass[11pt]{amsart}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,hyperref}
 \emergencystretch=2.5em
 \raggedbottom
 \hypersetup{hidelinks,pdftitle={Exterior-Cube Pole Bounds for GL(8), Converse Characterization of Ad(GL(3)), and Proper Twisted Endoscopic Transfer to PGSO(8)},pdfauthor={David Leen}}
@@ -51,15 +51,21 @@
 \begin{document}
 
 \begin{abstract}
-Let $\Pi$ be an isobaric sum of distinct unitary orthogonal cusps on $\GL_8$ with trivial total central character. Its partial exterior-cube pole order at one is bounded by the number of summands. Exactly six of the 22 partitions of eight admit equality. In the shapes $2^4$, $2+3+3$ and $2+6$, equality gives a cuspidal degree-three adjoint preimage by standalone arguments. In shape $4+4$ it reconstructs a projective parameter with image $C_3^2\rtimes C_4$. Automorphy of its linear lift follows from Lapid's criterion and unrestricted weak adjoint lifting. We prove the proper-source transfer in Gan's deferred Proposition 7.6 for all three split triality endoscopic groups. With the weighted fundamental lemma and Gan's trace formula reduction this removes the finite-place discrete-series hypothesis from the weak adjoint lift and gives the exponent bound $1/4-1/130$ at almost all unramified places. We also prove the $3+5$ converse for matching compact parameters with the pole--invariant correspondence and isolate the remaining automorphic recognition problem.
+Let $\Pi$ be an isobaric sum of distinct unitary orthogonal cusps on $\GL_8$ with trivial total central character. Its partial exterior-cube pole order at one is bounded by the number of summands. Exactly six of the 22 partitions of eight admit equality. In the shapes $2^4$, $2+3+3$ and $2+6$, equality gives a cuspidal degree-three adjoint preimage by standalone arguments. In shape $4+4$ it reconstructs a projective parameter with image $C_3^2\rtimes C_4$. For the three split triality groups we construct weak lifts of the proper-source families in Gan's Proposition~7.6, including the repeated-constituent block case. We separate this construction from the triality noncancellation step in Gan's \S7.4. Under the spectral hypotheses specified below, the argument gives unrestricted weak adjoint lifting, hence automorphy of the linear Hessian lift and the bound $63/260$ at almost all unramified places. We also prove the $3+5$ converse for matching compact parameters with the pole--invariant correspondence and isolate the remaining automorphic recognition problem.
 \end{abstract}
 
 \maketitle
 
 \section{Statements and normalizations}
 
-Let $k$ be a number field and let $S$ contain the archimedean and
+Let $k$ be a number field and let $S$ be a sufficiently large finite set containing the archimedean and
 ramified places. On replacing $k$ by $K$ use the places $S_K$ above $S$.
+We enlarge $S$ at the outset for the finitely many auxiliary fields,
+transfers and good-factor identities being used. Orders refer to these
+partial products. Removing a further unramified Euler factor can only
+decrease a pole order. In arguments using equality we use identities
+off a common exceptional set throughout, without inferring persistence
+of equality from this monotonicity.
 All Satake parameters are in unitary normalization. For a partial
 $L$-function write $p(L)=-\ord_{s=1}L(s)$, so zeros have negative
 $p$. A cuspidal representation is orthogonal here if it is self-dual
@@ -95,10 +101,12 @@ explicit low-degree lifts and induction.
 \item In shape $4+4$, the summands are the adjoint constituents of a
 projective Artin parameter of image $H_{36}=C_3^2\rtimes C_4$, with the
 generator acting by a quarter turn. This reconstruction is standalone
-and unconditional. A linear lift is automorphic by Lapid's
-criterion applied using the unrestricted weak adjoint lift of
-Theorem~\ref{cor:weak}. It gives a unitary cuspidal weak adjoint
-preimage.
+and unconditional. A finite linear lift $\rho$ exists. If the
+determinant-matched quadratic descent in \S\ref{sec:quartics} has a
+weak adjoint lift, then $\rho$ is automorphic in the sense of
+almost-everywhere Frobenius matching, giving a unitary cuspidal weak
+adjoint preimage. Corollary~\ref{cor:weak} gives a sufficient
+spectral hypothesis.
 \end{enumerate}
 \end{theoremb}
 
@@ -112,20 +120,33 @@ either of the following conditions.
 \item $\sigma$ is a subquotient of normalized parabolic induction from
 an automorphic representation of a Levi of a proper parabolic $P\subsetneq H$.
 \item $\sigma$ is an ordinary endoscopic lift from a proper elliptic
-endoscopic group $H'\subsetneq H$ in the sense of a proper endoscopic
-datum for $H$.
+endoscopic datum $H'$ for $H$ with trivial twisting character, in the
+sense of equality of good Satake families with the image of an
+automorphic family of $H'$ under the ordinary $L$-embedding.
 \end{enumerate}
 Then $\sigma$ has a weak twisted endoscopic lift to split $G$.
-The unramified equality is in $\Spin_8(\C)$ at almost all places. This
-is the contextual proper-source statement of Gan's deferred
-Proposition~7.6 and supplies the correction-term input in his
-\S7.4.
+More precisely, the composite family has an automorphic realization
+with equality of semisimple conjugacy classes in $\Spin_8(\C)$ at
+almost all finite places. In (2) we construct this realization
+directly from the source, even if no intermediate automorphic
+realization on $H$ has been specified. We use the ordinary
+similitude packet theorems of \cite{Xu} with the normalizations
+of \S\ref{sec:blocks}. This is the proper-source reading of
+\cite[Prop.~7.6]{Gan}. The spectral inference in \S7.4 of that
+paper is separate.
 \end{theoremc}
 
 The properness in both clauses is the one implicit in Gan's
 reduction. Allowing the whole group as parabolic or the identity
 as endoscopic datum would already include arbitrary cuspidal
 $\SL_3$ transfer, the conclusion of the reduction.
+
+Here and in the proof, an automorphic realization may be a
+subquotient in the automorphic spectrum of forms of moderate growth,
+including Eisenstein series. There is no assertion of discreteness,
+a specified local packet at excluded places, a character identity
+or a multiplicity formula. Endoscopic groups are specified by data,
+without an inclusion on the primal side.
 
 \begin{theoremd}
 Suppose equality holds in Theorem A on shape $3+5$. Write
@@ -135,8 +156,11 @@ good places by irreducible orthogonal representations of one compact
 parameter group and that the pole orders agree with invariant
 multiplicities. Then $A=\ad_2(t)$ for a cuspidal $\GL_2$ representation
 $t$ and $B=\ad_4(t)$. In particular the cuspidal $A$ is a weak adjoint
-preimage of $\Pi$. The hypotheses on parameters and pole orders hold
-for matching finite Artin data.
+preimage of $\Pi$. Here we include the
+determinant characters and the mixed tensor among the comparisons,
+so the compact representations are oriented once the determinants
+are trivial. The hypotheses hold for matching finite Artin data
+on the joint finite image.
 \end{theoremd}
 
 Here $\ad_{2j}(t)=\Sym^{2j}(t)\otimes\omega_t^{-j}$. For the general
@@ -162,7 +186,7 @@ $8$           & 1 & 1 & Attained, descent open & 1\\
 $1+7$         & 2 & 1 & Excluded & 1\\
 $2+6$         & 2 & 2 & Standalone adjoint converse & 2\\
 $3+5$         & 2 & 2 & Attained, compact converse & 2\\
-$4+4$         & 2 & 2 & $H_{36}$, then Lapid and Theorem C & 2\\
+$4+4$         & 2 & 2 & $H_{36}$, conditional automorphy & 2\\
 $1+1+6$       & 3 & 2 & Excluded & 2\\
 $1+2+5$       & 3 & 1 & Excluded & 1\\
 $1+3+4$       & 3 & 2 & Excluded & 2\\
@@ -184,6 +208,36 @@ $1^8$         & 8 & 7 & Excluded & 7\\
 \end{tabular}
 \end{table}
 
+In invoking Arthur's quasi-split classical classification we
+include the local intertwining results of \cite{AGIKMS} and the
+stabilization input discussed in \cite[\S1.14]{HD}. These concern
+the classical groups in the argument. The additional triality
+question is isolated in \S\ref{sec:gan}.
+
+\subsection*{Dependencies of the statements}
+\begin{center}\small
+\begin{tabular}{@{}p{.23\linewidth}p{.70\linewidth}@{}}
+\toprule
+Result & Inputs and scope\\
+\midrule
+A and attainment & Partial $L$-functions, low-degree lifts, cyclic
+induction and the exceptional constant term. The finite models for
+$4+4$ and $8$ require automorphy only of the induced orbit sums.\\
+B(1), B(2) & The three low-degree inverses and the projective
+reconstruction are independent of C. Linear automorphy in B(2)
+uses a weak adjoint for one descent.\\
+C & Split $L$-maps, normalized induction, class field theory and
+the ordinary block argument of \S\ref{sec:blocks} using
+\cite{GT,Xu,Arthur}. No triality noncancellation is used.\\
+D & The common compact parameter and the pole--invariant comparison
+are additional hypotheses.\\
+Corollary~\ref{cor:weak} & Theorem C, stabilization, the localized
+spectral hypotheses in \S\ref{sec:gan} and the cuspidal exponent
+estimate. The numerical bound alone requires only a weak lift.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
 \section{Counting poles}\label{sec:counting}
 
 Write $[P]$ for a truth indicator and $[B:M]$ for the multiplicity
@@ -202,9 +256,23 @@ We apply it at good places, identifying each resulting partial Euler
 product by its Satake factors. Rankin--Selberg against a unitary cusp
 counts its dual in a unitary isobaric lift. A character-twisted
 exterior square has at most a simple pole at one. In odd degree
-there is no pole, and in degree $2m$ a pole with multiplier $x$
-(the twist by $x^{-1}$) requires $\omega=x^m$ by the twisted Shalika
-criterion \cite[\S3]{Shalika}. For an orthogonal cusp the untwisted
+there is no pole, and in degree $2m$ a pole with unitary multiplier $x$
+(the twist by $x^{-1}$) requires $\omega=x^m$. Indeed, use the
+odd GSpin descent of \cite[Main Theorem, odd case]{HS} with
+a single cusp and character $x$. The partial and completed pole
+criteria agree by the remarks following their definition of
+twisted symplectic type. At good places the resulting parameter
+has symplectic similitude $x_v$, hence determinant $x_v^m$ by
+taking the top power of the alternating form. This determines
+the global character. The Shalika formulation in
+\cite[\S3]{Shalika} already fixes the central character relation.
+For the odd-degree twists used here one may also argue as follows.
+A pole forces twisted self-duality by Rankin--Selberg factorization
+and nonvanishing of the twisted symmetric square on the line one.
+For a self-dual odd-degree cusp of degree $n$ this implies a
+self-twist by $x$ with $x^n=1$. A square root of $x^{-1}$ in
+$\langle x\rangle$ is itself a self-twist, reducing to the
+untwisted odd exterior square. For an orthogonal cusp the untwisted
 alternating square has no pole. Standard unitary twists in degree
 greater than one are finite and nonzero at one. We use quadratic
 base change and induction with their good Euler factor identities
@@ -230,11 +298,16 @@ the same irreducible plane because equality of the opposite pairs
 would imply $2x=0$ or $2y=0$.
 
 We use Kim's exterior-square lift of a quartic and Ramakrishnan's
-tensor product of planes \cite{KimLift,Ramakrishnan}. The exterior
-square is unitary isobaric for the self-dual cuspidal quartics here,
-as is also seen from the orthogonal cases of \cite{AR}. In particular
-for an orthogonal quartic cusp $C$ of determinant one, split even
-GSpin descent gives $C=t\boxtimes u$ for cuspidal planes, and
+tensor product of planes \cite{KimLift,Ramakrishnan}. We justify
+unitary isobaric support of the exterior square in the cases needed.
+For an orthogonal quartic cusp $C$ of determinant one, the
+simple generic parameter $C$ for split $\SO_4$ has an automorphic
+discrete member by \cite[Thm.~1.5.2]{Arthur} (trivial component
+group modulo center). Restricting from $\GSO_4$ as in
+\S\ref{sec:blocks} gives the tensor description $C=t\boxtimes u$,
+absorbing the dual on the second factor into $u$. A residual plane
+factor would give two twists of a plane, contrary to cuspidality.
+This also explains the split descent used in \cite{AR}. Thus
 \[
  \wedge^2 C=\omega_t\omega_u(\ad_2(t)\boxplus\ad_2(u)).
 \]
@@ -243,6 +316,18 @@ two planes. It has no quartic cusp and cannot contain a cubic
 cusp twice. In the latter case the adjoints would coincide, making
 $t,u$ twist equivalent by the adjoint-fiber theorem. Their tensor
 product would then split \cite[\S\S3 and 5]{AR}\cite{Ramakrishnan}.
+For nontrivial determinant $d$ pass to the quadratic field of $d$.
+If the base change is cuspidal, it is still orthogonal. Indeed
+the symmetric-square product there factors into the original and
+its $d$-twist, and the latter is nonzero at one by twisted-square
+nonvanishing (cf.\ \cite{HS}). Its determinant is now one, so the
+preceding tensor formula applies. If the base change splits, the
+two conjugate unitary cuspidal planes contribute their determinant
+lines and their unitary isobaric tensor product. Thus the base
+change of Kim's lift has unitary cuspidal support in either case.
+Cyclic base change preserves real twists and sends unitary cusps to
+unitary isobaric sums, so uniqueness of support excludes any nonzero
+real twist downstairs.
 We also use $\wedge^{n-j}V=(\det V)\otimes(\wedge^j V)^\vee$.
 In particular the pure cube of a quartic is a standard twist and
 the pure cube of a quintic is a twist of an odd alternating square.
@@ -258,7 +343,15 @@ is $\one$. Two such triples share at most one member. Formula
 \subsection{Rows containing a sextic or septic}
 For $1+7$ the only mixed term is a twisted odd exterior square.
 The general degree-seven exterior-cube simple-pole bound is
-Hundley--Liu \cite[Remark~4.2.11]{HL}, so $p\le1$.
+Hundley--Liu \cite[\S4.2]{HL}, so $p\le1$.
+One can also see the order directly in their $GE_7$ constant term.
+The two grades at auxiliary character one are $\wedge^3 U$ and
+$\wedge^6 U=U^\vee\otimes\det U$ for the septic $U$.
+The second grade contributes a standard quotient at two and three.
+The logarithm estimate in \S\ref{sec:eight} works verbatim with
+seven eigenvalues and $\delta=1/50$, so the first denominator is
+finite and nonzero at two. The same open-cell test and simple
+Eisenstein pole bound give the assertion.
 
 For $1+1+6$, let $a,b$ be the lines. The sextic determinant is
 $ab$. Its pure cube contributes at most one \cite[Theorem~3.2]{GR}
@@ -441,7 +534,7 @@ linear lift is induced from its finite-order Hecke character.
 For this monomial representation, and also for the unitary
 monomial representation used below, nonnormal cubic induction
 is cuspidal by the degree-three converse theorem
-\cite[Theorem~14.2]{JPSS}\cite[\S8.2]{Gan}. Indeed every character
+\cite[\S14]{JPSS}\cite[\S8.2]{Gan}. Indeed every character
 twist has completed standard function a Hecke function of the
 twisted inducing character. No twist can make that character
 a norm pullback of a modulus power, since the twisted Weil
@@ -514,7 +607,12 @@ on $W_L$ are distinct: the three weights of $B$ form one free
 orbit and their inverses form another, since coincident
 orbits would imply $B=C$.
 
-The genuine monomial Weil model of $U$ is orthogonal. The
+The genuine monomial Weil model of $U$ is orthogonal.
+Indeed, on restricting to the character subgroup the diagonal
+monomials and unordered pairs of distinct basis lines in its symmetric
+square are permuted up to scalars. The exterior square has the latter
+property too, with the permutation signs included. Each orbit is
+therefore induced from a character. The
 symmetric and alternating factors in this model count invariant
 forms by Hecke nonvanishing, and the given $U$ is of orthogonal
 type. On the underlying real space the six weights pair into
@@ -612,24 +710,53 @@ theorem gives an irreducible finite linear lift whose projective
 image is $H_{36}$. Irreducibility also follows from the absence
 of invariants in the adjoint.
 
-For automorphy, use Lapid \cite[\S5, Proposition~2]{Lapid}.
-Over the quadratic fixed field of $N\rtimes C_2$ the linear
-lift is monomial as in \S\ref{sec:planes}. Cyclic descent
-gives a cuspidal candidate with the prescribed determinant.
-Lapid's adjoint comparison identifies its Frobenius classes,
-using the unrestricted weak adjoint lift proved in
-Corollary~\ref{cor:weak}. The hypotheses of the criterion
-are on the projective affine group and its free complement
-action on $N-\{0\}$, so a specified central Heisenberg
-extension is unnecessary. Gan uses this comparison in
-\S\S11.5--11.6. Wang describes the $H_{36}$ case as an
-application of the Lapid adjoint-lifting argument
-\cite[\S1]{Wang}. The dependency is
-Theorem C and the weighted fundamental lemma, then Gan's
-\S7.4, then Lapid and the automorphic part of Theorem B.
-In particular the proper-source proof in
-\S\ref{sec:fold}--\ref{sec:blocks} uses ordinary similitude
-transfer and explicit induction before any such application.
+\subsection*{Linear automorphy under a single weak-lift hypothesis}
+We give the degree-three comparison explicitly, following the method
+of \cite[\S5, Assumption~1 and Prop.~2]{Lapid}. Lapid starts with
+a linear representation factoring through a specified Heisenberg
+semidirect product. A Tate lift of a projective representation need
+not have that specified scalar extension. Write $\rho$ for any such
+finite linear lift. On $W_K$ it is irreducible by the clock and shift
+and monomial as in \S\ref{sec:planes}. Its cusp $\pi_K$ is conjugation
+invariant by strong multiplicity one. By cyclic descent \cite{AC}
+it comes from a cusp $\pi$ over $k$, unique up to the quadratic
+character $d$. The quotient of its central character by $\det\rho$
+is trivial on norms and hence is $1$ or $d$. Twisting by $d$ changes
+the determinant by $d^3=d$, so exactly one descent has the required
+determinant. It is unitary.
+
+Assume that this $\pi$ has a weak adjoint lift $\Pi'$. Its isobaric
+representative has unitary cuspidal summands by the argument of
+\S\ref{sec:gan}. After quadratic base change, good factors and strong
+multiplicity one identify it with $D\boxplus D'\boxplus E\boxplus E'$
+in \eqref{eq:four-base}. Each orbit has size two. A summand remaining
+cuspidal on base change would be invariant, which none of these four
+planes is. Cyclic base change for a cusp that splits therefore forces
+the two inductions $A,B$, each once. Thus $\Pi'=A\boxplus B$.
+
+It remains to recover the linear classes. At split good places this
+is already known. At an inert good place let $g$ and $h$ be the
+semisimple matrices for $\pi$ and $\rho(\mathrm{Frob}_v)$.
+We know $g^2\sim h^2$, $\det g=\det h$ and
+$\Ad(g)\sim\Ad(h)$. The projective element of $h$ lies over a
+generator of $C_4$. Its translation part is conjugated away since
+$1-T^{\pm1}$ is invertible. Its adjoint thus permutes the eight
+character lines in two free four-cycles, with fourth power one.
+The ratio multiset in $\operatorname{End}(\C^3)$ consists of the
+fourth roots of unity twice each and one extra $1$. For either
+matrix the multiplicity three of $1$ forces distinct eigenvalues,
+so up to scale they are three distinct fourth roots of unity.
+All such triples are translates by a fourth root. Thus $g\sim zh$
+with $z^3=1$. The square of this triple has a unique repeated
+eigenvalue, so $g^2\sim h^2$ forces $z^2=1$. Hence $z=1$.
+This proves the conditional assertion for arbitrary finite scalar
+lifts with this projective realization.
+
+Gan \cite[\S\S11.5--11.6]{Gan} treats the Heisenberg models.
+Wang \cite[\S1]{Wang} credits the $H_{36}$ and $H_{72}$ cases to
+the Lapid--Gan route. His generalized octahedral theorem concerns
+$H_{216}$ and supplies no independent weak adjoint for our descent.
+The inverse reconstruction above begins with two given quartic cusps.
 
 \begin{remark}[Gan v3, \S11.5]
 The last two sentences of \S11.5 should be read with the two
@@ -751,9 +878,13 @@ section with support compact in open-cell coordinates.
 The local intertwiner at the identity is then a
 holomorphic integral which can be given a nonzero value.
 Thus the bad-place operators do not cancel the scalar pole.
-The global maximal-parabolic cuspidal Eisenstein series
+At infinity the open-cell test may be taken smooth.
+Equivalently, if a Laurent coefficient of a continuous meromorphic
+intertwining operator is nonzero on smooth sections, it is nonzero
+on some maximal-compact-finite section by density. The global
+maximal-parabolic cuspidal Eisenstein series
 has at most a simple pole on the positive real axis by
-the rank-one pole theorem \cite[\S1]{Kim99}. The identity
+the rank-one pole theorem \cite[p.~839]{Kim99}. The identity
 term is holomorphic, so $p\le1$.
 
 The open inference is a cuspidal $\GL_3$ preimage from a
@@ -786,7 +917,11 @@ give automorphy of their summands \cite[Theorem~8.4]{Gan}.
 For $3+5$, take the unitary normalization of the
 weight-$12$ level-one cusp for $t$: its adjoint and
 normalized symmetric fourth are cuspidal, giving the
-shape and both poles by \cite[Theorem~9.2]{Gan}. For
+shape. For the order, the character identity
+$\Ad\otimes\Ad=\Ad\oplus\wedge^3\Ad$ for the traceless
+degree-three adjoint gives the Rankin--Selberg square divided
+by the standard function, of order two by nonvanishing
+\cite[Cor.~2.3, (9.1) and (9.3)]{Gan}. For
 $2^4$, the clock--shift construction over a quotient
 $C_3^2\rtimes C_2$ gives an example by \S\ref{sec:planes}.
 For $4+4$ and $8$, take the adjoint constituents of the Heisenberg--Weil
@@ -949,6 +1084,14 @@ rational and adelic points by Hilbert 90. Induction to
 $G$ gives the stated weak lift by normalized Satake
 compatibility, including for reducible induction
 \cite[\S\S3.3, 4 and 5.1]{Gan}\cite[\S3.1]{CG}.
+More explicitly, one can pass first to cuspidal support.
+The Eisenstein map from normalized induction is a nonzero
+meromorphic family by its constant term. A first nonzero
+Laurent coefficient along a generic line at the desired parameter
+gives an automorphic image with the specialized good Hecke
+character (use spherical data outside a finite set and take the
+leading coefficient there). An irreducible automorphic subquotient
+suffices. No irreducibility at a bad place is needed.
 
 \section{Ordinary elliptic sources and the two \texorpdfstring{$A_2$}{A2} routes}
 \label{sec:ordinary}
@@ -1018,6 +1161,19 @@ $-1$ on the entire lattice. Ellipticity forces a
 nontrivial quadratic quotient, giving two copies of
 the norm-one torus for the same field $E$.
 
+We fix the split sections for the two ordinary semisimple sources.
+For completeness, a change of section inducing the same pinned action
+has values in the center of the connected source dual. For $\SL_3(\C)$
+this is a cubic character, absorbed by twisting the pulled-back
+$\GL_3$ representation by that character of the determinant, which
+preserves trivial central character. For $\widehat{\SO_4}$ this is
+a quadratic character, absorbed by twisting just the second plane
+of the common-determinant pair below. It preserves the common
+determinant and acts by the nontrivial central sign when the
+character is $-1$. On proper Levi support one can equivalently
+absorb the central cocycle on the source Levi torus or $\GL_2$.
+For the torus data use the torus convention of \S\ref{sec:fold}.
+
 \subsection{The two \texorpdfstring{$A_2$}{A2} factorizations}
 The Spin preimage of the vector Levi
 $\GL_3\times\SO_2$ is
@@ -1070,8 +1226,10 @@ covered, allowing an isobaric $\AI$
 \subsection{The block datum and the quadratic Weil action}
 The two inclusions of $\widehat{\SO_4}$ in
 \S\S\ref{sec:fold} and \ref{sec:ordinary} agree up to
-conjugacy, as follows from the common torus and
-the long and short root groups. In the vector
+conjugacy. In the chosen representative $(1,-1)$
+the selected short orbit has scalar one on each outer simple
+root, and the long root is fixed. Thus the two diagonal embeddings
+agree on the common torus and the generating root groups. In the vector
 representation the restriction is
 $\Std_4+\Ad_s+\one$, with $s$ the short factor.
 The first block uses coordinate planes 1 and 2,
@@ -1136,26 +1294,29 @@ therefore extends by Pontryagin duality.
 Put $u=Uv$. The inductions
 $\pi_s=\AI_{E/F}(u)$ and $\pi_l=\AI_{E/F}(v)$
 have equal determinant since $u,v$ agree on $C_F$.
-The four weights of $\pi_s\otimes\pi_l^\vee$
-on $W_E$ are $U,V,U^{-1},V^{-1}$. On the
+In ordered rotation coordinates the weights on $W_E$
+are $u/v=U$ and $u/v^c=V$, together with their inverses.
+This fixes the torus map, including which plane is the short factor,
+before taking the vector multiset. On the
 other coset the same simultaneous inversion
 occurs. Any torus discrepancy between two
 representatives of inversion is removed by torus
 conjugation, since squaring is surjective on a
 complex torus. This realizes the prescribed
 $\widehat{\SO_4}$ parameter including its Weil
-representative. The pair construction below
-includes the case where one of the inductions
-is reducible \cite[common-quadratic analysis]{Takanashi}.
+representative. If either induction splits, use the split-factor
+argument below.
 
 \subsection{Transfer from \texorpdfstring{$\SO_4$}{SO4} pairs}
-For proper cuspidal support use \S\ref{sec:levis}.
+For proper cuspidal support use \S\ref{sec:levis}, composing the same
+dual Levi maps even for families given only on the source.
 A discrete $\SO_4$ representation lifts by
 restriction from a discrete $\GSO_4$ representation
 by Gee--Ta{\"\i}bi's results, compatibly with good
 parameters \cite[Lemma~5.1.1 and Theorem~5.1.2]{GT}.
-The latter can be chosen cuspidal for a cuspidal
-source. The description
+Here the inclusion is normal, the quotient is the split
+similitude torus and the maximal compacts at infinity are taken
+compatibly. We need only a discrete extension. The description
 \[
  \GSO_4=(\GL_2\times\GL_2)/\{(tI,t^{-1}I)\}
 \]
@@ -1209,16 +1370,24 @@ The block parameters are
 \]
 Ramakrishnan's tensor transfer and Gelbart--Jacquet
 give these isobaric parameters
-\cite{Ramakrishnan,GJ}. They are the standard
-parameters of discrete generic $\SO_4$ packets:
-the two pairs are cuspidal on their $\GSO_4$
-groups, with compatible discrete restrictions
-and the standard parameter formula
-\cite[\S5.1]{GT}\cite{Takanashi}. The sum
+\cite{Ramakrishnan,GJ}. To see precisely why generic parameters suffice, each
+cuspidal pair is discrete on $\GSO_4$ and has a discrete automorphic
+restriction by \cite[\S5.1]{GT}. Arthur's discrete classification
+for split $\SO_4$ \cite[Thm.~1.5.2]{Arthur} gives its standard
+Arthur transfer. The good classes are the displayed tensors by
+the dual projection. These tensors are unitary isobaric by the
+plane tensor theorem and the adjoint formula (including dihedral
+splitting). A nontrivial Arthur $\SL_2$ would introduce a nonzero
+real twist into the standard isobaric support, impossible by
+uniqueness of cuspidal support. Thus each block is a discrete
+generic parameter, with distinct orthogonal summands inside
+that block. Generic here refers to the parameter. No Whittaker
+model of the given discrete member was imposed. The sum
 $\Phi=\Phi_1\boxplus\Phi_2$ is a generic parameter
 for split $\SO_8$, with repetitions allowed.
 
 \subsection{The similitude theorem and the adjoint quotient}
+Numbering for Xu is that of arXiv:2103.15300v2.
 For discrete $\Phi$ use Xu's Theorems~1.1--1.2.
 For nondiscrete $\Phi$ use Theorems~4.1 and 4.5
 with ordinary endoscopy ($\theta=1$ in Xu's notation),
@@ -1245,31 +1414,58 @@ $(S_{\Phi_o}\times Z(\widehat G_b))/Z(\widehat G)^\Gamma$
 as required by Xu, including when a constituent
 occurs in both blocks. Its lift centralizes the
 block image in $\GSpin_8$, so the similitude
-endoscopic character is trivial. Theorem~4.5
-gives the compatible global packets and
-Theorem~4.1 gives an automorphic member, by
-induction in the nondiscrete case. To prescribe the
-source packet use Xu's uniqueness of the two
-factor packets up to global similitude twists
-and the restriction-of-product description of
-the endoscopic packet. On the fiber product
-a pair of twists restricts to a character of the
-common similitude, which extends to a similitude
-twist on $\GSO_8$. Undo this twist on the target
-to match the prescribed source classes
-\cite[\S\S2.1 and 4]{Xu}\cite[\S6.3]{CG}.
-Takanashi uses the matched block construction for
-a multiplicity-free generic case. Here the Xu
-condition is checked for the actual sign, and
-the split-parameter cases were treated by
-parabolic induction.
+endoscopic character is trivial. Here the lift of the ordinary split block embedding is
+Clifford multiplication, with trivial Weil section. The volume
+element giving the block sign commutes with the even Clifford
+algebras of the two blocks. This verifies triviality of the
+connecting character even before passage to the adjoint quotient.
+
+For clarity we detail the packet choices in \cite{Xu}.
+\begin{enumerate}
+\item Fix the two block central characters from our pairs.
+The discrete multiplicity formula, Theorem~4.1(2), puts each
+given discrete pair, as an outer-invariant Hecke module, in a
+global packet up to an \emph{automorphic} similitude twist.
+The restriction of the product of these packets gives a packet
+of the common-similitude group (the construction before
+Theorem~1.2 and in \S9). At almost all places the restriction of
+the spherical vectors gives the class of \eqref{eq:block}.
+\item Theorem~4.5 is existential for the source and target.
+Compare its source packet with the preceding one by
+Theorem~4.1(1) for the product with common similitude.
+Their difference is a character of
+$\mathcal H(\A_F)/(\mathcal H(F)(\SO_4\times\SO_4)(\A_F))$.
+The common similitude is onto over $F$ and the adeles, by the
+split hyperbolic model. This character is therefore a Hecke
+character of the common multiplier. It extends via the target
+multiplier, whose dual scalar is exactly the image of the source
+dual scalar. Twist the target in the matching direction.
+This argument needs global packet uniqueness. Independent choices
+of local twists would not suffice.
+\item By Theorem~4.1(1)(b) the target packet has an automorphic
+realization on the outer-invariant Hecke algebra. At good places
+the spherical transfer identity (see also \S8.4 of \cite{Xu})
+identifies its Satake orbit with the block image. An outer change
+in a source block is conjugation by an orthogonal reflection of
+that block, hence gives at worst the order-two target ambiguity.
+For repeated summands use Lemma~9.1 and the induced packet in
+Theorem~4.1(1), without invoking the discrete multiplicity
+formula on the target. In particular we do not take an arbitrary
+local member and assert that its product is automorphic.
+\end{enumerate}
+Compare \cite[\S33, proof of Thm.~33.1]{Takanashi}, where the
+matched block argument is used in the multiplicity-free case.
+The sign calculation above also applies to a repeated isotypic
+space: the two signs act on the indicated copies in its multiplicity
+space, and every copy of a GL-type summand is in the first block.
 
 The scalar central character on the transferred
 $\GSO_8$ is trivial by \eqref{eq:block}: the
 spinor similitude is $dd^{-1}=1$ at almost
 all places, which determines the Hecke character.
 The representation descends to split $\PGSO_8$
-by the scalar quotient. Its unramified parameter
+by the scalar quotient, which is surjective on rational
+and adelic points by Hilbert 90. Its unramified parameter
 is the class in the kernel $\Spin_8$ of the
 dual similitude. Xu's possible order-two outer
 conjugacy gives the same Spin class here. The
@@ -1290,75 +1486,122 @@ the exact Spin class. This completes all
 ordinary proper-source cases and proves
 Theorem C.
 
-\section{Unrestricted weak lifting and its exponent bound}
+\section{The triality reduction and the exponent bound}
 \label{sec:gan}
+Gan's Theorem~1.2 assumes a discrete series component at a finite
+place. The proof of Theorem~7.2 uses a pseudo-coefficient to isolate
+$\SL_3$. Section~7.4 of \cite{Gan} sketches the general case and
+defers Proposition~7.6. We separate the following inputs.
 
-We spell out the two independent inputs to
-Gan's \S7.4. For stabilization, Halleck-Dub{\'e}'s
-Theorems~16.6 and 17.9 give the weighted and
-nonstandard weighted fundamental lemmas on the
-Lie algebra in their good-characteristic range
-\cite{HD}. The change-of-characteristic
-comparisons and Waldspurger's reduction, as
-explained in the consequences of \cite{HD},
-give the group twisted weighted fundamental
-lemma in sufficiently large residue characteristic.
-The exceptional places can be put in the finite
-test set for the global stabilization of
-M{\oe}glin--Waldspurger \cite{MW}. The other input
-is Theorem C for the proper-source spectral
-support. Its block transfer uses Bin Xu's
-ordinary similitude results, together with
-explicit Levi and torus constructions. Neither
-input uses an unrestricted adjoint lift.
-Takanashi's local endoscopic identities and
-selected global multiplicity results give
-related block constructions \cite{Takanashi}.
-His treatment of the $\SL_3$-type contribution
-invokes adjoint lifting and supplies no input
-to the argument for its existence.
+\subsection*{Stabilization and test functions}
+The weighted and nonstandard weighted fundamental lemmas in
+\cite[Thms.~16.6 and 17.9]{HD} concern Lie algebras in equal
+characteristic. The former requires in particular residue characteristic
+prime to the split Weyl order and the prescribed prime-to-characteristic
+unramified splitting quotient. The latter assumes a nonstandard
+datum in good characteristic. Mixed-characteristic comparison and
+Waldspurger's reduction (Theorem~3.8), as described in
+\cite[\S1.14]{HD}, give the group twisted weighted fundamental lemma
+in sufficiently large residue characteristic. For global stabilization
+\cite[Vol.~II, Ch.~X]{MW} put all exceptional places in the finite
+test set. This does not supply arbitrary local endoscopic tests there.
+
+Fix a cuspidal $\pi$ and the good family
+$c_v=\widetilde{\Ad}([c(\pi_v)])$ in $\Spin_8$, using the projective
+class on the right. Keep a compatible archimedean infinitesimal
+character when localizing as in \cite[\S7.3]{Gan}. The identity is
+\[
+ \sum_{\mathbb O} I^{\mathbb O,\theta}_{\rm disc,c}(f_{\mathbb O})
+  = S^{G_2}_{\rm disc,c}(f_{G_2})
+   +\tfrac12 S^{\SO_4}_{\rm disc,c}(f_{\SO_4})
+   + S^{\SL_3}_{\rm disc,c}(f_{\SL_3}).
+\]
+See \cite[(7.1), \S\S7.1--7.4]{Gan} and
+\cite[Thm.~23.1]{Takanashi}. At real places keep both octonion
+forms in the transfer space. At complex and nonarchimedean places
+there is only the split form. Use good spherical transfer
+\cite[Prop.~4.6(iii)]{Gan} outside the enlarged set.
+At the remaining places, including dyadic and ramified ones,
+\cite[Prop.~4.6(ii)]{Gan} describes a joint image of compatible
+families. The three long $\GL_2$ restrictions must agree, as must
+the two short ones (Gan's primal notation). Corollary~4.8 excludes
+individual surjectivity for $\SL_3$ and $\SO_4$.
+
+In the December~9 revision of \cite{Takanashi}, Remark~23.2 uses
+adjoint lifting for the cuspidal $\SL_3$ contribution. We do not
+use that remark to establish existence. Theorem~33.1 assumes the
+specific alternatives at the start of \S33. Theorem C uses neither
+a general $G_2$ multiplicity formula nor existence of intermediate
+lifts to $G_2$ of all ordinary sources.
+
+\subsection*{Spectral hypotheses}
+Write $S^H_{\rm disc,c}=D_{H,c}+\mathcal E_{H,c}$ as in
+\cite[\S7.4]{Gan}, with $D$ the actual discrete trace.
+We make explicit the spectral part of the reduction used here
+when $\pi$ is not induced from a cyclic cubic extension.
+\begin{enumerate}
+\item[(S)] Use the localized identity with its spectral expansions.
+A nonzero correction at $c$ has a supporting family mapping to $c$
+from a proper source of C. A nonzero twisted spectral side yields
+an automorphic realization on a contributing form (possibly via
+proper cuspidal support), with weak vector transfer to $\GL_8$ by
+the final pullback and standard transfer of \cite[\S7.3]{Gan},
+including the inner-form case if it occurs.
+\item[(N)] When the corrections vanish, the $D_{H,c}$ give
+nonnegative character sums, finite on each fixed Hecke type in the
+localization, with nonzero $\SL_3$ term before joint transfer.
+Assume triality noncancellation for these sums. If their weighted
+sum vanishes on every family in the joint transfer image, all
+coefficients vanish.
+\end{enumerate}
+The expected support in (S) comes from proper-Levi terms of
+the invariant discrete distribution and subtraction of ordinary
+proper endoscopic terms in stabilization. For example, the
+$G_2$ identity of \cite[Thm.~23.1]{Takanashi} involves $\SO_4$
+and $\PGL_3$. Further ordinary descent on the former gives the
+quadratic route. The latter has no proper elliptic datum since
+semisimple centralizers in $\SL_3(\C)$ are connected and proper
+ones have positive-dimensional center. The direct construction
+in C avoids assuming that a stable correction is already an
+automorphic lift on $H$.
+
+For (N), compare the cuspidal formula \cite[(6.7)]{Gan}.
+The model for the last implication is
+\cite[Prop.~3.5.1]{Arthur}, whose indexing set and compatible
+families concern Arthur's twisted general linear group.
+Transposing its proof requires separation of Levi character
+coefficients for the triality transfer image, including the
+archimedean spaces and finiteness for fixed Hecke types.
+Lemma~4.9 of \cite{Gan} detects an individual stable $\SL_3$
+character. It does not separate a sum across three groups.
+Positive trace coefficients alone give no sign for the values
+on a common transfer. We retain (S) and (N) as explicit hypotheses.
 
 \begin{corollary}\label{cor:weak}
-Every cuspidal $\pi$ of $\GL_3(\A_k)$ has a weak
-adjoint lift to $\GL_8(\A_k)$, without a finite-place
-discrete-series hypothesis. If its central
-character is unitary and a Satake eigenvalue
-has absolute value $q_v^a$, then
+Under (S) and (N), every cuspidal $\pi$ of $\GL_3(\A_k)$ has a
+weak adjoint lift to $\GL_8(\A_k)$ without a finite-place
+discrete-series assumption. Independently, whenever such a weak
+lift exists and $\pi$ has unitary central character, every
+Satake eigenvalue of modulus $q_v^a$ satisfies
 \[
- |a|\le\frac14-\frac1{130}
+ |a|\le\frac14-\frac1{130}=\frac{63}{260}
 \]
-at almost all unramified places.
+at almost all unramified finite places.
 \end{corollary}
 
 \begin{proof}
-In Gan's \S7.3 the discrete-series component
-permits a pseudo-coefficient and a twisted test
-function for which only the selected $\SL_3$
-contribution survives. Without it Gan localizes
-at the adjoint Satake family $c$ in $\Spin_8$.
-The stable terms are ordinary discrete traces
-plus corrections $\mathcal E_{H,c}$. The
-correction-support statement of \S7.4 puts
-these corrections on the two proper-source
-classes of Theorem C. If a correction is
-nonzero, the resulting representation of split
-$\PGSO_8$ realizes $c$. Pullback to $\SO_8$
-and standard transfer give the weak adjoint
-on $\GL_8$. If all corrections vanish, Gan's
-stable $\SL_3$ spectral contribution in
-\S6.8 is nonzero. The ordinary discrete
-trace terms form a nonnegative combination
-of characters. Arthur's noncancellation
-criterion \cite[Proposition~3.5.1]{Arthur}
-gives a nonzero spectral distribution on
-the triality side, hence an automorphic
-realization (allowing an octonionic form on
-this trace side) and the weak adjoint
-by Gan's lifting sequence. This is the two-case
-argument of \cite[\S7.4]{Gan}. The cyclic
-monomial case also has the explicit lift of
-\cite[\S8]{Gan}.
+Cyclic cubic induction has the explicit lift of \cite[\S8]{Gan}.
+Otherwise, a nonzero correction in (S) gives $c$ on split $\PGSO_8$
+by C. Pullback along $\SO_8\to\PGSO_8$ followed by standard
+transfer gives the required vector classes
+\cite[\S3]{CG}\cite[\S7.3]{Gan}. For proper support one applies
+standard transfer on the cuspidal support and normalized induction,
+with general linear blocks accompanied by their duals.
+If all corrections vanish, (N) gives a nonzero twisted distribution
+and (S) supplies the weak lift. This proves the first assertion.
 
+For the second, take any weak lift and its general linear
+isobaric representative with the same good classes.
 At places of adjoint compatibility, unitarity
 of $\pi_v$ makes the three exponents $a,0,-a$
 because the multiset of eigenvalue moduli is
@@ -1375,8 +1618,11 @@ source parameter would have modulus at least
 $q_v^{|a|}-1-q_v^{-|a|}$. This would force
 divergence of the positive Rankin--Selberg Euler
 logarithm for $\pi\times\pi^\vee$ at
-$1+|t|/2$, using its prime terms and divergence
-of the prime zeta sum at one. Thus the summands
+$1+|t|/2$. Indeed for sufficiently large good $q_v$ the trace has
+modulus at least $q_v^{|t|/2}/2$, so its prime term is at least
+$q_v^{-1+|t|/2}/4$. The prime sum diverges already at one,
+whereas the Rankin--Selberg logarithm converges to the right of
+one by positivity and the Rankin--Selberg theorem \cite{JS}. Thus the summands
 are unitary. The eigenvalue of modulus
 $q_v^{2|a|}$ belongs to a cuspidal summand of
 degree $r\le8$. The Luo--Rudnick--Sarnak estimate
@@ -1386,6 +1632,19 @@ unramified place requires an additional local
 compatibility argument at the finitely many
 excluded places \cite[\S12]{Gan}\cite{LRS}.
 \end{proof}
+
+\begin{remark}[Scope and comparison]
+Gan's Theorem~12.1 states the all-unramified estimate in the
+discrete-series setting. Even outside the ramification set of
+$\pi$, the exceptional set for a weak lift may be larger.
+In the December 2026 \href{https://www.proofatlas.ai/open-problems/}
+{ProofAtlas ranking}, \#005 is global Langlands functoriality
+and \#023 is generalized Ramanujan for $\GL_n$. The proper-source
+maps and conditional adjoint reduction concern specific cases of
+the former. The degree-three estimate gives a positive bound,
+whereas temperedness requires $a=0$. Neither ranked conjecture
+is resolved here.
+\end{remark}
 
 \section{Exact finite verification}\label{sec:verification}
 
@@ -1444,7 +1703,59 @@ kernel. The dual-lattice and representative calculations in
 \S\S\ref{sec:fold}--\ref{sec:blocks} identify the group maps
 associated to these finite checks.
 
+\clearpage
+\subsection*{Lean vs. written proof dependency map}
+\leavevmode\par\nobreak
+The eight modules in \texttt{Langlands.ExteriorCubeConverse}
+check the following layers. The interfaces in the last rows
+are implications with supplied data.
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.69\linewidth}@{}}
+\toprule
+Module & Formal content and boundary\\
+\midrule
+\texttt{Shapes}, \texttt{PoleCalculus} &
+Partition completeness, table inequalities, character identities
+and line counts. \texttt{ExteriorCubePoleInput} assumes the
+analytic row bound and symmetric-square order.\\
+\texttt{FourPlanes}, \texttt{Hessian}, \texttt{Attainment} &
+Signed-sum rigidity, finite matrices, group laws and character
+averages. The automorphic and Galois realizations are written
+arguments.\\
+\texttt{Converses} &
+Determinant and dimension implications. \texttt{ThreeFiveCompactData}
+assumes the isotypic description and passes through the supplied
+\texttt{inverseGJ} proposition.\\
+\texttt{Roots} &
+Folded and ordinary rational phase tests, root supports, lattice
+and representative calculations. The identification of endoscopic
+data, packet theorems and induction are external to these checks.\\
+\texttt{Satake} (C) &
+\texttt{theoremC} splits the tagged cases. \texttt{TransferInputs}
+supplies \texttt{levi\_transfer}, \texttt{a2\_transfer} and
+\texttt{block\_transfer}. \texttt{WeakLiftOf} compares multisets
+cofinitely on natural indices. Even the vector eigenvalues cannot
+distinguish $1$ from the nontrivial central element in the Spin
+covering kernel. The Spin refinement is proved in prose.\\
+\texttt{Satake} (bound) &
+\texttt{WeakAdjointInputs.gan\_reduction} supplies cofinite
+\texttt{AdjointLRSData}, including the estimate and a summand
+carrying the maximum. No global $\GL_8$ object is constructed.
+Negation symmetry, exponent arithmetic, the twist inequality
+and trace lower bound are handled algebraically. The analytic
+divergence and trace formula are outside Lean.\\
+\texttt{Satake} (B) &
+\texttt{LapidInputs.lapid} assumes the comparison. Its target
+is named \texttt{Cusp4} with \texttt{satake4} and no enforced
+degree. The linear lift here has degree three. The formal
+implication does not certify this automorphy statement.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
 \begin{thebibliography}{99}
+\bibitem{AGIKMS} H.~Atobe, W.~T. Gan, A.~Ichino, T.~Kaletha, A.~M\'inguez and S.~W. Shin, \emph{Local intertwining relations and co-tempered $A$-packets of classical groups}, \href{https://arxiv.org/abs/2410.13504}{arXiv:2410.13504}.
+\bibitem{HS} J.~Hundley and E.~Sayag, \emph{Descent construction for GSpin groups}, \href{https://arxiv.org/abs/1110.6788}{arXiv:1110.6788}.
 \bibitem{Arthur} J.~Arthur, \emph{The Endoscopic Classification of Representations: Orthogonal and Symplectic Groups}, Amer. Math. Soc. Colloq. Publ. \textbf{61}, American Mathematical Society, 2013.
 \bibitem{AC} J.~Arthur and L.~Clozel, \emph{Simple Algebras, Base Change, and the Advanced Theory of the Trace Formula}, Annals of Mathematics Studies \textbf{120}, Princeton Univ. Press, 1989.
 \bibitem{AR} M.~Asgari and A.~Raghuram, \emph{A cuspidality criterion for the exterior square transfer of cusp forms on $\GL(4)$}, in \emph{On Certain $L$-Functions}, Clay Math. Proc. \textbf{13}, Amer. Math. Soc., 2011, pp.~33--53. \href{https://arxiv.org/abs/0712.4315}{arXiv:0712.4315}.
@@ -1454,7 +1765,7 @@ associated to these finite checks.
 \bibitem{GJ} S.~Gelbart and H.~Jacquet, \emph{A relation between automorphic representations of $\GL(2)$ and $\GL(3)$}, Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{11} (1978), 471--542. \href{https://doi.org/10.24033/asens.1355}{DOI}.
 \bibitem{GR} D.~Ginzburg and S.~Rallis, \emph{The exterior cube $L$-function for $\GL(6)$}, Compos. Math. \textbf{123} (2000), 243--272. \href{https://doi.org/10.1023/A:1002461508749}{DOI}.
 \bibitem{Shalika} H.~Grobner and A.~Raghuram, \emph{On the arithmetic of Shalika models and the critical values of $L$-functions for $\GL(2n)$}, \href{https://arxiv.org/abs/1106.4249}{arXiv:1106.4249}.
-\bibitem{HD} C.~Halleck-Dub{\'e}, \emph{The weighted fundamental lemma for non-split groups}, \href{https://arxiv.org/abs/2611.26750}{arXiv:2611.26750}.
+\bibitem{HD} C.~Halleck-Dub{\'e}, \emph{The weighted fundamental lemma for non-split groups}, \href{https://arxiv.org/abs/2611.26750v1}{arXiv:2611.26750v1}.
 \bibitem{HL} J.~Hundley and B.~Liu, \emph{On automorphic descent from $\GL_7$ to $G_2$}, J. Eur. Math. Soc. \textbf{25} (2023), 4395--4458. \href{https://doi.org/10.4171/JEMS/1282}{DOI}.
 \bibitem{JPSS} H.~Jacquet, I.~I. Piatetski-Shapiro and J.~A. Shalika, \emph{Automorphic forms on $\GL(3)$ II}, Ann. of Math. (2) \textbf{109} (1979), 213--258.
 \bibitem{JS} H.~Jacquet and J.~A. Shalika, \emph{On Euler products and the classification of automorphic representations I, II}, Amer. J. Math. \textbf{103} (1981), 499--558 and 777--815.
@@ -1471,9 +1782,9 @@ associated to these finite checks.
 \bibitem{Rajan} C.~S. Rajan, \emph{On the vanishing of the measurable Schur cohomology groups of Weil groups}, \href{https://arxiv.org/abs/math/0209219}{arXiv:math/0209219}.
 \bibitem{Ramakrishnan} D.~Ramakrishnan, \emph{Modularity of the Rankin--Selberg $L$-series, and multiplicity one for $\SL(2)$}, Ann. of Math. (2) \textbf{152} (2000), 45--111. \href{https://arxiv.org/abs/math/0007203}{Preprint}.
 \bibitem{Shahidi} F.~Shahidi, \emph{On certain $L$-functions}, Amer. J. Math. \textbf{103} (1981), 297--355.
-\bibitem{Takanashi} Y.~Takanashi, \emph{Endoscopic description of the local Langlands correspondence for $G_2$}, \href{https://arxiv.org/abs/2609.19439v3}{arXiv:2609.19439v3}.
-\bibitem{Wang} J.~Wang, \emph{Strong Artin conjecture for generalized octahedral representations in $\GL_3$}, \href{https://arxiv.org/abs/2609.38231}{arXiv:2609.38231}.
-\bibitem{Xu} B.~Xu, \emph{Global $L$-packets of quasisplit $\mathrm{GSp}(2n)$ and $\mathrm{GO}(2n)$}, \href{https://arxiv.org/abs/2103.15300}{arXiv:2103.15300}.
+\bibitem{Takanashi} Y.~Takanashi, \emph{Endoscopic description of the local Langlands correspondence for $G_2$}, \href{https://arxiv.org/abs/2609.19439v4}{arXiv:2609.19439v4}.
+\bibitem{Wang} J.~Wang, \emph{Strong Artin conjecture for generalized octahedral representations in $\GL_3$}, \href{https://arxiv.org/abs/2609.38231v2}{arXiv:2609.38231v2}.
+\bibitem{Xu} B.~Xu, \emph{Global $L$-packets of quasisplit $\mathrm{GSp}(2n)$ and $\mathrm{GO}(2n)$}, \href{https://arxiv.org/abs/2103.15300v2}{arXiv:2103.15300v2}.
 \bibitem{Yamana} S.~Yamana, \emph{On poles of the exterior cube $L$-functions for $\GL_6$}, Math. Z. \textbf{279} (2015), 267--270. \href{https://doi.org/10.1007/s00209-014-1366-7}{DOI}.
 \end{thebibliography}
 

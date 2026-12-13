@@ -1,0 +1,947 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Maximal Elliptic Division Towers, Exponential 3-infinity-Selmer Growth, and Exact Carrier Separation on Consecutive Syracuse Blocks},pdfauthor={David Leen}}
+\raggedbottom
+\emergencystretch=2em
+\newtheorem*{theorema}{Theorem A}
+\newtheorem*{theoremb}{Theorem B}
+\newtheorem*{theoremc}{Theorem C}
+\newtheorem*{theoremd}{Theorem D}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Sha}{\mathrm{III}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\Sel}{\operatorname{Sel}}
+\title[Division towers and consecutive flags]{Maximal Elliptic Division Towers, Exponential
+$3^\infty$-Selmer Growth, and Exact Carrier Separation on Consecutive Syracuse Blocks}
+\author{David Leen}
+\date{December 13, 2026}
+\subjclass[2020]{11G05, 11R32, 11D45, 11G50, 20G20}
+\keywords{Elliptic division fields, Kummer theory, Selmer corank, Heisenberg groups, Syracuse map, simultaneous conjugacy}
+\begin{document}
+\begin{abstract}
+On a run of $h$ successive single halvings we find, at every state,
+a prime occurring nowhere else on the run and with exponent prime to
+three. This holds for almost all multiples of ten in a parameter
+interval of length $\lceil\exp(\sqrt h)\rceil$. The same $N=h-6$
+consecutive departures give maximal joint reciprocal division degrees
+at every depth and a relative $3^\infty$-Selmer corank of at least
+$3^N-1$ for one elliptic curve. Keeping the first plus divisions
+separately requires a carrier of degree $3^{N+\lfloor(N+2)/2\rfloor}$.
+The normalized scalar sum requires exactly $27$. Assuming rational
+$abc$, we obtain uniform square-root length windows at $2^h-1$ and
+determine the obstruction at five for even $h$. Unconditionally, cubic
+subextensions of rank three give everywhere locally conjugate Galois
+parameters in four exceptional types which first separate on triples.
+\end{abstract}
+\maketitle
+
+\section{One interval of departures}
+
+How much of the arithmetic of an increasing path can be retained
+without skipping a single departure? At dyadic first crossings there
+is an immediate restriction. Three consecutive arrows cannot first
+cross three consecutive dyadic levels \cite[Proposition~1.1]{P05}.
+Here we retain the flags at \emph{all} the indicated odd times.
+Even neighbouring flags have overlapping defining data. We will use
+the overlap twice, once to separate their division fields and once
+to cancel almost all terms of a sum.
+
+Write $2^{k_i}y_{i+1}=3y_i+1$ with $k_i=v_2(3y_i+1)$ on positive
+odd integers. For a positive integer $h$ put
+\begin{equation}\label{run}
+ U=\lceil e^{\sqrt h}\rceil,\qquad A_i=3^i2^{h-i},\qquad
+ y_i=A_i u-1\quad(0\le i\le h).
+\end{equation}
+For positive even $u$ these are odd and strictly increasing, with $k_i=1$
+for $0\le i<h$. Fix a finite set $\Sigma$ of rational primes.
+A prime \emph{private} to $y_i$ on an interval divides $y_i$ and
+no other state on that interval. Unless qualified, it lies outside
+$\Sigma$. We use natural logarithms except for indicated bases.
+
+\begin{theorema}
+Among $U\le u\le 2U$ with $10\mid u$, all but
+$O_\Sigma(U^{63/64+o(1)})$ have, simultaneously for $0\le i\le h$,
+a private prime $p_i$ on $[0,h]$ with $3\nmid v_{p_i}(y_i)$.
+In particular the proportion tends to one.
+\end{theorema}
+
+Here are the fields for the application. Use the six receivers in
+\cite[\S1]{P06}, in rows $(2,2),(2,4),(4,2)$, and the data of
+\cite[\S1.1]{P17}. Thus $k=\Q(\zeta_3)$, $F\supseteq k$ is a fixed
+number field containing the full $3$-torsion of all six receivers
+and the row and isogeny data,
+\[
+ T=F(W_{r,\pm}[3^\infty]:r=(2,2),(2,4),(4,2)),\qquad
+ B=T F^{\mathrm{ab}}.
+\]
+Include in $\Sigma$ all base ramification, bad reduction, row
+resultant and panel primes, in particular
+$\Sigma_0=\{2,3,5,7,13,17,19,23,29,103\}$. Thus $T/\Q$ is unramified
+away from $\Sigma$ at every finite stage. No class group twist is
+needed. We call a departure admitted when its three surrounding
+arrows have an allowed row and its principal and two tangent
+classes are independent over $T$. We will verify the stronger
+valuation test outside $\Sigma$. Write $G_D$ for the absolute Galois group of a field $D$
+inside a common algebraic closure.
+
+For $I=[a,b]$ of length $N=b-a+1$ use the states in
+$I^*=[a-2,b+2]$. On a run with all the intervening clocks one put
+\begin{equation}\label{classes}
+ s_i=f(y_i)=\frac{8y_{i+1}y_{i+2}}{27y_{i-1}y_{i-2}},\qquad
+ x_j=\left[\frac{2y_{j+1}}{3y_{j-1}}\right],\qquad
+ L_I=k(\sqrt[3]{s_i}:i\in I).
+\end{equation}
+Brackets denote additive cubeclasses, over the field indicated.
+Use the translated reciprocal marks $Q_{i,\pm}$ of row $(2,2)$,
+recalled in Section~\ref{geometry}. Write $K_d(\cF),K_d^+(\cF)$
+for the fields over $B$ of the full $[3^d]$-fibres of both marks,
+respectively of the plus marks, for $\cF=\{y_i:i\in I\}$.
+At depth one let $\psi_i:G_B\to\F_3$ cut out the plus field, with
+bracket normalized as in \cite[Theorem~5.1]{P17}. A carrier of a
+character is a finite $D/F$ such that its fixed field over $B$
+lies in $BD$. A labelled carrier works for each character separately.
+Put
+\[
+ E:\quad y^2-18xy+1950y=x^3,\qquad
+ \rk_3(E/D)=\operatorname{corank}_{\Z_3}\Sel_{3^\infty}(E/D).
+\]
+
+\begin{theoremb}
+For every survivor of Theorem A with $h$ sufficiently large, take
+$I=[4,h-3]$. Then $N=h-6\sim\log_2 y_0$. All $N$ times are
+admitted. The $N+2$ classes $x_{a-1},\ldots,x_{b+1}$ are independent
+over $T$, and the $2N$ reciprocal commutator forms are independent
+there. For every $d\ge1$,
+\begin{equation}\label{degrees}
+ [K_d(\cF):B]=3^{(4d-2)N},\qquad
+ [K_d^+(\cF):B]=3^{(2d-1)N}.
+\end{equation}
+The following degrees are exact. In the middle row we measure the
+field of definition over $F$ itself, for any nonzero integer
+coefficients $m_i$.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Object & Minimum degree over $F$ & Galois minimum\\
+\midrule
+Labelled plus flags & $3^{N+\lfloor(N+2)/2\rfloor}$ & $3^{2N+2}$\\
+Undivided point $\sum m_i Q_{i,+}$ & $3^N$ & $3^N$\\
+Scalar $\Psi=\sum\psi_i$ & $27$ & $243$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $\tau_s$ denotes the standard representation of the Galois
+closure of $\Q(\sqrt[3]s)$, inflated to $G_\Q$.
+The principal classes $[s_i]$ span a space of dimension $N$ over
+$\F_3$, with $[L_I:k]=3^N$. All $(3^N-1)/2$ projective lines have
+$w(E,\tau_s)=-1$. In particular
+\begin{equation}\label{growth}
+ \rk_3(E/L_I)-\rk_3(E/k)\ge 3^N-1,\qquad
+ \rk E(L_I)-\rk E(k)\ge 2N.
+\end{equation}
+If the Mordell--Weil gain is short of $3^N-1$ by $r>0$, the
+$3$-primary Tate--Shafarevich group over $L_I$ has divisible
+corank at least $r$.
+\end{theoremb}
+
+Theorem B concerns finite paths with growing starts. Each departure
+is a genuine first crossing, for example of the threshold $y_i$.
+Only some of these thresholds can be dyadic. Also
+$\log_2 y_0=h+\sqrt h/\log 2+O(1)$, and $h$ single halvings require
+$2^h\mid y_0+1$ by iteration. This explains the length scale.
+
+\begin{theoremc}[Conditional on rational $abc$]
+Take $u=1$ and
+\[
+ 0<\delta<\sqrt{\frac{8\log 2}{3\log 3}},\qquad
+ L=\lfloor\delta\sqrt h\rfloor .
+\]
+This includes $\delta_*=\sqrt{2\log 2/\log 3}$.
+For all sufficiently large $h$, every interval of $L+O(1)$
+states in $[0,h-1]$ has a private prime of valuation one at
+each state, uniformly for any fixed bound on the additive constant.
+For every interval $I\subset[4,h-4]$ of $N=L$ departures the
+independence, division, carrier and ordinary point assertions of
+Theorem B hold. For odd $h$ all its sign and rank conclusions hold
+as well.
+
+For even $h$ the original span has a nonzero functional $v_5\bmod3$
+on every such interval. Its kernel gives $3^{N-1}-1$ in the Selmer
+bound over $L_I$, in addition to the contributions of positive-sign
+marked lines described in Section~\ref{fixed}. There is a departure
+within $50$ steps outside $I$ whose inclusion gives an $N$-dimensional
+kernel. Its degree-$3^N$ field over $k$ has the full bound $3^N-1$.
+\end{theoremc}
+
+\begin{theoremd}
+For every connected simple complex group $J$ of type $F_4,E_6,E_7$
+or $E_8$ there are infinitely many pairs of continuous finite-image
+maps $\rho,\rho':G_k\to J(\C)$ with distinct common fixed fields
+$L$ as the pair varies. For each pair, $[L:k]=27$ and
+$\rk_3(E/L)-\rk_3(E/k)\ge26$. A single conjugator works on each
+decomposition group, and a single conjugator works on each ordered
+pair of elements. Every algebraic representation of $J$ gives
+isomorphic pullbacks. Yet the maps are globally inequivalent.
+The least tuple size at which a regular simultaneous conjugation
+invariant separates their evaluations is three.
+\end{theoremd}
+
+\section{Private primes on the entire run}
+
+\begin{proof}[Proof of Theorem A]
+Enlarge $\Sigma$ to contain $2,3,5$. Set
+\[
+ M=\prod_{p\in\Sigma}p\prod_{j=1}^h(3^j-2^j),\quad
+ D=U^{1/8},\quad d_i=\prod_{p\mid M}p^{v_p(y_i)} .
+\]
+For $r<t$, $2^{t-r}(y_t+1)=3^{t-r}(y_r+1)$. A shared prime
+therefore divides $M$. It suffices to find a valuation prime to
+three off $M$. Write $K=\omega(M)$. Since
+$K\log2\le\log M\le O_\Sigma(1)+h(h+1)\log(3)/2$, we have
+$K=O_\Sigma(h^2)$.
+
+Fix $i$ and count over all $U+1$ integers in the closed interval.
+The congruence $m\mid A_i u-1$ is impossible if $(m,A_i)>1$,
+and otherwise has at most $U/m+1$ solutions there. If $d_i>D$
+and it has a prime divisor $p>D$, the union of these cases costs
+at most $K(U/D+1)$. Otherwise multiply its prime factors, with
+repetitions, until the product first exceeds $D$. This gives a
+divisor $D<m\le D^2$ supported on $M$. Summing over these divisors
+costs at most
+\begin{equation}\label{tail}
+ D^2+U D^{-1/8}\prod_{p\mid M}(1-p^{-7/8})^{-1}.
+\end{equation}
+Indeed $m^{-1}\le D^{-1/8}m^{-7/8}$, and extending the latter
+sum to all products of powers gives the finite Euler product.
+The truncation before summing the rounding errors is essential.
+
+The logarithm of the product is at most
+$(1-2^{-7/8})^{-1}\sum_{p\mid M}p^{-7/8}\ll K^{1/8}$, by
+comparison with the integers $2,\ldots,K+1$. More precisely,
+for the first $K$ primes, ending at $P$, partial summation gives
+\[
+ \sum_{p\le P}p^{-7/8}
+ =P^{-7/8}\pi(P)+\frac78\int_2^P\pi(t)t^{-15/8}\,dt
+ \sim\frac{8P^{1/8}}{\log P}
+ \sim\frac{8K^{1/8}}{(\log K)^{7/8}} .
+\]
+In this comparison we let $K\to\infty$. The prime number theorem gives $P\sim K\log K$,
+and the integral with $\pi(t)$ replaced by $t/\log t$ is
+asymptotic to $8P^{1/8}/\log P$ by differentiation. The first
+$K$ primes maximize the sum. Even the elementary estimate gives
+$\exp(O_\Sigma(h^{1/4}))=U^{o(1)}$ for the product.
+
+It remains to count failures with $d_i\le D$. Then
+$y_i=d_i b^3$ for a positive integer $b$. Fix a possible $d_i=m$.
+Since $\gcd(A_i,A_i u-1)=1$, both $m$ and $b$ are units modulo
+$A_i$, including at $i=0,h$. We need
+\[
+ b^3\equiv-m^{-1}\pmod{A_i},\qquad
+ 1\le b\le(2A_iU/m)^{1/3}\le(2A_iU)^{1/3}< A_i .
+\]
+The last inequality is uniform for large $h$ since $2U<4^h\le A_i^2$.
+Cubing is an automorphism of any finite abelian $2$-group, hence on
+the units modulo $2^{h-i}$ when present. The cyclic unit group
+modulo $3^i$ has order $2\cdot3^{i-1}$ for $i\ge1$, giving kernel
+size one for $i=1$ and three for $i\ge2$. An absent factor imposes
+no condition. Thus there are at most three residues by the Chinese
+remainder theorem, each giving at most one $b$, hence at most one
+$u=(mb^3+1)/A_i$. This part costs at most $3D$.
+
+Multiply the sum of these bounds by $h+1=U^{o(1)}$. The largest
+exponent comes from $UD^{-1/8}=U^{63/64}$. Restricting to the
+$U/10+O(1)$ multiples of ten completes the proof.
+\end{proof}
+
+\section{The row and its two descent functions}\label{geometry}
+
+We give the details for row $(2,2)$ so the comparison of
+\cite[Theorem~1.1]{P06} with \cite[Theorem~5.1]{P17} can be made
+on the original marks. Throughout Sections~\ref{geometry}--\ref{car}
+assume $N\ge2$, the clocks on $I^*$ are one between successive
+states, and every state there has a private prime on $I^*$ of
+exponent prime to three. The outside-panel valuation criterion will remove the need for
+any size cutoff in these sections. These hypotheses will also serve for Theorem C.
+
+For $p=y_i$ use $U_o$ for the owner called $U$ in \cite{P06},
+to distinguish it from the interval parameter. We have
+\[
+\begin{array}{ll}
+ U_o=3p+1=2y_{i+1}, & V_o=9p+5=4y_{i+2},\\
+ R=2p-1=3y_{i-1}, & S_o=4p-5=9y_{i-2}.
+\end{array}
+\]
+Set $s=U_oV_o/(RS_o)$, $t=\sqrt[3]s>0$,
+$D=((8s-27)p-7s-12)/3$, $b_0=343/9$, $A=325/9$ and $C=361/9$.
+The private valuation at $y_{i-2}$ makes $s$ a noncube even over
+$T$, since the prime is unramified in every finite subfield.
+Substitution gives $D^2=t^6+b_0t^3+1$. On this genus-two curve use
+\begin{align*}
+ W_+:\ v^2&=u^3+(A-3u)^2,&
+ \pi_+&=\left(\frac{At}{(1+t)^2},\frac{AD}{(1+t)^3}\right),\\
+ W_-:\ v^2&=u^3+(C+3u)^2,&
+ \pi_-&=\left(\frac{Ct}{(t-1)^2},\frac{CD}{(t-1)^3}\right).
+\end{align*}
+The coordinate $u$ here is local to the Weierstrass equations.
+Set $T_+=(0,A)$, $T_-=(0,-C)$ and $Q_\pm=\pi_\pm-T_\pm$.
+The flex tangents give $3T_\pm=0$. The change
+$(x,y)=(9u,27(v+3u-A))$ identifies $W_+$ with $E$.
+By \cite[Lemma~2.1]{P05}, $Q_+$ has trace zero and canonical height
+$\frac23\log p+O(1)$. In particular it is nontorsion uniformly
+on our blocks for large $h$.
+
+\begin{lemma}\label{rot}
+There are crossed isogenies $f_0:W_+\to W_-$,
+$g:W_-\to W_+$ of degree three with respective kernels
+$\langle T_+\rangle,\langle T_-\rangle$. For
+$J=\left(\begin{smallmatrix}0&g\\ f_0&0\end{smallmatrix}\right)$,
+$P=(Q_+,Q_-)$ and $\sigma(t)=\zeta_3t$, we have
+$J^2=[-3]$ and $JP=P+2\sigma P$.
+\end{lemma}
+
+\begin{proof}
+On the Jacobian let $\rho$ be induced by $t\mapsto\zeta_3t$
+and $\iota$ by $(t,D)\mapsto(t^{-1},D/t^3)$.
+The quotient by $\rho$ is the conic in $(t^3,D)$, so
+$1+\rho+\rho^2=0$ by pullback of the norm.
+Also $\iota\rho\iota=\rho^{-1}$, so $1+2\rho$ anticommutes with
+$\iota$. The maps $\pi_\pm$ are the degree-two quotients by
+$\iota$ and its product with the hyperelliptic involution,
+as one sees by solving the quadratic in $t$ from each abscissa.
+Thus $\pi_\pm^*\pi_{\pm *}=1\pm\iota$ on the Jacobian and
+$\pi_{\pm *}\pi_\pm^*=[2]$. Put $f_0=\pi_{-*}\rho\pi_+^*$,
+$g=\pi_{+*}\rho\pi_-^*$. For $\Pi=(\pi_{+*},\pi_{-*})$ the mixed
+push-pull terms $\pi_{\mp *}\pi_\pm^*$ vanish by the opposite
+eigensigns. Consequently
+$J\Pi=\Pi(1+2\rho)$, as follows by writing
+$\rho(1\pm\iota)$ and using $\rho\iota=\iota\rho^{-1}$.
+The map $\Pi$ is surjective by the push-pull identities, so squaring
+gives $J^2=[-3]$. Applying the identity to the difference from
+$(0,1)$ gives the asserted rotation. At $(0,-1)$ the difference
+maps to $(-2T_+,-2T_-)=(T_+,T_-)$ and is fixed by $\rho$.
+Both kernels therefore have order at least three and the composition
+has degree nine. This proves the claims.
+\end{proof}
+
+\begin{lemma}[Tangent normalization]\label{norm}
+The rational representatives for the two flex descents of the
+translated points, with our choice of flex, are
+\begin{equation}\label{tang}
+ \alpha_+=-\frac{10A^2}{3}\frac{V_o}{R},\qquad
+ \alpha_-=\frac{2C^2\,19}{3}\frac{V_o}{S_o}.
+\end{equation}
+Over $F$ the coefficient of $V_o/S_o$ is a cube.
+\end{lemma}
+
+\begin{proof}
+The functions $\ell_+=v-A+3u$, $\ell_-=v+C+3u$ have divisors
+$3(T_\pm)-3(O)$. We recall the descent argument to specify the
+constants. Adjoining $\sqrt[3]{\ell_\pm}$ gives a connected
+unramified cyclic cover of the elliptic curve, since $(T_\pm)-(O)$
+is nonprincipal. The leading coefficient at $O$ in the parameter
+$-u/v$ is $-1$, so the cover has a rational origin above $O$.
+Riemann--Hurwitz and the group law identify it with a degree-three
+isogeny. Its dual kills $T_\pm$ because the pulled-back divisor
+$(T_\pm)-(O)$ becomes principal. By Lemma~\ref{rot} the covers are
+therefore $g$ and $f_0$, up to source isomorphisms and sign.
+Their connecting maps are homomorphisms, given by evaluation of
+$\ell_\pm$ modulo cubes with a choice of kernel generator.
+
+Evaluate first at $\pi_\pm$, then multiply by $\ell_\pm(-T_\pm)$,
+respectively $-2A$ and $2C$. The two evaluations before translation
+are $A(D-1-s)/(1+t)^3$ and $C(D+s-1)/(t-1)^3$. None vanishes,
+since direct substitution gives
+\[
+ D-1-s=\frac{5V_o}{3R},\qquad D+s-1=\frac{19V_o}{3S_o}.
+\]
+This proves \eqref{tang}. Finally $\Delta(W_+)=-432A^3C$ has
+cubeclass $[2C]$. For clarity, the cube root of the discriminant
+belongs to the full $3$-torsion field. In a short model
+$v^2=u^3+au+b'$ the four abscissae are roots of
+$X^4+2aX^2+4b'X-a^2/3$. For each pairing of the roots let $z$
+be the sum of the two pairwise products. The resolvent is
+$(z-2a/3)^3=-\Delta/27$ by expansion. This proves the assertion
+also after a Weierstrass change, which scales $\Delta$ by a
+twelfth power. Now $(2C^2\,19/3)/(2C)=(19/3)^3$.
+\end{proof}
+
+\begin{remark}
+There is a constant discrepancy in the display for the tangents in
+\cite[\S2]{P06}. In row $(2,2)$ it prints $-20A^2/9$ and
+$2C^2\,19/9$. The ratios of \eqref{tang} to those constants are
+$3/2$ and $3$. Neither change affects any outside-panel row.
+For the exact chain identity we need the second constant modulo
+cubes, so we use the direct evaluation above throughout. This
+recovers $g_{22}=2\cdot19^2/3^2$ of \cite[Theorem~5.1]{P17}
+modulo cubes. We give the group argument below independently of
+the printed normalizations.
+\end{remark}
+
+\section{Two triangular matrices and all division depths}\label{division}
+
+Let $\nu_r$ be valuation at the private prime of $y_r$, divided
+modulo three by its exponent on $y_r$. It is well defined on the
+rational classes in $T^\times/T^{\times3}$ by unramifiedness.
+It kills panel constants. First,
+\begin{equation}\label{diff}
+ \nu_r(x_j)=\mathbf1_{r=j+1}-\mathbf1_{r=j-1}.
+\end{equation}
+These are the edge differences on the two paths of even and odd
+indices. Rows $r=a-2,\ldots,b$ and columns $j=a-1,\ldots,b+1$
+give a triangular minor with diagonal $-1$. Likewise $[s_i]$ has
+first nonzero row $i-2$ of value $-1$, giving independence already
+over $T$ and hence over $F,k,\Q$.
+
+Write $s_i$ also for its class and put $a_i=[\alpha_{+,i}]$,
+$b_i=[\alpha_{-,i}]$. On $(U_o,V_o,R,S_o)$ the three exponent rows are
+\[
+ \begin{pmatrix}1&1&-1&-1\\0&1&-1&0\\0&1&0&-1\end{pmatrix}.
+\]
+They have rank three at the four private valuations, verifying
+even the outside-panel admission test. Evaluate $s_i\wedge a_i$,
+$s_i\wedge b_i$ on the ordered row pairs
+$(\nu_{i-2},\nu_{i-1})$, $(\nu_{i-2},\nu_{i+1})$. With
+$(s\wedge a)(v,w)=v(s)w(a)-w(s)v(a)$ the diagonal block is
+\begin{equation}\label{minor}
+ \begin{pmatrix}1&-1\\0&1\end{pmatrix}.
+\end{equation}
+Every later column vanishes on both pairs since it misses $i-2$.
+This is the full $2N$-column certificate of \cite[Theorem~1.1]{P06}.
+We spell out how it yields the paid degrees and the finite
+presentation needed for carriers.
+
+\subsection{Before adjoining the abelian fields}
+Put $\cA=W_+\times W_-$, $\cT=T_3\cA$, $V=\cA[3]$. The rotation on
+translations is $c=-(1+J)/2$ with $c^2=(J-1)/2$,
+$c^2+c+1=0$ and $(c-1)^2=-3c$. For $[3^d]R_d=P$, let $\gamma$
+act on $t$ by $\zeta_3^e$, $e\in\Z/3$. Over $G_F$ at depth one,
+or $G_T$ at any depth, the difference
+\[
+ z_\gamma=\gamma R_d-(c^2)^e R_d
+\]
+is interpreted in $\cA(\overline{\Q})\otimes_\Z\Z[1/2]$.
+It is killed by $3^d$ by Lemma~\ref{rot}, so is an actual
+$3^d$-torsion point. This localization loses no information about
+differences in the same fibre. Torsion is fixed and
+$z_{\gamma\eta}=z_\eta+(c^2)^{e(\eta)}z_\gamma$.
+Consequently $((c)^e z_\gamma,e)$ is a homomorphism to the
+semidirect product with action $c$. Its kernel fixes $t,R_d$ and conversely. Indeed if $e=0$,
+$\gamma R_d-R_d$ is already $3^d$-torsion before localization. In fact $P$ determines $t$ over $F$, since equality of plus abscissae for $t,t'$ forces
+$(t-t')(1-tt')=0$. For distinct conjugates the latter factor
+cannot vanish as $s^2\ne1$. Translation by $T_+$ is rational. Thus this describes the actual pair field.
+
+At depth one $c=1+J$ on $V$ and $JV=\ker J$ has dimension two.
+Over $T(t)$ the translations map onto $V/JV$: the two descents in
+Lemma~\ref{norm} read their coordinates via $f_0$ on $V_+$ and
+$g$ on $V_-$, up to nonzero scales. Indeed $-f_0 R_{1,+}$ is a
+$g$-preimage of $Q_+$, and similarly for $-gR_{1,-}$. Kummer
+independence of the two descents over $T(t)$ follows from rank
+three over $T$. Stability under $1+J$ now fills $JV$ and then $V$.
+This proves surjectivity over $T$ and over $F$. It also proves
+nontorsion without the height cutoff. A torsion point over $T(t)$
+has a $[3]$-preimage there, by inverting three on its prime-to-three
+part and using the torsion tower on the rest. This would contradict
+surjectivity on the corresponding translations. The resulting
+group $V\rtimes C_3$ has order $243$ and exponent three since
+$1+c+c^2=0$. Its centre and derived group are $JV$.
+The abelian coordinates are $s_i,a_i,b_i$, up to scales and adding
+multiples of $s_i$ to the last two, since they agree on the kernel
+of $s_i$. The commutator with rotation applies $J$ to translations.
+Thus the two central brackets are the stated wedges up to scales,
+the plus translation seeing $s_i\wedge b_i$.
+
+More explicitly, quotient out the translation subgroup
+$V_+\oplus\ker(g|_{V_-})$. This retains the minus descent and
+the plus central coordinate, giving the exponent-three Heisenberg
+group of order $27$ over $F$. Denote its field by $Y_i$. On $G_B$
+both abelian coordinates vanish, and the retained central coordinate
+is precisely the translation of the original plus division point.
+This gives the finite-$F$ presentation, with $\psi_i$ scaled so its
+bracket is $s_i\wedge b_i$.
+
+\subsection{After adjoining the abelian fields}
+All three Kummer characters per index die on $G_B$ since their
+radicands are rational and $\mu_3\subset F$. Conversely commutators
+of $G_T$ lie in $G_B$. Their images span the entire product of
+centres by \eqref{minor}: otherwise a nonzero linear combination of
+the brackets would vanish on every pair in $G_T$. Here evaluation
+onto the dual of a finite span of Kummer characters is surjective
+by Kummer theory. This proves the two depth-one degrees.
+
+For completeness let $H$ be the closed joint image of $G_B$ on
+compatible divisions in $\prod_i\cT_i$, a $\Z_3$-submodule.
+Put $D_i'=(c-1)\cT_i=J\cT_i$ (use $c-1=J(J-1)/2$),
+$D'=\prod_iD_i'$ and $M_0=\prod_i3\cT_i$. The first layer says
+$H\subseteq D'$ and $H+M_0=D'$, since $3\cT_i\subset D_i'$.
+Conjugation by $G_T$ stabilizes $H$ and acts by $c^{e_i}$ in each
+factor. Given $v\in D_i'$ supported on a single factor, lift it
+modulo $M_0$ to $w\in H$ and choose $\gamma\in G_T$ with $e_i=1$.
+Then $(\gamma-1)w\equiv(c-1)v\bmod 3D'$ since
+$(c^{e_j}-1)3\cT_j\subseteq3D_j'$ for every $j$.
+As $(c-1)D_i'=3\cT_i$, this gives $M_0\subset H+3D'$ and
+$D'=H+3D'$. Nakayama gives equality $H=D'$. In rank four the
+index of $J\cT_i$ is nine, and in rank two its plus projection
+$gT_3 W_-$ has index three. Reduction modulo $3^d$ proves
+\eqref{degrees} for the same block at every depth.
+
+\section{Three operations on the same block}\label{car}
+
+In $F^\times/F^{\times3}$ we have by Lemma~\ref{norm}
+\[
+ b_i=x_{i-1}+x_{i+1},\qquad [s_i]=x_{i-1}+x_i+x_{i+1}.
+\]
+Indeed the first product is $4y_{i+2}/(9y_{i-2})$ and multiplying
+by the middle ratio gives $s_i$. Hence with
+$\beta_j=x_j\wedge x_{j+1}$,
+\begin{equation}\label{chain}
+ \omega_i=s_i\wedge b_i=\beta_i-\beta_{i-1},\qquad
+ \Omega=\sum_{i=a}^b\omega_i=\beta_b-\beta_{a-1}.
+\end{equation}
+This is the normalized telescope of \cite[Theorem~5.1]{P17}.
+We include the minimum argument of \cite[Proposition~5.2,
+Lemma~7.1 and Theorem~7.2]{P17} to distinguish the two base fields.
+
+Let $Y_I$ be the compositum of the $Y_i$, $\Gamma=\Gal(Y_I/F)$,
+and $Z$ the kernel in $\Gamma$ of projection to the individual
+abelianizations. The joint abelian coordinates span all $N+2$
+classes $x_j$: subtract $b_i$ from $s_i$ for the internal ones,
+then use $b_a,b_b$ for the ends, since $N\ge2$.
+Thus $\Gamma/Z$ is the dual space $V_0$ of dimension $m=N+2$,
+already filled by $G_T$. The brackets are independent by
+\eqref{minor}, so $Z=\Gamma'=\F_3^N$ is central and filled by
+$G_B$. In particular $|\Gamma|=3^{2N+2}$.
+
+For a finite carrier $D/F$ write $G=G_T$, $H=G_B$, $P_D=G\cap G_D$.
+Then
+\[
+ [D:F]\ge[G:P_D]=[G:P_DH]\,[H:H\cap P_D].
+\]
+For the labelled family the last factor is at least $3^N$, since
+the central coordinates vanish on $H\cap P_D$. The image of
+$P_D$ in $V_0$ is simultaneously isotropic for all the brackets,
+by taking commutators. If $D/F$ is Galois we can commute with all
+of $G$, so this image lies in the common radical.
+
+In coordinates $x_0,\ldots,x_{m-1}$ renumbered along the path, the
+largest common isotropic dimension is $\lceil m/2\rceil$.
+In fact, restricted to such a subspace all adjacent wedges agree.
+If nonzero, each adjacent pair spans the same two-plane (the
+support of that wedge), so the dimension is at most two. If zero,
+each run of nonzero restrictions spans one line and intervening
+zeros bound the number of runs by $\lceil m/2\rceil$. Here the
+restrictions span the dual of the subspace. Even coordinates alone
+attain the bound. The common radical is zero since contraction
+forces each internal coordinate to vanish and each sum of its
+neighbours to vanish. The two endpoint equations use $N\ge2$.
+This proves both labelled lower bounds. The inverse image of the
+even-coordinate space in $\Gamma$ is abelian of exponent three.
+Choose a vector space complement to $Z$ in it. Its fixed field
+attains the first bound, since the subgroup misses $Z$ and $G_B$
+maps into $Z$. The field $Y_I$ attains the Galois bound.
+
+For the scalar sum the index contribution from $H$ is at least
+three. The alternating form \eqref{chain} has rank four, since its
+two edges have disjoint endpoints and all $x_j$ remain independent
+over $T$. Hence isotropy costs index at least $3^2$ in $V_0$,
+and radical containment costs at least $3^4$. For attainment,
+quotient $\Gamma$ by the kernel in $Z$ of the sum functional.
+The derived line in this quotient has a complement in its centre,
+which maps onto $\rad\Omega$. Quotient by that complement.
+The result has order $3^5$, nondegenerate bracket on four
+coordinates and unchanged derived line. Its field is a Galois
+carrier. Over a Lagrangian in those four coordinates the preimage
+is elementary abelian, and a complement to the derived line has
+order nine. Its fixed field has degree $27$ and carries the scalar
+sum. This gives both minima inside $Y_I$ without any auxiliary
+twist. The finer unramified choice in \cite[Theorem~6.1]{P17} is
+not needed for these degree assertions.
+
+Finally, in $F(\sqrt[3]{s_i}:i\in I)$ each $Q_{i,+}$ contributes a
+nonzero vector in its own rational cubic character plane by trace
+zero and nontorsion. Different planes have disjoint character
+supports by principal independence. A nonidentity cubic rotation
+has no fixed vector on its plane. Thus fixing the ordinary point
+sum with all $m_i\ne0$ forces every rotation to vanish. Its field
+is the entire degree-$3^N$ principal compositum over $F$. This
+is the undivided point, even when the coefficients all equal one.
+
+\section{Local cubes and the contribution of each line}\label{sign}
+
+For $i\in[4,h-3]$ in Theorem B we have
+$v_2(y_i+1)\ge4$ and $y_i\equiv-1\bmod81$. In the rational function
+\[
+ f(p)=\frac{(3p+1)(9p+5)}{(2p-1)(4p-5)}
+\]
+the numerator factors have $2$-valuations one and two, and both
+denominator factors are odd. Every odd $2$-adic unit is a cube
+by Hensel's lemma. At three the four states $y_{i\pm1},y_{i\pm2}$
+are all $-1\bmod9$, so $v_3(s_i)=-3$ and
+$(27/8)s_i\equiv1\bmod9$. The units congruent to $1\bmod9$ are
+cubes since $(1+3z)^3=1+9(z+3z^2+3z^3)$ and the polynomial in
+parentheses has derivative one modulo three. Finally $5\mid u$
+makes all states $-1\bmod5$, so $v_5(s_i)=0$, and every
+$5$-adic unit is a cube by reduction and lifting. This is why the
+modulus ten suffices. The progression modulo $125$ in
+\cite[\S4]{P05} was designed to produce \emph{both} signs.
+
+\begin{proposition}\label{lines}
+Let $V$ be a finite-dimensional space of rational cubeclasses
+locally trivial at two and three, and
+$L=k(\sqrt[3]{V})$ the field obtained by adjoining cube roots of
+representatives. Put $V^0=\ker(v_5\bmod3|_V)$ and $r=\dim V^0$.
+Then the negative lines are precisely $\mathbb P(V^0)$. If $m_+$
+distinct lines outside $V^0$ carry nontorsion trace-zero points
+over their pure cubics, then
+\[
+ \rk_3(E/L)-\rk_3(E/k)\ge 3^r-1+4m_+ .
+\]
+\end{proposition}
+
+\begin{proof}
+A rational noncube stays a noncube in the quadratic field $k$ by
+degree. For each projective line choose a positive representative
+$s$ and put $K_s=\Q(\sqrt[3]s)$ using the real root. Let
+$\tau_s=\operatorname{Ind}_{G_k}^{G_\Q}\xi_s$ for either nontrivial
+character of $k(\sqrt[3]s)/k$. The sign assertion is exactly
+\cite[Proposition~3.1]{P05}. In particular the primes $13,19$
+require no congruences. We use the argument of
+\cite[Proposition~3.2]{P05}, since that proposition's hypotheses
+of balanced marked signs and nonzero $v_5$ need not hold here.
+For $V=V^0$ see also \cite[Proposition~6.3]{P15}.
+
+Kummer theory gives $\Gal(L/\Q)=V^\vee\rtimes\langle c\rangle$
+after identifying $\mu_3$ with $\F_3$, with complex conjugation
+$c$ acting by inversion. The nontrivial characters of $V^\vee$
+pair under inversion, giving the distinct $\tau_s$, each realized
+over $\Q_3$ as the standard representation of $S_3$. Together with
+the trivial and quadratic representations these exhaust the
+irreducibles, by the sum of squared dimensions. Let $m_s$ be the
+multiplicity in the rationalized Pontryagin dual of
+$\Sel_{3^\infty}(E/L)$. Rational Selmer control
+\cite[Lemma~4.14]{DD10} and the permutation representation
+$\mathbf1\oplus\tau_s$ of the pure cubic give
+\[
+ m_s=\rk_3(E/K_s)-\rk_3(E/\Q),\qquad
+ \rk_3(E/L)-\rk_3(E/k)=2\sum_{[s]\in\mathbb P(V)}m_s .
+\]
+The flex $(0,0)$ gives a rational $3$-isogeny over both fields.
+By $3$-parity \cite[Corollary~5.8]{DD11} and global induction of
+root numbers,
+$(-1)^{m_s}=w(E/K_s)/w(E/\Q)=w(E,\tau_s)$.
+Each of the $(3^r-1)/2$ negative lines thus has $m_s\ge1$.
+On a positive marked line Kummer injection and trace zero give
+$m_s\ge1$, hence $m_s\ge2$ by parity. This proves the bound.
+\end{proof}
+
+Apply the proposition to $\langle[s_i]:i\in I\rangle$, where $r=N$.
+The same character planes as for the ordinary sum give rank gain
+at least $2N$ over $k$. For any such $L$ the Kummer exact sequence
+gives the identity
+\[
+ \Delta\rk_3=\Delta\rk+
+ \operatorname{corank}_{\Z_3}\Sha(E/L)[3^\infty]-
+ \operatorname{corank}_{\Z_3}\Sha(E/k)[3^\infty]
+\]
+with differences taken from $k$ to $L$. The two $\Sha$ groups on the right
+are cofinitely generated, so the corank is the number of divisible
+$\Q_3/\Z_3$ summands. In particular a shortfall forces at least
+that many \emph{new} divisible directions. This proves Theorem B
+without any finiteness assumption.
+
+\section{What changes at the fixed seed}\label{fixed}
+
+\begin{proof}[Proof of Theorem C]
+Now $y_i=A_i-1$. The states through $h-1$ are odd, but the formal
+$y_h=3^h-1$ is even. We stop before it. For $4\le i\le h-4$
+the four-arrow condition and both local cube tests at two and
+three still hold.
+
+Assume that for every $\eps>0$ some $K_\eps\ge1$ satisfies
+$c\le K_\eps\rad(abc)^{1+\eps}$ on coprime positive $a+b=c$,
+where $\rad$ multiplies distinct prime factors. This is the sole
+conjectural input. The target
+\texttt{abc.variants.lt\_constant\_mul} in the namespace
+\texttt{OAI.NumberTheory.ABC} of \cite{ABC} would suffice:
+pairwise coprimality follows from coprimality of the summands.
+We use it only as a conditional statement.
+
+Let $P_i=\prod_{v_q(y_i)=1}q$. Since
+$\rad(y_i)^2\le P_i y_i$, applying the assumption to $1+y_i=A_i$
+gives, uniformly in $i$,
+\begin{equation}\label{once}
+ P_i\ge\frac{\rad(y_i)^2}{y_i}
+ \ge\frac{A_i^{(1-\eps)/(1+\eps)}}{36K_\eps^{2/(1+\eps)}} .
+\end{equation}
+Indeed $\rad(A_i)\le6$, $y_i<A_i$, and $A_i\ge2^h$.
+For an interval of diameter $m$ all shared primes divide
+$\prod_{j=1}^m(3^j-2^j)$. Its logarithm is
+\[
+ \tfrac12m(m+1)\log3+O(1)
+\]
+because $\sum_{j\ge1}|\log(1-(2/3)^j)|<\infty$.
+Thus the direct product comparison gives precisely the strict
+range $\delta<\delta_*$ for $m=\delta\sqrt h+O(1)$.
+To include equality, retain instead
+\[
+ H_m=\prod_{\substack{1\le j\le m\\j\ {\rm odd}}}(3^j-2^j)
+       \prod_{1\le j\le m/2}(3^j+2^j).
+\]
+Every prime in the original product still occurs, by repeatedly
+factoring a difference of even powers. The odd indices sum to
+$\lceil m/2\rceil^2$, and the remaining indices sum to
+$\lfloor m/2\rfloor(\lfloor m/2\rfloor+1)/2$. Hence
+$\log H_m=(3/8)m^2\log3+O(m+1)$.
+Choose $0<\eps<1$ with
+\[
+ \tfrac38\delta^2\log3<
+ \frac{1-\eps}{1+\eps}\log2 .
+\]
+Then \eqref{once} exceeds $H_m\prod_{p\in\Sigma}p$ for large $h$.
+Since $P_i$ is squarefree, it has a prime off this product.
+In fact one such choice per state works against all neighbours
+within distance $m$ at once. This proves uniformity, including the
+four extra states of $I^*$ and any fixed further enlargement.
+Sections~\ref{geometry}--\ref{car} apply unchanged.
+
+Modulo five, $A_i\equiv2^h(-1)^i$. For odd $h$ this is always
+$\pm2$, which proves the full sign assertion. For even $h$ it is
+$\pm1$. The multiplier $3/2$ has order $50$ modulo $125$: its
+square is $1+5/4$, of order $25$ by the binomial expansion,
+and its reduction modulo five has order two. Thus its powers
+are all $50$ units reducing to $\pm1$. In any $50$ consecutive
+departures some $A_j\equiv109\bmod125$, giving
+$y_j\equiv108\bmod125$. At that residue the four valuations
+of $U_o,V_o,R,S_o$ at five are $(2,0,1,0)$. Hence $v_5(s_j)=1$
+and the sign is positive. For a small example $h=60$, $i=8$ gives $y_8\equiv5\bmod125$.
+Here the four valuations are $(0,2,0,1)$, again giving $v_5(s_8)=1$. This obstruction persists in every sufficiently
+long interval independently of $abc$.
+
+Let $m_+$ count the original indices with $3\nmid v_5(s_i)$.
+Then $m_+\ge\lfloor N/50\rfloor$ and Proposition~\ref{lines}
+gives $3^{N-1}-1+4m_+$ over $L_I$.
+For large $h$ at least one side of $I$ in $[4,h-4]$ contains
+$50$ further indices, since $N=O(\sqrt h)$. Take $j$ in that
+adjacent strip as above. The enlarged interval, with owners,
+still satisfies the private-prime assertion. By triangularity
+$[s_j]$ is independent of the original span. The $N$ classes
+\[
+ [s_i]-v_5(s_i)[s_j]\quad(i\in I)
+\]
+are therefore independent, locally cubes at two, three and five,
+and span the kernel on the enlarged space. They give the claimed
+degree and Selmer estimate in a subfield of $L_I(\sqrt[3]{s_j})$.
+The original $N$ flags have not been altered.
+\end{proof}
+
+\section{A global triple in the exceptional groups}
+
+\begin{proof}[Proof of Theorem D]
+Take three different indices in a block from Theorem B, for example
+$4,5,6$. Their radicals generate $L$ over $k$, with
+$\Gal(L/k)\simeq A=\F_3^3$. The quotient $\theta:G_k\to A$ reads
+the three Kummer characters using the fixed $\zeta_3$.
+Proposition~\ref{lines} gives the gain $3^3-1=26$.
+These fields can be chosen successively linearly disjoint over $k$.
+Indeed enlarge the panel before the next application of Theorem A by
+all rational primes ramifying in the previous compositum. The
+earliest nonzero coefficient of any new linear combination gives
+a private valuation prime to three. The resulting cyclic cubic
+extension is ramified there, whereas the previous compositum is
+unramified. A nontrivial intersection would contain such a cubic
+subfield, by elementary abelian Galois theory.
+
+At every place $v$ of $k$ the dimension of $\theta(G_{k_v})$
+equals the rank of the three local cubeclasses. At the complex
+place it is zero. It is zero above $2,3,5$ since the classes
+are already cubes in the corresponding rational completions.
+In particular we do not use a tame dimension bound above three.
+For every remaining $v$ with uniformizer $\varpi$ and residue
+field $\kappa_v$, Hensel's lemma gives
+\[
+ k_v^\times/k_v^{\times3}
+ \simeq (\Z/3)\,[\varpi]\ \oplus\
+        \kappa_v^\times/\kappa_v^{\times3}.
+\]
+The second summand has order three since $\mu_3$ reduces
+injectively. Thus the dimension is at most two, including above
+$13,19$ and all private primes. If the valuations vanish modulo
+three, the dimension is at most one. A private valuation visible
+in a chosen class gives inertia of order three, with room for at
+most one unramified direction. This argument includes split and
+inert primes and primes shared by several radicals.
+
+Use the inclusion $\iota:A\hookrightarrow J(\C)$ in
+\cite[Theorem~C and \S4.1]{P34}. For clarity these are the rows
+of \cite[Proposition~6.1, Table~3 and Remark~6.2]{ADL}.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Type & Subgroup & Class of nonidentity elements\\
+\midrule
+$F_4$ & $3^3$ & $3C$\\
+$E_{6,\mathrm{sc}}$ & $3^3$ & $3C$\\
+$E_{6,\mathrm{ad}}$ & $(3^3)_b$ & $3C$\\
+$E_7$ (both forms) & $3^3$ & $3C$\\
+$E_8$ & $(3^3)_b$ & $3B$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The quotient of the normalizer by the full centralizer is
+isomorphic to $\SL_3(3)$. Its faithful action has determinant
+one, since elementary transvections generate $\SL_3(3)$ and are
+commutators using a third index. Order gives equality with the
+determinant-one group on $A$. This uses the quotient action only.
+
+Set $\rho=\iota\theta$ and $\rho'=\iota(-\theta)$. For any subspace
+$U'\subset A$ of dimension $r\le2$, extend $-I_{U'}$ on a
+complement by a map of determinant $(-1)^r$. A normalizer element
+implements the resulting determinant-one map. This works for each
+local image and for the span of any ordered pair, including
+dependent pairs. In particular every finite-dimensional algebraic
+representation gives equal characters on $A$, hence isomorphic
+pullbacks. On lifts of an ordered basis any conjugator would
+normalize $\iota(A)$ and induce $-I_A$, of determinant $-1$.
+This proves global inequivalence.
+
+We justify the regular invariant assertion. Both triples belong to
+the closed subvariety $\operatorname{Hom}(A,J)\subset J^3$ given
+by commutation and the three cube relations. Every orbit there is
+closed. Indeed at a homomorphism $\phi$, translation of a tangent
+vector to the identity gives a cocycle $z$ on $A$ in the adjoint
+module via $\phi$, by differentiating multiplication. Averaging
+the cocycle identity in the second variable gives
+$z(g)=v-\operatorname{Ad}(\phi(g))v$, where
+$v=|A|^{-1}\sum_{a\in A}z(a)$. Thus orbit tangent and variety
+tangent agree. In characteristic zero the orbit is smooth and
+locally closed, so the local dimension is squeezed between orbit
+dimension and the same tangent dimension. The point is smooth
+and the orbit is open near it. All orbits are therefore open in
+this variety and each is also closed. On the two disjoint closed
+orbits choose a regular function on the affine $J^3$ equal to
+zero and one respectively, by the Chinese remainder theorem.
+Average over a maximal compact subgroup. The translates lie in
+a finite-dimensional space of regular functions, and Zariski
+density makes the average $J$-invariant. Its two values persist.
+Pair conjugacy rules out every invariant in one or two variables.
+\end{proof}
+
+\section{Finite checks and scope}\label{checks}
+
+The accompanying standard-library verifier checks the following
+six runs with panel $\Sigma_0$. The two ranks in the last columns
+are over $\F_3$, with the valuations normalized as in
+\eqref{diff} and \eqref{minor}.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$h$ & $U$ & $u$ & $N$ & State ratios & Reciprocal forms\\
+\midrule
+30 & 240 & 240 & 24 & 26 & 48\\
+60 & 2313 & 2320 & 54 & 56 & 108\\
+90 & 13185 & 13190 & 84 & 86 & 168\\
+120 & 57209 & 64000 & 114 & 116 & 228\\
+180 & 670922 & 1000000 & 174 & 176 & 348\\
+240 & 5346397 & 7593750 & 234 & 236 & 468\\
+\bottomrule
+\end{tabular}
+\end{center}
+An exact certificate that avoids factoring is useful at the larger
+heights. Starting with $n=y_i$, repeatedly divide by its gcd with
+$(\prod_{p\in\Sigma_0}p)\prod_{j\ne i} y_j$ until the gcd is one.
+The remaining divisor $z$ is coprime to $y_i/z$. Consecutive
+integer cubes strictly bracketing $z$ prove the existence of a
+private valuation prime to three. In particular this test cannot
+accept a cube or a divisor obtained by retaining only part of a
+prime power. The script also checks individual prime witnesses for $717$ states.
+The remaining nine, all at $h=240$, use the divisor certificate alone. Its primality proofs use trial division, the
+Lucas criterion and elliptic certificates checked by reduction
+at a hypothetical prime divisor and the Hasse bound.
+
+For the fixed seed the script checks all interior windows at
+$h=30,31,60,61$ for both $\delta_*$ and $5/4$. It computes the
+former length by $3^{L^2}\le 4^h<3^{(L+1)^2}$ and verifies
+$3^{25}>2^{32}$ and $3^{75}<2^{128}$ for the latter multiplier.
+At $h=60$ the valuations at five for times $41$ through $49$ are
+$(-2,-2,0,0,0,0,0,1,1)$. Using the last as the auxiliary class,
+the eight adjusted classes have valuation rank eight away from
+the panel and are cubes at two, three and five.
+
+For an explicit instance of Theorem D take $y_0=257698037759$
+in the first run. At $127,227,113$, respectively, the valuation
+rows on $(s_4,s_5,s_6)$ are
+$(-1,0,0),(-1,-1,0),(0,-1,-1)$. The verifier computes both
+local coordinates away from three at all primes in the support,
+and checks all $27$ products at two, three and five.
+The ordered-pair
+test uses all $729$ ordered pairs, including zero vectors.
+These computations test finite assertions. The only use of $abc$
+is in Theorem C. No conclusion about the eventual fate of any
+infinite trajectory or finiteness of $\Sha$ is required.
+
+\begin{thebibliography}{9}
+\bibitem{ADL}
+J.~An, H.~Dietrich and A.~J.~Litterick,
+\href{https://doi.org/10.1090/tran/9140}{\emph{Elementary abelian subgroups: from algebraic groups to finite groups}},
+Trans. Amer. Math. Soc. \textbf{377} (2024), 8335--8380.
+\href{https://arxiv.org/abs/2303.02364}{arXiv:2303.02364}.
+
+\bibitem{DD10}
+T.~Dokchitser and V.~Dokchitser,
+\emph{On the Birch--Swinnerton-Dyer quotients modulo squares},
+Ann. of Math. (2) \textbf{172} (2010), 567--596.
+Numbering from \href{https://arxiv.org/abs/math/0610290}{arXiv:math/0610290}.
+
+\bibitem{DD11}
+T.~Dokchitser and V.~Dokchitser,
+\emph{Root numbers and parity of ranks of elliptic curves},
+J. Reine Angew. Math. \textbf{658} (2011), 39--64.
+\href{https://arxiv.org/abs/0906.1815}{arXiv:0906.1815}.
+
+\bibitem{P05}
+D.~Leen,
+\href{https://github.com/dleen/math/blob/main/preprints/05-cubic-rank-gains-collatz/paper.pdf}{\emph{Independent Cubic Rank Gains and Exponential $3$-Selmer Growth at Consecutive Collatz Records}},
+Preprint~05 (2026).
+
+\bibitem{P06}
+D.~Leen,
+\href{https://github.com/dleen/math/blob/main/preprints/06-overlapping-kummer-towers/paper.pdf}{\emph{Overlapping Kummer Data and Independent Division Towers at Collatz First Crossings}},
+Preprint~06 (2026).
+
+\bibitem{P15}
+D.~Leen,
+\href{https://github.com/dleen/math/blob/main/preprints/15-cubic-brauer-weight-one-collatz/paper.pdf}{\emph{Cubic Brauer Classes and Weight-One Cusp Forms on Terminating Collatz Trajectories}},
+Preprint~15 (2026).
+
+\bibitem{P17}
+D.~Leen,
+\href{https://github.com/dleen/math/blob/main/preprints/17-weighted-division-consecutive-flags/paper.pdf}{\emph{Weighted Prefix Division and Consecutive Flag Telescoping: A Companion to Heisenberg Carrier Capacity}},
+Preprint~17 (2026).
+
+\bibitem{P34}
+D.~Leen,
+\href{https://github.com/dleen/math/blob/main/preprints/34-all-rank-spin-acceptability/paper.pdf}{\emph{All-Rank Acceptability for $\mathrm{Spin}(n)$, $\mathrm{GSpin}(n)$, and Exceptional Groups}},
+Preprint~34 (2026).
+
+\bibitem{ABC}
+OpenAI, \href{https://github.com/openai/math/pull/8}{\emph{Add December 12 mathematics manuscripts and Lean formalizations}},
+12 December 2026, family~383,
+\href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/ComparatorChallenges/ClassicalABC.lean}{\texttt{ClassicalABC.lean}},
+lines 55--58 (statement only).
+\end{thebibliography}
+\end{document}

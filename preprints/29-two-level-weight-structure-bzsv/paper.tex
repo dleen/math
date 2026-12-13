@@ -7,6 +7,7 @@
 \renewcommand{\themaintheorem}{\Alph{maintheorem}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
@@ -25,7 +26,7 @@
 \date{December 2026}
 \begin{document}
 \begin{abstract}
-We prove that the graph of weights on any two consecutive nonempty principal-height levels of an irreducible representation is connected by simple root operators in characteristic zero. Applied to the actual lattice of an untwisted Ben-Zvi--Sakellaridis--Venkatesh datum satisfying Definition~4.3.7, this identifies the two levels at which lowering crosses from positive to negative. It proves all three numbered assertions of Conjecture~4.3.16, including integral monoid membership and surjectivity of the linear root-space maps for proper dual subgroups, with arbitrary interior weight multiplicities. The proof also gives symplecticity and maximality of all dominant color translates. A separate argument proves Working Hypothesis~13.4(a2) of Cunningham--Hazeltine--Liu--Lo--Ray--Xu--Sch\"urmann by expressing Vogan-orbit dimension as the rank of the nilpositive operator on the adjoint Weil-fixed subspace. We give strictly unequal Pyasetskii transfers under the adjoint representation in dual types $\SO_6$ and $\SO_5$.
+We prove that the graph of weights on any two consecutive nonempty principal-height levels of an irreducible representation is connected by simple root operators in characteristic zero. Applied to the actual lattice of an untwisted Ben-Zvi--Sakellaridis--Venkatesh datum satisfying Definition~4.3.7, this identifies the two levels at which lowering crosses from positive to negative. It proves all three numbered assertions of Conjecture~4.3.16, including integral monoid membership and surjectivity of the linear root-space maps for proper dual subgroups, with arbitrary interior weight multiplicities. The proof also gives symplecticity and maximality of all dominant color translates. Passing to the separating cover in \S4.4 removes the conjectural input to BZSV Propositions~4.7.1 and~5.1.13 in the untwisted setting. The first gives a regular nilpotent in the dual moment image. The second gives anomaly vanishing on the simply connected derived cover when $P(X)=B$. A separate argument proves Working Hypothesis~13.4(a2) of Cunningham--Hazeltine--Liu--Lo--Ray--Xu--Sch\"urmann by expressing Vogan-orbit dimension as the rank of the nilpositive operator on the adjoint Weil-fixed subspace. We give strictly unequal Pyasetskii transfers under the adjoint representation in dual types $\SO_6$ and $\SO_5$.
 \end{abstract}
 \maketitle
 
@@ -40,7 +41,13 @@ In particular, $H(a_i)=1$. For a torus module $V$ and a set of weights $E$, writ
 Let $V$ be a finite-dimensional irreducible $K$-module. On the weights of heights $t$ and $t-1$, put an edge of label $i$ between $u$ and $u-a_i$ when $f_i:V_u\to V_{u-a_i}$ is nonzero. If both levels are nonempty, this graph is connected.
 \end{maintheorem}
 
-For the spherical application, use the right-action convention of Ben-Zvi--Sakellaridis--Venkatesh (BZSV) \cite[\S\S4.2--4.3]{BZSV}. Let $K=\check G_X$, $T_K=\check A_X$ and $L=X^*(\check A_X)=X_*(A_X)$. The coroots $h_i=\gamma_i$ are the normalized spherical roots, and $a_i=\check\gamma_i$ are the simple roots of $K$. Write $C=\{v_D:D\text{ is an even-sphere color}\}$ and $C_i\subset C$ for the valuations belonging to the even sphere for $\gamma_i$, with $C_i=\varnothing$ for the other roots. As in BZSV, $\mathcal D_X$ is the set of dominant Weyl translates of $C$ and $S_X$ is the direct sum of the irreducibles with highest weights in $\mathcal D_X^{\max}$. The dominance sentence immediately before Definition~4.3.7 says \lq\lq coroot ordering\rq\rq\ and literally refers to coroots of $\check G_X$. The order on its \emph{weights} uses nonnegative integral sums of the simple \emph{roots} $a_i$, as confirmed by the monoid clause of Conjecture~4.3.16.
+For the spherical application, use the right-action convention for functions on $X$ and the left-module lowering notation of (4.13) of Ben-Zvi--Sakellaridis--Venkatesh (BZSV) \cite[\S\S4.2--4.3]{BZSV}. Let $K=\check G_X$, $T_K=\check A_X$ and $L=X^*(\check A_X)=X_*(A_X)$. The coroots $h_i=\gamma_i$ are the normalized spherical roots, and $a_i=\check\gamma_i$ are the simple roots of $K$. Write $C=\{v_D:D\text{ is an even-sphere color}\}$ and $C_i\subset C$ for the valuations belonging to the even sphere for $\gamma_i$, with $C_i=\varnothing$ for the other roots. As in BZSV, $\mathcal D_X$ is the set of dominant Weyl translates of $C$ and $S_X$ is the direct sum of the irreducibles with highest weights in $\mathcal D_X^{\max}$. The dominance sentence immediately before Definition~4.3.7 says \lq\lq coroot ordering\rq\rq\ and literally refers to coroots of $\check G_X$. The order on its \emph{weights} uses nonnegative integral sums of the simple \emph{roots} $a_i$, as confirmed by the monoid clause of Conjecture~4.3.16.
+
+For clarity, if $v\cdot t=b(t)v$ and $Z$ is a root vector of weight $a$, then
+$(v\cdot Z)\cdot t=(v\cdot t)\cdot\Ad(t^{-1})Z$ has weight $b-a$ when nonzero.
+Thus a positive root acts by lowering on the right, as in BZSV \S4.7.
+The pinned anti-involution fixing the torus and interchanging simple root groups
+turns this into the left negative-root formula without relabelling weights.
 
 \begin{maintheorem}\label{th:bzsv}
 Let $X$ be a smooth irreducible affine spherical variety in the \emph{untwisted} cotangent setting of BZSV \S4.3, with connected open Borel stabilizer and a nowhere-vanishing eigenvolume. Assume the hypotheses of Definition~4.3.7: $X=\operatorname{Spec} k[X^\bullet]$ for the open $G$-orbit $X^\bullet$, and the even-sphere color valuations freely generate a direct summand of $L$. Work over algebraically closed fields of characteristic zero for both the variety and the dual representation.
@@ -159,6 +166,125 @@ Use the common $p$ for all summands to split the multiset into weights with $p>0
 For symplecticity, the relation $-b'=s_i b$ for $b'=a_i-b$ shows that contragredience permutes the summands. A dual pair admits the alternating evaluation form. In a self-dual constituent negation exchanges the two signs of $p$ and negates $H$. Hence the least height $t$ on the upper side equals the negative of the greatest height $t-1$ on the lower side. Thus $t=1/2$ and $\pair{b}{2\rho_K^\vee}=1$. On a self-dual highest-weight module of highest weight $\lambda$, the symmetry sign of the invariant bilinear form is $(-1)^{\pair{\lambda}{2\rho_K^\vee}}$. Indeed the pinned lift $n$ of the longest Weyl element satisfies $n^2=(2\rho_K^\vee)(-1)$ by the product over the positive coroots. If $v$ is highest, then invariance compares the nonzero pairings of $v$ with $nv$ in the two orders by the scalar for $n^2$. This central scalar has the same value at $\lambda$ and at $b$, so the form is alternating. Taking the direct sum gives the desired form. If $C$ is empty, $S_X$ is zero and all assertions hold.
 \end{proof}
 
+\subsection{Two consequences for the untwisted dual}\label{sec:downstream}
+Here and below the numbering in \cite{BZSV} refers to version~1.
+Keep the standing hypotheses of BZSV \S\S3--4. In particular $G$ is
+connected reductive, the base and coefficient fields are algebraically
+closed of characteristic zero and the polarization is distinguished.
+The untwisted $M=T^*X$ is smooth, irreducible, affine and coisotropic,
+its moment image meets the nilcone, its generic stabilizer is connected
+and its grading is neutral. We take $X$ smooth affine spherical with
+connected open Borel stabilizer and use the eigenvolume convention of
+\S4.1, allowing its central-cover reduction. The conclusions concern
+the space constructed by BZSV. No conjectural identification with an
+independently defined dual is needed.
+
+\begin{corollary}[BZSV Proposition~4.7.1]\label{cor:nil}
+For this untwisted input the image of
+$\mu_{\check M}:\check M\to\check{\mathfrak g}^{*}$ contains a regular
+nilpotent. There is no condition $P(X)=B$ here.
+\end{corollary}
+\begin{proof}
+First justify the use of the cut for Definition~4.4.3. Take the
+separating homogeneous central torus torsor $Y\to X^\bullet$ of
+Lemma~4.4.1 over the open orbit, with the choice of cover made before
+(4.15). The color orders upstairs freely span a direct summand.
+This homogeneous space is quasi-affine (the torsor is affine over
+a quasi-affine base). We do not require a smooth affine completion of
+$Y$. The proof of Lemma~\ref{lem:inc} uses only the homogeneous datum,
+and the regular-function proof following Lemma~\ref{lem:pos} works
+unchanged on a quasi-affine variety by taking closures in an affine
+embedding and clearing denominators there. Thus Proposition~\ref{prop:cut}
+and the proof of Theorem~\ref{th:bzsv} apply directly to the color
+module $S_Y$. The quotient $\check G_Y/\check G_X$ is toric, so
+root operators and coroot pairings are unchanged. Localization modulo
+the parabolic radical absorbs the covering torus, preserving type and
+the pairs of labels. Use $S_Y$ restricted to $\check G_X$, with its
+upstairs form and its two Lagrangians. Retain the separate lines even
+when their restricted weights coincide. Give the boundary cotangent
+pairs the evaluation form and set their coordinates to zero. This is
+allowed by (4.15) and equivariant uniqueness of the form.
+
+Choose one nonzero vector $s_b$ on each upstairs type-$T$ color line
+and put $s=\sum_b s_b$. Write $\mu_S(s)(Z)=\omega(s\cdot Z,s)/2$.
+The negative Borel preserves the positive Lagrangian, so $\mu_S(s)$
+annihilates the negative Borel. For a simple positive
+root vector $Z_i$ the only possible contributions are from the
+crossings. A higher even-sphere label cannot also be a type-$T$
+label, by the pairings of $a_j/2$. At a type-$T$ node with labels
+$b,c$, $b+c=a_i$. The only contributing ordered pairs are $(b,c)$
+and $(c,b)$ by upstairs torus invariance. They contribute equally,
+since $\omega(u\cdot Z_i,v)=\omega(v\cdot Z_i,u)$ by infinitesimal
+invariance and alternation. Each is nonzero by the line isomorphism
+and perfect pairing of opposite lines. In particular these terms
+cannot cancel. This works simultaneously even for shared colors.
+
+For completeness, use the fiber of Whittaker induction in the proof
+of \cite[Prop.~4.7.1]{BZSV}, with the auxiliary vector set to zero.
+Identify Lie algebras with their duals by an invariant form nondegenerate
+also on $\check{\mathfrak g}_X$ (use a positive rational form on the
+real cocharacter space). The image contains
+\[
+ f+\mu_S(s)+(\check{\mathfrak g}_X+\mathfrak u)^\perp ,
+\]
+where $f$ is principal negative in the dual of $L(X)$ and $\mathfrak u$
+has positive degree for $2\rho_{L(X)}$. The embedded $\mu_S(s)$
+lies in the negative nilradical, centralizes the grading triple and
+supplies precisely the simple components of type $T$.
+Indeed the associated roots of a folded simple node are either both
+ambient simple or both nonsimple \cite[(6.1) and \S7]{KS}, and a
+nonsimple negative root of the subgroup contributes only higher terms
+by brackets. For each remaining ambient simple outside $L(X)$ add
+a nonzero opposite root component. Unused directions are orthogonal
+to $\check{\mathfrak g}_X$. In each folded simple pair choose the two
+coefficients to kill the pairing with its diagonal positive root
+line, possible with both nonzero since both projections are nonzero.
+These pairs are disjoint by the associated-root construction.
+All added components have nonnegative grading since
+$\pair{2\rho_{L(X)}}{\check\alpha}\le0$ outside $L(X)$, hence annihilate
+$\mathfrak u$ even in degree zero. The resulting element is in the
+negative nilradical with all simple coordinates nonzero, as required.
+\end{proof}
+
+\begin{corollary}[BZSV Proposition~5.1.13]\label{cor:parity}
+Over $\C$, if also $P(X)=B$, then the dual satisfies BZSV
+Definition~5.1.12. For $K_{\rm sc}$ the simply connected cover of
+$\check G_X^{\rm der}$, the pullback of $c_2(V)$ is zero in
+$H^4(BK_{\rm sc},\Z/2)$.
+\end{corollary}
+\begin{proof}
+The dual grading triple is trivial, so the weight-one contribution
+in BZSV Proposition~5.1.5 vanishes and $V=S_X$. Take one weight
+from each opposite pair with multiplicities. Changing a choice changes
+the sum by twice a weight. In a boundary pair use all the weights of
+one half, whose sum is a determinant character and pairs trivially
+with every coroot. For $S_Y$ take the positive multiset upstairs and
+call its sum $\chi$. In each $i$-string the positive part is either
+the entire string, empty, or the upper line of a two-term string.
+Indeed the only sign change comes at an extremal line with pairing
+one. Thus reflection preserves the other strings' weight multisets
+and
+\[
+ \chi-s_i\chi=|C_i(Y)|a_i^Y,\qquad
+ \pair{\chi}{h_i^Y}=|C_i(Y)|.
+\]
+A higher even sphere forces a nonempty Levi simple system by BZSV
+Remark~4.3.6, impossible for $P(X)=B$. The count is therefore zero
+or two. Restriction preserves the pairings and retains multiplicities.
+The simple coroots form a basis of the cocharacter lattice on the
+simply connected derived cover, so the weight sum there is even.
+Weights becoming zero have no effect. Apply (5.2) of
+\cite[Prop.~5.1.5]{BZSV} on that cover.
+\end{proof}
+
+These conclusions discharge Conjecture~4.3.16 in the two arguments
+above. The first concerns the moment image, without a rational point
+or pinning assertion. The second concerns the derived cover and makes
+no assertion of vanishing on the full group. For distinguished
+Whittaker inputs the parity argument applies with the enlarged group
+as explained in Preprint~31. BZSV Remark~4.7.2 warns against extending
+the first conclusion to those inputs.
+
 \section{Universal orbit-dimension stability for ABV-packets}\label{sec:abv}
 Let $J$ denote the complex dual group in the Vogan-variety construction and $\mathfrak j=\operatorname{Lie}J$. For a parameter $\phi$ set
 \[
@@ -259,7 +385,7 @@ External data enter through \texttt{--datum}. The verifier checks an integral fi
 \bibitem{BZSV}
 D. Ben-Zvi, Y. Sakellaridis, and A. Venkatesh,
 \emph{Relative Langlands duality},
-\href{https://arxiv.org/abs/2409.04677}{arXiv:2409.04677}.
+\href{https://arxiv.org/abs/2409.04677v1}{arXiv:2409.04677v1}.
 
 \bibitem{CHLLRXS}
 C. Cunningham, A. Hazeltine, B. Liu, C.-H. Lo, M. Ray, B. Xu, and J. Sch\"urmann,

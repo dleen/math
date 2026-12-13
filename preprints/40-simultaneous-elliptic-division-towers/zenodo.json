@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "title": "Maximal Elliptic Division Towers, Exponential 3∞-Selmer Growth, and Exact Carrier Separation on Consecutive Syracuse Blocks",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-13",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "For almost all multiples of ten in a subexponential parameter interval, each state on a run of h single halvings has a private prime of exponent prime to three. On the same N = h − 6 consecutive departures the reciprocal elliptic division fields have maximal joint degrees at every depth, and the relative 3-primary Selmer corank of a fixed elliptic curve grows by at least 3^N − 1. The minimum carrier degree for labelled plus flags is 3^(N + floor((N + 2)/2)), while their normalized scalar sum requires degree 27. Assuming rational abc, square-root length windows at 2^h − 1 have private primes of valuation one. For even h an auxiliary class removes the obstruction at five. Unconditionally, elementary abelian cubic extensions give everywhere locally conjugate Galois parameters in four exceptional types that separate on triples.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Elliptic curves",
+      "Division fields",
+      "Kummer theory",
+      "Selmer groups",
+      "Heisenberg groups",
+      "Syracuse map",
+      "Exceptional groups",
+      "Local-global conjugacy"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/blob/main/preprints/05-cubic-rank-gains-collatz/paper.pdf",
+        "relation": "cites",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "identifier": "https://github.com/dleen/math/blob/main/preprints/06-overlapping-kummer-towers/paper.pdf",
+        "relation": "cites",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "identifier": "https://github.com/dleen/math/blob/main/preprints/15-cubic-brauer-weight-one-collatz/paper.pdf",
+        "relation": "cites",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "identifier": "https://github.com/dleen/math/blob/main/preprints/17-weighted-division-consecutive-flags/paper.pdf",
+        "relation": "cites",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "identifier": "https://github.com/dleen/math/blob/main/preprints/34-all-rank-spin-acceptability/paper.pdf",
+        "relation": "cites",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "identifier": "10.1090/tran/9140",
+        "relation": "cites",
+        "resource_type": "publication-article"
+      }
+    ]
+  }
+}

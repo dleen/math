@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "title": "Abstract Two-Level Weight Cuts and the Whittaker-Twisted Ben-Zvi–Sakellaridis–Venkatesh Conjecture",
+    "title": "Abstract Two-Level Weight Cuts and the Whittaker-Twisted Ben-Zvi\u2013Sakellaridis\u2013Venkatesh Conjecture",
     "upload_type": "publication",
     "publication_type": "preprint",
     "publication_date": "2026-12-08",
@@ -9,7 +9,7 @@
         "name": "Leen, David"
       }
     ],
-    "description": "A local rule for a finite set of weights determines an integral cut in the irreducibles it generates, with extremal lines on the cut and arbitrary interior multiplicities. For distinguished Whittaker induction a regular matrix coefficient controls the pairing of old colors with added simple coroots. This proves all three numbered assertions of Ben-Zvi–Sakellaridis–Venkatesh Conjecture 4.3.16 and symplecticity for the twisted coefficient. In the §4.4 extension the signed support includes stable boundary valuations and restriction adds the multiplicities of coincident colors. Explicit examples and exact checks include higher even spheres, folded root data, and the six Gan–Wang half-spin restrictions with specified cuts.",
+    "description": "A local rule for a finite set of weights determines an integral cut in the irreducibles it generates, with extremal lines on the cut and arbitrary interior multiplicities. For distinguished Whittaker induction a regular matrix coefficient controls the pairing of old colors with added simple coroots. This proves all three numbered assertions of Ben-Zvi-Sakellaridis-Venkatesh Conjecture 4.3.16 and symplecticity for the twisted coefficient, and yields a direct mod-2 anomaly-vanishing corollary on the simply connected cover in the distinguished Whittaker construction (respecting BZSV Remark 4.7.2, which rules out the twisted extension of Proposition 4.7.1). In the Section 4.4 extension the signed support includes stable boundary valuations and restriction adds the multiplicities of coincident colors. Explicit examples and exact checks include higher even spheres, folded root data, and the six Gan-Wang half-spin restrictions with specified cuts.",
     "access_right": "open",
     "license": "cc-by-4.0",
     "keywords": [

@@ -41,6 +41,8 @@ Ben-Zvi--Sakellaridis--Venkatesh Conjecture~4.3.16 and symplecticity for the
 Whittaker-twisted coefficient of Definition~4.3.7. For the extension in
 \S4.4, boundary valuations supply additional starting weights for the signed
 integral support, and restriction counts coincident colors with their labels.
+When $P(X)=B$ this gives the derived-cover anomaly vanishing of
+BZSV Proposition~5.1.13 for the distinguished twist.
 Explicit matrix coefficients and exact character calculations give examples
 with higher even spheres, folded roots, and boundary terms. A separate
 calculation gives the cuts of the six block restrictions of a half-spin
@@ -292,7 +294,9 @@ $X^*(\check A_X)=X_*(A_X)$ is its dual. We write $K=\check G_{X,\Psi}$
 for the based group of \cite[Prop.~4.2.3]{BZSV}. Its simple coroots
 $h_i$ are the normalized spherical roots of $X_L$ together with the
 ambient simple roots $\alpha\in\Delta_G\setminus\Delta_{L_0}$.
-The dual simple roots $a_i$ are on the dual lattice just specified. The
+The dual simple roots $a_i$ are on the dual lattice just specified.
+We use integral dominance on weights, hence sums of simple roots
+of $K$, in the ordering before BZSV Definition~4.3.7. The
 old roots are the restrictions of the associated positive ambient
 coroots used in the Knop--Schalke construction \cite[\S\S6, 9]{KS}.
 In a folded pair either associated coroot gives the restriction.
@@ -405,10 +409,12 @@ the old rank-one type and its color incidences. The colors
 outside the chart are inverse images of codimension-one Schubert
 boundaries in $P^-\backslash G$, with irreducible fibers. For an omitted
 node $\alpha$, the negative simple root group lies in $U^-$
-and fixes the fiber on $X$. Its rank-one localization is of type~$U$.
+and fixes the fiber over the identity coset on $X$. Its rank-one localization is of type~$U$.
 On $\Psi$ the same group translates the torsor generically by a
-nonzero additive character, since its differential on a point in
-the inducing chart is $F_\alpha$. In the terminology of BZSV
+nonzero additive character, since on the slice $[w,l,1]$
+its differential along that root is $F_\alpha([w,l])$. This slice
+meets the open Borel orbit, and translation to other points of the
+chart transports the stabilizer by conjugation. In the terminology of BZSV
 \S4.3.3 it is type $(U,\psi)$.
 
 For the higher even spheres the relevant supports are those of the
@@ -515,8 +521,12 @@ fibers. Thus the image of $J_I'Z$ is $J_I$ and
     \bigl(J_I'\backslash(P_I'/U_I')\bigr)/Z
           \simeq J_I\backslash(P_I/U_I).
 \]
-In particular, after absorbing the central covering torus, the
-semisimple localization is the same sphere on either side. This
+Finally quotient both Levi groups by their connected centers.
+A surjective central extension by a torus identifies these adjoint
+quotients, and the stabilizer images agree by the lifting argument.
+This is the quotient by the full parabolic radical in BZSV
+Definition~4.3.4. In particular the semisimple localization is the
+same sphere on either side. This
 identifies the upstairs and downstairs higher labels with the same
 root index $j$. Formula (4.11) gives $b_j^Y=a_j^Y/2$ upstairs, so
 \[
@@ -619,6 +629,57 @@ irreducibly since the derived Lie algebra is unchanged and the
 center acts by a scalar on it. Thus the same graph counts summands
 on a common refinement of separating covers, including summands
 that acquire coincident highest weights downstairs.
+
+\subsection{Anomaly vanishing for the distinguished twist}
+\begin{corollary}[BZSV Proposition~5.1.13 in the twisted setting]
+Work over $\mathbb C$ under Theorem~\ref{th:twisted}, including the
+\S4.4 prescription. Suppose $P(X)=B$, where $P(X)$ stabilizes the
+open Borel orbit. Put $K=\check G_{X,\Psi}$ and let $K_{\rm sc}$ cover
+its derived group simply connectedly. The dual satisfies Definition~5.1.12
+of \cite{BZSV}, that is,
+\[
+ c_2(V|_{K_{\rm sc}})=0\quad\text{in } H^4(BK_{\rm sc},\Z/2).
+\]
+\end{corollary}
+\begin{proof}
+BZSV \S4.1 includes the torsor in the notation $X$, and \S4.4.6
+uses the dual groups of the pairs. The condition $P(X)=B$ makes
+the \emph{dual} Arthur triple from $L(X)$ trivial, regardless of
+the input triple with centralizer $L_0$. Hence $V=S_X$ in
+\cite[Prop.~5.1.5]{BZSV}. The weight sum in (5.2) uses one
+representative per opposite pair, with multiplicities. For each
+boundary module take the weights of the whole first half in
+\eqref{eq:boundary}. Their determinant character vanishes on coroots.
+
+Take the positive multiset of $S_Y$ before restriction, with sum
+$\chi_Y$. Along any simple root $a_i^Y$, a string meeting both
+signs must cross at an extremal weight with coroot pairing one,
+so it has just two terms. Every other string lies on one side and
+is reflection invariant as a multiset. Consequently
+\[
+ \chi_Y-s_i\chi_Y=|C_i(Y)|a_i^Y,\qquad
+ \pair{r(\chi_Y)}{h_i}=|C_i(Y)|.
+\]
+An added direction has no movers by \S\ref{sec:movers}. A higher
+even sphere in the Levi would put a simple root in $L(X)$ by
+\cite[Rem.~4.3.6]{BZSV}, since the preserving Levi is the same on
+the inducing chart. Thus each old count is zero or two. Two labels
+still count twice when their weights coincide. All pairings are
+even, so the weight sum restricts to twice a weight on $K_{\rm sc}$.
+Opposite pairs that restrict to zero contribute zero. The criterion
+of BZSV Proposition~5.1.5(a) on this cover proves the claim.
+\end{proof}
+
+The conclusion is the mod-two assertion after pullback in
+Definition~5.1.12. Neither full-group vanishing nor an arithmetic
+descent statement follows from the parity calculation alone.
+Proposition~4.7.1 of BZSV explicitly assumes an untwisted input.
+Its regular-nilpotent conclusion is proved in that scope in
+\cite[\S3]{Leen29}. Remark~4.7.2 of BZSV warns of failure for twists.
+For example the principal $G_2$ datum below has $K=\check G$,
+$P(X)=B$ and $S_X=0$. Dual induction from the whole group with
+trivial triple and zero coefficient gives a point, with moment
+image $\{0\}$.
 
 \section{Explicit geometric and character calculations}\label{sec:examples}
 
@@ -806,7 +867,8 @@ and $B_3$. The color coefficient is zero in each case.
 For principal $G_2$ the Levi is a torus and $H=1$. Normalize the
 character to have differential one on both negative simple
 generators. Then $F_\alpha(t)=t^{-\alpha}$ is a unit and there
-are no colors. In the product with $\SL_3\backslash G_2$ these
+are no even-sphere colors. The ordinary Schubert colors have type
+$(U,\psi)$. In the product with $\SL_3\backslash G_2$ these
 functions pull back from the principal factor. The other factor
 is the exceptional even sphere in the seven-dimensional
 norm-one quadric model. Its rank-one eigenlattice is generated

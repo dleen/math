@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "title": "Arithmetic Tensor Capacity of Galois Extensions, Smith-Spectrum Recovery, and Addition-Ideal Obstructions",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-13",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "We minimize the logarithmic approximation rate of a triple trace tensor over number fields that recover a finite Galois extension after abelian base change. The optimum is three halves of the infimum of the logarithmic root discriminant. We give a finite optimization for tame extensions of the rationals and, assuming rational abc, compute the leading constant for binary correspondence forests along growing shortcut windows. For marked Taylor rows, second differences of split trace thresholds recover the entire signed Smith spectrum. We also determine the image of each addition-ideal grade in the Witt filtration and prove an exact multivariable contact formula with a toric content bound.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Trace tensors",
+      "Root discriminants",
+      "Arboreal Galois representations",
+      "Smith normal form",
+      "Witt vectors",
+      "Arithmetic dynamics"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/blob/6741b2fd841f4515ef59515b6566f99f889e8643/preprints/08-heisenberg-carrier-capacity/paper.tex",
+        "relation": "cites",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "identifier": "https://github.com/dleen/math/blob/6741b2fd841f4515ef59515b6566f99f889e8643/preprints/37-arboreal-independence/paper.tex",
+        "relation": "cites",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "identifier": "https://github.com/dleen/math/blob/6741b2fd841f4515ef59515b6566f99f889e8643/preprints/38-product-formula-trace-tensors/paper.tex",
+        "relation": "cites",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "identifier": "https://github.com/dleen/collatz-integer-geometry/blob/c5cf04af42db720c881ab5f35841f0521cbc3871/research/foundations/IntegerGeometry.tex",
+        "relation": "cites",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "identifier": "https://github.com/dleen/collatz-integer-geometry/blob/c5cf04af42db720c881ab5f35841f0521cbc3871/research/addition-deformations/TwoVariable.md",
+        "relation": "cites",
+        "resource_type": "publication-other"
+      }
+    ]
+  }
+}

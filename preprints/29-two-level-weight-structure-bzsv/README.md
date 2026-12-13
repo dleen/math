@@ -2,13 +2,22 @@
 
 David Leen
 
-December 8, 2026 · Preprint · License: CC BY 4.0
+December 2026 · Preprint · License: CC BY 4.0
 
 ## Result
 
 The graph on any two consecutive nonempty principal-height levels of an irreducible representation is connected by simple root operators in characteristic zero. On the actual integral lattice of an untwisted BZSV §4.3 datum, the graph identifies the positive-to-negative crossings. The argument proves all three numbered assertions of Conjecture 4.3.16, including integral monoid membership and exact linear root-space surjectivity for proper dual subgroups with arbitrary interior weight multiplicities. It also proves symplecticity and equality of the maximal and full sets of dominant color translates.
 
 The companion section proves Working Hypothesis 13.4(a2) of Cunningham–Hazeltine–Liu–Lo–Ray–Xu–Schürmann for connected reductive groups and the disconnected O₂ₙ-type groups in their framework. The rank of the adjoint nilpositive operator on the Weil-fixed space computes orbit dimension. Split dual groups SO₆ and SO₅ give strict Pyasetskii closure inequalities under adjoint transfer. [Working Hypothesis 13.4 and Remark 13.5](https://arxiv.org/abs/2611.03342v1)
+
+## Consequences for the untwisted dual
+
+Under the standing hypotheses of [BZSV v1](https://arxiv.org/abs/2409.04677v1), §3 supplies the coefficient argument on the separating homogeneous cover used in §4.4. Restriction retains distinct lines and the boundary cotangent terms can be handled separately.
+
+- **Proposition 4.7.1** gives a regular nilpotent in the dual moment image for untwisted inputs, with no $P(X)=B$ condition.
+- **Proposition 5.1.13** gives $c_2(V)=0$ modulo two after pullback to the simply connected cover of the derived group over $\mathbb C$ when $P(X)=B$. This is Definition 5.1.12.
+
+Both arguments now avoid Conjecture 4.3.16 as an assumption. [Preprint 31](../31-whittaker-twisted-bzsv/) handles distinguished twists for the second conclusion.
 
 ## Prior work and scope
 

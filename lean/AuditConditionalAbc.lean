@@ -1,6 +1,7 @@
 import Langlands.AbcCircuitBounds
 import Langlands.AbcCycleCubeAndVojta
 import Langlands.AbcHeight1GapChain
+import Langlands.AbcExistentialWrappers
 
 /-!
 # Axiom Audit for Conditional abc / Vojta Collatz Modules (Paper 30)
@@ -57,3 +58,17 @@ hypothesis. None of these modules introduces any custom axiom.
 #print axioms Langlands.AbcHeight1GapChain.abc_gap_chain_small_force_bound
 #print axioms Langlands.AbcHeight1GapChain.abc_gap_chain_E_lower
 #print axioms Langlands.AbcHeight1GapChain.abc_gap_chain_doubling_of_statement
+
+-- Langlands.AbcExistentialWrappers (12 exported theorems)
+#print axioms Langlands.AbcExistentialWrappers.exists_naturalInequalityAt
+#print axioms Langlands.AbcExistentialWrappers.classicalAbcStatement_of_abcInequality
+#print axioms Langlands.AbcExistentialWrappers.classicalAbcStatement_of_pairwise
+#print axioms Langlands.AbcExistentialWrappers.abc_syracuse_clock_excess_of_classical_abc_at
+#print axioms Langlands.AbcExistentialWrappers.abc_syracuse_clock_excess_of_classical_abc
+#print axioms Langlands.AbcExistentialWrappers.abc_no_bounded_radical_escape_of_at
+#print axioms Langlands.AbcExistentialWrappers.abc_no_bounded_radical_escape_of_classical_abc
+#print axioms Langlands.AbcExistentialWrappers.abc_cycle_visible_primes_of_classical_abc
+#print axioms Langlands.AbcExistentialWrappers.abc_gap_chain_doubling_of_classical_abc
+#print axioms Langlands.AbcExistentialWrappers.logHeight_iterate_le
+#print axioms Langlands.AbcExistentialWrappers.multiCircuit_logHeight_bound
+#print axioms Langlands.AbcExistentialWrappers.threeCircuit_logHeight_bound_of_fourTerm

@@ -2,13 +2,19 @@
 
 David Leen
 
-December 8, 2026 · Preprint 31 · CC BY 4.0
+December 2026 · Preprint 31 · CC BY 4.0
 
 ## Results
 
 - **Theorem A** derives an integral weight cut from local mover rules and a strict separator. The cut consists of extremal lines, with arbitrary interior weight multiplicities. The theorem gives both action conventions for the crossing maps and an invariant alternating form.
 - **Theorem B** proves the BZSV §4.3 coefficient conjecture in the distinguished Whittaker-twisted setting. The regular coefficient `F_alpha` controls old color orders in every added simple direction. For §4.4 it gives the boundary-augmented signed support and counts coincident colors after restriction, including the higher even-sphere labels.
 - **Theorem C** computes geometric examples, including a proper dual subgroup with a higher even-sphere crossing, and the explicit cuts of both half-spin chiralities under the six Gan–Wang block restrictions. The half-spin cuts use specified sign weights.
+
+## Consequences for the twisted dual
+
+For $P(X)=B$ over $\mathbb C$, §4 proves [BZSV v1, Proposition 5.1.13](https://arxiv.org/abs/2409.04677v1) for the distinguished twisted input without assuming Conjecture 4.3.16. The mod-two vanishing of $c_2(V)$ is on the simply connected cover of the derived group of $\check G_{X,\Psi}$ (Definition 5.1.12). Added roots have no crossings. The two type-T labels count twice even if their weights coincide.
+
+**Proposition 4.7.1 requires an untwisted input.** [Preprint 29](../29-two-level-weight-structure-bzsv/) gives that consequence. The principal $G_2$ example here has dual moment image zero, illustrating the warning in BZSV Remark 4.7.2.
 
 ## Prior work and scope
 
