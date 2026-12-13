@@ -2,7 +2,7 @@
 
 Standalone mathematical preprints, published Zenodo manuscripts, and self-contained Lean 4 formalizations by David Leen.
 
-Each manuscript lives in its own directory under [`preprints/`](preprints/) with its compiled PDF, LaTeX source, and citation metadata, and the Lean 4 formalizations live in a single standalone Mathlib-only library under [`lean/`](lean/).
+Each manuscript lives in its own directory under [`preprints/`](preprints/) with its compiled PDF, LaTeX source, and citation metadata; standalone research notes and exact Python checks live under [`research/`](research/); and the Lean 4 formalizations live in a single standalone Mathlib-only library under [`lean/`](lean/).
 
 ## Navigating the collection
 
@@ -10,7 +10,8 @@ The collection currently contains **52 manuscripts across 10 families**: 3 stand
 
 - Use the [manuscript map](CONTENTS.md) to browse all papers, abstracts, Zenodo DOIs, and Lean links.
 - The [`preprints/`](preprints/) directory holds compiled PDFs, LaTeX sources, build commands, and citation entries (plus structured metadata files).
-- The [Lean 4 library](lean/README.md) and [formalization catalogue](lean/formalization.yaml) contain standalone Mathlib-only formalizations for Papers 01–03, 08, 11, 13, and 14 (`DleenMath`, audited in [`lean/Audit.lean`](lean/Audit.lean)) and the self-contained 120-module formalizations for Papers 09–12 (`CollatzSuites`, audited in [`lean/AuditCollatzSuites.lean`](lean/AuditCollatzSuites.lean), plus the separately audited conditional $abc$/Vojta suite for Paper 30 in [`lean/AuditConditionalAbc.lean`](lean/AuditConditionalAbc.lean); `leanprover/lean4:v4.36.0`, zero `sorry`, zero `native_decide`, standard axioms only).
+- The [`research/`](research/) directory holds standalone research note collections with exact Python checks and accompanying Lean 4 modules (audited in [`lean/AuditResearch.lean`](lean/AuditResearch.lean)).
+- The [Lean 4 library](lean/README.md) and [formalization catalogue](lean/formalization.yaml) contain standalone Mathlib-only formalizations for 42 manuscripts and 2 research note collections (`DleenMath` audited in [`lean/Audit.lean`](lean/Audit.lean), `CollatzSuites` audited in [`lean/AuditCollatzSuites.lean`](lean/AuditCollatzSuites.lean), conditional Paper 30 in [`lean/AuditConditionalAbc.lean`](lean/AuditConditionalAbc.lean), Langlands Papers 27–29 and 31–34 in [`lean/AuditLanglandsNew.lean`](lean/AuditLanglandsNew.lean), and the 12 research-note modules in [`lean/AuditResearch.lean`](lean/AuditResearch.lean); `leanprover/lean4:v4.36.0`, zero `sorry`, zero `native_decide`, standard axioms only).
 
 ## Galois actions, trace tensors and Frobenius specialization
 
@@ -92,6 +93,13 @@ Normalizing the failure of the multiplicative lift to preserve $3x+1$ in Fontain
 | 25 | [Prescribed Collatz Continuations Beyond the Binary Digit Horizon](preprints/25-prescribed-collatz-continuations-horizon/paper.pdf) | Off-critical all-word fair-coin asymptotics $2^{-t}(1+O(m^{-b}))$ on $t\le m^a$ & $0.32m$ occurrence ($3n\pm 1$), computable $3$-adic $c_0(2/3)=0.3347\ldots$ & certified $[5/16,11/16]$, reversed-gap peak bound slashing critical long-tail exponent to $0.225455\ldots$ & giving $O_\eta(2^{-0.419220\ldots t})$ through $\eta<0.6916$, critical $c\log m/\log\log m$ fairness (Bugeaud) & Haar-a.e. odd-$q$ linear fair blocks, affine/mixed counting, Hankel appendix with two-schedule $0<p<1$ families, square-Hankel filter sharpness & exact $2^{2r}$ count |
 | 26 | [Extremal Lattice Skewness of Overlapping Binary Windows](preprints/26-extremal-lattice-skewness-binary-windows/paper.pdf) | Non-Collatz combinatorics: Hadamard-sharp $\log D(\ell,N)=-\tfrac12\ell\log\ell+(\log 2)\ell+o(\ell)$ uniformly for $N\ge\ell+2$, distinct-window aperiodic attainment through $N=\exp(\ell^{1/3}/(16\log\ell))$ ($1/M$ cyclotomic-marker bound), single infinite aperiodic word, $D_{\rm dist}(\ell,2^\ell)\ge 1/2$ obstruction, and square binary Hankel kernel-norm sharpness |
 
+## Research notes
+
+| Collection | Notes & Python checks | Lean 4 module(s) |
+|---|---|---|
+| [Integer Sections and the Cost of Adding a Marked Point](research/integer-geometry/README.md) | 25 research notes on marked integer sections, many-match / two-secant bounds, joint area, pairwise rank, cyclotomic Hecke tests, and evaluation-lattice indices, plus 11 exact Python verifiers (`research/integer-geometry/check_*.py`) | [`Langlands/MarkedIntegerGeometry.lean`](lean/Langlands/MarkedIntegerGeometry.lean) (`MarkedArea`, `MarkedCopies`, `MarkedDerivative`, `MarkedHeckeOrbit`, `MarkedLabels`, `MarkedNewton`, `MarkedPairRank`, `MarkedRigidity`, `MarkedRowDecoder`, `MarkedSecants`, `MarkedShiftTensor`) |
+| [Recovering the Incoming Collatz Gap from Low Ternary Digits](research/ternary-reverse-prediction/README.md) | Finite-path endpoint-only mod-$3^h$ gap predictor (`check.py`), infinite/stationary corollaries, and [Hasse derivatives of translated histories](research/ternary-reverse-prediction/translated-histories.md) (`check_translates.py`) | [`Langlands/SyracuseReversePrediction.lean`](lean/Langlands/SyracuseReversePrediction.lean) |
+
 ## Verifying the Lean 4 formalizations
 
 ```sh
@@ -101,6 +109,8 @@ lake --wfail build
 lake env lean Audit.lean
 lake env lean AuditCollatzSuites.lean
 lake env lean AuditConditionalAbc.lean
+lake env lean AuditLanglandsNew.lean
+lake env lean AuditResearch.lean
 ```
 
 ## License

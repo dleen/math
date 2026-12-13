@@ -1,6 +1,6 @@
 # Lean 4 Formalizations (`DleenMath` & `CollatzSuites`)
 
-This directory contains **100% public, self-contained Lean 4 / Mathlib `v4.36.0`** formalizations covering **42 papers** (all 41 tractable papers including `collatz-brownian-motion` and Langlands preprints `27`–`29`, `31`–`34`, plus conditional Paper 30 audited separately in `AuditConditionalAbc.lean`) in `preprints/` and unconditional Tao, Mazur, and effective two-log bridges. Every `[[require]]` dependency in `lakefile.toml` is a **public** GitHub repository (zero private dependencies):
+This directory contains **100% public, self-contained Lean 4 / Mathlib `v4.36.0`** formalizations covering **42 papers** (all 41 tractable papers including `collatz-brownian-motion` and Langlands preprints `27`–`29`, `31`–`34`, plus conditional Paper 30 audited separately in `AuditConditionalAbc.lean`) in `preprints/`, **2 research note collections** (`12` standalone modules in `Langlands` audited in `AuditResearch.lean`) in `research/`, and unconditional Tao, Mazur, and effective two-log bridges. Every `[[require]]` dependency in `lakefile.toml` is a **public** GitHub repository (zero private dependencies):
 
 - `Matveev` ([`jcobosmeta/lean-matveev-theorem`](https://github.com/jcobosmeta/lean-matveev-theorem)) — effective three-logarithm lower bound (Paper 12)
 - `TaoCollatz` ([`gotrevor/tao-collatz`](https://github.com/gotrevor/tao-collatz)) — complete Tao 2019 `arXiv:1909.03562` (`DleenCollatz.TaoBridge`)
@@ -68,6 +68,13 @@ Every module in the workspace builds cleanly on Lean `v4.36.0` with **zero `sorr
 | [P02 — Brownian Motion in Collatz Orbits](../preprints/collatz-brownian-motion/paper.pdf) | `Collatz.BrownianMotion` (+ 8 submodules, 123 public theorems) | **Core + Donsker/Brownian foundation** (via `atlas-lean` `MathlibExt.Probability.{Donsker,BrownianMotionExistence}`): exact constants, normalized process, Gaussian convolution semigroup (`gaussianConv_semigroup`, `one_window_comparison`), multi-window landing & minimum-tail decay (`md_landing_iteration`, `md_tail`), `time_to_minimum_half_density`, `invariant_set_theorem` & `invariant_gaussian_clock`, independent `(B, M)` target law (`exists_brownian_minimum_target`), and geometric Syracuse Donsker invariance principle (`geometric_syracuse_donsker`); P01 relative landing law remains explicit hypothesis |
 | **Shared External & Cross-Paper Bridges** | `DleenCollatz.{TaoBridge,MazurPositiveDensityBridge,MazurPaper09Bridge,SyracuseMeasureBridge}`, `DleenMath.{EffectiveTwoLog,SubspaceBiluAdapter}`, `Langlands.WhittakerTwistedBZSV.WeightRepBridge`, `Langlands.AllRankSpinAcceptability.Spin27Bridge` | **Unconditional**: full Tao `arXiv:1909.03562` Theorem 1.3 & 3.1 (including explicit constant) bridged to native Collatz definitions via `gotrevor/tao-collatz`; unconditional effective Laurent 2-log bound for `|K log 2 - R log 3|` (`C = 11,000,000`), `2^x - 3^y` bounds (`BakerLean`), qualitative Baker linear independence of `{1, log 2, log 3}`, and transcendence of `log 3 / log 2` (`BakerLinearForms`) |
 
+## Research Notes (`research/`)
+
+| Collection | Entry Module(s) | Status & Scope |
+|---|---|---|
+| [Integer Sections and the Cost of Adding a Marked Point](../research/integer-geometry/README.md) | `Langlands.MarkedIntegerGeometry` (`MarkedArea`, `MarkedCopies`, `MarkedDerivative`, `MarkedHeckeOrbit`, `MarkedLabels`, `MarkedNewton`, `MarkedPairRank`, `MarkedRigidity`, `MarkedRowDecoder`, `MarkedSecants`, `MarkedShiftTensor`) | **11 local-lemma modules** (audited in `AuditResearch.lean`; global asymptotic/Diophantine estimates remain written deductions): alternating lift & norm inequalities, graph packing / carry substitution / repeat-rate optimization, simultaneous interpolation cancellation, rational cyclic operator dimension bound, quantitative label recovery, reduced Newton window, pairwise-product rank telescoping, quadratic branch-law propagation, exact `(2^d)` row-decoder ideal, transported secant separation, and local tensor/wire bounds |
+| [Recovering the Incoming Collatz Gap from Low Ternary Digits](../research/ternary-reverse-prediction/README.md) | `Langlands.SyracuseReversePrediction` | **Finite-path theorem** (audited in `AuditResearch.lean`; infinite/stationary corollaries and `translated-histories.md` remain written deductions): endpoint-only mod-$3^h$ predictor `endpoint_only`, candidate-list cardinality & extension bounds (`count_le`, `extend`), wrong-vote doubling (`wrong_vote`), and moving-interval mistake bound `mistake_bound` / `reverse_prediction` |
+
 ## Building and Auditing Axioms
 
 ```sh
@@ -78,6 +85,7 @@ lake env lean Audit.lean
 lake env lean AuditCollatzSuites.lean
 lake env lean AuditConditionalAbc.lean
 lake env lean AuditLanglandsNew.lean
+lake env lean AuditResearch.lean
 ```
 
 See [`formalization.yaml`](formalization.yaml) for the machine-readable catalog.

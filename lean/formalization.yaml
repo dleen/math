@@ -4,7 +4,7 @@ version: "v0.5"
 
 project:
   name: "dleen/math Lean 4 formalizations"
-  description: "Standalone Lean 4 (v4.36.0) formalizations accompanying 42 manuscripts in dleen/math (all 41 tractable manuscripts plus conditional Paper 30 audited separately in AuditConditionalAbc.lean)."
+  description: "Standalone Lean 4 (v4.36.0) formalizations accompanying 42 manuscripts in dleen/math (all 41 tractable manuscripts plus conditional Paper 30 audited separately in AuditConditionalAbc.lean) and 2 research note collections (12 modules audited in AuditResearch.lean)."
   authors: ["David Leen"]
   license: "Apache-2.0"
 
@@ -260,3 +260,15 @@ sources:
     id: ../preprints/34-all-rank-spin-acceptability/paper.pdf
     type: article
     module: Langlands.AllRankSpinAcceptability
+
+  - title: "Integer Sections and the Cost of Adding a Marked Point (Research Notes)"
+    authors: ["David Leen"]
+    id: ../research/integer-geometry/README.md
+    type: article
+    module: Langlands.MarkedIntegerGeometry
+
+  - title: "Recovering the Incoming Collatz Gap from Low Ternary Digits (Research Notes)"
+    authors: ["David Leen"]
+    id: ../research/ternary-reverse-prediction/README.md
+    type: article
+    module: Langlands.SyracuseReversePrediction
