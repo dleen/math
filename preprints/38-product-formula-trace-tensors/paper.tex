@@ -1,0 +1,1311 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={A Product Formula for the Approximation of Trace Tensors},pdfauthor={David Leen}}
+\raggedbottom
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\rd}{\operatorname{rd}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sr}{\operatorname{sr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\val}{\operatorname{ord}}
+\newcommand{\tens}[1]{^{\otimes #1}}
+\newcommand{\sn}[1]{\sigma_{#1}}
+\title[A product formula for trace tensors]{A Product Formula for the Approximation\\ of Trace Tensors}
+\author{David Leen}
+\date{December 12, 2026. Research draft}
+\subjclass[2020]{11R29, 15A69, 11H06, 11R32}
+\keywords{Trace forms, discriminants, tensor powers, slice rank, matrix rigidity, integer trajectories}
+\begin{document}
+\begin{abstract}
+For a trace tensor over a finite étale rational algebra we compare
+two ways to simplify its powers by removing a small fraction of slices.
+The least normalized Euclidean size and the greatest common divisor
+attainable in the remainder have the same exponential rate. One
+integral remainder realizes both rates and is sparse. The rate is a
+field norm times a product of square roots of root discriminants.
+It is also the product of the separate prime thresholds. Even with an
+independent real error below this scale, an exponentially larger modulus
+requires a positive fraction of slices. Two arguments must see the
+whole algebra. The others may observe subalgebras with uniform fibres.
+Applications recover the rate of growth of an integer trajectory from
+the same tensor that records the Galois action on a family of quadratic
+correspondences. At depth one a finite-window version works for
+arbitrary numbers of copies, including a single copy. On the split
+line the prime thresholds of evaluation lattices recover the parity
+times by second differences.
+\end{abstract}
+\maketitle
+
+\section{A question about a multiplication table}
+
+Write the multiplication table of a number field in integral
+coordinates, using the trace to read the output. Take many independent
+copies, grouping corresponding arguments together. How small can the resulting table
+be made by changing it on a negligible number of linear directions?
+Alternatively, how large a common integer divisor can be forced by
+such a change?
+
+Here is the answer for a particularly simple case. Let $A$ be an
+order of rank $d$ and discriminant $D$ in a number field, and put
+$T(x,y,z)=\Tr(xyz)$. In its $n$th power each of the three spaces has
+dimension $N=d^n$. There are integral tensors $Z_n,R_n$ and integers
+$M_n>0$ such that
+\begin{equation}\label{first}
+ T\tens n=Z_n+M_nR_n,\qquad \sr Z_n=o(N),\qquad
+ M_n^{1/n}\longrightarrow |D|^{3/(2d)},\qquad
+ \|R_n\|_F\le\sqrt N\,e^{o(n)} .
+\end{equation}
+A slice factors one argument from the rest, and $\sr$ is the least
+number of slices in a sum. The Frobenius norm $\|\cdot\|_F$ is the
+Euclidean norm of the coefficient array. The rate in~\eqref{first}
+is optimal in both directions. Even a fixed fraction less than one
+of all $N$ slices cannot reduce the exponential size of the remainder
+or raise its divisibility rate.
+
+For instance, in the basis $1,\sqrt{2}$ of $\Z[\sqrt2]$ the table
+has entry $2$ at $000$, entry $4$ at each permutation of $110$,
+and zeros elsewhere. Its discriminant is eight. The common rate is
+$8^{3/4}$, including the contribution of the ramified prime two.
+For two arguments the answer is the geometric mean of the absolute
+eigenvalues of the trace matrix. For three, the slice problem allows
+the exceptional directions to be distributed over all three legs.
+
+\subsection{The general theorem}
+
+Let $K$ be a finite product of number fields, of dimension $d$ over
+$\Q$. Take $r\ge2$ unital étale subalgebras $K_i\subseteq K$, of
+dimensions $d_i$, with $K_1=K_2=K$. Assume each geometric point of
+$K_i$ has $d/d_i$ extensions to $K$. This holds for arbitrary subfields
+of a number field. Let $A_i$ be full $\Z$-lattices of algebraic integers in $K_i$,
+with chosen bases. Orders are the primary examples. Let $b\in K^\times$ be integral over $\Z$. Define
+\begin{equation}\label{tensor}
+ T(x_1,\ldots,x_r)=\Tr_{K/\Q}(b x_1\cdots x_r),\qquad x_i\in A_i.
+\end{equation}
+Thus $T$ is integral even if the orders are different. For a lattice $A$ of rank $e$ let $\disc A$ be the determinant
+of its trace pairing and write $\rd(A)=|\disc A|^{1/e}$. Put
+\begin{equation}\label{lambda}
+ a=|\Nm_{K/\Q} b|^2\prod_i|\disc A_i|^{d/d_i},\qquad
+ \lambda=a^{1/(2d)}
+   =|\Nm_{K/\Q} b|^{1/d}\prod_i\rd(A_i)^{1/2}.
+\end{equation}
+All logarithms are natural unless the base is shown. Write
+$N_i=d_i^n$, $N=d^n$ for the dimensions at power $n$.
+
+For a tensor $V$ of these dimensions over $F$ define the fraction
+of slices by
+\[
+ \sn F(V)=\min\left\{\sum_i\frac{\dim U_i}{N_i}:
+ (\pi_1\otimes\cdots\otimes\pi_r)V=0,\quad
+ \pi_i:F^{N_i}\to F^{N_i}/U_i\right\}.
+\]
+Equivalently, a slice on leg $i$ costs $1/N_i$. To see this, take
+the span of the vector factors on each leg. Conversely expand in
+bases extending bases of these spans and group terms by a vector of
+a span that occurs in them. The fraction is at most one, subadditive
+and nonincreasing under square linear maps on the separate legs.
+For equal dimensions it is ordinary slice rank divided by $N$.
+Use $\sn{\C}$ for rational or real arrays unless otherwise specified.
+Define $v_p(V)$ to be the minimum entry valuation, with
+$v_p(0)=+\infty$.
+
+\begin{theorem}[Product formula]\label{t:main}
+Fix the data of~\eqref{tensor}. For every $0<\gamma<1$ put
+\[
+ \begin{split}
+ c_{\infty,n}&=\inf_{\sn{\C}(Z)\le 1-\gamma}
+              \frac{\|T\tens n-Z\|_F}{\sqrt N},\\
+ c_{p,n}&=\sup_{\sn{\C}(Z)\le 1-\gamma,\ Z\ \mathrm{integral}}
+                        v_p(T\tens n-Z).
+ \end{split}
+\]
+In the first line $Z$ may be complex.
+\begin{enumerate}
+\item The limits exist, independently of $\gamma$, and satisfy
+\begin{equation}\label{mainidentity}
+ \boxed{\displaystyle
+ \lim_{n\to\infty}c_{\infty,n}^{1/n}
+ =\prod_p p^{\,\lim_{n\to\infty}c_{p,n}/n}
+ =\lambda,\qquad
+ \lim_{n\to\infty}\frac{c_{p,n}}n=\frac{v_p(a)}{2d}.}
+\end{equation}
+\item There is a \emph{single} integral realization
+\begin{equation}\label{attain}
+ T\tens n=Z_n+a^{e_n}R_n,\qquad
+ \sn{\Q}(Z_n)=o(1),\qquad e_n=n/(2d)-o(n)
+\end{equation}
+with $e_n$ nonnegative integers, $R_n$ integral,
+$|\supp R_n|\le N e^{o(n)}$ and $\|R_n\|_{\max}\le e^{o(n)}$.
+\item The rate remains sharp with two independent errors. Suppose
+\begin{equation}\label{mixed}
+ T\tens n=Z_n+M_nG_n+E_n,\qquad
+ B_n Z_n,\ G_n\ \mathrm{integral},\qquad
+ \sn{\C}(Z_n)=o(1),
+\end{equation}
+where $B_n,M_n$ are positive integers with $\log(B_n M_n)=O(n)$.
+For any fixed $\eta<\lambda$, $\eta>0$, if
+$\|E_n\|_F\le\sqrt N\,\eta^n$, then
+\[
+                  \limsup M_n^{1/n}\le\lambda .
+\]
+Here $G_n$ has no size bound. The supremum of the achievable rates
+is $\lambda$, by~\eqref{attain} with $E_n=0$.
+\end{enumerate}
+\end{theorem}
+
+In particular changing the integral bases changes none of these
+limits. The mixed statement allows the entire modulus to move to
+new primes. Controlling one fixed prime at a time would not suffice.
+The strict inequality on the real error scale is necessary in general. Above $\lambda$ the realization
+\eqref{attain} allows the whole remainder to be placed in $E_n$ and
+$G_n$ to be set to zero, leaving the modulus unrestricted. At equality, take the split maximal order,
+$b=1$ and every argument full. The tensor is the unit diagonal, with
+$\lambda=1$. Taking $E_n=T\tens n$ already permits any modulus.
+
+\subsection{Proof in outline}
+Splitting the algebra turns the tensor into a sum of $d$ entries
+sharing the same label in the first two arguments. Each further
+argument reads a balanced function of that label. On taking powers,
+a triangular matrix between typical words changes only $o(n)$
+positions. The other positions contribute nearly equal powers of
+every diagonal entry. What survives on each leg is its determinant
+to the power $n/d_i+o(n)$. The product of these factors is
+\eqref{lambda}. Two coprime denominator clearings give one integral
+remainder.
+
+For the converse apply the sparse construction to the inverse
+matrices. Against a divisible error and an independent real one,
+contract the partial observations by differences of short integer
+vectors. We choose each pair to kill specified slices modulo the
+modulus while differing on almost all of its coordinates. What
+remains is a large diagonal matrix. One minor of this matrix is
+simultaneously constrained by its size and its divisibility.
+
+\subsection{Related work and scope}
+Diagonal slice rank and its behavior under changes of field are
+classical starting points~\cite{tao,chen}. Rank plus sparsity for
+Kronecker powers of matrices is studied by Alman and
+Kivva~\cite{alman,kivva}. Our sparsification must track the extracted
+scalar, every denominator and all conjugates at the same time.
+The two-error formulation is motivated by \emph{Arithmetic tensor
+geometry}~\cite{atg}, especially its determinant bound for a cut.
+Our complexity measure here is the fraction of slices. The proof
+uses no spectral or adelic comparison theorem from that work.
+The use of short congruence fibres and shifts in the orbit application
+has precedents in~\cite{speed}. The comparison of many independent
+directions against the same arithmetic index is also motivated by
+the determinant arguments in~\cite{alpoge,rubinstein}. There are no
+theta lifts or conjectural absolute shtukas among the hypotheses.
+We do not claim a priority determination.
+
+
+\section{Splitting and the cost of a missing fraction}
+
+Fix a number field $F$ containing the images of all geometric points,
+and write $\Sigma_i=\operatorname{Hom}_{\Q}(K_i,F)$, $\Sigma=\operatorname{Hom}_\Q(K,F)$.
+The restriction maps $\pi_i:\Sigma\to\Sigma_i$ are balanced and
+the first two are identities. Define
+\[
+ Y=\sum_{x\in\Sigma} e_x\otimes e_x\otimes
+                \bigotimes_{i=3}^r e_{\pi_i(x)} .
+\]
+For the basis $a_{i,j}$ of $A_i$, set
+$(g_i)_{j,\xi}=\xi(a_{i,j})$ and multiply the $x$th column of $g_1$
+by $x(b)$. Then
+\begin{equation}\label{split}
+ T=(g_1\otimes\cdots\otimes g_r)Y,\quad
+ g_i\in\GL_{d_i}(F),\qquad
+ \prod_i(\det g_i)^{2d/d_i}=\pm a.
+\end{equation}
+Indeed the trace sums the evaluations at $x$, and the square of the
+unweighted embedding determinant is the discriminant. All matrix
+entries are algebraic integers. The grouped power $Y\tens n$ has the
+same form with $N$ labels, each projection now onto $N_i$ labels.
+
+\begin{lemma}[Balanced labels]\label{l:bal}
+Over every field $\sigma(Y\tens n)=1$. Over the complex numbers
+every $V$ satisfies
+\begin{equation}\label{bal}
+ \|Y\tens n-V\|_F^2\ge N(1-\sn{\C}(V)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the rank bound we can pass to an infinite extension. Suppose
+there is a cover by subspaces $U_i$ with total fraction less than one.
+For every $i>2$ contract against a functional vanishing on $U_i$,
+nonzero on every coordinate vector outside $U_i$. This is possible
+by avoiding finitely many proper hyperplanes in the annihilator.
+At most $\dim U_i$ coordinate vectors belong to $U_i$. Hence the
+surviving diagonal matrix has rank at least
+$N(1-\sum_{i>2}\dim U_i/N_i)$ by balance. The first two cover spaces
+allow rank at most $\dim U_1+\dim U_2$, a contradiction.
+
+For~\eqref{bal}, project orthogonally off a minimizing cover of $V$
+on every leg. The tensor $V$ is killed. The rows of the one-leg
+flattening of $Y\tens n$ are orthogonal of squared length $N/N_i$,
+because after deleting one leg at least one full label remains.
+Projecting away $U_i$ loses at most $N\dim U_i/N_i$ in squared norm.
+The projections on different legs commute, so these losses add as
+upper bounds. This proves the claim.
+\end{proof}
+
+\begin{proof}[Separate lower bounds in Theorem~\ref{t:main}]
+At infinity write the singular value decomposition of $g_i^{-1}$.
+In its $n$th power the logarithms of singular values, sampled uniformly
+with multiplicities, are sums of $n$ independent random variables with
+mean $-\log|\det g_i|/d_i$. Discard singular directions above
+$n$ times the mean plus $C\sqrt n$ in logarithmic scale. For fixed
+$\gamma$, Chebyshev's inequality permits $C$ large enough that the
+discarded fraction in each leg is below $\gamma/(2r)$. Call the
+truncated inverse $H_i$. Thus
+\[
+ \prod_i\|H_i\|_{\rm op}
+    \le\lambda^{-n}\exp(O_\gamma(\sqrt n)).
+\]
+Replacing inverse maps by their truncations on $T\tens n$ changes
+$Y\tens n$ by a tensor of slice fraction at most $\gamma/2$,
+by telescoping the changes one leg at a time. For any allowed $Z$,
+$\bigotimes_i H_i$ applied to $T\tens n-Z$ therefore differs from
+$Y\tens n$ by a tensor of fraction at most $1-\gamma/2$. By
+Lemma~\ref{l:bal} its norm is at least $\sqrt{\gamma N/2}$.
+We get $c_{\infty,n}\ge\lambda^n\exp(-O_\gamma(\sqrt n))$.
+
+For the finite bound, work over a finite extension of $\Q_p$ containing
+the embedding data, with $v(p)=1$. Use Smith decompositions of
+$g_i^{-1}$ over its valuation ring, allowing fractional ideals.
+The diagonal valuations in the power now have mean
+$-n v(\det g_i)/d_i$. Delete entries below this mean minus
+$C\sqrt n$, again deleting at most $\gamma/(2r)$ of the directions.
+The two unimodular maps in each Smith decomposition preserve the
+minimum entry valuation. Thus if
+\[
+ v_p(T\tens n-Z)> n v_p(a)/(2d)+rC\sqrt n,
+\]
+the tensor after the truncated inverse maps has all entries in the
+maximal ideal. This would express $Y\tens n$ modulo that ideal using
+a cover of fraction at most $1-\gamma/2$. To justify this step, a
+complex cover for the rational tensor $Z$ exists over a number field
+by the Nullstellensatz, using the polynomial equations for a sum of
+slices of the given sizes. Enlarge the local field accordingly.
+Intersect each combined cover space with the coordinate lattice. This
+gives a saturated direct summand of the same rank over the valuation
+ring. In bases extending these summands the integral covered tensor
+still vanishes on the quotient after reduction. This contradicts
+Lemma~\ref{l:bal} over the residue field. For $p\nmid a$ the
+untruncated inverses are unimodular. This same argument gives
+$c_{p,n}=0$ exactly for every $n$. Thus even the largest gcd of a
+nonzero integral remainder subject to the slice bound has upper
+exponential rate $\lambda$, since only the fixed primes of $a$
+can occur.
+\end{proof}
+
+\section{Extracting one scalar at all places}
+
+The mechanism for matching the two bounds is the following elementary
+matrix observation. Put $u=n^{2/3}$, $v=u\log(n+2)$ and write
+$e^{O(v)}$ for bounds whose constants can depend on the fixed matrices
+and field. Write $\|C\|_{\max}$ for the maximum absolute value of a
+matrix entry.
+
+\begin{lemma}[Triangular words]\label{l:sparse}
+Fix invertible matrices $g_i$ over a number field $F$, of sizes
+$d_i\mid d$. There is a common nonnegative integer
+$e=n/(2d)-O(u)$ and matrices $S_i$ over $F$ such that
+\begin{equation}\label{sparse}
+ g_i\tens n=(\det g_i)^{2e d/d_i}S_i+L_i,\qquad
+ \rk L_i=o(N_i).
+\end{equation}
+Every row and column of $S_i$ has at most $e^{O(v)}$ nonzero entries,
+and at every complex embedding $\|S_i\|_{\max}\le e^{O(v)}$.
+A common positive integer at most $e^{O(u)}$, supported on a fixed
+finite set of primes, clears their denominators.
+If the $g_i$ are integral and invertible at all places above a given
+finite set of rational primes, the clearing integer can be chosen
+prime to that set.
+\end{lemma}
+\begin{proof}
+Factor each $g_i$ as a fixed product of invertible triangular matrices
+and permutations. For the last assertion perform the elimination over
+the ring of elements of $F$ integral at the specified places. At each
+stage a column of a unimodular matrix has some nonzero entry in each
+residue field. Add multiples of the other rows to the first to make
+its pivot a unit at all the specified places at once, using the
+Chinese remainder theorem. Clear its column and row and repeat.
+This supplies elementary factors and diagonal units integral there.
+
+For a factor of size $h=d_i$ call a word in $[h]^n$ typical if each
+letter occurs within $u$ of $n/h$. The atypical fraction tends to zero
+by the variance bound for each count. In the power of a triangular
+factor delete all atypical rows and columns, setting them to zero.
+This changes the matrix by rank $o(h^n)$. In a surviving nonzero
+entry, the two words are coordinatewise ordered. Their letter sums
+differ by $O_h(u)$ by typicality, so they differ in at most $O_h(u)$
+positions. There are at most $e^{O_h(v)}$ such neighbours of any word.
+In at least $n/h-O_h(u)$ positions for each letter the two words
+agree at that letter. The entry therefore contains
+\[
+              (\det B)^{2e d/h}
+\]
+for this triangular factor $B$, with only $O_h(u)$ matrix entries
+left to multiply. Choose $e=\max(0,\lfloor n/(2d)-C u\rfloor)$ with
+one sufficiently large fixed $C$. For permutations keep the exact
+power, since the extracted exponent is even.
+
+Multiply back the truncated factors. A telescoping expansion bounds
+the rank of the error by the sum of the ranks discarded. The row and
+column support bounds multiply, and the number of terms per entry
+is at most $e^{O(v)}$. Each term after extraction uses just $O(u)$
+elements of a fixed finite set of algebraic numbers. Clearing their
+denominators uses a fixed integer to a power $O(u)$, independent of
+the number of terms. The integrality assertion follows in the same way.
+\end{proof}
+
+\begin{proof}[Integral attainment in Theorem~\ref{t:main}]
+Apply Lemma~\ref{l:sparse} to~\eqref{split}. Set
+$S=(\bigotimes_i S_i)Y\tens n$. The principal term is
+$\pm a^e S$. Absorb its sign into $S$. The remainder has slice
+fraction $o(1)$ over $F$ since each term with some $L_i$ is covered
+by its image on that leg. The $N$ nonzero entries of $Y\tens n$
+show that $S$ has support at most $N e^{O(v)}$. At any given output
+entry there are at most $e^{O(v)}$ summands by the row bounds,
+so every conjugate has maximum entry at most $e^{O(v)}$.
+
+Choose a $\Z$-linear map $\pi:\OO_F\to\Z$ fixing $1$ and extend it
+$\Q$-linearly. Such a map exists since $1$ is primitive. It is a
+fixed linear combination of the embeddings by nondegeneracy of trace.
+Applying it entrywise leaves $T\tens n$ unchanged. It increases the
+slice fraction of the remainder by at most $[F:\Q]$ over $\Q$,
+as one sees by expanding the vector factor of each slice in a
+rational basis of $F$. We obtain
+\[
+ T\tens n=Z^{(1)}+a^e R^{(1)}
+\]
+with rational $Z^{(1)},R^{(1)}$, the asserted support and size bounds,
+and a denominator for $R^{(1)}$ bounded by $e^{O(u)}$.
+
+Repeat with the exceptional primes of this denominator outside the
+divisors of $a$ specified in the last assertion of the lemma. Use the
+whole fixed set of possible such primes, so both factorizations are
+fixed. All $g_i$ are unimodular there by~\eqref{split} and integrality.
+We can take a common $e$ in both constructions. Decrease $e$ by
+$O(u)$, multiplying both $R^{(i)}$ by the corresponding power of $a$,
+to clear the denominators at the primes dividing $a$. This is possible
+for all sufficiently large $n$ and unnecessary for $a=1$.
+The remaining denominators $D_1,D_2\le e^{O(u)}$ are coprime.
+Choose integers $h_1,h_2$ of size $e^{O(u)}$ with
+$h_1D_1+h_2D_2=1$. Combine the two identities with coefficients
+$h_iD_i$. The resulting $R_n$ is integral, and then so is $Z_n$ by
+subtraction. The costs of the two covers add to $o(1)$. A finite
+number of initial $n$ can be handled with $e_n=0$ and $Z_n=0$.
+This proves~\eqref{attain}. In conjunction with the separate lower
+bounds it gives all limits in~\eqref{mainidentity}.
+\end{proof}
+
+\begin{remark}
+In the sparsification proof one can take any $u=o(n)$ with
+$u/\sqrt n\to\infty$, changing $v$ to $u\log(en/u)$ by the binomial
+bound on the number of neighbours. Throughout this proof the letter
+$e$ in exponential notation denotes Euler's number.
+\end{remark}
+
+
+\section{When the real and divisible errors are independent}
+
+The two errors in~\eqref{mixed} may cancel. The real error need not
+vanish at any prime, and the divisible error can destroy the real norm
+bound. We first solve the problem for the balanced label tensor, with
+a possibly large integer coefficient in front of it.
+
+\begin{lemma}[Descent of covers]\label{l:descend}
+If $Z$ is rational, $\sn{\Q}(Z)\le2r\sn{\C}(Z)$.
+\end{lemma}
+\begin{proof}
+We include the weighted version of the filtration argument
+in~\cite[\S2]{speed}. Assign weights $w_{ij}\in[0,1]$ to the vectors of
+a basis on each complex leg. Require the sum of the $r$ weights at
+each nonzero coefficient to be at least one. Minimize
+\[
+              \sum_i\frac1{N_i}\sum_j(w_{ij}+w_{ij}^2).
+\]
+A minimum exists since only finitely many support patterns are possible
+and the feasible weights for each realized pattern are compact.
+A slice cover, given weights one on the cover and zero elsewhere,
+shows the minimum is at most $2\sn{\C}(Z)$.
+
+The constraint depends only on the decreasing weighted filtrations
+$F_i^t$ spanned by vectors of weight at least $t$. It is membership
+in the sum of $\bigotimes_i F_i^{t_i}$ over $\sum t_i\ge1$.
+Two filtrations on a fixed space have a common adapted basis. Indeed,
+write the flags in increasing order and split each intersection
+$U_a\cap V_b$ modulo $(U_{a-1}\cap V_b)+(U_a\cap V_{b-1})$.
+Bases of the complements give the claimed basis by induction on
+$a+b$. In common bases for two minimizers their weights can be averaged
+on the same support. Strict convexity forces equality. Hence every
+minimizing filtration is unique.
+
+Automorphisms of $\C$ over $\Q$ preserve the filtrations, with the
+weights used just as real labels. Reduced echelon bases are therefore
+rational, since the common fixed field is $\Q$. The rational subspaces
+at threshold $1/r$ cover $Z$ and their total fraction is bounded by
+$r$ times the minimum above.
+\end{proof}
+
+\begin{lemma}[Contraction]\label{l:contract}
+Suppose for the tensor of Section~2 that
+\[
+ c_n Y\tens n=W_n+Q_n G_n+L_n
+\]
+with $W_n,G_n$ integral, $\sn{\Q}(W_n)=o(1)$, positive integers
+$c_n,Q_n$ with logarithms $O(n)$, and
+$\|L_n\|_F\le c_n\sqrt N\,e^{-\delta n}$ for some $\delta>0$.
+Then $\log Q_n\le\log c_n+o(n)$ in the sense of an upper bound.
+\end{lemma}
+\begin{proof}
+Fix $\xi>0$ with $(r-2)\xi<\delta$ and put
+$H=\lceil e^{\xi n}\rceil$. Use a rational cover of $W_n$ of dimensions
+$u_i=o(N_i)$. Intersect each cover space with the integral lattice
+and extend a basis of that intersection to a unimodular basis. In
+these bases every nonzero term of $W_n$ has an integral coefficient
+and a cover factor on at least one leg.
+
+We contract the legs $3,\ldots,r$ in order. For the current leg of
+length $m=N_i$ and the current real error $E$, take a random vector
+$z\in\{-H,\ldots,H\}^m$ in the original coordinates, uniformly and
+independently. The mean square norm of the contracted error is at most
+$H^2\|E\|_F^2$ by centering. At least half the vectors give norm at
+most $2H\|E\|_F$. Among these record the $u_i$ pairings with the
+integral cover basis modulo $Q_n$. One fibre has size at least
+\[
+           (2H+1)^m/(2Q_n^{u_i})=(2H+1)^{m-o(m)}.
+\]
+It contains two vectors differing on $m-o(m)$ coordinates. Indeed a
+Hamming ball of radius $(1-\beta)m$ has at most
+$2^m(2H+1)^{(1-\beta)m}$ vectors for any fixed $\beta>0$.
+This comparison also works for $m=1$, when $u_i=0$ eventually.
+
+Use the difference as contraction. Its entries are bounded by $2H$,
+it kills the cover on that leg modulo $Q_n$, and the new error norm
+is at most $4H\|E\|_F$. Repeat with the new error. By balance the
+zero entries of each difference erase only $o(N)$ labels. The final
+signal is diagonal with $N-o(N)$ entries of absolute value at least
+$c_n$ and all entries bounded by $c_n(2H)^{r-2}$. The accumulated
+error norm is $o(c_n\sqrt N)$.
+
+Let $D$ be the resulting integral signal minus error. It has rank
+$s=N-o(N)$, since on its kernel the error agrees with the diagonal
+and that diagonal is bounded below by $c_n$ outside $o(N)$ directions.
+Also $\|D\|_F\le c_n\sqrt N\,((2H)^{r-2}+o(1))$.
+Modulo $Q_n$ it is represented by an integral matrix of rank at most
+$u_1+u_2=o(N)$, since only the first two cover legs remain.
+Expand a nonzero $s$-minor by columns. Each surviving term uses at
+least $s-u_1-u_2$ columns divisible by $Q_n$. Comparing with the
+root-mean-square bound on its singular values gives
+\[
+ Q_n^{s-u_1-u_2}
+             \le |\det D_{\rm minor}|
+             \le (\|D\|_F/\sqrt s)^s.
+\]
+After dividing logarithms by $ns$ this gives
+$\limsup n^{-1}\log(Q_n/c_n)\le(r-2)\xi$. Let $\xi$ decrease to zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}, part 3]
+Apply Lemma~\ref{l:sparse} to the inverses of the splitting matrices.
+Let $S=\bigotimes_i S_i$ use their sparse parts. Then
+\begin{equation}\label{inversesparse}
+ S T\tens n=\pm a^e (Y\tens n+J_n),\qquad \sn F(J_n)=o(1).
+\end{equation}
+Here $S$ acts on the tensors as a linear operator. Indeed the
+tensor product of the truncated inverses differs from the exact
+inverse by terms each having a small image on some leg. Adjust the
+overall sign of $S$ if necessary. The operator norm of every conjugate
+of $S$ is $e^{o(n)}$ by the row and column support and entry bounds.
+Fix a positive integer $h_n=e^{o(n)}$ clearing the entries of $S$.
+
+Apply $h_n B_n S$ to~\eqref{mixed} and use the retraction $\pi$ of the
+preceding section entrywise. Move the term involving $J_n$ to the
+right. We obtain
+\[
+ c_nY\tens n=W_n+B_n M_n G'_n+L'_n,\qquad c_n=h_n B_n a^e.
+\]
+All terms except possibly $L'_n$ are integral. Indeed
+$h_n a^e J_n$ has entries in $\OO_F$ by
+\eqref{inversesparse}. For $Z_n$, first apply Lemma~\ref{l:descend},
+then apply the maps and expand in a rational basis of $F$.
+This proves $\sn{\Q}(W_n)=o(1)$. The error $E_n$ is rational by
+\eqref{mixed}, and the retraction is a fixed linear combination of
+embeddings. Hence
+\[
+ \|L'_n\|_F\le h_n B_n e^{o(n)}\eta^n\sqrt N
+             \le c_n \sqrt N\, e^{-\delta n}
+\]
+for some $\delta>0$, since $a^e=\lambda^n e^{o(n)}$.
+Lemma~\ref{l:contract} gives $\log(B_n M_n)\le\log c_n+o(n)$.
+The grid denominator cancels, proving the claim.
+\end{proof}
+
+\begin{example}[The hypotheses have different roles]\label{ex:sharp}
+The real and finite bounds permit a fixed slice fraction below one.
+The mixed conclusion cannot permit every such fraction. Take
+$K=\Q^2$, the split maximal orders, all $r$ legs full, and
+$b=(2^{r-1},2^{r-1})$, so $\lambda=2^{r-1}$. The power is a
+diagonal of size $2^n$ with coefficient $\lambda^n$. Pair its entries.
+On each pair use as a correction the simple tensor
+\[
+ \lambda^n(e_0+2^{(r-1)n}e_1)\otimes
+                  (e_0+2^{-n}e_1)\tens{(r-1)}.
+\]
+It is integral. Both diagonal entries are correct. Every off-diagonal
+entry using the first $e_1$ is divisible by $2^{rn}$, and every other
+off-diagonal entry has size at most $\lambda^n2^{-n}$.
+The correction has fraction at most $1/2$ and permits modulus
+$2^{rn}$ with exponentially small relative error.
+
+Balance is also substantive. If any $\pi_i$ has a nonuniform
+distribution on its target under uniform input, the fraction of
+slices of $Y\tens n$ itself tends to zero. Choose those output words
+whose frequencies lie near the nonuniform distribution. They have
+probability tending to one under that distribution and zero under
+uniform sampling, by the law of large numbers. Cover those words
+on leg $i$ and their exceptional preimages on the first full leg.
+\end{example}
+
+
+\section{An intrinsic version for tensors that split as a diagonal}
+\label{s:intrinsic}
+
+The following formulation requires no order to be given.
+Let $\Delta_d=\sum_{j=1}^d e_j\tens r$, and suppose an integral
+$r$-tensor $T$ of format $d\times\cdots\times d$ satisfies
+\begin{equation}\label{geo}
+ T=(g_1\otimes\cdots\otimes g_r)\Delta_d,\qquad
+ g_i\in\GL_d(\overline{\Q}).
+\end{equation}
+
+\begin{theorem}\label{t:geo}
+The number $a=|(\prod_i\det g_i)^2|$ is a well-defined positive
+integer. The entire product formula of Theorem~\ref{t:main} holds
+with this $a$. In particular for every nonsingular integral matrix
+$M$ the common rate is $|\det M|^{1/d}$.
+\end{theorem}
+\begin{proof}
+For matrices take $g_1=M,g_2=I$. For $r\ge3$ contract all legs
+except two. The resulting matrix space is spanned by the outer
+products of corresponding columns on those two legs. After the
+two inverse changes of basis it is the diagonal matrix space.
+Its rank-one lines are exactly the $d$ displayed lines. Applying this
+to pairs through the first leg shows uniqueness of the column lines
+up to one common permutation. The scalings on corresponding columns
+have product one by independence of the displayed simple tensors.
+Thus the squared determinant product is independent of the splitting,
+and is rational by Galois invariance.
+
+Continue with $r\ge3$. At a finite place of a splitting field write $v$ for the valuation,
+$\gamma_i=v(\det g_i)$, $s_i$ for the sum of the minimum valuations
+of the columns of $g_i$, and $\delta_i=\gamma_i-s_i\ge0$. Contract
+all legs except $i,j$ against variable vectors. The determinant is a
+polynomial with integral coefficients. Over the splitting field it
+is the product of $\det g_i,\det g_j$ and all column linear forms
+on the remaining legs. The minimum coefficient valuation is additive
+on multiplication by reduction of primitive polynomials. Hence
+\[
+ 0\le \gamma_i+\gamma_j+\sum_{h\ne i,j}s_h
+       =\sum_h\gamma_h-\sum_{h\ne i,j}\delta_h .
+\]
+This proves integrality, and at every place over $p\nmid a$ it forces
+all $\delta_i=0$ by varying the omitted pair.
+
+Normalize each column on each leg to have minimum valuation zero
+at one such place. The resulting matrices are unimodular there.
+The transformed tensor is diagonal with integral entries, since it
+comes from $T$ by the inverse unimodular maps. The sum of the entry
+valuations on that diagonal is $\sum_i s_i=0$, so all diagonal entries
+are units. Equivalently the original column minima sum to zero for
+each label separately. For any finite list of such places we may
+therefore rescale the columns of the first $r-1$ legs to minimum
+valuation zero simultaneously, by weak approximation. Use the inverse
+product on the last leg. All matrices are now unimodular at those
+places with no change to the tensor or the determinant product.
+
+All arguments of Theorem~\ref{t:main} now apply to~\eqref{geo}.
+The only place that needed integral matrices was the second
+denominator clearing. Use the rescaled splitting there, with the
+finite list determined by the first factorization.
+\end{proof}
+
+\begin{example}[The boundary layer]
+For the diagonal with entries $1,p$, at power $n$ the least fraction
+of slices of an integral $Z$ making $T\tens n-Z$ divisible by $p^h$
+is exactly
+\[
+                 2^{-n}\sum_{0\le j<h}\binom nj .
+\]
+Indeed, delete diagonal entries of valuation below $h$ for sufficiency.
+Conversely restrict to their coordinates on every leg and divide each
+row of the first leg by its corresponding diagonal entry. The resulting
+correction is integral at $p$ there and reduces to the unit diagonal.
+Use saturation as in Section~2. This shows why the exponentially sharp
+law leaves room for fluctuations at the threshold.
+\end{example}
+
+\subsection{An explicit amplification at the ramified prime}
+Return to $\Z[\sqrt2]$ and the three-argument trace in Section~1.
+For words $x,y,z\in\{0,1\}^n$,
+\[
+     (T\tens n)_{xyz}
+       =2^n(\sqrt2)^{|x|+|y|+|z|}{\bf1}_{x\oplus y\oplus z=0},
+\]
+where $|x|$ is Hamming weight and $\oplus$ is coordinatewise addition
+modulo two. Consider $n=256$, $N=2^{256}$. Every entry has the visible
+factor $2^{256}$, and this is the exact gcd. By removing less than
+$0.63\%$ of $N$ slices we can make the remainder divisible by
+$2^{450}$.
+
+Indeed each splitting matrix is
+\[
+ \begin{pmatrix}1&1\\\sqrt2&-\sqrt2\end{pmatrix}
+ =\begin{pmatrix}1&0\\0&\sqrt2\end{pmatrix}
+  \begin{pmatrix}1&0\\1&1\end{pmatrix}
+  \begin{pmatrix}1&0\\0&-2\end{pmatrix}
+  \begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\]
+Keep weights $100$ through $156$ at the two ends and at the central
+diagonal of the tensor power of this factorization. This changes the
+matrix on each leg by rank at most $3E$ with
+$E=2\sum_{j<100}\binom{256}{j}$. The new matrix has entries, on
+retained words $x,y$,
+\[
+             (\sqrt2)^{|x|}
+             \sum_{\substack{z\subseteq x\cap y\\100\le |z|\le156}}
+                             (-2)^{|z|},
+\]
+where words are identified with their sets of ones. Apply three such
+matrices to the diagonal and take the rational coefficient in the basis
+$1,\sqrt2$. The three sums supply $2^{300}$, and the three outer
+weights supply at least $2^{150}$ on every surviving term. Projection
+kills odd total weight. The discarded rational tensor has slice rank
+at most $18E<0.0063 N$. The asymptotic dyadic threshold in this
+example is $9/4$ per copy. The calculation illustrates both the
+extra multiplicity from the central diagonal and the need to pay
+for every direction removed.
+
+\section{An orbit formula for the same rate}\label{s:orbit}
+
+We now exhibit a family for which the left side of~\eqref{mainidentity}
+measures a dynamical growth rate. All powers in the definition of
+$\lambda$ are taken for one fixed tensor first. Only afterwards will
+the starting time vary.
+
+For a positive integer $y_0$ define the shortcut orbit and its parity by
+\[
+          2y_{j+1}=3^{\epsilon_j}y_j+\epsilon_j,\qquad
+          \epsilon_j=y_j\bmod2 .
+\]
+Above each actual integer $y$ we use the auxiliary binary tree of
+paths of depth $k$ defined by
+\begin{equation}\label{correspondence}
+ (2z-x)(2z-3x-1)=1/8,\qquad
+ z=x+1/4\pm\sqrt{D(x)}/8,\qquad D(x)=16x^2+16x+6 .
+\end{equation}
+Its children are distinct from the two affine shortcut outputs.
+For fixed $k$ the number of internal vertices is $q_k=2^k-1$.
+
+\subsection{An integral order on the actual splitting field}
+For a vertex $v$ of depth $l$ with value $x_v$, put
+$X_v=2^{l+2}x_v$. Start with $X_\emptyset=4y$. Choose either sign of
+each root $Z_v$ in the recursion
+\begin{equation}\label{integer-tree}
+ Z_v^2=(X_v+2^{l+1})^2+2^{2l+1},\qquad
+ X_{v0},X_{v1}=2X_v+2^{l+1}\ \pm Z_v .
+\end{equation}
+This is~\eqref{correspondence} after scaling, with
+$Z_v^2=2^{2l} D(x_v)$. In particular the $Z_v$ are algebraic integers.
+For any list $U$ of starting integers, let $K_U$ be the actual
+compositum of the splitting fields, $A_U\subseteq K_U$ the order
+generated by all $Z_v$ on the list. Both are independent of the
+choices of child ordering. The empty list gives $\Q,\Z$. Repetitions
+do not enlarge the order. All fields are totally real $2$-extensions,
+since $D$ is positive on $\R$ and the successive adjunctions are at
+most quadratic.
+
+At time $t$ take the window $U=(y_t,\ldots,y_{t+s-1})$ and the
+sublist $V$ of its odd departures. Define
+\begin{equation}\label{orbit}
+ T_t(x,y,z)=\Tr_{K_U/\Q}(xyz),\qquad x,y\in A_U,\quad z\in A_V,
+ \quad W_t=\log_2[K_U:\Q]+\tfrac12\log_2[K_V:\Q].
+\end{equation}
+The trace is computed in the field, including when different
+observations have common subfields. The third argument reads the
+part actually selected by parity. Write $\lambda_t=\lambda(T_t)$.
+
+\begin{theorem}[Transfer to actual trajectories]\label{t:transfer}
+Let $k\ge1$, $s\ge1$, possibly depending on $t$. For every positive
+integer orbit and every window,
+\begin{equation}\label{transfer}
+ \boxed{\displaystyle
+ \log\lambda_t=\log\rd(A_U)+\tfrac12\log\rd(A_V),\qquad
+ \left|\frac{\log\lambda_t}{W_t}-\log y_t\right|
+       \ll 2^k s(s+k)+1 .}
+\end{equation}
+The implied constant is absolute. If $2^k s(s+k)=o(t)$, the lower
+and upper limits of $\log\lambda_t/(t W_t)$ are precisely the lower
+and upper exponential growth rates $\liminf t^{-1}\log y_t$ and
+$\limsup t^{-1}\log y_t$. No existence of a limiting speed is needed.
+Equivalently these rates can be read using only the mixed approximation
+test in Theorem~\ref{t:main}, or only the separate finite-place tests.
+
+When $\log_2 y_t\ge64s2^k(s+k)$ one has the more precise formulas
+\begin{align}
+ W_t&=q_k\sum_{i=0}^{s-1}(1+\epsilon_{t+i}/2),\label{w}\\
+ \log\lambda_t
+ &=q_k\sum_{i=0}^{s-1}(1+\epsilon_{t+i}/2)\log y_{t+i}
+                                  +O((k+1)W_t),\label{precise}\\
+ \lim_{n\to\infty} c_{2,n}(T_t)/n&=\tfrac32 W_t .\label{two}
+\end{align}
+\end{theorem}
+
+\subsection{Why the denominator is a tensor quantity}
+Over the complex numbers the first two arguments of~\eqref{orbit}
+see the same $d=[K_U:\Q]$ embeddings. The third sees their restrictions
+to $K_V$, with $f=[K_V:\Q]$ possibilities. Thus the split tensor is
+the product of a pair diagonal of size $d/f$ and a triple diagonal
+of size $f$. If $r_i$ is the rank of the flattening on leg $i$, then
+\[
+                 W_t=\tfrac12\sum_{i=1}^3\log_2 r_i
+                     =\log_2(d/f)+\tfrac32\log_2 f .
+\]
+These are exactly the segment and half-perimeter weights of a unit
+equilateral triangle in~\cite{atg}. One may also draw a line in the
+plane and take the field generated by the observations on each side.
+The intersection has degree $d$ if the two full observations are
+separated, $f$ if only the partial one is separated, and one for
+a trivial cut. Integrating its binary log degree against
+$\tfrac12\,du\,d\theta$ for lines with normal angle $0\le\theta<\pi$
+and signed distance $u$ gives $W_t$.
+Indeed the integral of the separation indicator for a segment of
+length one is one, and for the triangle it is $3/2$ by the width
+formula. We have used only linear algebra and planar geometry here.
+
+
+\begin{proof}[Proof of Theorem~\ref{t:transfer}]
+The first identity is Theorem~\ref{t:main}. The denominator $W_t$ is
+positive because $v_2(D(y_t))=1$. We use only one specialization result
+from~\cite[Thm.~1.1]{forest}. Above $s$ distinct affine words of length
+at most $m$ from one integer $y$, the joint group is a full product
+of $s$ binary tree automorphism groups of depth $k$ if
+$\log_2 y\ge64s2^k(m+k+1)$. Each tree group has order $2^{q_k}$.
+The words giving the $s$ observations in $U$ have different lengths
+$0,\ldots,s-1$. Thus the high case gives~\eqref{w} and every
+adjunction in~\eqref{integer-tree}, taken with parents before children,
+doubles the field degree. This holds also on the sublist $V$.
+
+At such a step let $B$ be the preceding order in a field $F$, and
+write $Z^2=c\in B$ for the next adjunction. The basis $1,Z$ over
+$B$ gives the trace discriminant formula
+\begin{equation}\label{tower}
+ \log\rd(B[Z])-\log\rd(B)
+          =\frac{\log|\Nm_{F/\Q}(4c)|}{2[F:\Q]} .
+\end{equation}
+Indeed the two trace blocks are the pairings for $2$ and $2c$
+on $B$, with off-diagonal block zero. Above an integer $y$ in the
+window, every real conjugate of a vertex at depth $l\le k$ stays
+between $y/4^l$ and $3^l y$ in the high case. The one-step bounds
+follow from~\eqref{correspondence} for inputs at least two, and
+$y\ge y_t/2^s$ is sufficiently large for iteration. Thus each summand
+\eqref{tower} is $\log y+O(k+1)$, proving~\eqref{precise}.
+
+At two all $Z_v$ have valuation $1/2$, with $v_2(2)=1$. This holds
+first at the root, and~\eqref{integer-tree} then gives order $1/2$
+for each non-root $X_v$, propagating the assertion. Thus $v_2(4c)=3$
+at every place above two. Each adjunction adds $3/2$ to the dyadic
+exponent of the root discriminant. Theorem~\ref{t:main} gives
+\eqref{two}.
+
+For completeness, in the remaining range one must use the actual
+field degrees, which may be much smaller. In either list select only
+the generators $Z_v$ that increase the field at the time of adjunction.
+Each selected step doubles its degree, since all parent coordinates
+already lie in the field then generated. If the degree at the end is
+$D$, there are $h=\log_2 D$ such steps. The $D$ squarefree monomials
+in the selected generators are a rational basis, contained in the
+order. Every conjugate of a generator has absolute value bounded by
+$\exp(\log y_t+O(s+k+1))$ by~\eqref{integer-tree} and the one-step
+bound on shortcut growth. The embedding determinant of these
+monomials, by Hadamard, gives
+\[
+       0\le \log\rd(A)\ll h(\log y_t+s+k+1)
+\]
+for either order $A$. Here an integral sublattice gives an upper
+bound on the discriminant even if it is not closed under products.
+Consequently $\log\lambda_t/W_t\ll\log y_t+s+k+1$ in all cases.
+In the low case $\log y_t\ll s2^k(s+k)$. In the high case
+$|\log y_{t+i}-\log y_t|\le i\log2$, so~\eqref{precise} already
+gives an error $O(s+k+1)$. These estimates prove~\eqref{transfer}.
+\end{proof}
+
+\begin{remark}[The local field and the order]
+For $k\ge2$, at the prime two the splitting field above all the integer
+starts is just $\Q_2(\sqrt6,\sqrt5)$ by~\cite[Thm.~1.2]{forest}.
+The growing quantity in~\eqref{two} is a property of the integral
+order. Replacing it by the maximal order keeps the same local fields
+but loses the growing contribution of the index. With general orders
+$A_i\subseteq\widetilde A_i$ in the same algebras the exact ratio is
+\[
+ \lambda(A_1,\ldots,A_r)/\lambda(\widetilde A_1,\ldots,\widetilde A_r)
+       =\prod_i[\widetilde A_i:A_i]^{1/d_i}.
+\]
+This follows from the square of the index in the discriminant.
+\end{remark}
+
+
+\section{A single dyadic threshold on the path}\label{s:threshold}
+
+At depth one the construction gives a diagnostic using only the
+divisibility threshold of the tensor powers. We need neither the
+full tree nor a large specialization bound for the test of entry
+into the unit cycle.
+
+Set $k=1$ in~\eqref{orbit}, so
+$A_U=\Z[\sqrt{D(y)}:y\in U]$ and likewise for $V$. Denote the
+dyadic threshold and real rate of the same tensor by
+\[
+             \beta_t=\lim_{n\to\infty} c_{2,n}(T_t)/n,\qquad
+             \lambda_t=\lim_{n\to\infty} c_{\infty,n}(T_t)^{1/n}.
+\]
+Fix any $\gamma$ in Theorem~\ref{t:main}. The window length $s$ is
+allowed to depend on $t$.
+
+\begin{theorem}[The threshold on one integer path]\label{t:path}
+For every $s\ge3$,
+\[
+           \beta_t=15/4 \quad\Longleftrightarrow\quad
+                             y_t\in\{1,2\}.
+\]
+Otherwise $\beta_t\ge17/4$. For $s=s(t)\to\infty$ there are three
+possibilities.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Fate of the starting integer & Behaviour of $\beta_t$\\
+\midrule
+Enters the unit cycle & Eventually $15/4$\\
+Enters another cycle & Eventually constant, at least $5$\\
+No repetition & Tends to infinity\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $s^2=o(t)$ we have, on every positive path,
+\begin{equation}\label{ratio}
+ \boxed{\displaystyle
+ \frac{3\log\lambda_t}{2t\beta_t}
+             =\frac{\log y_t}{t}+o(1).}
+\end{equation}
+The numerator may equivalently be computed by the mixed modulus
+test of Theorem~\ref{t:main}. In particular no comparison with
+the exact rank of an unobserved tensor is required in~\eqref{ratio}.
+\end{theorem}
+
+\begin{proof}
+For a list $U$ let $H$ be the span of the square classes of $D(y)$
+in $\Q^\times/\Q^{\times2}$, $h=\dim_{\F_2}H$. For $c\in H$ write
+$l(c)$ for the least number of generators whose product represents
+$c$, with $l(1)=0$. The local formula is
+\begin{equation}\label{code}
+ \partial_2(A_U):=\frac{v_2(|\disc A_U|)}{[K_U:\Q]}
+            = h+2^{-h}\sum_{c\in H}l(c),\qquad
+ \beta_t=\partial_2(A_U)+\tfrac12\partial_2(A_V).
+\end{equation}
+Indeed the field has degree $2^h$ by elementary multiquadratic theory.
+Choose for each class a shortest product $m_c$ of the corresponding
+square roots. The Galois sign characters of these monomials are
+distinct, so they are a rational basis and orthogonal under trace.
+As every $D(y)$ has valuation one at two, any other product of the
+same class is a rational multiple of $m_c$ with nonnegative dyadic
+valuation of the multiplier. The monomials therefore give a
+$\Z_2$-basis of the completed order. Their trace squares are
+$2^h m_c^2$, of valuations $h+l(c)$. This proves the first formula
+and Theorem~\ref{t:main} gives the second.
+
+When $h\ge1$ exactly half the classes have odd valuation at two,
+so their lengths are at least one. Nontrivial even classes have
+length at least two. Consequently
+\begin{equation}\label{distance}
+          h+\tfrac32-2^{1-h}\le\partial_2(A_U)\le 3h/2.
+\end{equation}
+For the upper bound take any basis of classes from the list and
+use its average Hamming weight. Equality on both sides holds for
+$h=1,2$. The empty list gives zero.
+
+Here is a short separation argument for three consecutive states.
+For distinct positive $x,y$ within a factor of four, put $a=2x+1$,
+$b=2y+1$. If the two discriminants represent the same square class,
+the integer
+\[
+                 (2a^2+1)(2b^2+1)=(2ab+1)^2+2(a-b)^2
+\]
+is an odd square. But $a/b$ lies between $1/4$ and $4$, so
+$2(a-b)^2\le(9/2)ab<8ab+8=(2ab+3)^2-(2ab+1)^2$.
+This lies strictly between consecutive odd squares. Thus the
+classes differ.
+
+Three consecutive positive states are pairwise within a factor of
+four. They are distinct unless the first is $1$ or $2$, as follows
+by checking the four two-step words and the absence of a positive
+fixed point. In the distinct case the three different classes are
+independent. A relation of odd weight is impossible at two.
+Thus $h\ge3$ and~\eqref{distance} gives at least $17/4$ before
+the third leg is counted. If the first state is $1$ or $2$, the whole
+window has just the classes at $1,2$ and its odd part only the class
+at $1$. This gives $3+(3/2)/2=15/4$. On another cycle a sufficiently
+long window contains the entire cycle and an odd state, giving at
+least $17/4+3/4=5$, with the orders constant thereafter.
+
+If the states are distinct then $y_t\to\infty$. For each fixed $j$
+the first $j$ states in a sufficiently late window give $j$ independent
+classes by simultaneous specialization at depth one. Thus $h\to\infty$.
+For a direct proof at fixed $j$, each of the finitely many words gives
+prefix pullbacks of $D$ whose roots have distinct absolute imaginary
+parts at different lengths $l$, namely
+$(2^l/3^{a_l})/(2\sqrt2)$ where $a_l$ counts the ones. Thus any
+nonempty product is nonsquare with even degree and square leading
+coefficient. Clearing a fixed dilation of the variable to make the
+monic normalization integral, the polynomial gap lemma of
+\cite[Lem.~4.1]{forest} excludes a square for all large integer inputs.
+
+Finally~\eqref{code} implies $\beta_t\ge W_t$ in all windows.
+In the high case of Theorem~\ref{t:transfer} we have
+$\beta_t=3W_t/2$. In the other case $\log y_t=O(s^2)$ and
+$\log\lambda_t/W_t=O(s^2)$. Thus
+$|(3/2)\log\lambda_t/\beta_t-\log y_t|\ll s^2$ uniformly,
+giving~\eqref{ratio}.
+\end{proof}
+
+\begin{example}[A moving window of length three]
+On the path from $7$ the window $7,11,17$ has three independent
+classes, all seen on the third leg. Thus $\beta_0=27/4$. On the
+window $8,4,2$ the same three-class dimension occurs, but the third
+leg is trivial and $\beta=9/2$. On $4,2,1$ we obtain $21/4$.
+On $2,1,2$ the value drops to $15/4$ and stays there. These are
+calculated by~\eqref{code}, independently of choosing integral bases.
+\end{example}
+
+The distinction between a diagnostic and a return theorem matters.
+Equation~\eqref{ratio} has content even for trajectories with
+irregular growth. The table gives no argument forcing the first row.
+In particular, neither the maximality of a short Galois forest nor
+its small dyadic splitting field proves a return.
+
+
+\section{A single copy suffices on growing windows}\label{s:uniform}
+
+Theorem~\ref{t:main} concerns a fixed tensor at growing powers. In the
+depth-one application the number of states itself supplies multiplicity.
+We now prove a simultaneous estimate that includes $n=1$. Here the
+choice of integral basis matters.
+
+For each square class $c$ in~\eqref{code}, the span over $\Z$ of the
+monomials in that class is cyclic. Indeed all ratios within a class
+are rational and it suffices to consider the finitely many squarefree
+monomials, since the squared generators are integers. In a real
+embedding take the positive generator $m_c$ of this span. Thus the
+$m_c$ give an integral basis of the order and $m_c^2$ is a positive
+integer. At two this basis has the same valuations as the shortest
+representatives used earlier. Take these bases on all three legs.
+Fix $\gamma=7/8$ in the definitions of the finite-power costs.
+
+\begin{theorem}[Uniform comparison]\label{t:uniform}
+At depth one and all $n,s\ge1$,
+\begin{equation}\label{uniform}
+ \left|\frac{3\log c_{\infty,n}(T_t)}{2c_{2,n}(T_t)}
+             -\log y_t\right|
+       \ll s^2+\frac{\log y_t+s+1}{\sqrt{ns}} .
+\end{equation}
+Thus if $s\to\infty$ and $s^2=o(t)$, for \emph{any} positive integer
+powers $n=n(t)$, the left ratio before subtraction, divided by $t$,
+differs from $t^{-1}\log y_t$ by $o(1)$. For one copy and $s\ge3$,
+\[
+        c_{2,1}(T_t)=2\quad\Longleftrightarrow\quad y_t\in\{1,2\}.
+\]
+On every other window of that length $c_{2,1}\ge3$.
+\end{theorem}
+
+\begin{proof}
+For either list let $h'$ be its binary dimension, $d'=2^{h'}$,
+and write $h$ for the dimension of the full list $U$. Write
+$J=1+\log y_t+s$. Choose a basis of classes among the generators.
+For each such generator $g$, represented by $D(y)$,
+\[
+  \frac{m_c\sqrt{D(y)}}{m_{c+g}},\qquad
+  \frac{m_{c+g}\sqrt{D(y)}}{m_c}
+\]
+are positive integers by closure of the order. Thus changing one
+coordinate of $c$ changes $\log m_c$ by at most $O(J)$.
+It changes $v_2(m_c)$ by at most $1/2$ by~\eqref{code}, or by taking
+the valuation of the two displayed integers. With a uniformly random
+class the variance of either function is at most $h'$ times the square
+of its corresponding bound. Indeed reveal the independent bits in
+order and sum the variances of the successive, orthogonal conditional
+expectation differences. Consequently, for $n$ copies the two sums
+deviate from their means by at most
+$C J\sqrt{nh}$ and $C\sqrt{nh}$ respectively, apart from an arbitrarily
+small fixed fraction of the words, for a sufficiently large absolute
+$C$.
+
+Indexing the embeddings by the dual group, the splitting matrix for
+this leg is
+\begin{equation}\label{walsh}
+          g=\diag(m_c)\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+                                 \tens{h'} .
+\end{equation}
+In particular its singular values are $\sqrt{d'}m_c$. The preceding
+variance argument and the truncated inverse proof of
+Theorem~\ref{t:main} give the lower bound in
+\begin{equation}\label{uniform2}
+ \begin{split}
+ \log c_{\infty,n}&=n\log\lambda_t+O(J\sqrt{nh}+1),\\
+ c_{2,n}&=n\beta_t+O(\sqrt{nh}+1).
+ \end{split}
+\end{equation}
+For the real upper bound keep only the typical diagonal rows of
+$g\tens n$ in~\eqref{walsh}. This costs at most the deleted fraction
+of slices on that leg. The product of the three truncated operator
+norms is at most $\lambda_t^n\exp(O(J\sqrt{nh}))$. Apply to the
+balanced tensor of norm $\sqrt N$.
+
+At two, the sign matrix in~\eqref{walsh} factors as
+\[
+ \begin{pmatrix}1&0\\1&1\end{pmatrix}
+ \begin{pmatrix}1&0\\0&-2\end{pmatrix}
+ \begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\]
+The middle diagonal on $nh'$ bits has valuations of mean $nh'/2$
+and variance $nh'/4$. Truncate both diagonal factors separately
+within $C\sqrt{nh}$ of their valuation means. The outer triangular
+maps in this factorization and their inverses are integral.
+Each truncation has small rank cost even though the two diagonals
+are in different bases. On each leg the sum of the two means is
+$n v_2(\det g)/d'$. Thus applying the truncated maps to the balanced
+tensor yields minimum valuation at least $n\beta_t-O(\sqrt{nh})$.
+Applying the same construction to the inverse maps, in reverse
+order and with negated means, gives the upper bound for $c_{2,n}$
+by reduction as in Section~2.
+
+For the lower bound the direct construction so far gives a correction
+over a local field. All the $m_c$ lie in $\Q_2(\sqrt6)$ because
+$D(y)/6=1+8y(y+1)/3$ is a square in $\Z_2^\times$. The map
+$a+b\sqrt6\mapsto a$ preserves every lower bound on valuation,
+since the two summands have orders of different fractional parts
+when nonzero. Apply it to the truncated tensor and the correction.
+The correction is integral over $\Z_2$ and has at most twice the slice
+fraction over $\Q_2$, by expanding the vector factor of each slice.
+Take the discarded fraction per diagonal below $1/1000$. Even after
+doubling for six diagonals this costs less than $1/8$. To lift the
+correction modulo any achieved positive integer precision, extend
+saturated cover bases over $\Z_2$ to unimodular bases, expand the
+integral correction in them and group it by the cover vectors.
+Lift the resulting vectors and complementary arrays entrywise to
+ordinary integers modulo that precision. This preserves the number
+of slices and proves the second estimate of~\eqref{uniform2}. If
+the precision bound is nonpositive there is nothing to lift.
+
+For all windows $c_{2,n}\ge nh$, since every integral basis product
+has trace either zero or a multiple of $2^h$. Indeed a product with trivial character is a rational integer before
+taking the trace, and all other products have trace zero.
+Also $h\le W_t\le 3h/2$. In the high case of
+Theorem~\ref{t:transfer}, $h=s$, $\beta_t=3W_t/2$ and
+$\log\lambda_t=W_t(\log y_t+O(s+1))$. Substitution in
+\eqref{uniform2}, using $c_{2,n}\ge nh$, gives~\eqref{uniform}.
+In the remaining case $J\ll s^2$ and $\log\lambda_t\ll hJ$
+by the monomial estimate of Section~\ref{s:orbit}. Then
+\eqref{uniform2} again gives the result since $nh\ge1$.
+Finally $\log y_t\le\log y_0+t\log2$.
+
+For $n=1$ on the unit cycle the leg sizes are $4,4,2$, so a cover of
+fraction at most $1/8$ is zero. The trace of the three units is four
+and every entry is divisible by four. Otherwise the three-state
+separation in Theorem~\ref{t:path} gives $h\ge3$. This proves the
+one-copy assertion.
+\end{proof}
+
+\begin{remark}
+For one copy on a growing window the dyadic cost is eventually constant
+on a cycle and diverges on escape, by $c_{2,1}\ge h$.
+The number two here and the number $15/4$ in Theorem~\ref{t:path}
+answer different questions. The former is the precision at one copy
+with the specified slice allowance. The latter is the limiting
+precision per copy.
+\end{remark}
+
+\section{A tensor for all evaluation windows}\label{s:eval}
+
+There is a direct application on the integer line with no auxiliary
+cover. It illustrates a subtlety of using a determinant of evaluations.
+A chosen window need not realize the minimum at every prime. We can
+put the lattice generated by \emph{all} the rows on each leg instead.
+
+Let $E$ be an infinite subset of $\Z[1/3]$. Set
+\[
+ V_d(x)=(1,x,\ldots,x^{d-1}),\quad
+ L_d=\left(\sum_{x\in E}\Z[1/3]V_d(x)\right)\cap\Z^d,\qquad
+ I_d=[\Z^d:L_d] .
+\]
+Use any integral bases of $L_d$ to form the tensor
+\[
+                B_d(a,b,c)=\sum_{j=0}^{d-1}a_j b_j c_j .
+\]
+In the ambient split algebra this is the ordinary trace of a product.
+In general $L_d$ need not be a ring. Write $\lambda(B_d)$ for the
+common rate in Theorem~\ref{t:main} and $\beta_p(B_d)$ for the
+limiting precision per copy.
+
+\begin{corollary}[All windows]\label{c:windows}
+For every $d\ge1$,
+\begin{align}
+ \lambda(B_d)&=I_d^{3/d},\qquad\beta_3(B_d)=0,\label{lattice}\\
+ \frac d3\beta_p(B_d)&=
+ \min_{x_1,\ldots,x_d\in E}\sum_{i<j}v_p(x_i-x_j)
+                                  \quad(p\ne3).\label{windows}
+\end{align}
+Thus the real rate realizes the product of the minima taken
+independently at the finite primes. One integral correction sequence
+attains all those rates simultaneously.
+\end{corollary}
+\begin{proof}
+Distinct nodes give full rank. The intersection is saturated at three
+since multiplication by three is invertible before intersecting.
+At any other prime localization recovers the span of the evaluation
+rows, by clearing powers of three. The ideal of maximal minors is
+generated by their Vandermonde determinants, giving~\eqref{windows}
+for the index valuation. In an integral basis of $L_d$ the embedding
+determinant in the split algebra is $\pm I_d$. Apply the lattice version
+of Theorem~\ref{t:main}, or Theorem~\ref{t:geo}. This is the usual
+factorial-ideal calculation~\cite{bhargava} used inside a tensor
+approximation problem.
+\end{proof}
+
+Now use the shortcut path of Section~\ref{s:orbit}. Write $t_i$ for the
+successive times at which $y_{t_i}=x_i$ is odd, starting with index zero.
+There are infinitely many such times. Take the normalized marks
+\[
+      u_i=2^{t_i}x_i/3^i,\qquad E=\{u_i:i\ge0\}.
+\]
+They obey $u_0=y_0$ and $u_{i+1}-u_i=2^{t_i}/3^{i+1}$. Their dyadic
+orders increase strictly. Put $J_d=d\beta_2(B_d)/3$ and $J_0=0$.
+The smallest sum in~\eqref{windows} at two is attained by the first
+$d$ nodes, since each difference has the earlier order. Therefore
+\begin{equation}\label{recovery}
+ J_d=\sum_{i=0}^{d-2}(d-1-i)t_i,\qquad
+ \boxed{\ t_i=J_{i+2}-2J_{i+1}+J_i\ } .
+\end{equation}
+The tensor thresholds alone recover the timing, including the initial
+halvings. They also recover the starting integer since $u_i\to0$
+dyadically and consequently
+\[
+                 y_0=-\sum_{i\ge0}2^{t_i}/3^{i+1}
+                 \qquad\text{in }\Z_2 .
+\]
+This is the inverse parity expansion~\cite{bernstein}. The use of a
+tensor threshold to obtain its exponents is separate from the
+classical expansion. At two the first $d$ rows suffice, even though
+\eqref{lattice} at the other places concerns the entire set.
+
+A finite number of such measurements cannot certify an arbitrary
+tail. For instance, $3\cdot 2^h-1$ and the signed seed $-1$ agree
+modulo $2^h$, so both begin with $h$ odd departures. The first $h+1$
+dyadic thresholds agree. This control also explains why a criterion
+for the future of a positive seed must go beyond a single high
+multiplicity at two.
+
+\section{Checks and limits}
+
+The accompanying standard-library verifier uses exact integer arithmetic.
+It expands the quadratic example on small powers and checks the
+binomial tail and the extracted powers of two for the 256-copy
+certificate without storing that array. It tests the common
+denominator combination, the paired-entry counterexample, balanced
+partial readings and the trace discriminants for small lists of
+shortcut states, as well as the evaluation minima in Section~\ref{s:eval}.
+The checks are finite. The proofs of the limiting
+assertions are the arguments above.
+
+The product formula has two important restrictions. The two full
+arguments supply the diagonal minor after contraction. A family
+of partial observations alone may have no such minor. Also, the
+number of legs and the orders are fixed before the power tends to
+infinity. The uniform estimate of Theorem~\ref{t:uniform} at depth one
+uses additional control of the sign matrices and does not give a
+uniform mixed-error statement for moving orders.
+
+\begin{thebibliography}{99}
+
+\bibitem{alman}
+J.~Alman, \href{https://arxiv.org/abs/2102.11992}{\emph{Kronecker
+products, low-depth circuits, and matrix rigidity}}, arXiv:2102.11992.
+
+\bibitem{alpoge}
+L.~Alp\"oge, \href{https://alpo.ge/remark.pdf}{\emph{Remarks on the
+Riemann hypothesis proof}}, 2026, pp.~1, 3--4.
+
+\bibitem{bernstein}
+D.~J.~Bernstein and J.~C.~Lagarias, \href{https://doi.org/10.4153/CJM-1996-060-x}{\emph{The
+$3x+1$ conjugacy map}}, Canad. J. Math. \textbf{48} (1996), 1154--1169.
+
+\bibitem{bhargava}
+M.~Bhargava, \emph{$P$-orderings and polynomial functions on arbitrary
+subsets of Dedekind rings}, J. Reine Angew. Math. \textbf{490} (1997),
+101--127.
+
+\bibitem{chen}
+Q.~Chen and K.~Ye, \href{https://arxiv.org/abs/2409.04034}{\emph{Stability
+of ranks under field extensions}}, arXiv:2409.04034.
+
+\bibitem{kivva}
+B.~Kivva, \href{https://arxiv.org/abs/2103.05631}{\emph{Improved
+upper bounds for the rigidity of Kronecker products}}, arXiv:2103.05631.
+
+\bibitem{forest}
+D.~Leen, \href{https://github.com/dleen/math/blob/b8e4f6af1853060589caab9f10eab651d05b9b3b/preprints/37-arboreal-independence/paper.pdf}{\emph{Maximal
+Galois actions in a quadratic correspondence along affine words}},
+Preprint 37, December 2026.
+
+\bibitem{speed}
+D.~Leen, \emph{Lower speed from a tensor of orbit values}, in
+\emph{Tensors and prime incidence on integer trajectories}, working
+notes, December 2026.
+
+\bibitem{atg}
+OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic
+tensor geometry}}, December 11, 2026 edition, \S\S1--2.
+
+\bibitem{rubinstein}
+M.~O.~Rubinstein, \href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf}{\emph{An
+outline of the shortened proof of the Riemann hypothesis}},
+version 1.5.15, December 11, 2026.
+
+\bibitem{tao}
+T.~Tao, \href{https://terrytao.wordpress.com/2016/08/24/notes-on-the-slice-rank-of-tensors/}{\emph{Notes
+on the slice rank of tensors}}, 2016.
+
+\end{thebibliography}
+\end{document}

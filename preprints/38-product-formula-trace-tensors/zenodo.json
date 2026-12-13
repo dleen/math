@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "title": "A Product Formula for the Approximation of Trace Tensors",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-12",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "On grouped powers of an integral trace tensor the least normalized Frobenius size and the greatest common divisor attainable after removing a vanishing fraction of slices have the same exponential rate. A single sparse integral remainder attains both. The rate is a field norm times a product of square roots of root discriminants. A mixed-error converse and a finite-window comparison recover growth rates on integer paths.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Trace forms",
+      "Discriminants",
+      "Tensor powers",
+      "Slice rank",
+      "Matrix rigidity",
+      "Arithmetic dynamics"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/blob/main/preprints/38-product-formula-trace-tensors/verify/verify_all.py",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "https://github.com/dleen/math/blob/main/preprints/37-arboreal-independence/paper.pdf",
+        "relation": "cites",
+        "resource_type": "publication-preprint"
+      }
+    ]
+  }
+}
