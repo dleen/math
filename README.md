@@ -6,11 +6,18 @@ Each manuscript lives in its own directory under [`preprints/`](preprints/) with
 
 ## Navigating the collection
 
-The collection currently contains **47 manuscripts across 8 families**: 3 standalone monographs accompanied by Lean 4 formalizations in `lean/`, 6 preprints on generalized Collatz complexity, elliptic division towers, and Heisenberg ramification capacity (including the Paper 08 companion), 7 Lean-4-backed Collatz preprints (5 in `lean/` — 4 unconditional on Dirichlet transfer operators, polynomial descent, $3$-adic Syracuse measures, and open-path run bounds, plus conditional Paper 30 on $abc$/Vojta consequences audited separately — and 2 on cubic Brauer classes / weight-one cusp forms and Frobenius history fields), 9 preprints on Langlands functoriality, Spin acceptability, twisted endoscopy, hypersurface motives, and relative Langlands duality (2 Lean-4-backed in `DleenMath` plus Papers 27–29 and 31–34 with exact Python verifiers), 9 Book-sharpened preprints on Diophantine endpoints, Collatz dynamics, and binary-window skewness (Papers 18–26), and 13 Zenodo preprints (plus 1 linked computational supplement).
+The collection currently contains **49 manuscripts across 9 families**: 3 standalone monographs accompanied by Lean 4 formalizations in `lean/`, 6 preprints on generalized Collatz complexity, elliptic division towers, and Heisenberg ramification capacity (including the Paper 08 companion), 7 Lean-4-backed Collatz preprints (5 in `lean/` — 4 unconditional on Dirichlet transfer operators, polynomial descent, $3$-adic Syracuse measures, and open-path run bounds, plus conditional Paper 30 on $abc$/Vojta consequences audited separately — and 2 on cubic Brauer classes / weight-one cusp forms and Frobenius history fields), 9 preprints on Langlands functoriality, Spin acceptability, twisted endoscopy, hypersurface motives, and relative Langlands duality (2 Lean-4-backed in `DleenMath` plus Papers 27–29 and 31–34 with exact Python verifiers), 9 Book-sharpened preprints on Diophantine endpoints, Collatz dynamics, and binary-window skewness (Papers 18–26), 2 preprints on translated histories and leading digits (Papers 35–36), and 13 Zenodo preprints (plus 1 linked computational supplement).
 
 - Use the [manuscript map](CONTENTS.md) to browse all papers, abstracts, Zenodo DOIs, and Lean links.
 - The [`preprints/`](preprints/) directory holds compiled PDFs, LaTeX sources, build commands, and citation entries (plus structured metadata files).
 - The [Lean 4 library](lean/README.md) and [formalization catalogue](lean/formalization.yaml) contain standalone Mathlib-only formalizations for Papers 01–03, 08, 11, 13, and 14 (`DleenMath`, audited in [`lean/Audit.lean`](lean/Audit.lean)) and the self-contained 120-module formalizations for Papers 09–12 (`CollatzSuites`, audited in [`lean/AuditCollatzSuites.lean`](lean/AuditCollatzSuites.lean), plus the separately audited conditional $abc$/Vojta suite for Paper 30 in [`lean/AuditConditionalAbc.lean`](lean/AuditConditionalAbc.lean); `leanprover/lean4:v4.36.0`, zero `sorry`, zero `native_decide`, standard axioms only).
+
+## Translations of Frobenius histories and leading digits
+
+| # | Manuscript | Main result |
+| --- | --- | --- |
+| 35 | [Translations of Frobenius Histories and Separation of Collatz Orbits](preprints/35-translations-frobenius-histories/paper.pdf) | Exact relative transcendence degree on escape and an eventual formula for finite degrees on periodic tails. [Sources and checks](preprints/35-translations-frobenius-histories/) |
+| 36 | [Leading Digits and the Support of Translated Collatz Histories](preprints/36-leading-digits-translated-histories/paper.pdf) | Coefficient growth at multiples of three, a finite leading-digit estimate and power savings for growing signed and unsigned digit budgets. [Sources and checks](preprints/36-leading-digits-translated-histories/) |
 
 ## Standalone monographs (Lean 4 verified)
 

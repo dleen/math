@@ -1,0 +1,995 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks,unicode]{hyperref}
+\emergencystretch=1.5em
+\hypersetup{pdftitle={Leading Digits and the Support of Translated Collatz Histories},pdfauthor={David Leen}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\wt}{wt}
+
+\title[Leading digits and translated Collatz histories]{Leading Digits and the Support of Translated Collatz Histories}
+\author{David Leen}
+\date{December 12, 2026}
+\subjclass[2020]{11B83, 11J71, 11K06, 11K38}
+\keywords{Collatz iteration, leading digits, signed binary weight, discrepancy, formal power series}
+
+\begin{document}
+\begin{abstract}
+At odd visit \(i\) of a positive Collatz orbit, let \(x_i\) be the state
+and \(t_i\) the shortcut time. Over characteristic two, translate each
+monomial of degree \(2^{t_i}x_i\) by a fixed nonzero center and remove
+its constant term. We count the supported degrees divisible by three
+up to \(X\). This count stabilizes on reaching \(1\), grows as a positive
+rational multiple of \(\log_2 X\) on any other cycle, and on escape
+has a lower bound of order
+\((\log X)^{1+a/(\tau+\xi)}(\log\log X)^{a/(2(\tau+\xi))}\)
+whenever \(\norm{q\log_2 3}\gg q^{-\tau}\). Here
+\(a=\log_2(3/2)\) and \(\xi\) is binary entropy at \(1/\log_2 3\).
+Along an unbounded sequence of cutoffs one can take \(\tau=1\)
+using only irrationality. The improvement over the bounded-variation
+rotation estimate comes from counting high-drift blocks by a recursive
+bound for the number of small states. The same argument gives extremal leading-pattern
+frequencies, weighted moments, and power-saving bounds for low ordinary
+and minimum signed binary weights.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Support and leading patterns}
+
+Use the shortcut map
+\[
+ T(x)=\begin{cases}x/2&x\text{ even},\\ (3x+1)/2&x\text{ odd}.\end{cases}
+\]
+For a seed \(n\ge1\) let \(x_i\) be its successive odd states and \(t_i\)
+their shortcut times, starting at \(i=0\). Write \(g_i=t_{i+1}-t_i\) and
+\(E_i=2^{t_i}x_i\). The branch equation gives
+\begin{equation}\label{eq:branch}
+ 2^{g_i}x_{i+1}=3x_i+1,\qquad E_{i+1}=3E_i+2^{t_i}.
+\end{equation}
+In particular \(g_i\ge1\) and \(E_{i+1}>3E_i\). Let \(k=\overline{\mathbb F}_2\).
+For \(b\in k\) define
+\[
+ H_b(z)=\sum_{i\ge0}\bigl((z+b)^{E_i}+b^{E_i}\bigr),\qquad
+ A_b(X)=\#\{m\in\mathbb Z:1\le m\le X,\ 3\mid m,\ [z^m]H_b\ne0\}.
+\]
+The constant is removed before summation. Frobenius makes the \(i\)-th
+summand divisible by \(z^{2^{t_i}}\), so each coefficient is a finite sum.
+The projection onto positive degrees divisible by three will be denoted
+by \(\Pi_3\). Write
+\[
+ \begin{gathered}
+ \lambda=\log_2 3,\qquad a=\lambda-1,\qquad
+ \xi=H(1/\lambda)=0.9499555\ldots,\\
+ \Phi_\sigma(X)=(\log_2 X)(\log_2 X\sqrt{\log_2\log_2 X})^{a/(\sigma+\xi)}.
+ \end{gathered}
+\]
+Here \(H\) is binary entropy, \(X>2\), and \(\log_2\) and \(\ln\) denote the binary and natural logarithms,
+respectively, and \(\norm{y}\) denotes distance to the nearest integer.
+
+\begin{theorem}[Support trichotomy]\label{thm:main}
+Fix \(n\ge1\) and \(b\ne0\).
+\begin{enumerate}
+\item If \(n\) reaches \(1\), then \(A_b(X)\) is eventually constant.
+\item If \(n\) enters a cycle disjoint from \(1\), then
+\[
+ A_b(X)=c_{n,b}\log_2 X+O_{n,b}(1),
+ \qquad c_{n,b}\in\mathbb Q_{>0}.
+\]
+The constant is given by the finite formula \eqref{eq:cycleconstant}.
+\item Suppose the orbit has no repeated odd state. If
+\begin{equation}\label{eq:diophantine}
+ \norm{q\lambda}\ge\kappa q^{-\tau}\qquad(q\ge1)
+\end{equation}
+for some \(\kappa>0\) and \(\tau\ge1\), then, for all sufficiently large \(X\),
+\[
+ A_b(X)\gg_{\kappa,\tau}\Phi_\tau(X).
+\]
+The constant is independent of \(n,b\) and the threshold may depend
+on \(n\). For every sufficiently large convergent denominator \(q\)
+of \(\lambda\), there is an integer \(N_q\asymp q^{1+\xi}/\sqrt{\log q}\)
+independent of the orbit such that at \(X=E_{N_q-1}\) one has
+\(A_b(X)\gg\Phi_1(X)\). This subsequence needs only irrationality.
+\end{enumerate}
+\end{theorem}
+
+Every repeated odd state leads to a cycle. When there is no repetition,
+every bounded set of odd states is eventually left, so \(x_i\to\infty\).
+Every even run is bounded below by the odd state that ends it. Thus the
+third case is exactly escape to infinity. The first two cases of the
+theorem require only the binary expansion and the branch equation.
+Section~\ref{sec:arithmetic} gives a published specialization
+\(\tau=4.116201\) for the asymptotic estimate and an explicit numerical
+input with \(\tau=10\).
+
+The two exponents of \(\log X\) are approximately \(1.115465\) for the
+published input and \(1.299988\) on the subsequence. In particular an
+upper bound \(O_n((\log X)^{1+a/(1+\xi)})\) at all large cutoffs would
+exclude escape, by the additional factor in \(\Phi_1\). No such upper
+bound is assumed or proved.
+
+The finite estimates below apply to any segment of \(N\) consecutive
+distinct odd states, with constants independent of its starting value.
+Under \eqref{eq:diophantine}, every pattern in the
+\(B=(\tau+1)^{-1}\log_2 N+O_{\kappa,\tau}(1)\) places following the leading
+one occurs \(\asymp N/2^B\) times for a suitable choice of the additive
+constant. Removing a small set of blocks gives power-saving upper bounds on the number of visits
+with ordinary binary weight below
+\(\bigl(1/(2(\tau+\xi))-\epsilon\bigr)\log_2 N\), or with minimum signed
+binary weight below
+\(\bigl(1/(3(\tau+\xi))-\epsilon\bigr)\log_2 N\).
+At slightly shorter lengths the occupancy estimate gives asymptotic
+frequencies and a limiting constant in the exponential moment of the
+number of ones. The moment at parameter two counts a subset of the
+coefficients in Theorem~\ref{thm:main}.
+
+Lagarias and Soundararajan studied finite leading-digit discrepancy
+for the shortcut map for most seeds in a large interval
+\cite[Theorem~2.1]{lagariassound}. The odd clock in \eqref{eq:branch}
+makes the main logarithmic increment the same at every visit, and
+distinctness gives a uniform bound for the total error in a single
+segment. We use the resulting discrepancy at a scale that allows
+the number of prescribed digits to grow. The companion paper studies
+algebraic separation properties of translated histories \cite{translations}.
+
+\section{Isolating coefficients}\label{sec:isolation}
+
+A submask of a nonnegative integer \(x\) is an integer whose set bits
+occur among those of \(x\). Write \(\ord_2(m)\) for the exponent of two
+in a positive integer \(m\).
+
+\begin{lemma}[Local coefficient]\label{lem:isolation}
+If \(s\) is odd and \(x_i/3<s\le x_i\), then \([z^{2^{t_i}s}]H_b\)
+is \(b^{2^{t_i}(x_i-s)}\) when \(s\) is a submask of \(x_i\), and zero
+otherwise. For \(b\ne0\) and \(3\mid s\), the submask condition is
+therefore equivalent to \(2^{t_i}s\in\supp(\Pi_3 H_b)\).
+\end{lemma}
+
+\begin{proof}
+In characteristic two, \((z+b)^{E_i}\) is the product of
+\(z^{2^{t_i+j}}+b^{2^{t_i+j}}\) over the positions \(j\) of the ones in
+\(x_i\). The binary representation gives the stated coefficient from that
+summand. All earlier summands have degree less than \(E_i/3\), by
+\eqref{eq:branch}. All later summands have exponents divisible by
+\(2^{t_i+1}\), whereas \(2^{t_i}s\) has valuation \(t_i\).
+\end{proof}
+
+The same proof gives an exact count in the part of the band
+\((E_i/2,E_i]\) of valuation \(t_i\). For \(x_i>1\), write
+\(x_i=2^j+1+\sum_{d\in J}2^d\) with \(J\subseteq\{1,\dots,j-1\}\).
+A submask in this band must contain \(2^j\), because the sum of all
+smaller bits of \(x_i\) is \(x_i-2^j<x_i/2\). The valuation requires
+the units bit. Every choice of the other bits in \(J\) then stays in
+the band. For \(b\ne0\) the number of supported exponents with these
+restrictions is
+\begin{equation}\label{eq:filter}
+ \frac{2^{|J|}}{3}+
+ \frac{2}{3}\operatorname{Re}\left(
+ \omega^{\,2^j+1}\prod_{d\in J}(1+\omega^{2^d})\right),
+ \qquad \omega=\exp(2\pi i/3).
+\end{equation}
+Indeed the indicator of a multiple of three is the average of the
+three characters modulo three. Each nontrivial factor
+\(1+\omega^{2^d}\) has modulus one. In particular the count differs from
+\(2^{|J|}/3\) by at most \(2/3\). The same formula applies if only a
+specified subset of \(J\) is allowed.
+
+\begin{lemma}[A witness at a gap of one]\label{lem:witness}
+If \(g_i=1\), one of \(x_i,x_{i+1}\) has an odd submask divisible
+by three and greater than half that state.
+\end{lemma}
+
+\begin{proof}
+Put \(x=x_{i+1}=(3x_i+1)/2\) and \(j=\floor{\log_2 x}\).
+We have \(x\equiv2\pmod3\), hence \(x\ge5\). If \(j\) is odd,
+take \(2^j+1\). If \(j\) is even, keep the same two bits.
+Adding one more bit in an even position, or two more bits in odd
+positions, gives zero modulo three because \(2\equiv-1\pmod3\).
+When neither choice exists, there is at most one further bit, and
+it is in an odd position. The residue \(x\equiv2\pmod3\) rules out
+that bit, so \(x=2^j+1\). Then
+\[
+ x_i=\frac{2^{j+1}+1}{3},\qquad 2^{j-1}\le x_i<2^j.
+\]
+The top position \(j-1\) is odd and \(2^{j-1}+1\) is the required
+submask of \(x_i\). In all cases the chosen top bit alone exceeds
+half the state.
+\end{proof}
+
+If the orbit avoids \(1\), there are infinitely many gaps of one:
+otherwise every sufficiently late odd step has \(g_i\ge2\) and
+\(x_{i+1}\le(3x_i+1)/4<x_i\). Each odd visit can serve as a witness
+for at most two gaps, and witnesses at distinct visits have distinct
+valuations. Lemmas~\ref{lem:isolation} and \ref{lem:witness} thus give
+infinite support whenever the orbit avoids \(1\). On reaching \(1\)
+each subsequent translated summand is the monomial \(z^{2^{t_i}}\),
+which contributes nothing to the projection.
+
+For example, the seed \(7\) begins \(7\to11\to17\) on the odd clock.
+At \(11\) the clock is \(t_1=1\) and the submask \(9=8+1\) contributes
+the coefficient \(b^4\) at \(z^{18}\). The same visit supplies the
+witness for both gaps of one. The orbit subsequently reaches \(1\),
+so this witness belongs to the finite support in the first case of
+Theorem~\ref{thm:main}.
+
+\section{The coefficient of logarithmic growth}\label{sec:cycles}
+
+Suppose the odd orbit repeats from index \(s\) with least odd period \(R\)
+and shortcut period \(h=t_{s+R}-t_s\). The \(R\) summands on that lap,
+after projection, form a polynomial \(F_b\), and
+\begin{equation}\label{eq:periodic}
+ \Pi_3 H_b=P_b+\sum_{m\ge0}F_b^{\,2^{mh}},
+\end{equation}
+where \(P_b\) is the projected transient polynomial. The equality follows
+from the clock increment \(h\), Frobenius, and the fact that multiplying
+positive degrees by a power of two preserves divisibility by three.
+
+Let \(U\) be the finite set of odd parts of the degrees in \(F_b\);
+for \(u\in U\), \(0\le r<h\), define
+\[
+ L_{u,r}=\sum_{j\ge0}\sigma^{-j}
+       \bigl([z^{u2^{r+jh}}]F_b\bigr),\qquad
+ \sigma(c)=c^{2^h}\quad(c\in k).
+\]
+The sums are finite and \(\sigma\) is an automorphism of \(k\). At
+degree \(u2^{r+\ell h}\) the coefficient of \eqref{eq:periodic},
+for all sufficiently large \(\ell\), is \(\sigma^\ell(L_{u,r})\).
+Indeed the contribution with \(j\le\ell\) from \(F_b\) is raised to
+\(2^{(\ell-j)h}\), and eventually all eligible \(j\) are included and
+the transient coefficient vanishes. Degrees with odd part outside \(U\)
+occur only in the transient. Thus
+\begin{equation}\label{eq:cycleconstant}
+ c_{n,b}=\frac{1}{h}\#\{(u,r):u\in U,\ 0\le r<h,\ L_{u,r}\ne0\}.
+\end{equation}
+Each pair counted here contributes \((\log_2 X)/h+O_{n,b}(1)\)
+degrees up to \(X\). The infinite support established in
+Section~\ref{sec:isolation} makes \eqref{eq:cycleconstant} positive on
+a cycle disjoint from \(1\). This proves the first two parts of
+Theorem~\ref{thm:main}.
+
+\begin{proposition}[Dependence on the translation center]\label{prop:centers}
+For a fixed nonunit cycle, the coefficient \(c_{n,b}\) attains a common
+maximum at all but finitely many centers \(b\in k\). The maximum is
+the number of pairs \((u,r)\) admitting a projected submask in one lap,
+divided by \(h\). Here the submask has degree \(u2^{r+jh}\) for some
+\(j\ge0\).
+\end{proposition}
+
+\begin{proof}
+In the definition of \(F_b\), use an indeterminate \(Y\) in place of
+\(b\). The resulting polynomial \(F_Y\) has coefficients in
+\(\mathbb F_2[Y]\). Take as candidate pairs all odd parts and clock
+residues occurring among projected submask degrees of the lap, and
+let \(M\) bound the indices \(j\) of every such degree. For a candidate
+pair the polynomial
+\[
+ P_{u,r}(Y)=\sum_{j=0}^M
+       \left([z^{u2^{r+jh}}]F_Y\right)^{2^{(M-j)h}}
+\]
+satisfies \(P_{u,r}(b)=\sigma^M(L_{u,r})\), extending the definition
+of \(L_{u,r}\) by zero for absent degrees. Each submask contribution
+in \(P_{u,r}\) gives a monomial of degree
+\(2^{(M-j)h}E_i-u2^{r+Mh}\), where \(i\) indexes a visit in the lap.
+The numbers \(2^{(M-j)h}E_i\) are distinct for distinct pairs \((i,j)\).
+Their odd parts are \(x_i\), which are distinct in a least lap,
+and for fixed \(i\) the powers of two are distinct. Consequently
+each candidate produces a nonzero polynomial. Equation
+\eqref{eq:cycleconstant} takes its maximum away from the union of
+their finite root sets, and at a root at least one pair drops out.
+\end{proof}
+
+\subsection{A relation between the growth constant and the field degree}
+There is also a lower bound that uses only the surviving residue classes.
+For this comparison let \(\mathcal M\) be the field over \(k(z)\)
+generated by binary series with only finitely many terms at multiples
+of three and, for each \(d\), only finitely many exponents not divisible
+by \(2^d\). Put \(d_b=\log_2[\mathcal M(H_b):\mathcal M]\).
+For each odd \(u\) let \(r_u\) count the residues \(r\) with
+\(L_{u,r}\ne0\), and put \(U^+=\{u:r_u>0\}\).
+
+\begin{proposition}\label{prop:trade}
+On a nonunit cycle, for every \(b\ne0\),
+\[
+       d_b r_u\ge h\quad(u\in U^+),\qquad
+       d_b c_{n,b}\ge |U^+|.
+\]
+In particular a ray surviving in just one residue class forces the full
+single-center degree \(2^h\).
+\end{proposition}
+\begin{proof}
+By the exact relative degree formula of \cite[Section~5]{translations},
+\(d_b\) is the binary rank on \(\mathbb F_{2^h}\) of the vector of
+odd Artin--Schreier coefficients of \(\alpha F_b\), restricted to odd
+multiples of three. The \(u\)-coordinate is
+\[
+             \alpha\longmapsto
+           \sum_{r=0}^{h-1} L_{u,r}^{2^{-r}}\alpha^{2^{-r}} .
+\]
+Indeed the terms from \(r+jh\) reduce by inverse Frobenius, and
+\(\alpha^{2^h}=\alpha\). Choose a finite field containing the coefficients
+and \(\mathbb F_{2^h}\), and extend binary scalars to \(k\).
+Input and output split into coordinates given by the embeddings
+\(x\mapsto x^{2^t}\). For the displayed map each row has \(r_u\)
+nonzero entries in columns \(t-r\bmod h\). As \(t\) varies their
+supports cover all \(h\) columns. A row basis must cover all those
+columns as well, so its cardinality is at least \(h/r_u\).
+The full vector map has at least this rank and at most \(h\).
+Sum over the occupied rays and use \eqref{eq:cycleconstant}.
+\end{proof}
+
+\section{Distinct visits and finite rotation estimates}\label{sec:rotation}
+
+\subsection{A bound for the total perturbation}
+
+For a segment of \(N\) consecutive distinct odd states, put
+\begin{equation}\label{eq:drift}
+ \theta_i=\{\log_2 x_i\},\qquad
+ \theta_{i+1}=\theta_i+\lambda+\delta_i\pmod1,\qquad
+ \delta_i=\log_2\!\left(1+\frac1{3x_i}\right).
+\end{equation}
+In statements about a segment the indices run from \(0\) to \(N-1\)
+after relabeling. Denote binary entropy by
+\(H(t)=-t\log_2 t-(1-t)\log_2(1-t)\) with \(H(0)=H(1)=0\).
+Set
+\[
+ \beta=\max\left\{H(3/5),\,\tfrac35\log_2 3,\,\log_2(3/2)\right\}<1,
+ \qquad
+ V_*=\frac{5+6/(2^{1-\beta}-1)}{3\ln2}.
+\]
+
+\begin{lemma}[Uniform count of small states]\label{lem:drift}
+For every such segment and integer \(l\ge1\),
+\[
+ \#\{i:x_i\le2^l\}\le l+3\cdot 2^{\beta l},
+ \qquad \sum_{i=0}^{N-2}\delta_i\le V_*.
+\]
+\end{lemma}
+
+\begin{proof}
+The shortcut states between the first and last odd visits are distinct.
+A repetition would give identical future iterates up to and including
+the first odd state at or after the later copy, and would therefore
+give two equal odd states in the segment.
+
+Consider all shortcut states at most \(2^l\) in the segment. Set aside
+the last \(l\) shortcut starts so that the \(l\)-step endpoint of
+every other start is still in the segment. If two starts \(x,y\)
+have the same length-\(l\) parity word with \(u\) ones, subtraction of
+the \(l\) affine branch steps gives
+\(2^l(T^l(x)-T^l(y))=3^u(x-y)\). Thus such starts in \([1,2^l]\)
+must coincide. The number of words with more than \(3l/5\) ones is
+at most \(2^{lH(3/5)}\). For example, weighting each one by \(3/2\)
+bounds this count by \((1+3/2)^l(3/2)^{-3l/5}\).
+
+For every other start the \(l\)-step endpoint is at most
+\(3^{3l/5}+(3/2)^l\). The multiplicative part of the affine
+branch law contributes \(3^u x/2^l\le3^{3l/5}\), and the offsets
+are at most \(\tfrac12\sum_{j=0}^{l-1}(3/2)^j<(3/2)^l\).
+The endpoints are distinct, so there are at most that many starts
+of this kind. Adding the three contributions proves the count for all
+shortcut states, hence also for the odd states. In dyadic shells,
+\[
+ \sum_{i=0}^{N-1}\frac1{x_i}
+ \le 1+\sum_{l\ge1}2^{1-l}\bigl(l+3\cdot2^{\beta l}\bigr)
+ =5+\frac6{2^{1-\beta}-1}.
+\]
+Apply \(\ln(1+y)\le y\) in \eqref{eq:drift}.
+\end{proof}
+
+In particular, on an escape, \(\sum_{i\ge0}\delta_i\le V_*\).
+The same bound holds on any finite initial segment of distinct odd
+states. From \eqref{eq:branch} one obtains in this range
+\begin{equation}\label{eq:clock}
+ \log_2 E_i=\log_2 E_0+i\lambda+\sum_{j=0}^{i-1}\delta_j.
+\end{equation}
+
+\subsection{An interval estimate with a variation budget}
+
+For points \(\theta_0,\dots,\theta_{N-1}\) of \(\mathbb R/\mathbb Z\),
+let
+\[
+ \mathcal{D}_N=\sup_I
+ \left|\frac1N\#\{i:\theta_i\in I\}-|I|\right|
+\]
+where \(I\) runs over half-open circle arcs and \(|I|\) is normalized
+length. The following statement permits signed perturbations.
+
+\begin{theorem}[Finite rotation bound]\label{thm:rotation}
+Suppose \(\theta_{i+1}=\theta_i+\alpha+\varepsilon_i\pmod1\),
+with real \(\varepsilon_i\) and \(\sum_{i=0}^{N-2}|\varepsilon_i|\le V\).
+For every reduced \(p/q\) with \(1\le q\le N\),
+\begin{equation}\label{eq:finite-discrep}
+ \mathcal{D}_N\le \frac{2}{q}+2q|\alpha-p/q|+\frac{2qV+(N\bmod q)}{N}.
+\end{equation}
+If \(\norm{q\alpha}\ge\kappa q^{-\tau}\) for every \(q\ge1\), with
+\(\tau\ge1\), then
+\begin{equation}\label{eq:discrep-type}
+ \mathcal{D}_N\le
+ \bigl(5+2V+2(2/\kappa)^{1/\tau}\bigr)N^{-1/(\tau+1)}.
+\end{equation}
+For \(N=q^2\) and a reduced approximant satisfying
+\(|\alpha-p/q|\le q^{-2}\), one has
+\(\mathcal{D}_N\le(2V+4)/q\).
+\end{theorem}
+
+\begin{proof}
+Partition the indices into full blocks of length \(q\) and a remainder.
+Let \(v\) be the sum of \(|\varepsilon_i|\) over steps internal to
+one full block. Relative to its first point, the \(j\)-th point is
+within circle distance \(R_q=q|\alpha-p/q|+v\) of the rotation by
+\(jp/q\). These comparison points form one rotated grid of spacing
+\(1/q\). For an arc \(I\) bracket its count by the grid counts after
+enlarging and contracting at both ends by \(R_q\), taking the whole
+circle or the empty set as necessary. The endpoints may be included
+for the upper bound and excluded for the lower bound. A grid count in
+an arc of length \(L\), with either endpoint convention, differs from
+\(qL\) by at most two. The absolute error for the block is at most
+\(2q R_q+2\). The internal variations across the blocks sum to at most
+\(V\), and the remainder has absolute error at most \(N\bmod q\). Division
+by \(N\) proves \eqref{eq:finite-discrep}.
+
+Let \(M=\floor{N^{\tau/(\tau+1)}}\). Pigeonholing the first \(M+1\)
+multiples of \(\alpha\) into \(M\) intervals gives a reduced \(p/q\)
+with \(1\le q\le M\) and \(|q\alpha-p|\le 1/M\), since reducing
+decreases the error \(|q\alpha-p|\). The type bound gives
+\(q\ge(\kappa M)^{1/\tau}\). Using \(M\ge N^{\tau/(\tau+1)}/2\)
+in \eqref{eq:finite-discrep} proves \eqref{eq:discrep-type}.
+The last claim follows by substitution in \eqref{eq:finite-discrep}.
+\end{proof}
+
+For irrational \(\alpha\), the last conclusion applies along an unbounded
+sequence using the standard convergent inequality
+\(|\alpha-p/q|<q^{-2}\) \cite[Chapter~I]{khinchin}. The bound also
+shows \(\mathcal{D}_N\to0\) along all \(N\) for any family of segments with
+bounded \(V\). Indeed a fixed convergent gives limsup at most \(4/q\),
+and then \(q\) can tend to infinity.
+
+For irrational \(\alpha\), the power in \eqref{eq:discrep-type} is
+sharp under the variation hypothesis when \(\alpha\) has approximants
+at the matching scale. Suppose \(|q\alpha-p|\le C q^{-\tau}\) for
+infinitely many reduced \(p/q\).
+Take \(N=\floor{|\alpha-p/q|^{-1}}\) and constant increments of error
+\(\varepsilon_i=p/q-\alpha\). Their total variation is at most one,
+and the points lie on a grid of denominator \(q\). An arc between
+adjacent grid points gives \(\mathcal{D}_N\ge1/q\). Since
+\(N\gg_C q^{\tau+1}\), this precludes a uniform discrepancy bound
+of order \(o(N^{-1/(\tau+1)})\) for that rotation in this class of
+perturbations. If the approximants are above \(\alpha\), the same
+example has nonnegative errors.
+
+\section{Leading patterns and protected degrees}\label{sec:patterns}
+
+\subsection{Occupancy and exponential moments}
+
+For a positive integer \(x\) its binary mantissa is
+\(u(x)=x/2^{\floor{\log_2 x}}\in[1,2)\). Fix \(B\ge1\), put \(D=2^B\),
+and let \(m_B(x)=\floor{D(u(x)-1)}\). Written with \(B\) bits, this
+integer gives the \(B\) places just after the leading one, padding
+on the right by zeros when needed. Write \(w(m)\) for the number of
+ones in \(m\) and \(w_B(x)=w(m_B(x))\). For a segment let
+\(C_m=\#\{i:m_B(x_i)=m\}\), where \(0\le m<D\).
+
+\begin{theorem}[Pattern occupancy]\label{thm:patterns}
+The individual counts satisfy
+\begin{equation}\label{eq:occupancy}
+ |C_m-N\mu_m|\le N\mathcal{D}_N,\qquad
+ \mu_m=\log_2\!\left(\frac{D+m+1}{D+m}\right).
+\end{equation}
+In particular, if \(D\mathcal{D}_N\le 1/(4\ln2)\), then
+\begin{equation}\label{eq:uniform-counts}
+ \frac{N}{4D\ln2}\le C_m\le\frac{5N}{4D\ln2}
+ \qquad(0\le m<D).
+\end{equation}
+When \(D\to\infty\) and \(D\mathcal{D}_N\to0\), the minimum and maximum
+counts are asymptotic to \(N/(2D\ln2)\) and \(N/(D\ln2)\), respectively.
+
+For \(\rho>0\), let \(Y_\rho=\sum_{j\ge1}\xi_j2^{-j}\), where the
+\(\xi_j\) are independent Bernoulli variables with
+\(\mathbb P(\xi_j=1)=\rho/(1+\rho)\), and put
+\[
+ c_\rho=\frac1{\ln2}\,\mathbb E\frac1{1+Y_\rho}.
+\]
+Then the exponential moment satisfies
+\begin{equation}\label{eq:moment}
+ \sum_{i=0}^{N-1}\rho^{w_B(x_i)}
+ =
+ N\left(\frac{1+\rho}{2}\right)^B
+ \left(c_\rho+O(D\mathcal{D}_N+D^{-1})\right)
+\end{equation}
+with an absolute error constant.
+\end{theorem}
+
+\begin{proof}
+Pattern \(m\) corresponds to the mantissa interval
+\([1+m/D,1+(m+1)/D)\). Its image under \(\log_2\) has length
+\(\mu_m\), giving \eqref{eq:occupancy}. The density in mantissa
+coordinates is \(f(u)=1/(u\ln2)\), so
+\[
+ \frac{1}{2D\ln2}\le\mu_m\le \frac1{D\ln2}.
+\]
+This proves \eqref{eq:uniform-counts}. The lengths are decreasing in
+\(m\), and \(D\mu_0\to f(1)\), \(D\mu_{D-1}\to f(2)\). The occupancy
+errors are uniform, giving both extremal asymptotics.
+
+For the moment, multiply \eqref{eq:occupancy} by \(\rho^{w(m)}\)
+and sum. The total weight is \((1+\rho)^B\). Moreover,
+\(\mu_m=D^{-1}f(1+m/D)+O(D^{-2})\) uniformly in \(m\).
+The probability of the first \(B\) Bernoulli digits specifying \(m/D\)
+is exactly \(\rho^{w(m)}/(1+\rho)^B\). Thus
+\[
+ \frac{D}{(1+\rho)^B}\sum_{m=0}^{D-1}\rho^{w(m)}\mu_m
+ =\mathbb E f\!\left(1+\sum_{j=1}^B\xi_j2^{-j}\right)+O(D^{-1}).
+\]
+The omitted binary tail is at most \(D^{-1}\), and \(f\) is
+Lipschitz on \([1,2]\). The expectation is \(c_\rho+O(D^{-1})\).
+Together with the occupancy error this proves \eqref{eq:moment}.
+\end{proof}
+
+The critical pattern length for our bounds can be specified directly.
+Under \eqref{eq:diophantine}, put
+\begin{equation}\label{eq:resolution}
+ \gamma=\frac1{\tau+1},\qquad
+ K=5+2V_*+2(2/\kappa)^{1/\tau},\qquad
+ B=\floor{\log_2\!\left(\frac{N^\gamma}{4K\ln2}\right)} .
+\end{equation}
+When \(B\ge1\), Theorem~\ref{thm:rotation} gives the hypothesis of
+\eqref{eq:uniform-counts}. Along \(N=q^2\) at convergent denominators
+the same holds with \(\gamma=1/2,\ K=2V_*+4\).
+Whenever \(D\to\infty\) and \(D/N^\gamma\to0\), the
+extremal and moment asymptotics hold uniformly over the segments.
+The count \eqref{eq:occupancy} also applies with \eqref{eq:finite-discrep}
+at any specified rational approximant.
+
+\subsection{An asymptotic for a subset of the support}
+
+For each visit with \(x_i\ge2D\), keep the leading one and the units
+bit in \(x_i\). From the \(B\) positions immediately below the leading
+one, keep any subset of the available ones, clearing all other
+positions. These \(B\) positions are above the units bit. Let \(G_B\)
+count the degrees \(2^{t_i}s\) so produced with \(3\mid s\), over
+all visits in the segment. Each such degree is in \((E_i/2,E_i]\)
+and survives in \(\Pi_3 H_b\) for every \(b\ne0\).
+The degrees are distinct, since different visits have different
+two-adic valuations and the choices within a visit have different
+binary expansions.
+
+\begin{proposition}[Counts in the upper bands]\label{prop:band}
+For every segment of \(N\) consecutive distinct odd states,
+\begin{equation}\label{eq:band-asymptotic}
+ G_B=\frac{c_2}{3}\,ND^a+
+ O\!\left(ND^a(D\mathcal{D}_N+D^{-1})+N+D^{1+\beta}\right)
+\end{equation}
+with an absolute error constant. If \(D\mathcal{D}_N\le 1/(4\ln2)\),
+an explicit lower bound is
+\begin{equation}\label{eq:band-effective}
+ 3G_B\ge \frac{ND^a}{4\ln2}-2N-D\bigl(B+1+3(2D)^\beta\bigr).
+\end{equation}
+If \(D\to\infty\), \(D\mathcal{D}_N\to0\), and \(D\le\sqrt N\),
+then \(G_B\sim(c_2/3)ND^a\). At the lengths \eqref{eq:resolution}
+and the corresponding convergent lengths, \(G_B\gg ND^a\) for
+sufficiently large \(N\), with an absolute implied constant.
+\end{proposition}
+
+\begin{proof}
+The submask count \eqref{eq:filter} gives \(2^{w_B(x_i)}/3+O(1)\)
+at every eligible visit. Omitting \(x_i<2D\) loses at most
+\(O(D^{1+\beta})\) in the sum of \(2^{w_B(x_i)}\), because there
+are \(O(D^\beta)\) such visits by Lemma~\ref{lem:drift} and each
+weight is at most \(D\). Now \((3/2)^B=D^a\), so
+\eqref{eq:moment} gives \eqref{eq:band-asymptotic}. The relative
+errors from \(N+D^{1+\beta}\) tend to zero under the stated
+conditions, because \(a>0\), \(\beta<1\), and \(N\ge D^2\).
+
+For \eqref{eq:band-effective}, the lower bound in
+\eqref{eq:uniform-counts} gives
+\[
+ \sum_{i=0}^{N-1}2^{w_B(x_i)}
+ \ge \frac{N}{4D\ln2}\sum_{m=0}^{D-1}2^{w(m)}
+ =\frac{ND^a}{4\ln2}.
+\]
+Lemma~\ref{lem:drift} with \(l=B+1\) bounds the number of omitted
+states by \(B+1+3(2D)^\beta\), and \eqref{eq:filter} costs at most
+two per eligible visit in \(3G_B\). At both the scales
+\eqref{eq:resolution} and the convergent scales, \(D\le\sqrt N\)
+and \(D\to\infty\), so these losses are \(o(ND^a)\).
+\end{proof}
+
+At every \(D\) the count \(G_B\) is a lower bound for the number of
+supported degrees in the single interval \((E_{\rm first}/2,E_{\rm last}]\),
+where these subscripts refer to the segment. In particular the
+estimate is local in the odd clock and is simultaneous in all
+nonzero centers.
+
+\section{Counting the blocks with excessive drift}\label{sec:sharp}
+
+The denominator \(\tau+1\) in \eqref{eq:resolution} accounts for
+arbitrary perturbations of bounded total variation. The branch law
+makes it possible to replace the one by \(\xi<1\) for lower bounds.
+Only a small number of blocks can contain a large perturbation. We
+first count the small states responsible for them.
+
+\begin{lemma}[Recursive small-state estimate]\label{lem:recursive}
+In the entire shortcut segment between the first and last of any \(N\)
+distinct consecutive odd visits, let \(P(l)\) count states at most
+\(2^l\), including even states. Uniformly in the segment, for \(l\ge1\),
+\[
+              P(l)\ll 2^{\xi l}/\sqrt l .
+\]
+For \(D=2^B\), \(B\ge1\), the odd states in the segment satisfy
+\begin{equation}\label{eq:trimmed}
+ \#\{i:x_i<2D\}\ll D^\xi/\sqrt B,\qquad
+ \sum_{i:x_i\ge 2D}\delta_i\ll D^{\xi-1}/\sqrt B .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the distinctness and parity-word injection of Lemma~\ref{lem:drift}.
+Again set aside the last \(l\) shortcut positions. Among the remaining
+starts up to \(2^l\), count separately those with
+\(u>(l-2)/\lambda\) ones in the following \(l\) departures.
+The first included index is \(l/\lambda+O(1)\), bounded away from
+\(l/2\) by a positive multiple of \(l\) for large \(l\).
+The binomial coefficients thereafter decrease with successive ratios
+bounded away from one. Stirling's formula for the first term bounds the
+whole count by \(O(2^{\xi l}/\sqrt l)\). The \(O(1)\) shift of its index
+changes this estimate by a bounded factor.
+
+For the other words the endpoint is at most
+\(2^{l-2}+(3/2)^l\le2^{l-1}\) for \(l\ge5\).
+Those endpoints are distinct states \emph{in the original segment}.
+There are at most \(P(l-1)\) of them, even if an endpoint is even.
+Thus
+\[
+      P(l)\le P(l-1)+l+O(2^{\xi l}/\sqrt l).
+\]
+Summation proves the first assertion, since the exponential sum is
+bounded by a constant times its last term. Apply it at \(B+1\)
+and sum the reciprocal bound in successive shells above \(2D\)
+to get \eqref{eq:trimmed}.
+\end{proof}
+
+\begin{proposition}[Retained blocks]\label{prop:retained}
+Suppose \(D=2^B\), \(100D\le q\le N\), and \(p/q\) is reduced with
+\(|\lambda-p/q|\le q^{-2}\). In any segment of \(N\) distinct consecutive
+odd visits, discard at most
+\[
+                    O(qD^\xi/\sqrt B)
+\]
+visits. The remainder is a union of full \(q\)-blocks with
+\(x_i\ge2D\). In each retained block every leading pattern of length
+\(B\) occurs between \(q/(4D\ln2)\) and \(5q/(4D\ln2)\) times.
+For an absolute constant \(C_0\), if
+\begin{equation}\label{eq:budget}
+                       N\ge C_0 qD^\xi/\sqrt B,
+\end{equation}
+then \(G_B\gg ND^a\) for large \(D\).
+\end{proposition}
+
+\begin{proof}
+Partition as in Theorem~\ref{thm:rotation}. Discard the incomplete
+block and any block meeting \(x_i<2D\). Among the remaining blocks
+discard those with internal variation greater than \(1/(100D)\).
+By \eqref{eq:trimmed} each of the latter two tests discards at most
+\(O(D^\xi/\sqrt B)\) blocks. On a retained block the discrepancy in
+\eqref{eq:finite-discrep} is at most
+\[
+                4/q+2/(100D)\le 3/(50D)<1/(4D\ln2).
+\]
+Apply \eqref{eq:uniform-counts}. Under \eqref{eq:budget}, taking
+\(C_0\) sufficiently large leaves at least half the visits. Each block
+contributes at least \((qD^a/(4\ln2)-2q)/3\) degrees by
+\eqref{eq:filter} and the pattern sum \(\sum_m2^{w(m)}=3^B\).
+Different visits have different bottom bits. This proves the bound.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:main}]
+For the first \(N\) distinct visits choose \(D\) by rounding down
+a sufficiently small fixed multiple of
+\((N\sqrt{\log_2 N})^{1/(\tau+\xi)}\) to a power of two.
+With \(M=\lceil\kappa^{-1}(100D)^\tau\rceil\), the same pigeonhole
+argument as before gives \(100D\le q\le M\) and
+\(|\lambda-p/q|\le1/(qM)\). Since \(B\asymp_{\tau}\log N\), the
+multiplier in the choice of \(D\) can be fixed in terms of \(\kappa,\tau\)
+so that \eqref{eq:budget} holds. Hence
+\[
+       A_b(E_{N-1})\gg_{\kappa,\tau}
+                  N(N\sqrt{\log_2 N})^{a/(\tau+\xi)} .
+\]
+On escape the number of indices with \(E_i\le X\) is
+\(\lambda^{-1}\log_2 X+O_n(1)\) by \eqref{eq:clock}. This gives the
+all-cutoff assertion.
+
+Along a convergent take the largest power of two \(D\le q/100\)
+and \(N_q=\lceil C_0 qD^\xi/\sqrt B\rceil\). Then
+\(q\asymp(N_q\sqrt{\log N_q})^{1/(1+\xi)}\).
+Use Proposition~\ref{prop:retained} and \eqref{eq:clock} once more.
+The choice of \(q,D,N_q\) uses no information about the orbit.
+\end{proof}
+
+\begin{remark}
+The original whole-segment estimate remains useful for computation.
+It gives \eqref{eq:band-effective} directly from a rational approximant
+and a variation bound. The sharper result uses uniform estimates with
+unspecified constants in the block count. The admissible subsequence
+has a power improvement over the whole-segment exponent \(1+a/2\).
+\end{remark}
+
+\section{Ordinary and signed binary weight}\label{sec:weights}
+
+Write \(\wt_2(x)\) for the ordinary binary weight of \(x\), and
+\(\wt_\pm(x)\) for the minimum number of nonzero digits in a finite
+representation \(x=\sum_{j\ge0}d_j2^j\) with \(d_j\in\{-1,0,1\}\).
+Both estimates below count full states by restricting their leading
+patterns. Define
+\[
+ F(t)=t+(1-t)H\!\left(\frac{t}{1-t}\right)\qquad(0\le t\le 1/3).
+\]
+
+\begin{theorem}[Finite weight bounds]\label{thm:finite-weight}
+Suppose a segment of \(N\) consecutive distinct odd states has
+\(D\mathcal{D}_N\le1/(4\ln2)\) for \(D=2^B\). For
+\(0\le r<1/2\) and \(0\le s<1/3\),
+\begin{align}
+ \#\{i:\wt_2(x_i)\le rB\}
+ &\ll ND^{H(r)-1},\label{eq:ordinary-count}\\
+ \#\{i:\wt_\pm(x_i)\le sB\}
+ &\ll N(B+1)D^{F(s)-1}+D^\beta.\label{eq:signed-count}
+\end{align}
+The implied constants are absolute.
+\end{theorem}
+
+\begin{proof}
+If \(\wt_2(x_i)\le rB\), the pattern has at most \(rB\) ones.
+There are at most \(2^{BH(r)}\) such patterns, by the
+binomial bound \(\sum_{j\le rB}\binom Bj\le2^{BH(r)}\)
+for \(r\le1/2\). For \(0<r<1/2\) this follows by weighting
+a word of weight \(j\) by \((r/(1-r))^j\) in the binomial
+expansion, and the endpoints follow directly.
+Now use the upper count in \eqref{eq:uniform-counts}.
+
+For signed digits, a minimal representation can be taken with no
+adjacent nonzero digits \cite{reitwiesner}. We give the argument to
+control the range of positions used. Among minimal representations
+of weight \(w\), choose one maximizing the sum of the occupied
+positions. Such a maximum exists because a representation with top
+position \(j\) has absolute value at least \(2^{j-w+1}\), by subtracting
+the \(w-1\) largest lower powers from \(2^j\). Opposite signs at
+adjacent positions \(l,l+1\) can be replaced by one digit at \(l\)
+with the sign of the upper digit. Equal signs \(e\in\{-1,1\}\)
+at \(l,l+1\) can be replaced by \(-e\) at \(l\) and \(e\) at
+\(l+2\). If \(l+2\) is occupied, adding the two digits cancels
+them or combines them as one digit at \(l+3\). Any subsequent
+collision is resolved in the same way, and each collision reduces
+the number of terms. This would contradict minimality. If \(l+2\)
+is empty, the replacement increases the sum of positions with the
+same weight. These two arguments exclude all adjacent nonzero digits.
+
+If the top position of this representation is \(j\), the lower
+terms have total absolute value at most
+\(2^{j-2}+2^{j-4}+\cdots\le2^j/3\). Thus \(x_i\ge(2/3)2^j\),
+so \(j\le k+1\) where \(k=\floor{\log_2 x_i}\).
+Omit the visits with \(x_i<D\), at most \(O(D^\beta)\) by
+Lemma~\ref{lem:drift}. For each remaining visit, divide its signed
+expansion by \(2^{k-B}\) and retain the nonfractional powers.
+Their sum is an integer \(v\) in a signed representation using at
+most \(B+2\) positions, numbered \(0,\dots,B+1\). The discarded
+fractional terms have absolute sum less than one. Hence
+\(\floor{x_i/2^{k-B}}\) equals \(v\) or \(v-1\). This floor is
+exactly \(D+m_B(x_i)\).
+
+The number of ways to place \(j\) occupied nonadjacent positions in
+\(B+2\) slots is \(\binom{B+3-j}{j}\), obtained by subtracting
+\(0,1,\dots,j-1\) from the successive occupied positions. Accounting
+for signs and the two possible floors yields at most
+\[
+ 2\sum_{j\le sB}2^j\binom{B+3-j}{j}
+\]
+leading patterns of signed weight at most \(sB\).
+For \(t=j/(B+3)\) each summand \(2^j\binom{B+3-j}{j}\)
+is at most \(2^{(B+3)F(t)}\), by
+\(\binom{m}{j}\le2^{mH(j/m)}\). On \(0<t<1/3\),
+\[
+ F'(t)=\log_2\!\left(\frac{2(1-2t)^2}{t(1-t)}\right)>0,
+ \qquad F(1/3)=1.
+\]
+Indeed the difference \(2(1-2t)^2-t(1-t)=(1-3t)(2-3t)\)
+is positive. The sum is therefore \(O((B+1)D^{F(s)})\).
+Multiplying by the maximum occupancy from
+\eqref{eq:uniform-counts} and restoring the short states proves
+\eqref{eq:signed-count}.
+\end{proof}
+
+\begin{corollary}[Growing weight budgets]\label{cor:weights}
+Under \eqref{eq:diophantine}, put \(\gamma=1/(\tau+\xi)\). For every
+\(\epsilon>0\) there is \(\eta>0\) such that in every segment of \(N\)
+consecutive distinct odd states at most \(O_{\kappa,\tau,\epsilon}(N^{1-\eta})\)
+visits satisfy either
+\[
+ \wt_2(x_i)\le(\gamma/2-\epsilon)\log_2 N
+ \quad\text{or}\quad
+ \wt_\pm(x_i)\le(\gamma/3-\epsilon)\log_2 N .
+\]
+At the convergent lengths \(N=N_q\) of Theorem~\ref{thm:main} one may
+take \(\gamma=1/(1+\xi)\), using only irrationality.
+\end{corollary}
+
+\begin{proof}
+Choose \(\nu>0\) sufficiently small relative to \(\epsilon,\gamma\)
+and take \(D=2^B\asymp N^{\gamma-\nu}\).
+In the type case choose \(q\) by the preceding pigeonhole argument.
+Proposition~\ref{prop:retained} discards \(O(N^{1-(\tau+\xi)\nu})\)
+visits. At \(N=N_q\) use the given convergent, now with the smaller
+\(D\). Then \(q\gg D\) with \(q/D\to\infty\) and the number discarded is
+\(O(N^{1-\xi\nu})\), since \(q\asymp(N\sqrt{\log N})^{1/(1+\xi)}\).
+
+In both cases each positive weight threshold is bounded by a fixed
+\(rB\) with \(r<1/2\), or \(sB\) with \(s<1/3\), respectively.
+Nonpositive thresholds contribute no visits. Apply the pattern counts
+in the proof of Theorem~\ref{thm:finite-weight} on each retained block.
+There are no short states there. The bounds sum to
+\(O(ND^{H(r)-1}+N(B+1)D^{F(s)-1})\). Both exponents are negative,
+giving a power saving after including the discarded visits.
+\end{proof}
+
+\section{Two-sided logarithm estimates}\label{sec:arithmetic}
+
+We describe two choices of arithmetic input to make the dependence
+of the scales explicit. In both, let \(p\) be the nearest integer
+to \(q\lambda\). Then \(2\le\max(|p|,q)\le2q\) for \(q\ge1\), and
+\begin{equation}\label{eq:form}
+ \norm{q\lambda}=\frac{|q\ln3-p\ln2|}{\ln2}.
+\end{equation}
+A uniform lower estimate for the distance must cover both signs of the form. The
+definition of \(\lambda\) and unique factorization imply its
+irrationality.
+
+Rhin obtained power bounds for linear forms in \(1,\ln2,\ln3\)
+\cite{rhin}. Wu and Wang improved the large-height exponent
+\cite[Theorem~1]{wuwang}. Theorem~1 of Bondareva, Luchin and
+Salikhov gives, with \(\tau_0=4.116201\),
+\[
+ |u_0+u_1\ln2+u_2\ln3|> H^{-\tau_0},\qquad
+ H=\max(|u_1|,|u_2|)\ge H_0,\quad u_0,u_1,u_2\in\mathbb Z
+\]
+\cite{bondareva}. Set \((u_0,u_1,u_2)=(0,-p,q)\).
+The finitely many remaining heights are handled by decreasing
+\(\kappa>0\) using the irrationality of \(\lambda\). This proves
+\eqref{eq:diophantine} with \(\tau=\tau_0\) and gives the all-\(X\)
+support exponent \(1+a/(4.116201+\xi)\) (approximately \(1.115465\)).
+The same choice gives the weight thresholds of
+Corollary~\ref{cor:weights} with \(\gamma=1/(4.116201+\xi)\).
+These are asymptotic specializations, since we have supplied no
+numerical value of \(\kappa\) via this large-height input.
+
+For an explicit specialization, the auxiliary estimate
+\cite{explicit} gives
+\[
+ |u_0+u_1\ln2+u_2\ln3|\ge 2^{-814}H^{-10}
+ \qquad(H=\max(|u_1|,|u_2|)\ge2).
+\]
+With the same substitution, \eqref{eq:form} is at least
+\(2^{-824}q^{-10}/\ln2\). Thus one may take
+\(\kappa=2^{-824}\), \(\tau=10\) in the finite estimates. The
+whole-segment support exponent is \(1+a/11\) and the ordinary and signed
+weight budgets have coefficients \(1/22\) and \(1/33\), respectively,
+before the \(\epsilon\) losses. The retained-block improvement replaces
+\(11\) by \(10+\xi\) in these asymptotic statements. The constants in
+Theorem~\ref{thm:rotation} and the prescribed length
+\eqref{eq:resolution} show how to use this input at finite \(N\).
+A specific rational approximant can instead be used in
+\eqref{eq:finite-discrep}, which needs no global lower bound for the
+linear form. All coefficient-counting arguments and the
+continued fraction subsequence are independent of these two
+power estimates.
+
+\section{How large can finite support be?}
+
+Even one odd step before the final halvings can create many terms in the
+projection. For \(m\ge2\) put
+\[
+       n_m=1+4+\cdots+4^{m-1}=(4^m-1)/3 .
+\]
+The first odd step satisfies \(3n_m+1=4^m\). Its only subsequent odd
+state is one. Thus all the projected coefficients come from one
+monomial. Each set bit has weight one modulo three, so for every
+\(b\ne0\),
+\[
+ A_b(\infty)=\sum_{\substack{1\le j\le m\\3\mid j}}\binom mj
+ =\frac{2^m+2\cos(m\pi/3)}3-1 .
+\]
+The zero submask accounts for the subtraction of one. In particular
+\(A_b(n_m)\asymp\sqrt{n_m}\) on this terminating family. Any upper bound
+intended to distinguish the three cases must respect the order in which
+the starting integer and the cutoff are chosen.
+
+For comparison the following finite counts use \(b=1\). Write \(t\)
+for the first shortcut hit, \(r\) for the number of odd visits strictly
+before it, and \(G\) for the total count from \eqref{eq:filter} on
+those visits with all interior bits available. The last column is the
+full count after cancellation, including terms outside these bands.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+\(n\)&\(t\)&\(r\)&\(G\)&\(A_1(\infty)\)\\
+\midrule
+5&4&1&0&0\\
+7&11&5&2&4\\
+21&6&1&1&1\\
+27&70&41&177&427\\
+31&67&39&175&424\\
+341&10&1&3&10\\
+703&108&62&1742&5332\\
+871&113&65&707&1990\\
+6171&165&96&5632&17853\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each odd visit start with \(s=x_i\). Toggle membership of
+\(2^{t_i}s\) in a set whenever \(3\mid s\), then replace \(s\) by
+the bitwise intersection of \(s-1\) and \(x_i\), stopping before zero.
+This enumerates all nonempty submasks once in decreasing order. The
+cardinality at the first hit gives the last column because all later
+summands project to zero. The accompanying verifier checks the table
+and the inclusion of the counted upper bands in the final set.
+
+\begin{thebibliography}{10}
+
+\bibitem{bondareva}
+I.~V. Bondareva, M.~Yu. Luchin, and V.~Kh. Salikhov,
+Symmetrized polynomials in a problem of estimating of the irrationality
+measure of number \(\ln 3\), \emph{Chebyshevskii Sb.}
+\textbf{19} (2018), no.~1, 15--25.
+\href{https://doi.org/10.22405/2226-8383-2018-19-1-15-25}{DOI}.
+
+\bibitem{khinchin}
+A.~Ya. Khinchin, \emph{Continued Fractions},
+Dover Publications, Mineola, NY, 1997.
+
+\bibitem{lagariassound}
+J.~C. Lagarias and K.~Soundararajan,
+Benford's law for the \(3x+1\) function,
+\emph{J. Lond. Math. Soc.} (2) \textbf{74} (2006), no.~2, 289--303.
+\href{https://doi.org/10.1112/S0024610706023131}{DOI}.
+
+\bibitem{translations}
+D.~Leen, \emph{Translations of Frobenius Histories and Separation of
+Collatz Orbits}, preprint (2026).
+
+\bibitem{explicit}
+D.~Leen, Two-sided exponent-ten bound for \(1,\ln2,\ln3\), supplementary
+source, 2026. \texttt{ImprovedExplicit.lean},
+\href{https://github.com/dleen/collatz-conjecture/blob/6563cac68cacf8b58b12242171c3b41ec687d047/formal/Collatz/RhinExplicit/ImprovedExplicit.lean#L130-L139}{\texttt{rhinExplicit10\_unitLcm\_pow\_two}},
+revision \texttt{6563cac68cacf8b58b12242171c3b41ec687d047}.
+\href{https://github.com/dleen/collatz-conjecture/blob/6563cac68cacf8b58b12242171c3b41ec687d047/formal/Collatz/PositiveDensityArchive/Erdos1135/NumberTheory/Rhin/Statement.lean#L36-L43}{Linear form and height conventions}.
+
+\bibitem{reitwiesner}
+G.~W. Reitwiesner, Binary arithmetic,
+\emph{Advances in Computers} \textbf{1} (1960), 231--308.
+\href{https://doi.org/10.1016/S0065-2458(08)60610-5}{DOI}.
+
+\bibitem{rhin}
+G.~Rhin, Approximants de Pad\'e et mesures effectives d'irrationalit\'e,
+in \emph{S\'eminaire de Th\'eorie des Nombres, Paris 1985--86},
+Progr. Math. \textbf{71}, Birkh\"auser, Boston, MA, 1987, 155--164.
+\href{https://doi.org/10.1007/978-1-4757-4267-1_11}{DOI}.
+
+\bibitem{wuwang}
+Q.~Wu and L.~Wang, On the irrationality measure of \(\log 3\),
+\emph{J. Number Theory} \textbf{142} (2014), 264--273.
+\href{https://doi.org/10.1016/j.jnt.2014.03.007}{DOI}.
+
+\end{thebibliography}
+\end{document}

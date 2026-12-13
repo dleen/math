@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "title": "Leading Digits and the Support of Translated Collatz Histories",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-12",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "Count the nonzero coefficients at multiples of three after translating a Frobenius history. The count stabilizes on a hit and grows logarithmically on any other cycle. On escape the lower bound has a power of log X approximately 1.115465 at all large cutoffs and 1.299988 along a subsequence, each with a positive power of log log X. A recursive bound for small states also gives power savings for growing ordinary and signed digit budgets on every segment of distinct odd visits.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Collatz map",
+      "Diophantine approximation",
+      "binary digits",
+      "signed binary expansions",
+      "discrepancy",
+      "formal power series"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/blob/main/preprints/36-leading-digits-translated-histories/verify/verify_all.py",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "https://github.com/dleen/math/blob/main/preprints/35-translations-frobenius-histories/paper.pdf",
+        "relation": "cites",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "identifier": "https://github.com/dleen/math/blob/main/preprints/16-frobenius-history-fields-collatz/paper.pdf",
+        "relation": "cites",
+        "resource_type": "publication-preprint"
+      }
+    ]
+  }
+}

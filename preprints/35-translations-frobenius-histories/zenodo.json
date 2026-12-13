@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "title": "Translations of Frobenius Histories and Separation of Collatz Orbits",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-12",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "Over a field containing all binary selections of all positive Collatz histories, translation by a nonzero constant gives a membership criterion for reaching one. On escape, distinct triples of centers contribute independently and each full triple contributes transcendence degree two. For periodic tails, the binary logarithm of each finite joint degree has an eventual Smith normal form formula with a bounded periodic correction.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Collatz map",
+      "algebraic independence",
+      "Hasse derivatives",
+      "Artin-Schreier extensions",
+      "Frobenius",
+      "finite fields"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/blob/main/preprints/35-translations-frobenius-histories/verify/verify_all.py",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "https://github.com/dleen/math/blob/main/preprints/36-leading-digits-translated-histories/paper.pdf",
+        "relation": "cites",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "identifier": "https://github.com/dleen/math/blob/main/preprints/16-frobenius-history-fields-collatz/paper.pdf",
+        "relation": "cites",
+        "resource_type": "publication-preprint"
+      }
+    ]
+  }
+}
