@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "title": "Maximal Galois Actions in a Quadratic Correspondence along Affine Words",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-12",
+    "creators": [
+      {
+        "name": "Leen, David"
+      }
+    ],
+    "description": "For $s$ distinct shortcut words of length at most $m$ at one integer $n$, the auxiliary quadratic correspondence has full product Galois group at depth $k$ when $\\log_2 n\\ge64s2^k(m+k+1)$. At integer starts its joint dyadic degree stays four for every $k\\ge2$. The trees yield orthogonal elliptic points and a tensor whose planar cost equals an integral of logarithmic intersection degrees. The two-error lower bound uses arithmetic tensor geometry. The uniform intermediate-field discriminant formula assumes rational $abc$ and a growing window at fixed depth.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Arboreal Galois representations",
+      "Quadratic correspondences",
+      "Elliptic curves",
+      "Tensor restrictions",
+      "Discriminants",
+      "Collatz map"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/dleen/math/blob/main/preprints/37-arboreal-independence/verify/verify_all.py",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      }
+    ]
+  }
+}

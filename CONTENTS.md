@@ -1,6 +1,6 @@
 # Mathematics manuscript collection
 
-**49 manuscripts across 9 families** (3 Lean-4-verified standalone monographs in `lean/`, 6 preprints on generalized Collatz complexity, elliptic division towers, and Heisenberg ramification capacity including the Paper 08 companion, 7 Lean-4-backed Collatz preprints — 5 in `lean/` (4 unconditional plus conditional Paper 30 audited separately) and 2 on cubic Brauer classes and Frobenius history fields, 9 preprints on Langlands functoriality, Spin acceptability, twisted endoscopy, hypersurface motives, and relative Langlands duality — 2 Lean-4-backed in `DleenMath` plus Papers 27–29 and 31–34 with exact Python verifiers, 9 Book-sharpened preprints on Diophantine endpoints, Collatz dynamics, and binary-window combinatorics [Papers 18–26], 2 preprints on translated histories and leading digits (Papers 35–36), and 13 Zenodo preprints with 1 computational supplement).
+**50 manuscripts across 10 families** (3 Lean-4-verified standalone monographs in `lean/`, 6 preprints on generalized Collatz complexity, elliptic division towers, and Heisenberg ramification capacity including the Paper 08 companion, 7 Lean-4-backed Collatz preprints — 5 in `lean/` (4 unconditional plus conditional Paper 30 audited separately) and 2 on cubic Brauer classes and Frobenius history fields, 9 preprints on Langlands functoriality, Spin acceptability, twisted endoscopy, hypersurface motives, and relative Langlands duality — 2 Lean-4-backed in `DleenMath` plus Papers 27–29 and 31–34 with exact Python verifiers, 9 Book-sharpened preprints on Diophantine endpoints, Collatz dynamics, and binary-window combinatorics [Papers 18–26], 2 preprints on translated histories and leading digits (Papers 35–36), 1 on arboreal Galois actions and elliptic points (Paper 37), and 13 Zenodo preprints with 1 computational supplement).
 
 ## Manuscript map
 
@@ -161,6 +161,12 @@ Paper titles link directly to PDFs; published Zenodo papers also link to their c
 **36. [Leading Digits and the Support of Translated Collatz Histories](preprints/36-leading-digits-translated-histories/paper.pdf)** · [TeX](preprints/36-leading-digits-translated-histories/paper.tex) · [Metadata](preprints/36-leading-digits-translated-histories/zenodo.json) · [Checks](preprints/36-leading-digits-translated-histories/verify/verify_all.py)
 
 > Count the nonzero coefficients at multiples of three after translating a Frobenius history. The count stabilizes on a hit and grows logarithmically on any other cycle. On escape the lower bound has a power of log X approximately 1.115465 at all large cutoffs and 1.299988 along a subsequence, each with a positive power of log log X. A recursive bound for small states also gives power savings for growing ordinary and signed digit budgets on every segment of distinct odd visits.
+
+### Family 10 — Galois actions on trees of quadratic correspondences
+
+**37. [Maximal Galois Actions in a Quadratic Correspondence along Affine Words](preprints/37-arboreal-independence/paper.pdf)** · [TeX](preprints/37-arboreal-independence/paper.tex) · [Metadata](preprints/37-arboreal-independence/zenodo.json) · [Exact certificates](preprints/37-arboreal-independence/verify/verify_all.py)
+
+> For $s$ distinct shortcut words of length at most $m$ at one integer $n$, the auxiliary quadratic correspondence has full product Galois group at depth $k$ when $\log_2 n\ge64s2^k(m+k+1)$. At integer starts its joint dyadic degree stays four for every $k\ge2$. The trees yield orthogonal elliptic points and a tensor whose planar cost equals an integral of logarithmic intersection degrees. The two-error lower bound uses arithmetic tensor geometry. The uniform intermediate-field discriminant formula assumes rational $abc$ and a growing window at fixed depth.
 
 ### Family 5 — Gaussian Stopping Times and Brownian Structure (Zenodo)
 
