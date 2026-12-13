@@ -72,7 +72,12 @@ def check_smith():
                 span = {tuple((a + k*row.get(p,0)) % n for p,a in zip(cols,word))
                         for word in span for k in range(n)}
             assert len(span) == 2**sum(max(0,h-j) for j in orders)
-    print('105 Kummer image sizes agree with the Smith calculation')
+            # Killing all lower rational roots leaves exactly sign choices.
+            parities = {tuple(x%2 for x in word) for word in span}
+            assert len(parities) == 2**orders.count(0)
+            square_classes = {tuple((x*(n//2)) % n for x in word) for word in span}
+            assert len(square_classes) == len(parities)
+    print('105 full and relative Kummer images agree with the Smith calculation')
 
 
 def check_ghosts():
@@ -243,6 +248,69 @@ def check_controls():
     print('Local approximation control, backward ray and exact primitive at 7 passed')
 
 
+def power_limits(x, j, denominator=1 << 128):
+    """Integer enclosure of denominator*x**(2**j), using nested floors."""
+    if j >= 0:
+        v = denominator * x**(1 << j)
+        return v, v
+    v = x * denominator**(1 << -j)
+    for _ in range(-j):
+        v = isqrt(v)
+    return v, v+1
+
+
+def check_determinants():
+    # Bound the augmented determinant by exact signed interval products.
+    from itertools import permutations
+    count = 0
+    for size in (1, 2, 3, 4):
+        for rows in combinations((-3, -2, -1, 1, 2, 3), size):
+            shifts = sorted((0,)+rows)
+            for states in [(1,3,5,7,9), (1,7,11,13,17), (1,19,21,23,25)]:
+                mat = []
+                for j in shifts:
+                    pairs = []
+                    for x in states[:size+1]:
+                        a,b = power_limits(3*x+1, j)
+                        c,d = power_limits(3*x, j)
+                        assert a > d
+                        pairs.append((a-d,b-c))
+                    mat.append(pairs)
+                lower, upper = 0, 0
+                for perm in permutations(range(size+1)):
+                    parity = sum(x > y for i,x in enumerate(perm) for y in perm[i+1:]) % 2
+                    lo = hi = 1
+                    for row, col in enumerate(perm):
+                        a,b = mat[row][col]
+                        lo *= a
+                        hi *= b
+                    lower += -hi if parity else lo
+                    upper += -lo if parity else hi
+                assert 0 < lower <= upper
+                count += 1
+    print(count, 'mixed-shift determinants certified by rational enclosures')
+
+
+def check_pointwise():
+    for x in range(1,500,2):
+        # Write w=(V/H)^2=6x+1-2*sqrt(d) in the basis (1,sqrt(d)).
+        d = 3*x*(3*x+1)
+        h = 1-3*Q(x-1,3*x+1)
+        a,b = 6*x+1, -2
+        # (w+1)^2 * H = 16*w, equivalent to the pointwise identity.
+        assert h*((a+1)**2+d*b*b) == 16*a
+        assert h*2*(a+1)*b == 16*b
+    # At 7, H has a simple positive zero, ruling out a rational square.
+    x = 7
+    values = []
+    while x != 1:
+        values.append(Q(x-1,3*x+1))
+        _,x = odd_edge(x)
+    assert all(c > 0 for c in values)
+    assert 1-3*values[0] > 0 > 1-3*sum(values)
+    print('250 pointwise equations and the ordinary-product obstruction at 7 passed')
+
+
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Enable assertions for these checks.')
@@ -252,3 +320,5 @@ if __name__ == '__main__':
     check_isolation()
     check_interpolation()
     check_controls()
+    check_determinants()
+    check_pointwise()
