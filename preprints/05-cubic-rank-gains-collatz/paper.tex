@@ -1,6 +1,7 @@
 \documentclass[11pt]{amsart}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks}
 \emergencystretch=2.5em
 
 \newtheorem{theorem}{Theorem}[section]
@@ -26,13 +27,13 @@
 \title[Cubic Rank Gains and 3-Selmer Growth at Collatz Records]{Independent Cubic Rank Gains and Exponential $3$-Selmer Growth at Consecutive Collatz Records}
 \author{David Leen}
 \email{daleen@gmail.com}
-\date{December 2026}
+\date{December 7, 2026. Revised December 20, 2026}
 
 \begin{document}
 \raggedbottom
 
 \begin{abstract}
-For the odd Syracuse map $S(x) = (3x+1)/2^{v_2(3x+1)}$, a dyadic \emph{first crossing} of $2^j$ occurs at departure $p = x_i$ when $x_0, \dots, x_i \le 2^j < x_{i+1}$. We first observe that consecutive dyadic first crossings occur at most in pairs: three consecutive odd arrows cannot cross $2^j, 2^{j+1}, 2^{j+2}$ on any positive trajectory. We then prove that for every $0 < \varepsilon < 1$ and all sufficiently large $X$, at least $X^{1-\varepsilon}$ odd starting values in $[X/2, X]$ produce $m \gg_\varepsilon \log X$ disjoint pairs of adjacent dyadic levels below $X^{1+\varepsilon}$ first crossed on consecutive odd steps, such that: (1)~the $2m$ attached calibrated four-state ratios $s = f(p)$ generate jointly independent pure cubic fields $\Q(\sqrt[3]{s})$ of signature $(1,1)$ over $k = \Q(\zeta_3)$ (compositum degree $3^{2m}$ over $k$); (2)~the fixed non-CM elliptic curve $E : y^2 - 18xy + 1950y = x^3$ acquires an explicit trace-zero nontorsion point over every associated pure cubic field, giving Mordell--Weil rank gain at least $4m$ over $k$ in their normal closure $L$ and at least $2m$ over $\Q$ in the real cubic compositum; (3)~determining all local root numbers (including at $p = 2, 3$) shows that every nonzero line $[a]$ in the $\F_3$-span $V$ of the $2m$ radicals has global root number $w(E, \tau_a) = +1$ if $3 \nmid v_5(a)$ and $-1$ if $3 \mid v_5(a)$, so in every scheduled pair the first ($5$-ramified) record has global sign $+1$ and analytic rank at least $2$, while the second has global sign $-1$ and odd analytic rank; and (4)~applying $3$-isogeny parity and rationalized Selmer control across all nonzero lines of $V$ yields an \emph{exponential} $3$-Selmer corank gain $\rk_3(E/L) - \rk_3(E/k) \ge 3^{2m-1} - 1 + 4m$. The explicit start $3455$ exhibits all phenomena at levels $8192$ and $16384$ with a compact mod-$11$/mod-$17$ nontorsion certificate showing that the record at $11663$ has global sign $+1$, analytic rank $\ge 2$, and $3$-Selmer corank gain $\ge 2$.
+For the odd Syracuse map $S(x) = (3x+1)/2^{v_2(3x+1)}$, a dyadic \emph{first crossing} of $2^j$ occurs at departure $p = x_i$ when $x_0, \dots, x_i \le 2^j < x_{i+1}$. We first observe that consecutive dyadic first crossings occur at most in pairs: three consecutive odd arrows cannot cross $2^j, 2^{j+1}, 2^{j+2}$ on any positive trajectory. We then prove that for every $0 < \varepsilon < 1$ and all sufficiently large $X$, at least $X^{1-\varepsilon}$ odd starting values in $[X/2, X]$ produce $m \gg_\varepsilon \log X$ disjoint pairs of adjacent dyadic levels below $X^{1+\varepsilon}$ first crossed on consecutive odd steps, such that: (1)~the $2m$ attached calibrated four-state ratios $s = f(p)$ generate jointly independent pure cubic fields $\Q(\sqrt[3]{s})$ of signature $(1,1)$ over $k = \Q(\zeta_3)$ (compositum degree $3^{2m}$ over $k$); (2)~the fixed non-CM elliptic curve $E : y^2 - 18xy + 1950y = x^3$ acquires an explicit trace-zero nontorsion point over every associated pure cubic field, giving Mordell--Weil rank gain at least $4m$ over $k$ in their normal closure $L$ and at least $2m$ over $\Q$ in the real cubic compositum; (3)~determining all local root numbers (including at $p = 2, 3$) shows that every nonzero line $[a]$ in the $\F_3$-span $V$ of the $2m$ radicals has global root number $w(E, \tau_a) = +1$ if $3 \nmid v_5(a)$ and $-1$ if $3 \mid v_5(a)$, so in every scheduled pair the first ($5$-ramified) record has global sign $+1$ and analytic rank at least $2$, while the second has global sign $-1$ and odd analytic rank; and (4)~applying $3$-isogeny parity and rationalized Selmer control across all nonzero lines of $V$ yields an \emph{exponential} $3$-Selmer corank gain $\rk_3(E/L) - \rk_3(E/k) \ge 3^{2m-1} - 1 + 4m$. Assuming the number-field Selmer corank equality, the same exponential bound holds for the Mordell--Weil gain, with half that bound in the real compositum. The explicit start $3455$ exhibits all phenomena at levels $8192$ and $16384$ with a compact mod-$11$/mod-$17$ nontorsion certificate showing that the record at $11663$ has global sign $+1$, analytic rank $\ge 2$, and $3$-Selmer corank gain $\ge 2$.
 \end{abstract}
 
 \maketitle
@@ -106,8 +107,9 @@ The points in part~(2) give a linear lower bound for Mordell--Weil
 rank. Part~(4) sums parity contributions over cubic lines, and measures
 the corank of $\operatorname{Sel}_{3^\infty}$. The Kummer exact sequence
 includes the $3$-primary Tate--Shafarevich group in that corank, so
-turning the exponential estimate into one for rational points would
-require control of its divisible part. For dihedral towers,
+the divisible part is the only possible discrepancy. Corollary~\ref{cor:points}
+records the consequence of the base-change result announced in
+\cite{Sha26}. For dihedral towers,
 Mazur--Rubin~\cite{MazurRubin} derive Selmer lower bounds from local
 constants. Keliher--Park~\cite[Theorem~1.1]{KeliherPark} study rank
 growth in families of $S_3$-cubics with prescribed quadratic resolvent
@@ -116,6 +118,8 @@ Here the rational point $(0,0)$ of order three forces that image to
 fix a nonzero vector. In the companion Brauer construction~\cite{Paper15},
 the same sign calculation gives relative $3^\infty$-Selmer corank gain
 at least $3^{r+1}-1$ in a literal mark field of degree $3^{r+1}$.
+Counting all lifts through its constant field strengthens this to
+$111(3^{r+1}-1)$ in the revised companion.
 That construction applies both to terminating trajectories and to
 steered prefixes at infinitely many prime starts.
 
@@ -137,7 +141,7 @@ which is isomorphic over $\Q$ to $E$ in~\eqref{eq:E-model} via $x = 9u$, $y = 27
 \begin{enumerate}
   \item \textbf{Field trace zero:} with $\rho \in \Gal(L_s/k)$ sending $t \mapsto \zeta_3 t$, $Q_p + \rho(Q_p) + \rho^2(Q_p) = O$.
   \item \textbf{Canonical height:} $\hhat_W(Q_p) = \frac{2}{3}\log p + O(1)$ uniformly in $p$, so $Q_p$ is nontorsion for all sufficiently large $p$.
-  \item \textbf{Mordell--Weil eigenspace:} whenever $Q_p$ is nontorsion, $Q_p$ generates a $2$-dimensional $\Q$-subspace of $W(L_s) \otimes \Q$ transforming as $\tau_s$ (containing no nonzero $k$-rational vector), and its fixed line under complex conjugation lies in $W(K_s) \otimes \Q \setminus W(\Q) \otimes \Q$.
+  \item \textbf{Mordell--Weil eigenspace:} whenever $Q_p$ is nontorsion, $Q_p$ generates a $2$-dimensional $\Q$-subspace of $W(L_s) \otimes \Q$ transforming as $\tau_s$ (containing no nonzero $k$-rational vector), and its fixed line under complex conjugation meets $W(\Q)\otimes\Q$ only at zero.
 \end{enumerate}
 \end{lemma}
 
@@ -148,7 +152,7 @@ Set $X = t + t^{-1}$ and $Z = D(t+1)/t^2$; direct substitution yields $Z^2 = (X+
 
 (2) By height functoriality on $\mathbb{P}^1$~\cite[Ch.~VIII]{SilvermanAEC}, the degree-$2$ morphism $p \mapsto f(p)$ (coprime homogenized quadratics) gives $h(s) = 2\log p + O(1)$, hence $h(t) = \frac{1}{3}h(s) = \frac{2}{3}\log p + O(1)$. The degree-$2$ map $t \mapsto u = At/(1+t)^2$ gives $\hhat_W(\phi(t,D)) = \frac{1}{2} h(u) + O(1) = h(t) + O(1) = \frac{2}{3}\log p + O(1)$, and translation by the torsion point $T$ preserves canonical height.
 
-(3) Since $1 + \rho + \rho^2 = 0$, $\Q[\Gal(L_s/k)] \cdot Q_p$ is a $2$-dimensional $\Q$-subspace realizing the irreducible representation $\tau_s$ (with no trivial constituent). Complex conjugation fixes $Q_p \in W(K_s)$ and swaps the two $\xi_s^{\pm 1}$ eigenspaces, so $Q_p$ generates a $1$-dimensional complement to $W(\Q) \otimes \Q$ inside $W(K_s) \otimes \Q$. For $2m$ jointly independent radicals, the characters $\xi_a^{\pm 1}$ are pairwise distinct and nontrivial, so their spans form a direct sum of $2m$ copies of $2$-dimensional subspaces disjoint from $W(k)\otimes\Q$ (total rank gain $\ge 4m$ over $k$ and $\ge 2m$ over $\Q$).
+(3) Since $1 + \rho + \rho^2 = 0$, $\Q[\Gal(L_s/k)] \cdot Q_p$ is a $2$-dimensional $\Q$-subspace realizing the irreducible representation $\tau_s$ (with no trivial constituent). Complex conjugation fixes $Q_p \in W(K_s)$ and swaps the two $\xi_s^{\pm 1}$ eigenspaces, so $Q_p$ spans one new rational direction in $W(K_s)\otimes\Q$ modulo $W(\Q)\otimes\Q$. Other copies of $\tau_s$ may contribute further directions. For $2m$ jointly independent radicals, the characters $\xi_a^{\pm 1}$ are pairwise distinct and nontrivial, so their spans form a direct sum of $2m$ copies of $2$-dimensional subspaces disjoint from $W(k)\otimes\Q$ (total rank gain $\ge 4m$ over $k$ and $\ge 2m$ over $\Q$).
 \end{proof}
 
 \section{Exact Global Root Numbers, Analytic Vanishing, and Exponential 3-Selmer Growth}
@@ -196,6 +200,31 @@ Distinct lines $[a] \in \mathbb{P}(V)$ produce pairwise non-isomorphic $2$-dimen
 \[
   \rk_3(E/L) - \rk_3(E/k) \ge 2 \cdot \frac{3^{2m-1} - 1}{2} + 2 \cdot (2m) = 3^{2m-1} - 1 + 4m. \qedhere
 \]
+\end{proof}
+
+\begin{corollary}[Point ranks under Selmer corank equality]\label{cor:points}
+Assume $\rk_3(E/F)=\rk E(F)$ over the number fields below, as in
+\cite[Corollary~1.8]{Sha26}. In Theorem~\ref{thm:main} let $R$ be the
+compositum of the real pure cubics and $L=Rk$. Then
+\[
+ \rk E(L)-\rk E(k)
+ =2\bigl(\rk E(R)-\rk E(\Q)\bigr)
+ \ge 3^{2m-1}-1+4m .
+\]
+Each marked positive-sign pure cubic already gains at least two
+independent directions over $\Q$.
+\end{corollary}
+\begin{proof}
+Apply the assumed equality at both ends of each Selmer difference in
+Proposition~\ref{prop:analytic-selmer}. In $E(L)\otimes\Q$, the trivial
+and quadratic representations give the $k$-rational subspace.
+Each remaining irreducible is a standard $S_3$ representation inflated
+from a cubic line. Complex conjugation fixes one dimension of each
+such plane and its fixed field is $R$. On the $k$-rational subspace
+its fixed vectors are precisely $E(\Q)\otimes\Q$. This proves the
+factor two. The individual lower bound follows from the even positive
+multiplicity on each marked positive-sign line. This uses no analytic
+rank equality over a cubic field.
 \end{proof}
 
 \section{Synchronization, Triangular Prime Independence, and the Explicit Witness 3455}
@@ -314,6 +343,9 @@ The quantitative arithmetic packet construction (existence of $X^{1-\varepsilon}
 \bibitem{Serre1981} J.-P.~Serre, \emph{Quelques applications du th\'eor\`eme de densit\'e de Chebotarev}, Publ.\ Math.\ IH\'ES \textbf{54} (1981), 123--201.
 \bibitem{SilvermanAEC} J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Graduate Texts in Mathematics \textbf{106}, Springer, 2009.
 \bibitem{Studnia2026} E.~Studnia, \emph{On obstructions to the Euler system method for Rankin--Selberg convolutions}, Res.\ Number Theory \textbf{12} (2026), Paper No.~59, \href{https://doi.org/10.1007/s40993-026-00718-1}{doi:10.1007/s40993-026-00718-1}.
+\bibitem{Sha26} OpenAI,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf}{\emph{Finiteness of Tate--Shafarevich groups of abelian varieties over number fields}},
+preprint, December 19, 2026, Corollary~1.8.
 \end{thebibliography}
 
 \end{document}

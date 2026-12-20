@@ -30,7 +30,7 @@
 \title[Division towers and consecutive flags]{Maximal Elliptic Division Towers, Exponential
 $3^\infty$-Selmer Growth, and Exact Carrier Separation on Consecutive Syracuse Blocks}
 \author{David Leen}
-\date{December 13, 2026}
+\date{December 13, 2026. Revised December 20, 2026}
 \subjclass[2020]{11G05, 11R32, 11D45, 11G50, 20G20}
 \keywords{Elliptic division fields, Kummer theory, Selmer corank, Heisenberg groups, Syracuse map, simultaneous conjugacy}
 \begin{document}
@@ -41,7 +41,9 @@ three. This holds for almost all multiples of ten in a parameter
 interval of length $\lceil\exp(\sqrt h)\rceil$. The same $N=h-6$
 consecutive departures give maximal joint reciprocal division degrees
 at every depth and a relative $3^\infty$-Selmer corank of at least
-$3^N-1$ for one elliptic curve. Keeping the first plus divisions
+$3^N-1$ for one elliptic curve. Assuming Selmer corank equals
+Mordell--Weil rank over number fields, the same bound holds for
+the gain in point rank. Keeping the first plus divisions
 separately requires a carrier of degree $3^{N+\lfloor(N+2)/2\rfloor}$.
 The normalized scalar sum requires exactly $27$. Assuming rational
 $abc$, we obtain uniform square-root length windows at $2^h-1$ and
@@ -664,6 +666,30 @@ $\Q_3/\Z_3$ summands. In particular a shortfall forces at least
 that many \emph{new} divisible directions. This proves Theorem B
 without any finiteness assumption.
 
+\begin{proposition}[Conditional point ranks]\label{prop:conditional-points}
+Assume the number-field corank equality of
+\cite[Corollary~1.8]{Sha26} for $E$ at $3$. In Proposition~\ref{lines},
+\[
+             \rk E(L)-\rk E(k)\ge 3^r-1+4m_+ .
+\]
+In particular the gain in Theorem B is at least $3^N-1$.
+In Theorem C, retaining its $abc$ hypothesis, the negative lines give
+$3^N-1$ for odd $h$ and $3^{N-1}-1$ on the original even-$h$ block.
+For even $h$ the full $3^N-1$ applies to the field of the enlarged
+kernel described in Section~\ref{fixed}. The degree-$27$ fields of
+Theorem D gain at least $26$ over $k$.
+\end{proposition}
+\begin{proof}
+The hypothesis identifies both coranks in Proposition~\ref{lines}
+with point ranks. Equivalently, both correction terms in the Kummer
+identity vanish. In Theorem B and the auxiliary kernel we have $r=N$,
+whereas the original even-$h$ span in Theorem C has $r=N-1$.
+The three independent negative generators in Theorem D span a
+space on which the valuation at five vanishes, giving $r=3$.
+All these comparisons take place in the principal radical fields.
+The division degrees and carrier minima require no such hypothesis.
+\end{proof}
+
 \section{What changes at the fixed seed}\label{fixed}
 
 \begin{proof}[Proof of Theorem C]
@@ -894,7 +920,7 @@ These computations test finite assertions. The only use of $abc$
 is in Theorem C. No conclusion about the eventual fate of any
 infinite trajectory or finiteness of $\Sha$ is required.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{ADL}
 J.~An, H.~Dietrich and A.~J.~Litterick,
 \href{https://doi.org/10.1090/tran/9140}{\emph{Elementary abelian subgroups: from algebraic groups to finite groups}},
@@ -943,5 +969,8 @@ OpenAI, \href{https://github.com/openai/math/pull/8}{\emph{Add December 12 mathe
 12 December 2026, family~383,
 \href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/ComparatorChallenges/ClassicalABC.lean}{\texttt{ClassicalABC.lean}},
 lines 55--58 (statement only).
+\bibitem{Sha26} OpenAI,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf}{\emph{Finiteness of Tate--Shafarevich groups of abelian varieties over number fields}},
+preprint, December 19, 2026, Corollary~1.8.
 \end{thebibliography}
 \end{document}

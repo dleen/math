@@ -1,6 +1,6 @@
 # [Maximal Elliptic Division Towers, Exponential $3^\infty$-Selmer Growth, and Exact Carrier Separation on Consecutive Syracuse Blocks](paper.pdf)
 
-David Leen · December 13, 2026 · Preprint 40 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+David Leen · December 13, 2026 · Revised December 20, 2026 · Preprint 40 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 [TeX](paper.tex) · [Metadata](zenodo.json) · [Exact checks](verify/verify_all.py)
 
@@ -19,6 +19,8 @@ Theorem B keeps all $N=h-6$ departures from time $4$ through $h-3$, including ti
 | Carrier of the normalized scalar sum | $27$ | $243$ |
 
 All $(3^N-1)/2$ cubic lines have negative sign for $E:y^2-18xy+1950y=x^3$. Over the principal radical compositum the $3^\infty$-Selmer corank increases by at least $3^N-1$ relative to $k=\mathbb Q(\zeta_3)$. The points themselves give Mordell–Weil gain at least $2N$. Any shortfall from $3^N-1$ in that gain requires at least the shortfall in new divisible $3$-primary Tate–Shafarevich corank.
+
+**Proposition 6.2** assumes [Selmer corank equality over number fields](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/386.md). It upgrades the point-rank gain in Theorem B to $3^N-1$ and the gain in Theorem D to 26. The [same argument](../../research/bsd-collatz/fields.md) preserves the field distinction at even $h$ in Theorem C and its separate $abc$ hypothesis.
 
 ## Two details that affect the proof
 

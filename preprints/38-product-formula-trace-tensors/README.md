@@ -1,6 +1,6 @@
 # [A Product Formula for the Approximation of Trace Tensors](paper.pdf)
 
-David Leen · December 12, 2026 · Preprint 38 · [CC BY 4.0](../LICENSE)
+David Leen · December 12, 2026 · Revised December 20, 2026 · Preprint 38 · [CC BY 4.0](../LICENSE)
 
 [TeX](paper.tex) · [Metadata](zenodo.json) · [Exact checks](verify/verify_all.py)
 
@@ -23,6 +23,8 @@ In the order $\mathbb Z[\sqrt 2]$ the 256th power has entry gcd $2^{256}$. Remov
 * Theorem 6.1 relates the same rate to the actual fields of the quadratic trees of [Paper 37](../37-arboreal-independence/). Two arguments see the full window. The third sees just the odd departures.
 * At depth one, the limiting dyadic exponent is $15/4$ exactly for windows of length at least three starting on the unit cycle. On other cycles it stabilizes above this value for growing windows. It diverges on every nonrepeating positive path.
 * Theorem 8.1 recovers lower and upper exponential growth from the real and dyadic costs even for **one copy**, in specified bases on growing windows. Corollary 9.1 recovers odd visit times by second differences from evaluation lattices.
+
+**Corollary 6.3** applies [rational BSD rank equality](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/386.md) as an additional hypothesis. For at least 36 consecutive odd states of the run from $2^h-1$, the curve $y^2+y=x^3-x$ has rank at least $[K_U:\mathbb Q]/2$ over the depth-one field. The [field calculation](../../research/bsd-collatz/fields.md) uses the quadratic character at 37. The tensor estimates are independent of this hypothesis.
 
 These are written proofs for review. No $abc$, Vojta or absolute shtuka hypothesis is used. The growing-depth application uses the written simultaneous specialization theorem of Paper 37. The path results classify the possible outcomes and do not force a return. Neither Lean verification nor priority is claimed.
 

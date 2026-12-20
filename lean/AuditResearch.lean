@@ -1,12 +1,14 @@
 import Langlands.MarkedIntegerGeometry
 import Langlands.SyracuseReversePrediction
+import Langlands.SeamTwistRank
 
 /-!
 # Axiom Audit for Research Note Lean 4 Modules
 
-Covers the 12 standalone Lean 4 modules accompanying `research/integer-geometry/`
-and `research/ternary-reverse-prediction/`. Every audited theorem depends strictly
-on Lean's standard axioms `{propext, Classical.choice, Quot.sound}` (or a subset
+Covers 13 standalone modules for the integer geometry, ternary prediction
+and BSD research notes. External inputs in SeamTwistRank are hypotheses.
+Every audited theorem depends only on Lean's standard axioms
+`{propext, Classical.choice, Quot.sound}` (or a subset
 thereof).
 -/
 
@@ -71,3 +73,13 @@ thereof).
 #print axioms Langlands.SyracuseReversePrediction.wrong_vote
 #print axioms Langlands.SyracuseReversePrediction.mistake_bound
 #print axioms Langlands.SyracuseReversePrediction.reverse_prediction
+
+-- research/bsd-collatz/
+#print axioms Langlands.SeamTwistRank.mark_parameters
+#print axioms Langlands.SeamTwistRank.descent_identity
+#print axioms Langlands.SeamTwistRank.triple_radical
+#print axioms Langlands.SeamTwistRank.grid_bound
+#print axioms Langlands.SeamTwistRank.uniform_fibre
+#print axioms Langlands.SeamTwistRank.twist55
+#print axioms Langlands.SeamTwistRank.signed_rows
+#print axioms Langlands.SeamTwistRank.analytic_capacity

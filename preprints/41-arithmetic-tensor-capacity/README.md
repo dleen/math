@@ -19,6 +19,8 @@ $$
 
 The proof uses disjoint switch supports at every depth. It combines aggregate prime separation with the local cost of the auxiliary quadratic characters. At depth four the leading coefficient falls from $15$ to $107/8$.
 
+For the depth-one fields on runs from $2^h-1$, [Paper 38, Corollary 6.3](../38-product-formula-trace-tensors/paper.pdf) gives a conditional elliptic rank bound using rational BSD. That application is separate from the depth-$k\ge2$ capacity estimate here.
+
 ## What the Taylor coefficients detect
 
 **Theorem C** reads the signed Smith exponents of a list of marked Taylor rows from the split trace thresholds of $L+p^tP$. Scale each fractional lattice into integral coordinates and subtract the resulting threshold shift. Second differences then detect negative exponents as well as repeated and zero exponents.

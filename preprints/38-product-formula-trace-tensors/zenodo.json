@@ -9,7 +9,7 @@
         "name": "Leen, David"
       }
     ],
-    "description": "On grouped powers of an integral trace tensor the least normalized Frobenius size and the greatest common divisor attainable after removing a vanishing fraction of slices have the same exponential rate. A single sparse integral remainder attains both. The rate is a field norm times a product of square roots of root discriminants. A mixed-error converse and a finite-window comparison recover growth rates on integer paths.",
+    "description": "On grouped powers of an integral trace tensor the least normalized Frobenius size and the greatest common divisor attainable after removing a vanishing fraction of slices have the same exponential rate. A single sparse integral remainder attains both. The rate is a field norm times a product of square roots of root discriminants. A mixed-error converse and a finite-window comparison recover growth rates on integer paths. A separate corollary assumes rational BSD rank equality. It gives rank at least half the degree for the curve y^2+y=x^3-x over the depth-one fields of blocks of at least 36 consecutive odd states from 2^h-1.",
     "access_right": "open",
     "license": "cc-by-4.0",
     "keywords": [

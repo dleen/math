@@ -4,7 +4,7 @@ version: "v0.5"
 
 project:
   name: "dleen/math Lean 4 formalizations"
-  description: "Standalone Lean 4 (v4.36.0) formalizations accompanying 42 manuscripts in dleen/math (all 41 tractable manuscripts plus conditional Paper 30 audited separately in AuditConditionalAbc.lean) and 2 research note collections (12 modules audited in AuditResearch.lean)."
+  description: "Standalone Lean 4 (v4.36.0) formalizations accompanying 42 manuscripts in dleen/math (all 41 tractable manuscripts plus conditional Paper 30 audited separately in AuditConditionalAbc.lean) and 3 research note collections (13 modules audited in AuditResearch.lean)."
   authors: ["David Leen"]
   license: "Apache-2.0"
 
@@ -272,3 +272,8 @@ sources:
     id: ../research/ternary-reverse-prediction/README.md
     type: article
     module: Langlands.SyracuseReversePrediction
+
+  - title: "How often can a Collatz orbit use one elliptic curve? (Research Notes)"
+    id: ../research/bsd-collatz/README.md
+    type: article
+    module: Langlands.SeamTwistRank
